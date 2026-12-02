@@ -13,6 +13,10 @@ warlords2-classic	1.02	w2c_resetLegal	1555:0bde	1555:0d59	w2c_inPortCity	1555:10
 warlords2-classic	1.02	w2c_scanThisArmyLoc	1555:1ab9	1555:1b02	w2c_testMovement	1555:000a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_setLegal	1555:08bf	1555:0928	w2c_resetLegal	1555:0bde	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_setMoveMemory	1555:02f2	1555:034b	w2c_clearStorePaths	1555:0350	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_setSelectedArmyDestination	1c8c:0007	1c8c:0117	w2c_setMoveData	1555:1868	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_setSelectedArmyDestination	1c8c:0007	1c8c:0125	w2c_testMovement	1555:000a	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_setSelectedArmyDestination	1c8c:0007	1c8c:014b	w2c_projectRoute	1c8c:0963	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_setSelectedArmyDestination	1c8c:0007	1c8c:0178	w2c_generateCosting	1555:18be	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_setShortDist	1555:020e	1555:02da	w2c_lordsDirection	1a8b:0ae4	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_setTerrain	1555:0d9e	1555:0dae	w2c_setMoveMemory	1555:02f2	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_setTerrain	1555:0d9e	1555:0edb	w2c_inPortCity	1555:109d	UNCONDITIONAL_CALL
@@ -41,6 +45,10 @@ warlords2-classic	1.02a	w2c_resetLegal	1555:0bde	1555:0d59	w2c_inPortCity	1555:1
 warlords2-classic	1.02a	w2c_scanThisArmyLoc	1555:1ab9	1555:1b02	w2c_testMovement	1555:000a	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_setLegal	1555:08bf	1555:0928	w2c_resetLegal	1555:0bde	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_setMoveMemory	1555:02f2	1555:034b	w2c_clearStorePaths	1555:0350	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_setSelectedArmyDestination	1c98:0003	1c98:0113	w2c_setMoveData	1555:1868	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_setSelectedArmyDestination	1c98:0003	1c98:0121	w2c_testMovement	1555:000a	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_setSelectedArmyDestination	1c98:0003	1c98:0147	w2c_projectRoute	1c98:095f	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_setSelectedArmyDestination	1c98:0003	1c98:0174	w2c_generateCosting	1555:18be	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_setShortDist	1555:020e	1555:02da	w2c_lordsDirection	1a96:0af0	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_setTerrain	1555:0d9e	1555:0dae	w2c_setMoveMemory	1555:02f2	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_setTerrain	1555:0d9e	1555:0edb	w2c_inPortCity	1555:109d	UNCONDITIONAL_CALL
@@ -71,6 +79,10 @@ warlords2-classic	1.11	w2c_resetLegal	1592:0bd0	1592:0cb2	w2c_resetCity	1592:0cc
 warlords2-classic	1.11	w2c_scanThisArmyLoc	1592:1aee	1592:1b37	w2c_testMovement	1592:0004	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_setLegal	1592:08d6	1592:090c	w2c_resetLegal	1592:0bd0	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_setMoveMemory	1592:02ef	1592:0348	w2c_clearStorePaths	1592:034d	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_setSelectedArmyDestination	1d78:000f	1d78:011f	w2c_setMoveData	1592:189d	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_setSelectedArmyDestination	1d78:000f	1d78:012d	w2c_testMovement	1592:0004	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_setSelectedArmyDestination	1d78:000f	1d78:0153	w2c_projectRoute	1d78:098b	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_setSelectedArmyDestination	1d78:000f	1d78:0180	w2c_generateCosting	1592:18f3	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_setShortDist	1592:020b	1592:02d7	w2c_lordsDirection	1b54:0d1c	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_setTerrain	1592:0dcf	1592:0ddf	w2c_setMoveMemory	1592:02ef	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_setTerrain	1592:0dcf	1592:0f0c	w2c_inPortCity	1592:10ce	UNCONDITIONAL_CALL

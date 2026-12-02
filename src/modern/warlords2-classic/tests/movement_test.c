@@ -1,5 +1,6 @@
 #include "movement.h"
 #include "search.h"
+#include "army_orders.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -14,6 +15,25 @@ static uint8_t classes[256];
 static int16_t tile_costs[128];
 static uint8_t overlays[W2C_MAP_WIDTH * W2C_MAP_HEIGHT];
 static int passes, resets, allocations;
+static int order_event = -1;
+
+static void pick_destination(W2cSelection *selection, W2cPoint *mouse)
+{
+    (void)selection;
+    mouse->x = 424; mouse->y = 44; /* Minimap tile (12,7). */
+}
+
+static int visible_tile(W2cSelection *selection, W2cPoint tile)
+{
+    (void)selection;
+    return tile.x == 12 && tile.y == 7;
+}
+
+static void record_order_event(W2cSelection *selection, W2cOrderEvent event)
+{
+    (void)selection;
+    order_event = event;
+}
 
 static int16_t distance(int16_t x, int16_t y, int16_t xx, int16_t yy)
 {
@@ -95,6 +115,24 @@ int main(void)
             CHECK(memcmp(move.path, expected[edition], 8) == 0);
             CHECK(move.to.x == 12 && move.to.y == 7);
             CHECK(w2c_generateCosting(&move, terrain, 7, costs) == 7 && costs[6] == 7);
+        }
+        {
+            W2cSelection selection;
+            W2cSelectedArmy leader = {{5,5}, {-1,-1}, 3}, escort = {{5,5}, {-1,-1}, 2};
+            memset(&selection, 0, sizeof(selection));
+            selection.movement = &system;
+            selection.leader = selection.armies[0] = &leader;
+            selection.armies[7] = &escort;
+            selection.status = selection.multiple = 1;
+            selection.group_movement_points = 2;
+            selection.mouse_position = pick_destination;
+            selection.tile_visible = visible_tile;
+            selection.notify = record_order_event;
+            w2c_setSelectedArmyDestination(&selection, 0, 1);
+            CHECK(leader.destination.x == 12 && escort.destination.y == 7);
+            CHECK(selection.preview.count == 7 && selection.preview.affordable == 2);
+            CHECK(selection.preview.endpoint.x == 12 && selection.preview.endpoint.y == 7);
+            CHECK(order_event == W2C_REFRESH_DISPLAY);
         }
     }
     return 0;

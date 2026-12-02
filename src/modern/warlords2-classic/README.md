@@ -45,6 +45,18 @@ python src/modern/warlords2-classic/tests/gameplay_dos.py `
 
 The first seven gameplay callers passed 8,329 cases per edition. Grid creation, wavefront scanning, tracing and display can be supplied independently through the movement context. [Original-instruction checks](tests/gameplay_dos.py) · [Portable movement test](tests/movement_test.c)
 
+## Selected-army orders
+
+`setSelectedArmyDestination` converts clicks on either map into tile coordinates and updates the destination of every selected army. Clicking the lead army's tile clears its orders. For another visible tile, `setMoveData` prepares a request from the lead army and group movement flags. A successful search projects each route step for display, counts the affordable steps using the single-army or group budget and signals a redraw. An unreachable destination remains in the army records and produces the original rejection sound event. Mouse position, view-dependent visibility, sound and drawing are supplied by the caller. The path and cost calculations run in the library. [Army-order API](army_orders.h) · [Related Warlords III movement code](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/move.cpp#L98)
+
+Twenty-one comparisons per edition exercise the original resident click handler, including multi-army orders, both map scales, short and long routes, cancellations and invisible tiles. The harness compares all eight army records, all 200 path-preview points and the returned endpoint, cursor, movement budget, cache, grid weights and ordered UI calls. The original caller creates a local cost array whose contents never leave the function. The C caller asks for the same affordable-step count without that array, using the verified nonnegative-cost exit described above. [Army-order comparison](tests/army_orders_dos.py)
+
+```powershell
+python src/modern/warlords2-classic/tests/army_orders_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
+```
+
 ## Connected route search
 
 With a search context, the dispatcher runs `setLegal`, `doScan` and `generatePath` directly. Grid preparation marks all 17,472 tiles from movement attributes, unit type and map visibility. The scan works backwards from the destination. It first searches within six tiles of the rectangle containing both endpoints. A second pass can expand that margin to 50. Once the search reaches the origin, Classic 1.11 allows up to two extra sweeps. The early editions finish the current sweep. AI area scans stop at a caller-supplied radius.

@@ -71,12 +71,60 @@ def deluxe_checksum_calls(image, names, index, mapped):
         yield caller, f"{seg}:{site:04x}", worker, "Original DOS relative CALL"
 
 
+def deluxe_calls(folder, image, index, records, checksum):
+    flat = (folder / "flat-analysis.exe").read_bytes()
+    header = struct.unpack_from("<H", flat, 8)[0] * 16
+    exported = list(normalize_calls(folder, "warlords2-deluxe"))
+    observed = {(caller, target) for caller, _, target, _ in exported}
+    located = {}
+    for row in records:
+        caller, site, target = row["caller"], row["site"], row["target"]
+        cs, ip = (int(part, 16) for part in site.split(":"))
+        caller_cs, first = (int(part, 16) for part in caller.split(":"))
+        original = bytes.fromhex(row["original_bytes"])
+        relocated = bytes.fromhex(row["relocated_bytes"])
+        pos = int(row["original_file_offset"], 16)
+        offset = header + (cs-0x1000)*16 + ip
+        if ((caller, target) not in observed or caller not in index or target not in index or cs != caller_cs or ip < first or
+                pos != int(index[caller]["input_file_offset"], 16) + ip - first or
+                image[pos:pos+len(original)] != original or flat[offset:offset+len(relocated)] != relocated):
+            raise ValueError(f"Unverified Deluxe call bytes at {site}")
+        if len(original) == 3 and original[0] == 0xe8 and original == relocated:
+            destination = cs*16 + ((ip + 3 + struct.unpack_from("<h", original, 1)[0]) & 65535)
+            proof = "Original DOS relative CALL"
+        elif len(original) == len(relocated) == 5 and original[0] == relocated[0] == 0x9a:
+            dest_ip, dest_seg = struct.unpack_from("<HH", relocated, 1)
+            destination = (dest_seg+0x1000)*16 + dest_ip
+            proof = "Original DOS far CALL" if original == relocated else "Original DOS far CALL with overlay fixup"
+        else:
+            raise ValueError(f"Unsupported Deluxe call at {site}")
+        dest_seg, dest_ip = (int(part, 16) for part in target.split(":"))
+        if destination != dest_seg*16 + dest_ip or (caller, site) in located:
+            raise ValueError(f"Incorrect or duplicate Deluxe call at {site}")
+        located[caller, site] = (target, proof)
+    for caller, site, target, proof in checksum:
+        previous = located.get((caller, site))
+        if previous and previous[0] != target:
+            raise ValueError(f"Conflicting checksum call at {site}")
+        located[caller, site] = (target, proof)
+    pairs = set()
+    for (caller, site), (target, proof) in located.items():
+        pairs.add((caller, target))
+        yield caller, site, target, proof
+    for record in exported:
+        if (record[0], record[2]) not in pairs:
+            yield record
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("research", type=Path, help="Local ResearchFiles directory")
     parser.add_argument("--write", action="store_true", help="Regenerate the repository indexes")
     args = parser.parse_args()
     editions = read_table(RESEARCH / "editions.tsv")
+    deluxe_sites = {}
+    for row in read_table(RESEARCH / "deluxe-call-sites.tsv"):
+        deluxe_sites.setdefault(row["edition"], []).append(row)
     classic_matches = {}
     for row in read_table(RESEARCH / "classic-edition-matches.tsv"):
         for edition, prefix in ((row["edition"], ""), ("1.02", "baseline_")):
@@ -148,11 +196,11 @@ def main():
                 basis = "Original compiler symbol: " + donor["verification"] + " (donor-symbols.tsv)"
             inventory.append((family, version, address, item["name"], label, basis,
                               names.get(address, ""), item["body_bytes"]))
-        calls = list(normalize_calls(folder, family))
         if family.endswith("deluxe"):
-            repaired = list(deluxe_checksum_calls(image, names, index, mapped))
-            pairs = {(a, b) for a, _, b, _ in repaired}
-            calls = [c for c in calls if (c[0], c[2]) not in pairs] + repaired
+            calls = deluxe_calls(folder, image, index, deluxe_sites[version],
+                                 deluxe_checksum_calls(image, names, index, mapped))
+        else:
+            calls = normalize_calls(folder, family)
         incoming = set()
         for caller, site, callee, evidence in calls:
             caller, callee = caller.lower(), callee.lower()

@@ -861,567 +861,675 @@ warlords2-classic	1.11	w2c_walkPath	1b54:086d	1b54:090d	w2c_lordsCurmv0	1b54:0d8
 warlords2-classic	1.11	w2c_walkPath	1b54:086d	1b54:09e7	w2c_armiesAtTile	1c4e:0085	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_walkPath	1b54:086d	1b54:0a66	w2c_placeStackAtStep	1b54:053c	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_walkPath	1b54:086d	1b54:0b07	w2c_canUseLastMovePoint	1b54:0b52	UNCONDITIONAL_CALL
-warlords2-deluxe	2.2	w2d_andTrackIt	988c:1e32		w2d_lordsCurmv0	6e3f:113e	Ghidra target pair
-warlords2-deluxe	2.2	w2d_applyCityProduction	9cde:008d		w2d_findCityProductionSlot	9cde:0000	Ghidra target pair
-warlords2-deluxe	2.2	w2d_canUseLastArmyMove	6e3f:0ec3		w2d_getRuinAt	8197:04f1	Ghidra target pair
-warlords2-deluxe	2.2	w2d_checkStore	988c:1f6f		w2d_checkThisStore	988c:1fc0	Ghidra target pair
-warlords2-deluxe	2.2	w2d_checkThisStore	988c:1fc0		w2d_onStorePath	988c:20c8	Ghidra target pair
-warlords2-deluxe	2.2	w2d_chooseCityProduction	9cde:0037		w2d_applyCityProduction	9cde:008d	Ghidra target pair
-warlords2-deluxe	2.2	w2d_chooseGarrisonProduction	828f:067c		w2d_findCityProductionSlot	9cde:0000	Ghidra target pair
-warlords2-deluxe	2.2	w2d_chooseOccupy	9c2e:031f		w2d_openOccupiedProduction	9c2e:0353	Ghidra target pair
-warlords2-deluxe	2.2	w2d_choosePillage	9c2e:0384		w2d_sendPillageOrder	1748:21ec	Ghidra target pair
-warlords2-deluxe	2.2	w2d_chooseRaze	9c2e:0241		w2d_sendRazeOrder	1748:231b	Ghidra target pair
-warlords2-deluxe	2.2	w2d_chooseSack	9c2e:02ca		w2d_sendSackOrder	1748:2282	Ghidra target pair
-warlords2-deluxe	2.2	w2d_cityProductionLevel	9cde:0779		w2d_countCityProduction	9cde:079c	Ghidra target pair
-warlords2-deluxe	2.2	w2d_clearStorePaths	988c:0469		w2d_clearStore	988c:1eb4	Ghidra target pair
-warlords2-deluxe	2.2	w2d_dispatchArmyRouteSteps	6e3f:0679		w2d_lordsCurmv0	6e3f:113e	Ghidra target pair
-warlords2-deluxe	2.2	w2d_doScan	988c:048c		w2d_trySweep1	988c:0883	Ghidra target pair
-warlords2-deluxe	2.2	w2d_doScan	988c:048c		w2d_trySweep2	988c:0b30	Ghidra target pair
-warlords2-deluxe	2.2	w2d_doScan	988c:048c		w2d_trySweep3	988c:0de1	Ghidra target pair
-warlords2-deluxe	2.2	w2d_doScan	988c:048c		w2d_trySweep4	988c:1090	Ghidra target pair
-warlords2-deluxe	2.2	w2d_executeArmyRoute	6e3f:0a31		w2d_canUseLastArmyMove	6e3f:0ec3	Ghidra target pair
-warlords2-deluxe	2.2	w2d_executeArmyRoute	6e3f:0a31		w2d_collectArmiesAt	7661:0087	Ghidra target pair
-warlords2-deluxe	2.2	w2d_executeArmyRoute	6e3f:0a31		w2d_dispatchArmyRouteSteps	6e3f:0679	Ghidra target pair
-warlords2-deluxe	2.2	w2d_executeArmyRoute	6e3f:0a31		w2d_generateCosting	988c:23b3	Ghidra target pair
-warlords2-deluxe	2.2	w2d_executeArmyRoute	6e3f:0a31		w2d_getRuinAt	8197:04f1	Ghidra target pair
-warlords2-deluxe	2.2	w2d_executeArmyRoute	6e3f:0a31		w2d_lordsCurmv0	6e3f:113e	Ghidra target pair
-warlords2-deluxe	2.2	w2d_findNearestCityInRegion	7359:0b6e		w2d_lordsDistance	6e3f:104f	Ghidra target pair
-warlords2-deluxe	2.2	w2d_findPillageAmount	9c2e:0442		w2d_countCityProduction	9cde:079c	Ghidra target pair
-warlords2-deluxe	2.2	w2d_findSackAmount	9c2e:03d9		w2d_countCityProduction	9cde:079c	Ghidra target pair
-warlords2-deluxe	2.2	w2d_finishArmyMoveTile	6e3f:0836		w2d_terrainInfo	988c:259c	Ghidra target pair
-warlords2-deluxe	2.2	w2d_generateCosting	988c:23b3		w2d_lordsCurmv0	6e3f:113e	Ghidra target pair
-warlords2-deluxe	2.2	w2d_generateCosting	988c:23b3		w2d_terrainCost	988c:24a6	Ghidra target pair
-warlords2-deluxe	2.2	w2d_generatePath	988c:1b8e		w2d_lordsDirection	6e3f:10d3	Ghidra target pair
-warlords2-deluxe	2.2	w2d_inPortCity	988c:1ab2		w2d_lordsCurmv0	6e3f:113e	Ghidra target pair
-warlords2-deluxe	2.2	w2d_lockMapSystem	988c:2639		w2d_setMoveMemory	988c:0449	Ghidra target pair
-warlords2-deluxe	2.2	w2d_msgPillage	9c2e:0974		w2d_findPillageAmount	9c2e:0442	Ghidra target pair
-warlords2-deluxe	2.2	w2d_msgPillage	9c2e:0974		w2d_pillageProduction	9c2e:049e	Ghidra target pair
-warlords2-deluxe	2.2	w2d_msgRaze	9c2e:0a30		w2d_razeCityMap	a3b2:00e9	Ghidra target pair
-warlords2-deluxe	2.2	w2d_msgSack	9c2e:08b8		w2d_findSackAmount	9c2e:03d9	Ghidra target pair
-warlords2-deluxe	2.2	w2d_msgSack	9c2e:08b8		w2d_sackProduction	9c2e:0559	Ghidra target pair
-warlords2-deluxe	2.2	w2d_onStorePath	988c:20c8		w2d_lordsCurmv0	6e3f:113e	Ghidra target pair
-warlords2-deluxe	2.2	w2d_orderSelectedArmy	6e3f:1243		w2d_buildArmyRoutePreview	973f:0bd2	Ghidra target pair
-warlords2-deluxe	2.2	w2d_orderSelectedArmy	6e3f:1243		w2d_executeArmyRoute	6e3f:0a31	Ghidra target pair
-warlords2-deluxe	2.2	w2d_orderSelectedArmy	6e3f:1243		w2d_setMoveData	988c:2354	Ghidra target pair
-warlords2-deluxe	2.2	w2d_orderSelectedArmy	6e3f:1243		w2d_syncSelectedArmyGroup	6e3f:134d	Ghidra target pair
-warlords2-deluxe	2.2	w2d_orderSelectedArmy	6e3f:1243		w2d_testMovement	988c:0139	Ghidra target pair
-warlords2-deluxe	2.2	w2d_pillageProduction	9c2e:049e		w2d_cityProductionLevel	9cde:0779	Ghidra target pair
-warlords2-deluxe	2.2	w2d_pillageProduction	9c2e:049e		w2d_countCityProduction	9cde:079c	Ghidra target pair
-warlords2-deluxe	2.2	w2d_razeCityMap	a3b2:00e9		w2d_getCityAt	8197:047e	Ghidra target pair
-warlords2-deluxe	2.2	w2d_recruitCityArmy	9e6e:0ce5		w2d_findCityProductionSlot	9cde:0000	Ghidra target pair
-warlords2-deluxe	2.2	w2d_recruitCityArmy	9e6e:0ce5		w2d_prepareNewArmy	7661:0518	Ghidra target pair
-warlords2-deluxe	2.2	w2d_relocateSelectedArmies	6e3f:0724		w2d_clearVacatedArmyTile	7661:01b8	Ghidra target pair
-warlords2-deluxe	2.2	w2d_resetLegal	988c:15a8		w2d_resetCity	988c:16fc	Ghidra target pair
-warlords2-deluxe	2.2	w2d_runFight	8316:0966		w2d_xDice	1b9c:067b	Ghidra target pair
-warlords2-deluxe	2.2	w2d_sackProduction	9c2e:0559		w2d_cityProductionLevel	9cde:0779	Ghidra target pair
-warlords2-deluxe	2.2	w2d_sackProduction	9c2e:0559		w2d_countCityProduction	9cde:079c	Ghidra target pair
-warlords2-deluxe	2.2	w2d_scanThisArmyLoc	988c:25e8		w2d_testMovement	988c:0139	Ghidra target pair
-warlords2-deluxe	2.2	w2d_sendPillageOrder	1748:21ec		w2d_xDice	1b9c:067b	Ghidra target pair
-warlords2-deluxe	2.2	w2d_sendRazeOrder	1748:231b		w2d_xDice	1b9c:067b	Ghidra target pair
-warlords2-deluxe	2.2	w2d_sendSackOrder	1748:2282		w2d_xDice	1b9c:067b	Ghidra target pair
-warlords2-deluxe	2.2	w2d_setLegal	988c:133f		w2d_resetLegal	988c:15a8	Ghidra target pair
-warlords2-deluxe	2.2	w2d_setMoveMemory	988c:0449		w2d_clearStorePaths	988c:0469	Ghidra target pair
-warlords2-deluxe	2.2	w2d_setScenarioTurnOrder	9158:2565		w2d_scenarioDice	1dd4:02bf	Ghidra target pair
-warlords2-deluxe	2.2	w2d_setShortDist	988c:033f		w2d_lordsDirection	6e3f:10d3	Ghidra target pair
-warlords2-deluxe	2.2	w2d_setStorePath	988c:2173		w2d_lordsDistance	6e3f:104f	Ghidra target pair
-warlords2-deluxe	2.2	w2d_setTerrain	988c:177c		w2d_inPortCity	988c:1ab2	Ghidra target pair
-warlords2-deluxe	2.2	w2d_setTerrain	988c:177c		w2d_setMoveMemory	988c:0449	Ghidra target pair
-warlords2-deluxe	2.2	w2d_setupScenarioCities	90a8:03c5		w2d_cityProductionLevel	9cde:0779	Ghidra target pair
-warlords2-deluxe	2.2	w2d_setupScenarioCities	90a8:03c5		w2d_getCityAt	8197:047e	Ghidra target pair
-warlords2-deluxe	2.2	w2d_setupScenarioCities	90a8:03c5		w2d_scenarioDice	1dd4:02bf	Ghidra target pair
-warlords2-deluxe	2.2	w2d_setupScenarioCities	90a8:03c5		w2d_setCityTileOwner	828f:0000	Ghidra target pair
-warlords2-deluxe	2.2	w2d_setupScenarioSites	8ed0:0000		w2d_lordsDistance	6e3f:104f	Ghidra target pair
-warlords2-deluxe	2.2	w2d_setupScenarioSites	8ed0:0000		w2d_scenarioDice	1dd4:02bf	Ghidra target pair
-warlords2-deluxe	2.2	w2d_testMovement	988c:0139		w2d_andTrackIt	988c:1e32	Ghidra target pair
-warlords2-deluxe	2.2	w2d_testMovement	988c:0139		w2d_checkStore	988c:1f6f	Ghidra target pair
-warlords2-deluxe	2.2	w2d_testMovement	988c:0139		w2d_doScan	988c:048c	Ghidra target pair
-warlords2-deluxe	2.2	w2d_testMovement	988c:0139		w2d_generatePath	988c:1b8e	Ghidra target pair
-warlords2-deluxe	2.2	w2d_testMovement	988c:0139		w2d_lordsDistance	6e3f:104f	Ghidra target pair
-warlords2-deluxe	2.2	w2d_testMovement	988c:0139		w2d_resetLegal	988c:15a8	Ghidra target pair
-warlords2-deluxe	2.2	w2d_testMovement	988c:0139		w2d_setLegal	988c:133f	Ghidra target pair
-warlords2-deluxe	2.2	w2d_testMovement	988c:0139		w2d_setMoveMemory	988c:0449	Ghidra target pair
-warlords2-deluxe	2.2	w2d_testMovement	988c:0139		w2d_setShortDist	988c:033f	Ghidra target pair
-warlords2-deluxe	2.2	w2d_testMovement	988c:0139		w2d_setStorePath	988c:2173	Ghidra target pair
-warlords2-deluxe	2.2	w2d_victoryLegal	9c2e:0621		w2d_findPillageAmount	9c2e:0442	Ghidra target pair
-warlords2-deluxe	2.2	w2d_victoryLegal	9c2e:0621		w2d_findSackAmount	9c2e:03d9	Ghidra target pair
+warlords2-deluxe	2.2	w2d_andTrackIt	988c:1e32	988c:1ea1	w2d_lordsCurmv0	6e3f:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_applyCityProduction	9cde:008d	9cde:009d	w2d_findCityProductionSlot	9cde:0000	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_canUseLastArmyMove	6e3f:0ec3	6e3f:0f22	w2d_getRuinAt	8197:04f1	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_checkStore	988c:1f6f	988c:1f8a	w2d_checkThisStore	988c:1fc0	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_checkStore	988c:1f6f	988c:1fab	w2d_checkThisStore	988c:1fc0	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_checkThisStore	988c:1fc0	988c:205b	w2d_onStorePath	988c:20c8	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_chooseCityProduction	9cde:0037	9cde:0087	w2d_applyCityProduction	9cde:008d	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_chooseGarrisonProduction	828f:067c	828f:07fc	w2d_findCityProductionSlot	9cde:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_chooseOccupy	9c2e:031f	9c2e:034e	w2d_openOccupiedProduction	9c2e:0353	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_choosePillage	9c2e:0384	9c2e:03cd	w2d_sendPillageOrder	1748:21ec	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_chooseRaze	9c2e:0241	9c2e:02be	w2d_sendRazeOrder	1748:231b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_chooseSack	9c2e:02ca	9c2e:0313	w2d_sendSackOrder	1748:2282	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_cityProductionLevel	9cde:0779	9cde:0782	w2d_countCityProduction	9cde:079c	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_clearStorePaths	988c:0469	988c:047e	w2d_clearStore	988c:1eb4	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_dispatchArmyRouteSteps	6e3f:0679	6e3f:06f1	w2d_lordsCurmv0	6e3f:113e	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_doScan	988c:048c	988c:0801	w2d_trySweep1	988c:0883	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_doScan	988c:048c	988c:0816	w2d_trySweep2	988c:0b30	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_doScan	988c:048c	988c:082b	w2d_trySweep3	988c:0de1	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_doScan	988c:048c	988c:0832	w2d_trySweep4	988c:1090	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_executeArmyRoute	6e3f:0a31	6e3f:0a9b	w2d_generateCosting	988c:23b3	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_executeArmyRoute	6e3f:0a31	6e3f:0ae0	w2d_lordsCurmv0	6e3f:113e	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_executeArmyRoute	6e3f:0a31	6e3f:0bce	w2d_getRuinAt	8197:04f1	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_executeArmyRoute	6e3f:0a31	6e3f:0d08	w2d_collectArmiesAt	7661:0087	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_executeArmyRoute	6e3f:0a31	6e3f:0d7e	w2d_dispatchArmyRouteSteps	6e3f:0679	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_executeArmyRoute	6e3f:0a31	6e3f:0e82	w2d_canUseLastArmyMove	6e3f:0ec3	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_findNearestCityInRegion	7359:0b6e	7359:0c0c	w2d_lordsDistance	6e3f:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_findPillageAmount	9c2e:0442	9c2e:044e	w2d_countCityProduction	9cde:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_findSackAmount	9c2e:03d9	9c2e:03e6	w2d_countCityProduction	9cde:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_finishArmyMoveTile	6e3f:0836	6e3f:086c	w2d_terrainInfo	988c:259c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_generateCosting	988c:23b3	988c:243a	w2d_lordsCurmv0	6e3f:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_generateCosting	988c:23b3	988c:245e	w2d_terrainCost	988c:24a6	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_generatePath	988c:1b8e	988c:1c66	w2d_lordsDirection	6e3f:10d3	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_inPortCity	988c:1ab2	988c:1b36	w2d_lordsCurmv0	6e3f:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_lockMapSystem	988c:2639	988c:2644	w2d_setMoveMemory	988c:0449	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_msgPillage	9c2e:0974	9c2e:0984	w2d_findPillageAmount	9c2e:0442	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_msgPillage	9c2e:0974	9c2e:09cf	w2d_pillageProduction	9c2e:049e	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_msgRaze	9c2e:0a30	9c2e:0a59	w2d_razeCityMap	a3b2:00e9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_msgSack	9c2e:08b8	9c2e:08c8	w2d_findSackAmount	9c2e:03d9	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_msgSack	9c2e:08b8	9c2e:08d1	w2d_sackProduction	9c2e:0559	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_onStorePath	988c:20c8	988c:2158	w2d_lordsCurmv0	6e3f:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_orderSelectedArmy	6e3f:1243	6e3f:1271	w2d_setMoveData	988c:2354	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_orderSelectedArmy	6e3f:1243	6e3f:127f	w2d_testMovement	988c:0139	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_orderSelectedArmy	6e3f:1243	6e3f:12fb	w2d_buildArmyRoutePreview	973f:0bd2	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_orderSelectedArmy	6e3f:1243	6e3f:1318	w2d_executeArmyRoute	6e3f:0a31	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_orderSelectedArmy	6e3f:1243	6e3f:1329	w2d_syncSelectedArmyGroup	6e3f:134d	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_pillageProduction	9c2e:049e	9c2e:04b2	w2d_countCityProduction	9cde:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_pillageProduction	9c2e:049e	9c2e:0540	w2d_cityProductionLevel	9cde:0779	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_razeCityMap	a3b2:00e9	a3b2:00f7	w2d_getCityAt	8197:047e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_recruitCityArmy	9e6e:0ce5	9e6e:0d0a	w2d_findCityProductionSlot	9cde:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_recruitCityArmy	9e6e:0ce5	9e6e:0d1e	w2d_prepareNewArmy	7661:0518	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_relocateSelectedArmies	6e3f:0724	6e3f:07cc	w2d_clearVacatedArmyTile	7661:01b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_resetLegal	988c:15a8	988c:16b1	w2d_resetCity	988c:16fc	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_resetLegal	988c:15a8	988c:16e2	w2d_resetCity	988c:16fc	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_runFight	8316:0966	8316:09ef	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_runFight	8316:0966	8316:0a14	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_sackProduction	9c2e:0559	9c2e:0573	w2d_countCityProduction	9cde:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_sackProduction	9c2e:0559	9c2e:0608	w2d_cityProductionLevel	9cde:0779	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_scanThisArmyLoc	988c:25e8	988c:2631	w2d_testMovement	988c:0139	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_sendPillageOrder	1748:21ec	1748:2204	w2d_xDice	1b9c:067b	Original DOS far CALL
+warlords2-deluxe	2.2	w2d_sendRazeOrder	1748:231b	1748:2339	w2d_xDice	1b9c:067b	Original DOS far CALL
+warlords2-deluxe	2.2	w2d_sendRazeOrder	1748:231b	1748:234c	w2d_xDice	1b9c:067b	Original DOS far CALL
+warlords2-deluxe	2.2	w2d_sendSackOrder	1748:2282	1748:229a	w2d_xDice	1b9c:067b	Original DOS far CALL
+warlords2-deluxe	2.2	w2d_setLegal	988c:133f	988c:1371	w2d_resetLegal	988c:15a8	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_setMoveMemory	988c:0449	988c:0464	w2d_clearStorePaths	988c:0469	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_setScenarioTurnOrder	9158:2565	9158:25b7	w2d_scenarioDice	1dd4:02bf	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setScenarioTurnOrder	9158:2565	9158:25c8	w2d_scenarioDice	1dd4:02bf	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setShortDist	988c:033f	988c:042e	w2d_lordsDirection	6e3f:10d3	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setStorePath	988c:2173	988c:2211	w2d_lordsDistance	6e3f:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setTerrain	988c:177c	988c:1791	w2d_setMoveMemory	988c:0449	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_setTerrain	988c:177c	988c:1a04	w2d_inPortCity	988c:1ab2	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_setupScenarioCities	90a8:03c5	90a8:04a5	w2d_getCityAt	8197:047e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setupScenarioCities	90a8:03c5	90a8:04d4	w2d_setCityTileOwner	828f:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setupScenarioCities	90a8:03c5	90a8:0504	w2d_setCityTileOwner	828f:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setupScenarioCities	90a8:03c5	90a8:0554	w2d_setCityTileOwner	828f:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setupScenarioCities	90a8:03c5	90a8:0574	w2d_scenarioDice	1dd4:02bf	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setupScenarioCities	90a8:03c5	90a8:0645	w2d_cityProductionLevel	9cde:0779	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setupScenarioSites	8ed0:0000	8ed0:006b	w2d_scenarioDice	1dd4:02bf	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setupScenarioSites	8ed0:0000	8ed0:0128	w2d_scenarioDice	1dd4:02bf	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setupScenarioSites	8ed0:0000	8ed0:019e	w2d_scenarioDice	1dd4:02bf	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setupScenarioSites	8ed0:0000	8ed0:0323	w2d_scenarioDice	1dd4:02bf	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setupScenarioSites	8ed0:0000	8ed0:039d	w2d_lordsDistance	6e3f:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setupScenarioSites	8ed0:0000	8ed0:03c3	w2d_scenarioDice	1dd4:02bf	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setupScenarioSites	8ed0:0000	8ed0:03da	w2d_scenarioDice	1dd4:02bf	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setupScenarioSites	8ed0:0000	8ed0:0488	w2d_scenarioDice	1dd4:02bf	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setupScenarioSites	8ed0:0000	8ed0:0502	w2d_lordsDistance	6e3f:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setupScenarioSites	8ed0:0000	8ed0:0528	w2d_scenarioDice	1dd4:02bf	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setupScenarioSites	8ed0:0000	8ed0:053f	w2d_scenarioDice	1dd4:02bf	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setupScenarioSites	8ed0:0000	8ed0:0565	w2d_scenarioDice	1dd4:02bf	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_testMovement	988c:0139	988c:0166	w2d_lordsDistance	6e3f:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_testMovement	988c:0139	988c:01a8	w2d_setMoveMemory	988c:0449	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_testMovement	988c:0139	988c:01df	w2d_checkStore	988c:1f6f	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_testMovement	988c:0139	988c:01fa	w2d_checkStore	988c:1f6f	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_testMovement	988c:0139	988c:0213	w2d_setShortDist	988c:033f	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_testMovement	988c:0139	988c:022c	w2d_setLegal	988c:133f	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_testMovement	988c:0139	988c:02be	w2d_doScan	988c:048c	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_testMovement	988c:0139	988c:02ef	w2d_generatePath	988c:1b8e	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_testMovement	988c:0139	988c:0308	w2d_andTrackIt	988c:1e32	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_testMovement	988c:0139	988c:0322	w2d_setStorePath	988c:2173	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_testMovement	988c:0139	988c:0332	w2d_resetLegal	988c:15a8	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_victoryLegal	9c2e:0621	9c2e:0635	w2d_findPillageAmount	9c2e:0442	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_victoryLegal	9c2e:0621	9c2e:0654	w2d_findSackAmount	9c2e:03d9	Original DOS relative CALL
 warlords2-deluxe	2.2	w2d_xDataCRC32	1eea:102b	1eea:106a	w2d_xorChecksumWords	1eea:0f39	Original DOS relative CALL
-warlords2-deluxe	2.2	w2d_xDice	1b9c:067b		w2d_rand	1000:293c	Ghidra target pair
-warlords2-deluxe	2.2	w2d_xFadePortionToBlack	2523:04f9		w2d_clearPaletteAttributes	2523:02bd	Ghidra target pair
-warlords2-deluxe	2.2	w2d_xFadePortionToBlack	2523:04f9		w2d_xFadePortionToColor	2523:0515	Ghidra target pair
-warlords2-deluxe	2.2	w2d_xFadeToBlack	2523:0421		w2d_clearPaletteAttributes	2523:02bd	Ghidra target pair
-warlords2-deluxe	2.2	w2d_xFadeToBlack	2523:0421		w2d_xFadePortionToColor	2523:0515	Ghidra target pair
-warlords2-deluxe	2.2	w2d_xFadeToColor	2523:043d		w2d_clearPaletteAttributes	2523:02bd	Ghidra target pair
-warlords2-deluxe	2.2	w2d_xFadeToColor	2523:043d		w2d_xFadePortionToColor	2523:0515	Ghidra target pair
-warlords2-deluxe	2.2	w2d_xFileCRC32	1eea:0f89		w2d_xHandleCRC32	1eea:0fd2	Ghidra target pair
+warlords2-deluxe	2.2	w2d_xDice	1b9c:067b	1b9c:069f	w2d_rand	1000:293c	Original DOS far CALL
+warlords2-deluxe	2.2	w2d_xFadePortionToBlack	2523:04f9	2523:0509	w2d_xFadePortionToColor	2523:0515	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_xFadePortionToBlack	2523:04f9	2523:0510	w2d_clearPaletteAttributes	2523:02bd	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_xFadeToBlack	2523:0421	2523:0431	w2d_xFadePortionToColor	2523:0515	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_xFadeToBlack	2523:0421	2523:0438	w2d_clearPaletteAttributes	2523:02bd	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_xFadeToColor	2523:043d	2523:0451	w2d_xFadePortionToColor	2523:0515	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_xFadeToColor	2523:043d	2523:0458	w2d_clearPaletteAttributes	2523:02bd	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_xFileCRC32	1eea:0f89	1eea:0fb4	w2d_xHandleCRC32	1eea:0fd2	Original DOS relative CALL
 warlords2-deluxe	2.2	w2d_xHandleCRC32	1eea:0fd2	1eea:0ff8	w2d_xorChecksumWords	1eea:0f39	Original DOS relative CALL
-warlords2-deluxe	2.2	w2d_xInitDice	1b9c:0700		w2d_srand	1000:292b	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_andTrackIt	98d4:1e32		w2d_lordsCurmv0	6e87:113e	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_applyCityProduction	9d26:008d		w2d_findCityProductionSlot	9d26:0000	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_canUseLastArmyMove	6e87:0ec3		w2d_getRuinAt	81df:04f1	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_checkStore	98d4:1f6f		w2d_checkThisStore	98d4:1fc0	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_checkThisStore	98d4:1fc0		w2d_onStorePath	98d4:20c8	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_chooseCityProduction	9d26:0037		w2d_applyCityProduction	9d26:008d	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_chooseGarrisonProduction	82d7:067c		w2d_findCityProductionSlot	9d26:0000	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_chooseOccupy	9c76:031f		w2d_openOccupiedProduction	9c76:0353	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_choosePillage	9c76:0384		w2d_sendPillageOrder	1762:21e9	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_chooseRaze	9c76:0241		w2d_sendRazeOrder	1762:2318	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_chooseSack	9c76:02ca		w2d_sendSackOrder	1762:227f	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_cityProductionLevel	9d26:0779		w2d_countCityProduction	9d26:079c	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_clearStorePaths	98d4:0469		w2d_clearStore	98d4:1eb4	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_dispatchArmyRouteSteps	6e87:0679		w2d_lordsCurmv0	6e87:113e	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_doScan	98d4:048c		w2d_trySweep1	98d4:0883	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_doScan	98d4:048c		w2d_trySweep2	98d4:0b30	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_doScan	98d4:048c		w2d_trySweep3	98d4:0de1	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_doScan	98d4:048c		w2d_trySweep4	98d4:1090	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_executeArmyRoute	6e87:0a31		w2d_canUseLastArmyMove	6e87:0ec3	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_executeArmyRoute	6e87:0a31		w2d_collectArmiesAt	76a9:0087	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_executeArmyRoute	6e87:0a31		w2d_dispatchArmyRouteSteps	6e87:0679	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_executeArmyRoute	6e87:0a31		w2d_generateCosting	98d4:23b3	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_executeArmyRoute	6e87:0a31		w2d_getRuinAt	81df:04f1	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_executeArmyRoute	6e87:0a31		w2d_lordsCurmv0	6e87:113e	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_findNearestCityInRegion	73a1:0b6e		w2d_lordsDistance	6e87:104f	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_findPillageAmount	9c76:0442		w2d_countCityProduction	9d26:079c	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_findSackAmount	9c76:03d9		w2d_countCityProduction	9d26:079c	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_finishArmyMoveTile	6e87:0836		w2d_terrainInfo	98d4:259c	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_generateCosting	98d4:23b3		w2d_lordsCurmv0	6e87:113e	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_generateCosting	98d4:23b3		w2d_terrainCost	98d4:24a6	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_generatePath	98d4:1b8e		w2d_lordsDirection	6e87:10d3	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_inPortCity	98d4:1ab2		w2d_lordsCurmv0	6e87:113e	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_lockMapSystem	98d4:2639		w2d_setMoveMemory	98d4:0449	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_msgPillage	9c76:0974		w2d_findPillageAmount	9c76:0442	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_msgPillage	9c76:0974		w2d_pillageProduction	9c76:049e	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_msgRaze	9c76:0a30		w2d_razeCityMap	a3fa:00e9	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_msgSack	9c76:08b8		w2d_findSackAmount	9c76:03d9	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_msgSack	9c76:08b8		w2d_sackProduction	9c76:0559	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_onStorePath	98d4:20c8		w2d_lordsCurmv0	6e87:113e	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_orderSelectedArmy	6e87:1243		w2d_buildArmyRoutePreview	9787:0bd2	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_orderSelectedArmy	6e87:1243		w2d_executeArmyRoute	6e87:0a31	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_orderSelectedArmy	6e87:1243		w2d_setMoveData	98d4:2354	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_orderSelectedArmy	6e87:1243		w2d_syncSelectedArmyGroup	6e87:134d	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_orderSelectedArmy	6e87:1243		w2d_testMovement	98d4:0139	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_pillageProduction	9c76:049e		w2d_cityProductionLevel	9d26:0779	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_pillageProduction	9c76:049e		w2d_countCityProduction	9d26:079c	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_razeCityMap	a3fa:00e9		w2d_getCityAt	81df:047e	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_recruitCityArmy	9eb6:0ce5		w2d_findCityProductionSlot	9d26:0000	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_recruitCityArmy	9eb6:0ce5		w2d_prepareNewArmy	76a9:0518	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_relocateSelectedArmies	6e87:0724		w2d_clearVacatedArmyTile	76a9:01b8	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_resetLegal	98d4:15a8		w2d_resetCity	98d4:16fc	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_runFight	835e:0966		w2d_xDice	1bb7:0676	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_sackProduction	9c76:0559		w2d_cityProductionLevel	9d26:0779	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_sackProduction	9c76:0559		w2d_countCityProduction	9d26:079c	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_scanThisArmyLoc	98d4:25e8		w2d_testMovement	98d4:0139	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_sendPillageOrder	1762:21e9		w2d_xDice	1bb7:0676	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_sendRazeOrder	1762:2318		w2d_xDice	1bb7:0676	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_sendSackOrder	1762:227f		w2d_xDice	1bb7:0676	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_setLegal	98d4:133f		w2d_resetLegal	98d4:15a8	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_setMoveMemory	98d4:0449		w2d_clearStorePaths	98d4:0469	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_setScenarioTurnOrder	91a0:2565		w2d_scenarioDice	1def:02ba	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_setShortDist	98d4:033f		w2d_lordsDirection	6e87:10d3	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_setStorePath	98d4:2173		w2d_lordsDistance	6e87:104f	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_setTerrain	98d4:177c		w2d_inPortCity	98d4:1ab2	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_setTerrain	98d4:177c		w2d_setMoveMemory	98d4:0449	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_setupScenarioCities	90f0:03c5		w2d_cityProductionLevel	9d26:0779	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_setupScenarioCities	90f0:03c5		w2d_getCityAt	81df:047e	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_setupScenarioCities	90f0:03c5		w2d_scenarioDice	1def:02ba	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_setupScenarioCities	90f0:03c5		w2d_setCityTileOwner	82d7:0000	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_setupScenarioSites	8f18:0000		w2d_lordsDistance	6e87:104f	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_setupScenarioSites	8f18:0000		w2d_scenarioDice	1def:02ba	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139		w2d_andTrackIt	98d4:1e32	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139		w2d_checkStore	98d4:1f6f	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139		w2d_doScan	98d4:048c	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139		w2d_generatePath	98d4:1b8e	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139		w2d_lordsDistance	6e87:104f	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139		w2d_resetLegal	98d4:15a8	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139		w2d_setLegal	98d4:133f	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139		w2d_setMoveMemory	98d4:0449	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139		w2d_setShortDist	98d4:033f	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139		w2d_setStorePath	98d4:2173	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_victoryLegal	9c76:0621		w2d_findPillageAmount	9c76:0442	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_victoryLegal	9c76:0621		w2d_findSackAmount	9c76:03d9	Ghidra target pair
+warlords2-deluxe	2.2	w2d_xInitDice	1b9c:0700	1b9c:0717	w2d_srand	1000:292b	Original DOS far CALL
+warlords2-deluxe	2.2.3	w2d_andTrackIt	98d4:1e32	98d4:1ea1	w2d_lordsCurmv0	6e87:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_applyCityProduction	9d26:008d	9d26:009d	w2d_findCityProductionSlot	9d26:0000	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_canUseLastArmyMove	6e87:0ec3	6e87:0f22	w2d_getRuinAt	81df:04f1	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_checkStore	98d4:1f6f	98d4:1f8a	w2d_checkThisStore	98d4:1fc0	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_checkStore	98d4:1f6f	98d4:1fab	w2d_checkThisStore	98d4:1fc0	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_checkThisStore	98d4:1fc0	98d4:205b	w2d_onStorePath	98d4:20c8	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_chooseCityProduction	9d26:0037	9d26:0087	w2d_applyCityProduction	9d26:008d	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_chooseGarrisonProduction	82d7:067c	82d7:07fc	w2d_findCityProductionSlot	9d26:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_chooseOccupy	9c76:031f	9c76:034e	w2d_openOccupiedProduction	9c76:0353	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_choosePillage	9c76:0384	9c76:03cd	w2d_sendPillageOrder	1762:21e9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_chooseRaze	9c76:0241	9c76:02be	w2d_sendRazeOrder	1762:2318	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_chooseSack	9c76:02ca	9c76:0313	w2d_sendSackOrder	1762:227f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_cityProductionLevel	9d26:0779	9d26:0782	w2d_countCityProduction	9d26:079c	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_clearStorePaths	98d4:0469	98d4:047e	w2d_clearStore	98d4:1eb4	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_dispatchArmyRouteSteps	6e87:0679	6e87:06f1	w2d_lordsCurmv0	6e87:113e	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_doScan	98d4:048c	98d4:0801	w2d_trySweep1	98d4:0883	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_doScan	98d4:048c	98d4:0816	w2d_trySweep2	98d4:0b30	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_doScan	98d4:048c	98d4:082b	w2d_trySweep3	98d4:0de1	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_doScan	98d4:048c	98d4:0832	w2d_trySweep4	98d4:1090	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_executeArmyRoute	6e87:0a31	6e87:0a9b	w2d_generateCosting	98d4:23b3	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_executeArmyRoute	6e87:0a31	6e87:0ae0	w2d_lordsCurmv0	6e87:113e	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_executeArmyRoute	6e87:0a31	6e87:0bce	w2d_getRuinAt	81df:04f1	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_executeArmyRoute	6e87:0a31	6e87:0d08	w2d_collectArmiesAt	76a9:0087	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_executeArmyRoute	6e87:0a31	6e87:0d7e	w2d_dispatchArmyRouteSteps	6e87:0679	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_executeArmyRoute	6e87:0a31	6e87:0e82	w2d_canUseLastArmyMove	6e87:0ec3	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_findNearestCityInRegion	73a1:0b6e	73a1:0c0c	w2d_lordsDistance	6e87:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_findPillageAmount	9c76:0442	9c76:044e	w2d_countCityProduction	9d26:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_findSackAmount	9c76:03d9	9c76:03e6	w2d_countCityProduction	9d26:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_finishArmyMoveTile	6e87:0836	6e87:086c	w2d_terrainInfo	98d4:259c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_generateCosting	98d4:23b3	98d4:243a	w2d_lordsCurmv0	6e87:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_generateCosting	98d4:23b3	98d4:245e	w2d_terrainCost	98d4:24a6	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_generatePath	98d4:1b8e	98d4:1c66	w2d_lordsDirection	6e87:10d3	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_inPortCity	98d4:1ab2	98d4:1b36	w2d_lordsCurmv0	6e87:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_lockMapSystem	98d4:2639	98d4:2644	w2d_setMoveMemory	98d4:0449	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_msgPillage	9c76:0974	9c76:0984	w2d_findPillageAmount	9c76:0442	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_msgPillage	9c76:0974	9c76:09cf	w2d_pillageProduction	9c76:049e	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_msgRaze	9c76:0a30	9c76:0a59	w2d_razeCityMap	a3fa:00e9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_msgSack	9c76:08b8	9c76:08c8	w2d_findSackAmount	9c76:03d9	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_msgSack	9c76:08b8	9c76:08d1	w2d_sackProduction	9c76:0559	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_onStorePath	98d4:20c8	98d4:2158	w2d_lordsCurmv0	6e87:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_orderSelectedArmy	6e87:1243	6e87:1271	w2d_setMoveData	98d4:2354	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_orderSelectedArmy	6e87:1243	6e87:127f	w2d_testMovement	98d4:0139	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_orderSelectedArmy	6e87:1243	6e87:12fb	w2d_buildArmyRoutePreview	9787:0bd2	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_orderSelectedArmy	6e87:1243	6e87:1318	w2d_executeArmyRoute	6e87:0a31	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_orderSelectedArmy	6e87:1243	6e87:1329	w2d_syncSelectedArmyGroup	6e87:134d	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_pillageProduction	9c76:049e	9c76:04b2	w2d_countCityProduction	9d26:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_pillageProduction	9c76:049e	9c76:0540	w2d_cityProductionLevel	9d26:0779	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_razeCityMap	a3fa:00e9	a3fa:00f7	w2d_getCityAt	81df:047e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_recruitCityArmy	9eb6:0ce5	9eb6:0d0a	w2d_findCityProductionSlot	9d26:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_recruitCityArmy	9eb6:0ce5	9eb6:0d1e	w2d_prepareNewArmy	76a9:0518	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_relocateSelectedArmies	6e87:0724	6e87:07cc	w2d_clearVacatedArmyTile	76a9:01b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_resetLegal	98d4:15a8	98d4:16b1	w2d_resetCity	98d4:16fc	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_resetLegal	98d4:15a8	98d4:16e2	w2d_resetCity	98d4:16fc	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_runFight	835e:0966	835e:09ef	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_runFight	835e:0966	835e:0a14	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_sackProduction	9c76:0559	9c76:0573	w2d_countCityProduction	9d26:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_sackProduction	9c76:0559	9c76:0608	w2d_cityProductionLevel	9d26:0779	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_scanThisArmyLoc	98d4:25e8	98d4:2631	w2d_testMovement	98d4:0139	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_sendPillageOrder	1762:21e9	1762:2201	w2d_xDice	1bb7:0676	Original DOS far CALL
+warlords2-deluxe	2.2.3	w2d_sendRazeOrder	1762:2318	1762:2336	w2d_xDice	1bb7:0676	Original DOS far CALL
+warlords2-deluxe	2.2.3	w2d_sendRazeOrder	1762:2318	1762:2349	w2d_xDice	1bb7:0676	Original DOS far CALL
+warlords2-deluxe	2.2.3	w2d_sendSackOrder	1762:227f	1762:2297	w2d_xDice	1bb7:0676	Original DOS far CALL
+warlords2-deluxe	2.2.3	w2d_setLegal	98d4:133f	98d4:1371	w2d_resetLegal	98d4:15a8	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_setMoveMemory	98d4:0449	98d4:0464	w2d_clearStorePaths	98d4:0469	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_setScenarioTurnOrder	91a0:2565	91a0:25b7	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setScenarioTurnOrder	91a0:2565	91a0:25c8	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setShortDist	98d4:033f	98d4:042e	w2d_lordsDirection	6e87:10d3	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setStorePath	98d4:2173	98d4:2211	w2d_lordsDistance	6e87:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setTerrain	98d4:177c	98d4:1791	w2d_setMoveMemory	98d4:0449	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_setTerrain	98d4:177c	98d4:1a04	w2d_inPortCity	98d4:1ab2	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_setupScenarioCities	90f0:03c5	90f0:04a5	w2d_getCityAt	81df:047e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setupScenarioCities	90f0:03c5	90f0:04d4	w2d_setCityTileOwner	82d7:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setupScenarioCities	90f0:03c5	90f0:0504	w2d_setCityTileOwner	82d7:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setupScenarioCities	90f0:03c5	90f0:0554	w2d_setCityTileOwner	82d7:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setupScenarioCities	90f0:03c5	90f0:0574	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setupScenarioCities	90f0:03c5	90f0:0645	w2d_cityProductionLevel	9d26:0779	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setupScenarioSites	8f18:0000	8f18:006b	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setupScenarioSites	8f18:0000	8f18:0128	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setupScenarioSites	8f18:0000	8f18:019e	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setupScenarioSites	8f18:0000	8f18:0323	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setupScenarioSites	8f18:0000	8f18:039d	w2d_lordsDistance	6e87:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setupScenarioSites	8f18:0000	8f18:03c3	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setupScenarioSites	8f18:0000	8f18:03da	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setupScenarioSites	8f18:0000	8f18:0488	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setupScenarioSites	8f18:0000	8f18:0502	w2d_lordsDistance	6e87:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setupScenarioSites	8f18:0000	8f18:0528	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setupScenarioSites	8f18:0000	8f18:053f	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setupScenarioSites	8f18:0000	8f18:0565	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139	98d4:0166	w2d_lordsDistance	6e87:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139	98d4:01a8	w2d_setMoveMemory	98d4:0449	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139	98d4:01df	w2d_checkStore	98d4:1f6f	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139	98d4:01fa	w2d_checkStore	98d4:1f6f	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139	98d4:0213	w2d_setShortDist	98d4:033f	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139	98d4:022c	w2d_setLegal	98d4:133f	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139	98d4:02be	w2d_doScan	98d4:048c	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139	98d4:02ef	w2d_generatePath	98d4:1b8e	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139	98d4:0308	w2d_andTrackIt	98d4:1e32	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139	98d4:0322	w2d_setStorePath	98d4:2173	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139	98d4:0332	w2d_resetLegal	98d4:15a8	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_victoryLegal	9c76:0621	9c76:0635	w2d_findPillageAmount	9c76:0442	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_victoryLegal	9c76:0621	9c76:0654	w2d_findSackAmount	9c76:03d9	Original DOS relative CALL
 warlords2-deluxe	2.2.3	w2d_xDataCRC32	1f05:1026	1f05:1065	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
-warlords2-deluxe	2.2.3	w2d_xDice	1bb7:0676		w2d_rand	1000:293c	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_xFadePortionToBlack	253f:04f8		w2d_clearPaletteAttributes	253f:02bc	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_xFadePortionToBlack	253f:04f8		w2d_xFadePortionToColor	253f:0514	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_xFadeToBlack	253f:0420		w2d_clearPaletteAttributes	253f:02bc	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_xFadeToBlack	253f:0420		w2d_xFadePortionToColor	253f:0514	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_xFadeToColor	253f:043c		w2d_clearPaletteAttributes	253f:02bc	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_xFadeToColor	253f:043c		w2d_xFadePortionToColor	253f:0514	Ghidra target pair
-warlords2-deluxe	2.2.3	w2d_xFileCRC32	1f05:0f84		w2d_xHandleCRC32	1f05:0fcd	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_xDice	1bb7:0676	1bb7:069a	w2d_rand	1000:293c	Original DOS far CALL
+warlords2-deluxe	2.2.3	w2d_xFadePortionToBlack	253f:04f8	253f:0508	w2d_xFadePortionToColor	253f:0514	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_xFadePortionToBlack	253f:04f8	253f:050f	w2d_clearPaletteAttributes	253f:02bc	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_xFadeToBlack	253f:0420	253f:0430	w2d_xFadePortionToColor	253f:0514	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_xFadeToBlack	253f:0420	253f:0437	w2d_clearPaletteAttributes	253f:02bc	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_xFadeToColor	253f:043c	253f:0450	w2d_xFadePortionToColor	253f:0514	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_xFadeToColor	253f:043c	253f:0457	w2d_clearPaletteAttributes	253f:02bc	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_xFileCRC32	1f05:0f84	1f05:0faf	w2d_xHandleCRC32	1f05:0fcd	Original DOS relative CALL
 warlords2-deluxe	2.2.3	w2d_xHandleCRC32	1f05:0fcd	1f05:0ff3	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
-warlords2-deluxe	2.2.3	w2d_xInitDice	1bb7:06fb		w2d_srand	1000:292b	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_andTrackIt	98d6:1e32		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_applyCityProduction	9d28:008d		w2d_findCityProductionSlot	9d28:0000	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_canUseLastArmyMove	6e89:0ec3		w2d_getRuinAt	81e1:04f1	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_checkStore	98d6:1f6f		w2d_checkThisStore	98d6:1fc0	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_checkThisStore	98d6:1fc0		w2d_onStorePath	98d6:20c8	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_chooseCityProduction	9d28:0037		w2d_applyCityProduction	9d28:008d	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_chooseGarrisonProduction	82d9:067c		w2d_findCityProductionSlot	9d28:0000	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_chooseOccupy	9c78:031f		w2d_openOccupiedProduction	9c78:0353	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_choosePillage	9c78:0384		w2d_sendPillageOrder	1762:21e9	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_chooseRaze	9c78:0241		w2d_sendRazeOrder	1762:2318	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_chooseSack	9c78:02ca		w2d_sendSackOrder	1762:227f	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_cityProductionLevel	9d28:0779		w2d_countCityProduction	9d28:079c	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_clearStorePaths	98d6:0469		w2d_clearStore	98d6:1eb4	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_dispatchArmyRouteSteps	6e89:0679		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_doScan	98d6:048c		w2d_trySweep1	98d6:0883	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_doScan	98d6:048c		w2d_trySweep2	98d6:0b30	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_doScan	98d6:048c		w2d_trySweep3	98d6:0de1	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_doScan	98d6:048c		w2d_trySweep4	98d6:1090	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_executeArmyRoute	6e89:0a31		w2d_canUseLastArmyMove	6e89:0ec3	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_executeArmyRoute	6e89:0a31		w2d_collectArmiesAt	76ab:0087	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_executeArmyRoute	6e89:0a31		w2d_dispatchArmyRouteSteps	6e89:0679	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_executeArmyRoute	6e89:0a31		w2d_generateCosting	98d6:23b3	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_executeArmyRoute	6e89:0a31		w2d_getRuinAt	81e1:04f1	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_executeArmyRoute	6e89:0a31		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_findNearestCityInRegion	73a3:0b6e		w2d_lordsDistance	6e89:104f	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_findPillageAmount	9c78:0442		w2d_countCityProduction	9d28:079c	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_findSackAmount	9c78:03d9		w2d_countCityProduction	9d28:079c	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_finishArmyMoveTile	6e89:0836		w2d_terrainInfo	98d6:259c	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_generateCosting	98d6:23b3		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_generateCosting	98d6:23b3		w2d_terrainCost	98d6:24a6	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_generatePath	98d6:1b8e		w2d_lordsDirection	6e89:10d3	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_inPortCity	98d6:1ab2		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_lockMapSystem	98d6:2639		w2d_setMoveMemory	98d6:0449	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_msgPillage	9c78:0974		w2d_findPillageAmount	9c78:0442	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_msgPillage	9c78:0974		w2d_pillageProduction	9c78:049e	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_msgRaze	9c78:0a30		w2d_razeCityMap	a3fc:00e9	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_msgSack	9c78:08b8		w2d_findSackAmount	9c78:03d9	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_msgSack	9c78:08b8		w2d_sackProduction	9c78:0559	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_onStorePath	98d6:20c8		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_orderSelectedArmy	6e89:1243		w2d_buildArmyRoutePreview	9789:0bd2	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_orderSelectedArmy	6e89:1243		w2d_executeArmyRoute	6e89:0a31	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_orderSelectedArmy	6e89:1243		w2d_setMoveData	98d6:2354	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_orderSelectedArmy	6e89:1243		w2d_syncSelectedArmyGroup	6e89:134d	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_orderSelectedArmy	6e89:1243		w2d_testMovement	98d6:0139	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_pillageProduction	9c78:049e		w2d_cityProductionLevel	9d28:0779	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_pillageProduction	9c78:049e		w2d_countCityProduction	9d28:079c	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_razeCityMap	a3fc:00e9		w2d_getCityAt	81e1:047e	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_recruitCityArmy	9eb8:0ce5		w2d_findCityProductionSlot	9d28:0000	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_recruitCityArmy	9eb8:0ce5		w2d_prepareNewArmy	76ab:0518	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_relocateSelectedArmies	6e89:0724		w2d_clearVacatedArmyTile	76ab:01b8	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_resetLegal	98d6:15a8		w2d_resetCity	98d6:16fc	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_runFight	8360:0966		w2d_xDice	1bb7:0676	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_sackProduction	9c78:0559		w2d_cityProductionLevel	9d28:0779	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_sackProduction	9c78:0559		w2d_countCityProduction	9d28:079c	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_scanThisArmyLoc	98d6:25e8		w2d_testMovement	98d6:0139	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_sendPillageOrder	1762:21e9		w2d_xDice	1bb7:0676	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_sendRazeOrder	1762:2318		w2d_xDice	1bb7:0676	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_sendSackOrder	1762:227f		w2d_xDice	1bb7:0676	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_setLegal	98d6:133f		w2d_resetLegal	98d6:15a8	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_setMoveMemory	98d6:0449		w2d_clearStorePaths	98d6:0469	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_setScenarioTurnOrder	91a2:2565		w2d_scenarioDice	1def:02ba	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_setShortDist	98d6:033f		w2d_lordsDirection	6e89:10d3	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_setStorePath	98d6:2173		w2d_lordsDistance	6e89:104f	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_setTerrain	98d6:177c		w2d_inPortCity	98d6:1ab2	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_setTerrain	98d6:177c		w2d_setMoveMemory	98d6:0449	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_setupScenarioCities	90f2:03c5		w2d_cityProductionLevel	9d28:0779	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_setupScenarioCities	90f2:03c5		w2d_getCityAt	81e1:047e	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_setupScenarioCities	90f2:03c5		w2d_scenarioDice	1def:02ba	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_setupScenarioCities	90f2:03c5		w2d_setCityTileOwner	82d9:0000	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_setupScenarioSites	8f1a:0000		w2d_lordsDistance	6e89:104f	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_setupScenarioSites	8f1a:0000		w2d_scenarioDice	1def:02ba	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139		w2d_andTrackIt	98d6:1e32	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139		w2d_checkStore	98d6:1f6f	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139		w2d_doScan	98d6:048c	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139		w2d_generatePath	98d6:1b8e	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139		w2d_lordsDistance	6e89:104f	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139		w2d_resetLegal	98d6:15a8	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139		w2d_setLegal	98d6:133f	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139		w2d_setMoveMemory	98d6:0449	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139		w2d_setShortDist	98d6:033f	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139		w2d_setStorePath	98d6:2173	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_victoryLegal	9c78:0621		w2d_findPillageAmount	9c78:0442	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_victoryLegal	9c78:0621		w2d_findSackAmount	9c78:03d9	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_xInitDice	1bb7:06fb	1bb7:0712	w2d_srand	1000:292b	Original DOS far CALL
+warlords2-deluxe	2.2.4	w2d_andTrackIt	98d6:1e32	98d6:1ea1	w2d_lordsCurmv0	6e89:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_applyCityProduction	9d28:008d	9d28:009d	w2d_findCityProductionSlot	9d28:0000	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_canUseLastArmyMove	6e89:0ec3	6e89:0f22	w2d_getRuinAt	81e1:04f1	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_checkStore	98d6:1f6f	98d6:1f8a	w2d_checkThisStore	98d6:1fc0	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_checkStore	98d6:1f6f	98d6:1fab	w2d_checkThisStore	98d6:1fc0	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_checkThisStore	98d6:1fc0	98d6:205b	w2d_onStorePath	98d6:20c8	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_chooseCityProduction	9d28:0037	9d28:0087	w2d_applyCityProduction	9d28:008d	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_chooseGarrisonProduction	82d9:067c	82d9:07fc	w2d_findCityProductionSlot	9d28:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_chooseOccupy	9c78:031f	9c78:034e	w2d_openOccupiedProduction	9c78:0353	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_choosePillage	9c78:0384	9c78:03cd	w2d_sendPillageOrder	1762:21e9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_chooseRaze	9c78:0241	9c78:02be	w2d_sendRazeOrder	1762:2318	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_chooseSack	9c78:02ca	9c78:0313	w2d_sendSackOrder	1762:227f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_cityProductionLevel	9d28:0779	9d28:0782	w2d_countCityProduction	9d28:079c	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_clearStorePaths	98d6:0469	98d6:047e	w2d_clearStore	98d6:1eb4	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_dispatchArmyRouteSteps	6e89:0679	6e89:06f1	w2d_lordsCurmv0	6e89:113e	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_doScan	98d6:048c	98d6:0801	w2d_trySweep1	98d6:0883	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_doScan	98d6:048c	98d6:0816	w2d_trySweep2	98d6:0b30	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_doScan	98d6:048c	98d6:082b	w2d_trySweep3	98d6:0de1	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_doScan	98d6:048c	98d6:0832	w2d_trySweep4	98d6:1090	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_executeArmyRoute	6e89:0a31	6e89:0a9b	w2d_generateCosting	98d6:23b3	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_executeArmyRoute	6e89:0a31	6e89:0ae0	w2d_lordsCurmv0	6e89:113e	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_executeArmyRoute	6e89:0a31	6e89:0bce	w2d_getRuinAt	81e1:04f1	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_executeArmyRoute	6e89:0a31	6e89:0d08	w2d_collectArmiesAt	76ab:0087	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_executeArmyRoute	6e89:0a31	6e89:0d7e	w2d_dispatchArmyRouteSteps	6e89:0679	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_executeArmyRoute	6e89:0a31	6e89:0e82	w2d_canUseLastArmyMove	6e89:0ec3	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_findNearestCityInRegion	73a3:0b6e	73a3:0c0c	w2d_lordsDistance	6e89:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_findPillageAmount	9c78:0442	9c78:044e	w2d_countCityProduction	9d28:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_findSackAmount	9c78:03d9	9c78:03e6	w2d_countCityProduction	9d28:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_finishArmyMoveTile	6e89:0836	6e89:086c	w2d_terrainInfo	98d6:259c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_generateCosting	98d6:23b3	98d6:243a	w2d_lordsCurmv0	6e89:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_generateCosting	98d6:23b3	98d6:245e	w2d_terrainCost	98d6:24a6	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_generatePath	98d6:1b8e	98d6:1c66	w2d_lordsDirection	6e89:10d3	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_inPortCity	98d6:1ab2	98d6:1b36	w2d_lordsCurmv0	6e89:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_lockMapSystem	98d6:2639	98d6:2644	w2d_setMoveMemory	98d6:0449	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_msgPillage	9c78:0974	9c78:0984	w2d_findPillageAmount	9c78:0442	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_msgPillage	9c78:0974	9c78:09cf	w2d_pillageProduction	9c78:049e	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_msgRaze	9c78:0a30	9c78:0a59	w2d_razeCityMap	a3fc:00e9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_msgSack	9c78:08b8	9c78:08c8	w2d_findSackAmount	9c78:03d9	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_msgSack	9c78:08b8	9c78:08d1	w2d_sackProduction	9c78:0559	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_onStorePath	98d6:20c8	98d6:2158	w2d_lordsCurmv0	6e89:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_orderSelectedArmy	6e89:1243	6e89:1271	w2d_setMoveData	98d6:2354	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_orderSelectedArmy	6e89:1243	6e89:127f	w2d_testMovement	98d6:0139	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_orderSelectedArmy	6e89:1243	6e89:12fb	w2d_buildArmyRoutePreview	9789:0bd2	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_orderSelectedArmy	6e89:1243	6e89:1318	w2d_executeArmyRoute	6e89:0a31	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_orderSelectedArmy	6e89:1243	6e89:1329	w2d_syncSelectedArmyGroup	6e89:134d	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_pillageProduction	9c78:049e	9c78:04b2	w2d_countCityProduction	9d28:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_pillageProduction	9c78:049e	9c78:0540	w2d_cityProductionLevel	9d28:0779	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_razeCityMap	a3fc:00e9	a3fc:00f7	w2d_getCityAt	81e1:047e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_recruitCityArmy	9eb8:0ce5	9eb8:0d0a	w2d_findCityProductionSlot	9d28:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_recruitCityArmy	9eb8:0ce5	9eb8:0d1e	w2d_prepareNewArmy	76ab:0518	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_relocateSelectedArmies	6e89:0724	6e89:07cc	w2d_clearVacatedArmyTile	76ab:01b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_resetLegal	98d6:15a8	98d6:16b1	w2d_resetCity	98d6:16fc	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_resetLegal	98d6:15a8	98d6:16e2	w2d_resetCity	98d6:16fc	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_runFight	8360:0966	8360:09ef	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_runFight	8360:0966	8360:0a14	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_sackProduction	9c78:0559	9c78:0573	w2d_countCityProduction	9d28:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_sackProduction	9c78:0559	9c78:0608	w2d_cityProductionLevel	9d28:0779	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_scanThisArmyLoc	98d6:25e8	98d6:2631	w2d_testMovement	98d6:0139	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_sendPillageOrder	1762:21e9	1762:2201	w2d_xDice	1bb7:0676	Original DOS far CALL
+warlords2-deluxe	2.2.4	w2d_sendRazeOrder	1762:2318	1762:2336	w2d_xDice	1bb7:0676	Original DOS far CALL
+warlords2-deluxe	2.2.4	w2d_sendRazeOrder	1762:2318	1762:2349	w2d_xDice	1bb7:0676	Original DOS far CALL
+warlords2-deluxe	2.2.4	w2d_sendSackOrder	1762:227f	1762:2297	w2d_xDice	1bb7:0676	Original DOS far CALL
+warlords2-deluxe	2.2.4	w2d_setLegal	98d6:133f	98d6:1371	w2d_resetLegal	98d6:15a8	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_setMoveMemory	98d6:0449	98d6:0464	w2d_clearStorePaths	98d6:0469	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_setScenarioTurnOrder	91a2:2565	91a2:25b7	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setScenarioTurnOrder	91a2:2565	91a2:25c8	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setShortDist	98d6:033f	98d6:042e	w2d_lordsDirection	6e89:10d3	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setStorePath	98d6:2173	98d6:2211	w2d_lordsDistance	6e89:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setTerrain	98d6:177c	98d6:1791	w2d_setMoveMemory	98d6:0449	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_setTerrain	98d6:177c	98d6:1a04	w2d_inPortCity	98d6:1ab2	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_setupScenarioCities	90f2:03c5	90f2:04a5	w2d_getCityAt	81e1:047e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setupScenarioCities	90f2:03c5	90f2:04d4	w2d_setCityTileOwner	82d9:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setupScenarioCities	90f2:03c5	90f2:0504	w2d_setCityTileOwner	82d9:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setupScenarioCities	90f2:03c5	90f2:0554	w2d_setCityTileOwner	82d9:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setupScenarioCities	90f2:03c5	90f2:0574	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setupScenarioCities	90f2:03c5	90f2:0645	w2d_cityProductionLevel	9d28:0779	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setupScenarioSites	8f1a:0000	8f1a:006b	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setupScenarioSites	8f1a:0000	8f1a:0128	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setupScenarioSites	8f1a:0000	8f1a:019e	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setupScenarioSites	8f1a:0000	8f1a:0323	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setupScenarioSites	8f1a:0000	8f1a:039d	w2d_lordsDistance	6e89:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setupScenarioSites	8f1a:0000	8f1a:03c3	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setupScenarioSites	8f1a:0000	8f1a:03da	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setupScenarioSites	8f1a:0000	8f1a:0488	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setupScenarioSites	8f1a:0000	8f1a:0502	w2d_lordsDistance	6e89:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setupScenarioSites	8f1a:0000	8f1a:0528	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setupScenarioSites	8f1a:0000	8f1a:053f	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setupScenarioSites	8f1a:0000	8f1a:0565	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139	98d6:0166	w2d_lordsDistance	6e89:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139	98d6:01a8	w2d_setMoveMemory	98d6:0449	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139	98d6:01df	w2d_checkStore	98d6:1f6f	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139	98d6:01fa	w2d_checkStore	98d6:1f6f	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139	98d6:0213	w2d_setShortDist	98d6:033f	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139	98d6:022c	w2d_setLegal	98d6:133f	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139	98d6:02be	w2d_doScan	98d6:048c	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139	98d6:02ef	w2d_generatePath	98d6:1b8e	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139	98d6:0308	w2d_andTrackIt	98d6:1e32	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139	98d6:0322	w2d_setStorePath	98d6:2173	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139	98d6:0332	w2d_resetLegal	98d6:15a8	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_victoryLegal	9c78:0621	9c78:0635	w2d_findPillageAmount	9c78:0442	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_victoryLegal	9c78:0621	9c78:0654	w2d_findSackAmount	9c78:03d9	Original DOS relative CALL
 warlords2-deluxe	2.2.4	w2d_xDataCRC32	1f05:1026	1f05:1065	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
-warlords2-deluxe	2.2.4	w2d_xDice	1bb7:0676		w2d_rand	1000:293c	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_xFadePortionToBlack	253f:04f8		w2d_clearPaletteAttributes	253f:02bc	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_xFadePortionToBlack	253f:04f8		w2d_xFadePortionToColor	253f:0514	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_xFadeToBlack	253f:0420		w2d_clearPaletteAttributes	253f:02bc	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_xFadeToBlack	253f:0420		w2d_xFadePortionToColor	253f:0514	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_xFadeToColor	253f:043c		w2d_clearPaletteAttributes	253f:02bc	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_xFadeToColor	253f:043c		w2d_xFadePortionToColor	253f:0514	Ghidra target pair
-warlords2-deluxe	2.2.4	w2d_xFileCRC32	1f05:0f84		w2d_xHandleCRC32	1f05:0fcd	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_xDice	1bb7:0676	1bb7:069a	w2d_rand	1000:293c	Original DOS far CALL
+warlords2-deluxe	2.2.4	w2d_xFadePortionToBlack	253f:04f8	253f:0508	w2d_xFadePortionToColor	253f:0514	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_xFadePortionToBlack	253f:04f8	253f:050f	w2d_clearPaletteAttributes	253f:02bc	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_xFadeToBlack	253f:0420	253f:0430	w2d_xFadePortionToColor	253f:0514	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_xFadeToBlack	253f:0420	253f:0437	w2d_clearPaletteAttributes	253f:02bc	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_xFadeToColor	253f:043c	253f:0450	w2d_xFadePortionToColor	253f:0514	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_xFadeToColor	253f:043c	253f:0457	w2d_clearPaletteAttributes	253f:02bc	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_xFileCRC32	1f05:0f84	1f05:0faf	w2d_xHandleCRC32	1f05:0fcd	Original DOS relative CALL
 warlords2-deluxe	2.2.4	w2d_xHandleCRC32	1f05:0fcd	1f05:0ff3	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
-warlords2-deluxe	2.2.4	w2d_xInitDice	1bb7:06fb		w2d_srand	1000:292b	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_andTrackIt	98d6:1e32		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_applyCityProduction	9d28:008d		w2d_findCityProductionSlot	9d28:0000	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_canUseLastArmyMove	6e89:0ec3		w2d_getRuinAt	81e1:04f1	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_checkStore	98d6:1f6f		w2d_checkThisStore	98d6:1fc0	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_checkThisStore	98d6:1fc0		w2d_onStorePath	98d6:20c8	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_chooseCityProduction	9d28:0037		w2d_applyCityProduction	9d28:008d	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_chooseGarrisonProduction	82d9:067c		w2d_findCityProductionSlot	9d28:0000	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_chooseOccupy	9c78:031f		w2d_openOccupiedProduction	9c78:0353	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_choosePillage	9c78:0384		w2d_sendPillageOrder	1762:21e9	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_chooseRaze	9c78:0241		w2d_sendRazeOrder	1762:2318	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_chooseSack	9c78:02ca		w2d_sendSackOrder	1762:227f	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_cityProductionLevel	9d28:0779		w2d_countCityProduction	9d28:079c	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_clearStorePaths	98d6:0469		w2d_clearStore	98d6:1eb4	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_dispatchArmyRouteSteps	6e89:0679		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_doScan	98d6:048c		w2d_trySweep1	98d6:0883	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_doScan	98d6:048c		w2d_trySweep2	98d6:0b30	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_doScan	98d6:048c		w2d_trySweep3	98d6:0de1	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_doScan	98d6:048c		w2d_trySweep4	98d6:1090	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_executeArmyRoute	6e89:0a31		w2d_canUseLastArmyMove	6e89:0ec3	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_executeArmyRoute	6e89:0a31		w2d_collectArmiesAt	76ab:0087	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_executeArmyRoute	6e89:0a31		w2d_dispatchArmyRouteSteps	6e89:0679	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_executeArmyRoute	6e89:0a31		w2d_generateCosting	98d6:23b3	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_executeArmyRoute	6e89:0a31		w2d_getRuinAt	81e1:04f1	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_executeArmyRoute	6e89:0a31		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_findNearestCityInRegion	73a3:0b6e		w2d_lordsDistance	6e89:104f	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_findPillageAmount	9c78:0442		w2d_countCityProduction	9d28:079c	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_findSackAmount	9c78:03d9		w2d_countCityProduction	9d28:079c	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_finishArmyMoveTile	6e89:0836		w2d_terrainInfo	98d6:259c	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_generateCosting	98d6:23b3		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_generateCosting	98d6:23b3		w2d_terrainCost	98d6:24a6	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_generatePath	98d6:1b8e		w2d_lordsDirection	6e89:10d3	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_inPortCity	98d6:1ab2		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_lockMapSystem	98d6:2639		w2d_setMoveMemory	98d6:0449	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_msgPillage	9c78:0974		w2d_findPillageAmount	9c78:0442	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_msgPillage	9c78:0974		w2d_pillageProduction	9c78:049e	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_msgRaze	9c78:0a30		w2d_razeCityMap	a3fc:00e9	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_msgSack	9c78:08b8		w2d_findSackAmount	9c78:03d9	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_msgSack	9c78:08b8		w2d_sackProduction	9c78:0559	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_onStorePath	98d6:20c8		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_orderSelectedArmy	6e89:1243		w2d_buildArmyRoutePreview	9789:0bd2	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_orderSelectedArmy	6e89:1243		w2d_executeArmyRoute	6e89:0a31	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_orderSelectedArmy	6e89:1243		w2d_setMoveData	98d6:2354	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_orderSelectedArmy	6e89:1243		w2d_syncSelectedArmyGroup	6e89:134d	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_orderSelectedArmy	6e89:1243		w2d_testMovement	98d6:0139	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_pillageProduction	9c78:049e		w2d_cityProductionLevel	9d28:0779	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_pillageProduction	9c78:049e		w2d_countCityProduction	9d28:079c	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_razeCityMap	a3fc:00e9		w2d_getCityAt	81e1:047e	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_recruitCityArmy	9eb8:0ce5		w2d_findCityProductionSlot	9d28:0000	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_recruitCityArmy	9eb8:0ce5		w2d_prepareNewArmy	76ab:0518	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_relocateSelectedArmies	6e89:0724		w2d_clearVacatedArmyTile	76ab:01b8	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_resetLegal	98d6:15a8		w2d_resetCity	98d6:16fc	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_runFight	8360:0966		w2d_xDice	1bb7:0676	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_sackProduction	9c78:0559		w2d_cityProductionLevel	9d28:0779	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_sackProduction	9c78:0559		w2d_countCityProduction	9d28:079c	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_scanThisArmyLoc	98d6:25e8		w2d_testMovement	98d6:0139	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_sendPillageOrder	1762:21e9		w2d_xDice	1bb7:0676	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_sendRazeOrder	1762:2318		w2d_xDice	1bb7:0676	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_sendSackOrder	1762:227f		w2d_xDice	1bb7:0676	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_setLegal	98d6:133f		w2d_resetLegal	98d6:15a8	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_setMoveMemory	98d6:0449		w2d_clearStorePaths	98d6:0469	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_setScenarioTurnOrder	91a2:2565		w2d_scenarioDice	1def:02ba	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_setShortDist	98d6:033f		w2d_lordsDirection	6e89:10d3	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_setStorePath	98d6:2173		w2d_lordsDistance	6e89:104f	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_setTerrain	98d6:177c		w2d_inPortCity	98d6:1ab2	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_setTerrain	98d6:177c		w2d_setMoveMemory	98d6:0449	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioCities	90f2:03c5		w2d_cityProductionLevel	9d28:0779	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioCities	90f2:03c5		w2d_getCityAt	81e1:047e	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioCities	90f2:03c5		w2d_scenarioDice	1def:02ba	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioCities	90f2:03c5		w2d_setCityTileOwner	82d9:0000	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioSites	8f1a:0000		w2d_lordsDistance	6e89:104f	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioSites	8f1a:0000		w2d_scenarioDice	1def:02ba	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139		w2d_andTrackIt	98d6:1e32	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139		w2d_checkStore	98d6:1f6f	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139		w2d_doScan	98d6:048c	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139		w2d_generatePath	98d6:1b8e	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139		w2d_lordsDistance	6e89:104f	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139		w2d_resetLegal	98d6:15a8	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139		w2d_setLegal	98d6:133f	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139		w2d_setMoveMemory	98d6:0449	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139		w2d_setShortDist	98d6:033f	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139		w2d_setStorePath	98d6:2173	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_victoryLegal	9c78:0621		w2d_findPillageAmount	9c78:0442	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_victoryLegal	9c78:0621		w2d_findSackAmount	9c78:03d9	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_xInitDice	1bb7:06fb	1bb7:0712	w2d_srand	1000:292b	Original DOS far CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_andTrackIt	98d6:1e32	98d6:1ea1	w2d_lordsCurmv0	6e89:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_applyCityProduction	9d28:008d	9d28:009d	w2d_findCityProductionSlot	9d28:0000	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_canUseLastArmyMove	6e89:0ec3	6e89:0f22	w2d_getRuinAt	81e1:04f1	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_checkStore	98d6:1f6f	98d6:1f8a	w2d_checkThisStore	98d6:1fc0	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_checkStore	98d6:1f6f	98d6:1fab	w2d_checkThisStore	98d6:1fc0	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_checkThisStore	98d6:1fc0	98d6:205b	w2d_onStorePath	98d6:20c8	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_chooseCityProduction	9d28:0037	9d28:0087	w2d_applyCityProduction	9d28:008d	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_chooseGarrisonProduction	82d9:067c	82d9:07fc	w2d_findCityProductionSlot	9d28:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_chooseOccupy	9c78:031f	9c78:034e	w2d_openOccupiedProduction	9c78:0353	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_choosePillage	9c78:0384	9c78:03cd	w2d_sendPillageOrder	1762:21e9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_chooseRaze	9c78:0241	9c78:02be	w2d_sendRazeOrder	1762:2318	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_chooseSack	9c78:02ca	9c78:0313	w2d_sendSackOrder	1762:227f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_cityProductionLevel	9d28:0779	9d28:0782	w2d_countCityProduction	9d28:079c	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_clearStorePaths	98d6:0469	98d6:047e	w2d_clearStore	98d6:1eb4	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_dispatchArmyRouteSteps	6e89:0679	6e89:06f1	w2d_lordsCurmv0	6e89:113e	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_doScan	98d6:048c	98d6:0801	w2d_trySweep1	98d6:0883	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_doScan	98d6:048c	98d6:0816	w2d_trySweep2	98d6:0b30	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_doScan	98d6:048c	98d6:082b	w2d_trySweep3	98d6:0de1	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_doScan	98d6:048c	98d6:0832	w2d_trySweep4	98d6:1090	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_executeArmyRoute	6e89:0a31	6e89:0a9b	w2d_generateCosting	98d6:23b3	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_executeArmyRoute	6e89:0a31	6e89:0ae0	w2d_lordsCurmv0	6e89:113e	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_executeArmyRoute	6e89:0a31	6e89:0bce	w2d_getRuinAt	81e1:04f1	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_executeArmyRoute	6e89:0a31	6e89:0d08	w2d_collectArmiesAt	76ab:0087	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_executeArmyRoute	6e89:0a31	6e89:0d7e	w2d_dispatchArmyRouteSteps	6e89:0679	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_executeArmyRoute	6e89:0a31	6e89:0e82	w2d_canUseLastArmyMove	6e89:0ec3	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_findNearestCityInRegion	73a3:0b6e	73a3:0c0c	w2d_lordsDistance	6e89:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_findPillageAmount	9c78:0442	9c78:044e	w2d_countCityProduction	9d28:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_findSackAmount	9c78:03d9	9c78:03e6	w2d_countCityProduction	9d28:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_finishArmyMoveTile	6e89:0836	6e89:086c	w2d_terrainInfo	98d6:259c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_generateCosting	98d6:23b3	98d6:243a	w2d_lordsCurmv0	6e89:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_generateCosting	98d6:23b3	98d6:245e	w2d_terrainCost	98d6:24a6	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_generatePath	98d6:1b8e	98d6:1c66	w2d_lordsDirection	6e89:10d3	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_inPortCity	98d6:1ab2	98d6:1b36	w2d_lordsCurmv0	6e89:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_lockMapSystem	98d6:2639	98d6:2644	w2d_setMoveMemory	98d6:0449	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_msgPillage	9c78:0974	9c78:0984	w2d_findPillageAmount	9c78:0442	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_msgPillage	9c78:0974	9c78:09cf	w2d_pillageProduction	9c78:049e	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_msgRaze	9c78:0a30	9c78:0a59	w2d_razeCityMap	a3fc:00e9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_msgSack	9c78:08b8	9c78:08c8	w2d_findSackAmount	9c78:03d9	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_msgSack	9c78:08b8	9c78:08d1	w2d_sackProduction	9c78:0559	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_onStorePath	98d6:20c8	98d6:2158	w2d_lordsCurmv0	6e89:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_orderSelectedArmy	6e89:1243	6e89:1271	w2d_setMoveData	98d6:2354	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_orderSelectedArmy	6e89:1243	6e89:127f	w2d_testMovement	98d6:0139	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_orderSelectedArmy	6e89:1243	6e89:12fb	w2d_buildArmyRoutePreview	9789:0bd2	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_orderSelectedArmy	6e89:1243	6e89:1318	w2d_executeArmyRoute	6e89:0a31	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_orderSelectedArmy	6e89:1243	6e89:1329	w2d_syncSelectedArmyGroup	6e89:134d	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_pillageProduction	9c78:049e	9c78:04b2	w2d_countCityProduction	9d28:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_pillageProduction	9c78:049e	9c78:0540	w2d_cityProductionLevel	9d28:0779	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_razeCityMap	a3fc:00e9	a3fc:00f7	w2d_getCityAt	81e1:047e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_recruitCityArmy	9eb8:0ce5	9eb8:0d0a	w2d_findCityProductionSlot	9d28:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_recruitCityArmy	9eb8:0ce5	9eb8:0d1e	w2d_prepareNewArmy	76ab:0518	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_relocateSelectedArmies	6e89:0724	6e89:07cc	w2d_clearVacatedArmyTile	76ab:01b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_resetLegal	98d6:15a8	98d6:16b1	w2d_resetCity	98d6:16fc	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_resetLegal	98d6:15a8	98d6:16e2	w2d_resetCity	98d6:16fc	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_runFight	8360:0966	8360:09ef	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_runFight	8360:0966	8360:0a14	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_sackProduction	9c78:0559	9c78:0573	w2d_countCityProduction	9d28:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_sackProduction	9c78:0559	9c78:0608	w2d_cityProductionLevel	9d28:0779	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_scanThisArmyLoc	98d6:25e8	98d6:2631	w2d_testMovement	98d6:0139	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_sendPillageOrder	1762:21e9	1762:2201	w2d_xDice	1bb7:0676	Original DOS far CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_sendRazeOrder	1762:2318	1762:2336	w2d_xDice	1bb7:0676	Original DOS far CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_sendRazeOrder	1762:2318	1762:2349	w2d_xDice	1bb7:0676	Original DOS far CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_sendSackOrder	1762:227f	1762:2297	w2d_xDice	1bb7:0676	Original DOS far CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_setLegal	98d6:133f	98d6:1371	w2d_resetLegal	98d6:15a8	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_setMoveMemory	98d6:0449	98d6:0464	w2d_clearStorePaths	98d6:0469	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_setScenarioTurnOrder	91a2:2565	91a2:25b7	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setScenarioTurnOrder	91a2:2565	91a2:25c8	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setShortDist	98d6:033f	98d6:042e	w2d_lordsDirection	6e89:10d3	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setStorePath	98d6:2173	98d6:2211	w2d_lordsDistance	6e89:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setTerrain	98d6:177c	98d6:1791	w2d_setMoveMemory	98d6:0449	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_setTerrain	98d6:177c	98d6:1a04	w2d_inPortCity	98d6:1ab2	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioCities	90f2:03c5	90f2:04a5	w2d_getCityAt	81e1:047e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioCities	90f2:03c5	90f2:04d4	w2d_setCityTileOwner	82d9:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioCities	90f2:03c5	90f2:0504	w2d_setCityTileOwner	82d9:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioCities	90f2:03c5	90f2:0554	w2d_setCityTileOwner	82d9:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioCities	90f2:03c5	90f2:0574	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioCities	90f2:03c5	90f2:0645	w2d_cityProductionLevel	9d28:0779	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioSites	8f1a:0000	8f1a:006b	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioSites	8f1a:0000	8f1a:0128	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioSites	8f1a:0000	8f1a:019e	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioSites	8f1a:0000	8f1a:0323	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioSites	8f1a:0000	8f1a:039d	w2d_lordsDistance	6e89:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioSites	8f1a:0000	8f1a:03c3	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioSites	8f1a:0000	8f1a:03da	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioSites	8f1a:0000	8f1a:0488	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioSites	8f1a:0000	8f1a:0502	w2d_lordsDistance	6e89:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioSites	8f1a:0000	8f1a:0528	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioSites	8f1a:0000	8f1a:053f	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioSites	8f1a:0000	8f1a:0565	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139	98d6:0166	w2d_lordsDistance	6e89:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139	98d6:01a8	w2d_setMoveMemory	98d6:0449	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139	98d6:01df	w2d_checkStore	98d6:1f6f	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139	98d6:01fa	w2d_checkStore	98d6:1f6f	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139	98d6:0213	w2d_setShortDist	98d6:033f	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139	98d6:022c	w2d_setLegal	98d6:133f	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139	98d6:02be	w2d_doScan	98d6:048c	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139	98d6:02ef	w2d_generatePath	98d6:1b8e	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139	98d6:0308	w2d_andTrackIt	98d6:1e32	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139	98d6:0322	w2d_setStorePath	98d6:2173	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139	98d6:0332	w2d_resetLegal	98d6:15a8	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_victoryLegal	9c78:0621	9c78:0635	w2d_findPillageAmount	9c78:0442	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_victoryLegal	9c78:0621	9c78:0654	w2d_findSackAmount	9c78:03d9	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_xDataCRC32	1f05:1026	1f05:1065	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
-warlords2-deluxe	2.2.4-fast-pc	w2d_xDice	1bb7:0676		w2d_rand	1000:293c	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_xFadePortionToBlack	253f:04f8		w2d_clearPaletteAttributes	253f:02bc	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_xFadePortionToBlack	253f:04f8		w2d_xFadePortionToColor	253f:0514	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_xFadeToBlack	253f:0420		w2d_clearPaletteAttributes	253f:02bc	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_xFadeToBlack	253f:0420		w2d_xFadePortionToColor	253f:0514	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_xFadeToColor	253f:043c		w2d_clearPaletteAttributes	253f:02bc	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_xFadeToColor	253f:043c		w2d_xFadePortionToColor	253f:0514	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	w2d_xFileCRC32	1f05:0f84		w2d_xHandleCRC32	1f05:0fcd	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_xDice	1bb7:0676	1bb7:069a	w2d_rand	1000:293c	Original DOS far CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_xFadePortionToBlack	253f:04f8	253f:0508	w2d_xFadePortionToColor	253f:0514	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_xFadePortionToBlack	253f:04f8	253f:050f	w2d_clearPaletteAttributes	253f:02bc	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_xFadeToBlack	253f:0420	253f:0430	w2d_xFadePortionToColor	253f:0514	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_xFadeToBlack	253f:0420	253f:0437	w2d_clearPaletteAttributes	253f:02bc	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_xFadeToColor	253f:043c	253f:0450	w2d_xFadePortionToColor	253f:0514	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_xFadeToColor	253f:043c	253f:0457	w2d_clearPaletteAttributes	253f:02bc	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_xFileCRC32	1f05:0f84	1f05:0faf	w2d_xHandleCRC32	1f05:0fcd	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_xHandleCRC32	1f05:0fcd	1f05:0ff3	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
-warlords2-deluxe	2.2.4-fast-pc	w2d_xInitDice	1bb7:06fb		w2d_srand	1000:292b	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_andTrackIt	97ae:1e32		w2d_lordsCurmv0	6e73:113e	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_applyCityProduction	9c00:008d		w2d_findCityProductionSlot	9c00:0000	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_canUseLastArmyMove	6e73:0ec3		w2d_getRuinAt	80dc:04ed	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_checkStore	97ae:1f6f		w2d_checkThisStore	97ae:1fc0	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_checkThisStore	97ae:1fc0		w2d_onStorePath	97ae:20c8	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_chooseCityProduction	9c00:0037		w2d_applyCityProduction	9c00:008d	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_chooseGarrisonProduction	81d3:067c		w2d_findCityProductionSlot	9c00:0000	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_chooseOccupy	9b50:031f		w2d_openOccupiedProduction	9b50:0353	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_choosePillage	9b50:0384		w2d_sendPillageOrder	1605:2186	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_chooseRaze	9b50:0241		w2d_sendRazeOrder	1605:22b5	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_chooseSack	9b50:02ca		w2d_sendSackOrder	1605:221c	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_cityProductionLevel	9c00:0779		w2d_countCityProduction	9c00:079c	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_clearStorePaths	97ae:0469		w2d_clearStore	97ae:1eb4	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_dispatchArmyRouteSteps	6e73:0679		w2d_lordsCurmv0	6e73:113e	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_doScan	97ae:048c		w2d_trySweep1	97ae:0883	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_doScan	97ae:048c		w2d_trySweep2	97ae:0b30	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_doScan	97ae:048c		w2d_trySweep3	97ae:0de1	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_doScan	97ae:048c		w2d_trySweep4	97ae:1090	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_executeArmyRoute	6e73:0a31		w2d_canUseLastArmyMove	6e73:0ec3	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_executeArmyRoute	6e73:0a31		w2d_collectArmiesAt	7695:0087	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_executeArmyRoute	6e73:0a31		w2d_dispatchArmyRouteSteps	6e73:0679	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_executeArmyRoute	6e73:0a31		w2d_generateCosting	97ae:23b3	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_executeArmyRoute	6e73:0a31		w2d_getRuinAt	80dc:04ed	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_executeArmyRoute	6e73:0a31		w2d_lordsCurmv0	6e73:113e	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_findNearestCityInRegion	738d:0b6e		w2d_lordsDistance	6e73:104f	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_findPillageAmount	9b50:0442		w2d_countCityProduction	9c00:079c	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_findSackAmount	9b50:03d9		w2d_countCityProduction	9c00:079c	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_finishArmyMoveTile	6e73:0836		w2d_terrainInfo	97ae:259c	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_generateCosting	97ae:23b3		w2d_lordsCurmv0	6e73:113e	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_generateCosting	97ae:23b3		w2d_terrainCost	97ae:24a6	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_generatePath	97ae:1b8e		w2d_lordsDirection	6e73:10d3	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_inPortCity	97ae:1ab2		w2d_lordsCurmv0	6e73:113e	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_lockMapSystem	97ae:2639		w2d_setMoveMemory	97ae:0449	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_msgPillage	9b50:0974		w2d_findPillageAmount	9b50:0442	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_msgPillage	9b50:0974		w2d_pillageProduction	9b50:049e	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_msgRaze	9b50:0a30		w2d_razeCityMap	a2d4:00e9	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_msgSack	9b50:08b8		w2d_findSackAmount	9b50:03d9	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_msgSack	9b50:08b8		w2d_sackProduction	9b50:0559	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_onStorePath	97ae:20c8		w2d_lordsCurmv0	6e73:113e	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_orderSelectedArmy	6e73:1243		w2d_buildArmyRoutePreview	9661:0bd2	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_orderSelectedArmy	6e73:1243		w2d_executeArmyRoute	6e73:0a31	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_orderSelectedArmy	6e73:1243		w2d_setMoveData	97ae:2354	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_orderSelectedArmy	6e73:1243		w2d_syncSelectedArmyGroup	6e73:134d	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_orderSelectedArmy	6e73:1243		w2d_testMovement	97ae:0139	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_pillageProduction	9b50:049e		w2d_cityProductionLevel	9c00:0779	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_pillageProduction	9b50:049e		w2d_countCityProduction	9c00:079c	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_razeCityMap	a2d4:00e9		w2d_getCityAt	80dc:047a	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_recruitCityArmy	9d90:0ce5		w2d_findCityProductionSlot	9c00:0000	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_recruitCityArmy	9d90:0ce5		w2d_prepareNewArmy	7695:0518	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_relocateSelectedArmies	6e73:0724		w2d_clearVacatedArmyTile	7695:01b8	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_resetLegal	97ae:15a8		w2d_resetCity	97ae:16fc	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_runFight	825a:0966		w2d_xDice	1a53:0683	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_sackProduction	9b50:0559		w2d_cityProductionLevel	9c00:0779	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_sackProduction	9b50:0559		w2d_countCityProduction	9c00:079c	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_scanThisArmyLoc	97ae:25e8		w2d_testMovement	97ae:0139	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_sendPillageOrder	1605:2186		w2d_xDice	1a53:0683	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_sendRazeOrder	1605:22b5		w2d_xDice	1a53:0683	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_sendSackOrder	1605:221c		w2d_xDice	1a53:0683	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_setLegal	97ae:133f		w2d_resetLegal	97ae:15a8	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_setMoveMemory	97ae:0449		w2d_clearStorePaths	97ae:0469	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_setScenarioTurnOrder	909c:2458		w2d_scenarioDice	1c8c:02b7	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_setShortDist	97ae:033f		w2d_lordsDirection	6e73:10d3	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_setStorePath	97ae:2173		w2d_lordsDistance	6e73:104f	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_setTerrain	97ae:177c		w2d_inPortCity	97ae:1ab2	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_setTerrain	97ae:177c		w2d_setMoveMemory	97ae:0449	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_setupScenarioCities	8fec:03c5		w2d_cityProductionLevel	9c00:0779	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_setupScenarioCities	8fec:03c5		w2d_getCityAt	80dc:047a	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_setupScenarioCities	8fec:03c5		w2d_scenarioDice	1c8c:02b7	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_setupScenarioCities	8fec:03c5		w2d_setCityTileOwner	81d3:0000	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_setupScenarioSites	8e14:0000		w2d_lordsDistance	6e73:104f	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_setupScenarioSites	8e14:0000		w2d_scenarioDice	1c8c:02b7	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139		w2d_andTrackIt	97ae:1e32	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139		w2d_checkStore	97ae:1f6f	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139		w2d_doScan	97ae:048c	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139		w2d_generatePath	97ae:1b8e	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139		w2d_lordsDistance	6e73:104f	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139		w2d_resetLegal	97ae:15a8	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139		w2d_setLegal	97ae:133f	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139		w2d_setMoveMemory	97ae:0449	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139		w2d_setShortDist	97ae:033f	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139		w2d_setStorePath	97ae:2173	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_victoryLegal	9b50:0621		w2d_findPillageAmount	9b50:0442	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_victoryLegal	9b50:0621		w2d_findSackAmount	9b50:03d9	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_xInitDice	1bb7:06fb	1bb7:0712	w2d_srand	1000:292b	Original DOS far CALL
+warlords2-deluxe	2.2.5-demo	w2d_andTrackIt	97ae:1e32	97ae:1ea1	w2d_lordsCurmv0	6e73:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_applyCityProduction	9c00:008d	9c00:009d	w2d_findCityProductionSlot	9c00:0000	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_canUseLastArmyMove	6e73:0ec3	6e73:0f22	w2d_getRuinAt	80dc:04ed	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_checkStore	97ae:1f6f	97ae:1f8a	w2d_checkThisStore	97ae:1fc0	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_checkStore	97ae:1f6f	97ae:1fab	w2d_checkThisStore	97ae:1fc0	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_checkThisStore	97ae:1fc0	97ae:205b	w2d_onStorePath	97ae:20c8	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_chooseCityProduction	9c00:0037	9c00:0087	w2d_applyCityProduction	9c00:008d	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_chooseGarrisonProduction	81d3:067c	81d3:07fc	w2d_findCityProductionSlot	9c00:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_chooseOccupy	9b50:031f	9b50:034e	w2d_openOccupiedProduction	9b50:0353	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_choosePillage	9b50:0384	9b50:03cd	w2d_sendPillageOrder	1605:2186	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_chooseRaze	9b50:0241	9b50:02be	w2d_sendRazeOrder	1605:22b5	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_chooseSack	9b50:02ca	9b50:0313	w2d_sendSackOrder	1605:221c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_cityProductionLevel	9c00:0779	9c00:0782	w2d_countCityProduction	9c00:079c	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_clearStorePaths	97ae:0469	97ae:047e	w2d_clearStore	97ae:1eb4	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_dispatchArmyRouteSteps	6e73:0679	6e73:06f1	w2d_lordsCurmv0	6e73:113e	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_doScan	97ae:048c	97ae:0801	w2d_trySweep1	97ae:0883	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_doScan	97ae:048c	97ae:0816	w2d_trySweep2	97ae:0b30	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_doScan	97ae:048c	97ae:082b	w2d_trySweep3	97ae:0de1	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_doScan	97ae:048c	97ae:0832	w2d_trySweep4	97ae:1090	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_executeArmyRoute	6e73:0a31	6e73:0a9b	w2d_generateCosting	97ae:23b3	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_executeArmyRoute	6e73:0a31	6e73:0ae0	w2d_lordsCurmv0	6e73:113e	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_executeArmyRoute	6e73:0a31	6e73:0bce	w2d_getRuinAt	80dc:04ed	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_executeArmyRoute	6e73:0a31	6e73:0d08	w2d_collectArmiesAt	7695:0087	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_executeArmyRoute	6e73:0a31	6e73:0d7e	w2d_dispatchArmyRouteSteps	6e73:0679	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_executeArmyRoute	6e73:0a31	6e73:0e82	w2d_canUseLastArmyMove	6e73:0ec3	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_findNearestCityInRegion	738d:0b6e	738d:0c0c	w2d_lordsDistance	6e73:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_findPillageAmount	9b50:0442	9b50:044e	w2d_countCityProduction	9c00:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_findSackAmount	9b50:03d9	9b50:03e6	w2d_countCityProduction	9c00:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_finishArmyMoveTile	6e73:0836	6e73:086c	w2d_terrainInfo	97ae:259c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_generateCosting	97ae:23b3	97ae:243a	w2d_lordsCurmv0	6e73:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_generateCosting	97ae:23b3	97ae:245e	w2d_terrainCost	97ae:24a6	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_generatePath	97ae:1b8e	97ae:1c66	w2d_lordsDirection	6e73:10d3	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_inPortCity	97ae:1ab2	97ae:1b36	w2d_lordsCurmv0	6e73:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_lockMapSystem	97ae:2639	97ae:2644	w2d_setMoveMemory	97ae:0449	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_msgPillage	9b50:0974	9b50:0984	w2d_findPillageAmount	9b50:0442	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_msgPillage	9b50:0974	9b50:09cf	w2d_pillageProduction	9b50:049e	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_msgRaze	9b50:0a30	9b50:0a59	w2d_razeCityMap	a2d4:00e9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_msgSack	9b50:08b8	9b50:08c8	w2d_findSackAmount	9b50:03d9	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_msgSack	9b50:08b8	9b50:08d1	w2d_sackProduction	9b50:0559	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_onStorePath	97ae:20c8	97ae:2158	w2d_lordsCurmv0	6e73:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_orderSelectedArmy	6e73:1243	6e73:1271	w2d_setMoveData	97ae:2354	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_orderSelectedArmy	6e73:1243	6e73:127f	w2d_testMovement	97ae:0139	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_orderSelectedArmy	6e73:1243	6e73:12fb	w2d_buildArmyRoutePreview	9661:0bd2	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_orderSelectedArmy	6e73:1243	6e73:1318	w2d_executeArmyRoute	6e73:0a31	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_orderSelectedArmy	6e73:1243	6e73:1329	w2d_syncSelectedArmyGroup	6e73:134d	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_pillageProduction	9b50:049e	9b50:04b2	w2d_countCityProduction	9c00:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_pillageProduction	9b50:049e	9b50:0540	w2d_cityProductionLevel	9c00:0779	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_razeCityMap	a2d4:00e9	a2d4:00f7	w2d_getCityAt	80dc:047a	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_recruitCityArmy	9d90:0ce5	9d90:0d0a	w2d_findCityProductionSlot	9c00:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_recruitCityArmy	9d90:0ce5	9d90:0d1e	w2d_prepareNewArmy	7695:0518	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_relocateSelectedArmies	6e73:0724	6e73:07cc	w2d_clearVacatedArmyTile	7695:01b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_resetLegal	97ae:15a8	97ae:16b1	w2d_resetCity	97ae:16fc	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_resetLegal	97ae:15a8	97ae:16e2	w2d_resetCity	97ae:16fc	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_runFight	825a:0966	825a:09ef	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_runFight	825a:0966	825a:0a14	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_sackProduction	9b50:0559	9b50:0573	w2d_countCityProduction	9c00:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_sackProduction	9b50:0559	9b50:0608	w2d_cityProductionLevel	9c00:0779	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_scanThisArmyLoc	97ae:25e8	97ae:2631	w2d_testMovement	97ae:0139	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_sendPillageOrder	1605:2186	1605:219e	w2d_xDice	1a53:0683	Original DOS far CALL
+warlords2-deluxe	2.2.5-demo	w2d_sendRazeOrder	1605:22b5	1605:22d3	w2d_xDice	1a53:0683	Original DOS far CALL
+warlords2-deluxe	2.2.5-demo	w2d_sendRazeOrder	1605:22b5	1605:22e6	w2d_xDice	1a53:0683	Original DOS far CALL
+warlords2-deluxe	2.2.5-demo	w2d_sendSackOrder	1605:221c	1605:2234	w2d_xDice	1a53:0683	Original DOS far CALL
+warlords2-deluxe	2.2.5-demo	w2d_setLegal	97ae:133f	97ae:1371	w2d_resetLegal	97ae:15a8	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_setMoveMemory	97ae:0449	97ae:0464	w2d_clearStorePaths	97ae:0469	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_setScenarioTurnOrder	909c:2458	909c:24aa	w2d_scenarioDice	1c8c:02b7	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setScenarioTurnOrder	909c:2458	909c:24bb	w2d_scenarioDice	1c8c:02b7	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setShortDist	97ae:033f	97ae:042e	w2d_lordsDirection	6e73:10d3	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setStorePath	97ae:2173	97ae:2211	w2d_lordsDistance	6e73:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setTerrain	97ae:177c	97ae:1791	w2d_setMoveMemory	97ae:0449	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_setTerrain	97ae:177c	97ae:1a04	w2d_inPortCity	97ae:1ab2	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_setupScenarioCities	8fec:03c5	8fec:04a5	w2d_getCityAt	80dc:047a	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setupScenarioCities	8fec:03c5	8fec:04d4	w2d_setCityTileOwner	81d3:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setupScenarioCities	8fec:03c5	8fec:0504	w2d_setCityTileOwner	81d3:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setupScenarioCities	8fec:03c5	8fec:0554	w2d_setCityTileOwner	81d3:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setupScenarioCities	8fec:03c5	8fec:0574	w2d_scenarioDice	1c8c:02b7	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setupScenarioCities	8fec:03c5	8fec:0645	w2d_cityProductionLevel	9c00:0779	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setupScenarioSites	8e14:0000	8e14:006b	w2d_scenarioDice	1c8c:02b7	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setupScenarioSites	8e14:0000	8e14:0128	w2d_scenarioDice	1c8c:02b7	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setupScenarioSites	8e14:0000	8e14:019e	w2d_scenarioDice	1c8c:02b7	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setupScenarioSites	8e14:0000	8e14:0323	w2d_scenarioDice	1c8c:02b7	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setupScenarioSites	8e14:0000	8e14:039d	w2d_lordsDistance	6e73:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setupScenarioSites	8e14:0000	8e14:03c3	w2d_scenarioDice	1c8c:02b7	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setupScenarioSites	8e14:0000	8e14:03da	w2d_scenarioDice	1c8c:02b7	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setupScenarioSites	8e14:0000	8e14:0488	w2d_scenarioDice	1c8c:02b7	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setupScenarioSites	8e14:0000	8e14:0502	w2d_lordsDistance	6e73:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setupScenarioSites	8e14:0000	8e14:0528	w2d_scenarioDice	1c8c:02b7	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setupScenarioSites	8e14:0000	8e14:053f	w2d_scenarioDice	1c8c:02b7	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setupScenarioSites	8e14:0000	8e14:0565	w2d_scenarioDice	1c8c:02b7	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139	97ae:0166	w2d_lordsDistance	6e73:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139	97ae:01a8	w2d_setMoveMemory	97ae:0449	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139	97ae:01df	w2d_checkStore	97ae:1f6f	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139	97ae:01fa	w2d_checkStore	97ae:1f6f	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139	97ae:0213	w2d_setShortDist	97ae:033f	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139	97ae:022c	w2d_setLegal	97ae:133f	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139	97ae:02be	w2d_doScan	97ae:048c	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139	97ae:02ef	w2d_generatePath	97ae:1b8e	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139	97ae:0308	w2d_andTrackIt	97ae:1e32	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139	97ae:0322	w2d_setStorePath	97ae:2173	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139	97ae:0332	w2d_resetLegal	97ae:15a8	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_victoryLegal	9b50:0621	9b50:0635	w2d_findPillageAmount	9b50:0442	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_victoryLegal	9b50:0621	9b50:0654	w2d_findSackAmount	9b50:03d9	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	w2d_xDataCRC32	1da2:1023	1da2:1062	w2d_xorChecksumWords	1da2:0f31	Original DOS relative CALL
-warlords2-deluxe	2.2.5-demo	w2d_xDice	1a53:0683		w2d_rand	1000:293c	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_xFadePortionToBlack	23dc:04f5		w2d_clearPaletteAttributes	23dc:02b9	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_xFadePortionToBlack	23dc:04f5		w2d_xFadePortionToColor	23dc:0511	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_xFadeToBlack	23dc:041d		w2d_clearPaletteAttributes	23dc:02b9	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_xFadeToBlack	23dc:041d		w2d_xFadePortionToColor	23dc:0511	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_xFadeToColor	23dc:0439		w2d_clearPaletteAttributes	23dc:02b9	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_xFadeToColor	23dc:0439		w2d_xFadePortionToColor	23dc:0511	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	w2d_xFileCRC32	1da2:0f81		w2d_xHandleCRC32	1da2:0fca	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_xDice	1a53:0683	1a53:06a7	w2d_rand	1000:293c	Original DOS far CALL
+warlords2-deluxe	2.2.5-demo	w2d_xFadePortionToBlack	23dc:04f5	23dc:0505	w2d_xFadePortionToColor	23dc:0511	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_xFadePortionToBlack	23dc:04f5	23dc:050c	w2d_clearPaletteAttributes	23dc:02b9	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_xFadeToBlack	23dc:041d	23dc:042d	w2d_xFadePortionToColor	23dc:0511	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_xFadeToBlack	23dc:041d	23dc:0434	w2d_clearPaletteAttributes	23dc:02b9	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_xFadeToColor	23dc:0439	23dc:044d	w2d_xFadePortionToColor	23dc:0511	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_xFadeToColor	23dc:0439	23dc:0454	w2d_clearPaletteAttributes	23dc:02b9	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_xFileCRC32	1da2:0f81	1da2:0fac	w2d_xHandleCRC32	1da2:0fca	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	w2d_xHandleCRC32	1da2:0fca	1da2:0ff0	w2d_xorChecksumWords	1da2:0f31	Original DOS relative CALL
-warlords2-deluxe	2.2.5-demo	w2d_xInitDice	1a53:0708		w2d_srand	1000:292b	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_andTrackIt	9901:1e32		w2d_lordsCurmv0	6eb2:113e	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_applyCityProduction	9d53:008d		w2d_findCityProductionSlot	9d53:0000	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_canUseLastArmyMove	6eb2:0ec3		w2d_getRuinAt	820d:04ed	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_checkStore	9901:1f6f		w2d_checkThisStore	9901:1fc0	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_checkThisStore	9901:1fc0		w2d_onStorePath	9901:20c8	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_chooseCityProduction	9d53:0037		w2d_applyCityProduction	9d53:008d	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_chooseGarrisonProduction	8304:067c		w2d_findCityProductionSlot	9d53:0000	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_chooseOccupy	9ca3:031f		w2d_openOccupiedProduction	9ca3:0353	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_choosePillage	9ca3:0384		w2d_sendPillageOrder	1605:21e7	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_chooseRaze	9ca3:0241		w2d_sendRazeOrder	1605:2316	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_chooseSack	9ca3:02ca		w2d_sendSackOrder	1605:227d	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_cityProductionLevel	9d53:0779		w2d_countCityProduction	9d53:079c	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_clearStorePaths	9901:0469		w2d_clearStore	9901:1eb4	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_dispatchArmyRouteSteps	6eb2:0679		w2d_lordsCurmv0	6eb2:113e	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_doScan	9901:048c		w2d_trySweep1	9901:0883	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_doScan	9901:048c		w2d_trySweep2	9901:0b30	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_doScan	9901:048c		w2d_trySweep3	9901:0de1	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_doScan	9901:048c		w2d_trySweep4	9901:1090	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_executeArmyRoute	6eb2:0a31		w2d_canUseLastArmyMove	6eb2:0ec3	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_executeArmyRoute	6eb2:0a31		w2d_collectArmiesAt	76d4:0087	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_executeArmyRoute	6eb2:0a31		w2d_dispatchArmyRouteSteps	6eb2:0679	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_executeArmyRoute	6eb2:0a31		w2d_generateCosting	9901:23b3	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_executeArmyRoute	6eb2:0a31		w2d_getRuinAt	820d:04ed	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_executeArmyRoute	6eb2:0a31		w2d_lordsCurmv0	6eb2:113e	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_findNearestCityInRegion	73cc:0b6e		w2d_lordsDistance	6eb2:104f	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_findPillageAmount	9ca3:0442		w2d_countCityProduction	9d53:079c	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_findSackAmount	9ca3:03d9		w2d_countCityProduction	9d53:079c	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_finishArmyMoveTile	6eb2:0836		w2d_terrainInfo	9901:259c	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_generateCosting	9901:23b3		w2d_lordsCurmv0	6eb2:113e	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_generateCosting	9901:23b3		w2d_terrainCost	9901:24a6	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_generatePath	9901:1b8e		w2d_lordsDirection	6eb2:10d3	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_inPortCity	9901:1ab2		w2d_lordsCurmv0	6eb2:113e	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_lockMapSystem	9901:2639		w2d_setMoveMemory	9901:0449	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_msgPillage	9ca3:0974		w2d_findPillageAmount	9ca3:0442	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_msgPillage	9ca3:0974		w2d_pillageProduction	9ca3:049e	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_msgRaze	9ca3:0a30		w2d_razeCityMap	a427:00e9	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_msgSack	9ca3:08b8		w2d_findSackAmount	9ca3:03d9	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_msgSack	9ca3:08b8		w2d_sackProduction	9ca3:0559	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_onStorePath	9901:20c8		w2d_lordsCurmv0	6eb2:113e	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_orderSelectedArmy	6eb2:1243		w2d_buildArmyRoutePreview	97b4:0bd2	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_orderSelectedArmy	6eb2:1243		w2d_executeArmyRoute	6eb2:0a31	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_orderSelectedArmy	6eb2:1243		w2d_setMoveData	9901:2354	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_orderSelectedArmy	6eb2:1243		w2d_syncSelectedArmyGroup	6eb2:134d	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_orderSelectedArmy	6eb2:1243		w2d_testMovement	9901:0139	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_pillageProduction	9ca3:049e		w2d_cityProductionLevel	9d53:0779	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_pillageProduction	9ca3:049e		w2d_countCityProduction	9d53:079c	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_razeCityMap	a427:00e9		w2d_getCityAt	820d:047a	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_recruitCityArmy	9ee3:0ce5		w2d_findCityProductionSlot	9d53:0000	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_recruitCityArmy	9ee3:0ce5		w2d_prepareNewArmy	76d4:0518	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_relocateSelectedArmies	6eb2:0724		w2d_clearVacatedArmyTile	76d4:01b8	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_resetLegal	9901:15a8		w2d_resetCity	9901:16fc	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_runFight	838b:0966		w2d_xDice	1a59:0684	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_sackProduction	9ca3:0559		w2d_cityProductionLevel	9d53:0779	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_sackProduction	9ca3:0559		w2d_countCityProduction	9d53:079c	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_scanThisArmyLoc	9901:25e8		w2d_testMovement	9901:0139	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_sendPillageOrder	1605:21e7		w2d_xDice	1a59:0684	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_sendRazeOrder	1605:2316		w2d_xDice	1a59:0684	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_sendSackOrder	1605:227d		w2d_xDice	1a59:0684	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_setLegal	9901:133f		w2d_resetLegal	9901:15a8	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_setMoveMemory	9901:0449		w2d_clearStorePaths	9901:0469	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_setScenarioTurnOrder	91cd:2565		w2d_scenarioDice	1c92:02b8	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_setShortDist	9901:033f		w2d_lordsDirection	6eb2:10d3	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_setStorePath	9901:2173		w2d_lordsDistance	6eb2:104f	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_setTerrain	9901:177c		w2d_inPortCity	9901:1ab2	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_setTerrain	9901:177c		w2d_setMoveMemory	9901:0449	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_setupScenarioCities	911d:03c5		w2d_cityProductionLevel	9d53:0779	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_setupScenarioCities	911d:03c5		w2d_getCityAt	820d:047a	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_setupScenarioCities	911d:03c5		w2d_scenarioDice	1c92:02b8	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_setupScenarioCities	911d:03c5		w2d_setCityTileOwner	8304:0000	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_setupScenarioSites	8f45:0000		w2d_lordsDistance	6eb2:104f	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_setupScenarioSites	8f45:0000		w2d_scenarioDice	1c92:02b8	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139		w2d_andTrackIt	9901:1e32	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139		w2d_checkStore	9901:1f6f	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139		w2d_doScan	9901:048c	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139		w2d_generatePath	9901:1b8e	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139		w2d_lordsDistance	6eb2:104f	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139		w2d_resetLegal	9901:15a8	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139		w2d_setLegal	9901:133f	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139		w2d_setMoveMemory	9901:0449	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139		w2d_setShortDist	9901:033f	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139		w2d_setStorePath	9901:2173	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_victoryLegal	9ca3:0621		w2d_findPillageAmount	9ca3:0442	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_victoryLegal	9ca3:0621		w2d_findSackAmount	9ca3:03d9	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_xInitDice	1a53:0708	1a53:071f	w2d_srand	1000:292b	Original DOS far CALL
+warlords2-deluxe	2.2.6	w2d_andTrackIt	9901:1e32	9901:1ea1	w2d_lordsCurmv0	6eb2:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_applyCityProduction	9d53:008d	9d53:009d	w2d_findCityProductionSlot	9d53:0000	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_canUseLastArmyMove	6eb2:0ec3	6eb2:0f22	w2d_getRuinAt	820d:04ed	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_checkStore	9901:1f6f	9901:1f8a	w2d_checkThisStore	9901:1fc0	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_checkStore	9901:1f6f	9901:1fab	w2d_checkThisStore	9901:1fc0	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_checkThisStore	9901:1fc0	9901:205b	w2d_onStorePath	9901:20c8	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_chooseCityProduction	9d53:0037	9d53:0087	w2d_applyCityProduction	9d53:008d	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_chooseGarrisonProduction	8304:067c	8304:07fc	w2d_findCityProductionSlot	9d53:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_chooseOccupy	9ca3:031f	9ca3:034e	w2d_openOccupiedProduction	9ca3:0353	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_choosePillage	9ca3:0384	9ca3:03cd	w2d_sendPillageOrder	1605:21e7	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_chooseRaze	9ca3:0241	9ca3:02be	w2d_sendRazeOrder	1605:2316	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_chooseSack	9ca3:02ca	9ca3:0313	w2d_sendSackOrder	1605:227d	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_cityProductionLevel	9d53:0779	9d53:0782	w2d_countCityProduction	9d53:079c	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_clearStorePaths	9901:0469	9901:047e	w2d_clearStore	9901:1eb4	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_dispatchArmyRouteSteps	6eb2:0679	6eb2:06f1	w2d_lordsCurmv0	6eb2:113e	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_doScan	9901:048c	9901:0801	w2d_trySweep1	9901:0883	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_doScan	9901:048c	9901:0816	w2d_trySweep2	9901:0b30	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_doScan	9901:048c	9901:082b	w2d_trySweep3	9901:0de1	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_doScan	9901:048c	9901:0832	w2d_trySweep4	9901:1090	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_executeArmyRoute	6eb2:0a31	6eb2:0a9b	w2d_generateCosting	9901:23b3	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_executeArmyRoute	6eb2:0a31	6eb2:0ae0	w2d_lordsCurmv0	6eb2:113e	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_executeArmyRoute	6eb2:0a31	6eb2:0bce	w2d_getRuinAt	820d:04ed	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_executeArmyRoute	6eb2:0a31	6eb2:0d08	w2d_collectArmiesAt	76d4:0087	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_executeArmyRoute	6eb2:0a31	6eb2:0d7e	w2d_dispatchArmyRouteSteps	6eb2:0679	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_executeArmyRoute	6eb2:0a31	6eb2:0e82	w2d_canUseLastArmyMove	6eb2:0ec3	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_findNearestCityInRegion	73cc:0b6e	73cc:0c0c	w2d_lordsDistance	6eb2:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_findPillageAmount	9ca3:0442	9ca3:044e	w2d_countCityProduction	9d53:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_findSackAmount	9ca3:03d9	9ca3:03e6	w2d_countCityProduction	9d53:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_finishArmyMoveTile	6eb2:0836	6eb2:086c	w2d_terrainInfo	9901:259c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_generateCosting	9901:23b3	9901:243a	w2d_lordsCurmv0	6eb2:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_generateCosting	9901:23b3	9901:245e	w2d_terrainCost	9901:24a6	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_generatePath	9901:1b8e	9901:1c66	w2d_lordsDirection	6eb2:10d3	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_inPortCity	9901:1ab2	9901:1b36	w2d_lordsCurmv0	6eb2:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_lockMapSystem	9901:2639	9901:2644	w2d_setMoveMemory	9901:0449	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_msgPillage	9ca3:0974	9ca3:0984	w2d_findPillageAmount	9ca3:0442	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_msgPillage	9ca3:0974	9ca3:09cf	w2d_pillageProduction	9ca3:049e	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_msgRaze	9ca3:0a30	9ca3:0a59	w2d_razeCityMap	a427:00e9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_msgSack	9ca3:08b8	9ca3:08c8	w2d_findSackAmount	9ca3:03d9	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_msgSack	9ca3:08b8	9ca3:08d1	w2d_sackProduction	9ca3:0559	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_onStorePath	9901:20c8	9901:2158	w2d_lordsCurmv0	6eb2:113e	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_orderSelectedArmy	6eb2:1243	6eb2:1271	w2d_setMoveData	9901:2354	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_orderSelectedArmy	6eb2:1243	6eb2:127f	w2d_testMovement	9901:0139	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_orderSelectedArmy	6eb2:1243	6eb2:12fb	w2d_buildArmyRoutePreview	97b4:0bd2	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_orderSelectedArmy	6eb2:1243	6eb2:1318	w2d_executeArmyRoute	6eb2:0a31	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_orderSelectedArmy	6eb2:1243	6eb2:1329	w2d_syncSelectedArmyGroup	6eb2:134d	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_pillageProduction	9ca3:049e	9ca3:04b2	w2d_countCityProduction	9d53:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_pillageProduction	9ca3:049e	9ca3:0540	w2d_cityProductionLevel	9d53:0779	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_razeCityMap	a427:00e9	a427:00f7	w2d_getCityAt	820d:047a	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_recruitCityArmy	9ee3:0ce5	9ee3:0d0a	w2d_findCityProductionSlot	9d53:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_recruitCityArmy	9ee3:0ce5	9ee3:0d1e	w2d_prepareNewArmy	76d4:0518	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_relocateSelectedArmies	6eb2:0724	6eb2:07cc	w2d_clearVacatedArmyTile	76d4:01b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_resetLegal	9901:15a8	9901:16b1	w2d_resetCity	9901:16fc	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_resetLegal	9901:15a8	9901:16e2	w2d_resetCity	9901:16fc	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_runFight	838b:0966	838b:09ef	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_runFight	838b:0966	838b:0a14	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_sackProduction	9ca3:0559	9ca3:0573	w2d_countCityProduction	9d53:079c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_sackProduction	9ca3:0559	9ca3:0608	w2d_cityProductionLevel	9d53:0779	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_scanThisArmyLoc	9901:25e8	9901:2631	w2d_testMovement	9901:0139	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_sendPillageOrder	1605:21e7	1605:21ff	w2d_xDice	1a59:0684	Original DOS far CALL
+warlords2-deluxe	2.2.6	w2d_sendRazeOrder	1605:2316	1605:2334	w2d_xDice	1a59:0684	Original DOS far CALL
+warlords2-deluxe	2.2.6	w2d_sendRazeOrder	1605:2316	1605:2347	w2d_xDice	1a59:0684	Original DOS far CALL
+warlords2-deluxe	2.2.6	w2d_sendSackOrder	1605:227d	1605:2295	w2d_xDice	1a59:0684	Original DOS far CALL
+warlords2-deluxe	2.2.6	w2d_setLegal	9901:133f	9901:1371	w2d_resetLegal	9901:15a8	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_setMoveMemory	9901:0449	9901:0464	w2d_clearStorePaths	9901:0469	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_setScenarioTurnOrder	91cd:2565	91cd:25b7	w2d_scenarioDice	1c92:02b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setScenarioTurnOrder	91cd:2565	91cd:25c8	w2d_scenarioDice	1c92:02b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setShortDist	9901:033f	9901:042e	w2d_lordsDirection	6eb2:10d3	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setStorePath	9901:2173	9901:2211	w2d_lordsDistance	6eb2:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setTerrain	9901:177c	9901:1791	w2d_setMoveMemory	9901:0449	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_setTerrain	9901:177c	9901:1a04	w2d_inPortCity	9901:1ab2	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_setupScenarioCities	911d:03c5	911d:04a5	w2d_getCityAt	820d:047a	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setupScenarioCities	911d:03c5	911d:04d4	w2d_setCityTileOwner	8304:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setupScenarioCities	911d:03c5	911d:0504	w2d_setCityTileOwner	8304:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setupScenarioCities	911d:03c5	911d:0554	w2d_setCityTileOwner	8304:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setupScenarioCities	911d:03c5	911d:0574	w2d_scenarioDice	1c92:02b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setupScenarioCities	911d:03c5	911d:0645	w2d_cityProductionLevel	9d53:0779	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setupScenarioSites	8f45:0000	8f45:006b	w2d_scenarioDice	1c92:02b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setupScenarioSites	8f45:0000	8f45:0128	w2d_scenarioDice	1c92:02b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setupScenarioSites	8f45:0000	8f45:019e	w2d_scenarioDice	1c92:02b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setupScenarioSites	8f45:0000	8f45:0323	w2d_scenarioDice	1c92:02b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setupScenarioSites	8f45:0000	8f45:039d	w2d_lordsDistance	6eb2:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setupScenarioSites	8f45:0000	8f45:03c3	w2d_scenarioDice	1c92:02b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setupScenarioSites	8f45:0000	8f45:03da	w2d_scenarioDice	1c92:02b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setupScenarioSites	8f45:0000	8f45:0488	w2d_scenarioDice	1c92:02b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setupScenarioSites	8f45:0000	8f45:0502	w2d_lordsDistance	6eb2:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setupScenarioSites	8f45:0000	8f45:0528	w2d_scenarioDice	1c92:02b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setupScenarioSites	8f45:0000	8f45:053f	w2d_scenarioDice	1c92:02b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setupScenarioSites	8f45:0000	8f45:0565	w2d_scenarioDice	1c92:02b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139	9901:0166	w2d_lordsDistance	6eb2:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139	9901:01a8	w2d_setMoveMemory	9901:0449	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139	9901:01df	w2d_checkStore	9901:1f6f	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139	9901:01fa	w2d_checkStore	9901:1f6f	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139	9901:0213	w2d_setShortDist	9901:033f	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139	9901:022c	w2d_setLegal	9901:133f	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139	9901:02be	w2d_doScan	9901:048c	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139	9901:02ef	w2d_generatePath	9901:1b8e	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139	9901:0308	w2d_andTrackIt	9901:1e32	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139	9901:0322	w2d_setStorePath	9901:2173	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139	9901:0332	w2d_resetLegal	9901:15a8	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_victoryLegal	9ca3:0621	9ca3:0635	w2d_findPillageAmount	9ca3:0442	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_victoryLegal	9ca3:0621	9ca3:0654	w2d_findSackAmount	9ca3:03d9	Original DOS relative CALL
 warlords2-deluxe	2.2.6	w2d_xDataCRC32	1da8:1024	1da8:1063	w2d_xorChecksumWords	1da8:0f32	Original DOS relative CALL
-warlords2-deluxe	2.2.6	w2d_xDice	1a59:0684		w2d_rand	1000:293c	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_xFadePortionToBlack	23e2:04f6		w2d_clearPaletteAttributes	23e2:02ba	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_xFadePortionToBlack	23e2:04f6		w2d_xFadePortionToColor	23e2:0512	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_xFadeToBlack	23e2:041e		w2d_clearPaletteAttributes	23e2:02ba	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_xFadeToBlack	23e2:041e		w2d_xFadePortionToColor	23e2:0512	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_xFadeToColor	23e2:043a		w2d_clearPaletteAttributes	23e2:02ba	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_xFadeToColor	23e2:043a		w2d_xFadePortionToColor	23e2:0512	Ghidra target pair
-warlords2-deluxe	2.2.6	w2d_xFileCRC32	1da8:0f82		w2d_xHandleCRC32	1da8:0fcb	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_xDice	1a59:0684	1a59:06a8	w2d_rand	1000:293c	Original DOS far CALL
+warlords2-deluxe	2.2.6	w2d_xFadePortionToBlack	23e2:04f6	23e2:0506	w2d_xFadePortionToColor	23e2:0512	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_xFadePortionToBlack	23e2:04f6	23e2:050d	w2d_clearPaletteAttributes	23e2:02ba	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_xFadeToBlack	23e2:041e	23e2:042e	w2d_xFadePortionToColor	23e2:0512	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_xFadeToBlack	23e2:041e	23e2:0435	w2d_clearPaletteAttributes	23e2:02ba	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_xFadeToColor	23e2:043a	23e2:044e	w2d_xFadePortionToColor	23e2:0512	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_xFadeToColor	23e2:043a	23e2:0455	w2d_clearPaletteAttributes	23e2:02ba	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_xFileCRC32	1da8:0f82	1da8:0fad	w2d_xHandleCRC32	1da8:0fcb	Original DOS relative CALL
 warlords2-deluxe	2.2.6	w2d_xHandleCRC32	1da8:0fcb	1da8:0ff1	w2d_xorChecksumWords	1da8:0f32	Original DOS relative CALL
-warlords2-deluxe	2.2.6	w2d_xInitDice	1a59:0709		w2d_srand	1000:292b	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_xInitDice	1a59:0709	1a59:0720	w2d_srand	1000:292b	Original DOS far CALL

@@ -385,9 +385,11 @@ warlords2-classic	1.11	w2c_walkPath	1b54:086d	1b54:09e7	w2c_armiesAtTile	1c4e:00
 warlords2-classic	1.11	w2c_walkPath	1b54:086d	1b54:0a66	w2c_placeStackAtStep	1b54:053c	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_walkPath	1b54:086d	1b54:0b07	w2c_canUseLastMovePoint	1b54:0b52	UNCONDITIONAL_CALL
 warlords2-deluxe	2.2	w2d_andTrackIt	988c:1e32		w2d_lordsCurmv0	6e3f:113e	Ghidra target pair
+warlords2-deluxe	2.2	w2d_applyCityProduction	9cde:008d		w2d_findCityProductionSlot	9cde:0000	Ghidra target pair
 warlords2-deluxe	2.2	w2d_canUseLastArmyMove	6e3f:0ec3		w2d_getRuinAt	8197:04f1	Ghidra target pair
 warlords2-deluxe	2.2	w2d_checkStore	988c:1f6f		w2d_checkThisStore	988c:1fc0	Ghidra target pair
 warlords2-deluxe	2.2	w2d_checkThisStore	988c:1fc0		w2d_onStorePath	988c:20c8	Ghidra target pair
+warlords2-deluxe	2.2	w2d_chooseCityProduction	9cde:0037		w2d_applyCityProduction	9cde:008d	Ghidra target pair
 warlords2-deluxe	2.2	w2d_chooseOccupy	9c2e:031f		w2d_openOccupiedProduction	9c2e:0353	Ghidra target pair
 warlords2-deluxe	2.2	w2d_choosePillage	9c2e:0384		w2d_sendPillageOrder	1748:21ec	Ghidra target pair
 warlords2-deluxe	2.2	w2d_chooseRaze	9c2e:0241		w2d_sendRazeOrder	1748:231b	Ghidra target pair
@@ -427,6 +429,8 @@ warlords2-deluxe	2.2	w2d_orderSelectedArmy	6e3f:1243		w2d_testMovement	988c:0139
 warlords2-deluxe	2.2	w2d_pillageProduction	9c2e:049e		w2d_cityProductionLevel	9cde:0779	Ghidra target pair
 warlords2-deluxe	2.2	w2d_pillageProduction	9c2e:049e		w2d_countCityProduction	9cde:079c	Ghidra target pair
 warlords2-deluxe	2.2	w2d_razeCityMap	a3b2:00e9		w2d_getCityAt	8197:047e	Ghidra target pair
+warlords2-deluxe	2.2	w2d_recruitCityArmy	9e6e:0ce5		w2d_findCityProductionSlot	9cde:0000	Ghidra target pair
+warlords2-deluxe	2.2	w2d_recruitCityArmy	9e6e:0ce5		w2d_prepareNewArmy	7661:0518	Ghidra target pair
 warlords2-deluxe	2.2	w2d_relocateSelectedArmies	6e3f:0724		w2d_clearVacatedArmyTile	7661:01b8	Ghidra target pair
 warlords2-deluxe	2.2	w2d_resetLegal	988c:15a8		w2d_resetCity	988c:16fc	Ghidra target pair
 warlords2-deluxe	2.2	w2d_runFight	8316:0966		w2d_xDice	1b9c:067b	Ghidra target pair
@@ -465,9 +469,11 @@ warlords2-deluxe	2.2	w2d_xFadeToColor	2523:043d		w2d_xFadePortionToColor	2523:05
 warlords2-deluxe	2.2	w2d_xFileCRC32	1eea:0f89		w2d_xHandleCRC32	1eea:0fd2	Ghidra target pair
 warlords2-deluxe	2.2	w2d_xHandleCRC32	1eea:0fd2	1eea:0ff8	w2d_xorChecksumWords	1eea:0f39	Original DOS relative CALL
 warlords2-deluxe	2.2.3	w2d_andTrackIt	98d4:1e32		w2d_lordsCurmv0	6e87:113e	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_applyCityProduction	9d26:008d		w2d_findCityProductionSlot	9d26:0000	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_canUseLastArmyMove	6e87:0ec3		w2d_getRuinAt	81df:04f1	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_checkStore	98d4:1f6f		w2d_checkThisStore	98d4:1fc0	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_checkThisStore	98d4:1fc0		w2d_onStorePath	98d4:20c8	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_chooseCityProduction	9d26:0037		w2d_applyCityProduction	9d26:008d	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_chooseOccupy	9c76:031f		w2d_openOccupiedProduction	9c76:0353	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_choosePillage	9c76:0384		w2d_sendPillageOrder	1762:21e9	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_chooseRaze	9c76:0241		w2d_sendRazeOrder	1762:2318	Ghidra target pair
@@ -507,6 +513,8 @@ warlords2-deluxe	2.2.3	w2d_orderSelectedArmy	6e87:1243		w2d_testMovement	98d4:01
 warlords2-deluxe	2.2.3	w2d_pillageProduction	9c76:049e		w2d_cityProductionLevel	9d26:0779	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_pillageProduction	9c76:049e		w2d_countCityProduction	9d26:079c	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_razeCityMap	a3fa:00e9		w2d_getCityAt	81df:047e	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_recruitCityArmy	9eb6:0ce5		w2d_findCityProductionSlot	9d26:0000	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_recruitCityArmy	9eb6:0ce5		w2d_prepareNewArmy	76a9:0518	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_relocateSelectedArmies	6e87:0724		w2d_clearVacatedArmyTile	76a9:01b8	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_resetLegal	98d4:15a8		w2d_resetCity	98d4:16fc	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_runFight	835e:0966		w2d_xDice	1bb7:0676	Ghidra target pair
@@ -545,9 +553,11 @@ warlords2-deluxe	2.2.3	w2d_xFadeToColor	253f:043c		w2d_xFadePortionToColor	253f:
 warlords2-deluxe	2.2.3	w2d_xFileCRC32	1f05:0f84		w2d_xHandleCRC32	1f05:0fcd	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_xHandleCRC32	1f05:0fcd	1f05:0ff3	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
 warlords2-deluxe	2.2.4	w2d_andTrackIt	98d6:1e32		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_applyCityProduction	9d28:008d		w2d_findCityProductionSlot	9d28:0000	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_canUseLastArmyMove	6e89:0ec3		w2d_getRuinAt	81e1:04f1	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_checkStore	98d6:1f6f		w2d_checkThisStore	98d6:1fc0	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_checkThisStore	98d6:1fc0		w2d_onStorePath	98d6:20c8	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_chooseCityProduction	9d28:0037		w2d_applyCityProduction	9d28:008d	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_chooseOccupy	9c78:031f		w2d_openOccupiedProduction	9c78:0353	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_choosePillage	9c78:0384		w2d_sendPillageOrder	1762:21e9	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_chooseRaze	9c78:0241		w2d_sendRazeOrder	1762:2318	Ghidra target pair
@@ -587,6 +597,8 @@ warlords2-deluxe	2.2.4	w2d_orderSelectedArmy	6e89:1243		w2d_testMovement	98d6:01
 warlords2-deluxe	2.2.4	w2d_pillageProduction	9c78:049e		w2d_cityProductionLevel	9d28:0779	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_pillageProduction	9c78:049e		w2d_countCityProduction	9d28:079c	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_razeCityMap	a3fc:00e9		w2d_getCityAt	81e1:047e	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_recruitCityArmy	9eb8:0ce5		w2d_findCityProductionSlot	9d28:0000	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_recruitCityArmy	9eb8:0ce5		w2d_prepareNewArmy	76ab:0518	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_relocateSelectedArmies	6e89:0724		w2d_clearVacatedArmyTile	76ab:01b8	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_resetLegal	98d6:15a8		w2d_resetCity	98d6:16fc	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_runFight	8360:0966		w2d_xDice	1bb7:0676	Ghidra target pair
@@ -625,9 +637,11 @@ warlords2-deluxe	2.2.4	w2d_xFadeToColor	253f:043c		w2d_xFadePortionToColor	253f:
 warlords2-deluxe	2.2.4	w2d_xFileCRC32	1f05:0f84		w2d_xHandleCRC32	1f05:0fcd	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_xHandleCRC32	1f05:0fcd	1f05:0ff3	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_andTrackIt	98d6:1e32		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_applyCityProduction	9d28:008d		w2d_findCityProductionSlot	9d28:0000	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_canUseLastArmyMove	6e89:0ec3		w2d_getRuinAt	81e1:04f1	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_checkStore	98d6:1f6f		w2d_checkThisStore	98d6:1fc0	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_checkThisStore	98d6:1fc0		w2d_onStorePath	98d6:20c8	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_chooseCityProduction	9d28:0037		w2d_applyCityProduction	9d28:008d	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_chooseOccupy	9c78:031f		w2d_openOccupiedProduction	9c78:0353	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_choosePillage	9c78:0384		w2d_sendPillageOrder	1762:21e9	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_chooseRaze	9c78:0241		w2d_sendRazeOrder	1762:2318	Ghidra target pair
@@ -667,6 +681,8 @@ warlords2-deluxe	2.2.4-fast-pc	w2d_orderSelectedArmy	6e89:1243		w2d_testMovement
 warlords2-deluxe	2.2.4-fast-pc	w2d_pillageProduction	9c78:049e		w2d_cityProductionLevel	9d28:0779	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_pillageProduction	9c78:049e		w2d_countCityProduction	9d28:079c	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_razeCityMap	a3fc:00e9		w2d_getCityAt	81e1:047e	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_recruitCityArmy	9eb8:0ce5		w2d_findCityProductionSlot	9d28:0000	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_recruitCityArmy	9eb8:0ce5		w2d_prepareNewArmy	76ab:0518	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_relocateSelectedArmies	6e89:0724		w2d_clearVacatedArmyTile	76ab:01b8	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_resetLegal	98d6:15a8		w2d_resetCity	98d6:16fc	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_runFight	8360:0966		w2d_xDice	1bb7:0676	Ghidra target pair
@@ -705,9 +721,11 @@ warlords2-deluxe	2.2.4-fast-pc	w2d_xFadeToColor	253f:043c		w2d_xFadePortionToCol
 warlords2-deluxe	2.2.4-fast-pc	w2d_xFileCRC32	1f05:0f84		w2d_xHandleCRC32	1f05:0fcd	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_xHandleCRC32	1f05:0fcd	1f05:0ff3	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	w2d_andTrackIt	97ae:1e32		w2d_lordsCurmv0	6e73:113e	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_applyCityProduction	9c00:008d		w2d_findCityProductionSlot	9c00:0000	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_canUseLastArmyMove	6e73:0ec3		w2d_getRuinAt	80dc:04ed	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_checkStore	97ae:1f6f		w2d_checkThisStore	97ae:1fc0	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_checkThisStore	97ae:1fc0		w2d_onStorePath	97ae:20c8	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_chooseCityProduction	9c00:0037		w2d_applyCityProduction	9c00:008d	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_chooseOccupy	9b50:031f		w2d_openOccupiedProduction	9b50:0353	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_choosePillage	9b50:0384		w2d_sendPillageOrder	1605:2186	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_chooseRaze	9b50:0241		w2d_sendRazeOrder	1605:22b5	Ghidra target pair
@@ -747,6 +765,8 @@ warlords2-deluxe	2.2.5-demo	w2d_orderSelectedArmy	6e73:1243		w2d_testMovement	97
 warlords2-deluxe	2.2.5-demo	w2d_pillageProduction	9b50:049e		w2d_cityProductionLevel	9c00:0779	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_pillageProduction	9b50:049e		w2d_countCityProduction	9c00:079c	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_razeCityMap	a2d4:00e9		w2d_getCityAt	80dc:047a	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_recruitCityArmy	9d90:0ce5		w2d_findCityProductionSlot	9c00:0000	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_recruitCityArmy	9d90:0ce5		w2d_prepareNewArmy	7695:0518	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_relocateSelectedArmies	6e73:0724		w2d_clearVacatedArmyTile	7695:01b8	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_resetLegal	97ae:15a8		w2d_resetCity	97ae:16fc	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_runFight	825a:0966		w2d_xDice	1a53:0683	Ghidra target pair
@@ -785,9 +805,11 @@ warlords2-deluxe	2.2.5-demo	w2d_xFadeToColor	23dc:0439		w2d_xFadePortionToColor	
 warlords2-deluxe	2.2.5-demo	w2d_xFileCRC32	1da2:0f81		w2d_xHandleCRC32	1da2:0fca	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_xHandleCRC32	1da2:0fca	1da2:0ff0	w2d_xorChecksumWords	1da2:0f31	Original DOS relative CALL
 warlords2-deluxe	2.2.6	w2d_andTrackIt	9901:1e32		w2d_lordsCurmv0	6eb2:113e	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_applyCityProduction	9d53:008d		w2d_findCityProductionSlot	9d53:0000	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_canUseLastArmyMove	6eb2:0ec3		w2d_getRuinAt	820d:04ed	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_checkStore	9901:1f6f		w2d_checkThisStore	9901:1fc0	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_checkThisStore	9901:1fc0		w2d_onStorePath	9901:20c8	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_chooseCityProduction	9d53:0037		w2d_applyCityProduction	9d53:008d	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_chooseOccupy	9ca3:031f		w2d_openOccupiedProduction	9ca3:0353	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_choosePillage	9ca3:0384		w2d_sendPillageOrder	1605:21e7	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_chooseRaze	9ca3:0241		w2d_sendRazeOrder	1605:2316	Ghidra target pair
@@ -827,6 +849,8 @@ warlords2-deluxe	2.2.6	w2d_orderSelectedArmy	6eb2:1243		w2d_testMovement	9901:01
 warlords2-deluxe	2.2.6	w2d_pillageProduction	9ca3:049e		w2d_cityProductionLevel	9d53:0779	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_pillageProduction	9ca3:049e		w2d_countCityProduction	9d53:079c	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_razeCityMap	a427:00e9		w2d_getCityAt	820d:047a	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_recruitCityArmy	9ee3:0ce5		w2d_findCityProductionSlot	9d53:0000	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_recruitCityArmy	9ee3:0ce5		w2d_prepareNewArmy	76d4:0518	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_relocateSelectedArmies	6eb2:0724		w2d_clearVacatedArmyTile	76d4:01b8	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_resetLegal	9901:15a8		w2d_resetCity	9901:16fc	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_runFight	838b:0966		w2d_xDice	1a59:0684	Ghidra target pair

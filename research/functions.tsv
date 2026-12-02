@@ -6149,10 +6149,10 @@ warlords2-deluxe	2.2	7661:0087	FUN_7661_0087			w2d_collectArmiesAt	305
 warlords2-deluxe	2.2	7661:01b8	FUN_7661_01b8			w2d_clearVacatedArmyTile	169
 warlords2-deluxe	2.2	7661:0261	FUN_7661_0261				153
 warlords2-deluxe	2.2	7661:02fa	FUN_7661_02fa				62
-warlords2-deluxe	2.2	7661:0338	FUN_7661_0338				238
+warlords2-deluxe	2.2	7661:0338	FUN_7661_0338			w2d_installNewArmy	238
 warlords2-deluxe	2.2	7661:0426	FUN_7661_0426				38
 warlords2-deluxe	2.2	7661:044c	FUN_7661_044c				204
-warlords2-deluxe	2.2	7661:0518	FUN_7661_0518				194
+warlords2-deluxe	2.2	7661:0518	FUN_7661_0518			w2d_prepareNewArmy	194
 warlords2-deluxe	2.2	7661:05da	FUN_7661_05da			w2d_clearArmyRecord	180
 warlords2-deluxe	2.2	7661:068e	FUN_7661_068e				504
 warlords2-deluxe	2.2	7661:0886	FUN_7661_0886				132
@@ -6324,7 +6324,7 @@ warlords2-deluxe	2.2	8150:025f	FUN_8150_025f				128
 warlords2-deluxe	2.2	8150:02df	FUN_8150_02df				269
 warlords2-deluxe	2.2	8150:03ec	FUN_8150_03ec				64
 warlords2-deluxe	2.2	8150:042c	FUN_8150_042c				37
-warlords2-deluxe	2.2	8197:0000	FUN_8197_0000				743
+warlords2-deluxe	2.2	8197:0000	FUN_8197_0000			w2d_rebuildOccupancy	743
 warlords2-deluxe	2.2	8197:02e7	FUN_8197_02e7				181
 warlords2-deluxe	2.2	8197:039c	FUN_8197_039c				140
 warlords2-deluxe	2.2	8197:0428	FUN_8197_0428				86
@@ -6755,10 +6755,10 @@ warlords2-deluxe	2.2	9c2e:08b3	FUN_9c2e_08b3				5
 warlords2-deluxe	2.2	9c2e:08b8	FUN_9c2e_08b8			w2d_msgSack	188
 warlords2-deluxe	2.2	9c2e:0974	FUN_9c2e_0974			w2d_msgPillage	188
 warlords2-deluxe	2.2	9c2e:0a30	FUN_9c2e_0a30			w2d_msgRaze	191
-warlords2-deluxe	2.2	9cde:0000	FUN_9cde_0000				55
-warlords2-deluxe	2.2	9cde:0037	FUN_9cde_0037				86
-warlords2-deluxe	2.2	9cde:008d	FUN_9cde_008d				114
-warlords2-deluxe	2.2	9cde:00ff	FUN_9cde_00ff				132
+warlords2-deluxe	2.2	9cde:0000	FUN_9cde_0000			w2d_findCityProductionSlot	55
+warlords2-deluxe	2.2	9cde:0037	FUN_9cde_0037			w2d_chooseCityProduction	86
+warlords2-deluxe	2.2	9cde:008d	FUN_9cde_008d			w2d_applyCityProduction	114
+warlords2-deluxe	2.2	9cde:00ff	FUN_9cde_00ff			w2d_stopCityProduction	132
 warlords2-deluxe	2.2	9cde:0183	FUN_9cde_0183				90
 warlords2-deluxe	2.2	9cde:01dd	FUN_9cde_01dd				405
 warlords2-deluxe	2.2	9cde:0372	FUN_9cde_0372				254
@@ -6798,7 +6798,7 @@ warlords2-deluxe	2.2	9e6e:098f	FUN_9e6e_098f				309
 warlords2-deluxe	2.2	9e6e:0ac4	FUN_9e6e_0ac4				60
 warlords2-deluxe	2.2	9e6e:0b00	FUN_9e6e_0b00				342
 warlords2-deluxe	2.2	9e6e:0c56	FUN_9e6e_0c56				143
-warlords2-deluxe	2.2	9e6e:0ce5	FUN_9e6e_0ce5				547
+warlords2-deluxe	2.2	9e6e:0ce5	FUN_9e6e_0ce5			w2d_recruitCityArmy	547
 warlords2-deluxe	2.2	9f60:0000	FUN_9f60_0000				112
 warlords2-deluxe	2.2	9f60:0070	FUN_9f60_0070				177
 warlords2-deluxe	2.2	9f74:0000	FUN_9f74_0000				330
@@ -8593,10 +8593,10 @@ warlords2-deluxe	2.2.3	76a9:0087	FUN_76a9_0087			w2d_collectArmiesAt	305
 warlords2-deluxe	2.2.3	76a9:01b8	FUN_76a9_01b8			w2d_clearVacatedArmyTile	169
 warlords2-deluxe	2.2.3	76a9:0261	FUN_76a9_0261				153
 warlords2-deluxe	2.2.3	76a9:02fa	FUN_76a9_02fa				62
-warlords2-deluxe	2.2.3	76a9:0338	FUN_76a9_0338				238
+warlords2-deluxe	2.2.3	76a9:0338	FUN_76a9_0338			w2d_installNewArmy	238
 warlords2-deluxe	2.2.3	76a9:0426	FUN_76a9_0426				38
 warlords2-deluxe	2.2.3	76a9:044c	FUN_76a9_044c				204
-warlords2-deluxe	2.2.3	76a9:0518	FUN_76a9_0518				194
+warlords2-deluxe	2.2.3	76a9:0518	FUN_76a9_0518			w2d_prepareNewArmy	194
 warlords2-deluxe	2.2.3	76a9:05da	FUN_76a9_05da			w2d_clearArmyRecord	180
 warlords2-deluxe	2.2.3	76a9:068e	FUN_76a9_068e				504
 warlords2-deluxe	2.2.3	76a9:0886	FUN_76a9_0886				132
@@ -8768,7 +8768,7 @@ warlords2-deluxe	2.2.3	8198:025f	FUN_8198_025f				128
 warlords2-deluxe	2.2.3	8198:02df	FUN_8198_02df				269
 warlords2-deluxe	2.2.3	8198:03ec	FUN_8198_03ec				64
 warlords2-deluxe	2.2.3	8198:042c	FUN_8198_042c				37
-warlords2-deluxe	2.2.3	81df:0000	FUN_81df_0000				743
+warlords2-deluxe	2.2.3	81df:0000	FUN_81df_0000			w2d_rebuildOccupancy	743
 warlords2-deluxe	2.2.3	81df:02e7	FUN_81df_02e7				181
 warlords2-deluxe	2.2.3	81df:039c	FUN_81df_039c				140
 warlords2-deluxe	2.2.3	81df:0428	FUN_81df_0428				86
@@ -9199,10 +9199,10 @@ warlords2-deluxe	2.2.3	9c76:08b3	FUN_9c76_08b3				5
 warlords2-deluxe	2.2.3	9c76:08b8	FUN_9c76_08b8			w2d_msgSack	188
 warlords2-deluxe	2.2.3	9c76:0974	FUN_9c76_0974			w2d_msgPillage	188
 warlords2-deluxe	2.2.3	9c76:0a30	FUN_9c76_0a30			w2d_msgRaze	191
-warlords2-deluxe	2.2.3	9d26:0000	FUN_9d26_0000				55
-warlords2-deluxe	2.2.3	9d26:0037	FUN_9d26_0037				86
-warlords2-deluxe	2.2.3	9d26:008d	FUN_9d26_008d				114
-warlords2-deluxe	2.2.3	9d26:00ff	FUN_9d26_00ff				132
+warlords2-deluxe	2.2.3	9d26:0000	FUN_9d26_0000			w2d_findCityProductionSlot	55
+warlords2-deluxe	2.2.3	9d26:0037	FUN_9d26_0037			w2d_chooseCityProduction	86
+warlords2-deluxe	2.2.3	9d26:008d	FUN_9d26_008d			w2d_applyCityProduction	114
+warlords2-deluxe	2.2.3	9d26:00ff	FUN_9d26_00ff			w2d_stopCityProduction	132
 warlords2-deluxe	2.2.3	9d26:0183	FUN_9d26_0183				90
 warlords2-deluxe	2.2.3	9d26:01dd	FUN_9d26_01dd				405
 warlords2-deluxe	2.2.3	9d26:0372	FUN_9d26_0372				254
@@ -9242,7 +9242,7 @@ warlords2-deluxe	2.2.3	9eb6:098f	FUN_9eb6_098f				309
 warlords2-deluxe	2.2.3	9eb6:0ac4	FUN_9eb6_0ac4				60
 warlords2-deluxe	2.2.3	9eb6:0b00	FUN_9eb6_0b00				342
 warlords2-deluxe	2.2.3	9eb6:0c56	FUN_9eb6_0c56				143
-warlords2-deluxe	2.2.3	9eb6:0ce5	FUN_9eb6_0ce5				547
+warlords2-deluxe	2.2.3	9eb6:0ce5	FUN_9eb6_0ce5			w2d_recruitCityArmy	547
 warlords2-deluxe	2.2.3	9fa8:0000	FUN_9fa8_0000				112
 warlords2-deluxe	2.2.3	9fa8:0070	FUN_9fa8_0070				177
 warlords2-deluxe	2.2.3	9fbc:0000	FUN_9fbc_0000				330
@@ -11049,10 +11049,10 @@ warlords2-deluxe	2.2.4	76ab:0087	FUN_76ab_0087			w2d_collectArmiesAt	305
 warlords2-deluxe	2.2.4	76ab:01b8	FUN_76ab_01b8			w2d_clearVacatedArmyTile	169
 warlords2-deluxe	2.2.4	76ab:0261	FUN_76ab_0261				153
 warlords2-deluxe	2.2.4	76ab:02fa	FUN_76ab_02fa				62
-warlords2-deluxe	2.2.4	76ab:0338	FUN_76ab_0338				238
+warlords2-deluxe	2.2.4	76ab:0338	FUN_76ab_0338			w2d_installNewArmy	238
 warlords2-deluxe	2.2.4	76ab:0426	FUN_76ab_0426				38
 warlords2-deluxe	2.2.4	76ab:044c	FUN_76ab_044c				204
-warlords2-deluxe	2.2.4	76ab:0518	FUN_76ab_0518				194
+warlords2-deluxe	2.2.4	76ab:0518	FUN_76ab_0518			w2d_prepareNewArmy	194
 warlords2-deluxe	2.2.4	76ab:05da	FUN_76ab_05da			w2d_clearArmyRecord	180
 warlords2-deluxe	2.2.4	76ab:068e	FUN_76ab_068e				504
 warlords2-deluxe	2.2.4	76ab:0886	FUN_76ab_0886				132
@@ -11225,7 +11225,7 @@ warlords2-deluxe	2.2.4	819a:025f	FUN_819a_025f				128
 warlords2-deluxe	2.2.4	819a:02df	FUN_819a_02df				269
 warlords2-deluxe	2.2.4	819a:03ec	FUN_819a_03ec				64
 warlords2-deluxe	2.2.4	819a:042c	FUN_819a_042c				37
-warlords2-deluxe	2.2.4	81e1:0000	FUN_81e1_0000				743
+warlords2-deluxe	2.2.4	81e1:0000	FUN_81e1_0000			w2d_rebuildOccupancy	743
 warlords2-deluxe	2.2.4	81e1:02e7	FUN_81e1_02e7				181
 warlords2-deluxe	2.2.4	81e1:039c	FUN_81e1_039c				140
 warlords2-deluxe	2.2.4	81e1:0428	FUN_81e1_0428				86
@@ -11672,10 +11672,10 @@ warlords2-deluxe	2.2.4	9c78:08b3	FUN_9c78_08b3				5
 warlords2-deluxe	2.2.4	9c78:08b8	FUN_9c78_08b8			w2d_msgSack	188
 warlords2-deluxe	2.2.4	9c78:0974	FUN_9c78_0974			w2d_msgPillage	188
 warlords2-deluxe	2.2.4	9c78:0a30	FUN_9c78_0a30			w2d_msgRaze	191
-warlords2-deluxe	2.2.4	9d28:0000	FUN_9d28_0000				55
-warlords2-deluxe	2.2.4	9d28:0037	FUN_9d28_0037				86
-warlords2-deluxe	2.2.4	9d28:008d	FUN_9d28_008d				114
-warlords2-deluxe	2.2.4	9d28:00ff	FUN_9d28_00ff				131
+warlords2-deluxe	2.2.4	9d28:0000	FUN_9d28_0000			w2d_findCityProductionSlot	55
+warlords2-deluxe	2.2.4	9d28:0037	FUN_9d28_0037			w2d_chooseCityProduction	86
+warlords2-deluxe	2.2.4	9d28:008d	FUN_9d28_008d			w2d_applyCityProduction	114
+warlords2-deluxe	2.2.4	9d28:00ff	FUN_9d28_00ff			w2d_stopCityProduction	131
 warlords2-deluxe	2.2.4	9d28:0183	FUN_9d28_0183				90
 warlords2-deluxe	2.2.4	9d28:01dd	FUN_9d28_01dd				405
 warlords2-deluxe	2.2.4	9d28:0372	FUN_9d28_0372				254
@@ -11715,7 +11715,7 @@ warlords2-deluxe	2.2.4	9eb8:098f	FUN_9eb8_098f				309
 warlords2-deluxe	2.2.4	9eb8:0ac4	FUN_9eb8_0ac4				60
 warlords2-deluxe	2.2.4	9eb8:0b00	FUN_9eb8_0b00				342
 warlords2-deluxe	2.2.4	9eb8:0c56	FUN_9eb8_0c56				143
-warlords2-deluxe	2.2.4	9eb8:0ce5	FUN_9eb8_0ce5				547
+warlords2-deluxe	2.2.4	9eb8:0ce5	FUN_9eb8_0ce5			w2d_recruitCityArmy	547
 warlords2-deluxe	2.2.4	9faa:0000	FUN_9faa_0000				112
 warlords2-deluxe	2.2.4	9faa:0070	FUN_9faa_0070				177
 warlords2-deluxe	2.2.4	9fbe:0000	FUN_9fbe_0000				330
@@ -13531,10 +13531,10 @@ warlords2-deluxe	2.2.4-fast-pc	76ab:0087	FUN_76ab_0087			w2d_collectArmiesAt	305
 warlords2-deluxe	2.2.4-fast-pc	76ab:01b8	FUN_76ab_01b8			w2d_clearVacatedArmyTile	169
 warlords2-deluxe	2.2.4-fast-pc	76ab:0261	FUN_76ab_0261				153
 warlords2-deluxe	2.2.4-fast-pc	76ab:02fa	FUN_76ab_02fa				62
-warlords2-deluxe	2.2.4-fast-pc	76ab:0338	FUN_76ab_0338				238
+warlords2-deluxe	2.2.4-fast-pc	76ab:0338	FUN_76ab_0338			w2d_installNewArmy	238
 warlords2-deluxe	2.2.4-fast-pc	76ab:0426	FUN_76ab_0426				38
 warlords2-deluxe	2.2.4-fast-pc	76ab:044c	FUN_76ab_044c				204
-warlords2-deluxe	2.2.4-fast-pc	76ab:0518	FUN_76ab_0518				194
+warlords2-deluxe	2.2.4-fast-pc	76ab:0518	FUN_76ab_0518			w2d_prepareNewArmy	194
 warlords2-deluxe	2.2.4-fast-pc	76ab:05da	FUN_76ab_05da			w2d_clearArmyRecord	180
 warlords2-deluxe	2.2.4-fast-pc	76ab:068e	FUN_76ab_068e				504
 warlords2-deluxe	2.2.4-fast-pc	76ab:0886	FUN_76ab_0886				132
@@ -13706,7 +13706,7 @@ warlords2-deluxe	2.2.4-fast-pc	819a:025f	FUN_819a_025f				128
 warlords2-deluxe	2.2.4-fast-pc	819a:02df	FUN_819a_02df				269
 warlords2-deluxe	2.2.4-fast-pc	819a:03ec	FUN_819a_03ec				64
 warlords2-deluxe	2.2.4-fast-pc	819a:042c	FUN_819a_042c				37
-warlords2-deluxe	2.2.4-fast-pc	81e1:0000	FUN_81e1_0000				743
+warlords2-deluxe	2.2.4-fast-pc	81e1:0000	FUN_81e1_0000			w2d_rebuildOccupancy	743
 warlords2-deluxe	2.2.4-fast-pc	81e1:02e7	FUN_81e1_02e7				181
 warlords2-deluxe	2.2.4-fast-pc	81e1:039c	FUN_81e1_039c				140
 warlords2-deluxe	2.2.4-fast-pc	81e1:0428	FUN_81e1_0428				86
@@ -14137,10 +14137,10 @@ warlords2-deluxe	2.2.4-fast-pc	9c78:08b3	FUN_9c78_08b3				5
 warlords2-deluxe	2.2.4-fast-pc	9c78:08b8	FUN_9c78_08b8			w2d_msgSack	188
 warlords2-deluxe	2.2.4-fast-pc	9c78:0974	FUN_9c78_0974			w2d_msgPillage	188
 warlords2-deluxe	2.2.4-fast-pc	9c78:0a30	FUN_9c78_0a30			w2d_msgRaze	191
-warlords2-deluxe	2.2.4-fast-pc	9d28:0000	FUN_9d28_0000				55
-warlords2-deluxe	2.2.4-fast-pc	9d28:0037	FUN_9d28_0037				86
-warlords2-deluxe	2.2.4-fast-pc	9d28:008d	FUN_9d28_008d				114
-warlords2-deluxe	2.2.4-fast-pc	9d28:00ff	FUN_9d28_00ff				131
+warlords2-deluxe	2.2.4-fast-pc	9d28:0000	FUN_9d28_0000			w2d_findCityProductionSlot	55
+warlords2-deluxe	2.2.4-fast-pc	9d28:0037	FUN_9d28_0037			w2d_chooseCityProduction	86
+warlords2-deluxe	2.2.4-fast-pc	9d28:008d	FUN_9d28_008d			w2d_applyCityProduction	114
+warlords2-deluxe	2.2.4-fast-pc	9d28:00ff	FUN_9d28_00ff			w2d_stopCityProduction	131
 warlords2-deluxe	2.2.4-fast-pc	9d28:0183	FUN_9d28_0183				90
 warlords2-deluxe	2.2.4-fast-pc	9d28:01dd	FUN_9d28_01dd				405
 warlords2-deluxe	2.2.4-fast-pc	9d28:0372	FUN_9d28_0372				254
@@ -14180,7 +14180,7 @@ warlords2-deluxe	2.2.4-fast-pc	9eb8:098f	FUN_9eb8_098f				309
 warlords2-deluxe	2.2.4-fast-pc	9eb8:0ac4	FUN_9eb8_0ac4				60
 warlords2-deluxe	2.2.4-fast-pc	9eb8:0b00	FUN_9eb8_0b00				342
 warlords2-deluxe	2.2.4-fast-pc	9eb8:0c56	FUN_9eb8_0c56				143
-warlords2-deluxe	2.2.4-fast-pc	9eb8:0ce5	FUN_9eb8_0ce5				547
+warlords2-deluxe	2.2.4-fast-pc	9eb8:0ce5	FUN_9eb8_0ce5			w2d_recruitCityArmy	547
 warlords2-deluxe	2.2.4-fast-pc	9faa:0000	FUN_9faa_0000				112
 warlords2-deluxe	2.2.4-fast-pc	9faa:0070	FUN_9faa_0070				177
 warlords2-deluxe	2.2.4-fast-pc	9fbe:0000	FUN_9fbe_0000				330
@@ -15975,10 +15975,10 @@ warlords2-deluxe	2.2.5-demo	7695:0087	FUN_7695_0087			w2d_collectArmiesAt	305
 warlords2-deluxe	2.2.5-demo	7695:01b8	FUN_7695_01b8			w2d_clearVacatedArmyTile	169
 warlords2-deluxe	2.2.5-demo	7695:0261	FUN_7695_0261				153
 warlords2-deluxe	2.2.5-demo	7695:02fa	FUN_7695_02fa				62
-warlords2-deluxe	2.2.5-demo	7695:0338	FUN_7695_0338				238
+warlords2-deluxe	2.2.5-demo	7695:0338	FUN_7695_0338			w2d_installNewArmy	238
 warlords2-deluxe	2.2.5-demo	7695:0426	FUN_7695_0426				38
 warlords2-deluxe	2.2.5-demo	7695:044c	FUN_7695_044c				204
-warlords2-deluxe	2.2.5-demo	7695:0518	FUN_7695_0518				194
+warlords2-deluxe	2.2.5-demo	7695:0518	FUN_7695_0518			w2d_prepareNewArmy	194
 warlords2-deluxe	2.2.5-demo	7695:05da	FUN_7695_05da			w2d_clearArmyRecord	180
 warlords2-deluxe	2.2.5-demo	7695:068e	FUN_7695_068e				504
 warlords2-deluxe	2.2.5-demo	7695:0886	FUN_7695_0886				132
@@ -16142,7 +16142,7 @@ warlords2-deluxe	2.2.5-demo	8095:025f	FUN_8095_025f				128
 warlords2-deluxe	2.2.5-demo	8095:02df	FUN_8095_02df				269
 warlords2-deluxe	2.2.5-demo	8095:03ec	FUN_8095_03ec				64
 warlords2-deluxe	2.2.5-demo	8095:042c	FUN_8095_042c				37
-warlords2-deluxe	2.2.5-demo	80dc:0000	FUN_80dc_0000				743
+warlords2-deluxe	2.2.5-demo	80dc:0000	FUN_80dc_0000			w2d_rebuildOccupancy	743
 warlords2-deluxe	2.2.5-demo	80dc:02e7	FUN_80dc_02e7				179
 warlords2-deluxe	2.2.5-demo	80dc:039a	FUN_80dc_039a				138
 warlords2-deluxe	2.2.5-demo	80dc:0424	FUN_80dc_0424				86
@@ -16574,10 +16574,10 @@ warlords2-deluxe	2.2.5-demo	9b50:08b3	FUN_9b50_08b3				5
 warlords2-deluxe	2.2.5-demo	9b50:08b8	FUN_9b50_08b8			w2d_msgSack	188
 warlords2-deluxe	2.2.5-demo	9b50:0974	FUN_9b50_0974			w2d_msgPillage	188
 warlords2-deluxe	2.2.5-demo	9b50:0a30	FUN_9b50_0a30			w2d_msgRaze	191
-warlords2-deluxe	2.2.5-demo	9c00:0000	FUN_9c00_0000				55
-warlords2-deluxe	2.2.5-demo	9c00:0037	FUN_9c00_0037				86
-warlords2-deluxe	2.2.5-demo	9c00:008d	FUN_9c00_008d				114
-warlords2-deluxe	2.2.5-demo	9c00:00ff	FUN_9c00_00ff				132
+warlords2-deluxe	2.2.5-demo	9c00:0000	FUN_9c00_0000			w2d_findCityProductionSlot	55
+warlords2-deluxe	2.2.5-demo	9c00:0037	FUN_9c00_0037			w2d_chooseCityProduction	86
+warlords2-deluxe	2.2.5-demo	9c00:008d	FUN_9c00_008d			w2d_applyCityProduction	114
+warlords2-deluxe	2.2.5-demo	9c00:00ff	FUN_9c00_00ff			w2d_stopCityProduction	132
 warlords2-deluxe	2.2.5-demo	9c00:0183	FUN_9c00_0183				90
 warlords2-deluxe	2.2.5-demo	9c00:01dd	FUN_9c00_01dd				405
 warlords2-deluxe	2.2.5-demo	9c00:0372	FUN_9c00_0372				254
@@ -16617,7 +16617,7 @@ warlords2-deluxe	2.2.5-demo	9d90:098f	FUN_9d90_098f				309
 warlords2-deluxe	2.2.5-demo	9d90:0ac4	FUN_9d90_0ac4				60
 warlords2-deluxe	2.2.5-demo	9d90:0b00	FUN_9d90_0b00				342
 warlords2-deluxe	2.2.5-demo	9d90:0c56	FUN_9d90_0c56				143
-warlords2-deluxe	2.2.5-demo	9d90:0ce5	FUN_9d90_0ce5				547
+warlords2-deluxe	2.2.5-demo	9d90:0ce5	FUN_9d90_0ce5			w2d_recruitCityArmy	547
 warlords2-deluxe	2.2.5-demo	9e82:0000	FUN_9e82_0000				112
 warlords2-deluxe	2.2.5-demo	9e82:0070	FUN_9e82_0070				177
 warlords2-deluxe	2.2.5-demo	9e96:0000	FUN_9e96_0000				330
@@ -18404,10 +18404,10 @@ warlords2-deluxe	2.2.6	76d4:0087	FUN_76d4_0087			w2d_collectArmiesAt	305
 warlords2-deluxe	2.2.6	76d4:01b8	FUN_76d4_01b8			w2d_clearVacatedArmyTile	169
 warlords2-deluxe	2.2.6	76d4:0261	FUN_76d4_0261				153
 warlords2-deluxe	2.2.6	76d4:02fa	FUN_76d4_02fa				62
-warlords2-deluxe	2.2.6	76d4:0338	FUN_76d4_0338				238
+warlords2-deluxe	2.2.6	76d4:0338	FUN_76d4_0338			w2d_installNewArmy	238
 warlords2-deluxe	2.2.6	76d4:0426	FUN_76d4_0426				38
 warlords2-deluxe	2.2.6	76d4:044c	FUN_76d4_044c				204
-warlords2-deluxe	2.2.6	76d4:0518	FUN_76d4_0518				194
+warlords2-deluxe	2.2.6	76d4:0518	FUN_76d4_0518			w2d_prepareNewArmy	194
 warlords2-deluxe	2.2.6	76d4:05da	FUN_76d4_05da			w2d_clearArmyRecord	180
 warlords2-deluxe	2.2.6	76d4:068e	FUN_76d4_068e				504
 warlords2-deluxe	2.2.6	76d4:0886	FUN_76d4_0886				132
@@ -18580,7 +18580,7 @@ warlords2-deluxe	2.2.6	81c6:025f	FUN_81c6_025f				128
 warlords2-deluxe	2.2.6	81c6:02df	FUN_81c6_02df				269
 warlords2-deluxe	2.2.6	81c6:03ec	FUN_81c6_03ec				64
 warlords2-deluxe	2.2.6	81c6:042c	FUN_81c6_042c				37
-warlords2-deluxe	2.2.6	820d:0000	FUN_820d_0000				743
+warlords2-deluxe	2.2.6	820d:0000	FUN_820d_0000			w2d_rebuildOccupancy	743
 warlords2-deluxe	2.2.6	820d:02e7	FUN_820d_02e7				179
 warlords2-deluxe	2.2.6	820d:039a	FUN_820d_039a				138
 warlords2-deluxe	2.2.6	820d:0424	FUN_820d_0424				86
@@ -19011,10 +19011,10 @@ warlords2-deluxe	2.2.6	9ca3:08b3	FUN_9ca3_08b3				5
 warlords2-deluxe	2.2.6	9ca3:08b8	FUN_9ca3_08b8			w2d_msgSack	188
 warlords2-deluxe	2.2.6	9ca3:0974	FUN_9ca3_0974			w2d_msgPillage	188
 warlords2-deluxe	2.2.6	9ca3:0a30	FUN_9ca3_0a30			w2d_msgRaze	191
-warlords2-deluxe	2.2.6	9d53:0000	FUN_9d53_0000				55
-warlords2-deluxe	2.2.6	9d53:0037	FUN_9d53_0037				86
-warlords2-deluxe	2.2.6	9d53:008d	FUN_9d53_008d				114
-warlords2-deluxe	2.2.6	9d53:00ff	FUN_9d53_00ff				132
+warlords2-deluxe	2.2.6	9d53:0000	FUN_9d53_0000			w2d_findCityProductionSlot	55
+warlords2-deluxe	2.2.6	9d53:0037	FUN_9d53_0037			w2d_chooseCityProduction	86
+warlords2-deluxe	2.2.6	9d53:008d	FUN_9d53_008d			w2d_applyCityProduction	114
+warlords2-deluxe	2.2.6	9d53:00ff	FUN_9d53_00ff			w2d_stopCityProduction	132
 warlords2-deluxe	2.2.6	9d53:0183	FUN_9d53_0183				90
 warlords2-deluxe	2.2.6	9d53:01dd	FUN_9d53_01dd				405
 warlords2-deluxe	2.2.6	9d53:0372	FUN_9d53_0372				254
@@ -19054,7 +19054,7 @@ warlords2-deluxe	2.2.6	9ee3:098f	FUN_9ee3_098f				309
 warlords2-deluxe	2.2.6	9ee3:0ac4	FUN_9ee3_0ac4				60
 warlords2-deluxe	2.2.6	9ee3:0b00	FUN_9ee3_0b00				342
 warlords2-deluxe	2.2.6	9ee3:0c56	FUN_9ee3_0c56				143
-warlords2-deluxe	2.2.6	9ee3:0ce5	FUN_9ee3_0ce5				547
+warlords2-deluxe	2.2.6	9ee3:0ce5	FUN_9ee3_0ce5			w2d_recruitCityArmy	547
 warlords2-deluxe	2.2.6	9fd5:0000	FUN_9fd5_0000				112
 warlords2-deluxe	2.2.6	9fd5:0070	FUN_9fd5_0070				177
 warlords2-deluxe	2.2.6	9fd5:0140	FUN_9fd5_0140				330

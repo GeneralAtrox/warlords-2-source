@@ -26,6 +26,7 @@ typedef struct {
     int16_t count, total, remaining, types[3], gold[3];
 } W2DProductionLoss;
 typedef struct {
+    /* DOS stores the selected unit type in selected_slot. Multiple slots can share it. */
     int16_t mode, action, city, x, y, selected_slot, open_windows;
 } W2DProductionPanel;
 typedef struct {

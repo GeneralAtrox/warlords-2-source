@@ -241,7 +241,7 @@ class FieldCombat:
                 assert n == 0
                 return
             expected = {0x12:2, 0x13:24, 0x23:0, 0x24:6}
-            if self.city_packet: expected.update({7:4, 0x14:67, 0x1d:4, 0x22:0, 0x27:4, 0x51:6, 0x52:6, 0x53:6, 0x55:6})
+            if self.city_packet: expected.update({7:4, 0x11:24, 0x14:67, 0x1d:4, 0x22:0, 0x27:4, 0x51:6, 0x52:6, 0x53:6, 0x55:6})
             assert n == expected[msg], (hex(msg), n)
             payload = bytes(d.cpu.mem_read(seg*16+off,n)) if n else b''
             if msg in (0x12,0x13):

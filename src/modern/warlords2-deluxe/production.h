@@ -1,0 +1,35 @@
+#ifndef WARLORDS2_DELUXE_PRODUCTION_H
+#define WARLORDS2_DELUXE_PRODUCTION_H
+#include "victory.h"
+
+typedef struct {
+    int16_t army, city, unit_type, destination, kind;
+} W2DProductionReport;
+
+typedef struct {
+    W2DVictory *world;
+    int16_t capacity; /* Available army record storage, at most 1,000 in Deluxe. */
+    int16_t strength_bonus;
+    W2DArmy scratch; /* The original allocator preserves two unrelated flag fragments. */
+    void *context;
+    void (*send)(void *, int16_t command, int16_t record);
+    void (*refresh_panel)(void *);
+    int16_t current_view;
+    void (*draw_square)(void *, W2DPoint position);
+    int16_t report_count;
+    W2DProductionReport reports[100];
+} W2DProduction;
+
+int16_t w2d_findCityProductionSlot(const W2DCityRecord *city, int16_t type);
+void w2d_applyCityProduction(W2DProduction *p);
+void w2d_chooseCityProduction(W2DProduction *p, int16_t slot);
+void w2d_stopCityProduction(W2DProduction *p);
+int16_t w2d_cityProductionInput(W2DProduction *p, int16_t type, int16_t control, uint32_t buttons);
+int16_t w2d_prepareNewArmy(W2DProduction *p, W2DArmy *army, int16_t *index);
+void w2d_rebuildOccupancy(W2DProduction *p);
+void w2d_installNewArmy(W2DProduction *p, int16_t index, const W2DArmy *record);
+int16_t w2d_recruitCityArmy(W2DProduction *p, int16_t city, W2DPoint position, int16_t destination);
+/* Production phase for a displayed human player without vectors or armies in transit.
+ * A negative result means the supplied phase is outside the supported slice. */
+int16_t w2d_runLocalCityProduction(W2DProduction *p, int16_t game_turn);
+#endif

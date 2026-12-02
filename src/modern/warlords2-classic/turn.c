@@ -121,6 +121,12 @@ void w2c_turnLoop(W2cTurn *turn)
         turn->service(turn, W2C_CHECK_CITIES_SEEN, 0);
         update_active_side(turn);
         if (world->player_level != 1) {
+            turn->service(turn, W2C_HUMAN_DIPLOMACY_AND_VISIBILITY, rules->current_side);
+            w2c_countCitiesOwned(turn);
+            w2c_recalcIncome(turn);
+            w2c_computeUpkeep(turn);
+            turn->service(turn, W2C_HUMAN_ARMY_PREPARATION, rules->current_side);
+            w2c_applyIncome(turn);
             turn->service(turn, W2C_HUMAN_TURN, rules->current_side);
             turn->displayed_side = rules->current_side;
             return;
@@ -128,7 +134,17 @@ void w2c_turnLoop(W2cTurn *turn)
         turn->service(turn, W2C_PLAY_TURN_MUSIC, 2);
         turn->displayed_side = rules->current_side;
         turn->service(turn, W2C_BEGIN_COMPUTER_DISPLAY, 0);
-        turn->service(turn, W2C_COMPUTER_TURN, rules->current_side);
+        turn->service(turn, W2C_COMPUTER_PRESENTATION_AND_DIPLOMACY, rules->current_side);
+        w2c_countCitiesOwned(turn);
+        if (turn->cities_owned[rules->current_side] < 1) {
+            turn->service(turn, W2C_COMPUTER_WITHOUT_CITY, rules->current_side);
+        } else {
+            turn->service(turn, W2C_COMPUTER_HERO_PREPARATION, rules->current_side);
+            w2c_applyIncome(turn);
+            turn->service(turn, W2C_COMPUTER_PRODUCTION_AND_ARMY_PREPARATION, rules->current_side);
+            w2c_countCitiesOwned(turn);
+            turn->service(turn, W2C_COMPUTER_TURN, rules->current_side);
+        }
         turn->service(turn, W2C_END_COMPUTER_DISPLAY, 0);
         w2c_nextSide(turn);
         turn->service(turn, W2C_POLL_SOUND, 0);

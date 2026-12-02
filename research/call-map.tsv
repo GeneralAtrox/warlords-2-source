@@ -1,4 +1,6 @@
 family	edition	caller	caller_entry	site	callee	callee_entry	evidence
+warlords2-classic	1.02	w2c_applyIncome	8cc6:0827	8cc6:082a	w2c_recalcIncome	828e:0372	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_applyIncome	8cc6:0827	8cc6:082f	w2c_computeUpkeep	828e:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_bestProductionFor	623c:103d	623c:11c8	w2c_setCityProduction	623c:0e5a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_checkStore	1555:1508	1555:1549	w2c_checkThisStore	1555:1595	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_checkStore	1555:1508	1555:1568	w2c_checkThisStore	1555:1595	UNCONDITIONAL_CALL
@@ -28,6 +30,7 @@ warlords2-classic	1.02	w2c_onStorePath	1555:165c	1555:16cf	w2c_lordsCurmv0	1a8b:
 warlords2-classic	1.02	w2c_placeStackAtStep	1a8b:04c8	1a8b:053d	w2c_lordsCurmv0	1a8b:0b4d	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_placeStackAtStep	1a8b:04c8	1a8b:05a4	w2c_updateVacatedTile	1b62:01a7	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_produceGarrison	6bd8:0381	6bd8:03ad	w2c_cityProduceArmy	6f8c:0dd7	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_recalcIncome	828e:0372	828e:03d6	w2c_sideGoldPerCity	66d4:07cf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_repositionCapitol	67cc:10d7	67cc:1149	w2c_countCitiesOwned	828e:03f9	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_repositionCapitol	67cc:10d7	67cc:116c	w2c_getCityAt	828e:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_repositionCapitol	67cc:10d7	67cc:1208	w2c_getNearestCityAt	828e:04fa	UNCONDITIONAL_CALL
@@ -69,6 +72,8 @@ warlords2-classic	1.02	w2c_walkPath	1a8b:07f9	1a8b:085c	w2c_generateCosting	1555
 warlords2-classic	1.02	w2c_walkPath	1a8b:07f9	1a8b:0899	w2c_lordsCurmv0	1a8b:0b4d	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_walkPath	1a8b:07f9	1a8b:0973	w2c_armiesAtTile	1b62:007d	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_walkPath	1a8b:07f9	1a8b:09f2	w2c_placeStackAtStep	1a8b:04c8	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_applyIncome	8cd0:088a	8cd0:088d	w2c_recalcIncome	8287:0372	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_applyIncome	8cd0:088a	8cd0:0892	w2c_computeUpkeep	8287:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_bestProductionFor	61ff:103d	61ff:11c8	w2c_setCityProduction	61ff:0e5a	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_checkStore	1555:1508	1555:1549	w2c_checkThisStore	1555:1595	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_checkStore	1555:1508	1555:1568	w2c_checkThisStore	1555:1595	UNCONDITIONAL_CALL
@@ -98,6 +103,7 @@ warlords2-classic	1.02a	w2c_onStorePath	1555:165c	1555:16cf	w2c_lordsCurmv0	1a96
 warlords2-classic	1.02a	w2c_placeStackAtStep	1a96:04d4	1a96:0549	w2c_lordsCurmv0	1a96:0b59	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_placeStackAtStep	1a96:04d4	1a96:05b0	w2c_updateVacatedTile	1b6e:01a3	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_produceGarrison	6ba3:0381	6ba3:03ad	w2c_cityProduceArmy	6f59:0dd7	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_recalcIncome	8287:0372	8287:03d6	w2c_sideGoldPerCity	6697:07cf	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_repositionCapitol	678f:10d7	678f:1149	w2c_countCitiesOwned	8287:03f9	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_repositionCapitol	678f:10d7	678f:116c	w2c_getCityAt	8287:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_repositionCapitol	678f:10d7	678f:1208	w2c_getNearestCityAt	8287:04fa	UNCONDITIONAL_CALL
@@ -139,6 +145,8 @@ warlords2-classic	1.02a	w2c_walkPath	1a96:0805	1a96:0868	w2c_generateCosting	155
 warlords2-classic	1.02a	w2c_walkPath	1a96:0805	1a96:08a5	w2c_lordsCurmv0	1a96:0b59	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_walkPath	1a96:0805	1a96:097f	w2c_armiesAtTile	1b6e:0079	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_walkPath	1a96:0805	1a96:09fe	w2c_placeStackAtStep	1a96:04d4	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_applyIncome	9085:085d	9085:0863	w2c_recalcIncome	8637:0372	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_applyIncome	9085:085d	9085:0868	w2c_computeUpkeep	8637:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_bestProductionFor	6470:103d	6470:11c8	w2c_setCityProduction	6470:0e5a	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_canUseLastMovePoint	1b54:0b52	1b54:0ba8	w2c_siteAt	8637:04b5	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_checkStore	1592:153d	1592:157e	w2c_checkThisStore	1592:15ca	UNCONDITIONAL_CALL
@@ -169,6 +177,7 @@ warlords2-classic	1.11	w2c_onStorePath	1592:1691	1592:1704	w2c_lordsCurmv0	1b54:
 warlords2-classic	1.11	w2c_placeStackAtStep	1b54:053c	1b54:05b1	w2c_lordsCurmv0	1b54:0d85	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_placeStackAtStep	1b54:053c	1b54:0618	w2c_updateVacatedTile	1c4e:01af	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_produceGarrison	6e5b:03b4	6e5b:03e0	w2c_cityProduceArmy	7217:0dd7	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_recalcIncome	8637:0372	8637:03d6	w2c_sideGoldPerCity	6920:0823	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_repositionCapitol	6a39:1134	6a39:11a6	w2c_countCitiesOwned	8637:03f9	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_repositionCapitol	6a39:1134	6a39:11c9	w2c_getCityAt	8637:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_resetCity	1592:0ccc	1592:0d31	w2c_inPortCity	1592:10ce	UNCONDITIONAL_CALL

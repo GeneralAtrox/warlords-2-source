@@ -1004,7 +1004,7 @@ warlords2-classic	1.02	6536:186e	FUN_6536_186e				246
 warlords2-classic	1.02	6536:1964	FUN_6536_1964				105
 warlords2-classic	1.02	66d4:0000	setup_random_sites				1263
 warlords2-classic	1.02	66d4:04ef	load_item_pool				733
-warlords2-classic	1.02	66d4:07cf	side_gold_per_city				165
+warlords2-classic	1.02	66d4:07cf	side_gold_per_city			w2c_sideGoldPerCity	165
 warlords2-classic	1.02	66d4:0874	hero_double_move_items				64
 warlords2-classic	1.02	66d4:08b4	hero_flight_items				64
 warlords2-classic	1.02	66d4:08f4	item_reserved	item_reserved	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		42
@@ -1455,8 +1455,8 @@ warlords2-classic	1.02	8065:2074	end_turn				175
 warlords2-classic	1.02	8065:2123	turn_loop			w2c_turnLoop	312
 warlords2-classic	1.02	8065:225b	game_turn	game_turn	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_gameTurn	29
 warlords2-classic	1.02	828e:0000	refresh_map_owners	refresh_map_owners	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_refreshMapOwners	703
-warlords2-classic	1.02	828e:02bf	compute_upkeep				179
-warlords2-classic	1.02	828e:0372	compute_income				135
+warlords2-classic	1.02	828e:02bf	compute_upkeep			w2c_computeUpkeep	179
+warlords2-classic	1.02	828e:0372	compute_income			w2c_recalcIncome	135
 warlords2-classic	1.02	828e:03f9	FUN_828e_03f9			w2c_countCitiesOwned	81
 warlords2-classic	1.02	828e:044a	city_at	city_at	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_getCityAt	107
 warlords2-classic	1.02	828e:04b5	site_at	site_at	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_siteAt	69
@@ -1588,7 +1588,7 @@ warlords2-classic	1.02	8cc6:022c	FUN_8cc6_022c				45
 warlords2-classic	1.02	8cc6:0259	FUN_8cc6_0259				612
 warlords2-classic	1.02	8cc6:04bd	auto_tutorial_hook_6				318
 warlords2-classic	1.02	8cc6:05fb	reset_movement				556
-warlords2-classic	1.02	8cc6:0827	apply_income				118
+warlords2-classic	1.02	8cc6:0827	apply_income			w2c_applyIncome	118
 warlords2-classic	1.02	8cc6:089d	FUN_8cc6_089d			w2c_disembarkCityArmies	146
 warlords2-classic	1.02	8cc6:092f	FUN_8cc6_092f				35
 warlords2-classic	1.02	8cc6:0952	draw_turn_strip				1082
@@ -2603,7 +2603,7 @@ warlords2-classic	1.02a	64f9:186e	FUN_64f9_186e				246
 warlords2-classic	1.02a	64f9:1964	FUN_64f9_1964				105
 warlords2-classic	1.02a	6697:0000	FUN_6697_0000				1263
 warlords2-classic	1.02a	6697:04ef	FUN_6697_04ef				733
-warlords2-classic	1.02a	6697:07cf	FUN_6697_07cf				165
+warlords2-classic	1.02a	6697:07cf	FUN_6697_07cf			w2c_sideGoldPerCity	165
 warlords2-classic	1.02a	6697:0874	FUN_6697_0874				64
 warlords2-classic	1.02a	6697:08b4	FUN_6697_08b4				64
 warlords2-classic	1.02a	6697:08f4	item_reserved	item_reserved	upstream label		42
@@ -3055,8 +3055,8 @@ warlords2-classic	1.02a	805e:2074	FUN_805e_2074				175
 warlords2-classic	1.02a	805e:2123	FUN_805e_2123			w2c_turnLoop	312
 warlords2-classic	1.02a	805e:225b	game_turn	game_turn	upstream label	w2c_gameTurn	29
 warlords2-classic	1.02a	8287:0000	refresh_map_owners	refresh_map_owners	upstream label	w2c_refreshMapOwners	703
-warlords2-classic	1.02a	8287:02bf	FUN_8287_02bf				179
-warlords2-classic	1.02a	8287:0372	FUN_8287_0372				135
+warlords2-classic	1.02a	8287:02bf	FUN_8287_02bf			w2c_computeUpkeep	179
+warlords2-classic	1.02a	8287:0372	FUN_8287_0372			w2c_recalcIncome	135
 warlords2-classic	1.02a	8287:03f9	FUN_8287_03f9			w2c_countCitiesOwned	81
 warlords2-classic	1.02a	8287:044a	city_at	city_at	upstream label	w2c_getCityAt	107
 warlords2-classic	1.02a	8287:04b5	site_at	site_at	upstream label	w2c_siteAt	69
@@ -3188,7 +3188,7 @@ warlords2-classic	1.02a	8cd0:0242	FUN_8cd0_0242				45
 warlords2-classic	1.02a	8cd0:026f	FUN_8cd0_026f				631
 warlords2-classic	1.02a	8cd0:04e6	FUN_8cd0_04e6				320
 warlords2-classic	1.02a	8cd0:062a	FUN_8cd0_062a				608
-warlords2-classic	1.02a	8cd0:088a	FUN_8cd0_088a				122
+warlords2-classic	1.02a	8cd0:088a	FUN_8cd0_088a			w2c_applyIncome	122
 warlords2-classic	1.02a	8cd0:0904	FUN_8cd0_0904			w2c_disembarkCityArmies	148
 warlords2-classic	1.02a	8cd0:0998	FUN_8cd0_0998				37
 warlords2-classic	1.02a	8cd0:09bd	FUN_8cd0_09bd				1111
@@ -4228,7 +4228,7 @@ warlords2-classic	1.11	6773:1960	FUN_6773_1960				246
 warlords2-classic	1.11	6773:1a56	FUN_6773_1a56				105
 warlords2-classic	1.11	6920:0000	FUN_6920_0000				1347
 warlords2-classic	1.11	6920:0543	FUN_6920_0543				733
-warlords2-classic	1.11	6920:0823	FUN_6920_0823				165
+warlords2-classic	1.11	6920:0823	FUN_6920_0823			w2c_sideGoldPerCity	165
 warlords2-classic	1.11	6920:08c8	FUN_6920_08c8				64
 warlords2-classic	1.11	6920:0908	FUN_6920_0908				64
 warlords2-classic	1.11	6920:0948	item_reserved	item_reserved	upstream label		42
@@ -4692,8 +4692,8 @@ warlords2-classic	1.11	840c:208f	FUN_840c_208f				175
 warlords2-classic	1.11	840c:213e	FUN_840c_213e			w2c_turnLoop	312
 warlords2-classic	1.11	840c:2276	game_turn	game_turn	upstream label	w2c_gameTurn	29
 warlords2-classic	1.11	8637:0000	refresh_map_owners	refresh_map_owners	upstream label	w2c_refreshMapOwners	703
-warlords2-classic	1.11	8637:02bf	FUN_8637_02bf				179
-warlords2-classic	1.11	8637:0372	FUN_8637_0372				135
+warlords2-classic	1.11	8637:02bf	FUN_8637_02bf			w2c_computeUpkeep	179
+warlords2-classic	1.11	8637:0372	FUN_8637_0372			w2c_recalcIncome	135
 warlords2-classic	1.11	8637:03f9	FUN_8637_03f9			w2c_countCitiesOwned	81
 warlords2-classic	1.11	8637:044a	city_at	city_at	upstream label	w2c_getCityAt	107
 warlords2-classic	1.11	8637:04b5	site_at	site_at	upstream label	w2c_siteAt	69
@@ -4834,7 +4834,7 @@ warlords2-classic	1.11	9085:022c	FUN_9085_022c				45
 warlords2-classic	1.11	9085:0259	FUN_9085_0259				612
 warlords2-classic	1.11	9085:04bd	auto_tutorial_hook_6	auto_tutorial_hook_6	upstream heuristic		318
 warlords2-classic	1.11	9085:05fb	FUN_9085_05fb				610
-warlords2-classic	1.11	9085:085d	FUN_9085_085d				146
+warlords2-classic	1.11	9085:085d	FUN_9085_085d			w2c_applyIncome	146
 warlords2-classic	1.11	9085:08ef	FUN_9085_08ef			w2c_disembarkCityArmies	146
 warlords2-classic	1.11	9085:0981	FUN_9085_0981				35
 warlords2-classic	1.11	9085:09a4	FUN_9085_09a4				1082

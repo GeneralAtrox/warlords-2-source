@@ -23,7 +23,7 @@ int main(void)
     W2cMovement movement = {0};
     W2cSelection selection = {0};
     W2cArmyWorld world = {0};
-    W2cTurn turn = {0};
+    static W2cTurn turn;
     int tile = 23 * W2C_MAP_WIDTH + 12;
     for (int i = 0; i < 1000; ++i) {
         armies[i].owner = 255;

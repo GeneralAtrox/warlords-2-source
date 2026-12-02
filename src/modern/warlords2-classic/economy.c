@@ -1,0 +1,91 @@
+#include "economy.h"
+#include "production.h"
+#include "search.h"
+#include <string.h>
+
+/* The income caller selects mode 2 of the DOS inventory browser. */
+static void list_hero_items(W2cEconomy *economy, int16_t hero)
+{
+    economy->carried_count = 0;
+    if (!economy->items)
+        return;
+    for (int16_t i = 0; i < 22; ++i) {
+        const W2cItem *item = &economy->items[i];
+        if (item->location == 3 && item->carrier == hero) {
+            int slot = economy->carried_count++;
+            economy->carried[slot] = i;
+            size_t len = 0;
+            while (len < sizeof(item->name) && item->name[len])
+                ++len;
+            memcpy(economy->carried_names[slot], item->name, len);
+            economy->carried_names[slot][len] = '\0';
+        }
+    }
+}
+
+int16_t w2c_sideGoldPerCity(W2cTurn *turn, int16_t player)
+{
+    W2cEconomy *economy = &turn->economy;
+    int16_t gold = 0;
+    for (int i = turn->world->army_count; i-- > 0;) {
+        const W2cSelectedArmy *army = &turn->world->armies[i];
+        if (army->owner != player || army->type != 28)
+            continue;
+        list_hero_items(economy, i);
+        for (int j = 0; j < economy->carried_count; ++j) {
+            const W2cItem *item = &economy->items[economy->carried[j]];
+            if (item->power == 7)
+                gold += item->amount;
+        }
+    }
+    return gold;
+}
+
+void w2c_recalcIncome(W2cTurn *turn)
+{
+    const W2cSearch *map = turn->world->selection->movement->search;
+    int16_t *income = turn->economy.income;
+    memset(income, 0, sizeof(turn->economy.income));
+    if (turn->production) {
+        for (int i = 0; i < map->city_count; ++i) {
+            uint8_t owner = map->cities[i].owner;
+            if (owner < 8)
+                income[owner] = (int16_t)((uint16_t)income[owner] + (uint16_t)turn->production[i].income);
+        }
+    }
+    for (int i = 0; i < 8; ++i)
+        income[i] = (int16_t)((uint16_t)income[i] + (uint32_t)(uint16_t)turn->cities_owned[i] *
+                                                        (uint16_t)w2c_sideGoldPerCity(turn, i));
+}
+
+void w2c_computeUpkeep(W2cTurn *turn)
+{
+    int16_t *upkeep = turn->economy.upkeep;
+    memset(upkeep, 0, sizeof(turn->economy.upkeep));
+    for (int i = turn->world->army_count; i-- > 0;) {
+        const W2cSelectedArmy *army = &turn->world->armies[i];
+        if (army->owner >= 8 || army->position.x < 0 || army->position.y < 0)
+            continue;
+        int16_t cost = army->upkeep;
+        if ((army->flags & 0x1000) && cost < 5)
+            cost = 4;
+        upkeep[army->owner] = (int16_t)((uint16_t)upkeep[army->owner] + (uint16_t)cost);
+    }
+}
+
+void w2c_applyIncome(W2cTurn *turn)
+{
+    const W2cSearch *rules = turn->world->selection->movement->search;
+    int side = rules->current_side;
+    w2c_recalcIncome(turn);
+    w2c_computeUpkeep(turn);
+    int16_t net = (int16_t)((uint16_t)turn->economy.income[side] - (uint16_t)turn->economy.upkeep[side]);
+    int32_t balance = (int32_t)turn->gold[side] + net;
+    if (rules->edition == W2C_CLASSIC_111) {
+        if (balance > 30000)
+            balance = 30000;
+    } else {
+        balance = (int16_t)(uint16_t)balance;
+    }
+    turn->gold[side] = balance > 0 ? (int16_t)balance : 0;
+}

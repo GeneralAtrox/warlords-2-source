@@ -1,5 +1,6 @@
 #include "turn.h"
 #include "search.h"
+#include "production.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -27,10 +28,14 @@ static int play_fixture(W2cSearchEdition edition)
     static uint8_t diplomacy[80], classes[256], flight[29];
     static int8_t strength[9 * 29];
     static int16_t costs[12];
-    W2cSelectedArmy armies[2] = {{{10, 10}, {-1, -1}, 8, 4, 5, 0}, {{41, 41}, {-1, -1}, 5, 2, 2, 0x1082}};
+    W2cSelectedArmy armies[3] = {{{10, 10}, {-1, -1}, 8, 4, 5, 0},
+                                 {{41, 41}, {-1, -1}, 5, 2, 2, 0x1082},
+                                 {{51, 47}, {-1, -1}, 12, 28, 5, 0}};
+    W2cCityProduction queues[3] = {0};
+    static const W2cItem items[22] = {{"Gold ring", 7, 3, 3, 2}};
     const W2cCity cities[] = {{{40, 40}, 2}, {{45, 42}, 5}, {{74, 25}, 5}};
     const W2cSite sites[] = {{{65, 52}, 1, 0, 0}, {{66, 52}, 0, 1, 4}, {{67, 52}, 0, 1, 32}};
-    W2cTurn turn;
+    static W2cTurn turn;
     W2cArmyWorld world;
     W2cSelection selection;
     W2cMovement movement;
@@ -67,7 +72,7 @@ static int play_fixture(W2cSearchEdition edition)
     selection.status = 1;
     world.selection = &selection;
     world.armies = armies;
-    world.army_count = 2;
+    world.army_count = 3;
     world.group_count = 1;
     world.sites = sites;
     world.site_count = 3;
@@ -76,6 +81,15 @@ static int play_fixture(W2cSearchEdition edition)
     world.strength = strength;
     world.can_fly = flight;
     turn.world = &world;
+    turn.production = queues;
+    turn.economy.items = items;
+    turn.gold[2] = turn.gold[5] = 100;
+    queues[0].income = 15;
+    queues[1].income = 10;
+    queues[2].income = 7;
+    armies[0].upkeep = 2;
+    armies[1].upkeep = 4;
+    armies[2].upkeep = 1;
     turn.diplomacy = diplomacy;
     turn.round = 1;
     turn.active[2] = turn.active[5] = 1;
@@ -96,6 +110,14 @@ static int play_fixture(W2cSearchEdition edition)
         turn.home[2].x != 40 || turn.home[2].y != 40 || turn.home[5].x != 45 || turn.home[5].y != 42 ||
         (uint8_t)tiles[52 * W2C_MAP_WIDTH + 65] != 11 || (uint8_t)tiles[52 * W2C_MAP_WIDTH + 66] != 9 ||
         (uint8_t)tiles[52 * W2C_MAP_WIDTH + 67] != 10)
+        return 1;
+    if (turn.gold[2] != 111 || turn.gold[5] != 120 || turn.economy.income[5] != 23 ||
+        turn.economy.upkeep[5] != 3 || turn.economy.carried_count != 1 ||
+        strcmp(turn.economy.carried_names[0], "Gold ring") != 0)
+        return 1;
+    turn.gold[5] = 32765;
+    w2c_applyIncome(&turn);
+    if (turn.gold[5] != (edition == W2C_CLASSIC_111 ? 30000 : 0))
         return 1;
     printf("Round %u, side %d: army moved from (10,10) to (%d,%d), %d movement points remain.\n",
            (unsigned)turn.round, turn.displayed_side, armies[0].position.x, armies[0].position.y,

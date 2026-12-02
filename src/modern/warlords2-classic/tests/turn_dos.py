@@ -20,6 +20,13 @@ from overlay_dos import load_overlay
 class Turn(ct.Structure):
     pass
 
+class Item(ct.Structure):
+    _fields_=[("name",ct.c_char*20),("power",ct.c_int8),("amount",ct.c_int8),("location",ct.c_int8),("carrier",WORD)]
+
+class Economy(ct.Structure):
+    _fields_=[("items",ct.POINTER(Item)),("income",WORD*8),("upkeep",WORD*8),("count",WORD),
+              ("carried",WORD*30),("names",(ct.c_char*32)*30)]
+
 
 PT = ct.POINTER(Turn)
 Service = ct.CFUNCTYPE(WORD, PT, ct.c_int, WORD)
@@ -30,6 +37,7 @@ Turn._fields_ = [
     ("service", Service), ("hide_sites", WORD), ("cities_owned", WORD * 8),
     ("home", Point * 8), ("capitol", Point * 8), ("production",ct.c_void_p),
     ("unit_traits",ct.POINTER(U8)), ("neutral_level",WORD), ("gold",WORD*8), ("enhanced",WORD*8),
+    ("economy",Economy),
 ]
 
 
@@ -47,12 +55,33 @@ class TurnDOS(MoveDOS):
         load_overlay(self, binary, folder, "repositionCapitol", end_ip=0x12a7 if version == "1.11" else None)
         with (folder/"calls.tsv").open() as stream:
             edges = list(csv.DictReader(stream, delimiter="\t"))
+        def calls_from(entry):
+            seg,ip=self.entries[entry]
+            return [r for r in edges if r["caller"]==f"{seg+0x1000:04x}:{ip:04x}"]
+        for alias,parent,n in (("originalHuman","turnLoop",16),("originalComputer","turnLoop",12),
+                              ("originalInventory","sideGoldPerCity",0)):
+            caller=calls_from(parent)[n]["callee"]
+            seg,ip=(int(x,16) for x in caller.split(":"))
+            self.entries[alias]=(seg-0x1000,ip)
+        for name in ("originalHuman","originalComputer","applyIncome","recalcIncome","computeUpkeep","sideGoldPerCity"):
+            load_overlay(self,binary,folder,name)
+        # The DOS code's eight CS-relative switch entries immediately follow the instruction body.
+        load_overlay(self,binary,folder,"originalInventory",end_ip=0x942 if version=="1.11" else 0x70b)
         self.turn_hooks = {}
+        human_jobs=[-1]*len(calls_from("originalHuman"))
+        assert len(human_jobs)==41
+        for i in (2,3,4,12,22):human_jobs[i]=None
+        for i,action in ((0,19),(8,20),(13,9),(40,-3)):human_jobs[i]=action
+        computer_jobs=[-1]*30
+        for i in (9,19,24):computer_jobs[i]=None
+        for i,action in ((10,23),(16,22),(20,24),(25,6)):computer_jobs[i]=action
         for name, jobs in (
-            ("turnLoop", (0,1,2,None,None,None,None,None,None,3,4,5,6,7,None,8,9)),
+            ("turnLoop", (0,1,2,None,None,None,None,None,None,3,4,5,21,7,None,8,None)),
             ("nextSide", (None,10,11,-1,None,13,14)),
             ("setTurnOrder", (15,15)),
             ("updateSiteTiles", (16,17,18)),
+            ("originalHuman",human_jobs),
+            ("originalComputer",computer_jobs),
         ):
             seg, ip = self.entries[name]
             caller = f"{seg+0x1000:04x}:{ip:04x}"
@@ -67,17 +96,21 @@ class TurnDOS(MoveDOS):
                 else:
                     assert self.cpu.mem_read(pc-1,2) == bytes((0x0e,0xe8))
                     target = pc+3+struct.unpack("<h",self.cpu.mem_read(pc+1,2))[0]
-                self.cpu.mem_write(target, bytes((0xcb,)))
+                if not (name=="turnLoop" and action==21):
+                    self.cpu.mem_write(target, bytes((0xcb,)))
                 if action == -1:
-                    continue  # Empty DOS routine between the victory check and production.
-                if action == 9:
+                    continue
+                if action == -3:
                     self.human = target
+                    continue
                 self.turn_hooks[pc] = action
                 self.cpu.hook_add(UC_HOOK_CODE,self.observe_turn,begin=pc,end=pc)
         base = self.location("turnLoop")
         self.displayed = self.ds*16+self.word(base+0xc3)
         self.after_ai = self.ds*16+self.word(base+0xea)
         self.owned = self.ds*16+self.word(self.location("countCitiesOwned")+0xd)
+        self.income = self.owned-32
+        self.upkeep = self.owned-16
 
     def service_order(self, cpu, address, size, data):
         if self.army_services[address] == "visible" and getattr(self, "visible_corners", None) is not None:
@@ -91,6 +124,8 @@ class TurnDOS(MoveDOS):
         event = self.turn_hooks[pc]
         args = 16*STACK+cpu.reg_read(UC_X86_REG_SP)
         value = self.word(args) if event in (4,6,9,14) else 0
+        if event in (6,9,19,20,21,22,23,24):
+            value = self.word(self.side)
         if event == 17:
             mode,x,y = struct.unpack("<3h",cpu.mem_read(args,6))
             assert mode == 0
@@ -101,6 +136,11 @@ class TurnDOS(MoveDOS):
             cpu.reg_write(UC_X86_REG_AX,self.rolls[self.roll_index%len(self.rolls)])
             self.roll_index += 1
         self.turn_events.append((event,value))
+        if event in (6,9,19,20,21,22,23,24) and hasattr(self,"balances"):
+            self.balances.append((event,bytes(cpu.mem_read(self.income,16)),bytes(cpu.mem_read(self.upkeep,16)),
+                                  tuple(self.word(self.map_data+0x185+20*i) for i in range(8))))
+            if event==self.change_income_at:
+                cpu.mem_write(self.map_data+0x157d+65*2+42,struct.pack("<h",41))
 
     def configure_human_command(self, play):
         if not play:
@@ -118,6 +158,7 @@ class TurnDOS(MoveDOS):
 
 
 def compare_turn(dos, lib, case):
+    from production_dos import Production
     base = dos.map_data
     play = case == "army_order"
     def word(address,value):
@@ -130,13 +171,17 @@ def compare_turn(dos, lib, case):
     costs,classes=(WORD*12)(*([1]*12)),(U8*256)()
     classes[7],classes[10]=7,10
     city_records=[(22,14,3),(35,27,15),(44,25,2),(45,36,2),(75,25,5)]
-    if case=="no_cities_owned":
+    if case in ("no_cities_owned","landless_computer"):
         city_records = [(x,y,15 if owner==2 else owner) for x,y,owner in city_records]
     cities=(City*len(city_records))()
+    queues=(Production*len(cities))()
+    turn.production=ct.addressof(queues)
     for j,(x,y,owner) in enumerate(city_records):
         cities[j]=City(Point(x,y),owner)
         dos.cpu.mem_write(base+0x157d+65*j,struct.pack("<hh",x,y))
         dos.cpu.mem_write(base+0x157d+65*j+21,bytes((owner,)))
+        queues[j].income=10+j
+        word(base+0x157d+65*j+42,queues[j].income)
         for xx in (x,x+1):
             for yy in (y,y+1): tiles[yy*112+xx]=10
     if case=="destroyed_capitol":
@@ -152,6 +197,8 @@ def compare_turn(dos, lib, case):
         struct.pack_into("<hhBB",raw,j*22,x,y,4,owner)
         raw[j*22+7]=8
         a.flags = 0x1082 if j in (1,2,3) else 0
+        a.upkeep=1+j
+        raw[j*22+11]=a.upkeep
         struct.pack_into("<H",raw,j*22+12,a.flags)
         struct.pack_into("<hh",raw,j*22+18,-1,-1)
     word(base+0x181,len(armies))
@@ -197,6 +244,10 @@ def compare_turn(dos, lib, case):
     turn.hide_sites = int(case in ("army_order","computer_then_human","round_wrap"))
     word(base+0x11e,turn.hide_sites)
     for side in range(8):
+        turn.gold[side]=100
+        word(base+0x185+20*side,100)
+        word(dos.income+2*side,0)
+        word(dos.upkeep+2*side,0)
         turn.home[side] = Point(47,31)
         turn.capitol[side] = Point(75,25) if side == 5 else Point(22,14)
         if case=="destroyed_capitol" and side==2:
@@ -209,7 +260,7 @@ def compare_turn(dos, lib, case):
     turn.active[2]=turn.active[5]=1
     if case=="one_active":
         turn.active[5]=0
-    if case in ("computer_then_human","round_wrap","shuffled_round","all_computers","stop_after_computer"):
+    if case in ("computer_then_human","landless_computer","computer_upkeep_change","round_wrap","shuffled_round","all_computers","stop_after_computer"):
         turn.levels[2]=1
     if case=="all_computers":
         turn.levels[5]=1
@@ -231,13 +282,19 @@ def compare_turn(dos, lib, case):
     dos.configure_human_command(play)
     dos.rolls=[1,3,6,4,0,7,2,5,1,4,3]
     dos.roll_index,dos.turn_events=0,[]
+    dos.balances=[]
+    dos.change_income_at={"human_upkeep_change":20,"computer_upkeep_change":22}.get(case,-1)
     dos.frames,dos.calls,dos.headings,dos.port_calls,dos.scans,dos.prepares,dos.computer_turn=[],[],[],0,0,0,0
     dos.reply=lambda job: 1 if job in (2,5) else 0xffffffff if job==8 else 0
     dos.cpu.mem_write(16*STACK+0xe000,bytes(0x1e00))
     dos.run("turnLoop",instruction_limit=20000000)
-    observed,roll=[],[0]
+    observed,roll,balances=[],[0],[]
     def service(_,event,arg):
         observed.append((event,arg))
+        if event in (6,9,19,20,21,22,23,24):
+            balances.append((event,bytes(turn.economy.income),bytes(turn.economy.upkeep),tuple(turn.gold)))
+            if event==dos.change_income_at:
+                queues[2].income=41
         if event==15:
             i=roll[0];roll[0]+=1
             return dos.rolls[i%len(dos.rolls)]
@@ -248,12 +305,16 @@ def compare_turn(dos, lib, case):
     lib.w2c_turnLoop(ct.byref(turn))
     name=(dos.version,case)
     assert observed==dos.turn_events,(name,observed,dos.turn_events)
+    assert balances==dos.balances,(name,"financial state at dispatch boundaries",balances,dos.balances)
     assert roll[0]==dos.roll_index,name
     assert (turn.index,turn.wrap,turn.round,turn.displayed & 65535,rules.current_side)==tuple(
         dos.word(a) for a in (base+0x173,base+0x118,base+0x135,dos.displayed,dos.side)), name
     assert bytes(turn.order)==dos.cpu.mem_read(base+0x163,16),name
     assert bytes(turn.cities_owned)==dos.cpu.mem_read(dos.owned,16),(name,"cities owned")
+    assert bytes(turn.economy.income)==dos.cpu.mem_read(dos.income,16),(name,"income")
+    assert bytes(turn.economy.upkeep)==dos.cpu.mem_read(dos.upkeep,16),(name,"upkeep")
     for side in range(8):
+        assert turn.gold[side]==dos.word(base+0x185+20*side),(name,"gold",side)
         assert bytes(turn.home[side])==dos.cpu.mem_read(base+0x189+20*side,4),(name,"home",side)
         assert bytes(turn.capitol[side])==dos.cpu.mem_read(base+0x193+20*side,4),(name,"capitol",side)
     assert bytes(diplomacy[:64])==dos.cpu.mem_read(base+0x153b,64),name
@@ -319,7 +380,8 @@ if __name__=="__main__":
     lib.w2c_turnLoop.argtypes,lib.w2c_turnLoop.restype=[PT],None
     lib.w2c_moveStack.argtypes,lib.w2c_moveStack.restype=[PW,Point,WORD],WORD
     scenarios=("stopped","single_flag","human","army_order","computer_then_human","stop_after_computer",
-               "all_computers","round_wrap","shuffled_round","one_active","destroyed_capitol","no_cities_owned")
+               "all_computers","round_wrap","shuffled_round","one_active","destroyed_capitol","no_cities_owned",
+               "landless_computer","human_upkeep_change","computer_upkeep_change")
     for version,(directory,digest) in VERSIONS.items():
         b=(args.research/"references/local-builds"/directory/"WARLORD2.EXE").read_bytes()
         assert hashlib.sha256(b).hexdigest()==digest

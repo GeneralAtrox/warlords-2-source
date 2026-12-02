@@ -111,7 +111,7 @@ The Classic turn loop advances from a computer side to a human side, rebuilding 
 
 `warlords2_classic_turn_test` runs on Windows and 16-bit DOS without assets. It advances from computer side 2 to human side 5, updates the sites each player knows about, disembarks an army inside a city, and selects a replacement home city for side 5. One input order then moves an army from (10,10) to (14,10), updates the square's owner and reduces the army's movement points from eight to four. [Executable turn fixture](tests/turn_test.c)
 
-The DOS comparison loads the turn routines using the executable's FBOV relocation and entry tables. Each release matched for twelve turn cases, including immediate exit, human and computer dispatch, fixed and shuffled round transitions, and a lost or destroyed capitol. The comparison checks side, round, order, diplomacy, every tile, the movement grid, army records, player home coordinates, city counts and the sequence of external system calls. [DOS turn comparison](tests/turn_dos.py)
+The DOS comparison loads the turn routines using the executable's FBOV relocation and entry tables. Each release matched for fifteen turn cases, including immediate exit, human and computer dispatch, fixed and shuffled round transitions, and a lost or destroyed capitol. The comparison checks side, round, order, diplomacy, every tile, the movement grid, army records, player home coordinates, city counts and the sequence of external system calls. [DOS turn comparison](tests/turn_dos.py)
 
 ```powershell
 ctest --test-dir build/classic-native -C Release -R warlords2_classic_turn --output-on-failure
@@ -146,6 +146,22 @@ The local 1.02a index splits the city-slot lookup and omits the final far-return
 
 ```powershell
 python src/modern/warlords2-classic/tests/production_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
+  "C:/Games/Warlords II Classic"
+```
+
+
+## Player income and upkeep
+
+At human turn start Classic counts cities and calculates income and troop upkeep before army preparation. It calculates the figures again when crediting gold. Computer players receive gold after hero preparation if they own a city. The original computer handler skips that phase for landless sides. The C turn loop calls the financial routines at those positions. Diplomacy, hero preparation, player-owned production, AI decisions and presentation still have host entry points. [Turn order](turn.c) · [Economy routines](economy.c)
+
+Owned cities contribute their recorded revenue. Each income item carried by a hero adds its signed bonus once per owned city. Classic considers all 22 scenario item slots and preserves the inventory list and item names from the last hero inspected. Army expenses include player-owned units on the map. An embarked unit with recorded upkeep below five pays four. Warlords III preserves the `recalcIncome` name and the relationship between cities and held income items. [Warlords III income](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/ds.cpp#L121) · [Warlords III treasury application](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/turn.cpp#L1120)
+
+Classic 1.02 and 1.02a add net income to a signed 16-bit balance and set a negative result to zero. Classic 1.11 widens the addition and clamps gold between zero and 30,000. Starting with 32,765 gold and positive income in the TUTORIA fixture left zero in the early releases and 30,000 in 1.11. For each executable, 280 checks covered all eight players on seven original scenario maps with shipped and controlled financial states. They compared all city counts, income, upkeep, treasuries and the inventory scratch records. The turn-loop comparison separately runs the original human and computer startup bodies through their financial calls and compares balances at each surrounding phase. Only the income caller's mode of the DOS item browser is implemented in C. [Treasury comparisons](tests/economy_dos.py) · [Original turn handler comparisons](tests/turn_dos.py) · [Version and name evidence](name-map.tsv)
+
+```powershell
+python src/modern/warlords2-classic/tests/economy_dos.py `
   build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
   "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
   "C:/Games/Warlords II Classic"

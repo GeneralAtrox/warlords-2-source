@@ -2,6 +2,7 @@
 #define WARLORDS2_CLASSIC_TURN_H
 
 #include "army_movement.h"
+#include "economy.h"
 
 typedef enum {
     W2C_TURN_MEMORY_CHECK,
@@ -21,7 +22,13 @@ typedef enum {
     W2C_ROLL_SIDE,
     W2C_BEGIN_SITE_REDRAW,
     W2C_REDRAW_SITE, /* argument is the site index */
-    W2C_END_SITE_REDRAW
+    W2C_END_SITE_REDRAW,
+    W2C_HUMAN_DIPLOMACY_AND_VISIBILITY,
+    W2C_HUMAN_ARMY_PREPARATION,
+    W2C_COMPUTER_PRESENTATION_AND_DIPLOMACY,
+    W2C_COMPUTER_HERO_PREPARATION,
+    W2C_COMPUTER_WITHOUT_CITY,
+    W2C_COMPUTER_PRODUCTION_AND_ARMY_PREPARATION
 } W2cTurnEvent;
 
 typedef struct W2cTurn {
@@ -38,6 +45,7 @@ typedef struct W2cTurn {
     struct W2cCityProduction *production;
     const uint8_t *unit_traits; /* 29 rows, six bytes per unit type. */
     int16_t neutral_level, gold[8], enhanced[8];
+    W2cEconomy economy;
 } W2cTurn;
 
 void w2c_refreshMapOwners(W2cArmyWorld *world);

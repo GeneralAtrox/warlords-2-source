@@ -169,10 +169,18 @@ void w2c_turnLoop(W2cTurn *turn)
                 w2c_prepareComputerCities(turn);
                 w2c_claimNearbyRegion(turn);
                 w2c_prepareComputerHeroes(turn);
+                w2c_reviewUnplannedArmies(turn);
+                w2c_marchComputerArmies(turn);
+                if (turn->computer->encounter_result) return;
             }
             turn->service(turn, W2C_COMPUTER_TURN, rules->current_side);
             if (turn->computer) {
                 w2c_evaluateComputerCities(turn, rules->current_side);
+                w2c_reviewGarrisons(turn);
+                w2c_dispatchNeutralExpeditions(turn);
+                if (turn->computer->encounter_result) return;
+                w2c_marchComputerArmies(turn);
+                if (turn->computer->encounter_result) return;
                 w2c_computerProduction(turn);
                 w2c_vectorPlanProduction(turn);
                 w2c_scoreDiplomacy(turn);

@@ -11,7 +11,7 @@ from verify_originals import HERE, read_rows
 
 
 class WorldOracle(ScenarioOracle):
-    def __init__(self, research, version, install):
+    def __init__(self, research, version, install, complete=False):
         super().__init__(research,version,install)
         d = self.d
         d.entries['mainMap'] = far(d,'acceptSettings',0x14b5-0x12cc)
@@ -26,8 +26,9 @@ class WorldOracle(ScenarioOracle):
         # Stop after the world coordinator finishes sites, capitals and city production.
         # Restore the scheduler entry, then return from it before its separate side-order phase.
         d.cpu.mem_write(d.location('mainMap'),b'\x55')
-        d.cpu.mem_write(d.location('mainMap',0x29),bytes.fromhex('5f5e5dcb'))
-        d.cpu.mem_write(d.location('worldSetup',0x1ba),bytes.fromhex('5f5ec9cb'))
+        d.cpu.mem_write(d.location('mainMap',0x3a if complete else 0x29),bytes.fromhex('5f5e5dcb'))
+        if not complete:
+            d.cpu.mem_write(d.location('worldSetup',0x1ba),bytes.fromhex('5f5ec9cb'))
         original=(research/'references/local-builds'/EDITIONS[version]/'W2.EXE').read_bytes()
         scope={r['full_routine_entry']:r for r in read_rows(HERE/'combat-coverage.tsv') if r['edition']==version}
         for name,delta in [('mainMap',0),('worldSetup',0),('worldSetup',0x66f),('setupSites',0x595),
@@ -66,9 +67,8 @@ class WorldOracle(ScenarioOracle):
             armies = (U8*22000).from_buffer_copy(sentinel)
             d.cpu.mem_write(self.tile_ptr+34944,sentinel)
             options=(U8*11).from_buffer_copy(self.defaults)
-            if seed:
-                options[3] = options[8] = 1
-                d.cpu.mem_write(self.option_addr,bytes(options))
+            self.configure_scenario(s,options,seed)
+            d.cpu.mem_write(self.option_addr,bytes(options))
             assert lib.w2d_acceptScenarioSides(ct.byref(s),options)
             path = Path('SCENARIO')/s.prefix.decode()/(s.item_prefix.decode()+'.ITM')
             localfile=self.install/path
@@ -78,8 +78,10 @@ class WorldOracle(ScenarioOracle):
             if not lib.w2d_beginScenarioWorld(ct.byref(s),items,len(contents),ct.byref(local),armies):
                 assert struct.unpack('<h',ct.string_at(ct.addressof(s.state.contents)+0x80f,2))[0] == 0, (name,seed)
                 return False
-            d.run('ready',0,instruction_limit=25000000)
+            self.before_original()
+            d.run('ready',0,instruction_limit=30000000)
             assert self.dispatched==1
+            self.finish_world(lib,s,armies,local)
             for ref,native,length in (
                 (self.gs,s.state,12003),(self.tile_ptr,s.tiles,34944),(self.road_ptr,s.roads,17472),
                 (self.tile_ptr+34944,armies,22000)):
@@ -93,6 +95,16 @@ class WorldOracle(ScenarioOracle):
             return True
         finally:
             lib.w2d_freeScenario(ct.byref(s))
+
+    def before_original(self):
+        pass
+
+    def configure_scenario(self, s, options, seed):
+        if seed:
+            options[3] = options[8] = 1
+
+    def finish_world(self, lib, s, armies, local):
+        pass
 
 
 def main():

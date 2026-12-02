@@ -103,6 +103,42 @@ int main(void)
         donors += queues[i].vectoring && queues[i].vector_target.x == cities[0].position.x;
     if (donors != 4 || ai.player[7].role[0] != 7)
         return 1;
-    puts("Computer personalities, city evaluation, production and four supply routes matched.");
+    static W2cSelectedArmy army[4];
+    static uint8_t diplomacy[64];
+    turn.diplomacy = diplomacy;
+    world.armies = army;
+    world.army_count = 4;
+    world.strength = grades;
+    rules.hidden_map = 0;
+    cities[1].owner = 0;
+    diplomacy[7*8] = 2;
+    if (w2c_wantedGarrison(&turn, 0) != 8)
+        return 1;
+    cities[1].owner = 15;
+    ai.player[7].role[0] = 3;
+    ai.player[7].turns_held[0] = 2;
+    for (int i = 0; i < 4; ++i) {
+        army[i].owner = 7;
+        army[i].type = (uint8_t)(i + 1);
+        army[i].flags = 1;
+        army[i].base_movement = 12;
+        army[i].position = cities[0].position;
+        army[i].orders = 0xb0;
+        army[i].strength = (int8_t)(i + 2);
+    }
+    int16_t input[4] = {0,1,2,3}, output[4] = {-1,-1,-1,-1};
+    if (w2c_rankGarrison(&turn,0,4,input,output) != 1 || output[0] != 2)
+        return 1;
+    if (!w2c_positionCityGarrison(&turn,0,1) || ai.player[7].garrison[0] != 4)
+        return 1;
+    for (int i = 0; i < 4; ++i)
+        if (army[i].orders != 0x80 || army[i].position.x != cities[0].position.x || army[i].arrival != 0)
+            return 1;
+    if (w2c_nextComputerArmy(&turn) != &army[3])
+        return 1;
+    if (!w2c_issueSoloExpeditionOrder(&turn,3,1) || army[3].orders != 0x81 ||
+        army[3].vector != 2 || army[3].destination.x != cities[1].position.x)
+        return 1;
+    puts("Computer city production, supply routes, garrison positioning and solo army orders matched.");
     return 0;
 }

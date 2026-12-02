@@ -1,0 +1,629 @@
+#include "computer.h"
+#include <stdlib.h>
+#include <string.h>
+
+static const W2cSearch *rules(const W2cTurn *t) { return t->world->selection->movement->search; }
+
+static W2cAIPlayer *player(const W2cTurn *t) { return &t->computer->player[rules(t)->current_side]; }
+
+static int map_class(const W2cTurn *t, W2cPoint p)
+{
+    return t->world->selection->movement->map
+        .classes[(uint8_t)t->world->tiles[(unsigned)p.y * W2C_MAP_WIDTH + p.x]];
+}
+
+/* The initial assault review has no active campaign plans. Its supply threshold
+ * uses the weakest nonzero entry retained in the eight-slot city survey. */
+void w2c_reviewUnplannedArmies(W2cTurn *t)
+{
+    W2cAIPlayer *p = player(t);
+    if (!p->settings[0])
+        return;
+    for (int i = 0; i < p->plan_count && i < 4; ++i)
+        if (p->plans[i].active)
+            return;
+    int strengths[8] = {0}, previous_strength = 0;
+    memset(p->settings + 0x3a / 2, 0, 4 * sizeof(int16_t));
+    for (int city = rules(t)->city_count; city-- > 0;) {
+        if (rules(t)->cities[city].owner != rules(t)->current_side)
+            continue;
+        p->flags[city] &= 0x37;
+        int16_t slot;
+        if (p->role[city] == 7 || !w2c_armySlotForPlan(t, city, &slot))
+            continue;
+        const W2cCityProduction *q = &t->production[city];
+        int value = q->strength[slot] + (t->unit_traits[q->units[slot] * 6 + 5] == 1 ? 2 : 0);
+        int replace = -1;
+        for (int i = 8; i-- > 0;) {
+            if (!strengths[i]) {
+                replace = i;
+                break;
+            }
+            if (strengths[i] < previous_strength) {
+                previous_strength = strengths[i];
+                replace = i;
+            }
+        }
+        if (replace != -1)
+            strengths[replace] = value;
+        previous_strength = value;
+    }
+    int threshold = 4;
+    for (int i = 0; i < 8; ++i)
+        if (strengths[i] && strengths[i] < threshold)
+            threshold = strengths[i];
+    p->settings[0x3a / 2] = (int16_t)threshold;
+    for (int city = rules(t)->city_count; city-- > 0;)
+        if (rules(t)->cities[city].owner == rules(t)->current_side && p->role[city] == 7)
+            p->role[city] = 8;
+}
+
+int w2c_wantedGarrison(const W2cTurn *t, int city)
+{
+    const W2cSearch *map = rules(t);
+    int enemies = 0;
+    for (int j = 0; j < 6; ++j) {
+        int other = t->world_map->neighbour[city][j];
+        if (other == 255)
+            continue;
+        const W2cCity *nearby = &map->cities[other];
+        if (nearby->owner == 15 || nearby->owner == map->current_side || map_class(t, nearby->position) != 10)
+            continue;
+        if ((t->diplomacy[map->current_side * 8 + nearby->owner] & 3) == 2)
+            return 8;
+        ++enemies;
+    }
+    return enemies > 1 ? 4 : (2 + enemies);
+}
+
+static int specialty(const uint8_t *traits, int hero)
+{
+    if (hero)
+        return 1;
+    return (traits[5] == 2 ? 2 : 0) | (traits[5] == 3 ? 4 : 0) | (traits[5] == 1 ? 8 : 0) |
+           (traits[0] ? 16 : 0) | (traits[1] ? 32 : 0) | (traits[2] ? 64 : 0) | (traits[4] ? 128 : 0);
+}
+
+static int strength_bonus(int available, int air_only, int fast_enough)
+{
+    if (available & 1)
+        return 1000;
+    if (!fast_enough)
+        return 0;
+    if (available & 16)
+        return 900;
+    if (air_only)
+        return 0;
+    if (available & 2)
+        return 800;
+    if (available & 4)
+        return 700;
+    if (available & 128)
+        return 600;
+    if (available & 8)
+        return 500;
+    if (available & 32)
+        return 400;
+    if (available & 64)
+        return 300;
+    return 0;
+}
+
+int w2c_rankGarrison(W2cTurn *t, int city, int count, int16_t *input, int16_t *sorted)
+{
+    static const uint8_t front_count[] = {0, 0, 0, 0, 3, 3, 4, 5, 5, 6, 7, 7, 7};
+    W2cAIPlayer *p = player(t);
+    int front = count >= 13 ? 8 : front_count[count];
+    int minimum_speed = 0, air_only = 0;
+    if (p->role[city] == 7) {
+        int fliers = 0, heroes = 0;
+        for (int i = count; i-- > 0;) {
+            if (input[i] < 0)
+                continue;
+            const W2cSelectedArmy *a = &t->world->armies[input[i]];
+            if (a->type == 28)
+                ++heroes;
+            else if (t->unit_traits[a->type * 6] && (a->strength > 3 || !fliers))
+                ++fliers;
+        }
+        if (fliers)
+            fliers += heroes;
+        air_only = (fliers > 3 && count < 17) || (fliers > 2 && count < 9);
+        for (int i = 4; i-- > 0;) {
+            W2cAIPlan *plan = &p->plans[i];
+            if (!plan->active || plan->target != city)
+                continue;
+            minimum_speed = (plan->flags & 16) ? 12 : (plan->flags & 8) ? 16 : plan->minimum_move;
+            if (plan->flags & 32)
+                air_only = 1;
+        }
+    }
+    int reserve = 3 - p->turns_held[city] / 3;
+    if (reserve > 0 && reserve < count && count - front < reserve)
+        front = count - reserve;
+    int eligible = 0, used = 0;
+    for (int placed = 0; placed < count; ++placed) {
+        int best[2] = {-1, -1}, score[2] = {-1, -1};
+        if (placed >= front)
+            used = 0xfff;
+        for (int j = count; j-- > 0;) {
+            if (input[j] < 0)
+                continue;
+            const W2cSelectedArmy *a = &t->world->armies[input[j]];
+            const uint8_t *traits = t->unit_traits + 6 * a->type;
+            int value = a->strength;
+            if (placed < front)
+                value += strength_bonus(specialty(traits, a->type == 28) & ~used, air_only,
+                                        a->base_movement >= minimum_speed);
+            if ((used & 1) && a->type == 28)
+                value = 1;
+            if ((used & 128) && traits[4])
+                value = 2;
+            int fits = a->base_movement >= minimum_speed && (!air_only || traits[0] || a->type == 28);
+            if (value > score[fits]) {
+                score[fits] = value;
+                best[fits] = j;
+            }
+        }
+        int pick = best[1] >= 0 ? best[1] : best[0];
+        if (pick < 0)
+            break;
+        eligible += best[1] >= 0;
+        const W2cSelectedArmy *a = &t->world->armies[input[pick]];
+        used |= specialty(t->unit_traits + a->type * 6, a->type == 28);
+        sorted[placed] = input[pick];
+        input[pick] = -1;
+    }
+    return eligible < front ? eligible : front;
+}
+
+/* The early-turn ordinary garrison path. Hero inventory, removing hostile units,
+ * late disbanding and hidden-map search detachments require their separate subsystems. */
+int w2c_positionCityGarrison(W2cTurn *t, int city, int force)
+{
+    static const int8_t dx[4] = {1, 0, 0, 1}, dy[4] = {0, 0, 1, 1};
+    W2cAIPlayer *p = player(t);
+    const W2cSearch *map = rules(t);
+    W2cPoint pos = map->cities[city].position;
+    int16_t input[32], sorted[32];
+    int count = 0, orders = 0, specials = 0;
+    for (int i = t->world->army_count; i-- > 0;) {
+        W2cSelectedArmy *a = &t->world->armies[i];
+        if (a->position.x < pos.x || a->position.x > pos.x + 1 || a->position.y < pos.y ||
+            a->position.y > pos.y + 1)
+            continue;
+        if (a->owner != map->current_side || a->type == 28 || count == 32)
+            return 0;
+        input[count] = (int16_t)i;
+        sorted[count++] = -1;
+        specials += t->unit_traits[6 * a->type + 4] != 0;
+    }
+    int later = map->edition == W2C_CLASSIC_111;
+    if (count > 24 || (map->hidden_map && p->role[city] == 11) ||
+        (p->turns_held[city] > (later ? 8 : 10) && !force && count > 4))
+        return 0;
+    int old = p->garrison[city];
+    p->flags[city] = (p->flags[city] & ~0x30) | 4 | (specials ? 16 : 0);
+    p->garrison[city] = (uint8_t)count;
+    for (int j = 0; j < count; ++j) {
+        W2cSelectedArmy *a = &t->world->armies[input[j]];
+        if ((a->orders & 15) == 1 && a->vector >> 1 == city) {
+            a->orders &= 0xf0;
+            a->vector &= 1;
+        }
+        orders += (a->orders & 15) != 0;
+    }
+    if (count > 16)
+        old = orders = 0;
+    if (orders >= 3 && p->role[city] != 7)
+        return 1;
+    unsigned tile = (unsigned)pos.y * W2C_MAP_WIDTH + pos.x;
+    if (!force && old == count &&
+        !(later && t->economy.income[map->current_side] <= t->economy.upkeep[map->current_side]) &&
+        w2c_dice(t->computer->random, 1, 6, -1) != 0 && !(t->world->tiles[tile + W2C_MAP_WIDTH + 1] & 0x1000))
+        return 1;
+    p->reserve[city] = 0;
+    int role = p->role[city];
+    if (role == 4 || role == 5 || role == 8)
+        p->role[city] = count < 2 ? 4 : count < w2c_wantedGarrison(t, city) ? 5 : 8;
+    int front = w2c_rankGarrison(t, city, count, input, sorted);
+    if ((!t->computer->distribute_cities || w2c_gameTurn(t) > 2) && count < 2)
+        p->role[city] = 4;
+    for (int k = 0; k < 4; ++k)
+        t->world->tiles[tile + dy[k] * W2C_MAP_WIDTH + dx[k]] &= (uint16_t)~0x1000;
+    int corner = 0, capacity = front;
+    if (!front || p->role[city] == 2 || p->role[city] == 3) {
+        corner = 1;
+        capacity = 8;
+    }
+    for (int j = 0; j < count; ++j) {
+        if (sorted[j] < 0)
+            continue;
+        W2cSelectedArmy *a = &t->world->armies[sorted[j]];
+        if (!corner)
+            ++p->reserve[city];
+        a->position.x = pos.x + dx[corner];
+        a->position.y = pos.y + dy[corner];
+        a->destination.x = a->destination.y = -1;
+        a->reserved = 0;
+        a->orders &= 0x8f;
+        a->arrival = (uint8_t)city;
+        a->flags &= (uint16_t)~0x40;
+        w2c_markArmyTile(t->world, a);
+        if (!--capacity) {
+            ++corner;
+            capacity = 8;
+        }
+    }
+    return 1;
+}
+
+void w2c_reviewGarrisons(W2cTurn *t)
+{
+    const W2cSearch *map = rules(t);
+    for (int city = map->city_count; city-- > 0;)
+        if (map->cities[city].owner == map->current_side && !(player(t)->flags[city] & 4))
+            w2c_positionCityGarrison(t, city, 0);
+}
+
+int w2c_visibleNearArmy(const W2cTurn *t, W2cPoint p)
+{
+    for (int x = p.x - 1; x <= p.x + 1; ++x)
+        for (int y = p.y - 1; y <= p.y + 1; ++y)
+            if (x >= 0 && y >= 0 && x < W2C_MAP_WIDTH && y < W2C_MAP_HEIGHT &&
+                (rules(t)->visibility[(unsigned)y * W2C_MAP_WIDTH + x] & 32))
+                return 1;
+    return 0;
+}
+
+int w2c_nearestArmyDistance(const W2cTurn *t, W2cPoint from, int owner)
+{
+    int best = 1000;
+    for (int i = t->world->army_count; i-- > 0;) {
+        const W2cSelectedArmy *a = &t->world->armies[i];
+        if (a->owner == 15 || (owner == -1 ? a->owner == rules(t)->current_side : a->owner != owner))
+            continue;
+        if (rules(t)->hidden_map && !w2c_visibleNearArmy(t, a->position))
+            continue;
+        int distance = w2c_lordsDistance(from.x, from.y, a->position.x, a->position.y);
+        if (distance < best)
+            best = distance;
+    }
+    return best;
+}
+
+int w2c_unreservedNeutral(const W2cTurn *t, int city, const int8_t reservations[100])
+{
+    uint8_t neighbours[6];
+    w2c_neutralNeighbours(t, city, neighbours, NULL);
+    for (int j = 6; j-- > 0;)
+        if (neighbours[j] != 255 && reservations[neighbours[j]] < 3)
+            return neighbours[j];
+    return 255;
+}
+
+void w2c_setArmyOrderTarget(W2cTurn *t, W2cSelectedArmy *a, int order, int target)
+{
+    W2cPoint p = {-1, -1};
+    if (order == 4)
+        return;
+    if (order == 1) {
+        const W2cCity *city = &rules(t)->cities[target];
+        p = city->position;
+        if (city->owner == rules(t)->current_side) {
+            ++p.x;
+            ++p.y;
+        } else {
+            p.x += p.x < a->position.x;
+            p.y += p.y < a->position.y;
+        }
+    } else if (order == 2) {
+        const W2cItem *item = &t->economy.items[target];
+        p.x = item->x;
+        p.y = item->y;
+    } else if (order == 3)
+        p = t->world->sites[target].position;
+    a->destination.x = p.x == -1 ? a->position.x : p.x;
+    a->destination.y = p.y == -1 ? a->position.y : p.y;
+}
+
+static int grade(const W2cTurn *t, const W2cSelectedArmy *a)
+{
+    return t->world->strength[29 * rules(t)->current_side + a->type];
+}
+
+/* Passive difficulty dispatches a single army at a time. Multiple-unit orders
+ * also allocate a group ID using the original allocator's stack scratch. */
+int w2c_issueSoloExpeditionOrder(W2cTurn *t, int army, int city)
+{
+    W2cSelection *s = t->world->selection;
+    W2cSelectedArmy *a = &t->world->armies[army];
+    memset(s->armies, 0, sizeof(s->armies));
+    s->armies[0] = a;
+    if (grade(t, a) > -1)
+        s->leader = a;
+    a->orders = (a->orders & 0xf0) | 1;
+    a->vector = (uint8_t)((a->vector & 1) | (city << 1));
+    a->reserved = 0;
+    w2c_setArmyOrderTarget(t, a, 1, city);
+    a->flags = (a->flags & (uint16_t)~0xa0) | 0x80;
+    if (!s->leader)
+        return 0;
+    w2c_stackMovementMode(t);
+    return 1;
+}
+int w2c_marchComputerStack(W2cTurn *t, W2cPoint to, int silent)
+{
+    W2cSelection *s = t->world->selection;
+    if (!s->leader || to.x < 0 || to.y < 0 || to.x >= W2C_MAP_WIDTH || to.y >= W2C_MAP_HEIGHT)
+        return 0;
+    int result = w2c_moveStack(t->world, to, (int16_t)silent);
+    W2cSelectedArmy *a = s->leader;
+    if (a->destination.x == a->position.x && a->destination.y == a->position.y) {
+        result = 4;
+        a->destination.x = a->destination.y = -1;
+    }
+    int city_battle = 0;
+    if (result == 5) {
+        int later = rules(t)->edition == W2C_CLASSIC_111;
+        W2cPoint tile = later ? t->world->encounter : to;
+        int city = later ? w2c_getCityAt(t, tile) : a->vector >> 1;
+        city_battle = map_class(t, tile) == 10 && city >= 0 && city < rules(t)->city_count &&
+                      rules(t)->cities[city].owner != rules(t)->current_side;
+    }
+    if (city_battle || result == 3) {
+        /* The combat controller takes over at the encountered tile. Preserve the
+         * army and pending city/field order until a combat outcome is available. */
+        t->computer->encounter_result = (int16_t)result;
+        t->computer->encounter_army = (int16_t)(a - t->world->armies);
+        t->computer->encounter_target = t->world->encounter;
+        return result;
+    }
+    if (!silent || result == 2)
+        for (int i = 0; i < 8; ++i)
+            if (s->armies[i] && (s->multiple || s->armies[i] == s->leader))
+                s->armies[i]->flags |= 64;
+    if (!silent)
+        s->leader = NULL;
+    return result;
+}
+
+W2cSelectedArmy *w2c_nextComputerArmy(W2cTurn *t)
+{
+    int best = 10000;
+    W2cSelectedArmy *found = NULL;
+    for (int i = t->world->army_count; i-- > 0;) {
+        W2cSelectedArmy *a = &t->world->armies[i];
+        if (a->owner != rules(t)->current_side || a->position.x < 0 || !(a->flags & 1) || (a->flags & 0x240))
+            continue;
+        int distance =
+            abs(a->position.x - t->computer->last_army.x) + abs(a->position.y - t->computer->last_army.y);
+        if (!distance)
+            distance = 9000;
+        if (distance < best) {
+            best = distance;
+            found = a;
+        }
+    }
+    if (found)
+        t->computer->last_army = found->position;
+    return found;
+}
+
+static void select_marching_group(W2cTurn *t, W2cSelectedArmy *leader)
+{
+    W2cSelection *s = t->world->selection;
+    memset(s->armies, 0, sizeof(s->armies));
+    s->leader = &t->world->armies[0];
+    int n = 0, highest = -1;
+    for (int i = t->world->army_count; i-- > 0;) {
+        W2cSelectedArmy *a = &t->world->armies[i];
+        if (a->owner != rules(t)->current_side || a->position.x != leader->position.x ||
+            a->position.y != leader->position.y ||
+            (a != leader && (!leader->reserved || a->reserved != leader->reserved)))
+            continue;
+        a->flags |= 512;
+        if (n == 8)
+            continue;
+        s->armies[n++] = a;
+        if (grade(t, a) > highest) {
+            highest = grade(t, a);
+            s->leader = a;
+        }
+    }
+    w2c_stackMovementMode(t);
+    if (s->multiple) {
+        for (int i = 1; i < n; ++i) {
+            W2cSelectedArmy *a = s->armies[i];
+            int j = i;
+            while (j && grade(t, s->armies[j - 1]) < grade(t, a)) {
+                s->armies[j] = s->armies[j - 1];
+                --j;
+            }
+            s->armies[j] = a;
+        }
+    }
+    t->selected_hero = NULL;
+    for (int i = 8; i-- > 0;) {
+        W2cSelectedArmy *a = s->armies[i];
+        if (a) {
+            a->flags |= 1;
+            if (a->type == 28)
+                t->selected_hero = a;
+        }
+    }
+}
+
+static int may_attack_city(const W2cTurn *t, int city)
+{
+    int side = rules(t)->current_side, owner = rules(t)->cities[city].owner;
+    if (owner == 15)
+        return 1;
+    int war = t->diplomacy[8 * side + owner] & 3;
+    if (war == 2)
+        return 1;
+    if (war == 3 || !(player(t)->settings[6] & 1))
+        return 0;
+    if (war == 0)
+        for (int i = 0; i < 8; ++i)
+            if (i != owner && t->active[i] && (t->diplomacy[8 * side + i] & 3) == 2)
+                return 0;
+    return 1;
+}
+
+void w2c_marchComputerArmies(W2cTurn *t)
+{
+    W2cSelection *s = t->world->selection;
+    const W2cSearch *map = rules(t);
+    for (int i = t->world->army_count; i-- > 0;) {
+        W2cSelectedArmy *a = &t->world->armies[i];
+        if (a->owner == map->current_side && a->position.x != -1) {
+            a->flags &= (uint16_t)~512;
+            if (a->movement_points < 2)
+                a->flags |= 512;
+        }
+    }
+    W2cSelectedArmy *a;
+    while ((a = w2c_nextComputerArmy(t)) != NULL) {
+        a->flags |= 512;
+        if (a->destination.x < 0 || a->movement_points < 2)
+            continue;
+        select_marching_group(t, a);
+        int order = a->orders & 15, city = a->vector >> 1;
+        int invalid =
+            !order || (order == 1 && (city >= map->city_count || city == player(t)->settings[0x46 / 2] ||
+                                      map_class(t, map->cities[city].position) != 10));
+        if (invalid || (order == 1 && (a->flags & 128) && map->cities[city].owner != map->current_side &&
+                        !may_attack_city(t, city))) {
+            for (int i = 0; i < 8; ++i)
+                if (s->armies[i]) {
+                    s->armies[i]->orders &= 0xf0;
+                    s->armies[i]->vector &= 1;
+                    s->armies[i]->destination.x = s->armies[i]->destination.y = -1;
+                    if (invalid)
+                        s->armies[i]->flags |= 64;
+                }
+            continue;
+        }
+        if (order == 1 && map->cities[city].owner == map->current_side) {
+            /* Reconsidering a captured target can create a new expedition. Leave that
+             * decision pending if this army carries the retarget flag. */
+            if (a->flags & 128)
+                continue;
+            s->leader->destination = map->cities[city].position;
+            ++s->leader->destination.x;
+            ++s->leader->destination.y;
+        }
+        w2c_marchComputerStack(t, s->leader->destination, 0);
+        if (t->computer->encounter_result)
+            return;
+    }
+}
+
+static void w2c_sendToPassiveNeutral(W2cTurn *t, int city, int army, int8_t reservations[100])
+{
+    uint8_t next[6], cost[6];
+    int best = -1, best_score = 1000;
+    w2c_neutralNeighbours(t, city, next, cost);
+    for (int i = 6; i-- > 0;) {
+        int other = next[i];
+        if (other == 255 || (player(t)->flags[other] & 1) || reservations[other] >= 3)
+            continue;
+        int score = w2c_dice(t->computer->random, 1, 10, 0) + cost[i] + 10 * reservations[other];
+        if (cost[i] >= 41)
+            score += 10;
+        if (cost[i] >= 51)
+            score += 30;
+        if (score < best_score) {
+            best_score = score;
+            best = other;
+        }
+    }
+    if (best >= 0) {
+        ++reservations[best];
+        if (w2c_issueSoloExpeditionOrder(t, army, best))
+            w2c_marchComputerStack(t, t->world->selection->leader->destination, 0);
+    }
+}
+
+static void w2c_musterForPassiveNeutral(W2cTurn *t, int city, int8_t reservations[100])
+{
+    W2cPoint origin = rules(t)->cities[city].position;
+    int distance = w2c_nearestArmyDistance(t, origin, -1);
+    int keep = (distance < 5 ? 2 : 0) + (distance < 15);
+    if (player(t)->settings[0x48 / 2])
+        keep += rules(t)->edition == W2C_CLASSIC_111 ? 2 : 1;
+    int threats = 0;
+    for (int i = 0; i < 8; ++i)
+        threats += player(t)->opponent[5][i];
+    keep += threats < 2 ? threats : 2;
+    int roster[8], n = 0;
+    for (int i = t->world->army_count; i-- > 0 && n < 8;) {
+        W2cSelectedArmy *a = &t->world->armies[i];
+        if (a->owner != rules(t)->current_side || (a->orders & 0x7f) || (a->flags & 0x40) ||
+            a->position.x != origin.x || a->position.y != origin.y)
+            continue;
+        if (keep)
+            --keep;
+        else
+            roster[n++] = i;
+    }
+    for (int dispatched = 0; dispatched < n; ++dispatched) {
+        int best = -1, speed = 0;
+        for (int j = n; j-- > 0;) {
+            if (roster[j] < 0)
+                continue;
+            int candidate = t->world->armies[roster[j]].base_movement;
+            if (candidate > speed) {
+                speed = candidate;
+                best = j;
+            }
+        }
+        if (best < 0)
+            return;
+        w2c_sendToPassiveNeutral(t, city, roster[best], reservations);
+        if (t->computer->encounter_result)
+            return;
+        roster[best] = -1;
+    }
+}
+
+/* Passive neutrals on a visible map use solo expeditions. Stronger neutrals
+ * call the combat-strength estimator; hidden maps can send scouting parties. */
+void w2c_dispatchNeutralExpeditions(W2cTurn *t)
+{
+    const W2cSearch *map = rules(t);
+    if (map->hidden_map || t->neutral_level != 0)
+        return;
+    int8_t reservations[100] = {0};
+    W2cAIPlayer *p = player(t);
+    for (int i = t->world->army_count; i-- > 0;) {
+        W2cSelectedArmy *a = &t->world->armies[i];
+        if (a->owner == map->current_side && (a->orders & 15) == 1 && (a->vector >> 1) < map->city_count)
+            ++reservations[a->vector >> 1];
+    }
+    for (int pass = 0; pass < 10; ++pass) {
+        int considered = 0;
+        for (int city = map->city_count; city-- > 0;) {
+            if (map->cities[city].owner != map->current_side || (pass && p->role[city] != 1))
+                continue;
+            if (p->role[city] == 1) {
+                w2c_positionCityGarrison(t, city, 1);
+                p->role[city] = 3;
+            }
+            if (!w2c_neutralNeighbours(t, city, NULL, NULL)) {
+                if (p->role[city] == 3 || p->role[city] == 2)
+                    p->role[city] = 4;
+                if (t->computer->distribute_cities || p->role[city] != 5 || w2c_gameTurn(t) >= 6)
+                    continue;
+            }
+            ++considered;
+            w2c_musterForPassiveNeutral(t, city, reservations);
+            if (t->computer->encounter_result)
+                return;
+            p->role[city] = w2c_unreservedNeutral(t, city, reservations) == 255 ? 4 : 3;
+        }
+        if (!considered)
+            break;
+    }
+}

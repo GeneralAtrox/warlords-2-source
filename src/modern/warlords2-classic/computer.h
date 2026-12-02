@@ -26,6 +26,8 @@ typedef struct W2cComputer {
     const uint8_t *unit_records;
     uint8_t *city_defence;
     int16_t quest_active[8], quest_type[8], quest_target[8];
+    W2cPoint last_army, encounter_target;
+    int16_t encounter_result, encounter_army;
 } W2cComputer;
 
 typedef struct {
@@ -44,6 +46,20 @@ void w2c_markFlyingCities(W2cTurn *turn);
 void w2c_checkCitySeen(W2cTurn *turn, int city);
 void w2c_clearSeenCityFlags(W2cTurn *turn);
 void w2c_evaluateComputerCities(W2cTurn *turn, int side);
+int w2c_wantedGarrison(const W2cTurn *turn, int city);
+void w2c_reviewUnplannedArmies(W2cTurn *turn);
+int w2c_rankGarrison(W2cTurn *turn, int city, int count, int16_t *input, int16_t *sorted);
+int w2c_positionCityGarrison(W2cTurn *turn, int city, int force);
+void w2c_reviewGarrisons(W2cTurn *turn);
+int w2c_visibleNearArmy(const W2cTurn *turn, W2cPoint point);
+int w2c_nearestArmyDistance(const W2cTurn *turn, W2cPoint from, int owner);
+int w2c_unreservedNeutral(const W2cTurn *turn, int city, const int8_t reservations[100]);
+void w2c_setArmyOrderTarget(W2cTurn *turn, W2cSelectedArmy *army, int order, int target);
+int w2c_issueSoloExpeditionOrder(W2cTurn *turn, int army, int city);
+W2cSelectedArmy *w2c_nextComputerArmy(W2cTurn *turn);
+int w2c_marchComputerStack(W2cTurn *turn, W2cPoint destination, int silent);
+void w2c_marchComputerArmies(W2cTurn *turn);
+void w2c_dispatchNeutralExpeditions(W2cTurn *turn);
 int w2c_neutralNeighbours(const W2cTurn *turn, int city, uint8_t neighbours[6], uint8_t costs[6]);
 void w2c_reviewHiddenProduction(W2cTurn *turn);
 int w2c_canSupplyPlan(const W2cTurn *turn, int city, int allow_assigned);

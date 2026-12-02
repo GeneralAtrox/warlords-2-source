@@ -1,4 +1,5 @@
 #include "new_world.h"
+#include "computer.h"
 #include "turn.h"
 #include "search.h"
 #include <string.h>
@@ -79,7 +80,7 @@ void w2c_scoreDiplomacy(W2cTurn *t)
 
 void w2c_endTurn(W2cTurn *t)
 {
-    if (t->game_over)
+    if (t->game_over || (t->computer && t->computer->encounter_result))
         return;
     W2cSelection *s = t->world->selection;
     w2c_scoreDiplomacy(t);

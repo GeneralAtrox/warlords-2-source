@@ -14,6 +14,7 @@ int w2d_openScenario(const char *install, const char *folder, W2DScenario *scena
 FILE *w2d_openScenarioCatalog(const char *install);
 int w2d_readScenarioDescriptor(FILE *catalog, int index, uint8_t descriptor[84]);
 FILE *w2d_openScenarioItemPool(const char *install, const W2DScenario *s);
+int w2d_readScenarioRoutes(const char *install, const W2DScenario *s, uint8_t routes[1200]);
 void w2d_freeScenario(W2DScenario *scenario);
 void w2d_resetScenarioCities(uint8_t *state);
 int w2d_acceptScenarioSides(W2DScenario *scenario, const uint8_t options[11]);

@@ -2,6 +2,7 @@
 #include "saved_player.h"
 #include "scenario.h"
 #include "scenario_world.h"
+#include "scenario_garrison.h"
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -73,10 +74,26 @@ static int start_world(const char *install, W2DScenario *s)
             if (c[21] > 7) continue;
             printf("Side %d  %.16s  defence %d",c[21],(char *)c+4,c[20]);
             for (int j = 0; j < 4 && (int8_t)c[22+j] >= 0; ++j)
-                printf("  unit %d (%d turns)",c[22+j],c[26+j]);
+                printf("  unit %d (%d turn%s)",c[22+j],c[26+j],c[26+j] == 1 ? "" : "s");
             putchar('\n');
         }
-        puts("Capital and production setup reached. Garrison placement is pending.");
+        W2DScenarioPosition *position = (W2DScenarioPosition *)calloc(1,sizeof(*position));
+        if (!position || !w2d_readScenarioRoutes(install,s,position->routes)) {
+            fputs("Unable to read this scenario's AI.DAT route table.\n", stderr);
+            ok = 0;
+        } else if (!w2d_completeScenarioWorld(s,armies,position,&seed)) {
+            fputs("The scenario requires a garrison or side handoff outside the supported range.\n", stderr);
+            ok = 0;
+        } else {
+            int side = w2d_savedWord(s->state + 0x110), count = 0, owned = 0;
+            for (int i = 0; i < w2d_savedWord(s->state + 0x181); ++i) {
+                count += armies[i].owner >= 0;
+                owned += armies[i].owner == side;
+            }
+            printf("Starting armies: %d. First side: %d (%.20s), %d %s.\n",
+                   count,side,(char *)s->state + 20*side,owned,owned == 1 ? "army" : "armies");
+        }
+        free(position);
     } else puts("The scenario requires a site or item setup outside the supported range.");
     free(armies);
     free(pool);

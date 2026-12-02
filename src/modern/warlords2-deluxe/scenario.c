@@ -57,6 +57,12 @@ FILE *w2d_openScenarioItemPool(const char *install, const W2DScenario *s)
     return resource(install, "SCENARIO", s->prefix, s->item_prefix, ".ITM");
 }
 
+int w2d_readScenarioRoutes(const char *install, const W2DScenario *s, uint8_t routes[1200])
+{
+    if (!strcmp(s->item_prefix, "RANDOM") || !strcmp(s->item_prefix, "NETRAND")) return 0;
+    return read_bytes(resource(install, "SCENARIO", s->item_prefix, "AI", ".DAT"), routes, 1200);
+}
+
 FILE *w2d_openScenarioCatalog(const char *install)
 {
     static const char *const names[] = {"/DATA/DEMOSCEN.DAT", "/DATA/SCENARIO.ALL", "/DATA/SCENARIO.DAT"};

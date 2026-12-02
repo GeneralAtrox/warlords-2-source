@@ -3,7 +3,7 @@ import csv
 import struct
 
 
-def load_overlay(dos, binary, research, name, end_ip=None):
+def load_overlay(dos, binary, research, name, end_ip=None, full_segment=False):
     seg, ip = dos.entries[name]
     address = f"{seg+0x1000:04x}:{ip:04x}"
     with (research / "functions.tsv").open() as stream:
@@ -28,6 +28,9 @@ def load_overlay(dos, binary, research, name, end_ip=None):
         code = end+16+off
         if code + ip != start:
             continue
+        if full_segment:
+            ip, size = 0, code_size
+            body = bytearray(binary[code:code + size])
         fixed = []
         for (where,) in struct.iter_unpack("<H", binary[code+code_size:code+code_size+fix_size]):
             relative = where-ip
@@ -38,11 +41,14 @@ def load_overlay(dos, binary, research, name, end_ip=None):
                 struct.pack_into("<H", body, relative, resolved)
                 fixed.append(relative)
         dos.cpu.mem_write(seg*16+ip, bytes(body))
+        dos.cpu.ctl_remove_cache(seg*16+ip, seg*16+ip+size)
         # The live overlay manager changes these INT 3F stubs into far jumps when loaded.
         for j in range(entries):
             thunk = stub*16 + 32 + j*5
             assert binary[header+thunk:header+thunk+2] == bytes((0xcd,0x3f))
-            if struct.unpack_from("<H", binary, header+thunk+2)[0] == ip:
-                dos.cpu.mem_write(thunk, struct.pack("<BHH", 0xea, ip, seg))
+            entry = struct.unpack_from("<H", binary, header+thunk+2)[0]
+            if full_segment or entry == ip:
+                dos.cpu.mem_write(thunk, struct.pack("<BHH", 0xea, entry, seg))
+                dos.cpu.ctl_remove_cache(thunk, thunk+5)
         return sorted(fixed)
     raise ValueError(f"No FBOV overlay contains {name} at 0x{start:x}")

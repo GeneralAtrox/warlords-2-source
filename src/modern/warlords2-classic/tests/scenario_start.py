@@ -38,8 +38,8 @@ def run(native, dos, dosbox, install, save=None):
                 "TUTORIA",
                 install / "TUTORIA/TUTORIA",
                 ["1", "--play", "--seed", "22"],
-                ["move 3 58 64", "end", "armies", "end", "quit"],
-                ["58,64", "Round 3, side 0"],
+                ["move 3 58 64", "end", "armies", "end", "end", "quit"],
+                ["58,64", "army 5 reached 41,54 with 3 movement points.", "City battle at 40,55 awaits resolution."],
             )
         ]
         if save:
@@ -62,7 +62,8 @@ def run(native, dos, dosbox, install, save=None):
                     [native, base, army_file, version, *args], input=data, check=True, capture_output=True
                 )
                 words = output.stdout.decode("cp437")
-                if any(line not in words for line in checks):
+                required = checks + ([f"Round {3 if version == '1.11' else 2}, side 7:"] if short == "TUTORIA" else [])
+                if any(line not in words for line in required):
                     raise ValueError((short, version, words))
                 out = f"O{len(expected):02}.TXT"
                 expected[out] = words.splitlines()

@@ -1,4 +1,4 @@
-add_library(warlords2_deluxe_objects OBJECT deluxe.c movement.c search.c legality.c army.c orders.c combat.c assault.c victory.c production.c saved_city.c saved_player.c saved_turn.c scenario.c scenario_world.c)
+add_library(warlords2_deluxe_objects OBJECT deluxe.c movement.c search.c legality.c army.c orders.c combat.c assault.c victory.c production.c saved_city.c saved_player.c saved_turn.c scenario.c scenario_world.c scenario_garrison.c)
 set_target_properties(warlords2_deluxe_objects PROPERTIES POSITION_INDEPENDENT_CODE ON)
 add_library(warlords2_deluxe_core STATIC $<TARGET_OBJECTS:warlords2_deluxe_objects>)
 target_include_directories(warlords2_deluxe_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")

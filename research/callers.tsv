@@ -5,8 +5,6 @@ warlords2-classic	1.02	1726:0009	FUN_1726_0009	1726:01c2	1c8c:0007	w2c_setSelect
 warlords2-classic	1.02	1726:0009	FUN_1726_0009	1726:01e8	828e:04fa	w2c_getNearestCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02	177b:00c1	FUN_177b_00c1	177b:00fa	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	17be:0662	7bab:0cfe	w2c_configureSetupSides	UNCONDITIONAL_CALL
-warlords2-classic	1.02	1a8b:0001	move_stack_to	1a8b:0076	1a8b:0c4f	w2c_moveStack	UNCONDITIONAL_CALL
-warlords2-classic	1.02	1a8b:0001	move_stack_to	1a8b:01b5	828e:04b5	w2c_siteAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1a8b:0476	FUN_1a8b_0476	1a8b:04be	1c8c:0529	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1b62:0405	auto_tutorial_hook	1b62:04c0	1b62:007d	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1b62:0405	auto_tutorial_hook	1b62:0578	828e:044a	w2c_getCityAt	UNCONDITIONAL_CALL
@@ -21,6 +19,7 @@ warlords2-classic	1.02	1c8c:01fd	auto_tutorial_hook_2	1c8c:0271	1a8b:0c4f	w2c_mo
 warlords2-classic	1.02	1c8c:01fd	auto_tutorial_hook_2	1c8c:02d1	8065:225b	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1c8c:01fd	auto_tutorial_hook_2	1c8c:034e	828e:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1c8c:041f	FUN_1c8c_041f	1c8c:0443	1a8b:0b4d	w2c_lordsCurmv0	UNCONDITIONAL_CALL
+warlords2-classic	1.02	1c8c:04c4	FUN_1c8c_04c4	1c8c:0513	8c07:05c4	w2c_nextComputerArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1c8c:07fa	FUN_1c8c_07fa	1c8c:0886	66d4:08b4	w2c_heroFlightItems	UNCONDITIONAL_CALL
 warlords2-classic	1.02	4976:0000	auto_ui_temple	4976:0019	828e:04b5	w2c_siteAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02	4976:0132	FUN_4976_0132	4976:0143	828e:04b5	w2c_siteAt	UNCONDITIONAL_CALL
@@ -189,51 +188,77 @@ warlords2-classic	1.02	5311:0c1c	FUN_5311_0c1c	5311:0ca7	1a8b:0b4d	w2c_lordsCurm
 warlords2-classic	1.02	5311:0e22	FUN_5311_0e22	5311:0e40	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5311:0e22	FUN_5311_0e22	5311:0f01	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	558d:0000	ai_phase_diplomacy	558d:002d	558d:0917	w2c_claimNearbyRegion	UNCONDITIONAL_CALL
+warlords2-classic	1.02	563e:0000	ai_phase_assault	563e:0011	59bf:01b3	w2c_reviewUnplannedArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.02	563e:00ca	ai_run_assault_group	563e:0103	828e:044a	w2c_getCityAt	UNCONDITIONAL_CALL
+warlords2-classic	1.02	563e:00ca	ai_run_assault_group	563e:0289	5ca7:023f	w2c_positionCityGarrison	UNCONDITIONAL_CALL
+warlords2-classic	1.02	563e:00ca	ai_run_assault_group	563e:02c1	5ca7:023f	w2c_positionCityGarrison	UNCONDITIONAL_CALL
 warlords2-classic	1.02	563e:06e9	ai_assault_attack	563e:07d7	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	563e:0996	ai_assault_gather	563e:0a4b	1c8c:0529	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.02	563e:0996	ai_assault_gather	563e:0a79	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
 warlords2-classic	1.02	563e:0b49	FUN_563e_0b49	563e:0b98	59bf:0a85	w2c_cityApproachCost	UNCONDITIONAL_CALL
+warlords2-classic	1.02	563e:0c32	FUN_563e_0c32	563e:0e46	623c:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02	563e:0c32	FUN_563e_0c32	563e:0e66	1a8b:0001	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.02	563e:0f1b	FUN_563e_0f1b	563e:10f2	623c:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02	563e:0f1b	FUN_563e_0f1b	563e:1108	1a8b:0001	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.02	563e:134c	FUN_563e_134c	563e:1394	5ca7:023f	w2c_positionCityGarrison	UNCONDITIONAL_CALL
+warlords2-classic	1.02	563e:16fd	FUN_563e_16fd	563e:17e6	5ca7:023f	w2c_positionCityGarrison	UNCONDITIONAL_CALL
+warlords2-classic	1.02	563e:16fd	FUN_563e_16fd	563e:1836	623c:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02	563e:16fd	FUN_563e_16fd	563e:184c	1a8b:0001	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.02	563e:1864	auto_str_is_being_razed	563e:1949	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	563e:199c	auto_str_is_being_sacked	563e:19ee	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	563e:1a2a	auto_str_is_being_pillaged	563e:1a8a	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
+warlords2-classic	1.02	57ea:00b5	ai_neutral_targets	57ea:0111	5ca7:023f	w2c_positionCityGarrison	UNCONDITIONAL_CALL
 warlords2-classic	1.02	57ea:00b5	ai_neutral_targets	57ea:012f	57ea:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
 warlords2-classic	1.02	57ea:00b5	ai_neutral_targets	57ea:0178	8065:225b	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.02	57ea:00b5	ai_neutral_targets	57ea:018a	57ea:03aa	w2c_musterForPassiveNeutral	UNCONDITIONAL_CALL
 warlords2-classic	1.02	57ea:00b5	ai_neutral_targets	57ea:0194	8065:225b	w2c_gameTurn	UNCONDITIONAL_CALL
-warlords2-classic	1.02	57ea:06c7	FUN_57ea_06c7	57ea:0758	57ea:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
-warlords2-classic	1.02	57ea:06c7	FUN_57ea_06c7	57ea:07e7	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
-warlords2-classic	1.02	57ea:0935	FUN_57ea_0935	57ea:094a	57ea:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
+warlords2-classic	1.02	57ea:00b5	ai_neutral_targets	57ea:01c3	57ea:0935	w2c_unreservedNeutral	UNCONDITIONAL_CALL
+warlords2-classic	1.02	57ea:0b19	FUN_57ea_0b19	57ea:0b53	57ea:0a3e	w2c_nearestArmyDistance	UNCONDITIONAL_CALL
+warlords2-classic	1.02	57ea:0b19	FUN_57ea_0b19	57ea:0e2d	57ea:0a3e	w2c_nearestArmyDistance	UNCONDITIONAL_CALL
+warlords2-classic	1.02	57ea:0e4b	FUN_57ea_0e4b	57ea:0e80	623c:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02	57ea:0f46	FUN_57ea_0f46	57ea:1019	57ea:0935	w2c_unreservedNeutral	UNCONDITIONAL_CALL
 warlords2-classic	1.02	57ea:10a8	FUN_57ea_10a8	57ea:117c	59bf:0b95	w2c_checkCitySeen	UNCONDITIONAL_CALL
+warlords2-classic	1.02	57ea:10a8	FUN_57ea_10a8	57ea:11d7	623c:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
 warlords2-classic	1.02	57ea:10a8	FUN_57ea_10a8	57ea:1250	8065:225b	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.02	57ea:10a8	FUN_57ea_10a8	57ea:1264	8065:225b	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.02	57ea:10a8	FUN_57ea_10a8	57ea:12c6	623c:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02	57ea:10a8	FUN_57ea_10a8	57ea:12dc	1a8b:0001	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.02	57ea:12eb	FUN_57ea_12eb	57ea:13b5	623c:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02	57ea:12eb	FUN_57ea_12eb	57ea:13d6	1a8b:0001	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.02	57ea:1581	FUN_57ea_1581	57ea:15d1	1a8b:0001	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.02	57ea:164e	FUN_57ea_164e	57ea:1721	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	57ea:177f	FUN_57ea_177f	57ea:1837	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	57ea:177f	FUN_57ea_177f	57ea:1872	1555:109d	w2c_inPortCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02	57ea:177f	FUN_57ea_177f	57ea:1b31	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	57ea:1bab	FUN_57ea_1bab	57ea:1c31	1555:109d	w2c_inPortCity	UNCONDITIONAL_CALL
-warlords2-classic	1.02	59bf:01b3	FUN_59bf_01b3	59bf:0266	623c:1a4d	w2c_armySlotForPlan	UNCONDITIONAL_CALL
-warlords2-classic	1.02	59bf:01b3	FUN_59bf_01b3	59bf:0393	5f19:0a7a	w2c_canSupplyPlan	UNCONDITIONAL_CALL
-warlords2-classic	1.02	59bf:01b3	FUN_59bf_01b3	59bf:0478	5f19:0a7a	w2c_canSupplyPlan	UNCONDITIONAL_CALL
-warlords2-classic	1.02	59bf:01b3	FUN_59bf_01b3	59bf:05af	5f19:0a7a	w2c_canSupplyPlan	UNCONDITIONAL_CALL
 warlords2-classic	1.02	59bf:0c1c	ai_phase_update_hide	59bf:0c25	59bf:0b55	w2c_clearSeenCityFlags	UNCONDITIONAL_CALL
 warlords2-classic	1.02	59bf:0c1c	ai_phase_update_hide	59bf:0c4a	57ea:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5ad0:05ff	FUN_5ad0_05ff	5ad0:0638	828e:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5ad0:05ff	FUN_5ad0_05ff	5ad0:0670	57ea:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5ad0:05ff	FUN_5ad0_05ff	5ad0:0687	57ea:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
+warlords2-classic	1.02	5ad0:05ff	FUN_5ad0_05ff	5ad0:0790	623c:0c7e	w2c_setArmyOrderTarget	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5ad0:05ff	FUN_5ad0_05ff	5ad0:07b1	8065:225b	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5ad0:0c5b	ai_send_army_home	5ad0:0e81	1c8c:0529	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5ad0:0c5b	ai_send_army_home	5ad0:0eea	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
+warlords2-classic	1.02	5ad0:0c5b	ai_send_army_home	5ad0:0f0c	623c:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02	5ad0:0c5b	ai_send_army_home	5ad0:0f22	1a8b:0001	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5ad0:0f3c	FUN_5ad0_0f3c	5ad0:1045	59bf:0a85	w2c_cityApproachCost	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5ad0:10e3	ai_phase_specials	5ad0:1184	623c:0fd5	w2c_cityIsBuilding	UNCONDITIONAL_CALL
+warlords2-classic	1.02	5ad0:11a6	ai_send_hero_party	5ad0:13a4	623c:16ae	w2c_visibleNearArmy	UNCONDITIONAL_CALL
+warlords2-classic	1.02	5ad0:11a6	ai_send_hero_party	5ad0:152d	623c:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02	5ad0:11a6	ai_send_hero_party	5ad0:1543	1a8b:0001	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.02	5ad0:11a6	ai_send_hero_party	5ad0:159d	623c:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02	5ad0:11a6	ai_send_hero_party	5ad0:15b3	1a8b:0001	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5ca7:0000	FUN_5ca7_0000	5ca7:00c1	828e:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5ca7:00ca	FUN_5ca7_00ca	5ca7:0155	828e:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5ca7:015e	FUN_5ca7_015e	5ca7:01d3	1b62:03be	w2c_releaseArmy	UNCONDITIONAL_CALL
-warlords2-classic	1.02	5ca7:023f	ai_city_garrison_check	5ca7:058c	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
-warlords2-classic	1.02	5ca7:023f	ai_city_garrison_check	5ca7:0775	8065:225b	w2c_gameTurn	UNCONDITIONAL_CALL
-warlords2-classic	1.02	5ca7:023f	ai_city_garrison_check	5ca7:081c	8065:225b	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5db9:0000	ai_turn	5db9:00c2	5db9:0386	w2c_prepareComputerCities	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5db9:0000	ai_turn	5db9:00ee	6087:0000	w2c_prepareComputerHeroes	UNCONDITIONAL_CALL
+warlords2-classic	1.02	5db9:0000	ai_turn	5db9:01c5	5ad0:0000	w2c_marchComputerArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5db9:0000	ai_turn	5db9:0205	59bf:0000	w2c_evaluateComputerCities	UNCONDITIONAL_CALL
+warlords2-classic	1.02	5db9:0000	ai_turn	5db9:0221	5ca7:01f1	w2c_reviewGarrisons	UNCONDITIONAL_CALL
+warlords2-classic	1.02	5db9:0000	ai_turn	5db9:023c	57ea:0000	w2c_dispatchNeutralExpeditions	UNCONDITIONAL_CALL
+warlords2-classic	1.02	5db9:0000	ai_turn	5db9:0257	5ad0:0000	w2c_marchComputerArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5db9:0000	ai_turn	5db9:0313	5db9:06d4	w2c_computerProduction	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5db9:0000	ai_turn	5db9:032e	5db9:085f	w2c_vectorPlanProduction	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5db9:0000	ai_turn	5db9:0379	484e:1063	w2c_scoreDiplomacy	UNCONDITIONAL_CALL
@@ -249,6 +274,9 @@ warlords2-classic	1.02	5e97:0080	ai_sage_visit	5e97:0090	7ecb:02bf	w2c_dice	UNCO
 warlords2-classic	1.02	5e97:0080	ai_sage_visit	5e97:02a4	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5e97:0080	ai_sage_visit	5e97:02b6	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5e97:038d	FUN_5e97_038d	5e97:0447	828e:044a	w2c_getCityAt	UNCONDITIONAL_CALL
+warlords2-classic	1.02	5e97:053f	FUN_5e97_053f	5e97:07ee	623c:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02	5e97:053f	FUN_5e97_053f	5e97:0804	1a8b:0001	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.02	5f19:0000	ai_phase_assault_xx	5f19:01b2	59bf:01b3	w2c_reviewUnplannedArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5f19:04d2	FUN_5f19_04d2	5f19:0567	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5f19:06a0	FUN_5f19_06a0	5f19:073e	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5f19:06a0	FUN_5f19_06a0	5f19:0799	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
@@ -258,16 +286,27 @@ warlords2-classic	1.02	5f19:0e04	ai_pick_enemy	5f19:0ed1	7ecb:02bf	w2c_dice	UNCO
 warlords2-classic	1.02	5f19:0e04	ai_pick_enemy	5f19:1118	828e:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5f19:147f	FUN_5f19_147f	5f19:1584	8065:225b	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.02	6087:056d	FUN_6087_056d	6087:05b0	828e:04b5	w2c_siteAt	UNCONDITIONAL_CALL
+warlords2-classic	1.02	6087:07ea	auto_str_scan_dist_status_bonus	6087:094d	57ea:0a3e	w2c_nearestArmyDistance	UNCONDITIONAL_CALL
 warlords2-classic	1.02	6087:07ea	auto_str_scan_dist_status_bonus	6087:0a6a	1c8c:0529	w2c_stackMovementMode	UNCONDITIONAL_CALL
+warlords2-classic	1.02	6087:07ea	auto_str_scan_dist_status_bonus	6087:0ae1	623c:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02	6087:07ea	auto_str_scan_dist_status_bonus	6087:0b2d	1a8b:0001	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.02	6087:07ea	auto_str_scan_dist_status_bonus	6087:0b46	623c:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02	6087:07ea	auto_str_scan_dist_status_bonus	6087:0b5c	1a8b:0001	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.02	6087:0b75	FUN_6087_0b75	6087:0ca1	57ea:0a3e	w2c_nearestArmyDistance	UNCONDITIONAL_CALL
 warlords2-classic	1.02	6087:0b75	FUN_6087_0b75	6087:0cac	8065:225b	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.02	6087:0b75	FUN_6087_0b75	6087:0ccf	623c:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02	6087:0b75	FUN_6087_0b75	6087:0ce5	1a8b:0001	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.02	6087:0cf3	auto_str_quest_city_going_dist	6087:0d9c	8065:225b	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.02	6087:0cf3	auto_str_quest_city_going_dist	6087:0ed7	623c:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02	6087:0cf3	auto_str_quest_city_going_dist	6087:0eed	1a8b:0001	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.02	6087:0efc	ai_choose_target	6087:0f0a	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	6087:0efc	ai_choose_target	6087:0f31	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	6087:0efc	ai_choose_target	6087:0f85	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	6087:0efc	ai_choose_target	6087:0fb0	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	6087:1637	FUN_6087_1637	6087:169a	8065:225b	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.02	6087:1637	FUN_6087_1637	6087:16c8	623c:16ae	w2c_visibleNearArmy	UNCONDITIONAL_CALL
+warlords2-classic	1.02	6087:1736	FUN_6087_1736	6087:1777	623c:16ae	w2c_visibleNearArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02	6087:1736	FUN_6087_1736	6087:17ac	828e:044a	w2c_getCityAt	UNCONDITIONAL_CALL
-warlords2-classic	1.02	623c:0ae7	FUN_623c_0ae7	623c:0c72	1c8c:0529	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.02	623c:0dff	FUN_623c_0dff	623c:0e51	1555:0350	w2c_clearStorePaths	UNCONDITIONAL_CALL
 warlords2-classic	1.02	623c:1771	FUN_623c_1771	623c:17fc	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	623c:1771	FUN_623c_1771	623c:1829	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
@@ -478,6 +517,7 @@ warlords2-classic	1.02	89e0:1b9c	FUN_89e0_1b9c	89e0:1c1a	7087:14ac	w2c_armytypeL
 warlords2-classic	1.02	89e0:1b9c	FUN_89e0_1b9c	89e0:1d5d	7087:14ac	w2c_armytypeLookup	UNCONDITIONAL_CALL
 warlords2-classic	1.02	89e0:1fd2	auto_ui_army_bonus	89e0:2126	7087:14ac	w2c_armytypeLookup	UNCONDITIONAL_CALL
 warlords2-classic	1.02	8c07:019b	auto_tutorial_hook_5	8c07:0270	828e:044a	w2c_getCityAt	UNCONDITIONAL_CALL
+warlords2-classic	1.02	8c07:0341	FUN_8c07_0341	8c07:0353	8c07:05c4	w2c_nextComputerArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02	8c07:06eb	FUN_8c07_06eb	8c07:0888	1c8c:0529	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.02	8cc6:0000	start_of_turn	8cc6:00c8	8611:0d39	w2c_loadSideExploration	UNCONDITIONAL_CALL
 warlords2-classic	1.02	8cc6:0000	start_of_turn	8cc6:00cd	8611:1558	w2c_fillVisibilityGaps	UNCONDITIONAL_CALL
@@ -512,8 +552,6 @@ warlords2-classic	1.02a	1726:0009	FUN_1726_0009	1726:01c2	1c98:0003	w2c_setSelec
 warlords2-classic	1.02a	1726:0009	FUN_1726_0009	1726:01e8	8287:04fa	w2c_getNearestCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	177b:00c1	FUN_177b_00c1	177b:00fa	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	17c0:04d8	FUN_17c0_04d8	17c0:0662	7ba0:0d03	w2c_configureSetupSides	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	1a96:000d	FUN_1a96_000d	1a96:0082	1a96:0c5b	w2c_moveStack	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	1a96:000d	FUN_1a96_000d	1a96:01c1	8287:04b5	w2c_siteAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1a96:0482	FUN_1a96_0482	1a96:04ca	1c98:0525	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1b6e:0401	FUN_1b6e_0401	1b6e:04bc	1b6e:0079	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1b6e:0401	FUN_1b6e_0401	1b6e:0574	8287:044a	w2c_getCityAt	UNCONDITIONAL_CALL
@@ -528,6 +566,7 @@ warlords2-classic	1.02a	1c98:01f9	FUN_1c98_01f9	1c98:026d	1a96:0c5b	w2c_moveStac
 warlords2-classic	1.02a	1c98:01f9	FUN_1c98_01f9	1c98:02cd	805e:225b	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1c98:01f9	FUN_1c98_01f9	1c98:034a	8287:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1c98:041b	FUN_1c98_041b	1c98:043f	1a96:0b59	w2c_lordsCurmv0	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	1c98:04c0	FUN_1c98_04c0	1c98:050f	8c11:05c4	w2c_nextComputerArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1c98:07f6	FUN_1c98_07f6	1c98:0882	6697:08b4	w2c_heroFlightItems	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	4934:0000	FUN_4934_0000	4934:0019	8287:04b5	w2c_siteAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	4934:0132	FUN_4934_0132	4934:0143	8287:04b5	w2c_siteAt	UNCONDITIONAL_CALL
@@ -692,51 +731,77 @@ warlords2-classic	1.02a	52cf:0c1c	FUN_52cf_0c1c	52cf:0ca7	1a96:0b59	w2c_lordsCur
 warlords2-classic	1.02a	52cf:0e22	FUN_52cf_0e22	52cf:0e40	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	52cf:0e22	FUN_52cf_0e22	52cf:0f01	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	554d:0000	FUN_554d_0000	554d:002d	554d:0917	w2c_claimNearbyRegion	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	55fe:0000	FUN_55fe_0000	55fe:0011	597f:01b3	w2c_reviewUnplannedArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	55fe:00ca	FUN_55fe_00ca	55fe:0103	8287:044a	w2c_getCityAt	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	55fe:00ca	FUN_55fe_00ca	55fe:0289	5c69:023f	w2c_positionCityGarrison	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	55fe:00ca	FUN_55fe_00ca	55fe:02c1	5c69:023f	w2c_positionCityGarrison	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	55fe:06e9	FUN_55fe_06e9	55fe:07d7	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	55fe:0996	FUN_55fe_0996	55fe:0a4b	1c98:0525	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	55fe:0996	FUN_55fe_0996	55fe:0a79	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	55fe:0b49	FUN_55fe_0b49	55fe:0b98	597f:0a85	w2c_cityApproachCost	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	55fe:0c32	FUN_55fe_0c32	55fe:0e46	61ff:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	55fe:0c32	FUN_55fe_0c32	55fe:0e66	1a96:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	55fe:0f1b	FUN_55fe_0f1b	55fe:10f2	61ff:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	55fe:0f1b	FUN_55fe_0f1b	55fe:1108	1a96:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	55fe:134c	FUN_55fe_134c	55fe:1394	5c69:023f	w2c_positionCityGarrison	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	55fe:16fd	FUN_55fe_16fd	55fe:17e6	5c69:023f	w2c_positionCityGarrison	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	55fe:16fd	FUN_55fe_16fd	55fe:1836	61ff:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	55fe:16fd	FUN_55fe_16fd	55fe:184c	1a96:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	55fe:1864	FUN_55fe_1864	55fe:1949	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	55fe:199c	FUN_55fe_199c	55fe:19ee	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	55fe:1a2a	FUN_55fe_1a2a	55fe:1a8a	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	57aa:00b5	FUN_57aa_00b5	57aa:0111	5c69:023f	w2c_positionCityGarrison	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	57aa:00b5	FUN_57aa_00b5	57aa:012f	57aa:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	57aa:00b5	FUN_57aa_00b5	57aa:0178	805e:225b	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	57aa:00b5	FUN_57aa_00b5	57aa:018a	57aa:03aa	w2c_musterForPassiveNeutral	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	57aa:00b5	FUN_57aa_00b5	57aa:0194	805e:225b	w2c_gameTurn	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	57aa:06c7	FUN_57aa_06c7	57aa:0758	57aa:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	57aa:06c7	FUN_57aa_06c7	57aa:07e7	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	57aa:0935	FUN_57aa_0935	57aa:094a	57aa:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	57aa:00b5	FUN_57aa_00b5	57aa:01c3	57aa:0935	w2c_unreservedNeutral	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	57aa:0b19	FUN_57aa_0b19	57aa:0b53	57aa:0a3e	w2c_nearestArmyDistance	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	57aa:0b19	FUN_57aa_0b19	57aa:0e2d	57aa:0a3e	w2c_nearestArmyDistance	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	57aa:0e4b	FUN_57aa_0e4b	57aa:0e80	61ff:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	57aa:0f46	FUN_57aa_0f46	57aa:1019	57aa:0935	w2c_unreservedNeutral	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	57aa:10a8	FUN_57aa_10a8	57aa:117c	597f:0b95	w2c_checkCitySeen	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	57aa:10a8	FUN_57aa_10a8	57aa:11d7	61ff:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	57aa:10a8	FUN_57aa_10a8	57aa:1250	805e:225b	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	57aa:10a8	FUN_57aa_10a8	57aa:1264	805e:225b	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	57aa:10a8	FUN_57aa_10a8	57aa:12c6	61ff:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	57aa:10a8	FUN_57aa_10a8	57aa:12dc	1a96:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	57aa:12eb	FUN_57aa_12eb	57aa:13b5	61ff:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	57aa:12eb	FUN_57aa_12eb	57aa:13d6	1a96:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	57aa:1581	FUN_57aa_1581	57aa:15d1	1a96:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	57aa:164e	FUN_57aa_164e	57aa:1721	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	57aa:177f	FUN_57aa_177f	57aa:1837	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	57aa:177f	FUN_57aa_177f	57aa:1872	1555:109d	w2c_inPortCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	57aa:177f	FUN_57aa_177f	57aa:1b31	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	57aa:1bab	FUN_57aa_1bab	57aa:1c31	1555:109d	w2c_inPortCity	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	597f:01b3	FUN_597f_01b3	597f:0266	61ff:1a54	w2c_armySlotForPlan	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	597f:01b3	FUN_597f_01b3	597f:0393	5edc:0a7a	w2c_canSupplyPlan	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	597f:01b3	FUN_597f_01b3	597f:0478	5edc:0a7a	w2c_canSupplyPlan	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	597f:01b3	FUN_597f_01b3	597f:05af	5edc:0a7a	w2c_canSupplyPlan	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	597f:0c1c	FUN_597f_0c1c	597f:0c25	597f:0b55	w2c_clearSeenCityFlags	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	597f:0c1c	FUN_597f_0c1c	597f:0c4a	57aa:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5a90:060e	FUN_5a90_060e	5a90:064a	8287:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5a90:060e	FUN_5a90_060e	5a90:0688	57aa:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5a90:060e	FUN_5a90_060e	5a90:06a3	57aa:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	5a90:060e	FUN_5a90_060e	5a90:07b1	61ff:0c7e	w2c_setArmyOrderTarget	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5a90:060e	FUN_5a90_060e	5a90:07d2	805e:225b	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5a90:0c10	FUN_5a90_0c10	5a90:0e4a	1c98:0525	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5a90:0c10	FUN_5a90_0c10	5a90:0eb9	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	5a90:0c10	FUN_5a90_0c10	5a90:0edd	61ff:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	5a90:0c10	FUN_5a90_0c10	5a90:0ef3	1a96:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5a90:0f0d	FUN_5a90_0f0d	5a90:1016	597f:0a85	w2c_cityApproachCost	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5a90:10c1	FUN_5a90_10c1	5a90:116f	61ff:0fd5	w2c_cityIsBuilding	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	5a90:1197	FUN_5a90_1197	5a90:13bb	61ff:16b5	w2c_visibleNearArmy	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	5a90:1197	FUN_5a90_1197	5a90:1547	61ff:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	5a90:1197	FUN_5a90_1197	5a90:155d	1a96:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	5a90:1197	FUN_5a90_1197	5a90:15bc	61ff:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	5a90:1197	FUN_5a90_1197	5a90:15d2	1a96:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5c69:0000	FUN_5c69_0000	5c69:00c1	8287:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5c69:00ca	FUN_5c69_00ca	5c69:0155	8287:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5c69:015e	FUN_5c69_015e	5c69:01d3	1b6e:03ba	w2c_releaseArmy	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	5c69:023f	FUN_5c69_023f	5c69:058c	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	5c69:023f	FUN_5c69_023f	5c69:0775	805e:225b	w2c_gameTurn	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	5c69:023f	FUN_5c69_023f	5c69:081c	805e:225b	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5d7b:0000	FUN_5d7b_0000	5d7b:00c2	5d7b:0386	w2c_prepareComputerCities	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5d7b:0000	FUN_5d7b_0000	5d7b:00ee	604a:0000	w2c_prepareComputerHeroes	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	5d7b:0000	FUN_5d7b_0000	5d7b:01c5	5a90:0000	w2c_marchComputerArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5d7b:0000	FUN_5d7b_0000	5d7b:0205	597f:0000	w2c_evaluateComputerCities	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	5d7b:0000	FUN_5d7b_0000	5d7b:0221	5c69:01f1	w2c_reviewGarrisons	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	5d7b:0000	FUN_5d7b_0000	5d7b:023c	57aa:0000	w2c_dispatchNeutralExpeditions	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	5d7b:0000	FUN_5d7b_0000	5d7b:0257	5a90:0000	w2c_marchComputerArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5d7b:0000	FUN_5d7b_0000	5d7b:0313	5d7b:06d4	w2c_computerProduction	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5d7b:0000	FUN_5d7b_0000	5d7b:032e	5d7b:085f	w2c_vectorPlanProduction	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5d7b:0000	FUN_5d7b_0000	5d7b:0379	480c:1063	w2c_scoreDiplomacy	UNCONDITIONAL_CALL
@@ -753,6 +818,9 @@ warlords2-classic	1.02a	5e5a:0080	FUN_5e5a_0080	5e5a:0090	7ec3:02bf	w2c_dice	UNC
 warlords2-classic	1.02a	5e5a:0080	FUN_5e5a_0080	5e5a:02a4	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5e5a:0080	FUN_5e5a_0080	5e5a:02b6	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5e5a:038d	FUN_5e5a_038d	5e5a:0447	8287:044a	w2c_getCityAt	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	5e5a:053f	FUN_5e5a_053f	5e5a:07ee	61ff:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	5e5a:053f	FUN_5e5a_053f	5e5a:0804	1a96:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	5edc:0000	FUN_5edc_0000	5edc:01b2	597f:01b3	w2c_reviewUnplannedArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5edc:04d2	FUN_5edc_04d2	5edc:0567	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5edc:06a0	FUN_5edc_06a0	5edc:073e	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5edc:06a0	FUN_5edc_06a0	5edc:0799	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
@@ -766,16 +834,27 @@ warlords2-classic	1.02a	5edc:0e04	FUN_5edc_0e04	5edc:0ed1	7ec3:02bf	w2c_dice	UNC
 warlords2-classic	1.02a	5edc:0e04	FUN_5edc_0e04	5edc:1118	8287:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5edc:151f	FUN_5edc_151f	5edc:1584	805e:225b	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	604a:056d	FUN_604a_056d	604a:05b0	8287:04b5	w2c_siteAt	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	604a:07ea	FUN_604a_07ea	604a:094d	57aa:0a3e	w2c_nearestArmyDistance	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	604a:07ea	FUN_604a_07ea	604a:0a6a	1c98:0525	w2c_stackMovementMode	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	604a:07ea	FUN_604a_07ea	604a:0ae1	61ff:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	604a:07ea	FUN_604a_07ea	604a:0b2d	1a96:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	604a:07ea	FUN_604a_07ea	604a:0b46	61ff:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	604a:07ea	FUN_604a_07ea	604a:0b5c	1a96:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	604a:0b75	FUN_604a_0b75	604a:0ca1	57aa:0a3e	w2c_nearestArmyDistance	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	604a:0b75	FUN_604a_0b75	604a:0cac	805e:225b	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	604a:0b75	FUN_604a_0b75	604a:0ccf	61ff:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	604a:0b75	FUN_604a_0b75	604a:0ce5	1a96:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	604a:0cf3	FUN_604a_0cf3	604a:0d9c	805e:225b	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	604a:0cf3	FUN_604a_0cf3	604a:0ed7	61ff:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	604a:0cf3	FUN_604a_0cf3	604a:0eed	1a96:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	604a:0efc	FUN_604a_0efc	604a:0f0a	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	604a:0efc	FUN_604a_0efc	604a:0f31	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	604a:0efc	FUN_604a_0efc	604a:0f85	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	604a:0efc	FUN_604a_0efc	604a:0fb0	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	604a:1637	FUN_604a_1637	604a:169a	805e:225b	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	604a:1637	FUN_604a_1637	604a:16c8	61ff:16b5	w2c_visibleNearArmy	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	604a:1736	FUN_604a_1736	604a:1777	61ff:16b5	w2c_visibleNearArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	604a:1736	FUN_604a_1736	604a:17ac	8287:044a	w2c_getCityAt	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	61ff:0ae7	FUN_61ff_0ae7	61ff:0c72	1c98:0525	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	61ff:0dff	FUN_61ff_0dff	61ff:0e51	1555:0350	w2c_clearStorePaths	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	61ff:1778	FUN_61ff_1778	61ff:1803	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	61ff:1778	FUN_61ff_1778	61ff:1830	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
@@ -986,6 +1065,7 @@ warlords2-classic	1.02a	89e7:1bbb	FUN_89e7_1bbb	89e7:1c3e	7054:1502	w2c_armytype
 warlords2-classic	1.02a	89e7:1bbb	FUN_89e7_1bbb	89e7:1d91	7054:1502	w2c_armytypeLookup	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	89e7:2006	FUN_89e7_2006	89e7:215a	7054:1502	w2c_armytypeLookup	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	8c11:019b	FUN_8c11_019b	8c11:0270	8287:044a	w2c_getCityAt	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	8c11:0341	FUN_8c11_0341	8c11:0353	8c11:05c4	w2c_nextComputerArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	8c11:06eb	FUN_8c11_06eb	8c11:0888	1c98:0525	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	8cd0:0000	FUN_8cd0_0000	8cd0:00d6	860e:0d39	w2c_loadSideExploration	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	8cd0:0000	FUN_8cd0_0000	8cd0:00db	860e:1558	w2c_fillVisibilityGaps	UNCONDITIONAL_CALL
@@ -1018,9 +1098,6 @@ warlords2-classic	1.11	1592:1419	andTrackIt	1592:1492	1b54:0d85	w2c_lordsCurmv0	
 warlords2-classic	1.11	1592:1b3f	FUN_1592_1b3f	1592:1b4a	1592:02ef	w2c_setMoveMemory	UNCONDITIONAL_CALL
 warlords2-classic	1.11	17bb:00c5	FUN_17bb_00c5	17bb:00fe	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1800:04e8	FUN_1800_04e8	1800:0682	7ee0:0d81	w2c_configureSetupSides	UNCONDITIONAL_CALL
-warlords2-classic	1.11	1b54:000d	FUN_1b54_000d	1b54:0082	1b54:0e87	w2c_moveStack	UNCONDITIONAL_CALL
-warlords2-classic	1.11	1b54:000d	FUN_1b54_000d	1b54:0107	8637:044a	w2c_getCityAt	UNCONDITIONAL_CALL
-warlords2-classic	1.11	1b54:000d	FUN_1b54_000d	1b54:0229	8637:04b5	w2c_siteAt	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1b54:04ea	FUN_1b54_04ea	1b54:0532	1d78:0531	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1c4e:040d	FUN_1c4e_040d	1c4e:04c8	1c4e:0085	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1c4e:040d	FUN_1c4e_040d	1c4e:0580	8637:044a	w2c_getCityAt	UNCONDITIONAL_CALL
@@ -1035,6 +1112,7 @@ warlords2-classic	1.11	1d78:0205	FUN_1d78_0205	1d78:0279	1b54:0e87	w2c_moveStack
 warlords2-classic	1.11	1d78:0205	FUN_1d78_0205	1d78:02d9	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1d78:0205	FUN_1d78_0205	1d78:0356	8637:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1d78:0427	FUN_1d78_0427	1d78:044b	1b54:0d85	w2c_lordsCurmv0	UNCONDITIONAL_CALL
+warlords2-classic	1.11	1d78:04cc	FUN_1d78_04cc	1d78:051b	8fc5:05cf	w2c_nextComputerArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1d78:0822	FUN_1d78_0822	1d78:08ae	6920:0908	w2c_heroFlightItems	UNCONDITIONAL_CALL
 warlords2-classic	1.11	4ad2:0000	FUN_4ad2_0000	4ad2:0019	8637:04b5	w2c_siteAt	UNCONDITIONAL_CALL
 warlords2-classic	1.11	4ad2:0132	FUN_4ad2_0132	4ad2:0143	8637:04b5	w2c_siteAt	UNCONDITIONAL_CALL
@@ -1200,34 +1278,51 @@ warlords2-classic	1.11	549a:0c3f	FUN_549a_0c3f	549a:0cca	1b54:0d85	w2c_lordsCurm
 warlords2-classic	1.11	549a:0e45	FUN_549a_0e45	549a:0e63	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	549a:0e45	FUN_549a_0e45	549a:0f24	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	571a:0000	FUN_571a_0000	571a:002d	571a:0917	w2c_claimNearbyRegion	UNCONDITIONAL_CALL
+warlords2-classic	1.11	57cb:0000	FUN_57cb_0000	57cb:0011	5b61:01b3	w2c_reviewUnplannedArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.11	57cb:00ca	FUN_57cb_00ca	57cb:0103	8637:044a	w2c_getCityAt	UNCONDITIONAL_CALL
+warlords2-classic	1.11	57cb:00ca	FUN_57cb_00ca	57cb:0289	5e54:023f	w2c_positionCityGarrison	UNCONDITIONAL_CALL
+warlords2-classic	1.11	57cb:00ca	FUN_57cb_00ca	57cb:02c1	5e54:023f	w2c_positionCityGarrison	UNCONDITIONAL_CALL
 warlords2-classic	1.11	57cb:06e9	FUN_57cb_06e9	57cb:07d7	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	57cb:0996	FUN_57cb_0996	57cb:0a4b	1d78:0531	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.11	57cb:0996	FUN_57cb_0996	57cb:0a79	1592:1aee	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
 warlords2-classic	1.11	57cb:0b49	FUN_57cb_0b49	57cb:0b98	5b61:0a85	w2c_cityApproachCost	UNCONDITIONAL_CALL
+warlords2-classic	1.11	57cb:0c32	FUN_57cb_0c32	57cb:0e46	6470:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.11	57cb:0c32	FUN_57cb_0c32	57cb:0e66	1b54:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.11	57cb:0f1b	FUN_57cb_0f1b	57cb:10f2	6470:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.11	57cb:0f1b	FUN_57cb_0f1b	57cb:1108	1b54:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.11	57cb:136c	FUN_57cb_136c	57cb:13b4	5e54:023f	w2c_positionCityGarrison	UNCONDITIONAL_CALL
+warlords2-classic	1.11	57cb:171d	FUN_57cb_171d	57cb:1806	5e54:023f	w2c_positionCityGarrison	UNCONDITIONAL_CALL
+warlords2-classic	1.11	57cb:171d	FUN_57cb_171d	57cb:1856	6470:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.11	57cb:171d	FUN_57cb_171d	57cb:186c	1b54:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.11	57cb:1884	FUN_57cb_1884	57cb:1976	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	57cb:19ea	FUN_57cb_19ea	57cb:1a59	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	57cb:19ea	FUN_57cb_19ea	57cb:1ab6	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	57cb:1af5	FUN_57cb_1af5	57cb:1b64	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	57cb:1af5	FUN_57cb_1af5	57cb:1bd2	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
+warlords2-classic	1.11	598c:00b5	FUN_598c_00b5	598c:0111	5e54:023f	w2c_positionCityGarrison	UNCONDITIONAL_CALL
 warlords2-classic	1.11	598c:00b5	FUN_598c_00b5	598c:012f	598c:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
 warlords2-classic	1.11	598c:00b5	FUN_598c_00b5	598c:0178	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.11	598c:00b5	FUN_598c_00b5	598c:018a	598c:03aa	w2c_musterForPassiveNeutral	UNCONDITIONAL_CALL
 warlords2-classic	1.11	598c:00b5	FUN_598c_00b5	598c:0194	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
-warlords2-classic	1.11	598c:06c9	FUN_598c_06c9	598c:075a	598c:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
-warlords2-classic	1.11	598c:06c9	FUN_598c_06c9	598c:07e9	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
-warlords2-classic	1.11	598c:0937	FUN_598c_0937	598c:094c	598c:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
+warlords2-classic	1.11	598c:00b5	FUN_598c_00b5	598c:01c3	598c:0937	w2c_unreservedNeutral	UNCONDITIONAL_CALL
+warlords2-classic	1.11	598c:0b1b	FUN_598c_0b1b	598c:0b55	598c:0a40	w2c_nearestArmyDistance	UNCONDITIONAL_CALL
+warlords2-classic	1.11	598c:0b1b	FUN_598c_0b1b	598c:0e31	598c:0a40	w2c_nearestArmyDistance	UNCONDITIONAL_CALL
+warlords2-classic	1.11	598c:0e4f	FUN_598c_0e4f	598c:0e84	6470:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.11	598c:0f4a	FUN_598c_0f4a	598c:101d	598c:0937	w2c_unreservedNeutral	UNCONDITIONAL_CALL
 warlords2-classic	1.11	598c:10ac	FUN_598c_10ac	598c:1180	5b61:0b95	w2c_checkCitySeen	UNCONDITIONAL_CALL
+warlords2-classic	1.11	598c:10ac	FUN_598c_10ac	598c:11db	6470:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
 warlords2-classic	1.11	598c:10ac	FUN_598c_10ac	598c:1254	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.11	598c:10ac	FUN_598c_10ac	598c:1268	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.11	598c:10ac	FUN_598c_10ac	598c:12ca	6470:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.11	598c:10ac	FUN_598c_10ac	598c:12e0	1b54:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.11	598c:12ef	FUN_598c_12ef	598c:13b9	6470:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.11	598c:12ef	FUN_598c_12ef	598c:13da	1b54:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.11	598c:1585	FUN_598c_1585	598c:15d5	1b54:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.11	598c:1652	FUN_598c_1652	598c:1725	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	598c:1783	FUN_598c_1783	598c:183b	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	598c:1783	FUN_598c_1783	598c:1876	1592:10ce	w2c_inPortCity	UNCONDITIONAL_CALL
 warlords2-classic	1.11	598c:1783	FUN_598c_1783	598c:1b35	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	598c:1baf	FUN_598c_1baf	598c:1c35	1592:10ce	w2c_inPortCity	UNCONDITIONAL_CALL
-warlords2-classic	1.11	5b61:01b3	FUN_5b61_01b3	5b61:0266	6470:1a4f	w2c_armySlotForPlan	UNCONDITIONAL_CALL
-warlords2-classic	1.11	5b61:01b3	FUN_5b61_01b3	5b61:0393	611e:0a7a	w2c_canSupplyPlan	UNCONDITIONAL_CALL
-warlords2-classic	1.11	5b61:01b3	FUN_5b61_01b3	5b61:0478	611e:0a7a	w2c_canSupplyPlan	UNCONDITIONAL_CALL
-warlords2-classic	1.11	5b61:01b3	FUN_5b61_01b3	5b61:05af	611e:0a7a	w2c_canSupplyPlan	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5b61:0c1c	FUN_5b61_0c1c	5b61:0c25	5b61:0b55	w2c_clearSeenCityFlags	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5b61:0c1c	FUN_5b61_0c1c	5b61:0c4a	598c:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5b61:10cc	FUN_5b61_10cc	5b61:110f	7312:15b4	w2c_armytypeLookup	UNCONDITIONAL_CALL
@@ -1236,22 +1331,34 @@ warlords2-classic	1.11	5b61:10cc	FUN_5b61_10cc	5b61:11e0	8217:02bf	w2c_dice	UNCO
 warlords2-classic	1.11	5c85:05ff	FUN_5c85_05ff	5c85:0638	8637:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5c85:05ff	FUN_5c85_05ff	5c85:0670	598c:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5c85:05ff	FUN_5c85_05ff	5c85:0687	598c:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
+warlords2-classic	1.11	5c85:05ff	FUN_5c85_05ff	5c85:0790	6470:0c7e	w2c_setArmyOrderTarget	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5c85:05ff	FUN_5c85_05ff	5c85:07b1	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5c85:0be7	FUN_5c85_0be7	5c85:0e0d	1d78:0531	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5c85:0be7	FUN_5c85_0be7	5c85:0e76	1592:1aee	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
+warlords2-classic	1.11	5c85:0be7	FUN_5c85_0be7	5c85:0e98	6470:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.11	5c85:0be7	FUN_5c85_0be7	5c85:0eae	1b54:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5c85:0ec8	FUN_5c85_0ec8	5c85:0fd1	5b61:0a85	w2c_cityApproachCost	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5c85:106f	FUN_5c85_106f	5c85:1110	6470:0fd5	w2c_cityIsBuilding	UNCONDITIONAL_CALL
+warlords2-classic	1.11	5c85:1132	FUN_5c85_1132	5c85:1330	6470:16b5	w2c_visibleNearArmy	UNCONDITIONAL_CALL
+warlords2-classic	1.11	5c85:1132	FUN_5c85_1132	5c85:14b9	6470:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.11	5c85:1132	FUN_5c85_1132	5c85:14cf	1b54:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.11	5c85:1132	FUN_5c85_1132	5c85:1529	6470:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.11	5c85:1132	FUN_5c85_1132	5c85:153f	1b54:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5e54:0000	FUN_5e54_0000	5e54:00c1	8637:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5e54:00ca	FUN_5e54_00ca	5e54:0155	8637:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5e54:015e	FUN_5e54_015e	5e54:01d3	1c4e:03c6	w2c_releaseArmy	UNCONDITIONAL_CALL
-warlords2-classic	1.11	5e54:023f	FUN_5e54_023f	5e54:05ae	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
-warlords2-classic	1.11	5e54:023f	FUN_5e54_023f	5e54:070f	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
-warlords2-classic	1.11	5e54:023f	FUN_5e54_023f	5e54:07b6	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.11	5e54:103b	FUN_5e54_103b	5e54:1048	5e54:09d7	w2c_wantedGarrison	UNCONDITIONAL_CALL
+warlords2-classic	1.11	5e54:103b	FUN_5e54_103b	5e54:1086	598c:0a40	w2c_nearestArmyDistance	UNCONDITIONAL_CALL
+warlords2-classic	1.11	5e54:103b	FUN_5e54_103b	5e54:11b1	598c:0a40	w2c_nearestArmyDistance	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5e54:103b	FUN_5e54_103b	5e54:12ee	7312:15b4	w2c_armytypeLookup	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5e54:103b	FUN_5e54_103b	5e54:137f	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5fa1:0000	FUN_5fa1_0000	5fa1:00c2	5fa1:0386	w2c_prepareComputerCities	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5fa1:0000	FUN_5fa1_0000	5fa1:00ee	628c:0000	w2c_prepareComputerHeroes	UNCONDITIONAL_CALL
+warlords2-classic	1.11	5fa1:0000	FUN_5fa1_0000	5fa1:01c5	5c85:0000	w2c_marchComputerArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5fa1:0000	FUN_5fa1_0000	5fa1:0205	5b61:0000	w2c_evaluateComputerCities	UNCONDITIONAL_CALL
+warlords2-classic	1.11	5fa1:0000	FUN_5fa1_0000	5fa1:0221	5e54:01f1	w2c_reviewGarrisons	UNCONDITIONAL_CALL
+warlords2-classic	1.11	5fa1:0000	FUN_5fa1_0000	5fa1:023c	598c:0000	w2c_dispatchNeutralExpeditions	UNCONDITIONAL_CALL
+warlords2-classic	1.11	5fa1:0000	FUN_5fa1_0000	5fa1:0257	5c85:0000	w2c_marchComputerArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5fa1:0000	FUN_5fa1_0000	5fa1:0379	49aa:1063	w2c_scoreDiplomacy	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5fa1:04c5	FUN_5fa1_04c5	5fa1:0513	5fa1:0519	w2c_initComputerPlayers	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5fa1:0919	FUN_5fa1_0919	5fa1:098a	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
@@ -1265,7 +1372,10 @@ warlords2-classic	1.11	6073:0080	FUN_6073_0080	6073:0090	8217:02bf	w2c_dice	UNCO
 warlords2-classic	1.11	6073:0080	FUN_6073_0080	6073:02b0	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6073:0080	FUN_6073_0080	6073:02c2	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6073:03d4	FUN_6073_03d4	6073:048e	8637:044a	w2c_getCityAt	UNCONDITIONAL_CALL
+warlords2-classic	1.11	6073:0586	FUN_6073_0586	6073:0835	6470:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.11	6073:0586	FUN_6073_0586	6073:084b	1b54:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6073:0857	FUN_6073_0857	6073:0a23	6920:0a46	w2c_updateSiteTiles	UNCONDITIONAL_CALL
+warlords2-classic	1.11	611e:0000	FUN_611e_0000	611e:01b2	5b61:01b3	w2c_reviewUnplannedArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.11	611e:04d2	FUN_611e_04d2	611e:0567	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	611e:06a0	FUN_611e_06a0	611e:073e	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	611e:06a0	FUN_611e_06a0	611e:0799	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
@@ -1276,19 +1386,31 @@ warlords2-classic	1.11	611e:0e04	FUN_611e_0e04	611e:1118	8637:044a	w2c_getCityAt
 warlords2-classic	1.11	611e:0e04	FUN_611e_0e04	611e:1584	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.11	628c:0438	FUN_628c_0438	628c:0498	8637:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.11	628c:05db	FUN_628c_05db	628c:061e	8637:04b5	w2c_siteAt	UNCONDITIONAL_CALL
+warlords2-classic	1.11	628c:0858	FUN_628c_0858	628c:09c6	598c:0a40	w2c_nearestArmyDistance	UNCONDITIONAL_CALL
 warlords2-classic	1.11	628c:0858	FUN_628c_0858	628c:0ae3	1d78:0531	w2c_stackMovementMode	UNCONDITIONAL_CALL
+warlords2-classic	1.11	628c:0858	FUN_628c_0858	628c:0b49	6470:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.11	628c:0858	FUN_628c_0858	628c:0b95	1b54:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.11	628c:0858	FUN_628c_0858	628c:0bae	6470:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.11	628c:0858	FUN_628c_0858	628c:0bc4	1b54:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
+warlords2-classic	1.11	628c:0bdd	FUN_628c_0bdd	628c:0d11	598c:0a40	w2c_nearestArmyDistance	UNCONDITIONAL_CALL
 warlords2-classic	1.11	628c:0bdd	FUN_628c_0bdd	628c:0d1c	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.11	628c:0bdd	FUN_628c_0bdd	628c:0d3f	6470:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.11	628c:0bdd	FUN_628c_0bdd	628c:0d55	1b54:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.11	628c:0d63	FUN_628c_0d63	628c:0e0c	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.11	628c:0d63	FUN_628c_0d63	628c:0f47	6470:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
+warlords2-classic	1.11	628c:0d63	FUN_628c_0d63	628c:0f5d	1b54:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.11	628c:0f6c	FUN_628c_0f6c	628c:0f7d	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	628c:0f6c	FUN_628c_0f6c	628c:0fa7	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	628c:0f6c	FUN_628c_0f6c	628c:0ffb	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	628c:0f6c	FUN_628c_0f6c	628c:1026	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
+warlords2-classic	1.11	628c:1086	FUN_628c_1086	628c:1191	6470:0ae7	w2c_issueSoloExpeditionOrder	UNCONDITIONAL_CALL
 warlords2-classic	1.11	628c:11fd	FUN_628c_11fd	628c:1255	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.11	628c:11fd	FUN_628c_11fd	628c:1264	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.11	628c:18c7	FUN_628c_18c7	628c:192a	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.11	628c:18c7	FUN_628c_18c7	628c:1956	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.11	628c:18c7	FUN_628c_18c7	628c:196c	6470:16b5	w2c_visibleNearArmy	UNCONDITIONAL_CALL
+warlords2-classic	1.11	628c:19da	FUN_628c_19da	628c:1a1c	6470:16b5	w2c_visibleNearArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.11	628c:19da	FUN_628c_19da	628c:1a51	8637:044a	w2c_getCityAt	UNCONDITIONAL_CALL
-warlords2-classic	1.11	6470:0ae7	FUN_6470_0ae7	6470:0c72	1d78:0531	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6470:0dff	FUN_6470_0dff	6470:0e51	1592:034d	w2c_clearStorePaths	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6470:1778	FUN_6470_1778	6470:1803	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6470:1778	FUN_6470_1778	6470:1830	1592:1aee	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
@@ -1603,11 +1725,11 @@ warlords2-deluxe	2.2	7183:1c7c	FUN_7183_1c7c		1748:21ec	w2d_sendPillageOrder	Ghi
 warlords2-deluxe	2.2	7183:1c7c	FUN_7183_1c7c		1b9c:067b	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2	7183:1c7c	FUN_7183_1c7c		9c2e:0442	w2d_findPillageAmount	Ghidra target pair
 warlords2-deluxe	2.2	7359:010b	FUN_7359_010b		1dd4:02bf	w2d_scenarioDice	Ghidra target pair
+warlords2-deluxe	2.2	7359:010b	FUN_7359_010b		7359:0b6e	w2d_findNearestCityInRegion	Ghidra target pair
 warlords2-deluxe	2.2	7359:010b	FUN_7359_010b		8197:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2	7359:0486	FUN_7359_0486		988c:177c	w2d_setTerrain	Ghidra target pair
 warlords2-deluxe	2.2	7359:0486	FUN_7359_0486		988c:25e8	w2d_scanThisArmyLoc	Ghidra target pair
 warlords2-deluxe	2.2	7359:084a	FUN_7359_084a		988c:265c	w2d_unlockMapSystem	Ghidra target pair
-warlords2-deluxe	2.2	7359:0b6e	FUN_7359_0b6e		6e3f:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2	7359:0fee	FUN_7359_0fee		988c:0469	w2d_clearStorePaths	Ghidra target pair
 warlords2-deluxe	2.2	7359:1044	FUN_7359_1044		9cde:0000	w2d_findCityProductionSlot	Ghidra target pair
 warlords2-deluxe	2.2	7359:11cf	FUN_7359_11cf		9cde:0000	w2d_findCityProductionSlot	Ghidra target pair
@@ -1639,12 +1761,12 @@ warlords2-deluxe	2.2	8197:0623	FUN_8197_0623		6e3f:104f	w2d_lordsDistance	Ghidra
 warlords2-deluxe	2.2	828f:015c	FUN_828f_015c		1dd4:02bf	w2d_scenarioDice	Ghidra target pair
 warlords2-deluxe	2.2	828f:015c	FUN_828f_015c		7661:0338	w2d_installNewArmy	Ghidra target pair
 warlords2-deluxe	2.2	828f:015c	FUN_828f_015c		7661:0518	w2d_prepareNewArmy	Ghidra target pair
+warlords2-deluxe	2.2	828f:015c	FUN_828f_015c		828f:067c	w2d_chooseGarrisonProduction	Ghidra target pair
 warlords2-deluxe	2.2	828f:015c	FUN_828f_015c		9cde:0000	w2d_findCityProductionSlot	Ghidra target pair
 warlords2-deluxe	2.2	828f:033d	FUN_828f_033d		7661:0087	w2d_collectArmiesAt	Ghidra target pair
 warlords2-deluxe	2.2	828f:0469	FUN_828f_0469		7661:0338	w2d_installNewArmy	Ghidra target pair
 warlords2-deluxe	2.2	828f:0469	FUN_828f_0469		7661:0518	w2d_prepareNewArmy	Ghidra target pair
 warlords2-deluxe	2.2	828f:0469	FUN_828f_0469		9cde:0000	w2d_findCityProductionSlot	Ghidra target pair
-warlords2-deluxe	2.2	828f:067c	FUN_828f_067c		9cde:0000	w2d_findCityProductionSlot	Ghidra target pair
 warlords2-deluxe	2.2	8316:0000	FUN_8316_0000		7661:0087	w2d_collectArmiesAt	Ghidra target pair
 warlords2-deluxe	2.2	8316:0000	FUN_8316_0000		8197:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2	8316:0000	FUN_8316_0000		8316:0966	w2d_runFight	Ghidra target pair
@@ -1685,11 +1807,13 @@ warlords2-deluxe	2.2	8ed0:0595	FUN_8ed0_0595		1dd4:02bf	w2d_scenarioDice	Ghidra 
 warlords2-deluxe	2.2	8ed0:0a11	FUN_8ed0_0a11		1dd4:02bf	w2d_scenarioDice	Ghidra target pair
 warlords2-deluxe	2.2	90a8:0000	FUN_90a8_0000		1dd4:02bf	w2d_scenarioDice	Ghidra target pair
 warlords2-deluxe	2.2	90a8:0000	FUN_90a8_0000		7cbf:0000	w2d_buildArmyMovementAttributes	Ghidra target pair
+warlords2-deluxe	2.2	90a8:0000	FUN_90a8_0000		7d51:1217	w2d_setInitialDiplomacy	Ghidra target pair
 warlords2-deluxe	2.2	90a8:0000	FUN_90a8_0000		8197:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2	90a8:0000	FUN_90a8_0000		8ed0:0000	w2d_setupScenarioSites	Ghidra target pair
 warlords2-deluxe	2.2	90a8:0000	FUN_90a8_0000		90a8:03c5	w2d_setupScenarioCities	Ghidra target pair
 warlords2-deluxe	2.2	90a8:066f	FUN_90a8_066f		1dd4:02bf	w2d_scenarioDice	Ghidra target pair
-warlords2-deluxe	2.2	9158:2565	FUN_9158_2565		1dd4:02bf	w2d_scenarioDice	Ghidra target pair
+warlords2-deluxe	2.2	9158:0000	FUN_9158_0000		9158:2565	w2d_setScenarioTurnOrder	Ghidra target pair
+warlords2-deluxe	2.2	9158:2628	FUN_9158_2628		9158:2565	w2d_setScenarioTurnOrder	Ghidra target pair
 warlords2-deluxe	2.2	9158:2c44	FUN_9158_2c44		8197:0000	w2d_rebuildOccupancy	Ghidra target pair
 warlords2-deluxe	2.2	9158:2c44	FUN_9158_2c44		988c:177c	w2d_setTerrain	Ghidra target pair
 warlords2-deluxe	2.2	9158:2f2d	FUN_9158_2f2d		7661:05da	w2d_clearArmyRecord	Ghidra target pair
@@ -1878,11 +2002,11 @@ warlords2-deluxe	2.2.3	71cb:1c7c	FUN_71cb_1c7c		1762:21e9	w2d_sendPillageOrder	G
 warlords2-deluxe	2.2.3	71cb:1c7c	FUN_71cb_1c7c		1bb7:0676	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2.3	71cb:1c7c	FUN_71cb_1c7c		9c76:0442	w2d_findPillageAmount	Ghidra target pair
 warlords2-deluxe	2.2.3	73a1:010b	FUN_73a1_010b		1def:02ba	w2d_scenarioDice	Ghidra target pair
+warlords2-deluxe	2.2.3	73a1:010b	FUN_73a1_010b		73a1:0b6e	w2d_findNearestCityInRegion	Ghidra target pair
 warlords2-deluxe	2.2.3	73a1:010b	FUN_73a1_010b		81df:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.3	73a1:0486	FUN_73a1_0486		98d4:177c	w2d_setTerrain	Ghidra target pair
 warlords2-deluxe	2.2.3	73a1:0486	FUN_73a1_0486		98d4:25e8	w2d_scanThisArmyLoc	Ghidra target pair
 warlords2-deluxe	2.2.3	73a1:084a	FUN_73a1_084a		98d4:265c	w2d_unlockMapSystem	Ghidra target pair
-warlords2-deluxe	2.2.3	73a1:0b6e	FUN_73a1_0b6e		6e87:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.3	73a1:0fee	FUN_73a1_0fee		98d4:0469	w2d_clearStorePaths	Ghidra target pair
 warlords2-deluxe	2.2.3	73a1:1044	FUN_73a1_1044		9d26:0000	w2d_findCityProductionSlot	Ghidra target pair
 warlords2-deluxe	2.2.3	73a1:11cf	FUN_73a1_11cf		9d26:0000	w2d_findCityProductionSlot	Ghidra target pair
@@ -1914,12 +2038,12 @@ warlords2-deluxe	2.2.3	81df:0623	FUN_81df_0623		6e87:104f	w2d_lordsDistance	Ghid
 warlords2-deluxe	2.2.3	82d7:015c	FUN_82d7_015c		1def:02ba	w2d_scenarioDice	Ghidra target pair
 warlords2-deluxe	2.2.3	82d7:015c	FUN_82d7_015c		76a9:0338	w2d_installNewArmy	Ghidra target pair
 warlords2-deluxe	2.2.3	82d7:015c	FUN_82d7_015c		76a9:0518	w2d_prepareNewArmy	Ghidra target pair
+warlords2-deluxe	2.2.3	82d7:015c	FUN_82d7_015c		82d7:067c	w2d_chooseGarrisonProduction	Ghidra target pair
 warlords2-deluxe	2.2.3	82d7:015c	FUN_82d7_015c		9d26:0000	w2d_findCityProductionSlot	Ghidra target pair
 warlords2-deluxe	2.2.3	82d7:033d	FUN_82d7_033d		76a9:0087	w2d_collectArmiesAt	Ghidra target pair
 warlords2-deluxe	2.2.3	82d7:0469	FUN_82d7_0469		76a9:0338	w2d_installNewArmy	Ghidra target pair
 warlords2-deluxe	2.2.3	82d7:0469	FUN_82d7_0469		76a9:0518	w2d_prepareNewArmy	Ghidra target pair
 warlords2-deluxe	2.2.3	82d7:0469	FUN_82d7_0469		9d26:0000	w2d_findCityProductionSlot	Ghidra target pair
-warlords2-deluxe	2.2.3	82d7:067c	FUN_82d7_067c		9d26:0000	w2d_findCityProductionSlot	Ghidra target pair
 warlords2-deluxe	2.2.3	835e:0000	FUN_835e_0000		76a9:0087	w2d_collectArmiesAt	Ghidra target pair
 warlords2-deluxe	2.2.3	835e:0000	FUN_835e_0000		81df:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.3	835e:0000	FUN_835e_0000		835e:0966	w2d_runFight	Ghidra target pair
@@ -1960,11 +2084,13 @@ warlords2-deluxe	2.2.3	8f18:0595	FUN_8f18_0595		1def:02ba	w2d_scenarioDice	Ghidr
 warlords2-deluxe	2.2.3	8f18:0a11	FUN_8f18_0a11		1def:02ba	w2d_scenarioDice	Ghidra target pair
 warlords2-deluxe	2.2.3	90f0:0000	FUN_90f0_0000		1def:02ba	w2d_scenarioDice	Ghidra target pair
 warlords2-deluxe	2.2.3	90f0:0000	FUN_90f0_0000		7d07:0000	w2d_buildArmyMovementAttributes	Ghidra target pair
+warlords2-deluxe	2.2.3	90f0:0000	FUN_90f0_0000		7d99:1217	w2d_setInitialDiplomacy	Ghidra target pair
 warlords2-deluxe	2.2.3	90f0:0000	FUN_90f0_0000		81df:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.3	90f0:0000	FUN_90f0_0000		8f18:0000	w2d_setupScenarioSites	Ghidra target pair
 warlords2-deluxe	2.2.3	90f0:0000	FUN_90f0_0000		90f0:03c5	w2d_setupScenarioCities	Ghidra target pair
 warlords2-deluxe	2.2.3	90f0:066f	FUN_90f0_066f		1def:02ba	w2d_scenarioDice	Ghidra target pair
-warlords2-deluxe	2.2.3	91a0:2565	FUN_91a0_2565		1def:02ba	w2d_scenarioDice	Ghidra target pair
+warlords2-deluxe	2.2.3	91a0:0000	FUN_91a0_0000		91a0:2565	w2d_setScenarioTurnOrder	Ghidra target pair
+warlords2-deluxe	2.2.3	91a0:2628	FUN_91a0_2628		91a0:2565	w2d_setScenarioTurnOrder	Ghidra target pair
 warlords2-deluxe	2.2.3	91a0:2c44	FUN_91a0_2c44		81df:0000	w2d_rebuildOccupancy	Ghidra target pair
 warlords2-deluxe	2.2.3	91a0:2c44	FUN_91a0_2c44		98d4:177c	w2d_setTerrain	Ghidra target pair
 warlords2-deluxe	2.2.3	91a0:2f2d	FUN_91a0_2f2d		76a9:05da	w2d_clearArmyRecord	Ghidra target pair
@@ -2153,11 +2279,11 @@ warlords2-deluxe	2.2.4	71cd:1c7c	FUN_71cd_1c7c		1762:21e9	w2d_sendPillageOrder	G
 warlords2-deluxe	2.2.4	71cd:1c7c	FUN_71cd_1c7c		1bb7:0676	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2.4	71cd:1c7c	FUN_71cd_1c7c		9c78:0442	w2d_findPillageAmount	Ghidra target pair
 warlords2-deluxe	2.2.4	73a3:010b	FUN_73a3_010b		1def:02ba	w2d_scenarioDice	Ghidra target pair
+warlords2-deluxe	2.2.4	73a3:010b	FUN_73a3_010b		73a3:0b6e	w2d_findNearestCityInRegion	Ghidra target pair
 warlords2-deluxe	2.2.4	73a3:010b	FUN_73a3_010b		81e1:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.4	73a3:0486	FUN_73a3_0486		98d6:177c	w2d_setTerrain	Ghidra target pair
 warlords2-deluxe	2.2.4	73a3:0486	FUN_73a3_0486		98d6:25e8	w2d_scanThisArmyLoc	Ghidra target pair
 warlords2-deluxe	2.2.4	73a3:084a	FUN_73a3_084a		98d6:265c	w2d_unlockMapSystem	Ghidra target pair
-warlords2-deluxe	2.2.4	73a3:0b6e	FUN_73a3_0b6e		6e89:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.4	73a3:0fee	FUN_73a3_0fee		98d6:0469	w2d_clearStorePaths	Ghidra target pair
 warlords2-deluxe	2.2.4	73a3:1044	FUN_73a3_1044		9d28:0000	w2d_findCityProductionSlot	Ghidra target pair
 warlords2-deluxe	2.2.4	73a3:11cf	FUN_73a3_11cf		9d28:0000	w2d_findCityProductionSlot	Ghidra target pair
@@ -2189,12 +2315,12 @@ warlords2-deluxe	2.2.4	81e1:0623	FUN_81e1_0623		6e89:104f	w2d_lordsDistance	Ghid
 warlords2-deluxe	2.2.4	82d9:015c	FUN_82d9_015c		1def:02ba	w2d_scenarioDice	Ghidra target pair
 warlords2-deluxe	2.2.4	82d9:015c	FUN_82d9_015c		76ab:0338	w2d_installNewArmy	Ghidra target pair
 warlords2-deluxe	2.2.4	82d9:015c	FUN_82d9_015c		76ab:0518	w2d_prepareNewArmy	Ghidra target pair
+warlords2-deluxe	2.2.4	82d9:015c	FUN_82d9_015c		82d9:067c	w2d_chooseGarrisonProduction	Ghidra target pair
 warlords2-deluxe	2.2.4	82d9:015c	FUN_82d9_015c		9d28:0000	w2d_findCityProductionSlot	Ghidra target pair
 warlords2-deluxe	2.2.4	82d9:033d	FUN_82d9_033d		76ab:0087	w2d_collectArmiesAt	Ghidra target pair
 warlords2-deluxe	2.2.4	82d9:0469	FUN_82d9_0469		76ab:0338	w2d_installNewArmy	Ghidra target pair
 warlords2-deluxe	2.2.4	82d9:0469	FUN_82d9_0469		76ab:0518	w2d_prepareNewArmy	Ghidra target pair
 warlords2-deluxe	2.2.4	82d9:0469	FUN_82d9_0469		9d28:0000	w2d_findCityProductionSlot	Ghidra target pair
-warlords2-deluxe	2.2.4	82d9:067c	FUN_82d9_067c		9d28:0000	w2d_findCityProductionSlot	Ghidra target pair
 warlords2-deluxe	2.2.4	8360:0000	FUN_8360_0000		76ab:0087	w2d_collectArmiesAt	Ghidra target pair
 warlords2-deluxe	2.2.4	8360:0000	FUN_8360_0000		81e1:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.4	8360:0000	FUN_8360_0000		8360:0966	w2d_runFight	Ghidra target pair
@@ -2235,11 +2361,13 @@ warlords2-deluxe	2.2.4	8f1a:0595	FUN_8f1a_0595		1def:02ba	w2d_scenarioDice	Ghidr
 warlords2-deluxe	2.2.4	8f1a:0a11	FUN_8f1a_0a11		1def:02ba	w2d_scenarioDice	Ghidra target pair
 warlords2-deluxe	2.2.4	90f2:0000	FUN_90f2_0000		1def:02ba	w2d_scenarioDice	Ghidra target pair
 warlords2-deluxe	2.2.4	90f2:0000	FUN_90f2_0000		7d09:0000	w2d_buildArmyMovementAttributes	Ghidra target pair
+warlords2-deluxe	2.2.4	90f2:0000	FUN_90f2_0000		7d9b:1217	w2d_setInitialDiplomacy	Ghidra target pair
 warlords2-deluxe	2.2.4	90f2:0000	FUN_90f2_0000		81e1:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.4	90f2:0000	FUN_90f2_0000		8f1a:0000	w2d_setupScenarioSites	Ghidra target pair
 warlords2-deluxe	2.2.4	90f2:0000	FUN_90f2_0000		90f2:03c5	w2d_setupScenarioCities	Ghidra target pair
 warlords2-deluxe	2.2.4	90f2:066f	FUN_90f2_066f		1def:02ba	w2d_scenarioDice	Ghidra target pair
-warlords2-deluxe	2.2.4	91a2:2565	FUN_91a2_2565		1def:02ba	w2d_scenarioDice	Ghidra target pair
+warlords2-deluxe	2.2.4	91a2:0000	FUN_91a2_0000		91a2:2565	w2d_setScenarioTurnOrder	Ghidra target pair
+warlords2-deluxe	2.2.4	91a2:2628	FUN_91a2_2628		91a2:2565	w2d_setScenarioTurnOrder	Ghidra target pair
 warlords2-deluxe	2.2.4	91a2:2c44	FUN_91a2_2c44		81e1:0000	w2d_rebuildOccupancy	Ghidra target pair
 warlords2-deluxe	2.2.4	91a2:2c44	FUN_91a2_2c44		98d6:177c	w2d_setTerrain	Ghidra target pair
 warlords2-deluxe	2.2.4	91a2:2f2d	FUN_91a2_2f2d		76ab:05da	w2d_clearArmyRecord	Ghidra target pair
@@ -2426,11 +2554,11 @@ warlords2-deluxe	2.2.4-fast-pc	71cd:1c7c	FUN_71cd_1c7c		1762:21e9	w2d_sendPillag
 warlords2-deluxe	2.2.4-fast-pc	71cd:1c7c	FUN_71cd_1c7c		1bb7:0676	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	71cd:1c7c	FUN_71cd_1c7c		9c78:0442	w2d_findPillageAmount	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	73a3:010b	FUN_73a3_010b		1def:02ba	w2d_scenarioDice	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	73a3:010b	FUN_73a3_010b		73a3:0b6e	w2d_findNearestCityInRegion	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	73a3:010b	FUN_73a3_010b		81e1:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	73a3:0486	FUN_73a3_0486		98d6:177c	w2d_setTerrain	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	73a3:0486	FUN_73a3_0486		98d6:25e8	w2d_scanThisArmyLoc	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	73a3:084a	FUN_73a3_084a		98d6:265c	w2d_unlockMapSystem	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	73a3:0b6e	FUN_73a3_0b6e		6e89:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	73a3:0fee	FUN_73a3_0fee		98d6:0469	w2d_clearStorePaths	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	73a3:1044	FUN_73a3_1044		9d28:0000	w2d_findCityProductionSlot	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	73a3:11cf	FUN_73a3_11cf		9d28:0000	w2d_findCityProductionSlot	Ghidra target pair
@@ -2462,12 +2590,12 @@ warlords2-deluxe	2.2.4-fast-pc	81e1:0623	FUN_81e1_0623		6e89:104f	w2d_lordsDista
 warlords2-deluxe	2.2.4-fast-pc	82d9:015c	FUN_82d9_015c		1def:02ba	w2d_scenarioDice	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	82d9:015c	FUN_82d9_015c		76ab:0338	w2d_installNewArmy	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	82d9:015c	FUN_82d9_015c		76ab:0518	w2d_prepareNewArmy	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	82d9:015c	FUN_82d9_015c		82d9:067c	w2d_chooseGarrisonProduction	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	82d9:015c	FUN_82d9_015c		9d28:0000	w2d_findCityProductionSlot	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	82d9:033d	FUN_82d9_033d		76ab:0087	w2d_collectArmiesAt	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	82d9:0469	FUN_82d9_0469		76ab:0338	w2d_installNewArmy	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	82d9:0469	FUN_82d9_0469		76ab:0518	w2d_prepareNewArmy	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	82d9:0469	FUN_82d9_0469		9d28:0000	w2d_findCityProductionSlot	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	82d9:067c	FUN_82d9_067c		9d28:0000	w2d_findCityProductionSlot	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	8360:0000	FUN_8360_0000		76ab:0087	w2d_collectArmiesAt	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	8360:0000	FUN_8360_0000		81e1:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	8360:0000	FUN_8360_0000		8360:0966	w2d_runFight	Ghidra target pair
@@ -2508,11 +2636,13 @@ warlords2-deluxe	2.2.4-fast-pc	8f1a:0595	FUN_8f1a_0595		1def:02ba	w2d_scenarioDi
 warlords2-deluxe	2.2.4-fast-pc	8f1a:0a11	FUN_8f1a_0a11		1def:02ba	w2d_scenarioDice	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	90f2:0000	FUN_90f2_0000		1def:02ba	w2d_scenarioDice	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	90f2:0000	FUN_90f2_0000		7d09:0000	w2d_buildArmyMovementAttributes	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	90f2:0000	FUN_90f2_0000		7d9b:1217	w2d_setInitialDiplomacy	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	90f2:0000	FUN_90f2_0000		81e1:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	90f2:0000	FUN_90f2_0000		8f1a:0000	w2d_setupScenarioSites	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	90f2:0000	FUN_90f2_0000		90f2:03c5	w2d_setupScenarioCities	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	90f2:066f	FUN_90f2_066f		1def:02ba	w2d_scenarioDice	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	91a2:2565	FUN_91a2_2565		1def:02ba	w2d_scenarioDice	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	91a2:0000	FUN_91a2_0000		91a2:2565	w2d_setScenarioTurnOrder	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	91a2:2628	FUN_91a2_2628		91a2:2565	w2d_setScenarioTurnOrder	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	91a2:2c44	FUN_91a2_2c44		81e1:0000	w2d_rebuildOccupancy	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	91a2:2c44	FUN_91a2_2c44		98d6:177c	w2d_setTerrain	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	91a2:2f2d	FUN_91a2_2f2d		76ab:05da	w2d_clearArmyRecord	Ghidra target pair
@@ -2700,11 +2830,11 @@ warlords2-deluxe	2.2.5-demo	71b7:1c7c	FUN_71b7_1c7c		1605:2186	w2d_sendPillageOr
 warlords2-deluxe	2.2.5-demo	71b7:1c7c	FUN_71b7_1c7c		1a53:0683	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	71b7:1c7c	FUN_71b7_1c7c		9b50:0442	w2d_findPillageAmount	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	738d:010b	FUN_738d_010b		1c8c:02b7	w2d_scenarioDice	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	738d:010b	FUN_738d_010b		738d:0b6e	w2d_findNearestCityInRegion	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	738d:010b	FUN_738d_010b		80dc:047a	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	738d:0486	FUN_738d_0486		97ae:177c	w2d_setTerrain	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	738d:0486	FUN_738d_0486		97ae:25e8	w2d_scanThisArmyLoc	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	738d:084a	FUN_738d_084a		97ae:265c	w2d_unlockMapSystem	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	738d:0b6e	FUN_738d_0b6e		6e73:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	738d:0fee	FUN_738d_0fee		97ae:0469	w2d_clearStorePaths	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	738d:1044	FUN_738d_1044		9c00:0000	w2d_findCityProductionSlot	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	738d:11cf	FUN_738d_11cf		9c00:0000	w2d_findCityProductionSlot	Ghidra target pair
@@ -2732,12 +2862,12 @@ warlords2-deluxe	2.2.5-demo	80dc:061f	FUN_80dc_061f		6e73:104f	w2d_lordsDistance
 warlords2-deluxe	2.2.5-demo	81d3:015c	FUN_81d3_015c		1c8c:02b7	w2d_scenarioDice	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	81d3:015c	FUN_81d3_015c		7695:0338	w2d_installNewArmy	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	81d3:015c	FUN_81d3_015c		7695:0518	w2d_prepareNewArmy	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	81d3:015c	FUN_81d3_015c		81d3:067c	w2d_chooseGarrisonProduction	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	81d3:015c	FUN_81d3_015c		9c00:0000	w2d_findCityProductionSlot	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	81d3:033d	FUN_81d3_033d		7695:0087	w2d_collectArmiesAt	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	81d3:0469	FUN_81d3_0469		7695:0338	w2d_installNewArmy	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	81d3:0469	FUN_81d3_0469		7695:0518	w2d_prepareNewArmy	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	81d3:0469	FUN_81d3_0469		9c00:0000	w2d_findCityProductionSlot	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	81d3:067c	FUN_81d3_067c		9c00:0000	w2d_findCityProductionSlot	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	825a:0000	FUN_825a_0000		7695:0087	w2d_collectArmiesAt	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	825a:0000	FUN_825a_0000		80dc:047a	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	825a:0000	FUN_825a_0000		825a:0966	w2d_runFight	Ghidra target pair
@@ -2778,11 +2908,13 @@ warlords2-deluxe	2.2.5-demo	8e14:0595	FUN_8e14_0595		1c8c:02b7	w2d_scenarioDice	
 warlords2-deluxe	2.2.5-demo	8e14:0a11	FUN_8e14_0a11		1c8c:02b7	w2d_scenarioDice	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	8fec:0000	FUN_8fec_0000		1c8c:02b7	w2d_scenarioDice	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	8fec:0000	FUN_8fec_0000		7cf3:0000	w2d_buildArmyMovementAttributes	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	8fec:0000	FUN_8fec_0000		7d85:1217	w2d_setInitialDiplomacy	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	8fec:0000	FUN_8fec_0000		80dc:047a	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	8fec:0000	FUN_8fec_0000		8e14:0000	w2d_setupScenarioSites	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	8fec:0000	FUN_8fec_0000		8fec:03c5	w2d_setupScenarioCities	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	8fec:066f	FUN_8fec_066f		1c8c:02b7	w2d_scenarioDice	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	909c:2458	FUN_909c_2458		1c8c:02b7	w2d_scenarioDice	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	909c:0000	FUN_909c_0000		909c:2458	w2d_setScenarioTurnOrder	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	909c:251b	FUN_909c_251b		909c:2458	w2d_setScenarioTurnOrder	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	909c:2b79	FUN_909c_2b79		80dc:0000	w2d_rebuildOccupancy	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	909c:2b79	FUN_909c_2b79		97ae:177c	w2d_setTerrain	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	909c:2d03	FUN_909c_2d03		7695:05da	w2d_clearArmyRecord	Ghidra target pair
@@ -2968,11 +3100,11 @@ warlords2-deluxe	2.2.6	71f6:1c7c	FUN_71f6_1c7c		1605:21e7	w2d_sendPillageOrder	G
 warlords2-deluxe	2.2.6	71f6:1c7c	FUN_71f6_1c7c		1a59:0684	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2.6	71f6:1c7c	FUN_71f6_1c7c		9ca3:0442	w2d_findPillageAmount	Ghidra target pair
 warlords2-deluxe	2.2.6	73cc:010b	FUN_73cc_010b		1c92:02b8	w2d_scenarioDice	Ghidra target pair
+warlords2-deluxe	2.2.6	73cc:010b	FUN_73cc_010b		73cc:0b6e	w2d_findNearestCityInRegion	Ghidra target pair
 warlords2-deluxe	2.2.6	73cc:010b	FUN_73cc_010b		820d:047a	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.6	73cc:0486	FUN_73cc_0486		9901:177c	w2d_setTerrain	Ghidra target pair
 warlords2-deluxe	2.2.6	73cc:0486	FUN_73cc_0486		9901:25e8	w2d_scanThisArmyLoc	Ghidra target pair
 warlords2-deluxe	2.2.6	73cc:084a	FUN_73cc_084a		9901:265c	w2d_unlockMapSystem	Ghidra target pair
-warlords2-deluxe	2.2.6	73cc:0b6e	FUN_73cc_0b6e		6eb2:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.6	73cc:0fee	FUN_73cc_0fee		9901:0469	w2d_clearStorePaths	Ghidra target pair
 warlords2-deluxe	2.2.6	73cc:1044	FUN_73cc_1044		9d53:0000	w2d_findCityProductionSlot	Ghidra target pair
 warlords2-deluxe	2.2.6	73cc:11cf	FUN_73cc_11cf		9d53:0000	w2d_findCityProductionSlot	Ghidra target pair
@@ -3004,12 +3136,12 @@ warlords2-deluxe	2.2.6	820d:061f	FUN_820d_061f		6eb2:104f	w2d_lordsDistance	Ghid
 warlords2-deluxe	2.2.6	8304:015c	FUN_8304_015c		1c92:02b8	w2d_scenarioDice	Ghidra target pair
 warlords2-deluxe	2.2.6	8304:015c	FUN_8304_015c		76d4:0338	w2d_installNewArmy	Ghidra target pair
 warlords2-deluxe	2.2.6	8304:015c	FUN_8304_015c		76d4:0518	w2d_prepareNewArmy	Ghidra target pair
+warlords2-deluxe	2.2.6	8304:015c	FUN_8304_015c		8304:067c	w2d_chooseGarrisonProduction	Ghidra target pair
 warlords2-deluxe	2.2.6	8304:015c	FUN_8304_015c		9d53:0000	w2d_findCityProductionSlot	Ghidra target pair
 warlords2-deluxe	2.2.6	8304:033d	FUN_8304_033d		76d4:0087	w2d_collectArmiesAt	Ghidra target pair
 warlords2-deluxe	2.2.6	8304:0469	FUN_8304_0469		76d4:0338	w2d_installNewArmy	Ghidra target pair
 warlords2-deluxe	2.2.6	8304:0469	FUN_8304_0469		76d4:0518	w2d_prepareNewArmy	Ghidra target pair
 warlords2-deluxe	2.2.6	8304:0469	FUN_8304_0469		9d53:0000	w2d_findCityProductionSlot	Ghidra target pair
-warlords2-deluxe	2.2.6	8304:067c	FUN_8304_067c		9d53:0000	w2d_findCityProductionSlot	Ghidra target pair
 warlords2-deluxe	2.2.6	838b:0000	FUN_838b_0000		76d4:0087	w2d_collectArmiesAt	Ghidra target pair
 warlords2-deluxe	2.2.6	838b:0000	FUN_838b_0000		820d:047a	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.6	838b:0000	FUN_838b_0000		838b:0966	w2d_runFight	Ghidra target pair
@@ -3050,11 +3182,13 @@ warlords2-deluxe	2.2.6	8f45:0595	FUN_8f45_0595		1c92:02b8	w2d_scenarioDice	Ghidr
 warlords2-deluxe	2.2.6	8f45:0a11	FUN_8f45_0a11		1c92:02b8	w2d_scenarioDice	Ghidra target pair
 warlords2-deluxe	2.2.6	911d:0000	FUN_911d_0000		1c92:02b8	w2d_scenarioDice	Ghidra target pair
 warlords2-deluxe	2.2.6	911d:0000	FUN_911d_0000		7d32:0000	w2d_buildArmyMovementAttributes	Ghidra target pair
+warlords2-deluxe	2.2.6	911d:0000	FUN_911d_0000		7dc4:1217	w2d_setInitialDiplomacy	Ghidra target pair
 warlords2-deluxe	2.2.6	911d:0000	FUN_911d_0000		820d:047a	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.6	911d:0000	FUN_911d_0000		8f45:0000	w2d_setupScenarioSites	Ghidra target pair
 warlords2-deluxe	2.2.6	911d:0000	FUN_911d_0000		911d:03c5	w2d_setupScenarioCities	Ghidra target pair
 warlords2-deluxe	2.2.6	911d:066f	FUN_911d_066f		1c92:02b8	w2d_scenarioDice	Ghidra target pair
-warlords2-deluxe	2.2.6	91cd:2565	FUN_91cd_2565		1c92:02b8	w2d_scenarioDice	Ghidra target pair
+warlords2-deluxe	2.2.6	91cd:0000	FUN_91cd_0000		91cd:2565	w2d_setScenarioTurnOrder	Ghidra target pair
+warlords2-deluxe	2.2.6	91cd:2628	FUN_91cd_2628		91cd:2565	w2d_setScenarioTurnOrder	Ghidra target pair
 warlords2-deluxe	2.2.6	91cd:2c44	FUN_91cd_2c44		820d:0000	w2d_rebuildOccupancy	Ghidra target pair
 warlords2-deluxe	2.2.6	91cd:2c44	FUN_91cd_2c44		9901:177c	w2d_setTerrain	Ghidra target pair
 warlords2-deluxe	2.2.6	91cd:2f2d	FUN_91cd_2f2d		76d4:05da	w2d_clearArmyRecord	Ghidra target pair

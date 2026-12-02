@@ -17,6 +17,8 @@ $game = 'C:/Games/Warlords II Classic'
 & build/native/src/modern/warlords2-classic/Release/W2START.exe "$game/TUTORIA/TUTORIA" "$game/TERRAIN0/ARMYTYPE.DAT" 1.02a 1 --play
 ```
 
+For a repeatable computer expedition, add `--seed 22` to the command above. Enter `end` twice in 1.02 or 1.02a, or three times in 1.11. A computer army marches from Skullcrag to Dragonwood and the session pauses when the city battle begins.
+
 To continue an existing game, pass its save file in place of the scenario path and use `--resume`. The session keeps its changes in memory. [Classic commands and supported gameplay](src/modern/warlords2-classic/README.md)
 
 ## Choose a Deluxe scenario
@@ -27,7 +29,7 @@ Use your local Deluxe installation. Choose a scenario by number, or append its d
 & build/native/src/modern/warlords2-deluxe/Release/w2dplay.exe --new 'C:/Games/GOG Galaxy/Games/Warlords 2' ERYTHEA
 ```
 
-Use `human ID` or `off ID` to change a side, then `start` to accept. Start places ruins, items and their guards, assigns cities, and prepares the capitals and their production choices. Initial garrisons and the opening turn are still under reconstruction. For playable army orders, open an existing save as described below. [Deluxe scenario setup](src/modern/warlords2-deluxe/README.md)
+Use `human ID` or `off ID` to change a side, then `start` to accept. Start places ruins, items and their guards, assigns cities, and prepares the capitals and their production choices. It then assigns the regions, sets visibility, places the garrisons and selects the first side. In Erythea there are 80 starting armies, and the Sirians go first. The opening hero offer and player turn are still under reconstruction. For playable army orders, open an existing save as described below. [Deluxe scenario setup](src/modern/warlords2-deluxe/README.md)
 
 ## Open a Deluxe save
 

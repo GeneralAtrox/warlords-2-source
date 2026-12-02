@@ -1,6 +1,7 @@
 """Run the Classic setup menu, personality load and computer city orders in the original executables."""
 
 import argparse
+import csv
 import ctypes as ct
 import hashlib
 import struct
@@ -8,11 +9,12 @@ from pathlib import Path
 from unicorn import UC_HOOK_CODE
 from unicorn.x86_const import UC_X86_REG_AX, UC_X86_REG_CS, UC_X86_REG_DX, UC_X86_REG_IP, UC_X86_REG_SP
 
-from compare_dos import VERSIONS, STACK, WORD
+from compare_dos import VERSIONS, STACK, WORD, Point
 from gameplay_dos import U8
 from new_world_dos import NewWorldDOS, check
 from overlay_dos import load_overlay
 from play_dos import configure_end
+from production_dos import army_bytes
 from random_dos import Random
 from turn_dos import Service
 
@@ -32,7 +34,12 @@ class Computer(ct.Structure):
     _fields_ = [("player", Player * 8), ("personality", WORD * 8), ("policy", WORD * 8), ("spread", WORD),
                 ("cards", (U8 * 103) * 8), ("rng", ct.POINTER(Random)), ("grades", ct.POINTER(ct.c_int8)),
                 ("records", ct.POINTER(U8)), ("defence", ct.POINTER(U8)), ("quest_active", WORD*8),
-                ("quest_type",WORD*8), ("quest_target",WORD*8)]
+                ("quest_type",WORD*8), ("quest_target",WORD*8), ("last_army",Point), ("target",Point),
+                ("encounter",WORD), ("attacker",WORD)]
+
+
+class CityBattle(Exception):
+    pass
 
 
 def equal(v, name, a, b):
@@ -83,10 +90,11 @@ class ComputerDOS(NewWorldDOS):
         self.menu_options = 16 * self.ds + self.word(self.site("configureSetupSides", 5) + 11)
         n = self.location("initComputerPlayers")
         self.ready_ai = self.ds * 16 + self.word(n + 6)
-        self.handles = self.ds * 16 + self.word(n + 0x1f)
+        ai_handles = self.ds * 16 + self.word(n + 0x1f)
+        self.handles[1200] = self.GRAPH
         self.locked_ai = self.ds * 16 + self.word(n + 0x2e)
         self.cpu.mem_write(self.ready_ai, b"\x01\x00")
-        self.cpu.mem_write(self.handles, b"".join(struct.pack("<HH", ct.sizeof(Player) * i, self.AI_SEG)
+        self.cpu.mem_write(ai_handles, b"".join(struct.pack("<HH", ct.sizeof(Player) * i, self.AI_SEG)
                                                  for i in range(8)))
 
     def edges_from(self, name):
@@ -141,7 +149,7 @@ class ComputerDOS(NewWorldDOS):
         if addr == self.lock:
             sp = STACK * 16 + cpu.reg_read(UC_X86_REG_SP)
             off, seg = struct.unpack("<HH", cpu.mem_read(sp + 4, 4))
-            if seg == self.AI_SEG:
+            if seg in (self.AI_SEG,self.GRAPH):
                 cpu.reg_write(UC_X86_REG_AX, off)
                 cpu.reg_write(UC_X86_REG_DX, seg)
                 return
@@ -217,24 +225,16 @@ class ComputerDOS(NewWorldDOS):
 
     def after_opening(self, d, lib, r, s, w, rng):
         configure_end(self, self.binary, self.folder)
-        # Restore the original AI root; keep the yet-unrecovered field strategy at explicit phase boundaries.
-        self.alias("computerTurn", "originalComputer", 27)
-        self.load("computerTurn")
-        self.alias("computerDiplomacy", "computerTurn", 9)
-        self.load("computerDiplomacy")
-        strategy = self.edges_from("computerTurn")
-        assert len(strategy) == 69
-        for i in range(len(strategy)):
-            if i not in (3, 6, 9, 11, 29, 57, 60, 67):
-                self.omit("computerTurn", i)
+        self.restore_strategy()
         self.cpu.mem_write(self.locked_ai, struct.pack("<HH", 7 * ct.sizeof(Player), self.AI_SEG))
+        self.cpu.mem_write(self.locked_ai-4, struct.pack("<HH", 0, self.GRAPH))
         self.reply = lambda job: 1 if job in (2,5) else 0xffffffff if job == 8 else 0
         def service(_, event, arg):
             if event in (15, 25, 36):
                 return lib.w2c_dice(ct.byref(rng), 1, arg, {15:-1,25:-2,36:0}[event])
             return 0
         r.turn.service = Service(service)
-        self.run("endTurn", instruction_limit=30000000)
+        self.run("endTurn", instruction_limit=90000000)
         lib.w2c_endTurn(ct.byref(r.turn))
         for i in range(r.n):
             r.source[0x157d + 65*i + 47] = w.region[i]
@@ -246,17 +246,134 @@ class ComputerDOS(NewWorldDOS):
         assert r.queues[city].remaining == 1
         unit = r.queues[city].current
         before = sum(a.owner == 7 and a.type == unit for a in r.armies)
-        self.run("endTurn", instruction_limit=30000000)
-        lib.w2c_endTurn(ct.byref(r.turn))
-        after = sum(a.owner == 7 and a.type == unit for a in r.armies)
-        for i in range(r.n):
-            r.source[0x157d + 65*i + 47] = w.region[i]
-        r.check((self.version,"recruitment from computer order"))
-        equal(self.version,"second computer evaluation",self.ai.player,self.cpu.mem_read(self.AI_SEG * 16,ct.sizeof(self.ai.player)))
-        equal(self.version,"second computer RNG",rng,self.cpu.mem_read(self.rng_state,4))
-        assert after == before + 1 and r.turn.round == 3
-        print(f"{self.version}: Skullcrag ordered unit {unit}, recruited it on the following turn and returned to side zero in round three.", flush=True)
+        attack_round = 3 if self.version == "1.11" else 2
+        for round_no in range(2,attack_round+1):
+            try:
+                self.run("endTurn", instruction_limit=90000000)
+            except CityBattle as exc:
+                assert round_no == attack_round
+                target = exc.args
+            else:
+                assert round_no < attack_round, "Original did not reach city combat"
+            lib.w2c_endTurn(ct.byref(r.turn))
+            for i in range(r.n):
+                r.source[0x157d + 65*i + 47] = w.region[i]
+            r.check((self.version,"recruitment and march",round_no))
+            equal(self.version,("computer evaluation",round_no),self.ai.player,self.cpu.mem_read(self.AI_SEG * 16,ct.sizeof(self.ai.player)))
+            equal(self.version,("computer RNG",round_no),rng,self.cpu.mem_read(self.rng_state,4))
+            after = sum(a.owner == 7 and a.type == unit for a in r.armies)
+            assert after == before + round_no - 1
+        assert r.turn.round == attack_round and r.rules.current_side == 7
+        assert (self.ai.target.x, self.ai.target.y, self.ai.encounter, self.ai.attacker) == (*target[:2], 5, 5)
+        assert target == (40, 55, 1)
+        a = r.armies[self.ai.attacker]
+        assert (a.position.x, a.position.y, a.points) == (41, 54, 3)
+        print(f"{self.version}: Skullcrag recruited unit {unit}. In round {attack_round}, army 5 marched to 41,54 with three points and attacked the city at 40,55.", flush=True)
         self.controlled_orders(lib, r, s, w, city)
+        self.compare_garrison_rosters(lib, r, city)
+
+    def compare_garrison_rosters(self, lib, r, city):
+        # Vary hero, flight, movement and specialty thresholds as well as the small-garrison table.
+        p = self.ai.player[7]
+        for hidden in (0,1):
+            r.rules.hidden_map = hidden
+            r.write_word(0x124,hidden)
+            for x,y in ((-1,-1),(0,0),(51,50),(57,64),(111,155)):
+                point = Point(x,y)
+                assert self.run("visibleArmy",x,y) == lib.w2c_visibleNearArmy(ct.byref(r.turn),point)
+                for owner in (-1,0,7):
+                    assert self.run("nearestArmy",x,y,owner) == lib.w2c_nearestArmyDistance(ct.byref(r.turn),point,owner)
+        for attitude in range(4):
+            other = r.cities[1]
+            other.owner = 0
+            self.cpu.mem_write(self.map_data+0x157d+65+21,b"\0")
+            r.relations[7*8] = attitude
+            self.cpu.mem_write(self.map_data+0x153b+7*8,bytes([attitude]))
+            assert self.run("wantedGarrison",city) == lib.w2c_wantedGarrison(ct.byref(r.turn),city)
+        a = r.armies[5]
+        army_off = self.pool_off+5*22
+        for order,index in ((0,0),(1,0),(1,1),(2,1),(3,0),(4,0)):
+            self.run("orderTarget",army_off,self.pool_seg,order,index)
+            lib.w2c_setArmyOrderTarget(ct.byref(r.turn),ct.byref(a),order,index)
+            equal(self.version,("order destination",order,index),army_bytes(a),self.cpu.mem_read(self.pool_seg*16+army_off,22))
+        for i in range(24):
+            a = r.armies[i]
+            a.type = 28 if i in (1,7) else (i*7)%28
+            a.base_movement, a.strength = 8 + i%13, 1 + i%7
+            self.cpu.mem_write(self.pool_seg*16+self.pool_off+22*i,army_bytes(a))
+        for i in range(29):
+            r.traits[6*i:6*i+6] = (int(i%4 == 0),int(i%3 == 0),int(i%5 == 0),0,int(i%6 == 0),i%4)
+        self.cpu.mem_write(self.traits,bytes(r.traits))
+        for mode in range(3):
+            p.role[city] = 7 if mode else 3
+            p.distance[city] = mode*4
+            for i in range(4):
+                p.plans[i].active = int(i == 0 and mode != 0)
+                p.plans[i].target, p.plans[i].flags, p.plans[i].minimum = city,(16,8,32)[mode],11
+            self.cpu.mem_write(self.AI_SEG*16+7*ct.sizeof(Player),bytes(p))
+            for count in range(25):
+                data = (WORD*24)(*range(24))
+                result = (WORD*24)(*([-1]*24))
+                sp = STACK*16 + 0xe000
+                self.cpu.mem_write(sp,bytes(data))
+                self.cpu.mem_write(sp+64,bytes(result))
+                actual = self.run("rankGarrison",city,count,0xe000,STACK,0xe040,STACK)
+                expected = lib.w2c_rankGarrison(ct.byref(r.turn),city,count,data,result)
+                assert actual == expected,(self.version,mode,count,actual,expected)
+                equal(self.version,("ranked units",mode,count),result,self.cpu.mem_read(sp+64,48))
+                equal(self.version,("consumed roster",mode,count),data,self.cpu.mem_read(sp,48))
+        print(f"{self.version}: 75 garrison rankings matched, including specialty units, heroes and flight plans.",flush=True)
+
+    def restore_strategy(self):
+        # Decode direct near calls from the EXE. Several Ghidra cross-references in 1.11
+        # print an overlapping segment's alias instead of the caller's original CS.
+        rows = {r["address"]: r for r in csv.DictReader((self.folder / "functions.tsv").open(), delimiter="\t")}
+        def target(name, parent, index):
+            seg, ip = self.entries[parent]
+            row = self.edges_from(parent)[index]
+            caller = f"{seg+0x1000:04x}:{ip:04x}"
+            offset = int(row["call_site"][5:],16)
+            pos = int(rows[caller]["original_file_offset"],16) + offset-ip
+            if self.binary[pos] == 0xe8:
+                self.entries[name] = seg, (offset+3+struct.unpack_from("<h",self.binary,pos+1)[0]) & 65535
+            else:
+                self.alias(name,parent,index)
+        target("computerTurn","originalComputer",27)
+        assert len(self.edges_from("computerTurn")) == 69
+        for index in (9,20,35,29,23,32,6,41,45,11):
+            name = f"phase{index}"
+            target(name,"computerTurn",index)
+            load_overlay(self,self.binary,self.folder,name,full_segment=True)
+        # Leave the movement and city resolution resident. Install just the missing
+        # overlay entry points outside the strategy segments, preserving DOS service hooks.
+        for name,parent,index in (
+            ("positionGarrison","phase32",0), ("rankGarrison","positionGarrison",6),
+            ("wantedGarrison","positionGarrison",5),
+            ("selectGroup","phase23",0), ("nextArmy","phase23",3),
+            ("chooseCity","phase35",0), ("muster","chooseCity",3), ("chooseTarget","muster",2),
+            ("nearestArmy","muster",0), ("visibleArmy","nearestArmy",0),
+            ("issueOrder","chooseTarget",4), ("orderTarget","issueOrder",2), ("targetCorner","orderTarget",0),
+            ("marchStack","chooseTarget",6), ("markDone","marchStack",2), ("refresh","selectGroup",6),
+            ("refreshHero","selectGroup",7), ("estimate","chooseTarget",2)):
+            target(name,parent,index)
+            if name in ("selectGroup","nextArmy","visibleArmy","issueOrder","orderTarget","targetCorner",
+                        "markDone","refresh","refreshHero","estimate"):
+                self.load(name)
+        if self.version == "1.11":
+            target("encounterCity","marchStack",3)
+            self.load("encounterCity")
+            for i in (4,5):  # print and store the debug message identifying the encountered city
+                self.omit("marchStack",i)
+        # Debug logging, graphics/sound and memory handles that the test keeps fixed.
+        calls = self.edges_from("computerTurn")
+        for i,edge in enumerate(calls):
+            if i in (0,1,2,4,62,65,66,68) or edge["callee"] in (calls[5]["callee"],calls[7]["callee"]):
+                self.omit("computerTurn",i)
+        pc = self.far_target(self.site("estimate",0))
+        def at_battle(cpu,address,size,_):
+            sp = STACK*16 + cpu.reg_read(UC_X86_REG_SP) + 4
+            raise CityBattle(*struct.unpack("<3h",cpu.mem_read(sp,6)))
+        self.cpu.hook_add(UC_HOOK_CODE,at_battle,begin=pc,end=pc)
 
     def controlled_orders(self, lib, r, s, w, city):
         side = r.rules.current_side = 7

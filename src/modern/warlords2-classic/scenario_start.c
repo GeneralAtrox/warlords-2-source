@@ -414,6 +414,16 @@ static void command_loop(void)
     char line[128];
     puts("Commands: armies, cities, move ARMY X Y, build CITY SLOT, end, quit.");
     for (;;) {
+        if (computer.encounter_result) {
+            int id = computer.encounter_army;
+            printf("Round %u, side %d: army %d reached %d,%d with %d movement points. ",
+                   (unsigned)turn.round, rules.current_side, id, armies[id].position.x,
+                   armies[id].position.y, armies[id].movement_points);
+            printf("%s battle at %d,%d awaits resolution.\n",
+                   computer.encounter_result == 5 ? "City" : "Field",
+                   computer.encounter_target.x, computer.encounter_target.y);
+            return;
+        }
         printf("Round %u, side %d, gold %d> ", (unsigned)turn.round, rules.current_side,
                turn.gold[rules.current_side]);
         fflush(stdout);

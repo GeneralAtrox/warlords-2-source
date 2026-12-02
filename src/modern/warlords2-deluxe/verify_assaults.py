@@ -164,7 +164,7 @@ class Cities(FieldCombat):
             assert side==3 and zero==0
             self.events.append((16,index,None))
 
-    def fixture(self,lib,group,seed,defender,corner,boost,garrison):
+    def fixture(self,lib,group,seed,defender,corner,boost,garrison,occupation=None):
         d,c,sbase=self.dos,self.c,self.core.base
         self.active=False
         d.cpu.mem_write(self.sync_start,b'\xcb')
@@ -256,11 +256,12 @@ class Cities(FieldCombat):
         c.write(c.side_at,3);c.write(c.level_at+6,0)
         c.write(c.count_at,len(cities))
         c.write(self.core.gs+0x112,s.cap)
-        d.cpu.mem_write(c.ds+d.word(d.location('apply',0x14)),bytes(4))
+        d.cpu.mem_write(c.ds+d.word(d.location('apply',0x15)),bytes(4))
         s.camera[:]=(8,8,16,16,12,12) if boost else (0,0,4,4,2,2)
         d.cpu.mem_write(self.core.gs+0x175,bytes(s.camera))
         c.write(self.core.gs+0x11c,0)  # diplomacy does not prompt for this test order.
         self.events=[]; self.city_views=[];self.gold_packets=[]
+        if occupation: occupation.prepare(orders,m,b,s,armies)
         self.won=self.control=None
         d.run('manager',x,y,instruction_limit=9000000)
         self.medal_rolls.add(self.medal_seed!=bytes(d.cpu.mem_read(self.core.seed,4)))
@@ -272,6 +273,7 @@ class Cities(FieldCombat):
             index=(ct.addressof(a.contents)-ct.addressof(armies))//22 if a else None
             native.append((kind,v,index))
             if kind in (7,9,10):native_views.append((kind,p.x,p.y))
+            if kind==20 and occupation: occupation.choose()
         r=Roster();r.event=EVENT(receiver)
         assert lib.w2d_resolveCityAssault(ct.byref(orders),res,ct.byref(b),ct.byref(r),ct.byref(s))==won
         self.core.compare(b)

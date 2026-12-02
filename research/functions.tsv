@@ -5150,9 +5150,9 @@ warlords2-deluxe	2.2	1748:211e	FUN_1748_211e				60
 warlords2-deluxe	2.2	1748:215a	FUN_1748_215a				42
 warlords2-deluxe	2.2	1748:2184	FUN_1748_2184				44
 warlords2-deluxe	2.2	1748:21b0	FUN_1748_21b0				60
-warlords2-deluxe	2.2	1748:21ec	FUN_1748_21ec				150
-warlords2-deluxe	2.2	1748:2282	FUN_1748_2282				153
-warlords2-deluxe	2.2	1748:231b	FUN_1748_231b				178
+warlords2-deluxe	2.2	1748:21ec	FUN_1748_21ec			w2d_sendPillageOrder	150
+warlords2-deluxe	2.2	1748:2282	FUN_1748_2282			w2d_sendSackOrder	153
+warlords2-deluxe	2.2	1748:231b	FUN_1748_231b			w2d_sendRazeOrder	178
 warlords2-deluxe	2.2	1748:23cd	FUN_1748_23cd				43
 warlords2-deluxe	2.2	1748:23f8	FUN_1748_23f8				45
 warlords2-deluxe	2.2	1748:2425	FUN_1748_2425				46
@@ -6738,23 +6738,23 @@ warlords2-deluxe	2.2	9b80:0621	FUN_9b80_0621				900
 warlords2-deluxe	2.2	9b80:09a5	FUN_9b80_09a5				147
 warlords2-deluxe	2.2	9b80:0a38	FUN_9b80_0a38				147
 warlords2-deluxe	2.2	9c2e:0000	FUN_9c2e_0000				577
-warlords2-deluxe	2.2	9c2e:0241	FUN_9c2e_0241				137
-warlords2-deluxe	2.2	9c2e:02ca	FUN_9c2e_02ca				85
-warlords2-deluxe	2.2	9c2e:031f	FUN_9c2e_031f				52
-warlords2-deluxe	2.2	9c2e:0353	FUN_9c2e_0353				49
-warlords2-deluxe	2.2	9c2e:0384	FUN_9c2e_0384				85
-warlords2-deluxe	2.2	9c2e:03d9	FUN_9c2e_03d9				105
-warlords2-deluxe	2.2	9c2e:0442	FUN_9c2e_0442				92
-warlords2-deluxe	2.2	9c2e:049e	FUN_9c2e_049e				187
-warlords2-deluxe	2.2	9c2e:0559	FUN_9c2e_0559				200
-warlords2-deluxe	2.2	9c2e:0621	FUN_9c2e_0621				115
-warlords2-deluxe	2.2	9c2e:0694	FUN_9c2e_0694				174
+warlords2-deluxe	2.2	9c2e:0241	FUN_9c2e_0241			w2d_chooseRaze	137
+warlords2-deluxe	2.2	9c2e:02ca	FUN_9c2e_02ca			w2d_chooseSack	85
+warlords2-deluxe	2.2	9c2e:031f	FUN_9c2e_031f			w2d_chooseOccupy	52
+warlords2-deluxe	2.2	9c2e:0353	FUN_9c2e_0353			w2d_openOccupiedProduction	49
+warlords2-deluxe	2.2	9c2e:0384	FUN_9c2e_0384			w2d_choosePillage	85
+warlords2-deluxe	2.2	9c2e:03d9	FUN_9c2e_03d9			w2d_findSackAmount	105
+warlords2-deluxe	2.2	9c2e:0442	FUN_9c2e_0442			w2d_findPillageAmount	92
+warlords2-deluxe	2.2	9c2e:049e	FUN_9c2e_049e			w2d_pillageProduction	187
+warlords2-deluxe	2.2	9c2e:0559	FUN_9c2e_0559			w2d_sackProduction	200
+warlords2-deluxe	2.2	9c2e:0621	FUN_9c2e_0621			w2d_victoryLegal	115
+warlords2-deluxe	2.2	9c2e:0694	FUN_9c2e_0694			w2d_victoryEvent	174
 warlords2-deluxe	2.2	9c2e:085a	FUN_9c2e_085a				13
 warlords2-deluxe	2.2	9c2e:0867	FUN_9c2e_0867				21
 warlords2-deluxe	2.2	9c2e:08b3	FUN_9c2e_08b3				5
-warlords2-deluxe	2.2	9c2e:08b8	FUN_9c2e_08b8				188
-warlords2-deluxe	2.2	9c2e:0974	FUN_9c2e_0974				188
-warlords2-deluxe	2.2	9c2e:0a30	FUN_9c2e_0a30				191
+warlords2-deluxe	2.2	9c2e:08b8	FUN_9c2e_08b8			w2d_msgSack	188
+warlords2-deluxe	2.2	9c2e:0974	FUN_9c2e_0974			w2d_msgPillage	188
+warlords2-deluxe	2.2	9c2e:0a30	FUN_9c2e_0a30			w2d_msgRaze	191
 warlords2-deluxe	2.2	9cde:0000	FUN_9cde_0000				55
 warlords2-deluxe	2.2	9cde:0037	FUN_9cde_0037				86
 warlords2-deluxe	2.2	9cde:008d	FUN_9cde_008d				114
@@ -6765,8 +6765,8 @@ warlords2-deluxe	2.2	9cde:0372	FUN_9cde_0372				254
 warlords2-deluxe	2.2	9cde:0470	FUN_9cde_0470				303
 warlords2-deluxe	2.2	9cde:059f	FUN_9cde_059f				389
 warlords2-deluxe	2.2	9cde:0724	FUN_9cde_0724				85
-warlords2-deluxe	2.2	9cde:0779	FUN_9cde_0779				35
-warlords2-deluxe	2.2	9cde:079c	FUN_9cde_079c				43
+warlords2-deluxe	2.2	9cde:0779	FUN_9cde_0779			w2d_cityProductionLevel	35
+warlords2-deluxe	2.2	9cde:079c	FUN_9cde_079c			w2d_countCityProduction	43
 warlords2-deluxe	2.2	9cde:07c7	FUN_9cde_07c7				126
 warlords2-deluxe	2.2	9cde:0845	FUN_9cde_0845				292
 warlords2-deluxe	2.2	9cde:0969	FUN_9cde_0969				62
@@ -6847,7 +6847,7 @@ warlords2-deluxe	2.2	a2ba:0e78	FUN_a2ba_0e78				237
 warlords2-deluxe	2.2	a3b2:0000	FUN_a3b2_0000				98
 warlords2-deluxe	2.2	a3b2:0062	FUN_a3b2_0062				93
 warlords2-deluxe	2.2	a3b2:00bf	FUN_a3b2_00bf				42
-warlords2-deluxe	2.2	a3b2:00e9	FUN_a3b2_00e9				479
+warlords2-deluxe	2.2	a3b2:00e9	FUN_a3b2_00e9			w2d_razeCityMap	479
 warlords2-deluxe	2.2	a3e0:0000	FUN_a3e0_0000				63
 warlords2-deluxe	2.2	a3e0:003f	FUN_a3e0_003f				677
 warlords2-deluxe	2.2	a3e0:02e4	FUN_a3e0_02e4				167
@@ -7584,9 +7584,9 @@ warlords2-deluxe	2.2.3	1762:211b	FUN_1762_211b				60
 warlords2-deluxe	2.2.3	1762:2157	FUN_1762_2157				42
 warlords2-deluxe	2.2.3	1762:2181	FUN_1762_2181				44
 warlords2-deluxe	2.2.3	1762:21ad	FUN_1762_21ad				60
-warlords2-deluxe	2.2.3	1762:21e9	FUN_1762_21e9				150
-warlords2-deluxe	2.2.3	1762:227f	FUN_1762_227f				153
-warlords2-deluxe	2.2.3	1762:2318	FUN_1762_2318				178
+warlords2-deluxe	2.2.3	1762:21e9	FUN_1762_21e9			w2d_sendPillageOrder	150
+warlords2-deluxe	2.2.3	1762:227f	FUN_1762_227f			w2d_sendSackOrder	153
+warlords2-deluxe	2.2.3	1762:2318	FUN_1762_2318			w2d_sendRazeOrder	178
 warlords2-deluxe	2.2.3	1762:23ca	FUN_1762_23ca				43
 warlords2-deluxe	2.2.3	1762:23f5	FUN_1762_23f5				45
 warlords2-deluxe	2.2.3	1762:2422	FUN_1762_2422				46
@@ -9182,23 +9182,23 @@ warlords2-deluxe	2.2.3	9bc8:0621	FUN_9bc8_0621				900
 warlords2-deluxe	2.2.3	9bc8:09a5	FUN_9bc8_09a5				147
 warlords2-deluxe	2.2.3	9bc8:0a38	FUN_9bc8_0a38				147
 warlords2-deluxe	2.2.3	9c76:0000	FUN_9c76_0000				577
-warlords2-deluxe	2.2.3	9c76:0241	FUN_9c76_0241				137
-warlords2-deluxe	2.2.3	9c76:02ca	FUN_9c76_02ca				85
-warlords2-deluxe	2.2.3	9c76:031f	FUN_9c76_031f				52
-warlords2-deluxe	2.2.3	9c76:0353	FUN_9c76_0353				49
-warlords2-deluxe	2.2.3	9c76:0384	FUN_9c76_0384				85
-warlords2-deluxe	2.2.3	9c76:03d9	FUN_9c76_03d9				105
-warlords2-deluxe	2.2.3	9c76:0442	FUN_9c76_0442				92
-warlords2-deluxe	2.2.3	9c76:049e	FUN_9c76_049e				187
-warlords2-deluxe	2.2.3	9c76:0559	FUN_9c76_0559				200
-warlords2-deluxe	2.2.3	9c76:0621	FUN_9c76_0621				115
-warlords2-deluxe	2.2.3	9c76:0694	FUN_9c76_0694				174
+warlords2-deluxe	2.2.3	9c76:0241	FUN_9c76_0241			w2d_chooseRaze	137
+warlords2-deluxe	2.2.3	9c76:02ca	FUN_9c76_02ca			w2d_chooseSack	85
+warlords2-deluxe	2.2.3	9c76:031f	FUN_9c76_031f			w2d_chooseOccupy	52
+warlords2-deluxe	2.2.3	9c76:0353	FUN_9c76_0353			w2d_openOccupiedProduction	49
+warlords2-deluxe	2.2.3	9c76:0384	FUN_9c76_0384			w2d_choosePillage	85
+warlords2-deluxe	2.2.3	9c76:03d9	FUN_9c76_03d9			w2d_findSackAmount	105
+warlords2-deluxe	2.2.3	9c76:0442	FUN_9c76_0442			w2d_findPillageAmount	92
+warlords2-deluxe	2.2.3	9c76:049e	FUN_9c76_049e			w2d_pillageProduction	187
+warlords2-deluxe	2.2.3	9c76:0559	FUN_9c76_0559			w2d_sackProduction	200
+warlords2-deluxe	2.2.3	9c76:0621	FUN_9c76_0621			w2d_victoryLegal	115
+warlords2-deluxe	2.2.3	9c76:0694	FUN_9c76_0694			w2d_victoryEvent	174
 warlords2-deluxe	2.2.3	9c76:085a	FUN_9c76_085a				13
 warlords2-deluxe	2.2.3	9c76:0867	FUN_9c76_0867				21
 warlords2-deluxe	2.2.3	9c76:08b3	FUN_9c76_08b3				5
-warlords2-deluxe	2.2.3	9c76:08b8	FUN_9c76_08b8				188
-warlords2-deluxe	2.2.3	9c76:0974	FUN_9c76_0974				188
-warlords2-deluxe	2.2.3	9c76:0a30	FUN_9c76_0a30				191
+warlords2-deluxe	2.2.3	9c76:08b8	FUN_9c76_08b8			w2d_msgSack	188
+warlords2-deluxe	2.2.3	9c76:0974	FUN_9c76_0974			w2d_msgPillage	188
+warlords2-deluxe	2.2.3	9c76:0a30	FUN_9c76_0a30			w2d_msgRaze	191
 warlords2-deluxe	2.2.3	9d26:0000	FUN_9d26_0000				55
 warlords2-deluxe	2.2.3	9d26:0037	FUN_9d26_0037				86
 warlords2-deluxe	2.2.3	9d26:008d	FUN_9d26_008d				114
@@ -9209,8 +9209,8 @@ warlords2-deluxe	2.2.3	9d26:0372	FUN_9d26_0372				254
 warlords2-deluxe	2.2.3	9d26:0470	FUN_9d26_0470				303
 warlords2-deluxe	2.2.3	9d26:059f	FUN_9d26_059f				389
 warlords2-deluxe	2.2.3	9d26:0724	FUN_9d26_0724				85
-warlords2-deluxe	2.2.3	9d26:0779	FUN_9d26_0779				35
-warlords2-deluxe	2.2.3	9d26:079c	FUN_9d26_079c				43
+warlords2-deluxe	2.2.3	9d26:0779	FUN_9d26_0779			w2d_cityProductionLevel	35
+warlords2-deluxe	2.2.3	9d26:079c	FUN_9d26_079c			w2d_countCityProduction	43
 warlords2-deluxe	2.2.3	9d26:07c7	FUN_9d26_07c7				126
 warlords2-deluxe	2.2.3	9d26:0845	FUN_9d26_0845				292
 warlords2-deluxe	2.2.3	9d26:0969	FUN_9d26_0969				62
@@ -9294,7 +9294,7 @@ warlords2-deluxe	2.2.3	a302:0e78	FUN_a302_0e78				237
 warlords2-deluxe	2.2.3	a3fa:0000	FUN_a3fa_0000				98
 warlords2-deluxe	2.2.3	a3fa:0062	FUN_a3fa_0062				93
 warlords2-deluxe	2.2.3	a3fa:00bf	FUN_a3fa_00bf				42
-warlords2-deluxe	2.2.3	a3fa:00e9	FUN_a3fa_00e9				479
+warlords2-deluxe	2.2.3	a3fa:00e9	FUN_a3fa_00e9			w2d_razeCityMap	479
 warlords2-deluxe	2.2.3	a428:0000	FUN_a428_0000				63
 warlords2-deluxe	2.2.3	a428:003f	FUN_a428_003f				677
 warlords2-deluxe	2.2.3	a428:02e4	FUN_a428_02e4				167
@@ -10037,9 +10037,9 @@ warlords2-deluxe	2.2.4	1762:211b	FUN_1762_211b				60
 warlords2-deluxe	2.2.4	1762:2157	FUN_1762_2157				42
 warlords2-deluxe	2.2.4	1762:2181	FUN_1762_2181				44
 warlords2-deluxe	2.2.4	1762:21ad	FUN_1762_21ad				60
-warlords2-deluxe	2.2.4	1762:21e9	FUN_1762_21e9				150
-warlords2-deluxe	2.2.4	1762:227f	FUN_1762_227f				153
-warlords2-deluxe	2.2.4	1762:2318	FUN_1762_2318				178
+warlords2-deluxe	2.2.4	1762:21e9	FUN_1762_21e9			w2d_sendPillageOrder	150
+warlords2-deluxe	2.2.4	1762:227f	FUN_1762_227f			w2d_sendSackOrder	153
+warlords2-deluxe	2.2.4	1762:2318	FUN_1762_2318			w2d_sendRazeOrder	178
 warlords2-deluxe	2.2.4	1762:23ca	FUN_1762_23ca				43
 warlords2-deluxe	2.2.4	1762:23f5	FUN_1762_23f5				45
 warlords2-deluxe	2.2.4	1762:2422	FUN_1762_2422				46
@@ -11655,23 +11655,23 @@ warlords2-deluxe	2.2.4	9bca:09a5	FUN_9bca_09a5				147
 warlords2-deluxe	2.2.4	9bca:0a38	FUN_9bca_0a38				147
 warlords2-deluxe	2.2.4	9c78:0000	FUN_9c78_0000				404
 warlords2-deluxe	2.2.4	9c78:01de	caseD_5				13
-warlords2-deluxe	2.2.4	9c78:0241	FUN_9c78_0241				137
-warlords2-deluxe	2.2.4	9c78:02ca	FUN_9c78_02ca				85
-warlords2-deluxe	2.2.4	9c78:031f	FUN_9c78_031f				52
-warlords2-deluxe	2.2.4	9c78:0353	FUN_9c78_0353				49
-warlords2-deluxe	2.2.4	9c78:0384	FUN_9c78_0384				85
-warlords2-deluxe	2.2.4	9c78:03d9	FUN_9c78_03d9				105
-warlords2-deluxe	2.2.4	9c78:0442	FUN_9c78_0442				92
-warlords2-deluxe	2.2.4	9c78:049e	FUN_9c78_049e				187
-warlords2-deluxe	2.2.4	9c78:0559	FUN_9c78_0559				200
-warlords2-deluxe	2.2.4	9c78:0621	FUN_9c78_0621				115
-warlords2-deluxe	2.2.4	9c78:0694	FUN_9c78_0694				174
+warlords2-deluxe	2.2.4	9c78:0241	FUN_9c78_0241			w2d_chooseRaze	137
+warlords2-deluxe	2.2.4	9c78:02ca	FUN_9c78_02ca			w2d_chooseSack	85
+warlords2-deluxe	2.2.4	9c78:031f	FUN_9c78_031f			w2d_chooseOccupy	52
+warlords2-deluxe	2.2.4	9c78:0353	FUN_9c78_0353			w2d_openOccupiedProduction	49
+warlords2-deluxe	2.2.4	9c78:0384	FUN_9c78_0384			w2d_choosePillage	85
+warlords2-deluxe	2.2.4	9c78:03d9	FUN_9c78_03d9			w2d_findSackAmount	105
+warlords2-deluxe	2.2.4	9c78:0442	FUN_9c78_0442			w2d_findPillageAmount	92
+warlords2-deluxe	2.2.4	9c78:049e	FUN_9c78_049e			w2d_pillageProduction	187
+warlords2-deluxe	2.2.4	9c78:0559	FUN_9c78_0559			w2d_sackProduction	200
+warlords2-deluxe	2.2.4	9c78:0621	FUN_9c78_0621			w2d_victoryLegal	115
+warlords2-deluxe	2.2.4	9c78:0694	FUN_9c78_0694			w2d_victoryEvent	174
 warlords2-deluxe	2.2.4	9c78:085a	FUN_9c78_085a				13
 warlords2-deluxe	2.2.4	9c78:0867	FUN_9c78_0867				103
 warlords2-deluxe	2.2.4	9c78:08b3	FUN_9c78_08b3				5
-warlords2-deluxe	2.2.4	9c78:08b8	FUN_9c78_08b8				188
-warlords2-deluxe	2.2.4	9c78:0974	FUN_9c78_0974				188
-warlords2-deluxe	2.2.4	9c78:0a30	FUN_9c78_0a30				191
+warlords2-deluxe	2.2.4	9c78:08b8	FUN_9c78_08b8			w2d_msgSack	188
+warlords2-deluxe	2.2.4	9c78:0974	FUN_9c78_0974			w2d_msgPillage	188
+warlords2-deluxe	2.2.4	9c78:0a30	FUN_9c78_0a30			w2d_msgRaze	191
 warlords2-deluxe	2.2.4	9d28:0000	FUN_9d28_0000				55
 warlords2-deluxe	2.2.4	9d28:0037	FUN_9d28_0037				86
 warlords2-deluxe	2.2.4	9d28:008d	FUN_9d28_008d				114
@@ -11682,8 +11682,8 @@ warlords2-deluxe	2.2.4	9d28:0372	FUN_9d28_0372				254
 warlords2-deluxe	2.2.4	9d28:0470	FUN_9d28_0470				303
 warlords2-deluxe	2.2.4	9d28:059f	FUN_9d28_059f				389
 warlords2-deluxe	2.2.4	9d28:0724	FUN_9d28_0724				85
-warlords2-deluxe	2.2.4	9d28:0779	FUN_9d28_0779				35
-warlords2-deluxe	2.2.4	9d28:079c	FUN_9d28_079c				43
+warlords2-deluxe	2.2.4	9d28:0779	FUN_9d28_0779			w2d_cityProductionLevel	35
+warlords2-deluxe	2.2.4	9d28:079c	FUN_9d28_079c			w2d_countCityProduction	43
 warlords2-deluxe	2.2.4	9d28:07c7	FUN_9d28_07c7				126
 warlords2-deluxe	2.2.4	9d28:0845	FUN_9d28_0845				292
 warlords2-deluxe	2.2.4	9d28:0969	FUN_9d28_0969				62
@@ -11778,7 +11778,7 @@ warlords2-deluxe	2.2.4	a304:0e78	FUN_a304_0e78				237
 warlords2-deluxe	2.2.4	a3fc:0000	FUN_a3fc_0000				98
 warlords2-deluxe	2.2.4	a3fc:0062	FUN_a3fc_0062				93
 warlords2-deluxe	2.2.4	a3fc:00bf	FUN_a3fc_00bf				42
-warlords2-deluxe	2.2.4	a3fc:00e9	FUN_a3fc_00e9				479
+warlords2-deluxe	2.2.4	a3fc:00e9	FUN_a3fc_00e9			w2d_razeCityMap	479
 warlords2-deluxe	2.2.4	a42a:0000	FUN_a42a_0000				63
 warlords2-deluxe	2.2.4	a42a:003f	FUN_a42a_003f				677
 warlords2-deluxe	2.2.4	a42a:02e4	FUN_a42a_02e4				167
@@ -12524,9 +12524,9 @@ warlords2-deluxe	2.2.4-fast-pc	1762:211b	FUN_1762_211b				60
 warlords2-deluxe	2.2.4-fast-pc	1762:2157	FUN_1762_2157				42
 warlords2-deluxe	2.2.4-fast-pc	1762:2181	FUN_1762_2181				44
 warlords2-deluxe	2.2.4-fast-pc	1762:21ad	FUN_1762_21ad				60
-warlords2-deluxe	2.2.4-fast-pc	1762:21e9	FUN_1762_21e9				150
-warlords2-deluxe	2.2.4-fast-pc	1762:227f	FUN_1762_227f				153
-warlords2-deluxe	2.2.4-fast-pc	1762:2318	FUN_1762_2318				178
+warlords2-deluxe	2.2.4-fast-pc	1762:21e9	FUN_1762_21e9			w2d_sendPillageOrder	150
+warlords2-deluxe	2.2.4-fast-pc	1762:227f	FUN_1762_227f			w2d_sendSackOrder	153
+warlords2-deluxe	2.2.4-fast-pc	1762:2318	FUN_1762_2318			w2d_sendRazeOrder	178
 warlords2-deluxe	2.2.4-fast-pc	1762:23ca	FUN_1762_23ca				43
 warlords2-deluxe	2.2.4-fast-pc	1762:23f5	FUN_1762_23f5				45
 warlords2-deluxe	2.2.4-fast-pc	1762:2422	FUN_1762_2422				46
@@ -14120,23 +14120,23 @@ warlords2-deluxe	2.2.4-fast-pc	9bca:0621	FUN_9bca_0621				900
 warlords2-deluxe	2.2.4-fast-pc	9bca:09a5	FUN_9bca_09a5				147
 warlords2-deluxe	2.2.4-fast-pc	9bca:0a38	FUN_9bca_0a38				147
 warlords2-deluxe	2.2.4-fast-pc	9c78:0000	FUN_9c78_0000				577
-warlords2-deluxe	2.2.4-fast-pc	9c78:0241	FUN_9c78_0241				137
-warlords2-deluxe	2.2.4-fast-pc	9c78:02ca	FUN_9c78_02ca				85
-warlords2-deluxe	2.2.4-fast-pc	9c78:031f	FUN_9c78_031f				52
-warlords2-deluxe	2.2.4-fast-pc	9c78:0353	FUN_9c78_0353				49
-warlords2-deluxe	2.2.4-fast-pc	9c78:0384	FUN_9c78_0384				85
-warlords2-deluxe	2.2.4-fast-pc	9c78:03d9	FUN_9c78_03d9				105
-warlords2-deluxe	2.2.4-fast-pc	9c78:0442	FUN_9c78_0442				92
-warlords2-deluxe	2.2.4-fast-pc	9c78:049e	FUN_9c78_049e				187
-warlords2-deluxe	2.2.4-fast-pc	9c78:0559	FUN_9c78_0559				200
-warlords2-deluxe	2.2.4-fast-pc	9c78:0621	FUN_9c78_0621				115
-warlords2-deluxe	2.2.4-fast-pc	9c78:0694	FUN_9c78_0694				174
+warlords2-deluxe	2.2.4-fast-pc	9c78:0241	FUN_9c78_0241			w2d_chooseRaze	137
+warlords2-deluxe	2.2.4-fast-pc	9c78:02ca	FUN_9c78_02ca			w2d_chooseSack	85
+warlords2-deluxe	2.2.4-fast-pc	9c78:031f	FUN_9c78_031f			w2d_chooseOccupy	52
+warlords2-deluxe	2.2.4-fast-pc	9c78:0353	FUN_9c78_0353			w2d_openOccupiedProduction	49
+warlords2-deluxe	2.2.4-fast-pc	9c78:0384	FUN_9c78_0384			w2d_choosePillage	85
+warlords2-deluxe	2.2.4-fast-pc	9c78:03d9	FUN_9c78_03d9			w2d_findSackAmount	105
+warlords2-deluxe	2.2.4-fast-pc	9c78:0442	FUN_9c78_0442			w2d_findPillageAmount	92
+warlords2-deluxe	2.2.4-fast-pc	9c78:049e	FUN_9c78_049e			w2d_pillageProduction	187
+warlords2-deluxe	2.2.4-fast-pc	9c78:0559	FUN_9c78_0559			w2d_sackProduction	200
+warlords2-deluxe	2.2.4-fast-pc	9c78:0621	FUN_9c78_0621			w2d_victoryLegal	115
+warlords2-deluxe	2.2.4-fast-pc	9c78:0694	FUN_9c78_0694			w2d_victoryEvent	174
 warlords2-deluxe	2.2.4-fast-pc	9c78:085a	FUN_9c78_085a				13
 warlords2-deluxe	2.2.4-fast-pc	9c78:0867	FUN_9c78_0867				21
 warlords2-deluxe	2.2.4-fast-pc	9c78:08b3	FUN_9c78_08b3				5
-warlords2-deluxe	2.2.4-fast-pc	9c78:08b8	FUN_9c78_08b8				188
-warlords2-deluxe	2.2.4-fast-pc	9c78:0974	FUN_9c78_0974				188
-warlords2-deluxe	2.2.4-fast-pc	9c78:0a30	FUN_9c78_0a30				191
+warlords2-deluxe	2.2.4-fast-pc	9c78:08b8	FUN_9c78_08b8			w2d_msgSack	188
+warlords2-deluxe	2.2.4-fast-pc	9c78:0974	FUN_9c78_0974			w2d_msgPillage	188
+warlords2-deluxe	2.2.4-fast-pc	9c78:0a30	FUN_9c78_0a30			w2d_msgRaze	191
 warlords2-deluxe	2.2.4-fast-pc	9d28:0000	FUN_9d28_0000				55
 warlords2-deluxe	2.2.4-fast-pc	9d28:0037	FUN_9d28_0037				86
 warlords2-deluxe	2.2.4-fast-pc	9d28:008d	FUN_9d28_008d				114
@@ -14147,8 +14147,8 @@ warlords2-deluxe	2.2.4-fast-pc	9d28:0372	FUN_9d28_0372				254
 warlords2-deluxe	2.2.4-fast-pc	9d28:0470	FUN_9d28_0470				303
 warlords2-deluxe	2.2.4-fast-pc	9d28:059f	FUN_9d28_059f				389
 warlords2-deluxe	2.2.4-fast-pc	9d28:0724	FUN_9d28_0724				85
-warlords2-deluxe	2.2.4-fast-pc	9d28:0779	FUN_9d28_0779				35
-warlords2-deluxe	2.2.4-fast-pc	9d28:079c	FUN_9d28_079c				43
+warlords2-deluxe	2.2.4-fast-pc	9d28:0779	FUN_9d28_0779			w2d_cityProductionLevel	35
+warlords2-deluxe	2.2.4-fast-pc	9d28:079c	FUN_9d28_079c			w2d_countCityProduction	43
 warlords2-deluxe	2.2.4-fast-pc	9d28:07c7	FUN_9d28_07c7				126
 warlords2-deluxe	2.2.4-fast-pc	9d28:0845	FUN_9d28_0845				292
 warlords2-deluxe	2.2.4-fast-pc	9d28:0969	FUN_9d28_0969				62
@@ -14232,7 +14232,7 @@ warlords2-deluxe	2.2.4-fast-pc	a304:0e78	FUN_a304_0e78				237
 warlords2-deluxe	2.2.4-fast-pc	a3fc:0000	FUN_a3fc_0000				98
 warlords2-deluxe	2.2.4-fast-pc	a3fc:0062	FUN_a3fc_0062				93
 warlords2-deluxe	2.2.4-fast-pc	a3fc:00bf	FUN_a3fc_00bf				42
-warlords2-deluxe	2.2.4-fast-pc	a3fc:00e9	FUN_a3fc_00e9				479
+warlords2-deluxe	2.2.4-fast-pc	a3fc:00e9	FUN_a3fc_00e9			w2d_razeCityMap	479
 warlords2-deluxe	2.2.4-fast-pc	a42a:0000	FUN_a42a_0000				63
 warlords2-deluxe	2.2.4-fast-pc	a42a:003f	FUN_a42a_003f				677
 warlords2-deluxe	2.2.4-fast-pc	a42a:02e4	FUN_a42a_02e4				167
@@ -14952,9 +14952,9 @@ warlords2-deluxe	2.2.5-demo	1605:20b8	FUN_1605_20b8				60
 warlords2-deluxe	2.2.5-demo	1605:20f4	FUN_1605_20f4				42
 warlords2-deluxe	2.2.5-demo	1605:211e	FUN_1605_211e				44
 warlords2-deluxe	2.2.5-demo	1605:214a	FUN_1605_214a				60
-warlords2-deluxe	2.2.5-demo	1605:2186	FUN_1605_2186				150
-warlords2-deluxe	2.2.5-demo	1605:221c	FUN_1605_221c				153
-warlords2-deluxe	2.2.5-demo	1605:22b5	FUN_1605_22b5				178
+warlords2-deluxe	2.2.5-demo	1605:2186	FUN_1605_2186			w2d_sendPillageOrder	150
+warlords2-deluxe	2.2.5-demo	1605:221c	FUN_1605_221c			w2d_sendSackOrder	153
+warlords2-deluxe	2.2.5-demo	1605:22b5	FUN_1605_22b5			w2d_sendRazeOrder	178
 warlords2-deluxe	2.2.5-demo	1605:2367	FUN_1605_2367				43
 warlords2-deluxe	2.2.5-demo	1605:2392	FUN_1605_2392				45
 warlords2-deluxe	2.2.5-demo	1605:23bf	FUN_1605_23bf				46
@@ -16557,23 +16557,23 @@ warlords2-deluxe	2.2.5-demo	9aa2:0621	FUN_9aa2_0621				900
 warlords2-deluxe	2.2.5-demo	9aa2:09a5	FUN_9aa2_09a5				147
 warlords2-deluxe	2.2.5-demo	9aa2:0a38	FUN_9aa2_0a38				147
 warlords2-deluxe	2.2.5-demo	9b50:0000	FUN_9b50_0000				577
-warlords2-deluxe	2.2.5-demo	9b50:0241	FUN_9b50_0241				137
-warlords2-deluxe	2.2.5-demo	9b50:02ca	FUN_9b50_02ca				85
-warlords2-deluxe	2.2.5-demo	9b50:031f	FUN_9b50_031f				52
-warlords2-deluxe	2.2.5-demo	9b50:0353	FUN_9b50_0353				49
-warlords2-deluxe	2.2.5-demo	9b50:0384	FUN_9b50_0384				85
-warlords2-deluxe	2.2.5-demo	9b50:03d9	FUN_9b50_03d9				105
-warlords2-deluxe	2.2.5-demo	9b50:0442	FUN_9b50_0442				92
-warlords2-deluxe	2.2.5-demo	9b50:049e	FUN_9b50_049e				187
-warlords2-deluxe	2.2.5-demo	9b50:0559	FUN_9b50_0559				200
-warlords2-deluxe	2.2.5-demo	9b50:0621	FUN_9b50_0621				115
-warlords2-deluxe	2.2.5-demo	9b50:0694	FUN_9b50_0694				174
+warlords2-deluxe	2.2.5-demo	9b50:0241	FUN_9b50_0241			w2d_chooseRaze	137
+warlords2-deluxe	2.2.5-demo	9b50:02ca	FUN_9b50_02ca			w2d_chooseSack	85
+warlords2-deluxe	2.2.5-demo	9b50:031f	FUN_9b50_031f			w2d_chooseOccupy	52
+warlords2-deluxe	2.2.5-demo	9b50:0353	FUN_9b50_0353			w2d_openOccupiedProduction	49
+warlords2-deluxe	2.2.5-demo	9b50:0384	FUN_9b50_0384			w2d_choosePillage	85
+warlords2-deluxe	2.2.5-demo	9b50:03d9	FUN_9b50_03d9			w2d_findSackAmount	105
+warlords2-deluxe	2.2.5-demo	9b50:0442	FUN_9b50_0442			w2d_findPillageAmount	92
+warlords2-deluxe	2.2.5-demo	9b50:049e	FUN_9b50_049e			w2d_pillageProduction	187
+warlords2-deluxe	2.2.5-demo	9b50:0559	FUN_9b50_0559			w2d_sackProduction	200
+warlords2-deluxe	2.2.5-demo	9b50:0621	FUN_9b50_0621			w2d_victoryLegal	115
+warlords2-deluxe	2.2.5-demo	9b50:0694	FUN_9b50_0694			w2d_victoryEvent	174
 warlords2-deluxe	2.2.5-demo	9b50:085a	FUN_9b50_085a				13
 warlords2-deluxe	2.2.5-demo	9b50:0867	FUN_9b50_0867				21
 warlords2-deluxe	2.2.5-demo	9b50:08b3	FUN_9b50_08b3				5
-warlords2-deluxe	2.2.5-demo	9b50:08b8	FUN_9b50_08b8				188
-warlords2-deluxe	2.2.5-demo	9b50:0974	FUN_9b50_0974				188
-warlords2-deluxe	2.2.5-demo	9b50:0a30	FUN_9b50_0a30				191
+warlords2-deluxe	2.2.5-demo	9b50:08b8	FUN_9b50_08b8			w2d_msgSack	188
+warlords2-deluxe	2.2.5-demo	9b50:0974	FUN_9b50_0974			w2d_msgPillage	188
+warlords2-deluxe	2.2.5-demo	9b50:0a30	FUN_9b50_0a30			w2d_msgRaze	191
 warlords2-deluxe	2.2.5-demo	9c00:0000	FUN_9c00_0000				55
 warlords2-deluxe	2.2.5-demo	9c00:0037	FUN_9c00_0037				86
 warlords2-deluxe	2.2.5-demo	9c00:008d	FUN_9c00_008d				114
@@ -16584,8 +16584,8 @@ warlords2-deluxe	2.2.5-demo	9c00:0372	FUN_9c00_0372				254
 warlords2-deluxe	2.2.5-demo	9c00:0470	FUN_9c00_0470				303
 warlords2-deluxe	2.2.5-demo	9c00:059f	FUN_9c00_059f				389
 warlords2-deluxe	2.2.5-demo	9c00:0724	FUN_9c00_0724				85
-warlords2-deluxe	2.2.5-demo	9c00:0779	FUN_9c00_0779				35
-warlords2-deluxe	2.2.5-demo	9c00:079c	FUN_9c00_079c				43
+warlords2-deluxe	2.2.5-demo	9c00:0779	FUN_9c00_0779			w2d_cityProductionLevel	35
+warlords2-deluxe	2.2.5-demo	9c00:079c	FUN_9c00_079c			w2d_countCityProduction	43
 warlords2-deluxe	2.2.5-demo	9c00:07c7	FUN_9c00_07c7				126
 warlords2-deluxe	2.2.5-demo	9c00:0845	FUN_9c00_0845				292
 warlords2-deluxe	2.2.5-demo	9c00:0969	FUN_9c00_0969				62
@@ -16664,7 +16664,7 @@ warlords2-deluxe	2.2.5-demo	a1dc:0e78	FUN_a1dc_0e78				237
 warlords2-deluxe	2.2.5-demo	a2d4:0000	FUN_a2d4_0000				98
 warlords2-deluxe	2.2.5-demo	a2d4:0062	FUN_a2d4_0062				93
 warlords2-deluxe	2.2.5-demo	a2d4:00bf	FUN_a2d4_00bf				42
-warlords2-deluxe	2.2.5-demo	a2d4:00e9	FUN_a2d4_00e9				479
+warlords2-deluxe	2.2.5-demo	a2d4:00e9	FUN_a2d4_00e9			w2d_razeCityMap	479
 warlords2-deluxe	2.2.5-demo	a302:0000	FUN_a302_0000				63
 warlords2-deluxe	2.2.5-demo	a302:003f	FUN_a302_003f				677
 warlords2-deluxe	2.2.5-demo	a302:02e4	FUN_a302_02e4				167
@@ -17385,9 +17385,9 @@ warlords2-deluxe	2.2.6	1605:2119	FUN_1605_2119				60
 warlords2-deluxe	2.2.6	1605:2155	FUN_1605_2155				42
 warlords2-deluxe	2.2.6	1605:217f	FUN_1605_217f				44
 warlords2-deluxe	2.2.6	1605:21ab	FUN_1605_21ab				60
-warlords2-deluxe	2.2.6	1605:21e7	FUN_1605_21e7				150
-warlords2-deluxe	2.2.6	1605:227d	FUN_1605_227d				153
-warlords2-deluxe	2.2.6	1605:2316	FUN_1605_2316				178
+warlords2-deluxe	2.2.6	1605:21e7	FUN_1605_21e7			w2d_sendPillageOrder	150
+warlords2-deluxe	2.2.6	1605:227d	FUN_1605_227d			w2d_sendSackOrder	153
+warlords2-deluxe	2.2.6	1605:2316	FUN_1605_2316			w2d_sendRazeOrder	178
 warlords2-deluxe	2.2.6	1605:23c8	FUN_1605_23c8				43
 warlords2-deluxe	2.2.6	1605:23f3	FUN_1605_23f3				45
 warlords2-deluxe	2.2.6	1605:2420	FUN_1605_2420				46
@@ -18994,23 +18994,23 @@ warlords2-deluxe	2.2.6	9bf5:0621	FUN_9bf5_0621				900
 warlords2-deluxe	2.2.6	9bf5:09a5	FUN_9bf5_09a5				147
 warlords2-deluxe	2.2.6	9bf5:0a38	FUN_9bf5_0a38				147
 warlords2-deluxe	2.2.6	9ca3:0000	FUN_9ca3_0000				577
-warlords2-deluxe	2.2.6	9ca3:0241	FUN_9ca3_0241				137
-warlords2-deluxe	2.2.6	9ca3:02ca	FUN_9ca3_02ca				85
-warlords2-deluxe	2.2.6	9ca3:031f	FUN_9ca3_031f				52
-warlords2-deluxe	2.2.6	9ca3:0353	FUN_9ca3_0353				49
-warlords2-deluxe	2.2.6	9ca3:0384	FUN_9ca3_0384				85
-warlords2-deluxe	2.2.6	9ca3:03d9	FUN_9ca3_03d9				105
-warlords2-deluxe	2.2.6	9ca3:0442	FUN_9ca3_0442				92
-warlords2-deluxe	2.2.6	9ca3:049e	FUN_9ca3_049e				187
-warlords2-deluxe	2.2.6	9ca3:0559	FUN_9ca3_0559				200
-warlords2-deluxe	2.2.6	9ca3:0621	FUN_9ca3_0621				115
-warlords2-deluxe	2.2.6	9ca3:0694	FUN_9ca3_0694				174
+warlords2-deluxe	2.2.6	9ca3:0241	FUN_9ca3_0241			w2d_chooseRaze	137
+warlords2-deluxe	2.2.6	9ca3:02ca	FUN_9ca3_02ca			w2d_chooseSack	85
+warlords2-deluxe	2.2.6	9ca3:031f	FUN_9ca3_031f			w2d_chooseOccupy	52
+warlords2-deluxe	2.2.6	9ca3:0353	FUN_9ca3_0353			w2d_openOccupiedProduction	49
+warlords2-deluxe	2.2.6	9ca3:0384	FUN_9ca3_0384			w2d_choosePillage	85
+warlords2-deluxe	2.2.6	9ca3:03d9	FUN_9ca3_03d9			w2d_findSackAmount	105
+warlords2-deluxe	2.2.6	9ca3:0442	FUN_9ca3_0442			w2d_findPillageAmount	92
+warlords2-deluxe	2.2.6	9ca3:049e	FUN_9ca3_049e			w2d_pillageProduction	187
+warlords2-deluxe	2.2.6	9ca3:0559	FUN_9ca3_0559			w2d_sackProduction	200
+warlords2-deluxe	2.2.6	9ca3:0621	FUN_9ca3_0621			w2d_victoryLegal	115
+warlords2-deluxe	2.2.6	9ca3:0694	FUN_9ca3_0694			w2d_victoryEvent	174
 warlords2-deluxe	2.2.6	9ca3:085a	FUN_9ca3_085a				13
 warlords2-deluxe	2.2.6	9ca3:0867	FUN_9ca3_0867				21
 warlords2-deluxe	2.2.6	9ca3:08b3	FUN_9ca3_08b3				5
-warlords2-deluxe	2.2.6	9ca3:08b8	FUN_9ca3_08b8				188
-warlords2-deluxe	2.2.6	9ca3:0974	FUN_9ca3_0974				188
-warlords2-deluxe	2.2.6	9ca3:0a30	FUN_9ca3_0a30				191
+warlords2-deluxe	2.2.6	9ca3:08b8	FUN_9ca3_08b8			w2d_msgSack	188
+warlords2-deluxe	2.2.6	9ca3:0974	FUN_9ca3_0974			w2d_msgPillage	188
+warlords2-deluxe	2.2.6	9ca3:0a30	FUN_9ca3_0a30			w2d_msgRaze	191
 warlords2-deluxe	2.2.6	9d53:0000	FUN_9d53_0000				55
 warlords2-deluxe	2.2.6	9d53:0037	FUN_9d53_0037				86
 warlords2-deluxe	2.2.6	9d53:008d	FUN_9d53_008d				114
@@ -19021,8 +19021,8 @@ warlords2-deluxe	2.2.6	9d53:0372	FUN_9d53_0372				254
 warlords2-deluxe	2.2.6	9d53:0470	FUN_9d53_0470				303
 warlords2-deluxe	2.2.6	9d53:059f	FUN_9d53_059f				389
 warlords2-deluxe	2.2.6	9d53:0724	FUN_9d53_0724				85
-warlords2-deluxe	2.2.6	9d53:0779	FUN_9d53_0779				35
-warlords2-deluxe	2.2.6	9d53:079c	FUN_9d53_079c				43
+warlords2-deluxe	2.2.6	9d53:0779	FUN_9d53_0779			w2d_cityProductionLevel	35
+warlords2-deluxe	2.2.6	9d53:079c	FUN_9d53_079c			w2d_countCityProduction	43
 warlords2-deluxe	2.2.6	9d53:07c7	FUN_9d53_07c7				126
 warlords2-deluxe	2.2.6	9d53:0845	FUN_9d53_0845				292
 warlords2-deluxe	2.2.6	9d53:0969	FUN_9d53_0969				62
@@ -19105,7 +19105,7 @@ warlords2-deluxe	2.2.6	a32f:0e78	FUN_a32f_0e78				237
 warlords2-deluxe	2.2.6	a427:0000	FUN_a427_0000				98
 warlords2-deluxe	2.2.6	a427:0062	FUN_a427_0062				93
 warlords2-deluxe	2.2.6	a427:00bf	FUN_a427_00bf				42
-warlords2-deluxe	2.2.6	a427:00e9	FUN_a427_00e9				479
+warlords2-deluxe	2.2.6	a427:00e9	FUN_a427_00e9			w2d_razeCityMap	479
 warlords2-deluxe	2.2.6	a455:0000	FUN_a455_0000				63
 warlords2-deluxe	2.2.6	a455:003f	FUN_a455_003f				677
 warlords2-deluxe	2.2.6	a455:02e4	FUN_a455_02e4				167

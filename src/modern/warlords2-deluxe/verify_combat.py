@@ -241,7 +241,7 @@ class FieldCombat:
                 assert n == 0
                 return
             expected = {0x12:2, 0x13:24, 0x23:0, 0x24:6}
-            if self.city_packet: expected.update({7:4, 0x14:67, 0x1d:4, 0x22:0, 0x27:4, 0x55:6})
+            if self.city_packet: expected.update({7:4, 0x14:67, 0x1d:4, 0x22:0, 0x27:4, 0x51:6, 0x52:6, 0x53:6, 0x55:6})
             assert n == expected[msg], (hex(msg), n)
             payload = bytes(d.cpu.mem_read(seg*16+off,n)) if n else b''
             if msg in (0x12,0x13):
@@ -313,7 +313,7 @@ class FieldCombat:
         self.core.stage(b,roster.side)
         c.write(base+0xba9,self.point.y);c.write(base+0xbb1,self.point.x)
         d.cpu.mem_write(base+0xbba,bytes([0,roster.flags]))
-        d.cpu.mem_write(c.ds+d.word(d.location('apply',0x14)),bytes(4))
+        d.cpu.mem_write(c.ds+d.word(d.location('apply',0x15)),bytes(4))
         d.cpu.mem_write(self.sync_start,b'\x55')
         d.cpu.ctl_remove_cache(self.sync_start,self.sync_start+8)
         self.events = []

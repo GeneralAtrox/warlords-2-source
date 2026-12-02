@@ -1,0 +1,34 @@
+#ifndef WARLORDS2_CLASSIC_NEW_WORLD_H
+#define WARLORDS2_CLASSIC_NEW_WORLD_H
+
+#include "sites.h"
+
+typedef struct W2cNewWorld {
+    uint8_t region[100], neighbour[100][6], cost[100][6];
+    int16_t target[8], exposed[8];
+    W2cPoint viewport;
+    uint8_t *explored, *overlay, *unit_traits;
+    uint8_t viewport_dirty[81];
+    int16_t human_advantage, diplomacy_enabled, expose_on_human_turn;
+} W2cNewWorld;
+
+void w2c_resetScenarioCities(uint8_t scenario[12001]);
+void w2c_prepareScenarioData(uint8_t scenario[12001]);
+
+void w2c_initSeen(W2cStartup *start, W2cNewWorld *world);
+void w2c_loadSideExploration(W2cTurn *turn);
+void w2c_revealWorldWhenCitiesSeen(W2cTurn *turn);
+void w2c_saveSideExploration(W2cTurn *turn);
+int16_t w2c_hiddenNeighbourMask(const uint8_t *overlay, W2cPoint position, int16_t previous_view);
+void w2c_fillVisibilityGaps(uint8_t *overlay);
+int16_t w2c_cityApproachCost(const W2cMovement *movement, int16_t city, W2cPoint *best, int16_t long_range);
+int16_t w2c_selectCityNeighbours(const W2cMovement *movement, int16_t city, uint8_t neighbours[6],
+                                 uint8_t costs[6]);
+void w2c_buildCityNeighbours(W2cStartup *start, W2cNewWorld *world);
+int16_t w2c_nearestRegionCity(const W2cStartup *start, const W2cNewWorld *world, W2cPoint point,
+                              int16_t region);
+void w2c_allocateCityRegions(W2cStartup *start, W2cNewWorld *world);
+void w2c_startAI(W2cStartup *start, W2cNewWorld *world);
+int w2c_startNewWorld(W2cStartup *start, W2cSiteSetup *sites, W2cNewWorld *world);
+
+#endif

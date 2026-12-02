@@ -79,7 +79,8 @@ def run(native, dos, dosbox, install, save=None):
             [dosbox, "-conf", config],
             cwd=work,
             env=dict(os.environ, SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy"),
-            timeout=180,
+            # Each new game now calculates the original route graph for up to 80 cities.
+            timeout=max(180, 20 * len(expected)),
             check=True,
             capture_output=True,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),

@@ -2,6 +2,7 @@
 #include "startup.h"
 #include "random.h"
 #include "sites.h"
+#include "new_world.h"
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -24,6 +25,7 @@ static W2cSelection selection;
 static W2cMovement movement;
 static W2cSearch rules;
 static W2cRandom random_state;
+static W2cNewWorld new_world;
 static W2cPathCache cache;
 static int16_t *weights;
 static int choice = -1, chosen_city = -1;
@@ -137,6 +139,8 @@ static int16_t service(W2cTurn *t, W2cTurnEvent event, int16_t arg)
 static int connect_scenario(int later, int validate_homes, int saved)
 {
     static const int16_t costs[12] = {1, 1, 1, 2, 4, 6, 0, 2, 5, 2, 1, 2};
+    if (!saved)
+        w2c_prepareScenarioData(scenario);
     rules.city_count = word(scenario + 0x157b);
     world.site_count = word(scenario + 0x80f);
     if (rules.city_count < 1 || rules.city_count > MAX_CITIES || world.site_count < 0 ||
@@ -161,6 +165,7 @@ static int connect_scenario(int later, int validate_homes, int saved)
         W2cCityProduction *q = &production[i];
         cities[i].position = point(row);
         cities[i].owner = row[21];
+        new_world.region[i] = row[47];
         if (!in_map(cities[i].position, 1) || (cities[i].owner > 7 && cities[i].owner != 15))
             return 0;
         defence[i] = row[20];
@@ -204,6 +209,8 @@ static int connect_scenario(int later, int validate_homes, int saved)
             return 0;
     }
     turn.world = &world;
+    turn.world_map = &new_world;
+    new_world.overlay = overlay;
     world.selection = &selection;
     selection.movement = &movement;
     movement.search = &rules;
@@ -251,20 +258,20 @@ static int connect_scenario(int later, int validate_homes, int saved)
         turn.capitol[i] = point(scenario + 0x193 + 20 * i);
         turn.diplomacy_score[i] = word(scenario + 0x10e3 + 2 * i);
         turn.order[i] = word(scenario + 0x163 + 2 * i);
-        if (!saved && validate_homes && w2c_getCityAt(&turn, turn.home[i]) < 0) {
-            turn.levels[i] = 1;
-            turn.active[i] = 0;
-        }
+        new_world.exposed[i] = word(scenario + 0x147 + 2 * i);
         turn.gold[i] = (saved || turn.active[i]) ? word(scenario + 0x185 + 20 * i) : 0;
     }
     rules.current_side = word(scenario + 0x110);
     if (rules.current_side < 0 || rules.current_side >= 8 || !turn.active[rules.current_side] ||
         turn.levels[rules.current_side] == 1)
         return 0;
-    w2c_buildArmyMoveFlags(types, traits);
-    for (int i = 0; i < 29; ++i)
-        fly[i] = traits[i * 6];
     if (saved) {
+        new_world.viewport = point(scenario + 0x17d);
+        selection.viewport.x = word(scenario + 0x177);
+        selection.viewport.y = word(scenario + 0x175);
+        w2c_buildArmyMoveFlags(types, traits);
+        for (int i = 0; i < 29; ++i)
+            fly[i] = traits[i * 6];
         unsigned seen = 0;
         for (int i = 0; i < 8; ++i) {
             if (turn.order[i] < 0 || turn.order[i] > 7 || (seen & (1U << turn.order[i])))
@@ -278,10 +285,6 @@ static int connect_scenario(int later, int validate_homes, int saved)
         turn.displayed_side = rules.current_side;
         return 1;
     }
-    for (int i = 0; i < 1000; ++i) {
-        armies[i].owner = 255;
-        armies[i].position.x = armies[i].position.y = -1;
-    }
     w2c_setTurnOrder(&turn);
     w2c_nextSide(&turn);
     W2cStartup start = {&turn, cities, defence, types, 0, roll, NULL};
@@ -289,11 +292,13 @@ static int connect_scenario(int later, int validate_homes, int saved)
     W2cSiteSetup site_setup = {sites, items, site_contents, site_guards, NULL, 0, &random_state};
     site_setup.item_file = item_pool_bytes ? item_pool : NULL;
     site_setup.item_bytes = item_pool_bytes;
-    if (!w2c_setupRandomSites(&start, &site_setup))
+    new_world.unit_traits = traits;
+    new_world.human_advantage = word(scenario + 0x116);
+    new_world.diplomacy_enabled = word(scenario + 0x11c);
+    if (!w2c_startNewWorld(&start, &site_setup, &new_world))
         return 0;
-    w2c_setupCapitals(&start);
-    w2c_setupGarrisons(&start);
-    w2c_diplomacyInit(&turn, word(scenario + 0x11c));
+    for (int i = 0; i < 29; ++i)
+        fly[i] = traits[i * 6];
     return 1;
 }
 
@@ -337,7 +342,7 @@ static int read_save(const char *path)
         }
     }
     if (ok)
-        ok = fread(overlay, 1, CELLS, f) == CELLS;
+        ok = fread(overlay, 1, CELLS, f) == CELLS && fread(new_world.explored, 1, CELLS, f) == CELLS;
     fclose(f);
     return ok;
 }
@@ -454,10 +459,11 @@ int main(int argc, char **argv)
     w2c_srand(&random_state, seed);
     tiles = calloc(CELLS, sizeof(*tiles));
     overlay = calloc(CELLS, sizeof(*overlay));
+    new_world.explored = calloc(CELLS, 1);
     terrain = calloc(CELLS, sizeof(*terrain));
     armies = calloc(1000, sizeof(*armies));
     weights = calloc(CELLS, sizeof(*weights));
-    if (!tiles || !overlay || !terrain || !armies || !weights) {
+    if (!tiles || !overlay || !terrain || !armies || !weights || !new_world.explored) {
         fputs("Insufficient memory for the scenario.\n", stderr);
         return 1;
     }

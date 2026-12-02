@@ -14,7 +14,8 @@ from gameplay_dos import CELLS, U8
 from production_dos import Round, army_bytes
 from startup_dos import connect_turn
 from random_dos import Random, prepare
-from turn_dos import TurnDOS, Service
+from turn_dos import Service
+from new_world_dos import NewWorldDOS, NewWorld
 from overlay_dos import load_overlay
 
 
@@ -32,7 +33,7 @@ def configure_end(d, b, f):
     seg, ip = d.entries["endTurn"]
     calls = [e for e in edges if e["caller"] == f"{seg + 0x1000:04x}:{ip:04x}"]
     assert len(calls) == 11
-    for row in calls[1:9]:
+    for row in calls[1:3] + calls[4:9]:
         pc = seg * 16 + int(row["call_site"][5:], 16)
         if d.cpu.mem_read(pc, 1) == bytes((0x9A,)):
             d.cpu.mem_write(pc, bytes((0x90,)) * 5)
@@ -42,7 +43,7 @@ def configure_end(d, b, f):
     return prepare(d, b, f)
 
 
-def check(v, lib, d, b, f, path, pool, types):
+def check(v, lib, d, b, f, path, pool, types, explored):
     state = configure_end(d, b, f)
     d.cpu.mem_write(d.map_data, path.read_bytes())
     r = Round(d, path, "shipped")
@@ -75,6 +76,11 @@ def check(v, lib, d, b, f, path, pool, types):
         )
     r.rules.edition = {"1.02": 0, "1.02a": 2, "1.11": 1}[v]
     connect_turn(d, lib, r, path)
+    world_map = NewWorld()
+    world_map.overlay = r.overlay
+    world_map.explored = (U8 * CELLS).from_buffer_copy(explored)
+    r.turn.world_map = ct.addressof(world_map)
+    d.cpu.mem_write(d.FOG * 16 + 512, explored)
     # Restore exact live scalar fields after the construction fixture allocated storage.
     for name, off in (
         ("round", 0x135),
@@ -149,6 +155,8 @@ def check(v, lib, d, b, f, path, pool, types):
                     break
         d.run("endTurn", instruction_limit=20000000)
         lib.w2c_endTurn(ct.byref(r.turn))
+        assert bytes(r.overlay) == d.cpu.mem_read(d.visible, CELLS), (v, phase, "road and fog overlay")
+        assert ct.string_at(world_map.explored, CELLS) == d.cpu.mem_read(d.FOG * 16 + 512, CELLS)
         assert bytes(r.turn.score) == d.cpu.mem_read(d.map_data + 0x10E3, 16), (v, phase, "scores")
         assert bytes(rnd) == d.cpu.mem_read(state, 4), (v, phase, "random state")
         assert (r.turn.round, r.turn.index, r.rules.current_side) == (
@@ -214,8 +222,8 @@ if __name__ == "__main__":
             f = args.research / "decompilation" / ("classic-" + v)
             b = (args.research / "references/local-builds" / folder / "WARLORD2.EXE").read_bytes()
             assert hashlib.sha256(b).hexdigest() == digest
-            d = TurnDOS(b, v, f)
-            moves = check(v, lib, d, b, f, path, pool, args.army_file.read_bytes())
+            d = NewWorldDOS(b, v, f)
+            moves = check(v, lib, d, b, f, path, pool, args.army_file.read_bytes(), saved[86501:103973])
             print(
                 f"Classic {v}: {moves} actual army moves and nine human end-turns through tournament round 22."
             )

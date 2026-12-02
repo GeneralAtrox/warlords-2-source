@@ -1,4 +1,4 @@
-add_library(warlords2_classic_core STATIC path_cache.c movement.c search.c army_orders.c army_movement.c turn.c side_upkeep.c production.c economy.c recruitment.c startup.c random.c play.c sites.c)
+add_library(warlords2_classic_core STATIC path_cache.c movement.c search.c army_orders.c army_movement.c turn.c side_upkeep.c production.c economy.c recruitment.c startup.c random.c play.c sites.c new_world.c)
 target_include_directories(warlords2_classic_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 if(UNIX)
     target_link_libraries(warlords2_classic_core PRIVATE m)
@@ -34,9 +34,13 @@ if(BUILD_TESTING)
     target_link_libraries(warlords2_classic_sites_test PRIVATE warlords2_classic_core)
     add_test(NAME warlords2_classic_sites COMMAND warlords2_classic_sites_test)
 
+    add_executable(warlords2_classic_world_test tests/new_world_test.c)
+    target_link_libraries(warlords2_classic_world_test PRIVATE warlords2_classic_core)
+    add_test(NAME warlords2_classic_world COMMAND warlords2_classic_world_test)
+
     if(NOT CMAKE_CROSSCOMPILING)
         # ctypes loads the same source for the optional comparison against DOS.
-        add_library(warlords2_classic_compare SHARED EXCLUDE_FROM_ALL path_cache.c movement.c search.c army_orders.c army_movement.c turn.c side_upkeep.c production.c economy.c recruitment.c startup.c random.c play.c sites.c)
+        add_library(warlords2_classic_compare SHARED EXCLUDE_FROM_ALL path_cache.c movement.c search.c army_orders.c army_movement.c turn.c side_upkeep.c production.c economy.c recruitment.c startup.c random.c play.c sites.c new_world.c)
         set_target_properties(warlords2_classic_compare PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
         if(UNIX)
             target_link_libraries(warlords2_classic_compare PRIVATE m)

@@ -212,8 +212,9 @@ def connect_turn(dos, lib, r, path, diplomacy=None):
     r.turn.displayed = -1
 
 
-def compare_opening(dos, lib, r, path, diplomacy):
-    connect_turn(dos, lib, r, path, diplomacy)
+def compare_opening(dos, lib, r, path, diplomacy, connected=False):
+    if not connected:
+        connect_turn(dos, lib, r, path, diplomacy)
     side = r.rules.current_side
     city = next(
         i

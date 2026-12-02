@@ -1,3 +1,4 @@
+#include "new_world.h"
 #include "turn.h"
 #include "search.h"
 #include <string.h>
@@ -83,6 +84,8 @@ void w2c_endTurn(W2cTurn *t)
     W2cSelection *s = t->world->selection;
     w2c_scoreDiplomacy(t);
     t->service(t, W2C_END_TURN_DISPLAY, 0);
+    if (t->world_map)
+        w2c_saveSideExploration(t);
     s->leader = 0;
     t->selected_hero = 0;
     memset(s->armies, 0, sizeof(s->armies));

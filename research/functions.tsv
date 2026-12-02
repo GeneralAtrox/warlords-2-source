@@ -833,7 +833,7 @@ warlords2-classic	1.02	59bf:0000	ai_phase_evaluate				435
 warlords2-classic	1.02	59bf:01b3	FUN_59bf_01b3				1682
 warlords2-classic	1.02	59bf:084d	ai_data_init				386
 warlords2-classic	1.02	59bf:09cf	ai_mark_flier_cities				182
-warlords2-classic	1.02	59bf:0a85	FUN_59bf_0a85				208
+warlords2-classic	1.02	59bf:0a85	FUN_59bf_0a85			w2c_cityApproachCost	208
 warlords2-classic	1.02	59bf:0b55	ai_clear_seen_flags				64
 warlords2-classic	1.02	59bf:0b95	ai_city_seen_check				135
 warlords2-classic	1.02	59bf:0c1c	ai_phase_update_hide				118
@@ -928,11 +928,11 @@ warlords2-classic	1.02	6087:1637	FUN_6087_1637				255
 warlords2-classic	1.02	6087:1736	FUN_6087_1736				165
 warlords2-classic	1.02	6087:17db	FUN_6087_17db				594
 warlords2-classic	1.02	6087:1a3d	FUN_6087_1a3d				247
-warlords2-classic	1.02	623c:0000	FUN_623c_0000				267
-warlords2-classic	1.02	623c:010b	FUN_623c_010b				653
-warlords2-classic	1.02	623c:0398	FUN_623c_0398				945
-warlords2-classic	1.02	623c:0749	FUN_623c_0749				734
-warlords2-classic	1.02	623c:0a27	FUN_623c_0a27				192
+warlords2-classic	1.02	623c:0000	FUN_623c_0000			w2c_resetScenarioCities	267
+warlords2-classic	1.02	623c:010b	FUN_623c_010b			w2c_allocateCityRegions	653
+warlords2-classic	1.02	623c:0398	FUN_623c_0398			w2c_buildCityNeighbours	945
+warlords2-classic	1.02	623c:0749	FUN_623c_0749			w2c_selectCityNeighbours	734
+warlords2-classic	1.02	623c:0a27	FUN_623c_0a27			w2c_nearestRegionCity	192
 warlords2-classic	1.02	623c:0ae7	FUN_623c_0ae7				407
 warlords2-classic	1.02	623c:0c7e	FUN_623c_0c7e				266
 warlords2-classic	1.02	623c:0d88	FUN_623c_0d88				33
@@ -955,7 +955,7 @@ warlords2-classic	1.02	623c:1851	FUN_623c_1851				52
 warlords2-classic	1.02	623c:1885	FUN_623c_1885				456
 warlords2-classic	1.02	623c:1a4d	FUN_623c_1a4d				156
 warlords2-classic	1.02	623c:1ae9	FUN_623c_1ae9				136
-warlords2-classic	1.02	63f5:0000	FUN_63f5_0000				52
+warlords2-classic	1.02	63f5:0000	FUN_63f5_0000			w2c_startAI	52
 warlords2-classic	1.02	63f5:0034	FUN_63f5_0034				5
 warlords2-classic	1.02	63fa:0000	city_capture_dialog				671
 warlords2-classic	1.02	63fa:029f	city_raze				191
@@ -1271,7 +1271,7 @@ warlords2-classic	1.02	796c:03d9	list_carried_items				802
 warlords2-classic	1.02	79de:0000	auto_str_fatal_error				79
 warlords2-classic	1.02	79de:004f	FUN_79de_004f				5
 warlords2-classic	1.02	79de:0054	auto_file_stand_pck				337
-warlords2-classic	1.02	79fa:0000	FUN_79fa_0000				717
+warlords2-classic	1.02	79fa:0000	FUN_79fa_0000			w2c_startNewWorld	717
 warlords2-classic	1.02	79fa:02cd	auto_file_area_dat				669
 warlords2-classic	1.02	79fa:056a	auto_str_join_data_not_found				608
 warlords2-classic	1.02	79fa:07ca	setup_capitals			w2c_setupCapitals	683
@@ -1299,7 +1299,7 @@ warlords2-classic	1.02	7b4c:0373	FUN_7b4c_0373				9
 warlords2-classic	1.02	7b4c:037c	FUN_7b4c_037c				42
 warlords2-classic	1.02	7b4c:03a6	FUN_7b4c_03a6				555
 warlords2-classic	1.02	7bab:0000	auto_ui_options_menu				404
-warlords2-classic	1.02	7bab:0194	auto_file_x_scn_2				399
+warlords2-classic	1.02	7bab:0194	auto_file_x_scn_2			w2c_prepareScenarioData	399
 warlords2-classic	1.02	7bab:0323	load_scenario_map				243
 warlords2-classic	1.02	7bab:0416	FUN_7bab_0416				542
 warlords2-classic	1.02	7bab:0634	FUN_7bab_0634				1050
@@ -1507,19 +1507,19 @@ warlords2-classic	1.02	8611:0860	FUN_8611_0860				94
 warlords2-classic	1.02	8611:08be	FUN_8611_08be				825
 warlords2-classic	1.02	8611:0bf7	FUN_8611_0bf7				216
 warlords2-classic	1.02	8611:0ccf	FUN_8611_0ccf				106
-warlords2-classic	1.02	8611:0d39	FUN_8611_0d39				142
+warlords2-classic	1.02	8611:0d39	FUN_8611_0d39			w2c_loadSideExploration	142
 warlords2-classic	1.02	8611:0dc7	FUN_8611_0dc7				146
 warlords2-classic	1.02	8611:0e59	FUN_8611_0e59				15
-warlords2-classic	1.02	8611:0e68	FUN_8611_0e68				263
-warlords2-classic	1.02	8611:0f6f	FUN_8611_0f6f				230
+warlords2-classic	1.02	8611:0e68	FUN_8611_0e68			w2c_saveSideExploration	263
+warlords2-classic	1.02	8611:0f6f	FUN_8611_0f6f			w2c_hiddenNeighbourMask	230
 warlords2-classic	1.02	8611:1055	FUN_8611_1055				230
-warlords2-classic	1.02	8611:113b	FUN_8611_113b				349
+warlords2-classic	1.02	8611:113b	FUN_8611_113b			w2c_initSeen	349
 warlords2-classic	1.02	8611:1298	FUN_8611_1298				304
 warlords2-classic	1.02	8611:13c8	FUN_8611_13c8				400
-warlords2-classic	1.02	8611:1558	FUN_8611_1558				130
+warlords2-classic	1.02	8611:1558	FUN_8611_1558			w2c_fillVisibilityGaps	130
 warlords2-classic	1.02	8611:15da	FUN_8611_15da				37
 warlords2-classic	1.02	8611:15ff	FUN_8611_15ff				330
-warlords2-classic	1.02	8611:175c	auto_ui_all_cities_seen				396
+warlords2-classic	1.02	8611:175c	auto_ui_all_cities_seen			w2c_revealWorldWhenCitiesSeen	396
 warlords2-classic	1.02	8611:18e8	FUN_8611_18e8				63
 warlords2-classic	1.02	8611:1927	FUN_8611_1927				10
 warlords2-classic	1.02	8611:1931	FUN_8611_1931				65
@@ -2428,7 +2428,7 @@ warlords2-classic	1.02a	597f:0000	FUN_597f_0000				435
 warlords2-classic	1.02a	597f:01b3	FUN_597f_01b3				1682
 warlords2-classic	1.02a	597f:084d	FUN_597f_084d				386
 warlords2-classic	1.02a	597f:09cf	FUN_597f_09cf				182
-warlords2-classic	1.02a	597f:0a85	FUN_597f_0a85				208
+warlords2-classic	1.02a	597f:0a85	FUN_597f_0a85			w2c_cityApproachCost	208
 warlords2-classic	1.02a	597f:0b55	FUN_597f_0b55				64
 warlords2-classic	1.02a	597f:0b95	FUN_597f_0b95				135
 warlords2-classic	1.02a	597f:0c1c	FUN_597f_0c1c				118
@@ -2527,11 +2527,11 @@ warlords2-classic	1.02a	604a:1637	FUN_604a_1637				255
 warlords2-classic	1.02a	604a:1736	FUN_604a_1736				165
 warlords2-classic	1.02a	604a:17db	FUN_604a_17db				594
 warlords2-classic	1.02a	604a:1a3d	FUN_604a_1a3d				247
-warlords2-classic	1.02a	61ff:0000	FUN_61ff_0000				267
-warlords2-classic	1.02a	61ff:010b	FUN_61ff_010b				653
-warlords2-classic	1.02a	61ff:0398	FUN_61ff_0398				945
-warlords2-classic	1.02a	61ff:0749	FUN_61ff_0749				734
-warlords2-classic	1.02a	61ff:0a27	FUN_61ff_0a27				192
+warlords2-classic	1.02a	61ff:0000	FUN_61ff_0000			w2c_resetScenarioCities	267
+warlords2-classic	1.02a	61ff:010b	FUN_61ff_010b			w2c_allocateCityRegions	653
+warlords2-classic	1.02a	61ff:0398	FUN_61ff_0398			w2c_buildCityNeighbours	945
+warlords2-classic	1.02a	61ff:0749	FUN_61ff_0749			w2c_selectCityNeighbours	734
+warlords2-classic	1.02a	61ff:0a27	FUN_61ff_0a27			w2c_nearestRegionCity	192
 warlords2-classic	1.02a	61ff:0ae7	FUN_61ff_0ae7				407
 warlords2-classic	1.02a	61ff:0c7e	FUN_61ff_0c7e				266
 warlords2-classic	1.02a	61ff:0d88	FUN_61ff_0d88				33
@@ -2554,7 +2554,7 @@ warlords2-classic	1.02a	61ff:1858	FUN_61ff_1858				52
 warlords2-classic	1.02a	61ff:188c	FUN_61ff_188c				456
 warlords2-classic	1.02a	61ff:1a54	FUN_61ff_1a54				156
 warlords2-classic	1.02a	61ff:1af0	FUN_61ff_1af0				136
-warlords2-classic	1.02a	63b8:0000	FUN_63b8_0000				52
+warlords2-classic	1.02a	63b8:0000	FUN_63b8_0000			w2c_startAI	52
 warlords2-classic	1.02a	63b8:0034	FUN_63b8_0034				5
 warlords2-classic	1.02a	63bd:0000	FUN_63bd_0000				671
 warlords2-classic	1.02a	63bd:029f	city_raze	city_raze	upstream label		191
@@ -2869,7 +2869,7 @@ warlords2-classic	1.02a	795a:03d9	FUN_795a_03d9				802
 warlords2-classic	1.02a	79cc:0000	FUN_79cc_0000				79
 warlords2-classic	1.02a	79cc:004f	FUN_79cc_004f				5
 warlords2-classic	1.02a	79cc:0054	FUN_79cc_0054				361
-warlords2-classic	1.02a	79e9:0000	FUN_79e9_0000				812
+warlords2-classic	1.02a	79e9:0000	FUN_79e9_0000			w2c_startNewWorld	812
 warlords2-classic	1.02a	79e9:032c	FUN_79e9_032c				669
 warlords2-classic	1.02a	79e9:05c9	FUN_79e9_05c9				608
 warlords2-classic	1.02a	79e9:0829	FUN_79e9_0829			w2c_setupCapitals	683
@@ -2897,7 +2897,7 @@ warlords2-classic	1.02a	7b41:0373	FUN_7b41_0373				9
 warlords2-classic	1.02a	7b41:037c	FUN_7b41_037c				42
 warlords2-classic	1.02a	7b41:03a6	FUN_7b41_03a6				555
 warlords2-classic	1.02a	7ba0:0000	FUN_7ba0_0000				409
-warlords2-classic	1.02a	7ba0:0199	FUN_7ba0_0199				399
+warlords2-classic	1.02a	7ba0:0199	FUN_7ba0_0199			w2c_prepareScenarioData	399
 warlords2-classic	1.02a	7ba0:0328	FUN_7ba0_0328				243
 warlords2-classic	1.02a	7ba0:041b	FUN_7ba0_041b				542
 warlords2-classic	1.02a	7ba0:0639	FUN_7ba0_0639				1050
@@ -3107,19 +3107,19 @@ warlords2-classic	1.02a	860e:0860	FUN_860e_0860				94
 warlords2-classic	1.02a	860e:08be	FUN_860e_08be				825
 warlords2-classic	1.02a	860e:0bf7	FUN_860e_0bf7				216
 warlords2-classic	1.02a	860e:0ccf	FUN_860e_0ccf				106
-warlords2-classic	1.02a	860e:0d39	FUN_860e_0d39				142
+warlords2-classic	1.02a	860e:0d39	FUN_860e_0d39			w2c_loadSideExploration	142
 warlords2-classic	1.02a	860e:0dc7	FUN_860e_0dc7				146
 warlords2-classic	1.02a	860e:0e59	FUN_860e_0e59				15
-warlords2-classic	1.02a	860e:0e68	FUN_860e_0e68				263
-warlords2-classic	1.02a	860e:0f6f	FUN_860e_0f6f				230
+warlords2-classic	1.02a	860e:0e68	FUN_860e_0e68			w2c_saveSideExploration	263
+warlords2-classic	1.02a	860e:0f6f	FUN_860e_0f6f			w2c_hiddenNeighbourMask	230
 warlords2-classic	1.02a	860e:1055	FUN_860e_1055				230
-warlords2-classic	1.02a	860e:113b	FUN_860e_113b				349
+warlords2-classic	1.02a	860e:113b	FUN_860e_113b			w2c_initSeen	349
 warlords2-classic	1.02a	860e:1298	FUN_860e_1298				304
 warlords2-classic	1.02a	860e:13c8	FUN_860e_13c8				400
-warlords2-classic	1.02a	860e:1558	FUN_860e_1558				130
+warlords2-classic	1.02a	860e:1558	FUN_860e_1558			w2c_fillVisibilityGaps	130
 warlords2-classic	1.02a	860e:15da	FUN_860e_15da				37
 warlords2-classic	1.02a	860e:15ff	FUN_860e_15ff				330
-warlords2-classic	1.02a	860e:175c	FUN_860e_175c				396
+warlords2-classic	1.02a	860e:175c	FUN_860e_175c			w2c_revealWorldWhenCitiesSeen	396
 warlords2-classic	1.02a	860e:18e8	FUN_860e_18e8				63
 warlords2-classic	1.02a	860e:1927	FUN_860e_1927				10
 warlords2-classic	1.02a	860e:1931	FUN_860e_1931				65
@@ -4052,7 +4052,7 @@ warlords2-classic	1.11	5b61:0000	FUN_5b61_0000				435
 warlords2-classic	1.11	5b61:01b3	FUN_5b61_01b3				1682
 warlords2-classic	1.11	5b61:084d	FUN_5b61_084d				386
 warlords2-classic	1.11	5b61:09cf	FUN_5b61_09cf				182
-warlords2-classic	1.11	5b61:0a85	FUN_5b61_0a85				208
+warlords2-classic	1.11	5b61:0a85	FUN_5b61_0a85			w2c_cityApproachCost	208
 warlords2-classic	1.11	5b61:0b55	FUN_5b61_0b55				64
 warlords2-classic	1.11	5b61:0b95	FUN_5b61_0b95				135
 warlords2-classic	1.11	5b61:0c1c	FUN_5b61_0c1c				118
@@ -4152,11 +4152,11 @@ warlords2-classic	1.11	628c:18c7	FUN_628c_18c7				275
 warlords2-classic	1.11	628c:19da	FUN_628c_19da				240
 warlords2-classic	1.11	628c:1aca	FUN_628c_1aca				594
 warlords2-classic	1.11	628c:1d2c	FUN_628c_1d2c				247
-warlords2-classic	1.11	6470:0000	FUN_6470_0000				267
-warlords2-classic	1.11	6470:010b	FUN_6470_010b				653
-warlords2-classic	1.11	6470:0398	FUN_6470_0398				945
-warlords2-classic	1.11	6470:0749	FUN_6470_0749				734
-warlords2-classic	1.11	6470:0a27	FUN_6470_0a27				192
+warlords2-classic	1.11	6470:0000	FUN_6470_0000			w2c_resetScenarioCities	267
+warlords2-classic	1.11	6470:010b	FUN_6470_010b			w2c_allocateCityRegions	653
+warlords2-classic	1.11	6470:0398	FUN_6470_0398			w2c_buildCityNeighbours	945
+warlords2-classic	1.11	6470:0749	FUN_6470_0749			w2c_selectCityNeighbours	734
+warlords2-classic	1.11	6470:0a27	FUN_6470_0a27			w2c_nearestRegionCity	192
 warlords2-classic	1.11	6470:0ae7	FUN_6470_0ae7				407
 warlords2-classic	1.11	6470:0c7e	FUN_6470_0c7e				266
 warlords2-classic	1.11	6470:0d88	FUN_6470_0d88				33
@@ -4179,7 +4179,7 @@ warlords2-classic	1.11	6470:1858	FUN_6470_1858				47
 warlords2-classic	1.11	6470:1887	FUN_6470_1887				456
 warlords2-classic	1.11	6470:1a4f	FUN_6470_1a4f				156
 warlords2-classic	1.11	6470:1aeb	FUN_6470_1aeb				136
-warlords2-classic	1.11	6629:0000	FUN_6629_0000				52
+warlords2-classic	1.11	6629:0000	FUN_6629_0000			w2c_startAI	52
 warlords2-classic	1.11	6629:0034	FUN_6629_0034				5
 warlords2-classic	1.11	662e:0000	FUN_662e_0000				687
 warlords2-classic	1.11	662e:02af	FUN_662e_02af				191
@@ -4504,7 +4504,7 @@ warlords2-classic	1.11	7c76:03d9	FUN_7c76_03d9				1363
 warlords2-classic	1.11	7d0c:0000	FUN_7d0c_0000				79
 warlords2-classic	1.11	7d0c:004f	FUN_7d0c_004f				5
 warlords2-classic	1.11	7d0c:0054	FUN_7d0c_0054				361
-warlords2-classic	1.11	7d29:0000	FUN_7d29_0000				817
+warlords2-classic	1.11	7d29:0000	FUN_7d29_0000			w2c_startNewWorld	817
 warlords2-classic	1.11	7d29:0331	FUN_7d29_0331				669
 warlords2-classic	1.11	7d29:05ce	FUN_7d29_05ce				608
 warlords2-classic	1.11	7d29:082e	FUN_7d29_082e			w2c_setupCapitals	683
@@ -4532,7 +4532,7 @@ warlords2-classic	1.11	7e81:0373	FUN_7e81_0373				9
 warlords2-classic	1.11	7e81:037c	FUN_7e81_037c				42
 warlords2-classic	1.11	7e81:03a6	FUN_7e81_03a6				555
 warlords2-classic	1.11	7ee0:0000	FUN_7ee0_0000				409
-warlords2-classic	1.11	7ee0:0199	FUN_7ee0_0199				494
+warlords2-classic	1.11	7ee0:0199	FUN_7ee0_0199			w2c_prepareScenarioData	494
 warlords2-classic	1.11	7ee0:0387	FUN_7ee0_0387				243
 warlords2-classic	1.11	7ee0:047a	FUN_7ee0_047a				542
 warlords2-classic	1.11	7ee0:0698	FUN_7ee0_0698				1050
@@ -4744,19 +4744,19 @@ warlords2-classic	1.11	89bc:0872	FUN_89bc_0872				94
 warlords2-classic	1.11	89bc:08d0	FUN_89bc_08d0				831
 warlords2-classic	1.11	89bc:0c0f	FUN_89bc_0c0f				216
 warlords2-classic	1.11	89bc:0ce7	FUN_89bc_0ce7				106
-warlords2-classic	1.11	89bc:0d51	FUN_89bc_0d51				142
+warlords2-classic	1.11	89bc:0d51	FUN_89bc_0d51			w2c_loadSideExploration	142
 warlords2-classic	1.11	89bc:0ddf	FUN_89bc_0ddf				146
 warlords2-classic	1.11	89bc:0e71	FUN_89bc_0e71				15
-warlords2-classic	1.11	89bc:0e80	FUN_89bc_0e80				263
-warlords2-classic	1.11	89bc:0f87	FUN_89bc_0f87				230
+warlords2-classic	1.11	89bc:0e80	FUN_89bc_0e80			w2c_saveSideExploration	263
+warlords2-classic	1.11	89bc:0f87	FUN_89bc_0f87			w2c_hiddenNeighbourMask	230
 warlords2-classic	1.11	89bc:106d	FUN_89bc_106d				230
-warlords2-classic	1.11	89bc:1153	FUN_89bc_1153				349
+warlords2-classic	1.11	89bc:1153	FUN_89bc_1153			w2c_initSeen	349
 warlords2-classic	1.11	89bc:12b0	FUN_89bc_12b0				304
 warlords2-classic	1.11	89bc:13e0	FUN_89bc_13e0				400
-warlords2-classic	1.11	89bc:1570	FUN_89bc_1570				130
+warlords2-classic	1.11	89bc:1570	FUN_89bc_1570			w2c_fillVisibilityGaps	130
 warlords2-classic	1.11	89bc:15f2	FUN_89bc_15f2				37
 warlords2-classic	1.11	89bc:1617	FUN_89bc_1617				330
-warlords2-classic	1.11	89bc:1774	FUN_89bc_1774				396
+warlords2-classic	1.11	89bc:1774	FUN_89bc_1774			w2c_revealWorldWhenCitiesSeen	396
 warlords2-classic	1.11	89bc:1900	FUN_89bc_1900				63
 warlords2-classic	1.11	89bc:193f	FUN_89bc_193f				10
 warlords2-classic	1.11	89bc:1949	FUN_89bc_1949				65

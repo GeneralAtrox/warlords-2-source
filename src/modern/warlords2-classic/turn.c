@@ -1,3 +1,4 @@
+#include "new_world.h"
 #include "turn.h"
 #include "search.h"
 #include "production.h"
@@ -119,13 +120,25 @@ void w2c_turnLoop(W2cTurn *turn)
         w2c_flagPendingDiplomacy(turn);
         w2c_disembarkCityArmies(turn);
         w2c_repositionCapitol(turn, rules->current_side);
+        if (turn->world_map)
+            w2c_revealWorldWhenCitiesSeen(turn);
         turn->service(turn, W2C_CHECK_CITIES_SEEN, 0);
         update_active_side(turn);
         if (world->player_level != 1) {
+            if (turn->world_map && turn->world_map->expose_on_human_turn) {
+                turn->world_map->expose_on_human_turn = 0;
+                for (int i = 0; i < 8; ++i)
+                    if (turn->active[i])
+                        turn->world_map->exposed[i] = 1;
+            }
             turn->service(turn, W2C_HUMAN_DIPLOMACY_AND_VISIBILITY, rules->current_side);
+            if (turn->world_map)
+                w2c_loadSideExploration(turn);
             w2c_countCitiesOwned(turn);
             w2c_recalcIncome(turn);
             w2c_computeUpkeep(turn);
+            if (turn->world_map && rules->hidden_map)
+                w2c_fillVisibilityGaps(turn->world_map->overlay);
             turn->service(turn, W2C_HUMAN_ARMY_PREPARATION, rules->current_side);
             w2c_clearSingleArmyGroups(turn);
             w2c_resetMovement(turn);

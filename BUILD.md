@@ -21,13 +21,14 @@ To continue an existing game, pass its save file in place of the scenario path a
 
 ## Open a Deluxe save
 
-Pass a local Deluxe DOS save to the Deluxe executable. Use `cities` to find an owned city, `city ID` to inspect it, `build SLOT` to order a unit and `phase` to advance city production.
+Pass a local Deluxe DOS save to the Deluxe executable. To move armies and play consecutive human turns, also pass the army set named by that scenario. For example, the Round A tournament scenario uses the installed `TOURNAM` set.
 
 ```powershell
-& build/native/src/modern/warlords2-deluxe/Release/w2dplay.exe 'C:/Games/Warlords II Deluxe/SAVE/GAME.SAV'
+$game = 'C:/Games/Warlords II Deluxe'
+& build/native/src/modern/warlords2-deluxe/Release/w2dplay.exe "$game/SAVE/A19T21S1.SAV" "$game/ARMY/TOURNAM/TOURNAM.DAT"
 ```
 
-The input save stays on disk and the session keeps its changes in memory. [Deluxe commands and supported gameplay](src/modern/warlords2-deluxe/README.md)
+Use `armies` to list your armies, `army ID` to select one and `move X Y` to give it a destination. Use `end` and then `begin` to hand off to the next human player in a supported position. With just the save path, you can still use `cities`, `city ID`, `build SLOT` and `phase` to manage city production. The session keeps its changes in memory. [Deluxe commands and supported gameplay](src/modern/warlords2-deluxe/README.md)
 
 ## 16-bit DOS
 

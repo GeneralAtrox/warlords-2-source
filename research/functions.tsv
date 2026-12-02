@@ -5294,7 +5294,7 @@ warlords2-deluxe	2.2	1dd4:0079	FUN_1dd4_0079				135
 warlords2-deluxe	2.2	1dd4:0100	FUN_1dd4_0100				92
 warlords2-deluxe	2.2	1dd4:015c	FUN_1dd4_015c				148
 warlords2-deluxe	2.2	1dd4:01f0	FUN_1dd4_01f0				207
-warlords2-deluxe	2.2	1dd4:02bf	FUN_1dd4_02bf				179
+warlords2-deluxe	2.2	1dd4:02bf	FUN_1dd4_02bf			w2d_scenarioDice	179
 warlords2-deluxe	2.2	1dd4:0372	FUN_1dd4_0372				18
 warlords2-deluxe	2.2	1dd4:0384	FUN_1dd4_0384				65
 warlords2-deluxe	2.2	1e10:0005	_xOpenDialog	_xOpenDialog	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		48
@@ -6539,7 +6539,7 @@ warlords2-deluxe	2.2	8e84:040e	FUN_8e84_040e				67
 warlords2-deluxe	2.2	8e84:0451	FUN_8e84_0451				13
 warlords2-deluxe	2.2	8e84:045e	FUN_8e84_045e				21
 warlords2-deluxe	2.2	8e84:04aa	FUN_8e84_04aa				5
-warlords2-deluxe	2.2	8ed0:0000	FUN_8ed0_0000				1429
+warlords2-deluxe	2.2	8ed0:0000	FUN_8ed0_0000			w2d_setupScenarioSites	1429
 warlords2-deluxe	2.2	8ed0:0595	FUN_8ed0_0595				781
 warlords2-deluxe	2.2	8ed0:08a2	FUN_8ed0_08a2				176
 warlords2-deluxe	2.2	8ed0:0952	FUN_8ed0_0952				71
@@ -6575,7 +6575,7 @@ warlords2-deluxe	2.2	904b:055a	FUN_904b_055a				13
 warlords2-deluxe	2.2	904b:0567	FUN_904b_0567				21
 warlords2-deluxe	2.2	904b:05b3	FUN_904b_05b3				5
 warlords2-deluxe	2.2	90a8:0000	FUN_90a8_0000				965
-warlords2-deluxe	2.2	90a8:03c5	FUN_90a8_03c5				682
+warlords2-deluxe	2.2	90a8:03c5	FUN_90a8_03c5			w2d_setupScenarioCities	682
 warlords2-deluxe	2.2	90a8:066f	FUN_90a8_066f				1151
 warlords2-deluxe	2.2	9158:0000	FUN_9158_0000				294
 warlords2-deluxe	2.2	9158:0126	FUN_9158_0126				72
@@ -7728,7 +7728,7 @@ warlords2-deluxe	2.2.3	1def:0074	FUN_1def_0074				135
 warlords2-deluxe	2.2.3	1def:00fb	FUN_1def_00fb				92
 warlords2-deluxe	2.2.3	1def:0157	FUN_1def_0157				148
 warlords2-deluxe	2.2.3	1def:01eb	FUN_1def_01eb				207
-warlords2-deluxe	2.2.3	1def:02ba	FUN_1def_02ba				179
+warlords2-deluxe	2.2.3	1def:02ba	FUN_1def_02ba			w2d_scenarioDice	179
 warlords2-deluxe	2.2.3	1def:036d	FUN_1def_036d				18
 warlords2-deluxe	2.2.3	1def:037f	FUN_1def_037f				65
 warlords2-deluxe	2.2.3	1e2b:0000	_xOpenDialog	_xOpenDialog	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		48
@@ -8983,7 +8983,7 @@ warlords2-deluxe	2.2.3	8ecc:040e	FUN_8ecc_040e				67
 warlords2-deluxe	2.2.3	8ecc:0451	FUN_8ecc_0451				13
 warlords2-deluxe	2.2.3	8ecc:045e	FUN_8ecc_045e				21
 warlords2-deluxe	2.2.3	8ecc:04aa	FUN_8ecc_04aa				5
-warlords2-deluxe	2.2.3	8f18:0000	FUN_8f18_0000				1429
+warlords2-deluxe	2.2.3	8f18:0000	FUN_8f18_0000			w2d_setupScenarioSites	1429
 warlords2-deluxe	2.2.3	8f18:0595	FUN_8f18_0595				781
 warlords2-deluxe	2.2.3	8f18:08a2	FUN_8f18_08a2				176
 warlords2-deluxe	2.2.3	8f18:0952	FUN_8f18_0952				71
@@ -9019,7 +9019,7 @@ warlords2-deluxe	2.2.3	9093:055a	FUN_9093_055a				13
 warlords2-deluxe	2.2.3	9093:0567	FUN_9093_0567				21
 warlords2-deluxe	2.2.3	9093:05b3	FUN_9093_05b3				5
 warlords2-deluxe	2.2.3	90f0:0000	FUN_90f0_0000				965
-warlords2-deluxe	2.2.3	90f0:03c5	FUN_90f0_03c5				682
+warlords2-deluxe	2.2.3	90f0:03c5	FUN_90f0_03c5			w2d_setupScenarioCities	682
 warlords2-deluxe	2.2.3	90f0:066f	FUN_90f0_066f				1151
 warlords2-deluxe	2.2.3	91a0:0000	FUN_91a0_0000				294
 warlords2-deluxe	2.2.3	91a0:0126	FUN_91a0_0126				72
@@ -10184,7 +10184,7 @@ warlords2-deluxe	2.2.4	1def:0074	FUN_1def_0074				135
 warlords2-deluxe	2.2.4	1def:00fb	FUN_1def_00fb				92
 warlords2-deluxe	2.2.4	1def:0157	FUN_1def_0157				148
 warlords2-deluxe	2.2.4	1def:01eb	FUN_1def_01eb				207
-warlords2-deluxe	2.2.4	1def:02ba	FUN_1def_02ba				179
+warlords2-deluxe	2.2.4	1def:02ba	FUN_1def_02ba			w2d_scenarioDice	179
 warlords2-deluxe	2.2.4	1def:036d	FUN_1def_036d				18
 warlords2-deluxe	2.2.4	1def:037f	FUN_1def_037f				65
 warlords2-deluxe	2.2.4	1e2b:0000	_xOpenDialog	_xOpenDialog	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		48
@@ -11448,7 +11448,7 @@ warlords2-deluxe	2.2.4	8ece:040e	FUN_8ece_040e				67
 warlords2-deluxe	2.2.4	8ece:0451	FUN_8ece_0451				13
 warlords2-deluxe	2.2.4	8ece:045e	FUN_8ece_045e				48
 warlords2-deluxe	2.2.4	8ece:04aa	FUN_8ece_04aa				5
-warlords2-deluxe	2.2.4	8f1a:0000	FUN_8f1a_0000				1429
+warlords2-deluxe	2.2.4	8f1a:0000	FUN_8f1a_0000			w2d_setupScenarioSites	1429
 warlords2-deluxe	2.2.4	8f1a:0595	FUN_8f1a_0595				781
 warlords2-deluxe	2.2.4	8f1a:08a2	FUN_8f1a_08a2				176
 warlords2-deluxe	2.2.4	8f1a:0952	FUN_8f1a_0952				71
@@ -11490,7 +11490,7 @@ warlords2-deluxe	2.2.4	9095:055a	FUN_9095_055a				13
 warlords2-deluxe	2.2.4	9095:0567	FUN_9095_0567				32
 warlords2-deluxe	2.2.4	9095:05b3	FUN_9095_05b3				5
 warlords2-deluxe	2.2.4	90f2:0000	FUN_90f2_0000				965
-warlords2-deluxe	2.2.4	90f2:03c5	FUN_90f2_03c5				682
+warlords2-deluxe	2.2.4	90f2:03c5	FUN_90f2_03c5			w2d_setupScenarioCities	682
 warlords2-deluxe	2.2.4	90f2:066f	FUN_90f2_066f				1151
 warlords2-deluxe	2.2.4	91a2:0000	FUN_91a2_0000				294
 warlords2-deluxe	2.2.4	91a2:0126	FUN_91a2_0126				72
@@ -12668,7 +12668,7 @@ warlords2-deluxe	2.2.4-fast-pc	1def:0074	FUN_1def_0074				135
 warlords2-deluxe	2.2.4-fast-pc	1def:00fb	FUN_1def_00fb				92
 warlords2-deluxe	2.2.4-fast-pc	1def:0157	FUN_1def_0157				148
 warlords2-deluxe	2.2.4-fast-pc	1def:01eb	FUN_1def_01eb				207
-warlords2-deluxe	2.2.4-fast-pc	1def:02ba	FUN_1def_02ba				179
+warlords2-deluxe	2.2.4-fast-pc	1def:02ba	FUN_1def_02ba			w2d_scenarioDice	179
 warlords2-deluxe	2.2.4-fast-pc	1def:036d	FUN_1def_036d				18
 warlords2-deluxe	2.2.4-fast-pc	1def:037f	FUN_1def_037f				65
 warlords2-deluxe	2.2.4-fast-pc	1e2b:0000	_xOpenDialog	_xOpenDialog	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		48
@@ -13921,7 +13921,7 @@ warlords2-deluxe	2.2.4-fast-pc	8ece:040e	FUN_8ece_040e				67
 warlords2-deluxe	2.2.4-fast-pc	8ece:0451	FUN_8ece_0451				13
 warlords2-deluxe	2.2.4-fast-pc	8ece:045e	FUN_8ece_045e				21
 warlords2-deluxe	2.2.4-fast-pc	8ece:04aa	FUN_8ece_04aa				5
-warlords2-deluxe	2.2.4-fast-pc	8f1a:0000	FUN_8f1a_0000				1429
+warlords2-deluxe	2.2.4-fast-pc	8f1a:0000	FUN_8f1a_0000			w2d_setupScenarioSites	1429
 warlords2-deluxe	2.2.4-fast-pc	8f1a:0595	FUN_8f1a_0595				781
 warlords2-deluxe	2.2.4-fast-pc	8f1a:08a2	FUN_8f1a_08a2				176
 warlords2-deluxe	2.2.4-fast-pc	8f1a:0952	FUN_8f1a_0952				71
@@ -13957,7 +13957,7 @@ warlords2-deluxe	2.2.4-fast-pc	9095:055a	FUN_9095_055a				13
 warlords2-deluxe	2.2.4-fast-pc	9095:0567	FUN_9095_0567				21
 warlords2-deluxe	2.2.4-fast-pc	9095:05b3	FUN_9095_05b3				5
 warlords2-deluxe	2.2.4-fast-pc	90f2:0000	FUN_90f2_0000				965
-warlords2-deluxe	2.2.4-fast-pc	90f2:03c5	FUN_90f2_03c5				682
+warlords2-deluxe	2.2.4-fast-pc	90f2:03c5	FUN_90f2_03c5			w2d_setupScenarioCities	682
 warlords2-deluxe	2.2.4-fast-pc	90f2:066f	FUN_90f2_066f				1151
 warlords2-deluxe	2.2.4-fast-pc	91a2:0000	FUN_91a2_0000				294
 warlords2-deluxe	2.2.4-fast-pc	91a2:0126	FUN_91a2_0126				72
@@ -15096,7 +15096,7 @@ warlords2-deluxe	2.2.5-demo	1c8c:0071	FUN_1c8c_0071				135
 warlords2-deluxe	2.2.5-demo	1c8c:00f8	FUN_1c8c_00f8				92
 warlords2-deluxe	2.2.5-demo	1c8c:0154	FUN_1c8c_0154				148
 warlords2-deluxe	2.2.5-demo	1c8c:01e8	FUN_1c8c_01e8				207
-warlords2-deluxe	2.2.5-demo	1c8c:02b7	FUN_1c8c_02b7				179
+warlords2-deluxe	2.2.5-demo	1c8c:02b7	FUN_1c8c_02b7			w2d_scenarioDice	179
 warlords2-deluxe	2.2.5-demo	1c8c:036a	FUN_1c8c_036a				18
 warlords2-deluxe	2.2.5-demo	1c8c:037c	FUN_1c8c_037c				65
 warlords2-deluxe	2.2.5-demo	1cc7:000d	_xOpenDialog	_xOpenDialog	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		48
@@ -16357,7 +16357,7 @@ warlords2-deluxe	2.2.5-demo	8dc8:040e	FUN_8dc8_040e				67
 warlords2-deluxe	2.2.5-demo	8dc8:0451	FUN_8dc8_0451				13
 warlords2-deluxe	2.2.5-demo	8dc8:045e	FUN_8dc8_045e				21
 warlords2-deluxe	2.2.5-demo	8dc8:04aa	FUN_8dc8_04aa				5
-warlords2-deluxe	2.2.5-demo	8e14:0000	FUN_8e14_0000				1429
+warlords2-deluxe	2.2.5-demo	8e14:0000	FUN_8e14_0000			w2d_setupScenarioSites	1429
 warlords2-deluxe	2.2.5-demo	8e14:0595	FUN_8e14_0595				781
 warlords2-deluxe	2.2.5-demo	8e14:08a2	FUN_8e14_08a2				176
 warlords2-deluxe	2.2.5-demo	8e14:0952	FUN_8e14_0952				71
@@ -16394,7 +16394,7 @@ warlords2-deluxe	2.2.5-demo	8f8f:0567	FUN_8f8f_0567				19
 warlords2-deluxe	2.2.5-demo	8f8f:0590	FUN_8f8f_0590				35
 warlords2-deluxe	2.2.5-demo	8f8f:05b3	FUN_8f8f_05b3				5
 warlords2-deluxe	2.2.5-demo	8fec:0000	FUN_8fec_0000				965
-warlords2-deluxe	2.2.5-demo	8fec:03c5	FUN_8fec_03c5				681
+warlords2-deluxe	2.2.5-demo	8fec:03c5	FUN_8fec_03c5			w2d_setupScenarioCities	681
 warlords2-deluxe	2.2.5-demo	8fec:066f	FUN_8fec_066f				1151
 warlords2-deluxe	2.2.5-demo	909c:0000	FUN_909c_0000				294
 warlords2-deluxe	2.2.5-demo	909c:0126	FUN_909c_0126				72
@@ -17529,7 +17529,7 @@ warlords2-deluxe	2.2.6	1c92:0072	FUN_1c92_0072				135
 warlords2-deluxe	2.2.6	1c92:00f9	FUN_1c92_00f9				92
 warlords2-deluxe	2.2.6	1c92:0155	FUN_1c92_0155				148
 warlords2-deluxe	2.2.6	1c92:01e9	FUN_1c92_01e9				207
-warlords2-deluxe	2.2.6	1c92:02b8	FUN_1c92_02b8				179
+warlords2-deluxe	2.2.6	1c92:02b8	FUN_1c92_02b8			w2d_scenarioDice	179
 warlords2-deluxe	2.2.6	1c92:036b	FUN_1c92_036b				18
 warlords2-deluxe	2.2.6	1c92:037d	FUN_1c92_037d				65
 warlords2-deluxe	2.2.6	1ccd:000e	_xOpenDialog	_xOpenDialog	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		48
@@ -18795,7 +18795,7 @@ warlords2-deluxe	2.2.6	8ef9:040e	FUN_8ef9_040e				67
 warlords2-deluxe	2.2.6	8ef9:0451	FUN_8ef9_0451				13
 warlords2-deluxe	2.2.6	8ef9:045e	FUN_8ef9_045e				21
 warlords2-deluxe	2.2.6	8ef9:04aa	FUN_8ef9_04aa				5
-warlords2-deluxe	2.2.6	8f45:0000	FUN_8f45_0000				1429
+warlords2-deluxe	2.2.6	8f45:0000	FUN_8f45_0000			w2d_setupScenarioSites	1429
 warlords2-deluxe	2.2.6	8f45:0595	FUN_8f45_0595				781
 warlords2-deluxe	2.2.6	8f45:08a2	FUN_8f45_08a2				176
 warlords2-deluxe	2.2.6	8f45:0952	FUN_8f45_0952				71
@@ -18831,7 +18831,7 @@ warlords2-deluxe	2.2.6	90c0:055a	FUN_90c0_055a				13
 warlords2-deluxe	2.2.6	90c0:0567	FUN_90c0_0567				21
 warlords2-deluxe	2.2.6	90c0:05b3	FUN_90c0_05b3				5
 warlords2-deluxe	2.2.6	911d:0000	FUN_911d_0000				965
-warlords2-deluxe	2.2.6	911d:03c5	FUN_911d_03c5				682
+warlords2-deluxe	2.2.6	911d:03c5	FUN_911d_03c5			w2d_setupScenarioCities	682
 warlords2-deluxe	2.2.6	911d:066f	FUN_911d_066f				1151
 warlords2-deluxe	2.2.6	91cd:0000	FUN_91cd_0000				294
 warlords2-deluxe	2.2.6	91cd:0126	FUN_91cd_0126				72

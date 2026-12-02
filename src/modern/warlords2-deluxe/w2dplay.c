@@ -1,6 +1,7 @@
 #include "saved_city.h"
 #include "saved_player.h"
 #include "scenario.h"
+#include "scenario_world.h"
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -46,6 +47,42 @@ static void list_armies(const W2DSavedCitySession *s)
     }
 }
 
+static int start_world(const char *install, W2DScenario *s)
+{
+    uint8_t *pool = NULL;
+    size_t length = 0;
+    FILE *f = w2d_openScenarioItemPool(install,s);
+    if (f) {
+        pool = (uint8_t *)malloc(1304);
+        if (pool) length = fread(pool,1,1304,f);
+        fclose(f);
+        if (!pool) return 0;
+    }
+    W2DArmy *armies = (W2DArmy *)calloc(1000,sizeof(W2DArmy));
+    uint32_t seed = 0;
+    int ok = armies && w2d_beginScenarioWorld(s,pool,length,&seed,armies);
+    if (ok) {
+        int rich = 0, treasures = 0;
+        for (int i = 0; i < w2d_savedWord(s->state + 0x80f); ++i)
+            rich += w2d_savedWord(s->state + 0x82c + 31*i) != 0;
+        for (int i = 8; i < 22; ++i)
+            treasures += s->state[0xcff + 29*i] == 2;
+        printf("World turn %d: %d rich sites, %d placed items.\n",w2d_savedWord(s->state + 0x135),rich,treasures);
+        for (int i = 0; i < w2d_savedWord(s->state + 0x157b); ++i) {
+            uint8_t *c = s->state + 0x157d + 65*i;
+            if (c[21] > 7) continue;
+            printf("Side %d  %.16s  defence %d",c[21],(char *)c+4,c[20]);
+            for (int j = 0; j < 4 && (int8_t)c[22+j] >= 0; ++j)
+                printf("  unit %d (%d turns)",c[22+j],c[26+j]);
+            putchar('\n');
+        }
+        puts("Capital and production setup reached. Garrison placement is pending.");
+    } else puts("The scenario requires a site or item setup outside the supported range.");
+    free(armies);
+    free(pool);
+    return ok;
+}
+
 static int new_scenario(const char *install, const char *folder)
 {
     static const uint8_t defaults[11] = {0,0,0,0,1,0,15,0,0,1,0};
@@ -83,7 +120,10 @@ static int new_scenario(const char *install, const char *folder)
            w2d_savedWord(s.state + 0x157b), w2d_savedWord(s.state + 0x80f), s.army_set);
     if (w2d_savedWord(s.state + 0x12e)) {
         int accepted = w2d_acceptScenarioSides(&s, defaults);
-        if (accepted) puts("Tutorial setup accepted automatically. World initialization is pending.");
+        if (accepted) {
+            puts("Tutorial setup accepted automatically.");
+            accepted = start_world(install,&s);
+        }
         w2d_freeScenario(&s);
         return accepted ? 0 : 1;
     }
@@ -107,8 +147,10 @@ static int new_scenario(const char *install, const char *folder)
                 puts("Choose at least one active side.");
                 continue;
             }
-            puts("Scenario and player setup accepted. World initialization is pending.");
-            break;
+            puts("Scenario and player setup accepted.");
+            int ok = start_world(install,&s);
+            w2d_freeScenario(&s);
+            return ok ? 0 : 1;
         }
         if (fields == 2 && side >= 0 && side < 8 && w2d_savedWord(s.state + 0x137 + 2 * side) &&
             (!strcmp(cmd, "human") || !strcmp(cmd, "off"))) {

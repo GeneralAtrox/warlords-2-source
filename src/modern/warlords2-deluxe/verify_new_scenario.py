@@ -16,7 +16,7 @@ from verify_originals import HERE, read_rows
 class Scenario(ct.Structure):
     _fields_ = [('state', BYTES), ('tiles', BYTES), ('roads', BYTES), ('units', U8 * 1798),
                 ('title', ct.c_char * 21), ('prefix', ct.c_char * 9),
-                ('terrain', ct.c_char * 9), ('army_set', ct.c_char * 9)]
+                ('terrain', ct.c_char * 9), ('army_set', ct.c_char * 9), ('item_prefix', ct.c_char * 9)]
 
 
 class ScenarioDos(Gameplay):

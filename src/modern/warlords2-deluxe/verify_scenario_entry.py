@@ -38,7 +38,9 @@ def main():
                                 capture_output=True, check=True).stdout.decode('cp437')
     expected = (f'{index}  Erythea Campaign', '80 cities  |  40 sites  |  army set ERYTHEA',
                 'human    home (86,8), 200 gold', 'off      home (86,8), 200 gold',
-                'human    home (86,8), 200 gold', 'Scenario and player setup accepted.')
+                'human    home (86,8), 200 gold', 'Scenario and player setup accepted.',
+                'World turn 1: 12 rich sites, 8 placed items.',
+                'Side 0  Mirea  defence 2  unit 1 (1 turns)  unit 4 (2 turns)  unit 10 (2 turns)')
     pos = 0
     for item in expected:
         at = result.find(item,pos)

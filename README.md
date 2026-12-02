@@ -1,6 +1,6 @@
 # Warlords II source reconstruction
 
-Classic 1.02, 1.02a and 1.11, and six Deluxe DOS builds. Classic can start a scenario or resume a save. Deluxe can select a new scenario and configure its sides, or resume a save for army orders. Both can move armies, order production and play consecutive human turns on Windows and 16-bit DOS. Full matches are still under reconstruction.
+Classic 1.02, 1.02a and 1.11, and six Deluxe DOS builds. Classic can start a scenario or resume a save. Deluxe can select a new scenario, configure its sides and generate its cities and sites, or resume a save for army orders. Both can move armies, order production and play consecutive human turns on Windows and 16-bit DOS. Full matches are still under reconstruction.
 
 - [Build and run the tests](BUILD.md)
 - [Warlords II Classic source](src/modern/warlords2-classic/README.md) Â· [Function naming evidence](src/modern/warlords2-classic/name-map.tsv)

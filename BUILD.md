@@ -27,7 +27,7 @@ Use your local Deluxe installation. Choose a scenario by number, or append its d
 & build/native/src/modern/warlords2-deluxe/Release/w2dplay.exe --new 'C:/Games/GOG Galaxy/Games/Warlords 2' ERYTHEA
 ```
 
-Use `human ID` or `off ID` to change a side, then `start` to accept. The new-game entry currently reaches world initialization. For playable army orders, open an existing save as described below. [Deluxe scenario setup](src/modern/warlords2-deluxe/README.md)
+Use `human ID` or `off ID` to change a side, then `start` to accept. Start places ruins, items and their guards, assigns cities, and prepares the capitals and their production choices. Initial garrisons and the opening turn are still under reconstruction. For playable army orders, open an existing save as described below. [Deluxe scenario setup](src/modern/warlords2-deluxe/README.md)
 
 ## Open a Deluxe save
 

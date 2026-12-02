@@ -1,4 +1,4 @@
-add_library(warlords2_deluxe_objects OBJECT deluxe.c movement.c search.c legality.c army.c orders.c combat.c assault.c victory.c production.c saved_city.c saved_player.c saved_turn.c scenario.c)
+add_library(warlords2_deluxe_objects OBJECT deluxe.c movement.c search.c legality.c army.c orders.c combat.c assault.c victory.c production.c saved_city.c saved_player.c saved_turn.c scenario.c scenario_world.c)
 set_target_properties(warlords2_deluxe_objects PROPERTIES POSITION_INDEPENDENT_CODE ON)
 add_library(warlords2_deluxe_core STATIC $<TARGET_OBJECTS:warlords2_deluxe_objects>)
 target_include_directories(warlords2_deluxe_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -8,6 +8,9 @@ endif()
 
 add_executable(w2dplay w2dplay.c)
 target_link_libraries(w2dplay PRIVATE warlords2_deluxe_core)
+if(CMAKE_SYSTEM_NAME STREQUAL "DOS")
+    target_link_options(w2dplay PRIVATE "SHELL:option stack=8192")
+endif()
 
 if(BUILD_TESTING)
     add_executable(warlords2_deluxe_test test_deluxe.c)

@@ -52,6 +52,11 @@ static int read_bytes(FILE *f, void *data, size_t length)
     return ok;
 }
 
+FILE *w2d_openScenarioItemPool(const char *install, const W2DScenario *s)
+{
+    return resource(install, "SCENARIO", s->prefix, s->item_prefix, ".ITM");
+}
+
 FILE *w2d_openScenarioCatalog(const char *install)
 {
     static const char *const names[] = {"/DATA/DEMOSCEN.DAT", "/DATA/SCENARIO.ALL", "/DATA/SCENARIO.DAT"};
@@ -139,7 +144,7 @@ int w2d_openScenario(const char *install, const char *folder, W2DScenario *s)
         }
     }
     fclose(catalog);
-    if (!found) return 0;
+    if (!found || !directory_name(s->item_prefix, (char *)descriptor + 20, 8)) return 0;
     memcpy(s->title, descriptor, 20);
     s->state = (uint8_t *)calloc(12003, 1);
     s->tiles = (uint8_t *)malloc(34944u);

@@ -6,13 +6,14 @@
 typedef struct {
     uint8_t *state, *tiles, *roads;
     uint8_t units[29][62];
-    char title[21], prefix[9], terrain[9], army_set[9];
+    char title[21], prefix[9], terrain[9], army_set[9], item_prefix[9];
 } W2DScenario;
 
 /* Reads the selected local scenario through the new-game file path. */
 int w2d_openScenario(const char *install, const char *folder, W2DScenario *scenario);
 FILE *w2d_openScenarioCatalog(const char *install);
 int w2d_readScenarioDescriptor(FILE *catalog, int index, uint8_t descriptor[84]);
+FILE *w2d_openScenarioItemPool(const char *install, const W2DScenario *s);
 void w2d_freeScenario(W2DScenario *scenario);
 void w2d_resetScenarioCities(uint8_t *state);
 int w2d_acceptScenarioSides(W2DScenario *scenario, const uint8_t options[11]);

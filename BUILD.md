@@ -19,6 +19,16 @@ $game = 'C:/Games/Warlords II Classic'
 
 To continue an existing game, pass its save file in place of the scenario path and use `--resume`. The session keeps its changes in memory. [Classic commands and supported gameplay](src/modern/warlords2-classic/README.md)
 
+## Choose a Deluxe scenario
+
+Use your local Deluxe installation. Choose a scenario by number, or append its directory name to open it directly.
+
+```powershell
+& build/native/src/modern/warlords2-deluxe/Release/w2dplay.exe --new 'C:/Games/GOG Galaxy/Games/Warlords 2' ERYTHEA
+```
+
+Use `human ID` or `off ID` to change a side, then `start` to accept. The new-game entry currently reaches world initialization. For playable army orders, open an existing save as described below. [Deluxe scenario setup](src/modern/warlords2-deluxe/README.md)
+
 ## Open a Deluxe save
 
 Pass a local Deluxe DOS save to the Deluxe executable. To move armies and play consecutive human turns, also pass the army set named by that scenario. For example, the Round A tournament scenario uses the installed `TOURNAM` set.

@@ -1,4 +1,6 @@
 #include "saved_city.h"
+#include "saved_player.h"
+#include "scenario.h"
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -44,13 +46,92 @@ static void list_armies(const W2DSavedCitySession *s)
     }
 }
 
+static int new_scenario(const char *install, const char *folder)
+{
+    static const uint8_t defaults[11] = {0,0,0,0,1,0,15,0,0,1,0};
+    static W2DScenario s;
+    char line[80];
+    char selected[9];
+    if (!folder) {
+        FILE *catalog = w2d_openScenarioCatalog(install);
+        uint8_t record[84];
+        if (!catalog) {
+            fputs("Cannot open DATA/SCENARIO.ALL in this installation.\n", stderr);
+            return 1;
+        }
+        int index = 0;
+        while (fread(record, 1, sizeof(record), catalog) == sizeof(record))
+            printf("%d  %.20s\n", index++, (char *)record);
+        fputs("Scenario number: ", stdout);
+        fflush(stdout);
+        char tail[2];
+        if (!fgets(line, sizeof(line), stdin) || sscanf(line, "%d %1s", &index, tail) != 1 ||
+            !w2d_readScenarioDescriptor(catalog, index, record)) {
+            fclose(catalog);
+            return 1;
+        }
+        memcpy(selected, record + 60, 8);
+        selected[8] = 0;
+        fclose(catalog);
+        folder = selected;
+    }
+    if (!w2d_openScenario(install, folder, &s)) {
+        fprintf(stderr, "Unable to load scenario %s and its army set from %s.\n", folder, install);
+        return 1;
+    }
+    printf("%s  |  %d cities  |  %d sites  |  army set %s\n", s.title,
+           w2d_savedWord(s.state + 0x157b), w2d_savedWord(s.state + 0x80f), s.army_set);
+    if (w2d_savedWord(s.state + 0x12e)) {
+        int accepted = w2d_acceptScenarioSides(&s, defaults);
+        if (accepted) puts("Tutorial setup accepted automatically. World initialization is pending.");
+        w2d_freeScenario(&s);
+        return accepted ? 0 : 1;
+    }
+    puts("Choose the local players. Commands: sides, human ID, off ID, start, quit.");
+    for (;;) {
+        for (int i = 0; i < 8; ++i) {
+            if (!w2d_savedWord(s.state + 0x137 + 2 * i)) continue;
+            const char *mode = w2d_savedWord(s.state + 0xc0 + 2 * i) == 3 ? "off" :
+                               w2d_savedWord(s.state + 0xd0 + 2 * i) ? "computer" : "human";
+            printf("%d  %-20.20s %-8s home (%d,%d), %d gold\n", i, (char *)s.state + 20 * i, mode,
+                   w2d_savedWord(s.state + 0x189 + 20 * i), w2d_savedWord(s.state + 0x18b + 20 * i),
+                   w2d_savedWord(s.state + 0x185 + 20 * i));
+        }
+        if (fputs("> ", stdout), fflush(stdout), !fgets(line, sizeof(line), stdin)) break;
+        char cmd[12], extra[2];
+        int side = -1, fields = sscanf(line, "%11s %d %1s", cmd, &side, extra);
+        if (fields < 1 || !strcmp(cmd, "sides")) continue;
+        if (!strcmp(cmd, "quit")) break;
+        if (!strcmp(cmd, "start")) {
+            if (!w2d_acceptScenarioSides(&s, defaults)) {
+                puts("Choose at least one active side.");
+                continue;
+            }
+            puts("Scenario and player setup accepted. World initialization is pending.");
+            break;
+        }
+        if (fields == 2 && side >= 0 && side < 8 && w2d_savedWord(s.state + 0x137 + 2 * side) &&
+            (!strcmp(cmd, "human") || !strcmp(cmd, "off"))) {
+            s.state[0xc0 + 2 * side] = !strcmp(cmd, "off") ? 3 : 2;
+            s.state[0xc1 + 2 * side] = 0;
+            if (!strcmp(cmd, "human"))
+                s.state[0xd0 + 2 * side] = s.state[0xd1 + 2 * side] = 0;
+        } else puts("Use sides, human ID, off ID, start or quit.");
+    }
+    w2d_freeScenario(&s);
+    return 0;
+}
+
 int main(int argc, char **argv)
 {
     static W2DSavedCitySession s;
     int at_turn_dialog = 0;
     char line[96];
-    if (argc < 2 || argc > 3) {
-        fputs("Usage: w2dplay local-deluxe.SAV [matching-army-set.DAT]\n", stderr);
+    if ((argc == 3 || argc == 4) && !strcmp(argv[1], "--new"))
+        return new_scenario(argv[2], argc == 4 ? argv[3] : NULL);
+    if (argc < 2 || argc > 3 || !strcmp(argv[1], "--new")) {
+        fputs("Usage: w2dplay local-deluxe.SAV [matching-army-set.DAT]\n"
+              "       w2dplay --new installation-folder [scenario-folder-name]\n", stderr);
         return 2;
     }
     if (!w2d_openSavedCitySession(argv[1], &s)) {

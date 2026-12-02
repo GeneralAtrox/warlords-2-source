@@ -7,6 +7,7 @@ Each address is a segmented Ghidra address in the corresponding edition's analys
 | [Editions](editions.tsv) | Identity and research location of the original binaries |
 | [Coverage](coverage.tsv) | Indexed, compiled and remaining function entries by edition, plus the number of unported direct callers of the reconstructed routines |
 | [Functions](functions.tsv) | Every indexed entry with its original listing label, available naming evidence and C name where reconstructed |
+| [Compiler symbol matches](donor-symbols.tsv) | 831 edition-specific identifications from 115 original Borland symbol names, with complete function hashes and file offsets in at least two shipping companion programs per match |
 | [Calls](calls.tsv) | Calls from the analysis export, including unresolved sites where the export records them |
 | [Calls within the compiled modules](call-map.tsv) | Direct calls between reconstructed routines |
 | [Callers still to reconstruct](callers.tsv) | Unported game routines that call a recovered function |
@@ -16,3 +17,5 @@ A generated address label or a name from a community listing is a starting point
 To check the maps, run `python tools/verify_maps.py PATH_TO_ResearchFiles` from the checkout with the archived executables and per-release Ghidra exports available. Add `--write` to regenerate the tables after reviewing a source change.
 
 The Classic projects were cross-checked against [the published Classic 1.02 listings and hand labels](https://github.com/jstrand/warlords2-remake/tree/4854c266ac6b20ad725c7494a11affb3cf52ca12). The Deluxe exporter recorded caller/target pairs. Its site column is blank unless the call instruction was independently resolved.
+
+To reproduce the symbol matches, install Python Capstone 5 and run `python tools/match_donor_symbols.py PATH_TO_ResearchFiles`. This reads the original TDINFO records, checks each donor executable hash, follows every branch in a contiguous function through its returns, and requires a unique game entry and agreement on the name across donors. In 789 matches the entire routine is byte-identical. In the other 42, only direct-call address operands change and each called routine had already been independently identified. The symbol table gives the donor and game file offsets for review.

@@ -3,26 +3,215 @@ warlords2-classic	1.02	w2c_checkStore	1555:1508	1555:1549	w2c_checkThisStore	155
 warlords2-classic	1.02	w2c_checkStore	1555:1508	1555:1568	w2c_checkThisStore	1555:1595	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_checkThisStore	1555:1595	1555:1606	w2c_onStorePath	1555:165c	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_clearStorePaths	1555:0350	1555:0363	w2c_clearStore	1555:146c	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_generateCosting	1555:18be	1555:1965	w2c_lordsCurmv0	1a8b:0b4d	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_generateCosting	1555:18be	1555:1985	w2c_terrainCost	1555:19e4	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_onStorePath	1555:165c	1555:16cf	w2c_lordsCurmv0	1a8b:0b4d	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_scanThisArmyLoc	1555:1ab9	1555:1b02	w2c_testMovement	1555:000a	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_setMoveMemory	1555:02f2	1555:034b	w2c_clearStorePaths	1555:0350	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_setShortDist	1555:020e	1555:02da	w2c_lordsDirection	1a8b:0ae4	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_testMovement	1555:000a	1555:0060	w2c_setMoveMemory	1555:02f2	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_testMovement	1555:000a	1555:008f	w2c_checkStore	1555:1508	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_testMovement	1555:000a	1555:00ae	w2c_checkStore	1555:1508	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_testMovement	1555:000a	1555:00cb	w2c_setShortDist	1555:020e	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_testMovement	1555:000a	1555:01c7	w2c_setStorePath	1555:16f0	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_testMovement	1555:000a	1555:01da	w2c_setStorePath	1555:16f0	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_checkStore	1555:1508	1555:1549	w2c_checkThisStore	1555:1595	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_checkStore	1555:1508	1555:1568	w2c_checkThisStore	1555:1595	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_checkThisStore	1555:1595	1555:1606	w2c_onStorePath	1555:165c	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_clearStorePaths	1555:0350	1555:0363	w2c_clearStore	1555:146c	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_generateCosting	1555:18be	1555:1965	w2c_lordsCurmv0	1a96:0b59	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_generateCosting	1555:18be	1555:1985	w2c_terrainCost	1555:19e4	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_onStorePath	1555:165c	1555:16cf	w2c_lordsCurmv0	1a96:0b59	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_scanThisArmyLoc	1555:1ab9	1555:1b02	w2c_testMovement	1555:000a	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_setMoveMemory	1555:02f2	1555:034b	w2c_clearStorePaths	1555:0350	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_setShortDist	1555:020e	1555:02da	w2c_lordsDirection	1a96:0af0	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_testMovement	1555:000a	1555:0060	w2c_setMoveMemory	1555:02f2	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_testMovement	1555:000a	1555:008f	w2c_checkStore	1555:1508	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_testMovement	1555:000a	1555:00ae	w2c_checkStore	1555:1508	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_testMovement	1555:000a	1555:00cb	w2c_setShortDist	1555:020e	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_testMovement	1555:000a	1555:01c7	w2c_setStorePath	1555:16f0	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_testMovement	1555:000a	1555:01da	w2c_setStorePath	1555:16f0	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_checkStore	1592:153d	1592:157e	w2c_checkThisStore	1592:15ca	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_checkStore	1592:153d	1592:159d	w2c_checkThisStore	1592:15ca	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_checkThisStore	1592:15ca	1592:163b	w2c_onStorePath	1592:1691	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_clearStorePaths	1592:034d	1592:0360	w2c_clearStore	1592:14a1	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_generateCosting	1592:18f3	1592:199a	w2c_lordsCurmv0	1b54:0d85	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_generateCosting	1592:18f3	1592:19ba	w2c_terrainCost	1592:1a19	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_onStorePath	1592:1691	1592:1704	w2c_lordsCurmv0	1b54:0d85	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_scanThisArmyLoc	1592:1aee	1592:1b37	w2c_testMovement	1592:0004	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_setMoveMemory	1592:02ef	1592:0348	w2c_clearStorePaths	1592:034d	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_setShortDist	1592:020b	1592:02d7	w2c_lordsDirection	1b54:0d1c	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_testMovement	1592:0004	1592:005a	w2c_setMoveMemory	1592:02ef	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_testMovement	1592:0004	1592:0089	w2c_checkStore	1592:153d	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_testMovement	1592:0004	1592:00a8	w2c_checkStore	1592:153d	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_testMovement	1592:0004	1592:00c5	w2c_setShortDist	1592:020b	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_testMovement	1592:0004	1592:01c4	w2c_setStorePath	1592:1725	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_testMovement	1592:0004	1592:01d7	w2c_setStorePath	1592:1725	UNCONDITIONAL_CALL
+warlords2-deluxe	2.2	w2d_andTrackIt	988c:1e32		w2d_lordsCurmv0	6e3f:113e	Ghidra target pair
+warlords2-deluxe	2.2	w2d_checkStore	988c:1f6f		w2d_checkThisStore	988c:1fc0	Ghidra target pair
+warlords2-deluxe	2.2	w2d_checkThisStore	988c:1fc0		w2d_onStorePath	988c:20c8	Ghidra target pair
+warlords2-deluxe	2.2	w2d_clearStorePaths	988c:0469		w2d_clearStore	988c:1eb4	Ghidra target pair
+warlords2-deluxe	2.2	w2d_generateCosting	988c:23b3		w2d_lordsCurmv0	6e3f:113e	Ghidra target pair
+warlords2-deluxe	2.2	w2d_generateCosting	988c:23b3		w2d_terrainCost	988c:24a6	Ghidra target pair
+warlords2-deluxe	2.2	w2d_inPortCity	988c:1ab2		w2d_lordsCurmv0	6e3f:113e	Ghidra target pair
+warlords2-deluxe	2.2	w2d_lockMapSystem	988c:2639		w2d_setMoveMemory	988c:0449	Ghidra target pair
+warlords2-deluxe	2.2	w2d_onStorePath	988c:20c8		w2d_lordsCurmv0	6e3f:113e	Ghidra target pair
+warlords2-deluxe	2.2	w2d_scanThisArmyLoc	988c:25e8		w2d_testMovement	988c:0139	Ghidra target pair
+warlords2-deluxe	2.2	w2d_setMoveMemory	988c:0449		w2d_clearStorePaths	988c:0469	Ghidra target pair
+warlords2-deluxe	2.2	w2d_setShortDist	988c:033f		w2d_lordsDirection	6e3f:10d3	Ghidra target pair
+warlords2-deluxe	2.2	w2d_setStorePath	988c:2173		w2d_lordsDistance	6e3f:104f	Ghidra target pair
+warlords2-deluxe	2.2	w2d_testMovement	988c:0139		w2d_andTrackIt	988c:1e32	Ghidra target pair
+warlords2-deluxe	2.2	w2d_testMovement	988c:0139		w2d_checkStore	988c:1f6f	Ghidra target pair
+warlords2-deluxe	2.2	w2d_testMovement	988c:0139		w2d_lordsDistance	6e3f:104f	Ghidra target pair
+warlords2-deluxe	2.2	w2d_testMovement	988c:0139		w2d_setMoveMemory	988c:0449	Ghidra target pair
+warlords2-deluxe	2.2	w2d_testMovement	988c:0139		w2d_setShortDist	988c:033f	Ghidra target pair
+warlords2-deluxe	2.2	w2d_testMovement	988c:0139		w2d_setStorePath	988c:2173	Ghidra target pair
 warlords2-deluxe	2.2	w2d_xDataCRC32	1eea:102b	1eea:106a	w2d_xorChecksumWords	1eea:0f39	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_xFadePortionToBlack	2523:04f9		w2d_clearPaletteAttributes	2523:02bd	Ghidra target pair
+warlords2-deluxe	2.2	w2d_xFadePortionToBlack	2523:04f9		w2d_xFadePortionToColor	2523:0515	Ghidra target pair
+warlords2-deluxe	2.2	w2d_xFadeToBlack	2523:0421		w2d_clearPaletteAttributes	2523:02bd	Ghidra target pair
+warlords2-deluxe	2.2	w2d_xFadeToBlack	2523:0421		w2d_xFadePortionToColor	2523:0515	Ghidra target pair
+warlords2-deluxe	2.2	w2d_xFadeToColor	2523:043d		w2d_clearPaletteAttributes	2523:02bd	Ghidra target pair
+warlords2-deluxe	2.2	w2d_xFadeToColor	2523:043d		w2d_xFadePortionToColor	2523:0515	Ghidra target pair
+warlords2-deluxe	2.2	w2d_xFileCRC32	1eea:0f89		w2d_xHandleCRC32	1eea:0fd2	Ghidra target pair
 warlords2-deluxe	2.2	w2d_xHandleCRC32	1eea:0fd2	1eea:0ff8	w2d_xorChecksumWords	1eea:0f39	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_andTrackIt	98d4:1e32		w2d_lordsCurmv0	6e87:113e	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_checkStore	98d4:1f6f		w2d_checkThisStore	98d4:1fc0	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_checkThisStore	98d4:1fc0		w2d_onStorePath	98d4:20c8	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_clearStorePaths	98d4:0469		w2d_clearStore	98d4:1eb4	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_generateCosting	98d4:23b3		w2d_lordsCurmv0	6e87:113e	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_generateCosting	98d4:23b3		w2d_terrainCost	98d4:24a6	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_inPortCity	98d4:1ab2		w2d_lordsCurmv0	6e87:113e	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_lockMapSystem	98d4:2639		w2d_setMoveMemory	98d4:0449	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_onStorePath	98d4:20c8		w2d_lordsCurmv0	6e87:113e	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_scanThisArmyLoc	98d4:25e8		w2d_testMovement	98d4:0139	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_setMoveMemory	98d4:0449		w2d_clearStorePaths	98d4:0469	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_setShortDist	98d4:033f		w2d_lordsDirection	6e87:10d3	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_setStorePath	98d4:2173		w2d_lordsDistance	6e87:104f	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139		w2d_andTrackIt	98d4:1e32	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139		w2d_checkStore	98d4:1f6f	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139		w2d_lordsDistance	6e87:104f	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139		w2d_setMoveMemory	98d4:0449	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139		w2d_setShortDist	98d4:033f	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139		w2d_setStorePath	98d4:2173	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_xDataCRC32	1f05:1026	1f05:1065	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_xFadePortionToBlack	253f:04f8		w2d_clearPaletteAttributes	253f:02bc	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_xFadePortionToBlack	253f:04f8		w2d_xFadePortionToColor	253f:0514	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_xFadeToBlack	253f:0420		w2d_clearPaletteAttributes	253f:02bc	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_xFadeToBlack	253f:0420		w2d_xFadePortionToColor	253f:0514	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_xFadeToColor	253f:043c		w2d_clearPaletteAttributes	253f:02bc	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_xFadeToColor	253f:043c		w2d_xFadePortionToColor	253f:0514	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_xFileCRC32	1f05:0f84		w2d_xHandleCRC32	1f05:0fcd	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_xHandleCRC32	1f05:0fcd	1f05:0ff3	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_andTrackIt	98d6:1e32		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_checkStore	98d6:1f6f		w2d_checkThisStore	98d6:1fc0	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_checkThisStore	98d6:1fc0		w2d_onStorePath	98d6:20c8	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_clearStorePaths	98d6:0469		w2d_clearStore	98d6:1eb4	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_generateCosting	98d6:23b3		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_generateCosting	98d6:23b3		w2d_terrainCost	98d6:24a6	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_inPortCity	98d6:1ab2		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_lockMapSystem	98d6:2639		w2d_setMoveMemory	98d6:0449	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_onStorePath	98d6:20c8		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_scanThisArmyLoc	98d6:25e8		w2d_testMovement	98d6:0139	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_setMoveMemory	98d6:0449		w2d_clearStorePaths	98d6:0469	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_setShortDist	98d6:033f		w2d_lordsDirection	6e89:10d3	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_setStorePath	98d6:2173		w2d_lordsDistance	6e89:104f	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139		w2d_andTrackIt	98d6:1e32	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139		w2d_checkStore	98d6:1f6f	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139		w2d_lordsDistance	6e89:104f	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139		w2d_setMoveMemory	98d6:0449	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139		w2d_setShortDist	98d6:033f	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139		w2d_setStorePath	98d6:2173	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_xDataCRC32	1f05:1026	1f05:1065	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_xFadePortionToBlack	253f:04f8		w2d_clearPaletteAttributes	253f:02bc	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_xFadePortionToBlack	253f:04f8		w2d_xFadePortionToColor	253f:0514	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_xFadeToBlack	253f:0420		w2d_clearPaletteAttributes	253f:02bc	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_xFadeToBlack	253f:0420		w2d_xFadePortionToColor	253f:0514	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_xFadeToColor	253f:043c		w2d_clearPaletteAttributes	253f:02bc	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_xFadeToColor	253f:043c		w2d_xFadePortionToColor	253f:0514	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_xFileCRC32	1f05:0f84		w2d_xHandleCRC32	1f05:0fcd	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_xHandleCRC32	1f05:0fcd	1f05:0ff3	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_andTrackIt	98d6:1e32		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_checkStore	98d6:1f6f		w2d_checkThisStore	98d6:1fc0	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_checkThisStore	98d6:1fc0		w2d_onStorePath	98d6:20c8	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_clearStorePaths	98d6:0469		w2d_clearStore	98d6:1eb4	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_generateCosting	98d6:23b3		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_generateCosting	98d6:23b3		w2d_terrainCost	98d6:24a6	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_inPortCity	98d6:1ab2		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_lockMapSystem	98d6:2639		w2d_setMoveMemory	98d6:0449	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_onStorePath	98d6:20c8		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_scanThisArmyLoc	98d6:25e8		w2d_testMovement	98d6:0139	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_setMoveMemory	98d6:0449		w2d_clearStorePaths	98d6:0469	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_setShortDist	98d6:033f		w2d_lordsDirection	6e89:10d3	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_setStorePath	98d6:2173		w2d_lordsDistance	6e89:104f	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139		w2d_andTrackIt	98d6:1e32	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139		w2d_checkStore	98d6:1f6f	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139		w2d_lordsDistance	6e89:104f	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139		w2d_setMoveMemory	98d6:0449	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139		w2d_setShortDist	98d6:033f	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139		w2d_setStorePath	98d6:2173	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_xDataCRC32	1f05:1026	1f05:1065	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_xFadePortionToBlack	253f:04f8		w2d_clearPaletteAttributes	253f:02bc	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_xFadePortionToBlack	253f:04f8		w2d_xFadePortionToColor	253f:0514	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_xFadeToBlack	253f:0420		w2d_clearPaletteAttributes	253f:02bc	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_xFadeToBlack	253f:0420		w2d_xFadePortionToColor	253f:0514	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_xFadeToColor	253f:043c		w2d_clearPaletteAttributes	253f:02bc	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_xFadeToColor	253f:043c		w2d_xFadePortionToColor	253f:0514	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_xFileCRC32	1f05:0f84		w2d_xHandleCRC32	1f05:0fcd	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_xHandleCRC32	1f05:0fcd	1f05:0ff3	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_andTrackIt	97ae:1e32		w2d_lordsCurmv0	6e73:113e	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_checkStore	97ae:1f6f		w2d_checkThisStore	97ae:1fc0	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_checkThisStore	97ae:1fc0		w2d_onStorePath	97ae:20c8	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_clearStorePaths	97ae:0469		w2d_clearStore	97ae:1eb4	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_generateCosting	97ae:23b3		w2d_lordsCurmv0	6e73:113e	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_generateCosting	97ae:23b3		w2d_terrainCost	97ae:24a6	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_inPortCity	97ae:1ab2		w2d_lordsCurmv0	6e73:113e	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_lockMapSystem	97ae:2639		w2d_setMoveMemory	97ae:0449	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_onStorePath	97ae:20c8		w2d_lordsCurmv0	6e73:113e	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_scanThisArmyLoc	97ae:25e8		w2d_testMovement	97ae:0139	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_setMoveMemory	97ae:0449		w2d_clearStorePaths	97ae:0469	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_setShortDist	97ae:033f		w2d_lordsDirection	6e73:10d3	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_setStorePath	97ae:2173		w2d_lordsDistance	6e73:104f	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139		w2d_andTrackIt	97ae:1e32	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139		w2d_checkStore	97ae:1f6f	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139		w2d_lordsDistance	6e73:104f	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139		w2d_setMoveMemory	97ae:0449	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139		w2d_setShortDist	97ae:033f	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139		w2d_setStorePath	97ae:2173	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_xDataCRC32	1da2:1023	1da2:1062	w2d_xorChecksumWords	1da2:0f31	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_xFadePortionToBlack	23dc:04f5		w2d_clearPaletteAttributes	23dc:02b9	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_xFadePortionToBlack	23dc:04f5		w2d_xFadePortionToColor	23dc:0511	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_xFadeToBlack	23dc:041d		w2d_clearPaletteAttributes	23dc:02b9	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_xFadeToBlack	23dc:041d		w2d_xFadePortionToColor	23dc:0511	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_xFadeToColor	23dc:0439		w2d_clearPaletteAttributes	23dc:02b9	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_xFadeToColor	23dc:0439		w2d_xFadePortionToColor	23dc:0511	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_xFileCRC32	1da2:0f81		w2d_xHandleCRC32	1da2:0fca	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_xHandleCRC32	1da2:0fca	1da2:0ff0	w2d_xorChecksumWords	1da2:0f31	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_andTrackIt	9901:1e32		w2d_lordsCurmv0	6eb2:113e	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_checkStore	9901:1f6f		w2d_checkThisStore	9901:1fc0	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_checkThisStore	9901:1fc0		w2d_onStorePath	9901:20c8	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_clearStorePaths	9901:0469		w2d_clearStore	9901:1eb4	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_generateCosting	9901:23b3		w2d_lordsCurmv0	6eb2:113e	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_generateCosting	9901:23b3		w2d_terrainCost	9901:24a6	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_inPortCity	9901:1ab2		w2d_lordsCurmv0	6eb2:113e	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_lockMapSystem	9901:2639		w2d_setMoveMemory	9901:0449	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_onStorePath	9901:20c8		w2d_lordsCurmv0	6eb2:113e	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_scanThisArmyLoc	9901:25e8		w2d_testMovement	9901:0139	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_setMoveMemory	9901:0449		w2d_clearStorePaths	9901:0469	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_setShortDist	9901:033f		w2d_lordsDirection	6eb2:10d3	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_setStorePath	9901:2173		w2d_lordsDistance	6eb2:104f	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139		w2d_andTrackIt	9901:1e32	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139		w2d_checkStore	9901:1f6f	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139		w2d_lordsDistance	6eb2:104f	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139		w2d_setMoveMemory	9901:0449	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139		w2d_setShortDist	9901:033f	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139		w2d_setStorePath	9901:2173	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_xDataCRC32	1da8:1024	1da8:1063	w2d_xorChecksumWords	1da8:0f32	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_xFadePortionToBlack	23e2:04f6		w2d_clearPaletteAttributes	23e2:02ba	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_xFadePortionToBlack	23e2:04f6		w2d_xFadePortionToColor	23e2:0512	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_xFadeToBlack	23e2:041e		w2d_clearPaletteAttributes	23e2:02ba	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_xFadeToBlack	23e2:041e		w2d_xFadePortionToColor	23e2:0512	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_xFadeToColor	23e2:043a		w2d_clearPaletteAttributes	23e2:02ba	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_xFadeToColor	23e2:043a		w2d_xFadePortionToColor	23e2:0512	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_xFileCRC32	1da8:0f82		w2d_xHandleCRC32	1da8:0fcb	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_xHandleCRC32	1da8:0fcb	1da8:0ff1	w2d_xorChecksumWords	1da8:0f32	Original DOS relative CALL

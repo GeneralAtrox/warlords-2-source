@@ -77,6 +77,12 @@ def main():
     parser.add_argument("--write", action="store_true", help="Regenerate the repository indexes")
     args = parser.parse_args()
     editions = read_table(RESEARCH / "editions.tsv")
+    donor_names = {}
+    for record in read_table(RESEARCH / "donor-symbols.tsv"):
+        key = (record["family"], record["edition"], record["address"])
+        if key in donor_names:
+            raise ValueError(f"Duplicate donor assignment for {key}")
+        donor_names[key] = record
     maps = {}
     for family in {r["family"] for r in editions}:
         source = ROOT / "src/modern" / family
@@ -113,6 +119,15 @@ def main():
         labels = evidence_labels(folder, family)
         for address, item in index.items():
             label, basis = labels.get(address, ("", ""))
+            donor = donor_names.get((family, version, address))
+            if donor:
+                start = int(donor["file_offset"], 16)
+                if start != int(item.get("input_file_offset") or item["original_file_offset"], 16):
+                    raise ValueError(f"Unexpected file offset for {donor['symbol']}")
+                if hashlib.sha256(image[start:start + int(donor["bytes"])]).hexdigest() != donor["sha256"]:
+                    raise ValueError(f"Unexpected instructions for {donor['symbol']}")
+                label = donor["symbol"]
+                basis = "Original compiler symbol: " + donor["verification"] + " (donor-symbols.tsv)"
             inventory.append((family, version, address, item["name"], label, basis,
                               names.get(address, ""), item["body_bytes"]))
         calls = list(normalize_calls(folder, family))

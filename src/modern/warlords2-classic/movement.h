@@ -41,6 +41,7 @@ struct W2cMovement {
     void (*trace)(W2cMovement *, W2cMove *);
     void (*debug_trace)(W2cMovement *, W2cMove *);
     void (*reset)(W2cMovement *, W2cMove *);
+    struct W2cSearch *search;
 };
 
 void w2c_setMoveMemory(W2cMovement *system);

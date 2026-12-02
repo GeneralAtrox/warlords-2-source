@@ -1,4 +1,5 @@
 #include "movement.h"
+#include "search.h"
 
 #include <stddef.h>
 #include <string.h>
@@ -99,21 +100,30 @@ int16_t w2c_testMovement(W2cMovement *system, W2cMove *move)
             (distance == 1 && w2c_setShortDist(move, &system->map)))
             return 1;
     }
-    system->prepare(system, move, distance);
+    if (system->prepare)
+        system->prepare(system, move, distance);
+    else
+        w2c_setLegal(system, move, distance);
     size_t tile = (size_t)move->to.x * W2C_MAP_HEIGHT + move->to.y;
     int16_t result = 0;
     if (system->weights[tile] != 30001 || (system->terrain[tile] & 128)) {
         system->weights[tile] = -1;
         for (int16_t pass = 0; pass < 2 && !result; ++pass)
-            result = system->scan(system, move, pass);
+            result = system->scan ? system->scan(system, move, pass) : w2c_doScan(system, move, pass);
         if (result == 1 && !(move->bonus & 16)) {
-            system->trace(system, move);
+            if (system->trace)
+                system->trace(system, move);
+            else
+                w2c_generatePath(system, move);
             if (system->debug_key == 13)
                 system->debug_trace(system, move);
             w2c_setStorePath(system->cache, distance, move, distance >= 15, system->distance);
         }
     }
-    system->reset(system, move);
+    if (system->reset)
+        system->reset(system, move);
+    else if (system->search)
+        w2c_resetLegal(system, move, 0);
     return result;
 }
 

@@ -34,7 +34,8 @@ Action = ct.CFUNCTYPE(None, PS, PM)
 System._fields_ = [("cache", ct.POINTER(Cache)), ("weights", P16), ("terrain", P8),
                    ("map", TileMap), ("ready", WORD), ("ai_distance", WORD), ("debug", WORD),
                    ("distance", Distance), ("allocate", Allocate), ("prepare", Prepare),
-                   ("scan", Scan), ("trace", Action), ("debug_trace", Action), ("reset", Action)]
+                   ("scan", Scan), ("trace", Action), ("debug_trace", Action), ("reset", Action),
+                   ("search", ct.c_void_p)]
 
 
 def configure_game(lib):
@@ -53,6 +54,8 @@ def configure_game(lib):
 
 
 class GameplayDOS(Original):
+    original_jobs = set()
+
     def __init__(self, binary, version, directory):
         super().__init__(binary, version)
         self.version = version
@@ -69,6 +72,8 @@ class GameplayDOS(Original):
         self.jobs = dict(zip((pf[7], pf[8], pf[9], pf[10], pf[13], targets("setMoveMemory")[0]),
                              ("prepare", "scan", "trace", "debug", "reset", "alloc")))
         for address in self.jobs:
+            if self.jobs[address] in self.original_jobs:
+                continue
             self.cpu.mem_write(address, b"\xcb")
             self.cpu.hook_add(UC_HOOK_CODE, self.external, begin=address, end=address)
         def data_word(entry, relative):

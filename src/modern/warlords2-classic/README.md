@@ -1,6 +1,6 @@
 # Warlords II Classic movement
 
-The C library reconstructs the resident pathfinder dispatcher, AI area-scan caller, adjacent movement, terrain costing and route cache used in DOS Classic 1.02, 1.02a and 1.11. [Movement API](movement.h) · [Path-cache API](path_cache.h) · [Function name map](name-map.tsv)
+The C library reconstructs the resident pathfinder, AI area scan, terrain costing and route cache used in DOS Classic 1.02, 1.02a and 1.11. Given a decoded movement map and distance service, it can find an army's route and calculate how much of it the army can travel. [Movement API](movement.h) · [Search rules](search.h) · [Path-cache API](path_cache.h) · [Function name map](name-map.tsv)
 
 | Operation | Reconstructed behavior |
 | --- | --- |
@@ -24,7 +24,7 @@ cmake -S . -B build/classic-native
 cmake --build build/classic-native --config Release --target warlords2_classic_compare
 python src/modern/warlords2-classic/tests/compare_dos.py `
   build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
-  "ResearchFiles/Warlords 2/references/local-builds"
+  "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2/references/local-builds"
 ```
 
 The comparison checks the input digest, executes each original entry in a 16-bit CPU emulator, and calls the compiled library on the same inputs. It supplies the DOS memory lock/unlock services and a deterministic callback through the original map-distance dispatch vector. All cache decisions and step arithmetic execute from the selected game binary. Each edition passed 262 cases covering the entire cache and path buffers, guard bytes, return values and callback arguments. [Executable comparison](tests/compare_dos.py) · [Asset-free CTest](tests/path_cache_test.c)
@@ -44,3 +44,19 @@ python src/modern/warlords2-classic/tests/gameplay_dos.py `
 ```
 
 The first seven gameplay callers passed 8,329 cases per edition. Grid creation, wavefront scanning, tracing and display can be supplied independently through the movement context. [Original-instruction checks](tests/gameplay_dos.py) · [Portable movement test](tests/movement_test.c)
+
+## Connected route search
+
+With a search context, the dispatcher runs `setLegal`, `doScan` and `generatePath` directly. Grid preparation marks all 17,472 tiles from movement attributes, unit type and map visibility. The scan works backwards from the destination. It first searches within six tiles of the rectangle containing both endpoints. A second pass can expand that margin to 50. Once the search reaches the origin, Classic 1.11 allows up to two extra sweeps. The early editions finish the current sweep. AI area scans stop at a caller-supplied radius.
+
+The original Classic 1.02 and 1.02a tracer derives its first preferred direction from two registers left by its callers. The search leaves the last neighbor's adjusted terrain cost in CX and the dispatcher holds its success value, one, in DI. After the first iteration, the tracer uses the last candidate examined in the previous iteration. Classic 1.11 instead uses the army's current tile. On an open plain from (5,5) to (12,7), the early games take four southeast, one east and two northeast steps. Classic 1.11 takes two southeast and five east. Both paths cost seven points. [Classic route implementation](search.c) · [Warlords III tracer](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/newmv.cpp#L929)
+
+When the destination is a city, `resetLegal` opens its four tiles for route planning and restores their movement flags afterwards. `inPortCity` aligns a city tile with its northwest corner and checks up to twelve steps around the perimeter. The early games keep the index of one destination city. Classic 1.11 makes a separate `resetCity` call and also opens neutral cities for a computer-controlled land group. Warlords III supplies the function names and a related 12-step perimeter walk. The Classic binaries establish which water classes qualify, which cities open and how ownership affects restoration. [Warlords III city routines](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/newmv.cpp#L768)
+
+The whole-route comparison starts at the DOS dispatcher's original entry, executes the original preparation, city marking, scan, trace and cache functions, and compares every tile weight, terrain byte, path byte, cache entry and returned endpoint with native C. The fixtures use supplied terrain, visibility, tile classes and city records, a controlled map-distance callback, DOS memory services, a time read and a current-player query. Each edition passed 20 scenarios exercising 23 wavefront calls and 17 traces. These cover detours requiring a second pass, an impassable wall, water, hidden and random maps, two opposite corners, an AI area search, and owned, enemy, neutral and coastal cities. [Whole-route comparison](tests/search_dos.py)
+
+```powershell
+python src/modern/warlords2-classic/tests/search_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
+```

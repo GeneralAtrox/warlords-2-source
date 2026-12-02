@@ -137,7 +137,7 @@ class Original:
         self.cpu.mem_write(ptr(MOVE), bytes(move)[:12] + struct.pack("<2H", START, PATH))
         self.cpu.mem_write(PATH * 16, guarded(bytes(move.path)))
 
-    def run(self, name, *args):
+    def run(self, name, *args, instruction_limit=200000):
         cpu = self.cpu
         cs, ip = self.entries[name]
         stack = [0, STOP] + [word & 0xffff for word in args]
@@ -145,7 +145,7 @@ class Original:
         for reg, value in ((UC_X86_REG_CS, cs), (UC_X86_REG_IP, ip), (UC_X86_REG_DS, self.ds),
                            (UC_X86_REG_SS, STACK), (UC_X86_REG_SP, 0xfe00)):
             cpu.reg_write(reg, value)
-        cpu.emu_start(cs * 16 + ip, STOP * 16, count=200000)
+        cpu.emu_start(cs * 16 + ip, STOP * 16, count=instruction_limit)
         assert (cpu.reg_read(UC_X86_REG_CS), cpu.reg_read(UC_X86_REG_IP)) == (STOP, 0)
         assert cpu.reg_read(UC_X86_REG_SP) == 0xfe04
         return ct.c_int16(cpu.reg_read(UC_X86_REG_AX)).value

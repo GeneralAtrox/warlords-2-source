@@ -1,4 +1,5 @@
 #include "movement.h"
+#include "search.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -8,6 +9,9 @@
 static uint8_t terrain[W2C_MAP_WIDTH * W2C_MAP_HEIGHT];
 static int16_t weights[W2C_MAP_WIDTH * W2C_MAP_HEIGHT];
 static W2cPathCache cache;
+static uint16_t tiles[W2C_MAP_WIDTH * W2C_MAP_HEIGHT];
+static uint8_t classes[256];
+static int16_t tile_costs[128];
 static int passes, resets, allocations;
 
 static int16_t distance(int16_t x, int16_t y, int16_t xx, int16_t yy)
@@ -59,5 +63,35 @@ int main(void)
     w2c_scanThisArmyLoc(&system, 21, move.from, move.status, 0);
     CHECK(system.ai_scan_distance == 21 && system.memory_ready == 1);
     CHECK(allocations == 3 && passes == 2 && resets == 1);
+
+    /* The DOS editions take different equally short routes across this plain. */
+    {
+        static const uint8_t expected[2][8] = {
+            {3, 3, 3, 3, 2, 1, 1, 255}, {3, 3, 2, 2, 2, 2, 2, 255}
+        };
+        W2cSearch rules;
+        memset(&rules, 0, sizeof(rules));
+        memset(&system, 0, sizeof(system));
+        system.cache = &cache;
+        system.weights = weights;
+        system.terrain = terrain;
+        system.map.tiles = tiles;
+        system.map.classes = classes;
+        system.map.move_cost = tile_costs;
+        system.distance = distance;
+        system.search = &rules;
+        memset(terrain, 16 | 1, sizeof(terrain));
+        for (int edition = 0; edition < 2; ++edition) {
+            rules.edition = (W2cSearchEdition)edition;
+            system.memory_ready = 0;
+            move.from.x = 5; move.from.y = 5;
+            move.to.x = 12; move.to.y = 7;
+            move.status = 1; move.bonus = 0;
+            CHECK(w2c_testMovement(&system, &move) == 1);
+            CHECK(memcmp(move.path, expected[edition], 8) == 0);
+            CHECK(move.to.x == 12 && move.to.y == 7);
+            CHECK(w2c_generateCosting(&move, terrain, 7, costs) == 7 && costs[6] == 7);
+        }
+    }
     return 0;
 }

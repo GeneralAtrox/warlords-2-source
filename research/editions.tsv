@@ -1,0 +1,10 @@
+family	edition	sha256	original	analysis
+warlords2-classic	1.02	9f9147af74d6b616b93fa0188dfdaff162a347b0202b7d2473cad8ee88922bc2	Warlords 2/references/local-builds/classic-dos-1.02/WARLORD2.EXE	Warlords 2/decompilation/classic-1.02
+warlords2-classic	1.02a	aaaf2242f41bcfdb9b99593522ce5512433a0fa59bb1c0b8a11254fcdaf14040	Warlords 2/references/local-builds/classic-dos-1.02a-update/WARLORD2.EXE	Warlords 2/decompilation/classic-1.02a
+warlords2-classic	1.11	457618d9da5179649b03b1deba7770a01d64a51fa1af01302d722e122b1edc8f	Warlords 2/references/local-builds/classic-dos-1.11-update/WARLORD2.EXE	Warlords 2/decompilation/classic-1.11
+warlords2-deluxe	2.2	7509aa334afa82e5a5d13134a94c80b175b5919ba1af699868799186ca8d8b5f	Warlords 2/references/local-builds/deluxe-dos-2.2-gog-disc/W2.EXE	Warlords 2/decompilation/deluxe-2.2
+warlords2-deluxe	2.2.3	a240bca09995a19465e59dd78223c454104f3ef8ebf964d962f7edad74d59fd6	Warlords 2/references/local-builds/deluxe-dos-2.2.3-update/W2.EXE	Warlords 2/decompilation/deluxe-2.2.3
+warlords2-deluxe	2.2.4	7520d411e11af54ac187072c9ddb8ea9277e1a61d6f10d2249e44dd02c452bbf	Warlords 2/references/local-builds/deluxe-dos-2.2.4-gog/W2.EXE	Warlords 2/decompilation/deluxe-2.2.4
+warlords2-deluxe	2.2.4-fast-pc	8f18e2972318360517ff43ec7448e0c5229b6f9d3760f04a07065ab49ffc934a	Warlords 2/references/local-builds/deluxe-dos-2.2.4-fast-pc/W2.EXE	Warlords 2/decompilation/deluxe-2.2.4-fast-pc
+warlords2-deluxe	2.2.5-demo	29402ba6d268f9672d6ccb458820c9ff7288ea1257559ceca1c443dbff4a0a35	Warlords 2/references/local-builds/deluxe-dos-2.2.5-demo/W2.EXE	Warlords 2/decompilation/deluxe-2.2.5-demo
+warlords2-deluxe	2.2.6	a1f88f3e460ddda99ccff2f51e6e20f8fc0bd6a96ca11f9fbebba4c8b754a206	Warlords 2/references/local-builds/deluxe-dos-2.2.6-retail/W2.EXE	Warlords 2/decompilation/deluxe-2.2.6

@@ -1,0 +1,28 @@
+family	edition	caller	caller_entry	site	callee	callee_entry	evidence
+warlords2-classic	1.02	w2c_checkStore	1555:1508	1555:1549	w2c_checkThisStore	1555:1595	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_checkStore	1555:1508	1555:1568	w2c_checkThisStore	1555:1595	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_checkThisStore	1555:1595	1555:1606	w2c_onStorePath	1555:165c	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_clearStorePaths	1555:0350	1555:0363	w2c_clearStore	1555:146c	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_onStorePath	1555:165c	1555:16cf	w2c_lordsCurmv0	1a8b:0b4d	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_checkStore	1555:1508	1555:1549	w2c_checkThisStore	1555:1595	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_checkStore	1555:1508	1555:1568	w2c_checkThisStore	1555:1595	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_checkThisStore	1555:1595	1555:1606	w2c_onStorePath	1555:165c	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_clearStorePaths	1555:0350	1555:0363	w2c_clearStore	1555:146c	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_onStorePath	1555:165c	1555:16cf	w2c_lordsCurmv0	1a96:0b59	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_checkStore	1592:153d	1592:157e	w2c_checkThisStore	1592:15ca	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_checkStore	1592:153d	1592:159d	w2c_checkThisStore	1592:15ca	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_checkThisStore	1592:15ca	1592:163b	w2c_onStorePath	1592:1691	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_clearStorePaths	1592:034d	1592:0360	w2c_clearStore	1592:14a1	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_onStorePath	1592:1691	1592:1704	w2c_lordsCurmv0	1b54:0d85	UNCONDITIONAL_CALL
+warlords2-deluxe	2.2	w2d_xDataCRC32	1eea:102b	1eea:106a	w2d_xorChecksumWords	1eea:0f39	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_xHandleCRC32	1eea:0fd2	1eea:0ff8	w2d_xorChecksumWords	1eea:0f39	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_xDataCRC32	1f05:1026	1f05:1065	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_xHandleCRC32	1f05:0fcd	1f05:0ff3	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_xDataCRC32	1f05:1026	1f05:1065	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_xHandleCRC32	1f05:0fcd	1f05:0ff3	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_xDataCRC32	1f05:1026	1f05:1065	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_xHandleCRC32	1f05:0fcd	1f05:0ff3	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_xDataCRC32	1da2:1023	1da2:1062	w2d_xorChecksumWords	1da2:0f31	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_xHandleCRC32	1da2:0fca	1da2:0ff0	w2d_xorChecksumWords	1da2:0f31	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_xDataCRC32	1da8:1024	1da8:1063	w2d_xorChecksumWords	1da8:0f32	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_xHandleCRC32	1da8:0fcb	1da8:0ff1	w2d_xorChecksumWords	1da8:0f32	Original DOS relative CALL

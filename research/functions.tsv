@@ -4842,7 +4842,7 @@ warlords2-deluxe	2.2	1000:0000	entry				343
 warlords2-deluxe	2.2	1000:0157	FUN_1000_0157				19
 warlords2-deluxe	2.2	1000:016a	FUN_1000_016a				1
 warlords2-deluxe	2.2	1000:016b	FUN_1000_016b				18
-warlords2-deluxe	2.2	1000:017d	FUN_1000_017d				67
+warlords2-deluxe	2.2	1000:017d	FUN_1000_017d	__save_vectors	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		67
 warlords2-deluxe	2.2	1000:01c0	FUN_1000_01c0	__restorezero	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		45
 warlords2-deluxe	2.2	1000:01ed	FUN_1000_01ed				68
 warlords2-deluxe	2.2	1000:0231	FUN_1000_0231				65
@@ -4863,7 +4863,7 @@ warlords2-deluxe	2.2	1000:03e7	FUN_1000_03e7				6
 warlords2-deluxe	2.2	1000:03ed	FUN_1000_03ed	_NullSound	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		27
 warlords2-deluxe	2.2	1000:0408	FUN_1000_0408	_VerifyDMA	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		20
 warlords2-deluxe	2.2	1000:041c	FUN_1000_041c				4
-warlords2-deluxe	2.2	1000:0420	FUN_1000_0420				86
+warlords2-deluxe	2.2	1000:0420	FUN_1000_0420	sound_driver_present	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		86
 warlords2-deluxe	2.2	1000:047e	FUN_1000_047e	_InitDP	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		113
 warlords2-deluxe	2.2	1000:04ef	FUN_1000_04ef	_DeInitDP	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		22
 warlords2-deluxe	2.2	1000:0658	FUN_1000_0658	_mfopen	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		116
@@ -4920,7 +4920,7 @@ warlords2-deluxe	2.2	1000:14df	FUN_1000_14df	_MergeMod4	Original compiler symbol
 warlords2-deluxe	2.2	1000:153e	FUN_1000_153e				30
 warlords2-deluxe	2.2	1000:17b0	FUN_1000_17b0				4
 warlords2-deluxe	2.2	1000:17b4	FUN_1000_17b4				154
-warlords2-deluxe	2.2	1000:184e	FUN_1000_184e				35
+warlords2-deluxe	2.2	1000:184e	FUN_1000_184e	__trim_zeros	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		35
 warlords2-deluxe	2.2	1000:1871	FUN_1000_1871				405
 warlords2-deluxe	2.2	1000:1a06	FUN_1000_1a06				5
 warlords2-deluxe	2.2	1000:1a0b	FUN_1000_1a0b				779
@@ -4931,10 +4931,10 @@ warlords2-deluxe	2.2	1000:1da0	FUN_1000_1da0				48
 warlords2-deluxe	2.2	1000:1fac	FUN_1000_1fac				175
 warlords2-deluxe	2.2	1000:205d	FUN_1000_205d				201
 warlords2-deluxe	2.2	1000:2126	FUN_1000_2126				11
-warlords2-deluxe	2.2	1000:2131	FUN_1000_2131				42
+warlords2-deluxe	2.2	1000:2131	FUN_1000_2131	matherr	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		42
 warlords2-deluxe	2.2	1000:215b	FUN_1000_215b				68
 warlords2-deluxe	2.2	1000:219f	FUN_1000_219f				169
-warlords2-deluxe	2.2	1000:2248	FUN_1000_2248				44
+warlords2-deluxe	2.2	1000:2248	FUN_1000_2248	__ftol	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		44
 warlords2-deluxe	2.2	1000:2274	FUN_1000_2274				45
 warlords2-deluxe	2.2	1000:22a1	FUN_1000_22a1	__dos_getdiskfree	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		56
 warlords2-deluxe	2.2	1000:22d9	FUN_1000_22d9	__dos_getfileattr	Original compiler symbol: only direct-call operands differ; every called target already identified (donor-symbols.tsv)		32
@@ -4946,19 +4946,19 @@ warlords2-deluxe	2.2	1000:239a	FUN_1000_239a				1
 warlords2-deluxe	2.2	1000:239b	FUN_1000_239b				87
 warlords2-deluxe	2.2	1000:23f2	FUN_1000_23f2				15
 warlords2-deluxe	2.2	1000:2401	FUN_1000_2401	__exit	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		18
-warlords2-deluxe	2.2	1000:242d	FUN_1000_242d				28
+warlords2-deluxe	2.2	1000:242d	FUN_1000_242d	__F_SCOPY	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		28
 warlords2-deluxe	2.2	1000:2449	FUN_1000_2449	_getdate	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		19
 warlords2-deluxe	2.2	1000:245c	FUN_1000_245c	_gettime	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		19
 warlords2-deluxe	2.2	1000:246f	FUN_1000_246f				35
 warlords2-deluxe	2.2	1000:2492	FUN_1000_2492				7
 warlords2-deluxe	2.2	1000:24a1	FUN_1000_24a1				8
-warlords2-deluxe	2.2	1000:24af	FUN_1000_24af				145
-warlords2-deluxe	2.2	1000:2540	FUN_1000_2540				33
+warlords2-deluxe	2.2	1000:24af	FUN_1000_24af	__long_divmod	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		145
+warlords2-deluxe	2.2	1000:2540	FUN_1000_2540	__F_LXLSH	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		33
 warlords2-deluxe	2.2	1000:2564	FUN_1000_2564				103
 warlords2-deluxe	2.2	1000:25e9	FUN_1000_25e9				3
 warlords2-deluxe	2.2	1000:25ec	FUN_1000_25ec				74
 warlords2-deluxe	2.2	1000:264c	FUN_1000_264c				47
-warlords2-deluxe	2.2	1000:26b5	FUN_1000_26b5				33
+warlords2-deluxe	2.2	1000:26b5	FUN_1000_26b5	__F_SPUSH	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		33
 warlords2-deluxe	2.2	1000:26d6	FUN_1000_26d6				57
 warlords2-deluxe	2.2	1000:270f	FUN_1000_270f	__DOSERROR	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		18
 warlords2-deluxe	2.2	1000:2721	FUN_1000_2721	_isatty	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		17
@@ -4969,15 +4969,15 @@ warlords2-deluxe	2.2	1000:27fc	FUN_1000_27fc				41
 warlords2-deluxe	2.2	1000:2825	FUN_1000_2825	_mkdir	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		24
 warlords2-deluxe	2.2	1000:283d	FUN_1000_283d				93
 warlords2-deluxe	2.2	1000:289a	FUN_1000_289a				89
-warlords2-deluxe	2.2	1000:28f3	FUN_1000_28f3				23
-warlords2-deluxe	2.2	1000:290a	FUN_1000_290a				33
+warlords2-deluxe	2.2	1000:28f3	FUN_1000_28f3	__N_LXMUL	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		23
+warlords2-deluxe	2.2	1000:290a	FUN_1000_290a	__N_PCMP	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		33
 warlords2-deluxe	2.2	1000:292b	FUN_1000_292b			w2d_srand	17
 warlords2-deluxe	2.2	1000:293c	FUN_1000_293c			w2d_rand	38
 warlords2-deluxe	2.2	1000:2962	FUN_1000_2962				47
 warlords2-deluxe	2.2	1000:2991	FUN_1000_2991				24
 warlords2-deluxe	2.2	1000:29a9	FUN_1000_29a9	_rmdir	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		24
 warlords2-deluxe	2.2	1000:29c1	FUN_1000_29c1				231
-warlords2-deluxe	2.2	1000:2eb5	FUN_1000_2eb5				43
+warlords2-deluxe	2.2	1000:2eb5	FUN_1000_2eb5	__scan_digit	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		43
 warlords2-deluxe	2.2	1000:2ee0	FUN_1000_2ee0				418
 warlords2-deluxe	2.2	1000:3082	FUN_1000_3082	_segread	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		32
 warlords2-deluxe	2.2	1000:30a2	FUN_1000_30a2	_setdate	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		21
@@ -5000,7 +5000,7 @@ warlords2-deluxe	2.2	1000:38ff	FUN_1000_38ff				55
 warlords2-deluxe	2.2	1000:3936	FUN_1000_3936				41
 warlords2-deluxe	2.2	1000:395f	FUN_1000_395f				100
 warlords2-deluxe	2.2	1000:39c3	FUN_1000_39c3				90
-warlords2-deluxe	2.2	1000:3a1d	FUN_1000_3a1d				35
+warlords2-deluxe	2.2	1000:3a1d	FUN_1000_3a1d	__heap_split	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		35
 warlords2-deluxe	2.2	1000:3a40	FUN_1000_3a40				10
 warlords2-deluxe	2.2	1000:3a4a	FUN_1000_3a4a				125
 warlords2-deluxe	2.2	1000:3ac7	FUN_1000_3ac7				124
@@ -5031,7 +5031,7 @@ warlords2-deluxe	2.2	1000:446d	FUN_1000_446d				209
 warlords2-deluxe	2.2	1000:453e	FUN_1000_453e				74
 warlords2-deluxe	2.2	1000:4588	FUN_1000_4588	_fopen	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		53
 warlords2-deluxe	2.2	1000:45bd	FUN_1000_45bd				28
-warlords2-deluxe	2.2	1000:45d9	FUN_1000_45d9				130
+warlords2-deluxe	2.2	1000:45d9	FUN_1000_45d9	__ftell_adjust	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		130
 warlords2-deluxe	2.2	1000:465b	FUN_1000_465b				128
 warlords2-deluxe	2.2	1000:46db	FUN_1000_46db				224
 warlords2-deluxe	2.2	1000:47bb	FUN_1000_47bb				112
@@ -5058,10 +5058,10 @@ warlords2-deluxe	2.2	1000:51ed	FUN_1000_51ed				89
 warlords2-deluxe	2.2	1000:5246	FUN_1000_5246				65
 warlords2-deluxe	2.2	1000:52a6	FUN_1000_52a6				195
 warlords2-deluxe	2.2	1000:549c	FUN_1000_549c	__splitpath	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		42
-warlords2-deluxe	2.2	1000:54c6	FUN_1000_54c6				64
+warlords2-deluxe	2.2	1000:54c6	FUN_1000_54c6	__strputn	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		64
 warlords2-deluxe	2.2	1000:5506	FUN_1000_5506				34
 warlords2-deluxe	2.2	1000:5528	FUN_1000_5528				33
-warlords2-deluxe	2.2	1000:5549	FUN_1000_5549				40
+warlords2-deluxe	2.2	1000:5549	FUN_1000_5549	__sgetc	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		40
 warlords2-deluxe	2.2	1000:5571	FUN_1000_5571				11
 warlords2-deluxe	2.2	1000:557c	FUN_1000_557c				35
 warlords2-deluxe	2.2	1000:559f	FUN_1000_559f				36
@@ -7276,7 +7276,7 @@ warlords2-deluxe	2.2.3	1000:0000	entry				343
 warlords2-deluxe	2.2.3	1000:0157	FUN_1000_0157				19
 warlords2-deluxe	2.2.3	1000:016a	FUN_1000_016a				1
 warlords2-deluxe	2.2.3	1000:016b	FUN_1000_016b				18
-warlords2-deluxe	2.2.3	1000:017d	FUN_1000_017d				67
+warlords2-deluxe	2.2.3	1000:017d	FUN_1000_017d	__save_vectors	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		67
 warlords2-deluxe	2.2.3	1000:01c0	FUN_1000_01c0	__restorezero	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		45
 warlords2-deluxe	2.2.3	1000:01ed	FUN_1000_01ed				68
 warlords2-deluxe	2.2.3	1000:0231	FUN_1000_0231				65
@@ -7297,7 +7297,7 @@ warlords2-deluxe	2.2.3	1000:03e7	FUN_1000_03e7				6
 warlords2-deluxe	2.2.3	1000:03ed	FUN_1000_03ed	_NullSound	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		27
 warlords2-deluxe	2.2.3	1000:0408	FUN_1000_0408	_VerifyDMA	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		20
 warlords2-deluxe	2.2.3	1000:041c	FUN_1000_041c				4
-warlords2-deluxe	2.2.3	1000:0420	FUN_1000_0420				86
+warlords2-deluxe	2.2.3	1000:0420	FUN_1000_0420	sound_driver_present	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		86
 warlords2-deluxe	2.2.3	1000:047e	FUN_1000_047e	_InitDP	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		113
 warlords2-deluxe	2.2.3	1000:04ef	FUN_1000_04ef	_DeInitDP	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		22
 warlords2-deluxe	2.2.3	1000:0658	FUN_1000_0658	_mfopen	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		116
@@ -7354,7 +7354,7 @@ warlords2-deluxe	2.2.3	1000:14df	FUN_1000_14df	_MergeMod4	Original compiler symb
 warlords2-deluxe	2.2.3	1000:153e	FUN_1000_153e				30
 warlords2-deluxe	2.2.3	1000:17b0	FUN_1000_17b0				4
 warlords2-deluxe	2.2.3	1000:17b4	FUN_1000_17b4				154
-warlords2-deluxe	2.2.3	1000:184e	FUN_1000_184e				35
+warlords2-deluxe	2.2.3	1000:184e	FUN_1000_184e	__trim_zeros	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		35
 warlords2-deluxe	2.2.3	1000:1871	FUN_1000_1871				405
 warlords2-deluxe	2.2.3	1000:1a06	FUN_1000_1a06				5
 warlords2-deluxe	2.2.3	1000:1a0b	FUN_1000_1a0b				779
@@ -7365,10 +7365,10 @@ warlords2-deluxe	2.2.3	1000:1da0	FUN_1000_1da0				48
 warlords2-deluxe	2.2.3	1000:1fac	FUN_1000_1fac				175
 warlords2-deluxe	2.2.3	1000:205d	FUN_1000_205d				201
 warlords2-deluxe	2.2.3	1000:2126	FUN_1000_2126				11
-warlords2-deluxe	2.2.3	1000:2131	FUN_1000_2131				42
+warlords2-deluxe	2.2.3	1000:2131	FUN_1000_2131	matherr	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		42
 warlords2-deluxe	2.2.3	1000:215b	FUN_1000_215b				68
 warlords2-deluxe	2.2.3	1000:219f	FUN_1000_219f				169
-warlords2-deluxe	2.2.3	1000:2248	FUN_1000_2248				44
+warlords2-deluxe	2.2.3	1000:2248	FUN_1000_2248	__ftol	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		44
 warlords2-deluxe	2.2.3	1000:2274	FUN_1000_2274				45
 warlords2-deluxe	2.2.3	1000:22a1	FUN_1000_22a1	__dos_getdiskfree	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		56
 warlords2-deluxe	2.2.3	1000:22d9	FUN_1000_22d9	__dos_getfileattr	Original compiler symbol: only direct-call operands differ; every called target already identified (donor-symbols.tsv)		32
@@ -7380,19 +7380,19 @@ warlords2-deluxe	2.2.3	1000:239a	FUN_1000_239a				1
 warlords2-deluxe	2.2.3	1000:239b	FUN_1000_239b				87
 warlords2-deluxe	2.2.3	1000:23f2	FUN_1000_23f2				15
 warlords2-deluxe	2.2.3	1000:2401	FUN_1000_2401	__exit	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		18
-warlords2-deluxe	2.2.3	1000:242d	FUN_1000_242d				28
+warlords2-deluxe	2.2.3	1000:242d	FUN_1000_242d	__F_SCOPY	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		28
 warlords2-deluxe	2.2.3	1000:2449	FUN_1000_2449	_getdate	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		19
 warlords2-deluxe	2.2.3	1000:245c	FUN_1000_245c	_gettime	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		19
 warlords2-deluxe	2.2.3	1000:246f	FUN_1000_246f				35
 warlords2-deluxe	2.2.3	1000:2492	FUN_1000_2492				7
 warlords2-deluxe	2.2.3	1000:24a1	FUN_1000_24a1				8
-warlords2-deluxe	2.2.3	1000:24af	FUN_1000_24af				145
-warlords2-deluxe	2.2.3	1000:2540	FUN_1000_2540				33
+warlords2-deluxe	2.2.3	1000:24af	FUN_1000_24af	__long_divmod	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		145
+warlords2-deluxe	2.2.3	1000:2540	FUN_1000_2540	__F_LXLSH	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		33
 warlords2-deluxe	2.2.3	1000:2564	FUN_1000_2564				103
 warlords2-deluxe	2.2.3	1000:25e9	FUN_1000_25e9				3
 warlords2-deluxe	2.2.3	1000:25ec	FUN_1000_25ec				74
 warlords2-deluxe	2.2.3	1000:264c	FUN_1000_264c				47
-warlords2-deluxe	2.2.3	1000:26b5	FUN_1000_26b5				33
+warlords2-deluxe	2.2.3	1000:26b5	FUN_1000_26b5	__F_SPUSH	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		33
 warlords2-deluxe	2.2.3	1000:26d6	FUN_1000_26d6				57
 warlords2-deluxe	2.2.3	1000:270f	FUN_1000_270f	__DOSERROR	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		18
 warlords2-deluxe	2.2.3	1000:2721	FUN_1000_2721	_isatty	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		17
@@ -7403,15 +7403,15 @@ warlords2-deluxe	2.2.3	1000:27fc	FUN_1000_27fc				41
 warlords2-deluxe	2.2.3	1000:2825	FUN_1000_2825	_mkdir	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		24
 warlords2-deluxe	2.2.3	1000:283d	FUN_1000_283d				93
 warlords2-deluxe	2.2.3	1000:289a	FUN_1000_289a				89
-warlords2-deluxe	2.2.3	1000:28f3	FUN_1000_28f3				23
-warlords2-deluxe	2.2.3	1000:290a	FUN_1000_290a				33
+warlords2-deluxe	2.2.3	1000:28f3	FUN_1000_28f3	__N_LXMUL	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		23
+warlords2-deluxe	2.2.3	1000:290a	FUN_1000_290a	__N_PCMP	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		33
 warlords2-deluxe	2.2.3	1000:292b	FUN_1000_292b			w2d_srand	17
 warlords2-deluxe	2.2.3	1000:293c	FUN_1000_293c			w2d_rand	38
 warlords2-deluxe	2.2.3	1000:2962	FUN_1000_2962				47
 warlords2-deluxe	2.2.3	1000:2991	FUN_1000_2991				24
 warlords2-deluxe	2.2.3	1000:29a9	FUN_1000_29a9	_rmdir	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		24
 warlords2-deluxe	2.2.3	1000:29c1	FUN_1000_29c1				231
-warlords2-deluxe	2.2.3	1000:2eb5	FUN_1000_2eb5				43
+warlords2-deluxe	2.2.3	1000:2eb5	FUN_1000_2eb5	__scan_digit	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		43
 warlords2-deluxe	2.2.3	1000:2ee0	FUN_1000_2ee0				418
 warlords2-deluxe	2.2.3	1000:3082	FUN_1000_3082	_segread	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		32
 warlords2-deluxe	2.2.3	1000:30a2	FUN_1000_30a2	_setdate	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		21
@@ -7434,7 +7434,7 @@ warlords2-deluxe	2.2.3	1000:38ff	FUN_1000_38ff				55
 warlords2-deluxe	2.2.3	1000:3936	FUN_1000_3936				41
 warlords2-deluxe	2.2.3	1000:395f	FUN_1000_395f				100
 warlords2-deluxe	2.2.3	1000:39c3	FUN_1000_39c3				90
-warlords2-deluxe	2.2.3	1000:3a1d	FUN_1000_3a1d				35
+warlords2-deluxe	2.2.3	1000:3a1d	FUN_1000_3a1d	__heap_split	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		35
 warlords2-deluxe	2.2.3	1000:3a40	FUN_1000_3a40				10
 warlords2-deluxe	2.2.3	1000:3a4a	FUN_1000_3a4a				125
 warlords2-deluxe	2.2.3	1000:3ac7	FUN_1000_3ac7				124
@@ -7465,7 +7465,7 @@ warlords2-deluxe	2.2.3	1000:446d	FUN_1000_446d				209
 warlords2-deluxe	2.2.3	1000:453e	FUN_1000_453e				74
 warlords2-deluxe	2.2.3	1000:4588	FUN_1000_4588	_fopen	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		53
 warlords2-deluxe	2.2.3	1000:45bd	FUN_1000_45bd				28
-warlords2-deluxe	2.2.3	1000:45d9	FUN_1000_45d9				130
+warlords2-deluxe	2.2.3	1000:45d9	FUN_1000_45d9	__ftell_adjust	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		130
 warlords2-deluxe	2.2.3	1000:465b	FUN_1000_465b				128
 warlords2-deluxe	2.2.3	1000:46db	FUN_1000_46db				224
 warlords2-deluxe	2.2.3	1000:47bb	FUN_1000_47bb				112
@@ -7492,10 +7492,10 @@ warlords2-deluxe	2.2.3	1000:51ed	FUN_1000_51ed				89
 warlords2-deluxe	2.2.3	1000:5246	FUN_1000_5246				65
 warlords2-deluxe	2.2.3	1000:52a6	FUN_1000_52a6				195
 warlords2-deluxe	2.2.3	1000:549c	FUN_1000_549c	__splitpath	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		42
-warlords2-deluxe	2.2.3	1000:54c6	FUN_1000_54c6				64
+warlords2-deluxe	2.2.3	1000:54c6	FUN_1000_54c6	__strputn	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		64
 warlords2-deluxe	2.2.3	1000:5506	FUN_1000_5506				34
 warlords2-deluxe	2.2.3	1000:5528	FUN_1000_5528				33
-warlords2-deluxe	2.2.3	1000:5549	FUN_1000_5549				40
+warlords2-deluxe	2.2.3	1000:5549	FUN_1000_5549	__sgetc	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		40
 warlords2-deluxe	2.2.3	1000:5571	FUN_1000_5571				11
 warlords2-deluxe	2.2.3	1000:557c	FUN_1000_557c				35
 warlords2-deluxe	2.2.3	1000:559f	FUN_1000_559f				36
@@ -9718,7 +9718,7 @@ warlords2-deluxe	2.2.4	1000:0000	entry				343
 warlords2-deluxe	2.2.4	1000:0157	FUN_1000_0157				19
 warlords2-deluxe	2.2.4	1000:016a	FUN_1000_016a				1
 warlords2-deluxe	2.2.4	1000:016b	FUN_1000_016b				18
-warlords2-deluxe	2.2.4	1000:017d	FUN_1000_017d				67
+warlords2-deluxe	2.2.4	1000:017d	FUN_1000_017d	__save_vectors	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		67
 warlords2-deluxe	2.2.4	1000:01c0	FUN_1000_01c0	__restorezero	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		45
 warlords2-deluxe	2.2.4	1000:01ed	FUN_1000_01ed				68
 warlords2-deluxe	2.2.4	1000:0231	FUN_1000_0231				65
@@ -9739,7 +9739,7 @@ warlords2-deluxe	2.2.4	1000:03e7	FUN_1000_03e7				6
 warlords2-deluxe	2.2.4	1000:03ed	FUN_1000_03ed	_NullSound	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		27
 warlords2-deluxe	2.2.4	1000:0408	FUN_1000_0408	_VerifyDMA	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		20
 warlords2-deluxe	2.2.4	1000:041c	FUN_1000_041c				4
-warlords2-deluxe	2.2.4	1000:0420	FUN_1000_0420				86
+warlords2-deluxe	2.2.4	1000:0420	FUN_1000_0420	sound_driver_present	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		86
 warlords2-deluxe	2.2.4	1000:047e	FUN_1000_047e	_InitDP	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		113
 warlords2-deluxe	2.2.4	1000:04ef	FUN_1000_04ef	_DeInitDP	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		22
 warlords2-deluxe	2.2.4	1000:0658	FUN_1000_0658	_mfopen	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		116
@@ -9796,7 +9796,7 @@ warlords2-deluxe	2.2.4	1000:14df	FUN_1000_14df	_MergeMod4	Original compiler symb
 warlords2-deluxe	2.2.4	1000:153e	FUN_1000_153e				30
 warlords2-deluxe	2.2.4	1000:17b0	FUN_1000_17b0				4
 warlords2-deluxe	2.2.4	1000:17b4	FUN_1000_17b4				154
-warlords2-deluxe	2.2.4	1000:184e	FUN_1000_184e				35
+warlords2-deluxe	2.2.4	1000:184e	FUN_1000_184e	__trim_zeros	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		35
 warlords2-deluxe	2.2.4	1000:1871	FUN_1000_1871				405
 warlords2-deluxe	2.2.4	1000:1a06	FUN_1000_1a06				5
 warlords2-deluxe	2.2.4	1000:1a0b	FUN_1000_1a0b				779
@@ -9807,10 +9807,10 @@ warlords2-deluxe	2.2.4	1000:1da0	FUN_1000_1da0				48
 warlords2-deluxe	2.2.4	1000:1fac	FUN_1000_1fac				175
 warlords2-deluxe	2.2.4	1000:205d	FUN_1000_205d				201
 warlords2-deluxe	2.2.4	1000:2126	FUN_1000_2126				11
-warlords2-deluxe	2.2.4	1000:2131	FUN_1000_2131				42
+warlords2-deluxe	2.2.4	1000:2131	FUN_1000_2131	matherr	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		42
 warlords2-deluxe	2.2.4	1000:215b	FUN_1000_215b				68
 warlords2-deluxe	2.2.4	1000:219f	FUN_1000_219f				169
-warlords2-deluxe	2.2.4	1000:2248	FUN_1000_2248				44
+warlords2-deluxe	2.2.4	1000:2248	FUN_1000_2248	__ftol	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		44
 warlords2-deluxe	2.2.4	1000:2274	FUN_1000_2274				45
 warlords2-deluxe	2.2.4	1000:22a1	FUN_1000_22a1	__dos_getdiskfree	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		56
 warlords2-deluxe	2.2.4	1000:22d9	FUN_1000_22d9	__dos_getfileattr	Original compiler symbol: only direct-call operands differ; every called target already identified (donor-symbols.tsv)		32
@@ -9822,19 +9822,19 @@ warlords2-deluxe	2.2.4	1000:239a	FUN_1000_239a				1
 warlords2-deluxe	2.2.4	1000:239b	FUN_1000_239b				87
 warlords2-deluxe	2.2.4	1000:23f2	FUN_1000_23f2				15
 warlords2-deluxe	2.2.4	1000:2401	FUN_1000_2401	__exit	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		18
-warlords2-deluxe	2.2.4	1000:242d	FUN_1000_242d				28
+warlords2-deluxe	2.2.4	1000:242d	FUN_1000_242d	__F_SCOPY	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		28
 warlords2-deluxe	2.2.4	1000:2449	FUN_1000_2449	_getdate	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		19
 warlords2-deluxe	2.2.4	1000:245c	FUN_1000_245c	_gettime	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		19
 warlords2-deluxe	2.2.4	1000:246f	FUN_1000_246f				35
 warlords2-deluxe	2.2.4	1000:2492	FUN_1000_2492				7
 warlords2-deluxe	2.2.4	1000:24a1	FUN_1000_24a1				8
-warlords2-deluxe	2.2.4	1000:24af	FUN_1000_24af				145
-warlords2-deluxe	2.2.4	1000:2540	FUN_1000_2540				33
+warlords2-deluxe	2.2.4	1000:24af	FUN_1000_24af	__long_divmod	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		145
+warlords2-deluxe	2.2.4	1000:2540	FUN_1000_2540	__F_LXLSH	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		33
 warlords2-deluxe	2.2.4	1000:2564	FUN_1000_2564				103
 warlords2-deluxe	2.2.4	1000:25e9	FUN_1000_25e9				3
 warlords2-deluxe	2.2.4	1000:25ec	FUN_1000_25ec				74
 warlords2-deluxe	2.2.4	1000:264c	FUN_1000_264c				47
-warlords2-deluxe	2.2.4	1000:26b5	FUN_1000_26b5				33
+warlords2-deluxe	2.2.4	1000:26b5	FUN_1000_26b5	__F_SPUSH	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		33
 warlords2-deluxe	2.2.4	1000:26d6	FUN_1000_26d6				57
 warlords2-deluxe	2.2.4	1000:270f	caseD_4	__DOSERROR	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		18
 warlords2-deluxe	2.2.4	1000:2721	FUN_1000_2721	_isatty	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		17
@@ -9845,17 +9845,17 @@ warlords2-deluxe	2.2.4	1000:27fc	FUN_1000_27fc				41
 warlords2-deluxe	2.2.4	1000:2825	FUN_1000_2825	_mkdir	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		24
 warlords2-deluxe	2.2.4	1000:283d	FUN_1000_283d				93
 warlords2-deluxe	2.2.4	1000:289a	FUN_1000_289a				89
-warlords2-deluxe	2.2.4	1000:28f3	FUN_1000_28f3				23
-warlords2-deluxe	2.2.4	1000:290a	FUN_1000_290a				33
+warlords2-deluxe	2.2.4	1000:28f3	FUN_1000_28f3	__N_LXMUL	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		23
+warlords2-deluxe	2.2.4	1000:290a	FUN_1000_290a	__N_PCMP	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		33
 warlords2-deluxe	2.2.4	1000:292b	FUN_1000_292b			w2d_srand	17
 warlords2-deluxe	2.2.4	1000:293c	FUN_1000_293c			w2d_rand	38
 warlords2-deluxe	2.2.4	1000:2962	FUN_1000_2962				47
 warlords2-deluxe	2.2.4	1000:2991	FUN_1000_2991				24
 warlords2-deluxe	2.2.4	1000:29a9	FUN_1000_29a9	_rmdir	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		24
 warlords2-deluxe	2.2.4	1000:29c1	FUN_1000_29c1				20
-warlords2-deluxe	2.2.4	1000:29d5	FUN_1000_29d5				27
+warlords2-deluxe	2.2.4	1000:29d5	FUN_1000_29d5	__scan_next_arg	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		27
 warlords2-deluxe	2.2.4	1000:29f0	FUN_1000_29f0				870
-warlords2-deluxe	2.2.4	1000:2eb5	FUN_1000_2eb5				43
+warlords2-deluxe	2.2.4	1000:2eb5	FUN_1000_2eb5	__scan_digit	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		43
 warlords2-deluxe	2.2.4	1000:2ee0	FUN_1000_2ee0				418
 warlords2-deluxe	2.2.4	1000:3082	FUN_1000_3082	_segread	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		32
 warlords2-deluxe	2.2.4	1000:30a2	FUN_1000_30a2	_setdate	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		21
@@ -9882,7 +9882,7 @@ warlords2-deluxe	2.2.4	1000:38ff	FUN_1000_38ff				55
 warlords2-deluxe	2.2.4	1000:3936	FUN_1000_3936				41
 warlords2-deluxe	2.2.4	1000:395f	FUN_1000_395f				100
 warlords2-deluxe	2.2.4	1000:39c3	FUN_1000_39c3				90
-warlords2-deluxe	2.2.4	1000:3a1d	FUN_1000_3a1d				35
+warlords2-deluxe	2.2.4	1000:3a1d	FUN_1000_3a1d	__heap_split	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		35
 warlords2-deluxe	2.2.4	1000:3a40	FUN_1000_3a40				10
 warlords2-deluxe	2.2.4	1000:3a4a	FUN_1000_3a4a				125
 warlords2-deluxe	2.2.4	1000:3ac7	FUN_1000_3ac7				124
@@ -9918,7 +9918,7 @@ warlords2-deluxe	2.2.4	1000:446d	FUN_1000_446d				209
 warlords2-deluxe	2.2.4	1000:453e	FUN_1000_453e				74
 warlords2-deluxe	2.2.4	1000:4588	FUN_1000_4588	_fopen	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		53
 warlords2-deluxe	2.2.4	1000:45bd	FUN_1000_45bd				28
-warlords2-deluxe	2.2.4	1000:45d9	FUN_1000_45d9				130
+warlords2-deluxe	2.2.4	1000:45d9	FUN_1000_45d9	__ftell_adjust	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		130
 warlords2-deluxe	2.2.4	1000:465b	FUN_1000_465b				128
 warlords2-deluxe	2.2.4	1000:46db	FUN_1000_46db				224
 warlords2-deluxe	2.2.4	1000:47bb	FUN_1000_47bb				112
@@ -9945,10 +9945,10 @@ warlords2-deluxe	2.2.4	1000:51ed	FUN_1000_51ed				89
 warlords2-deluxe	2.2.4	1000:5246	FUN_1000_5246				65
 warlords2-deluxe	2.2.4	1000:52a6	FUN_1000_52a6				195
 warlords2-deluxe	2.2.4	1000:549c	FUN_1000_549c	__splitpath	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		42
-warlords2-deluxe	2.2.4	1000:54c6	FUN_1000_54c6				64
+warlords2-deluxe	2.2.4	1000:54c6	FUN_1000_54c6	__strputn	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		64
 warlords2-deluxe	2.2.4	1000:5506	FUN_1000_5506				34
 warlords2-deluxe	2.2.4	1000:5528	FUN_1000_5528				33
-warlords2-deluxe	2.2.4	1000:5549	FUN_1000_5549				40
+warlords2-deluxe	2.2.4	1000:5549	FUN_1000_5549	__sgetc	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		40
 warlords2-deluxe	2.2.4	1000:5571	FUN_1000_5571				11
 warlords2-deluxe	2.2.4	1000:557c	FUN_1000_557c				35
 warlords2-deluxe	2.2.4	1000:559f	FUN_1000_559f				36
@@ -12216,7 +12216,7 @@ warlords2-deluxe	2.2.4-fast-pc	1000:0000	entry				343
 warlords2-deluxe	2.2.4-fast-pc	1000:0157	FUN_1000_0157				19
 warlords2-deluxe	2.2.4-fast-pc	1000:016a	FUN_1000_016a				1
 warlords2-deluxe	2.2.4-fast-pc	1000:016b	FUN_1000_016b				18
-warlords2-deluxe	2.2.4-fast-pc	1000:017d	FUN_1000_017d				67
+warlords2-deluxe	2.2.4-fast-pc	1000:017d	FUN_1000_017d	__save_vectors	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		67
 warlords2-deluxe	2.2.4-fast-pc	1000:01c0	FUN_1000_01c0	__restorezero	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		45
 warlords2-deluxe	2.2.4-fast-pc	1000:01ed	FUN_1000_01ed				68
 warlords2-deluxe	2.2.4-fast-pc	1000:0231	FUN_1000_0231				65
@@ -12237,7 +12237,7 @@ warlords2-deluxe	2.2.4-fast-pc	1000:03e7	FUN_1000_03e7				6
 warlords2-deluxe	2.2.4-fast-pc	1000:03ed	FUN_1000_03ed	_NullSound	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		27
 warlords2-deluxe	2.2.4-fast-pc	1000:0408	FUN_1000_0408	_VerifyDMA	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		20
 warlords2-deluxe	2.2.4-fast-pc	1000:041c	FUN_1000_041c				4
-warlords2-deluxe	2.2.4-fast-pc	1000:0420	FUN_1000_0420				86
+warlords2-deluxe	2.2.4-fast-pc	1000:0420	FUN_1000_0420	sound_driver_present	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		86
 warlords2-deluxe	2.2.4-fast-pc	1000:047e	FUN_1000_047e	_InitDP	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		113
 warlords2-deluxe	2.2.4-fast-pc	1000:04ef	FUN_1000_04ef	_DeInitDP	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		22
 warlords2-deluxe	2.2.4-fast-pc	1000:0658	FUN_1000_0658	_mfopen	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		116
@@ -12294,7 +12294,7 @@ warlords2-deluxe	2.2.4-fast-pc	1000:14df	FUN_1000_14df	_MergeMod4	Original compi
 warlords2-deluxe	2.2.4-fast-pc	1000:153e	FUN_1000_153e				30
 warlords2-deluxe	2.2.4-fast-pc	1000:17b0	FUN_1000_17b0				4
 warlords2-deluxe	2.2.4-fast-pc	1000:17b4	FUN_1000_17b4				154
-warlords2-deluxe	2.2.4-fast-pc	1000:184e	FUN_1000_184e				35
+warlords2-deluxe	2.2.4-fast-pc	1000:184e	FUN_1000_184e	__trim_zeros	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		35
 warlords2-deluxe	2.2.4-fast-pc	1000:1871	FUN_1000_1871				405
 warlords2-deluxe	2.2.4-fast-pc	1000:1a06	FUN_1000_1a06				5
 warlords2-deluxe	2.2.4-fast-pc	1000:1a0b	FUN_1000_1a0b				779
@@ -12305,10 +12305,10 @@ warlords2-deluxe	2.2.4-fast-pc	1000:1da0	FUN_1000_1da0				48
 warlords2-deluxe	2.2.4-fast-pc	1000:1fac	FUN_1000_1fac				175
 warlords2-deluxe	2.2.4-fast-pc	1000:205d	FUN_1000_205d				201
 warlords2-deluxe	2.2.4-fast-pc	1000:2126	FUN_1000_2126				11
-warlords2-deluxe	2.2.4-fast-pc	1000:2131	FUN_1000_2131				42
+warlords2-deluxe	2.2.4-fast-pc	1000:2131	FUN_1000_2131	matherr	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		42
 warlords2-deluxe	2.2.4-fast-pc	1000:215b	FUN_1000_215b				68
 warlords2-deluxe	2.2.4-fast-pc	1000:219f	FUN_1000_219f				169
-warlords2-deluxe	2.2.4-fast-pc	1000:2248	FUN_1000_2248				44
+warlords2-deluxe	2.2.4-fast-pc	1000:2248	FUN_1000_2248	__ftol	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		44
 warlords2-deluxe	2.2.4-fast-pc	1000:2274	FUN_1000_2274				45
 warlords2-deluxe	2.2.4-fast-pc	1000:22a1	FUN_1000_22a1	__dos_getdiskfree	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		56
 warlords2-deluxe	2.2.4-fast-pc	1000:22d9	FUN_1000_22d9	__dos_getfileattr	Original compiler symbol: only direct-call operands differ; every called target already identified (donor-symbols.tsv)		32
@@ -12320,19 +12320,19 @@ warlords2-deluxe	2.2.4-fast-pc	1000:239a	FUN_1000_239a				1
 warlords2-deluxe	2.2.4-fast-pc	1000:239b	FUN_1000_239b				87
 warlords2-deluxe	2.2.4-fast-pc	1000:23f2	FUN_1000_23f2				15
 warlords2-deluxe	2.2.4-fast-pc	1000:2401	FUN_1000_2401	__exit	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		18
-warlords2-deluxe	2.2.4-fast-pc	1000:242d	FUN_1000_242d				28
+warlords2-deluxe	2.2.4-fast-pc	1000:242d	FUN_1000_242d	__F_SCOPY	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		28
 warlords2-deluxe	2.2.4-fast-pc	1000:2449	FUN_1000_2449	_getdate	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		19
 warlords2-deluxe	2.2.4-fast-pc	1000:245c	FUN_1000_245c	_gettime	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		19
 warlords2-deluxe	2.2.4-fast-pc	1000:246f	FUN_1000_246f				35
 warlords2-deluxe	2.2.4-fast-pc	1000:2492	FUN_1000_2492				7
 warlords2-deluxe	2.2.4-fast-pc	1000:24a1	FUN_1000_24a1				8
-warlords2-deluxe	2.2.4-fast-pc	1000:24af	FUN_1000_24af				145
-warlords2-deluxe	2.2.4-fast-pc	1000:2540	FUN_1000_2540				33
+warlords2-deluxe	2.2.4-fast-pc	1000:24af	FUN_1000_24af	__long_divmod	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		145
+warlords2-deluxe	2.2.4-fast-pc	1000:2540	FUN_1000_2540	__F_LXLSH	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		33
 warlords2-deluxe	2.2.4-fast-pc	1000:2564	FUN_1000_2564				103
 warlords2-deluxe	2.2.4-fast-pc	1000:25e9	FUN_1000_25e9				3
 warlords2-deluxe	2.2.4-fast-pc	1000:25ec	FUN_1000_25ec				74
 warlords2-deluxe	2.2.4-fast-pc	1000:264c	FUN_1000_264c				47
-warlords2-deluxe	2.2.4-fast-pc	1000:26b5	FUN_1000_26b5				33
+warlords2-deluxe	2.2.4-fast-pc	1000:26b5	FUN_1000_26b5	__F_SPUSH	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		33
 warlords2-deluxe	2.2.4-fast-pc	1000:26d6	FUN_1000_26d6				57
 warlords2-deluxe	2.2.4-fast-pc	1000:270f	FUN_1000_270f	__DOSERROR	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		18
 warlords2-deluxe	2.2.4-fast-pc	1000:2721	FUN_1000_2721	_isatty	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		17
@@ -12343,15 +12343,15 @@ warlords2-deluxe	2.2.4-fast-pc	1000:27fc	FUN_1000_27fc				41
 warlords2-deluxe	2.2.4-fast-pc	1000:2825	FUN_1000_2825	_mkdir	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		24
 warlords2-deluxe	2.2.4-fast-pc	1000:283d	FUN_1000_283d				93
 warlords2-deluxe	2.2.4-fast-pc	1000:289a	FUN_1000_289a				89
-warlords2-deluxe	2.2.4-fast-pc	1000:28f3	FUN_1000_28f3				23
-warlords2-deluxe	2.2.4-fast-pc	1000:290a	FUN_1000_290a				33
+warlords2-deluxe	2.2.4-fast-pc	1000:28f3	FUN_1000_28f3	__N_LXMUL	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		23
+warlords2-deluxe	2.2.4-fast-pc	1000:290a	FUN_1000_290a	__N_PCMP	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		33
 warlords2-deluxe	2.2.4-fast-pc	1000:292b	FUN_1000_292b			w2d_srand	17
 warlords2-deluxe	2.2.4-fast-pc	1000:293c	FUN_1000_293c			w2d_rand	38
 warlords2-deluxe	2.2.4-fast-pc	1000:2962	FUN_1000_2962				47
 warlords2-deluxe	2.2.4-fast-pc	1000:2991	FUN_1000_2991				24
 warlords2-deluxe	2.2.4-fast-pc	1000:29a9	FUN_1000_29a9	_rmdir	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		24
 warlords2-deluxe	2.2.4-fast-pc	1000:29c1	FUN_1000_29c1				231
-warlords2-deluxe	2.2.4-fast-pc	1000:2eb5	FUN_1000_2eb5				43
+warlords2-deluxe	2.2.4-fast-pc	1000:2eb5	FUN_1000_2eb5	__scan_digit	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		43
 warlords2-deluxe	2.2.4-fast-pc	1000:2ee0	FUN_1000_2ee0				418
 warlords2-deluxe	2.2.4-fast-pc	1000:3082	FUN_1000_3082	_segread	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		32
 warlords2-deluxe	2.2.4-fast-pc	1000:30a2	FUN_1000_30a2	_setdate	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		21
@@ -12374,7 +12374,7 @@ warlords2-deluxe	2.2.4-fast-pc	1000:38ff	FUN_1000_38ff				55
 warlords2-deluxe	2.2.4-fast-pc	1000:3936	FUN_1000_3936				41
 warlords2-deluxe	2.2.4-fast-pc	1000:395f	FUN_1000_395f				100
 warlords2-deluxe	2.2.4-fast-pc	1000:39c3	FUN_1000_39c3				90
-warlords2-deluxe	2.2.4-fast-pc	1000:3a1d	FUN_1000_3a1d				35
+warlords2-deluxe	2.2.4-fast-pc	1000:3a1d	FUN_1000_3a1d	__heap_split	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		35
 warlords2-deluxe	2.2.4-fast-pc	1000:3a40	FUN_1000_3a40				10
 warlords2-deluxe	2.2.4-fast-pc	1000:3a4a	FUN_1000_3a4a				125
 warlords2-deluxe	2.2.4-fast-pc	1000:3ac7	FUN_1000_3ac7				124
@@ -12405,7 +12405,7 @@ warlords2-deluxe	2.2.4-fast-pc	1000:446d	FUN_1000_446d				209
 warlords2-deluxe	2.2.4-fast-pc	1000:453e	FUN_1000_453e				74
 warlords2-deluxe	2.2.4-fast-pc	1000:4588	FUN_1000_4588	_fopen	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		53
 warlords2-deluxe	2.2.4-fast-pc	1000:45bd	FUN_1000_45bd				28
-warlords2-deluxe	2.2.4-fast-pc	1000:45d9	FUN_1000_45d9				130
+warlords2-deluxe	2.2.4-fast-pc	1000:45d9	FUN_1000_45d9	__ftell_adjust	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		130
 warlords2-deluxe	2.2.4-fast-pc	1000:465b	FUN_1000_465b				128
 warlords2-deluxe	2.2.4-fast-pc	1000:46db	FUN_1000_46db				224
 warlords2-deluxe	2.2.4-fast-pc	1000:47bb	FUN_1000_47bb				112
@@ -12432,10 +12432,10 @@ warlords2-deluxe	2.2.4-fast-pc	1000:51ed	FUN_1000_51ed				89
 warlords2-deluxe	2.2.4-fast-pc	1000:5246	FUN_1000_5246				65
 warlords2-deluxe	2.2.4-fast-pc	1000:52a6	FUN_1000_52a6				195
 warlords2-deluxe	2.2.4-fast-pc	1000:549c	FUN_1000_549c	__splitpath	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		42
-warlords2-deluxe	2.2.4-fast-pc	1000:54c6	FUN_1000_54c6				64
+warlords2-deluxe	2.2.4-fast-pc	1000:54c6	FUN_1000_54c6	__strputn	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		64
 warlords2-deluxe	2.2.4-fast-pc	1000:5506	FUN_1000_5506				34
 warlords2-deluxe	2.2.4-fast-pc	1000:5528	FUN_1000_5528				33
-warlords2-deluxe	2.2.4-fast-pc	1000:5549	FUN_1000_5549				40
+warlords2-deluxe	2.2.4-fast-pc	1000:5549	FUN_1000_5549	__sgetc	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		40
 warlords2-deluxe	2.2.4-fast-pc	1000:5571	FUN_1000_5571				11
 warlords2-deluxe	2.2.4-fast-pc	1000:557c	FUN_1000_557c				35
 warlords2-deluxe	2.2.4-fast-pc	1000:559f	FUN_1000_559f				36
@@ -14656,7 +14656,7 @@ warlords2-deluxe	2.2.5-demo	1000:0000	entry				343
 warlords2-deluxe	2.2.5-demo	1000:0157	FUN_1000_0157				19
 warlords2-deluxe	2.2.5-demo	1000:016a	FUN_1000_016a				1
 warlords2-deluxe	2.2.5-demo	1000:016b	FUN_1000_016b				18
-warlords2-deluxe	2.2.5-demo	1000:017d	FUN_1000_017d				67
+warlords2-deluxe	2.2.5-demo	1000:017d	FUN_1000_017d	__save_vectors	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		67
 warlords2-deluxe	2.2.5-demo	1000:01c0	FUN_1000_01c0	__restorezero	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		45
 warlords2-deluxe	2.2.5-demo	1000:01ed	FUN_1000_01ed				68
 warlords2-deluxe	2.2.5-demo	1000:0231	FUN_1000_0231				65
@@ -14677,7 +14677,7 @@ warlords2-deluxe	2.2.5-demo	1000:03e7	FUN_1000_03e7				6
 warlords2-deluxe	2.2.5-demo	1000:03ed	FUN_1000_03ed	_NullSound	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		27
 warlords2-deluxe	2.2.5-demo	1000:0408	FUN_1000_0408	_VerifyDMA	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		20
 warlords2-deluxe	2.2.5-demo	1000:041c	FUN_1000_041c				4
-warlords2-deluxe	2.2.5-demo	1000:0420	FUN_1000_0420				86
+warlords2-deluxe	2.2.5-demo	1000:0420	FUN_1000_0420	sound_driver_present	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		86
 warlords2-deluxe	2.2.5-demo	1000:047e	FUN_1000_047e	_InitDP	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		113
 warlords2-deluxe	2.2.5-demo	1000:04ef	FUN_1000_04ef	_DeInitDP	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		22
 warlords2-deluxe	2.2.5-demo	1000:0658	FUN_1000_0658	_mfopen	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		116
@@ -14734,7 +14734,7 @@ warlords2-deluxe	2.2.5-demo	1000:14df	FUN_1000_14df	_MergeMod4	Original compiler
 warlords2-deluxe	2.2.5-demo	1000:153e	FUN_1000_153e				30
 warlords2-deluxe	2.2.5-demo	1000:17b0	FUN_1000_17b0				4
 warlords2-deluxe	2.2.5-demo	1000:17b4	FUN_1000_17b4				154
-warlords2-deluxe	2.2.5-demo	1000:184e	FUN_1000_184e				35
+warlords2-deluxe	2.2.5-demo	1000:184e	FUN_1000_184e	__trim_zeros	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		35
 warlords2-deluxe	2.2.5-demo	1000:1871	FUN_1000_1871				405
 warlords2-deluxe	2.2.5-demo	1000:1a06	FUN_1000_1a06				5
 warlords2-deluxe	2.2.5-demo	1000:1a0b	FUN_1000_1a0b				779
@@ -14745,10 +14745,10 @@ warlords2-deluxe	2.2.5-demo	1000:1da0	FUN_1000_1da0				48
 warlords2-deluxe	2.2.5-demo	1000:1fac	FUN_1000_1fac				175
 warlords2-deluxe	2.2.5-demo	1000:205d	FUN_1000_205d				201
 warlords2-deluxe	2.2.5-demo	1000:2126	FUN_1000_2126				11
-warlords2-deluxe	2.2.5-demo	1000:2131	FUN_1000_2131				42
+warlords2-deluxe	2.2.5-demo	1000:2131	FUN_1000_2131	matherr	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		42
 warlords2-deluxe	2.2.5-demo	1000:215b	FUN_1000_215b				68
 warlords2-deluxe	2.2.5-demo	1000:219f	FUN_1000_219f				169
-warlords2-deluxe	2.2.5-demo	1000:2248	FUN_1000_2248				44
+warlords2-deluxe	2.2.5-demo	1000:2248	FUN_1000_2248	__ftol	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		44
 warlords2-deluxe	2.2.5-demo	1000:2274	FUN_1000_2274				45
 warlords2-deluxe	2.2.5-demo	1000:22a1	FUN_1000_22a1	__dos_getdiskfree	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		56
 warlords2-deluxe	2.2.5-demo	1000:22d9	FUN_1000_22d9	__dos_getfileattr	Original compiler symbol: only direct-call operands differ; every called target already identified (donor-symbols.tsv)		32
@@ -14760,19 +14760,19 @@ warlords2-deluxe	2.2.5-demo	1000:239a	FUN_1000_239a				1
 warlords2-deluxe	2.2.5-demo	1000:239b	FUN_1000_239b				87
 warlords2-deluxe	2.2.5-demo	1000:23f2	FUN_1000_23f2				15
 warlords2-deluxe	2.2.5-demo	1000:2401	FUN_1000_2401	__exit	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		18
-warlords2-deluxe	2.2.5-demo	1000:242d	FUN_1000_242d				28
+warlords2-deluxe	2.2.5-demo	1000:242d	FUN_1000_242d	__F_SCOPY	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		28
 warlords2-deluxe	2.2.5-demo	1000:2449	FUN_1000_2449	_getdate	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		19
 warlords2-deluxe	2.2.5-demo	1000:245c	FUN_1000_245c	_gettime	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		19
 warlords2-deluxe	2.2.5-demo	1000:246f	FUN_1000_246f				35
 warlords2-deluxe	2.2.5-demo	1000:2492	FUN_1000_2492				7
 warlords2-deluxe	2.2.5-demo	1000:24a1	FUN_1000_24a1				8
-warlords2-deluxe	2.2.5-demo	1000:24af	FUN_1000_24af				145
-warlords2-deluxe	2.2.5-demo	1000:2540	FUN_1000_2540				33
+warlords2-deluxe	2.2.5-demo	1000:24af	FUN_1000_24af	__long_divmod	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		145
+warlords2-deluxe	2.2.5-demo	1000:2540	FUN_1000_2540	__F_LXLSH	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		33
 warlords2-deluxe	2.2.5-demo	1000:2564	FUN_1000_2564				103
 warlords2-deluxe	2.2.5-demo	1000:25e9	FUN_1000_25e9				3
 warlords2-deluxe	2.2.5-demo	1000:25ec	FUN_1000_25ec				74
 warlords2-deluxe	2.2.5-demo	1000:264c	FUN_1000_264c				47
-warlords2-deluxe	2.2.5-demo	1000:26b5	FUN_1000_26b5				33
+warlords2-deluxe	2.2.5-demo	1000:26b5	FUN_1000_26b5	__F_SPUSH	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		33
 warlords2-deluxe	2.2.5-demo	1000:26d6	FUN_1000_26d6				57
 warlords2-deluxe	2.2.5-demo	1000:270f	FUN_1000_270f	__DOSERROR	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		18
 warlords2-deluxe	2.2.5-demo	1000:2721	FUN_1000_2721	_isatty	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		17
@@ -14783,15 +14783,15 @@ warlords2-deluxe	2.2.5-demo	1000:27fc	FUN_1000_27fc				41
 warlords2-deluxe	2.2.5-demo	1000:2825	FUN_1000_2825	_mkdir	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		24
 warlords2-deluxe	2.2.5-demo	1000:283d	FUN_1000_283d				93
 warlords2-deluxe	2.2.5-demo	1000:289a	FUN_1000_289a				89
-warlords2-deluxe	2.2.5-demo	1000:28f3	FUN_1000_28f3				23
-warlords2-deluxe	2.2.5-demo	1000:290a	FUN_1000_290a				33
+warlords2-deluxe	2.2.5-demo	1000:28f3	FUN_1000_28f3	__N_LXMUL	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		23
+warlords2-deluxe	2.2.5-demo	1000:290a	FUN_1000_290a	__N_PCMP	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		33
 warlords2-deluxe	2.2.5-demo	1000:292b	FUN_1000_292b			w2d_srand	17
 warlords2-deluxe	2.2.5-demo	1000:293c	FUN_1000_293c			w2d_rand	38
 warlords2-deluxe	2.2.5-demo	1000:2962	FUN_1000_2962				47
 warlords2-deluxe	2.2.5-demo	1000:2991	FUN_1000_2991				24
 warlords2-deluxe	2.2.5-demo	1000:29a9	FUN_1000_29a9	_rmdir	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		24
 warlords2-deluxe	2.2.5-demo	1000:29c1	FUN_1000_29c1				231
-warlords2-deluxe	2.2.5-demo	1000:2eb5	FUN_1000_2eb5				43
+warlords2-deluxe	2.2.5-demo	1000:2eb5	FUN_1000_2eb5	__scan_digit	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		43
 warlords2-deluxe	2.2.5-demo	1000:2ee0	FUN_1000_2ee0				418
 warlords2-deluxe	2.2.5-demo	1000:3082	FUN_1000_3082	_segread	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		32
 warlords2-deluxe	2.2.5-demo	1000:30a2	FUN_1000_30a2	_setdate	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		21
@@ -14814,7 +14814,7 @@ warlords2-deluxe	2.2.5-demo	1000:38ff	FUN_1000_38ff				55
 warlords2-deluxe	2.2.5-demo	1000:3936	FUN_1000_3936				41
 warlords2-deluxe	2.2.5-demo	1000:395f	FUN_1000_395f				100
 warlords2-deluxe	2.2.5-demo	1000:39c3	FUN_1000_39c3				90
-warlords2-deluxe	2.2.5-demo	1000:3a1d	FUN_1000_3a1d				35
+warlords2-deluxe	2.2.5-demo	1000:3a1d	FUN_1000_3a1d	__heap_split	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		35
 warlords2-deluxe	2.2.5-demo	1000:3a40	FUN_1000_3a40				10
 warlords2-deluxe	2.2.5-demo	1000:3a4a	FUN_1000_3a4a				125
 warlords2-deluxe	2.2.5-demo	1000:3ac7	FUN_1000_3ac7				124
@@ -14845,7 +14845,7 @@ warlords2-deluxe	2.2.5-demo	1000:446d	FUN_1000_446d				209
 warlords2-deluxe	2.2.5-demo	1000:453e	FUN_1000_453e				74
 warlords2-deluxe	2.2.5-demo	1000:4588	FUN_1000_4588	_fopen	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		53
 warlords2-deluxe	2.2.5-demo	1000:45bd	FUN_1000_45bd				28
-warlords2-deluxe	2.2.5-demo	1000:45d9	FUN_1000_45d9				130
+warlords2-deluxe	2.2.5-demo	1000:45d9	FUN_1000_45d9	__ftell_adjust	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		130
 warlords2-deluxe	2.2.5-demo	1000:465b	FUN_1000_465b				128
 warlords2-deluxe	2.2.5-demo	1000:46db	FUN_1000_46db				224
 warlords2-deluxe	2.2.5-demo	1000:47bb	FUN_1000_47bb				112
@@ -14872,10 +14872,10 @@ warlords2-deluxe	2.2.5-demo	1000:51ed	FUN_1000_51ed				89
 warlords2-deluxe	2.2.5-demo	1000:5246	FUN_1000_5246				65
 warlords2-deluxe	2.2.5-demo	1000:52a6	FUN_1000_52a6				195
 warlords2-deluxe	2.2.5-demo	1000:549c	FUN_1000_549c	__splitpath	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		42
-warlords2-deluxe	2.2.5-demo	1000:54c6	FUN_1000_54c6				64
+warlords2-deluxe	2.2.5-demo	1000:54c6	FUN_1000_54c6	__strputn	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		64
 warlords2-deluxe	2.2.5-demo	1000:5506	FUN_1000_5506				34
 warlords2-deluxe	2.2.5-demo	1000:5528	FUN_1000_5528				33
-warlords2-deluxe	2.2.5-demo	1000:5549	FUN_1000_5549				40
+warlords2-deluxe	2.2.5-demo	1000:5549	FUN_1000_5549	__sgetc	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		40
 warlords2-deluxe	2.2.5-demo	1000:5571	FUN_1000_5571				11
 warlords2-deluxe	2.2.5-demo	1000:557c	FUN_1000_557c				35
 warlords2-deluxe	2.2.5-demo	1000:559f	FUN_1000_559f				36
@@ -17089,7 +17089,7 @@ warlords2-deluxe	2.2.6	1000:0000	entry				343
 warlords2-deluxe	2.2.6	1000:0157	FUN_1000_0157				19
 warlords2-deluxe	2.2.6	1000:016a	FUN_1000_016a				1
 warlords2-deluxe	2.2.6	1000:016b	FUN_1000_016b				18
-warlords2-deluxe	2.2.6	1000:017d	FUN_1000_017d				67
+warlords2-deluxe	2.2.6	1000:017d	FUN_1000_017d	__save_vectors	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		67
 warlords2-deluxe	2.2.6	1000:01c0	FUN_1000_01c0	__restorezero	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		45
 warlords2-deluxe	2.2.6	1000:01ed	FUN_1000_01ed				68
 warlords2-deluxe	2.2.6	1000:0231	FUN_1000_0231				65
@@ -17110,7 +17110,7 @@ warlords2-deluxe	2.2.6	1000:03e7	FUN_1000_03e7				6
 warlords2-deluxe	2.2.6	1000:03ed	FUN_1000_03ed	_NullSound	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		27
 warlords2-deluxe	2.2.6	1000:0408	FUN_1000_0408	_VerifyDMA	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		20
 warlords2-deluxe	2.2.6	1000:041c	FUN_1000_041c				4
-warlords2-deluxe	2.2.6	1000:0420	FUN_1000_0420				86
+warlords2-deluxe	2.2.6	1000:0420	FUN_1000_0420	sound_driver_present	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		86
 warlords2-deluxe	2.2.6	1000:047e	FUN_1000_047e	_InitDP	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		113
 warlords2-deluxe	2.2.6	1000:04ef	FUN_1000_04ef	_DeInitDP	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		22
 warlords2-deluxe	2.2.6	1000:0658	FUN_1000_0658	_mfopen	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		116
@@ -17167,7 +17167,7 @@ warlords2-deluxe	2.2.6	1000:14df	FUN_1000_14df	_MergeMod4	Original compiler symb
 warlords2-deluxe	2.2.6	1000:153e	FUN_1000_153e				30
 warlords2-deluxe	2.2.6	1000:17b0	FUN_1000_17b0				4
 warlords2-deluxe	2.2.6	1000:17b4	FUN_1000_17b4				154
-warlords2-deluxe	2.2.6	1000:184e	FUN_1000_184e				35
+warlords2-deluxe	2.2.6	1000:184e	FUN_1000_184e	__trim_zeros	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		35
 warlords2-deluxe	2.2.6	1000:1871	FUN_1000_1871				405
 warlords2-deluxe	2.2.6	1000:1a06	FUN_1000_1a06				5
 warlords2-deluxe	2.2.6	1000:1a0b	FUN_1000_1a0b				779
@@ -17178,10 +17178,10 @@ warlords2-deluxe	2.2.6	1000:1da0	FUN_1000_1da0				48
 warlords2-deluxe	2.2.6	1000:1fac	FUN_1000_1fac				175
 warlords2-deluxe	2.2.6	1000:205d	FUN_1000_205d				201
 warlords2-deluxe	2.2.6	1000:2126	FUN_1000_2126				11
-warlords2-deluxe	2.2.6	1000:2131	FUN_1000_2131				42
+warlords2-deluxe	2.2.6	1000:2131	FUN_1000_2131	matherr	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		42
 warlords2-deluxe	2.2.6	1000:215b	FUN_1000_215b				68
 warlords2-deluxe	2.2.6	1000:219f	FUN_1000_219f				169
-warlords2-deluxe	2.2.6	1000:2248	FUN_1000_2248				44
+warlords2-deluxe	2.2.6	1000:2248	FUN_1000_2248	__ftol	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		44
 warlords2-deluxe	2.2.6	1000:2274	FUN_1000_2274				45
 warlords2-deluxe	2.2.6	1000:22a1	FUN_1000_22a1	__dos_getdiskfree	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		56
 warlords2-deluxe	2.2.6	1000:22d9	FUN_1000_22d9	__dos_getfileattr	Original compiler symbol: only direct-call operands differ; every called target already identified (donor-symbols.tsv)		32
@@ -17193,19 +17193,19 @@ warlords2-deluxe	2.2.6	1000:239a	FUN_1000_239a				1
 warlords2-deluxe	2.2.6	1000:239b	FUN_1000_239b				87
 warlords2-deluxe	2.2.6	1000:23f2	FUN_1000_23f2				15
 warlords2-deluxe	2.2.6	1000:2401	FUN_1000_2401	__exit	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		18
-warlords2-deluxe	2.2.6	1000:242d	FUN_1000_242d				28
+warlords2-deluxe	2.2.6	1000:242d	FUN_1000_242d	__F_SCOPY	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		28
 warlords2-deluxe	2.2.6	1000:2449	FUN_1000_2449	_getdate	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		19
 warlords2-deluxe	2.2.6	1000:245c	FUN_1000_245c	_gettime	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		19
 warlords2-deluxe	2.2.6	1000:246f	FUN_1000_246f				35
 warlords2-deluxe	2.2.6	1000:2492	FUN_1000_2492				7
 warlords2-deluxe	2.2.6	1000:24a1	FUN_1000_24a1				8
-warlords2-deluxe	2.2.6	1000:24af	FUN_1000_24af				145
-warlords2-deluxe	2.2.6	1000:2540	FUN_1000_2540				33
+warlords2-deluxe	2.2.6	1000:24af	FUN_1000_24af	__long_divmod	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		145
+warlords2-deluxe	2.2.6	1000:2540	FUN_1000_2540	__F_LXLSH	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		33
 warlords2-deluxe	2.2.6	1000:2564	FUN_1000_2564				103
 warlords2-deluxe	2.2.6	1000:25e9	FUN_1000_25e9				3
 warlords2-deluxe	2.2.6	1000:25ec	FUN_1000_25ec				74
 warlords2-deluxe	2.2.6	1000:264c	FUN_1000_264c				47
-warlords2-deluxe	2.2.6	1000:26b5	FUN_1000_26b5				33
+warlords2-deluxe	2.2.6	1000:26b5	FUN_1000_26b5	__F_SPUSH	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		33
 warlords2-deluxe	2.2.6	1000:26d6	FUN_1000_26d6				57
 warlords2-deluxe	2.2.6	1000:270f	FUN_1000_270f	__DOSERROR	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		18
 warlords2-deluxe	2.2.6	1000:2721	FUN_1000_2721	_isatty	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		17
@@ -17216,15 +17216,15 @@ warlords2-deluxe	2.2.6	1000:27fc	FUN_1000_27fc				41
 warlords2-deluxe	2.2.6	1000:2825	FUN_1000_2825	_mkdir	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		24
 warlords2-deluxe	2.2.6	1000:283d	FUN_1000_283d				93
 warlords2-deluxe	2.2.6	1000:289a	FUN_1000_289a				89
-warlords2-deluxe	2.2.6	1000:28f3	FUN_1000_28f3				23
-warlords2-deluxe	2.2.6	1000:290a	FUN_1000_290a				33
+warlords2-deluxe	2.2.6	1000:28f3	FUN_1000_28f3	__N_LXMUL	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		23
+warlords2-deluxe	2.2.6	1000:290a	FUN_1000_290a	__N_PCMP	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		33
 warlords2-deluxe	2.2.6	1000:292b	FUN_1000_292b			w2d_srand	17
 warlords2-deluxe	2.2.6	1000:293c	FUN_1000_293c			w2d_rand	38
 warlords2-deluxe	2.2.6	1000:2962	FUN_1000_2962				47
 warlords2-deluxe	2.2.6	1000:2991	FUN_1000_2991				24
 warlords2-deluxe	2.2.6	1000:29a9	FUN_1000_29a9	_rmdir	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		24
 warlords2-deluxe	2.2.6	1000:29c1	FUN_1000_29c1				231
-warlords2-deluxe	2.2.6	1000:2eb5	FUN_1000_2eb5				43
+warlords2-deluxe	2.2.6	1000:2eb5	FUN_1000_2eb5	__scan_digit	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		43
 warlords2-deluxe	2.2.6	1000:2ee0	FUN_1000_2ee0				418
 warlords2-deluxe	2.2.6	1000:3082	FUN_1000_3082	_segread	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		32
 warlords2-deluxe	2.2.6	1000:30a2	FUN_1000_30a2	_setdate	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		21
@@ -17247,7 +17247,7 @@ warlords2-deluxe	2.2.6	1000:38ff	FUN_1000_38ff				55
 warlords2-deluxe	2.2.6	1000:3936	FUN_1000_3936				41
 warlords2-deluxe	2.2.6	1000:395f	FUN_1000_395f				100
 warlords2-deluxe	2.2.6	1000:39c3	FUN_1000_39c3				90
-warlords2-deluxe	2.2.6	1000:3a1d	FUN_1000_3a1d				35
+warlords2-deluxe	2.2.6	1000:3a1d	FUN_1000_3a1d	__heap_split	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		35
 warlords2-deluxe	2.2.6	1000:3a40	FUN_1000_3a40				10
 warlords2-deluxe	2.2.6	1000:3a4a	FUN_1000_3a4a				125
 warlords2-deluxe	2.2.6	1000:3ac7	FUN_1000_3ac7				124
@@ -17278,7 +17278,7 @@ warlords2-deluxe	2.2.6	1000:446d	FUN_1000_446d				209
 warlords2-deluxe	2.2.6	1000:453e	FUN_1000_453e				74
 warlords2-deluxe	2.2.6	1000:4588	FUN_1000_4588	_fopen	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		53
 warlords2-deluxe	2.2.6	1000:45bd	FUN_1000_45bd				28
-warlords2-deluxe	2.2.6	1000:45d9	FUN_1000_45d9				130
+warlords2-deluxe	2.2.6	1000:45d9	FUN_1000_45d9	__ftell_adjust	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		130
 warlords2-deluxe	2.2.6	1000:465b	FUN_1000_465b				128
 warlords2-deluxe	2.2.6	1000:46db	FUN_1000_46db				224
 warlords2-deluxe	2.2.6	1000:47bb	FUN_1000_47bb				112
@@ -17305,10 +17305,10 @@ warlords2-deluxe	2.2.6	1000:51ed	FUN_1000_51ed				89
 warlords2-deluxe	2.2.6	1000:5246	FUN_1000_5246				65
 warlords2-deluxe	2.2.6	1000:52a6	FUN_1000_52a6				195
 warlords2-deluxe	2.2.6	1000:549c	FUN_1000_549c	__splitpath	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		42
-warlords2-deluxe	2.2.6	1000:54c6	FUN_1000_54c6				64
+warlords2-deluxe	2.2.6	1000:54c6	FUN_1000_54c6	__strputn	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		64
 warlords2-deluxe	2.2.6	1000:5506	FUN_1000_5506				34
 warlords2-deluxe	2.2.6	1000:5528	FUN_1000_5528				33
-warlords2-deluxe	2.2.6	1000:5549	FUN_1000_5549				40
+warlords2-deluxe	2.2.6	1000:5549	FUN_1000_5549	__sgetc	Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)		40
 warlords2-deluxe	2.2.6	1000:5571	FUN_1000_5571				11
 warlords2-deluxe	2.2.6	1000:557c	FUN_1000_557c				35
 warlords2-deluxe	2.2.6	1000:559f	FUN_1000_559f				36

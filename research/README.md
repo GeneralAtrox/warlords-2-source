@@ -9,6 +9,7 @@ Each address is a segmented Ghidra address in the corresponding edition's analys
 | [Functions](functions.tsv) | Every indexed entry with its original listing label, available naming evidence and C name where reconstructed |
 | [Compiler symbol matches](donor-symbols.tsv) | 831 edition-specific identifications from 115 original Borland symbol names, with complete function hashes and file offsets in at least two shipping companion programs per match |
 | [Classic edition matches](classic-edition-matches.tsv) | Complete instruction and direct-callee matches for 179 functions in 1.02a and 176 in 1.11, compared with Classic 1.02. Each row gives both file offsets, both hashes and the names of known functions from the 1.02 community listing. |
+| [Classic and Deluxe matches](classic-deluxe-matches.tsv) | 462 edition-specific matches between Classic 1.02 and the six Deluxe executables, including offsets, hashes, callees and the source line for each available community name. |
 | [Calls](calls.tsv) | Calls from the analysis export, including unresolved sites where the export records them |
 | [Calls within the compiled modules](call-map.tsv) | Direct calls between reconstructed routines |
 | [Callers still to reconstruct](callers.tsv) | Unported game routines that call a recovered function |
@@ -18,6 +19,8 @@ A generated address label or a name from a community listing is a starting point
 To check the maps, run `python tools/verify_maps.py PATH_TO_ResearchFiles` from the checkout with the archived executables and per-release Ghidra exports available. Add `--write` to regenerate the tables after reviewing a source change.
 
 The Classic projects were cross-checked against the published 1.02 listings and hand labels. [Classic reference](https://github.com/jstrand/warlords2-remake/tree/4854c266ac6b20ad725c7494a11affb3cf52ca12)
+
+Run `python tools/match_classic_editions.py PATH_TO_ResearchFiles --deluxe` to reproduce the cross-game matches. The decoder stops at the next indexed entry in each executable and follows every reachable branch to a return. A match requires a unique instruction sequence in both games and a verified match for every direct callee. Among the 462 matches, 456 have identical bytes and six differ only in call addresses. The Classic community listing supplies a name for 355 rows. These include 97 Deluxe entries that previously had only an address label. The function index records that provenance and gives original compiler symbols priority. For example, the shared routines cover DOS interrupt-vector setup, sound-driver detection and parts of the standard library. [Pinned Classic labels](https://github.com/jstrand/warlords2-remake/blob/4854c266ac6b20ad725c7494a11affb3cf52ca12/tools/ghidra/war2_labels.txt)
 
 The six Deluxe exports identify 37,291 caller/target pairs including the separately verified checksum calls. The current map locates 56,468 individual call instructions. A caller can invoke the same routine from several places. For 532 pairs the exact instruction is still unresolved and the site column remains blank. Indirect calls with unknown targets are outside these counts. [Call map](calls.tsv) · [Original file offsets and instruction bytes](deluxe-call-sites.tsv)
 

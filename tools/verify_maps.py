@@ -8,6 +8,8 @@ import re
 import struct
 import sys
 
+from classic_labels import hand_labels
+
 
 ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / "research"
@@ -71,6 +73,65 @@ def deluxe_checksum_calls(image, names, index, mapped):
         yield caller, f"{seg}:{site:04x}", worker, "Original DOS relative CALL"
 
 
+def verified_classic_labels(research, editions, deluxe_sites):
+    classic, = [e for e in editions if e["family"].endswith("classic") and e["edition"] == "1.02"]
+    reference = (research / classic["original"]).read_bytes()
+    classic_dir = research / classic["analysis"]
+    offsets = {r["address"]: int(r["original_file_offset"], 16) for r in read_table(classic_dir / "functions.tsv")}
+    labels = hand_labels(research)
+    rows = read_table(RESEARCH / "classic-deluxe-matches.tsv")
+    if {r["edition"] for r in rows} != {e["edition"] for e in editions if e["family"].endswith("deluxe")}:
+        raise ValueError("Unexpected Classic/Deluxe comparison editions")
+    source_calls = {(r["caller"], r["call_site"]): r["callee"] for r in read_table(classic_dir / "calls.tsv")}
+    verified = {}
+    for release in (e for e in editions if e["family"].endswith("deluxe")):
+        version = release["edition"]
+        target_image = (research / release["original"]).read_bytes()
+        index = {r["ghidra_entry"]: int(r["input_file_offset"], 16)
+                 for r in read_table(research / release["analysis"] / "functions.tsv")}
+        matching = [r for r in rows if r["edition"] == version]
+        mapped = {r["baseline_address"]: r["address"] for r in matching}
+        target_calls = {}
+        for call in deluxe_sites[version]:
+            target_calls.setdefault(call["caller"], []).append(call)
+        if len(matching) != len(mapped) or len(set(mapped.values())) != len(mapped):
+            raise ValueError(f"Ambiguous Classic/Deluxe match for {version}")
+        for row in matching:
+            source, target = row["baseline_address"], row["address"]
+            start, pos, size = offsets[source], index[target], int(row["bytes"])
+            left, right = reference[start:start+size], target_image[pos:pos+size]
+            name, line = labels.get(source, ("", ""))
+            if (size < 16 or start != int(row["baseline_file_offset"], 16) or pos != int(row["file_offset"], 16)
+                    or hashlib.sha256(left).hexdigest() != row["baseline_sha256"]
+                    or hashlib.sha256(right).hexdigest() != row["sha256"]
+                    or (name, str(line)) != (row["community_name"], row["label_line"])):
+                raise ValueError(f"Classic/Deluxe name or function bytes differ at {version} {target}")
+            lcallees = row["baseline_callees"].split(",") if row["baseline_callees"] else []
+            rcallees = row["callees"].split(",") if row["callees"] else []
+            if [mapped.get(a) for a in lcallees] != rcallees:
+                raise ValueError(f"Classic/Deluxe callees differ at {version} {target}")
+            allowed, observed = set(), []
+            segment, ip = source.split(":")
+            for call in target_calls.get(target, ()):
+                at = int(call["original_file_offset"], 16) - pos
+                width = len(bytes.fromhex(call["original_bytes"]))
+                if 0 <= at and at + width <= size:
+                    site = f"{segment}:{(int(ip, 16) + at) & 65535:04x}"
+                    callee = source_calls.get((source, site))
+                    if mapped.get(callee) != call["target"] or left[at] != right[at]:
+                        raise ValueError(f"Classic/Deluxe call destination differs at {version} {target}+{at}")
+                    observed.append(call["target"])
+                    allowed.update(range(at + 1, at + width))
+            if sorted(observed) != sorted(rcallees):
+                raise ValueError(f"Unverified Classic/Deluxe call sites at {version} {target}")
+            comparison = "complete original bytes" if left == right else "only direct call operands differ"
+            if row["comparison"] != comparison or any(a != b and i not in allowed for i, (a, b) in enumerate(zip(left, right))):
+                raise ValueError(f"Classic/Deluxe instructions differ at {version} {target}")
+            if name:
+                verified[version, target] = name
+    return verified
+
+
 def deluxe_calls(folder, image, index, records, checksum):
     flat = (folder / "flat-analysis.exe").read_bytes()
     header = struct.unpack_from("<H", flat, 8)[0] * 16
@@ -125,6 +186,7 @@ def main():
     deluxe_sites = {}
     for row in read_table(RESEARCH / "deluxe-call-sites.tsv"):
         deluxe_sites.setdefault(row["edition"], []).append(row)
+    shared_labels = verified_classic_labels(args.research, editions, deluxe_sites)
     classic_matches = {}
     for row in read_table(RESEARCH / "classic-edition-matches.tsv"):
         for edition, prefix in ((row["edition"], ""), ("1.02", "baseline_")):
@@ -176,6 +238,9 @@ def main():
         labels = evidence_labels(folder, family)
         for address, item in index.items():
             label, basis = labels.get(address, ("", ""))
+            if family.endswith("deluxe") and not label and (version, address) in shared_labels:
+                label = shared_labels[version, address]
+                basis = "Community hand label from Classic 1.02; complete instruction and callee match (classic-deluxe-matches.tsv)"
             match = classic_matches.get((version, address)) if family.endswith("classic") else None
             if match:
                 hand_name, start, length, digest = match

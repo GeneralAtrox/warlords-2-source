@@ -6,12 +6,9 @@ from dataclasses import dataclass
 from hashlib import sha256
 import io
 from pathlib import Path
-import re
 
+from classic_labels import hand_labels
 from match_donor_symbols import ROOT, normalized, routine, table
-
-
-LABEL_HASH = "dba564ccf68bcbffc99b9bcedecdd55e49816e41ea727636571920978bb5b3dd"
 
 
 @dataclass
@@ -22,23 +19,33 @@ class Entry:
     file_offset: int
 
 
-def load_release(research, release):
+def load_release(research, release, *, deluxe_sites=None, bound_by_entry=False):
     image = (research / release["original"]).read_bytes()
     if sha256(image).hexdigest() != release["sha256"]:
         raise ValueError(f"Wrong executable for {release['edition']}")
     folder = research / release["analysis"]
-    graph = {(r["caller"], r["call_site"]): r["callee"] for r in table(folder / "calls.tsv")}
+    if deluxe_sites is None:
+        graph = {(r["caller"], r["call_site"]): r["callee"] for r in table(folder / "calls.tsv")}
+        address_key, offset_key = "address", "original_file_offset"
+    else:
+        graph = {(r["caller"], r["site"]): r["target"] for r in deluxe_sites}
+        address_key, offset_key = "ghidra_entry", "input_file_offset"
+    entries = table(folder / "functions.tsv")
+    offsets = sorted({int(row[offset_key], 16) for row in entries})
+    next_offset = dict(zip(offsets, offsets[1:] + [len(image)]))
     index = defaultdict(list)
-    for row in table(folder / "functions.tsv"):
-        offset = int(row["original_file_offset"], 16)
-        result = routine(image, offset, min(4096, len(image) - offset), reject_indirect_calls=True)
+    for row in entries:
+        offset = int(row[offset_key], 16)
+        stop = next_offset[offset] if bound_by_entry else len(image)
+        result = routine(image, offset, min(4096, stop - offset), reject_indirect_calls=True)
         if not result:
             continue
         body, calls = result
-        seg, ip = row["address"].split(":")
-        callees = tuple(graph.get((row["address"], f"{seg}:{(int(ip, 16) + pos) & 65535:04x}"))
+        address = row[address_key]
+        seg, ip = address.split(":")
+        callees = tuple(graph.get((address, f"{seg}:{(int(ip, 16) + pos) & 65535:04x}"))
                         for pos, _, _ in calls)
-        index[normalized(body, calls)].append(Entry(row["address"], body, callees, offset))
+        index[normalized(body, calls)].append(Entry(address, body, callees, offset))
     return {signature: entries[0] for signature, entries in index.items() if len(entries) == 1}
 
 
@@ -59,35 +66,27 @@ def match(reference, other):
         mapped.update(more)
 
 
-def hand_labels(research):
-    source = research / "Warlords 2/references/jstrand-classic/tools/ghidra/war2_labels.txt"
-    raw = source.read_bytes()
-    if sha256(raw).hexdigest() != LABEL_HASH:
-        raise ValueError("Unexpected version of the Classic 1.02 hand labels")
-    labels = {}
-    for number, line in enumerate(raw.decode("utf-8").splitlines(), 1):
-        parsed = re.match(r"^([\da-fA-F]{4}):([\da-fA-F]{4})\s+func\s+([\w.]+)", line)
-        if parsed:
-            segment, ip, label = parsed.groups()
-            address = f"{int(segment, 16) + 0x1000:04x}:{ip.lower()}"
-            labels[address] = (label, number)
-    return labels
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("research", type=Path)
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--deluxe", action="store_true", help="Compare Deluxe with Classic 1.02")
     args = parser.parse_args()
-    releases = [r for r in table(ROOT / "research/editions.tsv") if r["family"] == "warlords2-classic"]
-    source, = [r for r in releases if r["edition"] == "1.02"]
-    baseline = load_release(args.research, source)
+    releases = table(ROOT / "research/editions.tsv")
+    source, = [r for r in releases if r["family"] == "warlords2-classic" and r["edition"] == "1.02"]
+    family = "warlords2-deluxe" if args.deluxe else "warlords2-classic"
+    baseline = load_release(args.research, source, bound_by_entry=args.deluxe)
+    sites = defaultdict(list)
+    if args.deluxe:
+        for row in table(ROOT / "research/deluxe-call-sites.tsv"):
+            sites[row["edition"]].append(row)
     labels = hand_labels(args.research)
     rows = []
     for release in releases:
-        if release == source:
+        if release == source or release["family"] != family:
             continue
-        other = load_release(args.research, release)
+        other = load_release(args.research, release, bound_by_entry=args.deluxe,
+                             deluxe_sites=sites[release["edition"]] if args.deluxe else None)
         matched = match(baseline, other)
         for signature, a in baseline.items():
             if a.address not in matched:
@@ -103,11 +102,12 @@ def main():
     writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
     writer.writerow("edition baseline_address address baseline_file_offset file_offset community_name label_line bytes baseline_sha256 sha256 baseline_callees callees comparison".split())
     writer.writerows(sorted(rows))
-    destination = ROOT / "research/classic-edition-matches.tsv"
+    name = "classic-deluxe-matches.tsv" if args.deluxe else "classic-edition-matches.tsv"
+    destination = ROOT / "research" / name
     if args.write:
         destination.write_bytes(stream.getvalue().encode())
     elif destination.read_text(encoding="utf-8") != stream.getvalue():
-        raise ValueError("Classic edition comparison table differs")
+        raise ValueError(f"{name} differs from the original instruction comparison")
 
 
 if __name__ == "__main__":

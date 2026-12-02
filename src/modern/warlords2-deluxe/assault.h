@@ -24,4 +24,10 @@ void w2d_setCityTileOwner(uint8_t *tiles, const W2DCityRecord *city, int16_t sid
  * Includes the last approach move, camera and post-battle active army selection. */
 int16_t w2d_resolveCityAssault(W2DArmyOrders *orders, int16_t result, W2DBattle *battle,
                                W2DFieldRoster *roster, W2DAssaultState *state);
+int16_t w2d_resolveLocalCityAssault(W2DArmyOrders *orders, W2DBattle *battle,
+                                    W2DFieldRoster *roster, W2DAssaultState *state, uint8_t *game_state,
+                                    W2DPoint target, int check_only);
+int16_t w2d_heroItemStrength(const uint8_t *state, int16_t army);
+int16_t w2d_heroItemCommand(const uint8_t *state, int16_t army);
+void w2d_awardHeroExperience(uint8_t *state, const W2DArmy *army, int16_t amount);
 #endif

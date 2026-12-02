@@ -30,3 +30,14 @@ void w2d_tutorialArmyPosition(W2DSavedCitySession *s)
     if (army->type == 28 && p->state[0x710 + s->map.tiles[2u*cell]] == 11)
         w2d_tutorialPage(s,W2D_TUTORIAL_SEARCH,128);
 }
+
+void w2d_tutorialProduction(W2DSavedCitySession *s)
+{
+    w2d_tutorialPage(s,W2D_TUTORIAL_PRODUCTION,2);
+    if (s->player && w2d_savedWord(s->player->state + 0x12e)) {
+        int owned = 0;
+        for (int i = 0; i < s->game.city_count; ++i)
+            owned += s->game.cities[i].bytes[21] == s->world.side;
+        if (owned > 1) w2d_tutorialPage(s,W2D_TUTORIAL_MORE_PRODUCTION,32);
+    }
+}

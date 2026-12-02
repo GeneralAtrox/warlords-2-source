@@ -5,6 +5,7 @@
 #include "new_world.h"
 #include "computer.h"
 #include "combat.h"
+#include "city_conquest.h"
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -154,6 +155,7 @@ static int setup_computers(const char *army_path)
     combat.cities = cities;
     combat.strength_bonus_limit = word(scenario + 0x112);
     combat.alternate_dice = word(scenario + 0x126);
+    combat.allow_raze = rules.edition != W2C_CLASSIC_111 || word(scenario + 0x114);
     for (int owner = 0; owner < 8; ++owner)
         for (int opponent = 0; opponent < 8; ++opponent)
             for (int kind = 0; kind < 5; ++kind)
@@ -420,6 +422,14 @@ static void show_armies(void)
     }
 }
 
+static void show_battle(void)
+{
+    printf("Army %d %s %.16s at %d,%d. Attacker losses %d, defender losses %d.\n",
+           combat.last_army, combat.attacker_won ? "captured" : "was defeated at",
+           (char *)(scenario + 0x157d + 65 * combat.last_city + 4), combat.contact.x, combat.contact.y,
+           combat.attacker_losses, combat.defender_losses);
+}
+
 static void command_loop(void)
 {
     char line[128];
@@ -435,8 +445,20 @@ static void command_loop(void)
                    computer.encounter_target.x, computer.encounter_target.y);
             return;
         }
-        printf("Round %u, side %d, gold %d> ", (unsigned)turn.round, rules.current_side,
-               turn.gold[rules.current_side]);
+        if (combat.capture_pending) {
+            fputs("Choose occupy", stdout);
+            int16_t pillage = w2c_cityPillageValue(&turn, combat.last_city);
+            int16_t sack = w2c_citySackValue(&turn, combat.last_city);
+            if (pillage)
+                printf(", pillage (%d gold)", pillage);
+            if (sack)
+                printf(", sack (%d gold)", sack);
+            if (combat.allow_raze)
+                fputs(", raze", stdout);
+            fputs("> ", stdout);
+        } else
+            printf("Round %u, side %d, gold %d> ", (unsigned)turn.round, rules.current_side,
+                   turn.gold[rules.current_side]);
         fflush(stdout);
         if (!fgets(line, sizeof(line), stdin)) {
             puts("");
@@ -445,6 +467,18 @@ static void command_loop(void)
         line[strcspn(line, "\r\n")] = 0;
         if (!strcmp(line, "quit"))
             break;
+        if (combat.capture_pending) {
+            static const char *const choices[] = {"occupy", "pillage", "sack", "raze"};
+            int i = 0;
+            while (i < 4 && strcmp(line, choices[i]))
+                ++i;
+            if (i == 4 || !w2c_finishConquest(&turn, combat.last_city, (W2cConquest)i)) {
+                puts("Choose an available city action.");
+                continue;
+            }
+            printf("City %d: %s. Treasury %d.\n", combat.last_city, choices[i], turn.gold[rules.current_side]);
+            continue;
+        }
         if (!strcmp(line, "armies")) {
             show_armies();
             continue;
@@ -453,10 +487,7 @@ static void command_loop(void)
             unsigned previous = combat.battle_number;
             w2c_endTurn(&turn);
             if (combat.battle_number != previous)
-                printf("Army %d %s %.16s at %d,%d. Attacker losses %d, defender losses %d.\n",
-                       combat.last_army, combat.attacker_won ? "captured" : "was defeated at",
-                       (char *)(scenario + 0x157d + 65 * combat.last_city + 4),
-                       combat.contact.x, combat.contact.y, combat.attacker_losses, combat.defender_losses);
+                show_battle();
             continue;
         }
         int index, x, y;
@@ -474,6 +505,10 @@ static void command_loop(void)
             selection.leader = selection.armies[0] = &armies[index];
             w2c_stackMovementMode(&turn);
             int result = w2c_moveStack(&world, p, 1);
+            if (result == 5 && w2c_attackNeutralCity(&turn)) {
+                show_battle();
+                continue;
+            }
             printf("Army %d now at %d,%d with %d movement points (result %d).\n", index,
                    armies[index].position.x, armies[index].position.y, armies[index].movement_points, result);
             continue;

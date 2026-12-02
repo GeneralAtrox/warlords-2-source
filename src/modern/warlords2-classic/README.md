@@ -311,3 +311,25 @@ python src/modern/warlords2-classic/tests/combat_dos.py `
   "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
   "C:/Games/Warlords II Classic"
 ```
+
+### Human attacks and city conquest
+
+Start the stock Tutorial with `--play --seed 22`. At the first human command enter `move 3 50 69`. The light infantry marches from Origin, reaches (51,68) with three movement points, and spends two to attack Zekond. It wins with one point left and the game asks how to treat the city. Seed 1 follows the same destination but the defenders defeat the infantry. The surviving neutral city and the casualty remain recorded through the next human turn.
+
+| Decision | Zekond after the decision | Immediate treasury, seed 22 |
+| --- | --- | ---: |
+| Occupy | The human side keeps all three production options. | 434 |
+| Pillage | The human side removes the last production option. | 684 |
+| Sack | The human side keeps only the first production option. | 709 |
+| Raze | The four city squares become ruins and the AI region becomes neutral. | 434 |
+
+Classic 1.11 can disable razing in the scenario options and caps the treasury at 30,000 when applying pillage and sack proceeds. The two earlier releases allow razing in this menu and credit the full signed-word payment. The original prices come from the army database. Warlords III has separate pillage and sack valuations as well. [Classic capture decisions](city_conquest.c) · [Warlords III victory screen and valuations](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/Victory.cpp#L389)
+
+The comparison enters the human attack routine in each original, checks the funds offered in the capture menu, supplies the player's decision and runs the original turn through the next human handoff. It compares every army slot, city, map tile, treasury, combat statistic, diplomacy score, computer record, viewport and random state after the attack, after the decision and after the intervening computer turn. A surviving selected unit also exposed two order flags that both human and computer turn preparation clear. The tests include a near-full treasury and the disabled 1.11 raze control. The console uses text commands in place of the graphics and city-production dialogs. [Human battle comparison](tests/human_combat_dos.py) · [Native and DOS sessions](tests/scenario_start.py) · [Per-release function evidence](name-map.tsv)
+
+```powershell
+python src/modern/warlords2-classic/tests/human_combat_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
+  "C:/Games/Warlords II Classic"
+```

@@ -10,6 +10,7 @@ enum W2DTutorialPage {
 };
 
 void w2d_tutorialPage(W2DSavedCitySession *s, int page, uint8_t seen_bit);
+void w2d_tutorialProduction(W2DSavedCitySession *s);
 void w2d_tutorialArmyPosition(W2DSavedCitySession *s);
 int w2d_writeTutorialPage(const char *install, int page, FILE *out);
 #endif

@@ -1,5 +1,5 @@
 #include "new_world.h"
-#include "computer.h"
+#include "combat.h"
 #include "turn.h"
 #include "search.h"
 #include <string.h>
@@ -78,9 +78,20 @@ void w2c_scoreDiplomacy(W2cTurn *t)
     }
 }
 
+void w2c_resetArmyOrderFlags(W2cTurn *t)
+{
+    int side = t->world->selection->movement->search->current_side;
+    for (int i = t->world->army_count; i-- > 0;)
+        if (t->world->armies[i].owner == side)
+            t->world->armies[i].flags &= (uint16_t)~0x240u;
+    if (t->computer)
+        t->computer->last_army = t->home[side];
+}
+
 void w2c_endTurn(W2cTurn *t)
 {
-    if (t->game_over || (t->computer && t->computer->encounter_result))
+    if (t->game_over || (t->computer && (t->computer->encounter_result ||
+                      (t->computer->combat && t->computer->combat->capture_pending))))
         return;
     W2cSelection *s = t->world->selection;
     w2c_scoreDiplomacy(t);

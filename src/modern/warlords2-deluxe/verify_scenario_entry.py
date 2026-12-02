@@ -64,16 +64,28 @@ def main():
                 'Army 80 at (85,8), movement 0.', 'Turn 1, side 1, 101 gold.',
                 'Naraga offers to join you at Trogaar.', '66  Trogaar', 'Side 1 is ready for orders.'))
     print('Erythea catalog, opening hero, capital production, army movement and second local side passed.')
+    def lesson(name):
+        lines=(install/'SCENARIO/TUTORIA'/(name+'.GFX')).read_bytes().splitlines()
+        return '\n'.join(line.split(b'|')[1].decode('cp437') for line in lines if line.startswith((b'#C',b'#L')))
+
     for move,script,ending in [('50 70','TFIGHT','(51,68), movement 7.'),('54 58','TSEARCH','(54,58), movement 1.'),
                                ('56 66','TENDTURN','(56,66), movement 0.')]:
         result=play(args,[str(titles.index(b'Tutorial')),'begin','accept','build 1','done','army 6','move '+move,'quit'])
         pages=[]
         for name in ['TWARLORD','THERO','TPROD','TSELECT','TMOVE',script]:
-            lines=(install/'SCENARIO/TUTORIA'/(name+'.GFX')).read_bytes().splitlines()
-            pages.append('\n'.join(line.split(b'|')[1].decode('cp437') for line in lines if line.startswith((b'#C',b'#L'))))
+            pages.append(lesson(name))
         check_text(result,[pages[0],'6. First side: 0 (Knights)','434 gold',pages[1],pages[2],
                           'slot 1  unit 2  1 phase (producing)',pages[3],pages[4],pages[5],ending])
     print('Tutorial catalog, six opening pages per route and all three army destinations passed.')
+    for choice in ('occupy','pillage','sack','raze'):
+        commands=[str(titles.index(b'Tutorial')),'begin','accept','done','army 6','move 50 70','attack 50 69',choice]
+        result=play(args,commands+(['build 1','done'] if choice=='occupy' else [])+['armies','quit'])
+        outcomes=[lesson('TFRESULT'),'Captured Zekond.']
+        if choice=='occupy': outcomes.extend([lesson('TPROD2'),'Zekond','Side 0 is ready for orders.'])
+        else: outcomes.append('Conquest order processed.')
+        outcomes.append('6  unit 28  (50,69)  movement 5')
+        check_text(result,outcomes)
+    print('Tutorial combat and all four Zekond conquest decisions passed.')
 
 
 if __name__ == '__main__': main()

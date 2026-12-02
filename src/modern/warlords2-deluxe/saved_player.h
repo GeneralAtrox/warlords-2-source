@@ -17,6 +17,10 @@ typedef struct W2DSavedPlayer {
     char hero_name[20];
     void (*tutorial_page)(void *context, int page);
     void *tutorial_context;
+    W2DUnitBonuses battle_units[29];
+    int16_t production_costs[29];
+    W2DBattle last_battle;
+    int tutorial_city_victory_seen;
 } W2DSavedPlayer;
 
 int16_t w2d_savedWord(const uint8_t *data);

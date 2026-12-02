@@ -958,21 +958,21 @@ warlords2-classic	1.02	623c:1ae9	FUN_623c_1ae9			w2c_replacementProductionSlot	1
 warlords2-classic	1.02	63f5:0000	FUN_63f5_0000			w2c_startAI	52
 warlords2-classic	1.02	63f5:0034	FUN_63f5_0034				5
 warlords2-classic	1.02	63fa:0000	city_capture_dialog				671
-warlords2-classic	1.02	63fa:029f	city_raze				191
-warlords2-classic	1.02	63fa:035e	city_sack				160
+warlords2-classic	1.02	63fa:029f	city_raze			w2c_razeCity	191
+warlords2-classic	1.02	63fa:035e	city_sack			w2c_sackCity	160
 warlords2-classic	1.02	63fa:03fe	city_occupy				60
 warlords2-classic	1.02	63fa:043a	FUN_63fa_043a				49
-warlords2-classic	1.02	63fa:046b	city_pillage				157
+warlords2-classic	1.02	63fa:046b	city_pillage			w2c_pillageCity	157
 warlords2-classic	1.02	63fa:0508	auto_ui_pillage_sack_raze				712
-warlords2-classic	1.02	63fa:07d0	city_sack_value				100
-warlords2-classic	1.02	63fa:0834	city_pillage_value				82
+warlords2-classic	1.02	63fa:07d0	city_sack_value			w2c_citySackValue	100
+warlords2-classic	1.02	63fa:0834	city_pillage_value			w2c_cityPillageValue	82
 warlords2-classic	1.02	63fa:0886	city_apply_pillage				187
 warlords2-classic	1.02	63fa:0941	city_apply_sack				200
 warlords2-classic	1.02	649c:0000	FUN_649c_0000				97
 warlords2-classic	1.02	649c:0061	FUN_649c_0061				114
 warlords2-classic	1.02	649c:00d3	FUN_649c_00d3				43
 warlords2-classic	1.02	649c:00fe	FUN_649c_00fe				109
-warlords2-classic	1.02	649c:016b	city_make_ruins	city_make_ruins	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		478
+warlords2-classic	1.02	649c:016b	city_make_ruins	city_make_ruins	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_makeCityRuins	478
 warlords2-classic	1.02	64d2:0000	FUN_64d2_0000				52
 warlords2-classic	1.02	64d2:0034	FUN_64d2_0034				51
 warlords2-classic	1.02	64d2:0067	FUN_64d2_0067				208
@@ -1016,7 +1016,7 @@ warlords2-classic	1.02	66d4:0c50	auto_ui_items_list				700
 warlords2-classic	1.02	66d4:0f0c	FUN_66d4_0f0c				33
 warlords2-classic	1.02	66d4:0f2d	FUN_66d4_0f2d				33
 warlords2-classic	1.02	66d4:0f4e	auto_file_hitem_gfx				30
-warlords2-classic	1.02	67cc:0000	attack_tile				1271
+warlords2-classic	1.02	67cc:0000	attack_tile			w2c_attackNeutralCity	1271
 warlords2-classic	1.02	67cc:04f7	FUN_67cc_04f7				43
 warlords2-classic	1.02	67cc:0522	FUN_67cc_0522			w2c_enterCityBattle	900
 warlords2-classic	1.02	67cc:08a6	combat_resolve			w2c_resolveBattle	453
@@ -1571,14 +1571,14 @@ warlords2-classic	1.02	89e0:1f26	FUN_89e0_1f26				43
 warlords2-classic	1.02	89e0:1f51	FUN_89e0_1f51				129
 warlords2-classic	1.02	89e0:1fd2	auto_ui_army_bonus				644
 warlords2-classic	1.02	8c07:0000	FUN_8c07_0000				275
-warlords2-classic	1.02	8c07:0113	FUN_8c07_0113				136
+warlords2-classic	1.02	8c07:0113	FUN_8c07_0113			w2c_resetArmyOrderFlags	136
 warlords2-classic	1.02	8c07:019b	auto_tutorial_hook_5				422
 warlords2-classic	1.02	8c07:0341	FUN_8c07_0341				82
 warlords2-classic	1.02	8c07:0393	FUN_8c07_0393				19
 warlords2-classic	1.02	8c07:03a6	FUN_8c07_03a6				104
 warlords2-classic	1.02	8c07:040e	FUN_8c07_040e				438
 warlords2-classic	1.02	8c07:05c4	FUN_8c07_05c4			w2c_nextComputerArmy	295
-warlords2-classic	1.02	8c07:06eb	FUN_8c07_06eb				528
+warlords2-classic	1.02	8c07:06eb	FUN_8c07_06eb			w2c_selectArmyGroup	528
 warlords2-classic	1.02	8c07:08fb	FUN_8c07_08fb				90
 warlords2-classic	1.02	8c07:0955	FUN_8c07_0955				144
 warlords2-classic	1.02	8c07:09e7	FUN_8c07_09e7				265
@@ -2557,21 +2557,21 @@ warlords2-classic	1.02a	61ff:1af0	FUN_61ff_1af0			w2c_replacementProductionSlot	
 warlords2-classic	1.02a	63b8:0000	FUN_63b8_0000			w2c_startAI	52
 warlords2-classic	1.02a	63b8:0034	FUN_63b8_0034				5
 warlords2-classic	1.02a	63bd:0000	FUN_63bd_0000				671
-warlords2-classic	1.02a	63bd:029f	city_raze	city_raze	upstream label		191
-warlords2-classic	1.02a	63bd:035e	city_sack	city_sack	upstream label		160
+warlords2-classic	1.02a	63bd:029f	city_raze	city_raze	upstream label	w2c_razeCity	191
+warlords2-classic	1.02a	63bd:035e	city_sack	city_sack	upstream label	w2c_sackCity	160
 warlords2-classic	1.02a	63bd:03fe	city_occupy	city_occupy	upstream label		60
 warlords2-classic	1.02a	63bd:043a	FUN_63bd_043a				49
-warlords2-classic	1.02a	63bd:046b	city_pillage	city_pillage	upstream label		157
+warlords2-classic	1.02a	63bd:046b	city_pillage	city_pillage	upstream label	w2c_pillageCity	157
 warlords2-classic	1.02a	63bd:0508	FUN_63bd_0508				712
-warlords2-classic	1.02a	63bd:07d0	FUN_63bd_07d0				100
-warlords2-classic	1.02a	63bd:0834	FUN_63bd_0834				82
+warlords2-classic	1.02a	63bd:07d0	FUN_63bd_07d0			w2c_citySackValue	100
+warlords2-classic	1.02a	63bd:0834	FUN_63bd_0834			w2c_cityPillageValue	82
 warlords2-classic	1.02a	63bd:0886	FUN_63bd_0886				187
 warlords2-classic	1.02a	63bd:0941	FUN_63bd_0941				200
 warlords2-classic	1.02a	645f:0000	FUN_645f_0000				97
 warlords2-classic	1.02a	645f:0061	FUN_645f_0061				114
 warlords2-classic	1.02a	645f:00d3	FUN_645f_00d3				43
 warlords2-classic	1.02a	645f:00fe	FUN_645f_00fe				109
-warlords2-classic	1.02a	645f:016b	city_make_ruins	city_make_ruins	upstream label		478
+warlords2-classic	1.02a	645f:016b	city_make_ruins	city_make_ruins	upstream label	w2c_makeCityRuins	478
 warlords2-classic	1.02a	6495:0000	FUN_6495_0000				52
 warlords2-classic	1.02a	6495:0034	FUN_6495_0034				51
 warlords2-classic	1.02a	6495:0067	FUN_6495_0067				208
@@ -2615,7 +2615,7 @@ warlords2-classic	1.02a	6697:0c50	FUN_6697_0c50				700
 warlords2-classic	1.02a	6697:0f0c	FUN_6697_0f0c				33
 warlords2-classic	1.02a	6697:0f2d	FUN_6697_0f2d				33
 warlords2-classic	1.02a	6697:0f4e	auto_file_hitem_gfx	auto_file_hitem_gfx	upstream heuristic		30
-warlords2-classic	1.02a	678f:0000	FUN_678f_0000				1271
+warlords2-classic	1.02a	678f:0000	FUN_678f_0000			w2c_attackNeutralCity	1271
 warlords2-classic	1.02a	678f:04f7	FUN_678f_04f7				43
 warlords2-classic	1.02a	678f:0522	FUN_678f_0522			w2c_enterCityBattle	900
 warlords2-classic	1.02a	678f:08a6	FUN_678f_08a6			w2c_resolveBattle	453
@@ -3171,14 +3171,14 @@ warlords2-classic	1.02a	89e7:1f5a	FUN_89e7_1f5a				43
 warlords2-classic	1.02a	89e7:1f85	FUN_89e7_1f85				129
 warlords2-classic	1.02a	89e7:2006	FUN_89e7_2006				644
 warlords2-classic	1.02a	8c11:0000	FUN_8c11_0000				275
-warlords2-classic	1.02a	8c11:0113	FUN_8c11_0113				136
+warlords2-classic	1.02a	8c11:0113	FUN_8c11_0113			w2c_resetArmyOrderFlags	136
 warlords2-classic	1.02a	8c11:019b	FUN_8c11_019b				422
 warlords2-classic	1.02a	8c11:0341	FUN_8c11_0341				82
 warlords2-classic	1.02a	8c11:0393	FUN_8c11_0393				19
 warlords2-classic	1.02a	8c11:03a6	FUN_8c11_03a6				104
 warlords2-classic	1.02a	8c11:040e	FUN_8c11_040e				438
 warlords2-classic	1.02a	8c11:05c4	FUN_8c11_05c4			w2c_nextComputerArmy	295
-warlords2-classic	1.02a	8c11:06eb	FUN_8c11_06eb				528
+warlords2-classic	1.02a	8c11:06eb	FUN_8c11_06eb			w2c_selectArmyGroup	528
 warlords2-classic	1.02a	8c11:08fb	FUN_8c11_08fb				90
 warlords2-classic	1.02a	8c11:0955	FUN_8c11_0955				144
 warlords2-classic	1.02a	8c11:09e7	FUN_8c11_09e7				265
@@ -4182,21 +4182,21 @@ warlords2-classic	1.11	6470:1aeb	FUN_6470_1aeb			w2c_replacementProductionSlot	1
 warlords2-classic	1.11	6629:0000	FUN_6629_0000			w2c_startAI	52
 warlords2-classic	1.11	6629:0034	FUN_6629_0034				5
 warlords2-classic	1.11	662e:0000	FUN_662e_0000				687
-warlords2-classic	1.11	662e:02af	FUN_662e_02af				191
-warlords2-classic	1.11	662e:036e	FUN_662e_036e				221
+warlords2-classic	1.11	662e:02af	FUN_662e_02af			w2c_razeCity	191
+warlords2-classic	1.11	662e:036e	FUN_662e_036e			w2c_sackCity	221
 warlords2-classic	1.11	662e:044b	FUN_662e_044b				60
 warlords2-classic	1.11	662e:0487	FUN_662e_0487				49
-warlords2-classic	1.11	662e:04b8	FUN_662e_04b8				218
+warlords2-classic	1.11	662e:04b8	FUN_662e_04b8			w2c_pillageCity	218
 warlords2-classic	1.11	662e:0592	FUN_662e_0592				712
-warlords2-classic	1.11	662e:085a	FUN_662e_085a				100
-warlords2-classic	1.11	662e:08be	FUN_662e_08be				82
+warlords2-classic	1.11	662e:085a	FUN_662e_085a			w2c_citySackValue	100
+warlords2-classic	1.11	662e:08be	FUN_662e_08be			w2c_cityPillageValue	82
 warlords2-classic	1.11	662e:0910	FUN_662e_0910				187
 warlords2-classic	1.11	662e:09cb	FUN_662e_09cb				200
 warlords2-classic	1.11	66d9:0000	FUN_66d9_0000				97
 warlords2-classic	1.11	66d9:0061	FUN_66d9_0061				114
 warlords2-classic	1.11	66d9:00d3	FUN_66d9_00d3				43
 warlords2-classic	1.11	66d9:00fe	FUN_66d9_00fe				109
-warlords2-classic	1.11	66d9:016b	city_make_ruins	city_make_ruins	upstream label		478
+warlords2-classic	1.11	66d9:016b	city_make_ruins	city_make_ruins	upstream label	w2c_makeCityRuins	478
 warlords2-classic	1.11	670f:0000	FUN_670f_0000				52
 warlords2-classic	1.11	670f:0034	FUN_670f_0034				51
 warlords2-classic	1.11	670f:0067	FUN_670f_0067				208
@@ -4241,7 +4241,7 @@ warlords2-classic	1.11	6920:0f63	FUN_6920_0f63				33
 warlords2-classic	1.11	6920:0f84	FUN_6920_0f84				33
 warlords2-classic	1.11	6920:0fa5	auto_file_hitem_gfx	auto_file_hitem_gfx	upstream heuristic		30
 warlords2-classic	1.11	6920:0fc3	FUN_6920_0fc3			w2c_rankSiteGuardians	437
-warlords2-classic	1.11	6a39:0000	FUN_6a39_0000				1271
+warlords2-classic	1.11	6a39:0000	FUN_6a39_0000			w2c_attackNeutralCity	1271
 warlords2-classic	1.11	6a39:04f7	FUN_6a39_04f7				43
 warlords2-classic	1.11	6a39:0522	FUN_6a39_0522			w2c_enterCityBattle	900
 warlords2-classic	1.11	6a39:08a6	FUN_6a39_08a6			w2c_resolveBattle	453
@@ -4817,14 +4817,14 @@ warlords2-classic	1.11	8d9b:2006	FUN_8d9b_2006				89
 warlords2-classic	1.11	8d9b:205f	FUN_8d9b_205f				127
 warlords2-classic	1.11	8d9b:20de	FUN_8d9b_20de				428
 warlords2-classic	1.11	8fc5:0000	FUN_8fc5_0000				275
-warlords2-classic	1.11	8fc5:0113	FUN_8fc5_0113				136
+warlords2-classic	1.11	8fc5:0113	FUN_8fc5_0113			w2c_resetArmyOrderFlags	136
 warlords2-classic	1.11	8fc5:019b	FUN_8fc5_019b				433
 warlords2-classic	1.11	8fc5:034c	FUN_8fc5_034c				82
 warlords2-classic	1.11	8fc5:039e	FUN_8fc5_039e				19
 warlords2-classic	1.11	8fc5:03b1	FUN_8fc5_03b1				104
 warlords2-classic	1.11	8fc5:0419	FUN_8fc5_0419				438
 warlords2-classic	1.11	8fc5:05cf	FUN_8fc5_05cf			w2c_nextComputerArmy	295
-warlords2-classic	1.11	8fc5:06f6	FUN_8fc5_06f6				528
+warlords2-classic	1.11	8fc5:06f6	FUN_8fc5_06f6			w2c_selectArmyGroup	528
 warlords2-classic	1.11	8fc5:0906	FUN_8fc5_0906				90
 warlords2-classic	1.11	8fc5:0960	FUN_8fc5_0960				144
 warlords2-classic	1.11	8fc5:09f2	FUN_8fc5_09f2				265
@@ -6386,8 +6386,8 @@ warlords2-deluxe	2.2	856e:059a	FUN_856e_059a				21
 warlords2-deluxe	2.2	856e:05de	FUN_856e_05de				5
 warlords2-deluxe	2.2	85ce:0000	FUN_85ce_0000			w2d_battleTerrain	113
 warlords2-deluxe	2.2	85ce:008d	FUN_85ce_008d				4084
-warlords2-deluxe	2.2	85ce:1081	FUN_85ce_1081				94
-warlords2-deluxe	2.2	85ce:10df	FUN_85ce_10df				119
+warlords2-deluxe	2.2	85ce:1081	FUN_85ce_1081			w2d_heroItemStrength	94
+warlords2-deluxe	2.2	85ce:10df	FUN_85ce_10df			w2d_heroItemCommand	119
 warlords2-deluxe	2.2	85ce:1156	FUN_85ce_1156				99
 warlords2-deluxe	2.2	85ce:11b9	FUN_85ce_11b9				366
 warlords2-deluxe	2.2	85ce:1327	FUN_85ce_1327				45
@@ -6455,7 +6455,7 @@ warlords2-deluxe	2.2	899d:0000	FUN_899d_0000				549
 warlords2-deluxe	2.2	899d:0227	FUN_899d_0227				264
 warlords2-deluxe	2.2	899d:032f	FUN_899d_032f				26
 warlords2-deluxe	2.2	899d:0349	FUN_899d_0349				574
-warlords2-deluxe	2.2	899d:0587	FUN_899d_0587				144
+warlords2-deluxe	2.2	899d:0587	FUN_899d_0587			w2d_awardHeroExperience	144
 warlords2-deluxe	2.2	899d:0617	FUN_899d_0617				261
 warlords2-deluxe	2.2	899d:071c	FUN_899d_071c				127
 warlords2-deluxe	2.2	899d:079b	FUN_899d_079b				182
@@ -8830,8 +8830,8 @@ warlords2-deluxe	2.2.3	85b6:059a	FUN_85b6_059a				21
 warlords2-deluxe	2.2.3	85b6:05de	FUN_85b6_05de				5
 warlords2-deluxe	2.2.3	8616:0000	FUN_8616_0000			w2d_battleTerrain	113
 warlords2-deluxe	2.2.3	8616:008d	FUN_8616_008d				4084
-warlords2-deluxe	2.2.3	8616:1081	FUN_8616_1081				94
-warlords2-deluxe	2.2.3	8616:10df	FUN_8616_10df				119
+warlords2-deluxe	2.2.3	8616:1081	FUN_8616_1081			w2d_heroItemStrength	94
+warlords2-deluxe	2.2.3	8616:10df	FUN_8616_10df			w2d_heroItemCommand	119
 warlords2-deluxe	2.2.3	8616:1156	FUN_8616_1156				99
 warlords2-deluxe	2.2.3	8616:11b9	FUN_8616_11b9				366
 warlords2-deluxe	2.2.3	8616:1327	FUN_8616_1327				45
@@ -8899,7 +8899,7 @@ warlords2-deluxe	2.2.3	89e5:0000	FUN_89e5_0000				549
 warlords2-deluxe	2.2.3	89e5:0227	FUN_89e5_0227				264
 warlords2-deluxe	2.2.3	89e5:032f	FUN_89e5_032f				26
 warlords2-deluxe	2.2.3	89e5:0349	FUN_89e5_0349				574
-warlords2-deluxe	2.2.3	89e5:0587	FUN_89e5_0587				144
+warlords2-deluxe	2.2.3	89e5:0587	FUN_89e5_0587			w2d_awardHeroExperience	144
 warlords2-deluxe	2.2.3	89e5:0617	FUN_89e5_0617				261
 warlords2-deluxe	2.2.3	89e5:071c	FUN_89e5_071c				127
 warlords2-deluxe	2.2.3	89e5:079b	FUN_89e5_079b				182
@@ -11287,8 +11287,8 @@ warlords2-deluxe	2.2.4	85b8:059a	FUN_85b8_059a				44
 warlords2-deluxe	2.2.4	85b8:05de	FUN_85b8_05de				5
 warlords2-deluxe	2.2.4	8618:0000	FUN_8618_0000			w2d_battleTerrain	113
 warlords2-deluxe	2.2.4	8618:008d	FUN_8618_008d				4084
-warlords2-deluxe	2.2.4	8618:1081	FUN_8618_1081				94
-warlords2-deluxe	2.2.4	8618:10df	FUN_8618_10df				119
+warlords2-deluxe	2.2.4	8618:1081	FUN_8618_1081			w2d_heroItemStrength	94
+warlords2-deluxe	2.2.4	8618:10df	FUN_8618_10df			w2d_heroItemCommand	119
 warlords2-deluxe	2.2.4	8618:1156	FUN_8618_1156				99
 warlords2-deluxe	2.2.4	8618:11b9	FUN_8618_11b9				262
 warlords2-deluxe	2.2.4	8618:1327	FUN_8618_1327				45
@@ -11358,7 +11358,7 @@ warlords2-deluxe	2.2.4	89e7:0000	FUN_89e7_0000				549
 warlords2-deluxe	2.2.4	89e7:0227	FUN_89e7_0227				264
 warlords2-deluxe	2.2.4	89e7:032f	FUN_89e7_032f				26
 warlords2-deluxe	2.2.4	89e7:0349	FUN_89e7_0349				574
-warlords2-deluxe	2.2.4	89e7:0587	FUN_89e7_0587				144
+warlords2-deluxe	2.2.4	89e7:0587	FUN_89e7_0587			w2d_awardHeroExperience	144
 warlords2-deluxe	2.2.4	89e7:0617	FUN_89e7_0617				261
 warlords2-deluxe	2.2.4	89e7:071c	FUN_89e7_071c				127
 warlords2-deluxe	2.2.4	89e7:079b	FUN_89e7_079b				182
@@ -13768,8 +13768,8 @@ warlords2-deluxe	2.2.4-fast-pc	85b8:059a	FUN_85b8_059a				21
 warlords2-deluxe	2.2.4-fast-pc	85b8:05de	FUN_85b8_05de				5
 warlords2-deluxe	2.2.4-fast-pc	8618:0000	FUN_8618_0000			w2d_battleTerrain	113
 warlords2-deluxe	2.2.4-fast-pc	8618:008d	FUN_8618_008d				4084
-warlords2-deluxe	2.2.4-fast-pc	8618:1081	FUN_8618_1081				94
-warlords2-deluxe	2.2.4-fast-pc	8618:10df	FUN_8618_10df				119
+warlords2-deluxe	2.2.4-fast-pc	8618:1081	FUN_8618_1081			w2d_heroItemStrength	94
+warlords2-deluxe	2.2.4-fast-pc	8618:10df	FUN_8618_10df			w2d_heroItemCommand	119
 warlords2-deluxe	2.2.4-fast-pc	8618:1156	FUN_8618_1156				99
 warlords2-deluxe	2.2.4-fast-pc	8618:11b9	FUN_8618_11b9				366
 warlords2-deluxe	2.2.4-fast-pc	8618:1327	FUN_8618_1327				45
@@ -13837,7 +13837,7 @@ warlords2-deluxe	2.2.4-fast-pc	89e7:0000	FUN_89e7_0000				549
 warlords2-deluxe	2.2.4-fast-pc	89e7:0227	FUN_89e7_0227				264
 warlords2-deluxe	2.2.4-fast-pc	89e7:032f	FUN_89e7_032f				26
 warlords2-deluxe	2.2.4-fast-pc	89e7:0349	FUN_89e7_0349				574
-warlords2-deluxe	2.2.4-fast-pc	89e7:0587	FUN_89e7_0587				144
+warlords2-deluxe	2.2.4-fast-pc	89e7:0587	FUN_89e7_0587			w2d_awardHeroExperience	144
 warlords2-deluxe	2.2.4-fast-pc	89e7:0617	FUN_89e7_0617				261
 warlords2-deluxe	2.2.4-fast-pc	89e7:071c	FUN_89e7_071c				127
 warlords2-deluxe	2.2.4-fast-pc	89e7:079b	FUN_89e7_079b				182
@@ -16204,8 +16204,8 @@ warlords2-deluxe	2.2.5-demo	84b2:059a	FUN_84b2_059a				21
 warlords2-deluxe	2.2.5-demo	84b2:05de	FUN_84b2_05de				5
 warlords2-deluxe	2.2.5-demo	8512:0000	FUN_8512_0000			w2d_battleTerrain	113
 warlords2-deluxe	2.2.5-demo	8512:008d	FUN_8512_008d				4084
-warlords2-deluxe	2.2.5-demo	8512:1081	FUN_8512_1081				94
-warlords2-deluxe	2.2.5-demo	8512:10df	FUN_8512_10df				119
+warlords2-deluxe	2.2.5-demo	8512:1081	FUN_8512_1081			w2d_heroItemStrength	94
+warlords2-deluxe	2.2.5-demo	8512:10df	FUN_8512_10df			w2d_heroItemCommand	119
 warlords2-deluxe	2.2.5-demo	8512:1156	FUN_8512_1156				99
 warlords2-deluxe	2.2.5-demo	8512:11b9	FUN_8512_11b9				366
 warlords2-deluxe	2.2.5-demo	8512:1327	FUN_8512_1327				45
@@ -16273,7 +16273,7 @@ warlords2-deluxe	2.2.5-demo	88e1:0000	FUN_88e1_0000				549
 warlords2-deluxe	2.2.5-demo	88e1:0227	FUN_88e1_0227				264
 warlords2-deluxe	2.2.5-demo	88e1:032f	FUN_88e1_032f				26
 warlords2-deluxe	2.2.5-demo	88e1:0349	FUN_88e1_0349				574
-warlords2-deluxe	2.2.5-demo	88e1:0587	FUN_88e1_0587				144
+warlords2-deluxe	2.2.5-demo	88e1:0587	FUN_88e1_0587			w2d_awardHeroExperience	144
 warlords2-deluxe	2.2.5-demo	88e1:0617	FUN_88e1_0617				261
 warlords2-deluxe	2.2.5-demo	88e1:071c	FUN_88e1_071c				127
 warlords2-deluxe	2.2.5-demo	88e1:079b	FUN_88e1_079b				182
@@ -18642,8 +18642,8 @@ warlords2-deluxe	2.2.6	85e3:059a	FUN_85e3_059a				21
 warlords2-deluxe	2.2.6	85e3:05de	FUN_85e3_05de				5
 warlords2-deluxe	2.2.6	8643:0000	FUN_8643_0000			w2d_battleTerrain	113
 warlords2-deluxe	2.2.6	8643:008d	FUN_8643_008d				4084
-warlords2-deluxe	2.2.6	8643:1081	FUN_8643_1081				94
-warlords2-deluxe	2.2.6	8643:10df	FUN_8643_10df				119
+warlords2-deluxe	2.2.6	8643:1081	FUN_8643_1081			w2d_heroItemStrength	94
+warlords2-deluxe	2.2.6	8643:10df	FUN_8643_10df			w2d_heroItemCommand	119
 warlords2-deluxe	2.2.6	8643:1156	FUN_8643_1156				99
 warlords2-deluxe	2.2.6	8643:11b9	FUN_8643_11b9				366
 warlords2-deluxe	2.2.6	8643:1327	FUN_8643_1327				45
@@ -18711,7 +18711,7 @@ warlords2-deluxe	2.2.6	8a12:0000	FUN_8a12_0000				549
 warlords2-deluxe	2.2.6	8a12:0227	FUN_8a12_0227				264
 warlords2-deluxe	2.2.6	8a12:032f	FUN_8a12_032f				26
 warlords2-deluxe	2.2.6	8a12:0349	FUN_8a12_0349				574
-warlords2-deluxe	2.2.6	8a12:0587	FUN_8a12_0587				144
+warlords2-deluxe	2.2.6	8a12:0587	FUN_8a12_0587			w2d_awardHeroExperience	144
 warlords2-deluxe	2.2.6	8a12:0617	FUN_8a12_0617				261
 warlords2-deluxe	2.2.6	8a12:071c	FUN_8a12_071c				127
 warlords2-deluxe	2.2.6	8a12:079b	FUN_8a12_079b				182

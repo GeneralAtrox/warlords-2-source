@@ -40,6 +40,13 @@ def run(native, dos, dosbox, install, save=None):
             for seed, result, losses in ((22, "was defeated at", "Attacker losses 1, defender losses 0."),
                                          (23, "captured", "Attacker losses 0, defender losses 1."))
         ]
+        for choice, gold in (("occupy",434), ("pillage",684), ("sack",709), ("raze",434)):
+            sessions.append(("TUTORIA", install/"TUTORIA/TUTORIA", ["1","--play","--seed","22"],
+                             ["move 3 50 69",choice,"cities","end"],
+                             ["Army 3 captured Zekond at 50,69", "pillage (250 gold), sack (275 gold)",
+                              f"City 3: {choice}. Treasury {gold}.", "Round 2, side 0, gold"]))
+        sessions.append(("TUTORIA", install/"TUTORIA/TUTORIA", ["1","--play","--seed","1"],
+                         ["move 3 50 69","end"], ["Army 3 was defeated at Zekond", "Round 2, side 0, gold"]))
         if save:
             shutil.copyfile(save, work / "ROUND.SAV")
             sessions.append(
@@ -54,14 +61,15 @@ def run(native, dos, dosbox, install, save=None):
         for n, (short, base, args, commands, checks) in enumerate(sessions):
             for v, version in enumerate(("1.02", "1.02a", "1.11")):
                 inp = f"I{n}{v}.TXT"
-                remaining = ["end"] if short == "TUTORIA" and version == "1.11" else []
+                computer_attack = commands[0] == "move 3 58 64"
+                remaining = ["end"] if computer_attack and version == "1.11" else []
                 data = ("\r\n".join(commands + remaining + ["quit"]) + "\r\n").encode("ascii")
                 (work / inp).write_bytes(data)
                 output = subprocess.run(
                     [native, base, army_file, version, *args], input=data, check=True, capture_output=True
                 )
                 words = output.stdout.decode("cp437")
-                required = checks + ([f"Round {4 if version == '1.11' else 3}, side 0, gold"] if short == "TUTORIA" else [])
+                required = checks + ([f"Round {4 if version == '1.11' else 3}, side 0, gold"] if computer_attack else [])
                 if any(line not in words for line in required):
                     raise ValueError((short, version, words))
                 out = f"O{len(expected):02}.TXT"

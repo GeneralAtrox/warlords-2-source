@@ -82,6 +82,7 @@ int16_t w2c_heroDoubleMoveItems(W2cTurn *turn, int16_t army_index);
 void w2c_resetMovement(W2cTurn *turn);
 void w2c_scoreDiplomacy(W2cTurn *turn);
 void w2c_endTurn(W2cTurn *turn);
+void w2c_resetArmyOrderFlags(W2cTurn *turn);
 void w2c_turnLoop(W2cTurn *turn);
 int16_t w2c_getCityAt(const W2cTurn *turn, W2cPoint tile);
 int16_t w2c_getNearestCityAt(const W2cTurn *turn, W2cPoint origin, int16_t owner, int16_t visible_only);

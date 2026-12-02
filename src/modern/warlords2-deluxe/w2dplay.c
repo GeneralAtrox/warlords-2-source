@@ -51,6 +51,17 @@ static void list_armies(const W2DSavedCitySession *s)
     }
 }
 
+static const char *const conquest_choices[] = {"occupy","pillage","sack","raze"};
+
+static void show_conquest_choices(W2DVictory *victory)
+{
+    unsigned mask = w2d_victoryLegal(victory);
+    fputs("Available choices:",stdout);
+    for (int i = 0; i < 4; ++i)
+        if (mask & (1u << i)) printf(" %s",conquest_choices[i]);
+    putchar('\n');
+}
+
 static void show_tutorial(void *context, int page)
 {
     if (!w2d_writeTutorialPage((const char *)context,page,stdout))
@@ -234,7 +245,7 @@ int main(int argc, char **argv)
         w2d_freeSavedCitySession(&s);
         return 1;
     }
-    puts("Commands: cities, city ID, build SLOT, stop, armies, army ID, move X Y, phase, end, begin, quit.");
+    puts("Commands: cities, city ID, build SLOT, stop, armies, army ID, move X Y, attack X Y, phase, end, begin, quit.");
     if (!at_turn_dialog) list_cities(&s);
     while (fputs("> ", stdout), fflush(stdout), fgets(line, sizeof(line), stdin)) {
         char command[12], tail[2];
@@ -246,6 +257,20 @@ int main(int argc, char **argv)
             *t = (char)tolower((unsigned char)*t);
         if (!strcmp(command, "quit"))
             break;
+        if (s.world.active) {
+            int choice = 0;
+            while (choice < 4 && strcmp(command,conquest_choices[choice])) ++choice;
+            if (choice == 4 || !w2d_finishLocalConquest(&s,(W2DConquestChoice)(choice+1))) {
+                show_conquest_choices(&s.world);
+                continue;
+            }
+            if (!choice) {
+                at_turn_dialog = 3;
+                city_info(&s);
+                puts("Use build SLOT, stop or done to close the city.");
+            } else puts("Conquest order processed.");
+            continue;
+        }
         if (at_turn_dialog == 3) {
             if (!strcmp(command,"done")) {
                 at_turn_dialog = 0;
@@ -254,7 +279,7 @@ int main(int argc, char **argv)
                 continue;
             }
             if (strcmp(command,"build") && strcmp(command,"stop")) {
-                puts("Use build SLOT, stop or done to close the capital.");
+                puts("Use build SLOT, stop or done to close the city.");
                 continue;
             }
         }
@@ -271,7 +296,7 @@ int main(int argc, char **argv)
                     if (w2d_answerStartingHero(&s,!strcmp(command,"accept"))) {
                         at_turn_dialog = 3;
                         city_info(&s);
-                        puts("Use build SLOT, stop or done to close the capital.");
+                        puts("Use build SLOT, stop or done to close the city.");
                     } else puts("This hero requires a placement outside the supported starting city.");
                 } else puts("Use name NAME, accept, decline or quit.");
             } else if (!strcmp(command,"begin") && s.turn == 1 && install) {
@@ -310,10 +335,21 @@ int main(int argc, char **argv)
                     case 1: puts("No route."); break;
                     case 2: puts("Movement exhausted."); break;
                     case 3: puts("Enemy army encountered. Combat awaits resolution."); break;
-                    case 5: puts("Enemy city encountered. Assault awaits resolution."); break;
+                    case 5:
+                        printf("Enemy city encountered. Use attack %d %d to engage.\n",
+                               s.player->orders.encounter.x,s.player->orders.encounter.y);
+                        break;
                     default: puts("Route ended."); break;
                 }
             }
+        } else if (!strcmp(command,"attack") && n == 3 && arg >= 0 && arg < 112 && y >= 0 && y < 156) {
+            int result = w2d_attackSelectedSquare(&s,(int16_t)arg,(int16_t)y);
+            if (result < 0) puts("This army cannot resolve that attack.");
+            else if (!result) puts("The defending army won the battle.");
+            else if (s.world.active) {
+                printf("Captured %.16s. ",(char *)s.game.cities[s.world.city].bytes+4);
+                show_conquest_choices(&s.world);
+            } else puts("The attacking army won the battle.");
         }
         else if (!strcmp(command, "city") && n == 2 && arg >= 0 && arg < s.game.city_count) {
             if (w2d_selectSavedCity(&s, (int16_t)arg)) {
@@ -341,7 +377,7 @@ int main(int argc, char **argv)
             else
                 printf("City production processed. Recruited armies: %d.\n", recruits);
         } else
-            puts("Use cities, city ID, build SLOT, stop, armies, army ID, move X Y, phase, end or quit.");
+            puts("Use cities, city ID, build SLOT, stop, armies, army ID, move X Y, attack X Y, phase, end or quit.");
     }
     w2d_freeSavedCitySession(&s);
     return 0;

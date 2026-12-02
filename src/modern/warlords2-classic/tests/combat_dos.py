@@ -23,7 +23,8 @@ from turn_dos import Service
 class Combat(ct.Structure):
     _fields_ = [("cities", ct.POINTER(City)), ("limit", WORD), ("alternate", WORD), ("cost", WORD),
                 ("losses", WORD * 320), ("count", ct.c_uint), ("army", WORD), ("city", WORD),
-                ("won", WORD), ("attacker_losses", WORD), ("defender_losses", WORD), ("contact", Point)]
+                ("won", WORD), ("attacker_losses", WORD), ("defender_losses", WORD), ("contact", Point),
+                ("capture_pending", WORD), ("allow_raze", WORD)]
 
 
 class Fighter(ct.Structure):
@@ -157,7 +158,7 @@ class CombatDOS(ComputerDOS):
                     count += 1
         print(f"{self.version}: {count} combat resolutions matched the originals, including 8 versus 32 and tutorial hero protection.", flush=True)
 
-    def after_opening(self, d, lib, r, startup, world, rng):
+    def connect_combat(self, lib, r, rng):
         configure_end(self, self.binary, self.folder)
         self.restore_strategy()
         self.cpu.hook_del(self.battle_hook)
@@ -174,14 +175,9 @@ class CombatDOS(ComputerDOS):
         self.cpu.mem_write(self.locked_ai, struct.pack("<HH", 7 * ct.sizeof(Player), self.AI_SEG))
         self.cpu.mem_write(self.locked_ai - 4, struct.pack("<HH", 0, self.GRAPH))
         self.reply = lambda job: 1 if job in (2, 5) else 0xffffffff if job == 8 else 0
-        entered = []
-        def battle_enter(cpu, address, size, _):
-            args = STACK * 16 + cpu.reg_read(UC_X86_REG_SP) + 4
-            entered.append(struct.unpack("<3h", cpu.mem_read(args, 6)))
-        pc = self.location("battle")
-        self.cpu.hook_add(UC_HOOK_CODE, battle_enter, begin=pc, end=pc)
         combat = Combat()
         combat.cities, combat.limit, combat.alternate = r.cities, r.word(0x112), r.word(0x126)
+        combat.allow_raze = self.version != "1.11" or r.word(0x114)
         combat.losses[:] = struct.unpack_from("<320h", r.source, 0x1163)
         self.ai.combat = ct.addressof(combat)
         def service(_, event, arg):
@@ -189,6 +185,16 @@ class CombatDOS(ComputerDOS):
                 return lib.w2c_dice(ct.byref(rng), 1, arg, {15:-1, 25:-2, 36:0}[event])
             return 0
         r.turn.service = Service(service)
+        return combat
+
+    def after_opening(self, d, lib, r, startup, world, rng):
+        combat = self.connect_combat(lib, r, rng)
+        entered = []
+        def battle_enter(cpu, address, size, _):
+            args = STACK * 16 + cpu.reg_read(UC_X86_REG_SP) + 4
+            entered.append(struct.unpack("<3h", cpu.mem_read(args, 6)))
+        pc = self.location("battle")
+        self.cpu.hook_add(UC_HOOK_CODE, battle_enter, begin=pc, end=pc)
         attack_round = 3 if self.version == "1.11" else 2
         for round_no in range(1, attack_round + 1):
             self.run("endTurn", instruction_limit=220000000)

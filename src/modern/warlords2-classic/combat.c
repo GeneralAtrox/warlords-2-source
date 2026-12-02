@@ -273,6 +273,8 @@ static void w2c_applyNeutralBattleOutcome(W2cTurn *t, const W2cBattle *battle, i
     w2c_recalcIncome(t);
     if (combat->attacker_won)
         capture_city(t, city, side);
+    else
+        w2c_refreshMapOwners(w);
 }
 
 static void w2c_checkRegularMedals(W2cTurn *t, const W2cBattle *battle)
@@ -291,7 +293,7 @@ static void w2c_checkRegularMedals(W2cTurn *t, const W2cBattle *battle)
         w2c_dice(t->computer->random, 1, 100, 0);
 }
 
-static int w2c_fightNeutralCity(W2cTurn *t, int city)
+static int fight_city(W2cTurn *t, int city, int human, int entry_cost)
 {
     W2cBattle battle;
     if (!w2c_prepareCityBattle(t, &battle, city))
@@ -299,6 +301,8 @@ static int w2c_fightNeutralCity(W2cTurn *t, int city)
     W2cArmyWorld *w = t->world;
     W2cSelection *s = w->selection;
     W2cCombat *combat = t->computer->combat;
+    if (human)
+        combat->entry_cost = (int16_t)entry_cost;
     int side = s->movement->search->current_side;
     combat->last_army = (int16_t)(s->leader - w->armies);
     combat->last_city = (int16_t)city;
@@ -310,10 +314,77 @@ static int w2c_fightNeutralCity(W2cTurn *t, int city)
     w2c_enterCityBattle(t, &battle);
     combat->attacker_won =
         (int16_t)w2c_resolveBattle(&battle, t->computer->random, combat->alternate_dice, 0);
+    if (human)
+        w2c_refreshMapOwners(w);
     w2c_applyNeutralBattleOutcome(t, &battle, city);
+    if (human && combat->attacker_won) {
+        int16_t count;
+        w->tiles[(unsigned)w->encounter.y * W2C_MAP_WIDTH + w->encounter.x] |= 0x1000;
+        W2cSelectedArmy *leader = w2c_armiesAtTile(w, w->encounter, &count);
+        if (leader)
+            w2c_selectArmyGroup(t, leader);
+    }
     if (combat->attacker_won)
         w2c_checkRegularMedals(t, &battle);
-    w2c_refreshMapOwners(w);
+    if (!human)
+        w2c_refreshMapOwners(w);
+    return 1;
+}
+
+static int w2c_fightNeutralCity(W2cTurn *t, int city)
+{
+    return fight_city(t, city, 0, 0);
+}
+
+static void follow_attacking_army(W2cTurn *t, W2cPoint from, W2cPoint to)
+{
+    W2cPoint *center = &t->world_map->viewport;
+    W2cPoint *origin = &t->world->selection->viewport;
+    int right = center->x + 4, bottom = center->y + 4;
+    if (right > W2C_MAP_WIDTH)
+        right = W2C_MAP_WIDTH;
+    if (bottom > W2C_MAP_HEIGHT)
+        bottom = W2C_MAP_HEIGHT;
+    if (from.x > origin->x && from.x < right && from.y > origin->y && from.y < bottom) {
+        int dx = to.x > from.x && center->x + 1 < to.x && right < W2C_MAP_WIDTH - 1 ? 1
+                 : to.x < from.x && to.x < center->x && origin->x > 0               ? -1
+                                                                                    : 0;
+        int dy = to.y > from.y && center->y + 1 < to.y && bottom < W2C_MAP_HEIGHT - 1 ? 1
+                 : to.y < from.y && to.y < center->y && origin->y > 0                 ? -1
+                                                                                      : 0;
+        center->x += dx;
+        center->y += dy;
+        origin->x += dx;
+        origin->y += dy;
+    } else {
+        *center = from;
+        origin->x = from.x < 4 ? 0 : from.x - 4;
+        origin->y = from.y < 4 ? 0 : from.y - 4;
+    }
+}
+
+int w2c_attackNeutralCity(W2cTurn *t)
+{
+    W2cSelection *s = t->world->selection;
+    if (!s->leader || !t->computer || !t->computer->combat)
+        return 0;
+    W2cPoint encounter = t->world->encounter;
+    int city = w2c_getCityAt(t, encounter);
+    if (city < 0 || s->movement->search->cities[city].owner != 15)
+        return 0;
+    unsigned index = (unsigned)encounter.y * W2C_MAP_WIDTH + encounter.x;
+    int ground = s->movement->map.classes[(uint8_t)t->world->tiles[index]];
+    int cost = s->movement->map.move_cost[ground];
+    int points = s->multiple ? s->group_movement_points : s->leader->movement_points;
+    if (ground != 10 || points < 1 ||
+        (s->status != 2 && cost < 1 && !(s->movement->search->visibility[index] & 31)))
+        return 0;
+    W2cPoint from = s->leader->position;
+    if (!fight_city(t, city, 1, cost < 2 ? 2 : cost))
+        return 0;
+    t->computer->combat->capture_pending = t->computer->combat->attacker_won;
+    t->stop_after_computer = t->computer->combat->capture_pending;
+    follow_attacking_army(t, from, encounter);
     return 1;
 }
 

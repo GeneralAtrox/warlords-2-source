@@ -81,11 +81,25 @@ int w2d_bindArmySet(W2DSavedCitySession *s, const uint8_t records[29][62])
         return 0;
     memcpy(p->attributes, submitted, sizeof(submitted));
     for (int i = 0; i < 29; ++i) {
-        if (w2d_savedWord(records[i]) == 28) {
+        const uint8_t *record = records[i];
+        int id = w2d_savedWord(record);
+        W2DUnitBonuses *unit = &p->battle_units[id];
+        for (int terrain = 0; terrain < 4; ++terrain) {
+            unit->personal[terrain] = w2d_savedWord(record + 32 + 2*terrain);
+            unit->army[terrain] = w2d_savedWord(record + 40 + 2*terrain);
+        }
+        unit->enemy_penalty = w2d_savedWord(record + 50);
+        unit->ability = w2d_savedWord(record + 52);
+        p->production_costs[id] = w2d_savedWord(record + 30);
+        s->game.medal_excluded[id] = submitted[id][4];
+        if (id == 28) {
             p->hero_movement = records[i][28];
             p->hero_strength = records[i][22];
         }
     }
+    s->game.units = p->battle_units;
+    s->world.unit_costs = p->production_costs;
+    s->world.seed = &p->seed;
     for (int i = 0; i < 29; ++i)
         p->transport[i] = submitted[i][0];
     for (int i = 0; i < 8; ++i)

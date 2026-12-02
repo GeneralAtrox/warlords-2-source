@@ -1,3 +1,4 @@
+#include "city_conquest.h"
 #include "combat.h"
 #include <stdio.h>
 #include <string.h>
@@ -9,6 +10,50 @@ static void load_roster(W2cFighter *fighters, int count, const int8_t *strengths
         fighters[i].alive = 1;
         fighters[i].wounds = (int8_t)(i % 3 != 2);
     }
+}
+
+static int conquest(void)
+{
+    static W2cTurn turn;
+    static W2cComputer ai;
+    static W2cCombat combat;
+    static W2cArmyWorld world;
+    static W2cSelection selection;
+    static W2cMovement movement;
+    static W2cSearch search;
+    static W2cCity cities[1];
+    static W2cCityProduction production[1];
+    static uint8_t defence[1], records[W2C_UNIT_TYPES * W2C_TYPE_BYTES];
+    W2cRandom random;
+    w2c_srand(&random, 22);
+    turn.computer = &ai;
+    turn.world = &world;
+    turn.production = production;
+    world.selection = &selection;
+    selection.movement = &movement;
+    movement.search = &search;
+    search.edition = W2C_CLASSIC_111;
+    ai.combat = &combat;
+    ai.random = &random;
+    ai.city_defence = defence;
+    ai.unit_records = records;
+    combat.cities = cities;
+    combat.capture_pending = 1;
+    turn.gold[0] = 29999;
+    for (int i = 0; i < W2C_UNIT_TYPES; ++i) {
+        records[i * W2C_TYPE_BYTES] = (uint8_t)i;
+        records[i * W2C_TYPE_BYTES + 30] = (uint8_t)(i * 10);
+    }
+    for (int i = 0; i < 4; ++i)
+        production[0].units[i] = (int8_t)i;
+    if (w2c_finishConquest(&turn, 0, W2C_RAZE) || !combat.capture_pending ||
+        w2c_cityPillageValue(&turn, 0) != 15 || w2c_citySackValue(&turn, 0) != 30)
+        return 0;
+    if (!w2c_finishConquest(&turn, 0, W2C_SACK) || turn.gold[0] != 30000 || combat.capture_pending ||
+        production[0].units[0] != 0 || production[0].units[1] != -1 || production[0].units[3] != -1 ||
+        defence[0] != 1 || turn.diplomacy_score[0] < 6 || turn.diplomacy_score[0] > 15)
+        return 0;
+    return !w2c_finishConquest(&turn, 0, W2C_SACK);
 }
 
 int main(void)
@@ -39,7 +84,9 @@ int main(void)
     if (!w2c_resolveBattle(&battle, &random, 1, 1) || battle.death_count != 3 ||
         battle.attackers[0].wounds != 1 || random.state != 0x80d48a45UL)
         return 1;
-    puts("Classic battle results, casualties, tutorial protection and RNG "
+    if (!conquest())
+        return 1;
+    puts("Classic battle results, casualties, conquest, tutorial protection and RNG "
          "matched.");
     return 0;
 }

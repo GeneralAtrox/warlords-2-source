@@ -24,12 +24,22 @@ class TutorialTrace:
         assert len(self.names)==11
         d.entries['lookupPage']=far(d,'setupDialog',0xb95-0xaea)
         d.entries['showPage']=far(d,'setupDialog',0xba1-0xaea)
+        messages=path.with_name('STRING.TEX')
+        if not messages.is_file(): messages=path.with_name('string.tex')
+        resources=(text,messages.read_bytes())
+        handles=oracle.ds+d.word(d.location('lookupPage',0x282+2-0x141))
+        d.cpu.mem_write(handles,struct.pack('<H',0))
+        d.cpu.mem_write(handles+6,struct.pack('<H',1))
+        # The setup calls FILE.TEX; the adjacent global handle names STRING.TEX.
+        file_handle=oracle.ds+d.word(d.location('setupDialog',0xb91+2-0xaea))
+        d.cpu.mem_write(file_handle-2,struct.pack('<HH',1,0))
         # Original RAM mode strips the leading size word. Supply its resident EMS view.
         pointer=oracle.ds+d.word(d.location('lookupPage',0x28c+2-0x141))
         lookup_start=d.location('lookupPage')
         def map_table(*_):
-            d.cpu.mem_write(STACK+0x3400,text[2:])
-            d.cpu.mem_write(pointer,struct.pack('<HH',0x3400,STACK>>4))
+            handle,=struct.unpack('<H',d.args(2))
+            d.cpu.mem_write(STACK+0x400,resources[handle][2:])
+            d.cpu.mem_write(pointer,struct.pack('<HH',0x400,STACK>>4))
         d.patch_call('lookupPage',0x286-0x141,map_table)
         def show(*_):
             group,offset,segment=struct.unpack('<3H',d.args(6))

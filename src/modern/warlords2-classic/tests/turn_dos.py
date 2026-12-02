@@ -118,7 +118,13 @@ class TurnDOS(MoveDOS):
                     self.turn_hooks[pc]=24
                     self.cpu.hook_add(UC_HOOK_CODE,self.observe_turn,begin=pc,end=pc)
                     continue
-                if not (name=="turnLoop" and action==21):
+                if (name == "originalComputer" and action == 6) or (name == "originalHuman" and action == 9):
+                    # Keep the actual per-side 0x240 flag reset; these call sites also mark
+                    # the boundary of the human/computer events observed by older tests.
+                    reset_seg,reset_ip=(int(x,16) for x in row["callee"].split(":"))
+                    self.entries["resetArmyOrderFlags"] = reset_seg-0x1000,reset_ip
+                    load_overlay(self,binary,folder,"resetArmyOrderFlags")
+                elif not (name=="turnLoop" and action==21):
                     self.cpu.mem_write(target, bytes((0xcb,)))
                 if action == -1:
                     continue

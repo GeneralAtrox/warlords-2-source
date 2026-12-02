@@ -237,16 +237,47 @@ static void no_hero_medal_roll(W2DArmyOrders *orders, W2DBattle *battle,
         W2DArmy *army = orders->map->group[i];
         if (!army) continue;
         if (army->flags & 0x1000) return;
-        if (!state->medal_excluded[army->type]) eligible = 1;
+        if (army->type != 28 && !state->medal_excluded[army->type]) eligible = 1;
     }
     if (eligible) w2d_xDice(&battle->seed,1,100,0);
 }
 
-int16_t w2d_resolveCityAssault(W2DArmyOrders *orders, int16_t result, W2DBattle *battle,
-                               W2DFieldRoster *r, W2DAssaultState *s)
+int16_t w2d_heroItemStrength(const uint8_t *state, int16_t army)
+{
+    int16_t bonus = 0;
+    for (int i = 0; i < 22; ++i) {
+        const uint8_t *item = state + 0xce9 + 29*i;
+        if (item[22] == 3 && read_word(item + 23) == army && item[20] == 1)
+            bonus += (int8_t)item[21];
+    }
+    return bonus;
+}
+
+int16_t w2d_heroItemCommand(const uint8_t *state, int16_t army)
+{
+    int16_t bonus = 0;
+    for (int i = 0; i < 22; ++i) {
+        const uint8_t *item = state + 0xce9 + 29*i;
+        if (item[22] != 3 || read_word(item + 23) != army) continue;
+        if (item[20] == 2) bonus += (int8_t)item[21];
+        if (item[20] == 8) ++bonus;
+    }
+    return bonus;
+}
+
+void w2d_awardHeroExperience(uint8_t *state, const W2DArmy *army, int16_t amount)
+{
+    if (army->type != 28 || army->bytes8to11[2] >= 40) return;
+    uint8_t *record = state + 0x5e3 + army->bytes8to11[2];
+    uint16_t points = (uint16_t)((*record >> 2) + amount);
+    *record = (uint8_t)((*record & 3) | ((points < 60u ? points : 60u) << 2));
+}
+
+static int16_t city_assault(W2DArmyOrders *orders, int16_t result, W2DBattle *battle,
+                           W2DFieldRoster *r, W2DAssaultState *s, uint8_t *game_state,
+                           W2DPoint target, int check_only)
 {
     W2DArmyMap *map = orders->map;
-    W2DPoint target = orders->encounter;
     if (result != 5 || !map->selected || !s->cities || !s->movement_cities || !s->units ||
         target.x < 0 || target.y < 0 || target.x >= W2D_MAP_WIDTH || target.y >= W2D_MAP_HEIGHT) return -1;
     const W2DTerrainTable *terrain = &map->finder->table;
@@ -264,8 +295,10 @@ int16_t w2d_resolveCityAssault(W2DArmyOrders *orders, int16_t result, W2DBattle 
     if (side < 0 || side > 7 || (other > 7 && other != 15) || other == side) return -1;
     for (int i = 0; i < 8; ++i)
         if (map->group[i]) att[na++] = map->group[i];
+    int opening_hero = game_state && battle->tutorial && other == 15 && orders->player_levels[side] == 0 &&
+                       na <= 1 && map->selected->type == 28 && map->selected->bytes8to11[2] < 40;
     if (na <= 1) {
-        if (map->selected->type < 0 || map->selected->type >= 28) return -1;
+        if (map->selected->type < 0 || (map->selected->type >= 28 && !opening_hero)) return -1;
     } else {
         for (int i = 0; i < na; ++i) if (att[i]->type < 0 || att[i]->type >= 28) return -1;
     }
@@ -276,6 +309,7 @@ int16_t w2d_resolveCityAssault(W2DArmyOrders *orders, int16_t result, W2DBattle 
             def[nd++] = unit;
         }
     }
+    if (check_only) return 1;
     approach_city(orders,target,s->camera);
     memset(map->group,0,sizeof(map->group));
     memcpy(map->group,att,(size_t)na*sizeof(*att));
@@ -293,10 +327,27 @@ int16_t w2d_resolveCityAssault(W2DArmyOrders *orders, int16_t result, W2DBattle 
     if (other == 15) defend /= 2;
     int ab = (!d.ability[3] ? a.area : 0) + (a.ability[4] && !d.ability[1]);
     int db = (!a.ability[3] ? d.area : 0) + defend;
+    int personal = 0;
+    if (opening_hero) {
+        static const uint8_t command_by_strength[10] = {0,0,0,0,1,1,1,2,2,3};
+        int16_t id = (int16_t)(map->selected - map->armies);
+        personal = w2d_heroItemStrength(game_state,id);
+        int strength = (int8_t)map->selected->bytes8to11[0] + personal;
+        if (!d.ability[2])
+            ab += command_by_strength[strength < 0 ? 0 : strength > 9 ? 9 : strength] +
+                  w2d_heroItemCommand(game_state,id);
+    }
     prepare_side(&battle->attackers,att,s->units,na,(int16_t)((ab < s->bonus_cap ? ab : s->bonus_cap) + d.enemy));
+    if (personal) {
+        int8_t strength = (int8_t)(att[0]->bytes8to11[0] + (ab < s->bonus_cap ? ab : s->bonus_cap) +
+                                   d.enemy + s->units[28].personal[0] + personal);
+        battle->attackers.strength[0] = strength < 15 ? strength : 15;
+    }
     prepare_side(&battle->defenders,def,s->units,nd,(int16_t)((db < s->bonus_cap ? db : s->bonus_cap) + a.enemy));
     s->cities[index].bytes[CITY_VISITED] |= (uint8_t)(1u << side);
     int16_t won = w2d_runFight(battle);
+    if (opening_hero && battle->attackers.alive[0])
+        w2d_awardHeroExperience(game_state,att[0],2);
     int16_t note = won && na + nd >= 8 && nd >= 3 ? (int16_t)index : -1;
     w2d_applyOrdinaryBattleResult(orders,battle,r,origin,won,note);
     if (won) {
@@ -310,4 +361,17 @@ int16_t w2d_resolveCityAssault(W2DArmyOrders *orders, int16_t result, W2DBattle 
     event(r, W2D_BATTLE_AFTER_REWARDS, target, won, NULL);
     if (won) event(r, W2D_BATTLE_OCCUPATION_DIALOG, target, (int16_t)index, NULL);
     return won;
+}
+
+int16_t w2d_resolveCityAssault(W2DArmyOrders *orders, int16_t result, W2DBattle *battle,
+                               W2DFieldRoster *roster, W2DAssaultState *state)
+{
+    return city_assault(orders,result,battle,roster,state,NULL,orders->encounter,0);
+}
+
+int16_t w2d_resolveLocalCityAssault(W2DArmyOrders *orders, W2DBattle *battle,
+                                    W2DFieldRoster *roster, W2DAssaultState *state, uint8_t *game_state,
+                                    W2DPoint target, int check_only)
+{
+    return city_assault(orders,5,battle,roster,state,game_state,target,check_only);
 }

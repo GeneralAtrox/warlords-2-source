@@ -19,6 +19,8 @@ $game = 'C:/Games/Warlords II Classic'
 
 To play through the tutorial battle for Dragonwood, add `--seed 22` or `--seed 23` to the command above. Enter `end` twice in 1.02 or 1.02a, or three times in 1.11. With seed 22, the neutral garrison holds. With seed 23, the army from Skullcrag captures the city. The human player gets control back in round 3 for 1.02 and 1.02a, or round 4 for 1.11.
 
+To attack Zekond yourself, start the tutorial with `--play --seed 22` and enter `move 3 50 69`. On victory, choose `occupy`, `pillage`, `sack` or `raze`. With seed 1 the defending city wins.
+
 To continue an existing game, pass its save file in place of the scenario path and use `--resume`. The session keeps its changes in memory. [Classic commands and supported gameplay](src/modern/warlords2-classic/README.md)
 
 ## Choose a Deluxe scenario
@@ -29,7 +31,7 @@ Use your local Deluxe installation. Choose a scenario by number, or append its d
 & build/native/src/modern/warlords2-deluxe/Release/w2dplay.exe --new 'C:/Games/GOG Galaxy/Games/Warlords 2' ERYTHEA
 ```
 
-To try two human sides in Erythea, enter `human 0` and `human 1`, then `start`. The scenario starts with 80 armies and the Sirians go first. Enter `begin` for the opening hero offer. You can enter `name NAME` before choosing `accept` or `decline`. In the capital, use `build SLOT` to choose production and `done` to return to army orders. Use `armies`, `army ID` and `move X Y` to select and move an army. Enter `end` and then `begin` for the next human side. To play the tutorial opening, choose `TUTORIA` in place of `ERYTHEA`. Enter `begin`, answer the hero offer and close the capital with `done`. Selecting the hero and giving a destination displays the corresponding tutorial pages from your installation. [Deluxe scenario setup](src/modern/warlords2-deluxe/README.md)
+To try two human sides in Erythea, enter `human 0` and `human 1`, then `start`. The scenario starts with 80 armies and the Sirians go first. Enter `begin` for the opening hero offer. You can enter `name NAME` before choosing `accept` or `decline`. In the capital, use `build SLOT` to choose production and `done` to return to army orders. Use `armies`, `army ID` and `move X Y` to select and move an army. Enter `end` and then `begin` for the next human side. To play the tutorial opening, choose `TUTORIA` in place of `ERYTHEA`. Enter `begin`, answer the hero offer and close the capital with `done`. Enter `army 6`, `move 50 70` and `attack 50 69` after accepting the hero offer to fight for Zekond. The tutorial displays its original guidance and the available city decisions. [Deluxe scenario setup](src/modern/warlords2-deluxe/README.md)
 
 ## Open a Deluxe save
 

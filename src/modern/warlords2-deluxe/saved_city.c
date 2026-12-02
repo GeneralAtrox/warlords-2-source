@@ -122,12 +122,6 @@ int w2d_selectSavedCity(W2DSavedCitySession *s, int16_t index)
         return 0;
     s->world.city = index;
     w2d_openOccupiedProduction(&s->world);
-    w2d_tutorialPage(s,W2D_TUTORIAL_PRODUCTION,2);
-    if (s->player && w2d_savedWord(s->player->state + 0x12e)) {
-        int owned = 0;
-        for (int i = 0; i < s->game.city_count; ++i)
-            owned += s->game.cities[i].bytes[21] == s->world.side;
-        if (owned > 1) w2d_tutorialPage(s,W2D_TUTORIAL_MORE_PRODUCTION,32);
-    }
+    w2d_tutorialProduction(s);
     return 1;
 }

@@ -14,6 +14,7 @@ from verify_player import SavedPlayer, entry
 from verify_production import SavedSession, setup_library
 from verify_scenario_garrisons import GarrisonOracle, Position, Scenario, far, read_rows
 from verify_tutorial import TutorialTrace, verify_welcome, TUTORIAL_PAGE
+from verify_local_battle import LocalCombat
 
 
 class OpeningPlayer(ct.Structure):
@@ -51,6 +52,7 @@ class Opening(GarrisonOracle):
     def finish_world(self,lib,s,armies,seed):
         pos=super().finish_world(lib,s,armies,seed)
         self.prefix=s.prefix
+        self.army_set_bytes=ct.string_at(s.units,1798)
         if not lib.w2d_openScenarioSession(ct.byref(s),armies,ct.byref(pos),self.clock_seconds,ct.byref(self.session)):
             # The console stops at a tutorial, CPU opening side or unsupported map boundary.
             assert not self.session.player
@@ -266,7 +268,9 @@ def main():
         coverage=[r for r in read_rows(HERE/'combat-coverage.tsv') if r['edition']==version]
         assert sum('verify_first_turn.py' in r['comparison'] for r in coverage)==15
         assert sum('verify_tutorial.py' in r['comparison'] for r in coverage)==8
-        ranges=[r for r in coverage if 'verify_first_turn.py' in r['comparison'] or 'verify_tutorial.py' in r['comparison']]
+        assert sum('verify_local_battle.py' in r['comparison'] for r in coverage)==5
+        ranges=[r for r in coverage if any(name in r['comparison'] for name in
+                ('verify_first_turn.py','verify_tutorial.py','verify_local_battle.py'))]
         for r in ranges:
             addr=int(r['original_file_offset'],16)
             assert addr==int(index[r['full_routine_entry']]['input_file_offset'],16)
@@ -279,7 +283,8 @@ def main():
             fixtures=[(False,1,None),(True,1,None)]
             if name=='TUTORIA':
                 verify_welcome(args.research,version,install,lib,i,catalog[84*i:84*i+84])
-                fixtures=[(False,1,None),(True,1,((50,70),4)),(True,1,((54,58),5)),(True,1,((56,66),9))]
+                fixtures=[(False,1,None),(True,1,((50,70),4,1)),(True,1,((54,58),5,0)),(True,1,((56,66),9,0))]
+                fixtures.extend((True,1,((50,70),4,choice)) for choice in (2,3,4))
             if name=='ERYTHEA': fixtures.append((True,0x51f12345,None))
             for accepted,clock_seconds,tutorial_order in fixtures:
                 o=Opening(args.research,version,install,lib,clock_seconds)
@@ -297,9 +302,13 @@ def main():
                         o.offer()
                         o.answer(False)
                     if tutorial_order:
-                        destination,last_page=tutorial_order
+                        destination,last_page,choice=tutorial_order
                         o.play_order(destination)
                         assert o.tutorial.expected==[0,1,2,3,last_page]
+                        if choice:
+                            battle=LocalCombat(o)
+                            if choice==1: battle.hero_helpers()
+                            battle.tutorial_attack(choice)
                 except Exception as exc: raise AssertionError((version,name,accepted)) from exc
                 finally: lib.w2d_freeSavedCitySession(ct.byref(o.session))
             else: checked.append(name)

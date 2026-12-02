@@ -412,7 +412,7 @@ W2cSelectedArmy *w2c_nextComputerArmy(W2cTurn *t)
     return found;
 }
 
-static void select_marching_group(W2cTurn *t, W2cSelectedArmy *leader)
+void w2c_selectArmyGroup(W2cTurn *t, W2cSelectedArmy *leader)
 {
     W2cSelection *s = t->world->selection;
     memset(s->armies, 0, sizeof(s->armies));
@@ -490,7 +490,7 @@ void w2c_marchComputerArmies(W2cTurn *t)
         a->flags |= 512;
         if (a->destination.x < 0 || a->movement_points < 2)
             continue;
-        select_marching_group(t, a);
+        w2c_selectArmyGroup(t, a);
         int order = a->orders & 15, city = a->vector >> 1;
         int invalid =
             !order || (order == 1 && (city >= map->city_count || city == player(t)->settings[0x46 / 2] ||

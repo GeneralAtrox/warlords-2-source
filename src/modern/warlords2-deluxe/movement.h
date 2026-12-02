@@ -37,6 +37,15 @@ typedef struct {
     W2DPoint positive, negative;
     int16_t phase, scanned, reached, random_map, port_penalty;
 } W2DScanState;
+typedef struct { W2DPoint position; int8_t owner; } W2DCity;
+typedef struct {
+    const uint8_t *map_flags;      /* One byte per tile, in row-major order. */
+    const W2DCity *cities;
+    const int16_t *random_costs;
+    int16_t city_count, side, computer_controlled, hidden_map;
+    int16_t legality_set, terrain_player;
+    void (*refresh_costs)(void *);
+} W2DMovementWorld;
 typedef struct {
     W2DMovementFrame *frame;
     int16_t ready, scan_radius;
@@ -48,6 +57,7 @@ typedef struct {
     void (*generate_path)(void *, W2DMove *);
     void (*reset_legal)(void *, W2DMove *, int16_t);
     W2DScanState search;
+    W2DMovementWorld world;
 } W2DPathfinder;
 
 /* The terrain classes and destination cost are the values read from the game's
@@ -75,6 +85,10 @@ void w2d_trySweep3(W2DScanState *s, W2DMovementFrame *frame, const W2DMove *move
 void w2d_trySweep4(W2DScanState *s, W2DMovementFrame *frame, const W2DMove *move);
 int16_t w2d_doScan(W2DPathfinder *state, const W2DMove *move, int16_t pass);
 void w2d_generatePath(const W2DPathfinder *state, W2DMove *move);
+void w2d_resetCity(W2DPathfinder *state, int16_t city, int16_t setup);
+void w2d_resetLegal(W2DPathfinder *state, const W2DMove *move, int16_t setup);
+void w2d_setLegal(W2DPathfinder *state, const W2DMove *move, int16_t distance);
+void w2d_setTerrain(W2DPathfinder *state, int16_t player, int16_t forced);
 int16_t w2d_testMovement(W2DPathfinder *state, W2DMove *move);
 void w2d_scanThisArmyLoc(W2DPathfinder *state, int16_t radius, int16_t x, int16_t y,
                          int16_t status, int16_t bonus);

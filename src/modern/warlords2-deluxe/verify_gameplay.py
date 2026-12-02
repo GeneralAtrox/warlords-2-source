@@ -55,10 +55,23 @@ class ScanState(ct.Structure):
                 ("phase", I16), ("scanned", I16), ("reached", I16), ("random_map", I16), ("port_penalty", I16)]
 
 
+class City(ct.Structure):
+    _fields_ = [("position", Point), ("owner", ct.c_int8)]
+
+
+REFRESH = ct.CFUNCTYPE(None, ct.c_void_p)
+
+
+class World(ct.Structure):
+    _fields_ = [("flags", BYTES), ("cities", ct.POINTER(City)), ("random_costs", PI),
+                ("city_count", I16), ("side", I16), ("computer", I16), ("hidden", I16),
+                ("legality_set", I16), ("terrain_player", I16), ("refresh_costs", REFRESH)]
+
+
 class Finder(ct.Structure):
     _fields_ = [("frame", ct.POINTER(Frame)), ("ready", I16), ("radius", I16), ("table", Table),
                 ("context", ct.c_void_p), ("allocate", ALLOC), ("legal", LEGAL), ("scan", SCAN),
-                ("generate", GENERATE), ("reset", LEGAL), ("search", ScanState)]
+                ("generate", GENERATE), ("reset", LEGAL), ("search", ScanState), ("world", World)]
 
 
 class FileDriver(ct.Structure):
@@ -84,6 +97,9 @@ def configure(lib):
         "lockMapSystem": (ct.c_void_p, [ct.POINTER(Finder)]),
         "inPortCity": (I16, [ct.POINTER(Table), I16, I16]),
     }
+    signatures["resetCity"] = (None, [ct.POINTER(Finder), I16, I16])
+    signatures["resetLegal"] = signatures["setLegal"] = (None, [ct.POINTER(Finder), PM, I16])
+    signatures["setTerrain"] = (None, [ct.POINTER(Finder), I16, I16])
     signatures["generatePath"] = (None, [ct.POINTER(Finder), PM])
     signatures["doScan"] = (I16, [ct.POINTER(Finder), PM, I16])
     for i in range(1, 5):

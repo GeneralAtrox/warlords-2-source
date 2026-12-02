@@ -189,7 +189,8 @@ int16_t w2d_testMovement(W2DPathfinder *state, W2DMove *move)
             if (w2d_setShortDist(move, from, to, state->table.class_costs[to])) return 1;
         }
     }
-    state->set_legal(state->context, move, distance);
+    if (state->set_legal) state->set_legal(state->context, move, distance);
+    else w2d_setLegal(state, move, distance);
     int16_t result = 0;
     W2DMovementFrame *frame = state->frame;
     if (frame->weights[move->to.x][move->to.y] != 30001 || (frame->terrain[move->to.x][move->to.y] & 128)) {
@@ -202,7 +203,8 @@ int16_t w2d_testMovement(W2DPathfinder *state, W2DMove *move)
             w2d_setStorePath(&state->frame->cache, distance, move, distance >= 15);
         }
     }
-    state->reset_legal(state->context, move, 0);
+    if (state->reset_legal) state->reset_legal(state->context, move, 0);
+    else w2d_resetLegal(state, move, 0);
     return result;
 }
 

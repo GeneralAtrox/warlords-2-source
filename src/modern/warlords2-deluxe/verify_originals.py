@@ -126,7 +126,7 @@ class Original:
             else:
                 self.result_rgb = bytes(cpu.mem_read(where, 3 * count))
 
-    def run(self, name, *args):
+    def run(self, name, *args, instruction_limit=1000000):
         cpu = self.cpu
         seg, off = self.entries[name]
         cpu.reg_write(UC_X86_REG_CS, seg)
@@ -134,7 +134,7 @@ class Original:
         cpu.reg_write(UC_X86_REG_SP, 0xfe00)
         stack = (0, END >> 4, *(a & 0xffff for a in args))
         cpu.mem_write(STACK + 0xfe00, struct.pack("<" + "H" * len(stack), *stack))
-        cpu.emu_start(seg * 16 + off, END, count=1000000)
+        cpu.emu_start(seg * 16 + off, END, count=instruction_limit)
         assert cpu.reg_read(UC_X86_REG_CS) == END >> 4 and cpu.reg_read(UC_X86_REG_IP) == 0
         assert cpu.reg_read(UC_X86_REG_SP) == 0xfe04
         return cpu.reg_read(UC_X86_REG_AX), cpu.reg_read(UC_X86_REG_DX)

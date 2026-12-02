@@ -8,6 +8,7 @@ static W2DMovementFrame frame;
 static W2DPathfinder finder;
 static uint8_t tiles[2u * 112u * 156u];
 static int8_t classes[256];
+static uint8_t map_flags[W2D_MAP_WIDTH * W2D_MAP_HEIGHT];
 static int16_t class_costs[12];
 static int allocations, legal_calls, resets, scans, generated;
 
@@ -101,6 +102,16 @@ int main(void)
     for (int i = 0; i < 11; ++i) CHECK(move.path[i] == 2);
     CHECK(move.path[11] == 255 && frame.weights[21][10] == 21);
     CHECK(frame.cache.slots[0].count == 2 && finder.search.phase < 0);
+    finder.world.map_flags = map_flags;
+    finder.world.terrain_player = -1;
+    finder.set_legal = NULL;
+    finder.reset_legal = NULL;
+    w2d_clearStorePaths(&frame.cache, 1);
+    w2d_setTerrain(&finder, 1, 1);
+    CHECK(frame.terrain[11][10] == 17 && finder.world.terrain_player == 1);
+    CHECK(w2d_testMovement(&finder, &move) == 1);
+    for (int i = 0; i < 11; ++i) CHECK(move.path[i] == 2);
+    CHECK(move.path[11] == 255 && frame.cache.slots[0].count == 2);
     puts("Deluxe movement checks passed.");
     return 0;
 }

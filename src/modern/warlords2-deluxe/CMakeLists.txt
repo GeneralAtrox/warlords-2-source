@@ -1,4 +1,4 @@
-add_library(warlords2_deluxe_objects OBJECT deluxe.c movement.c search.c)
+add_library(warlords2_deluxe_objects OBJECT deluxe.c movement.c search.c legality.c)
 set_target_properties(warlords2_deluxe_objects PROPERTIES POSITION_INDEPENDENT_CODE ON)
 add_library(warlords2_deluxe_core STATIC $<TARGET_OBJECTS:warlords2_deluxe_objects>)
 target_include_directories(warlords2_deluxe_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")

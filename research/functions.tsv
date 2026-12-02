@@ -4971,8 +4971,8 @@ warlords2-deluxe	2.2	1000:283d	FUN_1000_283d				93
 warlords2-deluxe	2.2	1000:289a	FUN_1000_289a				89
 warlords2-deluxe	2.2	1000:28f3	FUN_1000_28f3				23
 warlords2-deluxe	2.2	1000:290a	FUN_1000_290a				33
-warlords2-deluxe	2.2	1000:292b	FUN_1000_292b				17
-warlords2-deluxe	2.2	1000:293c	FUN_1000_293c				38
+warlords2-deluxe	2.2	1000:292b	FUN_1000_292b			w2d_srand	17
+warlords2-deluxe	2.2	1000:293c	FUN_1000_293c			w2d_rand	38
 warlords2-deluxe	2.2	1000:2962	FUN_1000_2962				47
 warlords2-deluxe	2.2	1000:2991	FUN_1000_2991				24
 warlords2-deluxe	2.2	1000:29a9	FUN_1000_29a9	_rmdir	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		24
@@ -5234,7 +5234,7 @@ warlords2-deluxe	2.2	1b9c:063a	FUN_1b9c_063a				30
 warlords2-deluxe	2.2	1b9c:0658	FUN_1b9c_0658				11
 warlords2-deluxe	2.2	1b9c:0663	FUN_1b9c_0663				11
 warlords2-deluxe	2.2	1b9c:066e	FUN_1b9c_066e				13
-warlords2-deluxe	2.2	1b9c:067b	FUN_1b9c_067b				133
+warlords2-deluxe	2.2	1b9c:067b	FUN_1b9c_067b			w2d_xDice	133
 warlords2-deluxe	2.2	1b9c:0700	FUN_1b9c_0700				31
 warlords2-deluxe	2.2	1b9c:071f	FUN_1b9c_071f				36
 warlords2-deluxe	2.2	1c10:0032	FUN_1c10_0032				46
@@ -6153,7 +6153,7 @@ warlords2-deluxe	2.2	7661:0338	FUN_7661_0338				238
 warlords2-deluxe	2.2	7661:0426	FUN_7661_0426				38
 warlords2-deluxe	2.2	7661:044c	FUN_7661_044c				204
 warlords2-deluxe	2.2	7661:0518	FUN_7661_0518				194
-warlords2-deluxe	2.2	7661:05da	FUN_7661_05da				180
+warlords2-deluxe	2.2	7661:05da	FUN_7661_05da			w2d_clearArmyRecord	180
 warlords2-deluxe	2.2	7661:068e	FUN_7661_068e				504
 warlords2-deluxe	2.2	7661:0886	FUN_7661_0886				132
 warlords2-deluxe	2.2	7661:090a	FUN_7661_090a				156
@@ -6328,7 +6328,7 @@ warlords2-deluxe	2.2	8197:0000	FUN_8197_0000				743
 warlords2-deluxe	2.2	8197:02e7	FUN_8197_02e7				181
 warlords2-deluxe	2.2	8197:039c	FUN_8197_039c				140
 warlords2-deluxe	2.2	8197:0428	FUN_8197_0428				86
-warlords2-deluxe	2.2	8197:047e	FUN_8197_047e				115
+warlords2-deluxe	2.2	8197:047e	FUN_8197_047e			w2d_getCityAt	115
 warlords2-deluxe	2.2	8197:04f1	FUN_8197_04f1			w2d_getRuinAt	71
 warlords2-deluxe	2.2	8197:0538	FUN_8197_0538				209
 warlords2-deluxe	2.2	8197:0609	FUN_8197_0609				26
@@ -6354,7 +6354,7 @@ warlords2-deluxe	2.2	828f:0469	FUN_828f_0469				531
 warlords2-deluxe	2.2	828f:067c	FUN_828f_067c				472
 warlords2-deluxe	2.2	8316:0000	FUN_8316_0000				1423
 warlords2-deluxe	2.2	8316:058f	FUN_8316_058f				983
-warlords2-deluxe	2.2	8316:0966	FUN_8316_0966				472
+warlords2-deluxe	2.2	8316:0966	FUN_8316_0966			w2d_runFight	472
 warlords2-deluxe	2.2	8316:0b3e	FUN_8316_0b3e				1944
 warlords2-deluxe	2.2	8316:12d6	FUN_8316_12d6				413
 warlords2-deluxe	2.2	8316:1473	FUN_8316_1473				1245
@@ -7405,8 +7405,8 @@ warlords2-deluxe	2.2.3	1000:283d	FUN_1000_283d				93
 warlords2-deluxe	2.2.3	1000:289a	FUN_1000_289a				89
 warlords2-deluxe	2.2.3	1000:28f3	FUN_1000_28f3				23
 warlords2-deluxe	2.2.3	1000:290a	FUN_1000_290a				33
-warlords2-deluxe	2.2.3	1000:292b	FUN_1000_292b				17
-warlords2-deluxe	2.2.3	1000:293c	FUN_1000_293c				38
+warlords2-deluxe	2.2.3	1000:292b	FUN_1000_292b			w2d_srand	17
+warlords2-deluxe	2.2.3	1000:293c	FUN_1000_293c			w2d_rand	38
 warlords2-deluxe	2.2.3	1000:2962	FUN_1000_2962				47
 warlords2-deluxe	2.2.3	1000:2991	FUN_1000_2991				24
 warlords2-deluxe	2.2.3	1000:29a9	FUN_1000_29a9	_rmdir	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		24
@@ -7668,7 +7668,7 @@ warlords2-deluxe	2.2.3	1bb7:0635	FUN_1bb7_0635				30
 warlords2-deluxe	2.2.3	1bb7:0653	FUN_1bb7_0653				11
 warlords2-deluxe	2.2.3	1bb7:065e	FUN_1bb7_065e				11
 warlords2-deluxe	2.2.3	1bb7:0669	FUN_1bb7_0669				13
-warlords2-deluxe	2.2.3	1bb7:0676	FUN_1bb7_0676				133
+warlords2-deluxe	2.2.3	1bb7:0676	FUN_1bb7_0676			w2d_xDice	133
 warlords2-deluxe	2.2.3	1bb7:06fb	FUN_1bb7_06fb				31
 warlords2-deluxe	2.2.3	1bb7:071a	FUN_1bb7_071a				36
 warlords2-deluxe	2.2.3	1c2a:003d	FUN_1c2a_003d				46
@@ -8597,7 +8597,7 @@ warlords2-deluxe	2.2.3	76a9:0338	FUN_76a9_0338				238
 warlords2-deluxe	2.2.3	76a9:0426	FUN_76a9_0426				38
 warlords2-deluxe	2.2.3	76a9:044c	FUN_76a9_044c				204
 warlords2-deluxe	2.2.3	76a9:0518	FUN_76a9_0518				194
-warlords2-deluxe	2.2.3	76a9:05da	FUN_76a9_05da				180
+warlords2-deluxe	2.2.3	76a9:05da	FUN_76a9_05da			w2d_clearArmyRecord	180
 warlords2-deluxe	2.2.3	76a9:068e	FUN_76a9_068e				504
 warlords2-deluxe	2.2.3	76a9:0886	FUN_76a9_0886				132
 warlords2-deluxe	2.2.3	76a9:090a	FUN_76a9_090a				156
@@ -8772,7 +8772,7 @@ warlords2-deluxe	2.2.3	81df:0000	FUN_81df_0000				743
 warlords2-deluxe	2.2.3	81df:02e7	FUN_81df_02e7				181
 warlords2-deluxe	2.2.3	81df:039c	FUN_81df_039c				140
 warlords2-deluxe	2.2.3	81df:0428	FUN_81df_0428				86
-warlords2-deluxe	2.2.3	81df:047e	FUN_81df_047e				115
+warlords2-deluxe	2.2.3	81df:047e	FUN_81df_047e			w2d_getCityAt	115
 warlords2-deluxe	2.2.3	81df:04f1	FUN_81df_04f1			w2d_getRuinAt	71
 warlords2-deluxe	2.2.3	81df:0538	FUN_81df_0538				209
 warlords2-deluxe	2.2.3	81df:0609	FUN_81df_0609				26
@@ -8798,7 +8798,7 @@ warlords2-deluxe	2.2.3	82d7:0469	FUN_82d7_0469				531
 warlords2-deluxe	2.2.3	82d7:067c	FUN_82d7_067c				472
 warlords2-deluxe	2.2.3	835e:0000	FUN_835e_0000				1423
 warlords2-deluxe	2.2.3	835e:058f	FUN_835e_058f				983
-warlords2-deluxe	2.2.3	835e:0966	FUN_835e_0966				471
+warlords2-deluxe	2.2.3	835e:0966	FUN_835e_0966			w2d_runFight	471
 warlords2-deluxe	2.2.3	835e:0b3e	FUN_835e_0b3e				1944
 warlords2-deluxe	2.2.3	835e:12d6	FUN_835e_12d6				413
 warlords2-deluxe	2.2.3	835e:1473	FUN_835e_1473				1245
@@ -9847,8 +9847,8 @@ warlords2-deluxe	2.2.4	1000:283d	FUN_1000_283d				93
 warlords2-deluxe	2.2.4	1000:289a	FUN_1000_289a				89
 warlords2-deluxe	2.2.4	1000:28f3	FUN_1000_28f3				23
 warlords2-deluxe	2.2.4	1000:290a	FUN_1000_290a				33
-warlords2-deluxe	2.2.4	1000:292b	FUN_1000_292b				17
-warlords2-deluxe	2.2.4	1000:293c	FUN_1000_293c				38
+warlords2-deluxe	2.2.4	1000:292b	FUN_1000_292b			w2d_srand	17
+warlords2-deluxe	2.2.4	1000:293c	FUN_1000_293c			w2d_rand	38
 warlords2-deluxe	2.2.4	1000:2962	FUN_1000_2962				47
 warlords2-deluxe	2.2.4	1000:2991	FUN_1000_2991				24
 warlords2-deluxe	2.2.4	1000:29a9	FUN_1000_29a9	_rmdir	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		24
@@ -10124,7 +10124,7 @@ warlords2-deluxe	2.2.4	1bb7:0635	FUN_1bb7_0635				30
 warlords2-deluxe	2.2.4	1bb7:0653	FUN_1bb7_0653				11
 warlords2-deluxe	2.2.4	1bb7:065e	FUN_1bb7_065e				11
 warlords2-deluxe	2.2.4	1bb7:0669	FUN_1bb7_0669				13
-warlords2-deluxe	2.2.4	1bb7:0676	FUN_1bb7_0676				133
+warlords2-deluxe	2.2.4	1bb7:0676	FUN_1bb7_0676			w2d_xDice	133
 warlords2-deluxe	2.2.4	1bb7:06fb	FUN_1bb7_06fb				31
 warlords2-deluxe	2.2.4	1bb7:071a	FUN_1bb7_071a				36
 warlords2-deluxe	2.2.4	1c2a:003d	FUN_1c2a_003d				46
@@ -11053,7 +11053,7 @@ warlords2-deluxe	2.2.4	76ab:0338	FUN_76ab_0338				238
 warlords2-deluxe	2.2.4	76ab:0426	FUN_76ab_0426				38
 warlords2-deluxe	2.2.4	76ab:044c	FUN_76ab_044c				204
 warlords2-deluxe	2.2.4	76ab:0518	FUN_76ab_0518				194
-warlords2-deluxe	2.2.4	76ab:05da	FUN_76ab_05da				180
+warlords2-deluxe	2.2.4	76ab:05da	FUN_76ab_05da			w2d_clearArmyRecord	180
 warlords2-deluxe	2.2.4	76ab:068e	FUN_76ab_068e				504
 warlords2-deluxe	2.2.4	76ab:0886	FUN_76ab_0886				132
 warlords2-deluxe	2.2.4	76ab:090a	FUN_76ab_090a				156
@@ -11229,7 +11229,7 @@ warlords2-deluxe	2.2.4	81e1:0000	FUN_81e1_0000				743
 warlords2-deluxe	2.2.4	81e1:02e7	FUN_81e1_02e7				181
 warlords2-deluxe	2.2.4	81e1:039c	FUN_81e1_039c				140
 warlords2-deluxe	2.2.4	81e1:0428	FUN_81e1_0428				86
-warlords2-deluxe	2.2.4	81e1:047e	FUN_81e1_047e				115
+warlords2-deluxe	2.2.4	81e1:047e	FUN_81e1_047e			w2d_getCityAt	115
 warlords2-deluxe	2.2.4	81e1:04f1	FUN_81e1_04f1			w2d_getRuinAt	71
 warlords2-deluxe	2.2.4	81e1:0538	FUN_81e1_0538				209
 warlords2-deluxe	2.2.4	81e1:0609	FUN_81e1_0609				26
@@ -11255,7 +11255,7 @@ warlords2-deluxe	2.2.4	82d9:0469	FUN_82d9_0469				531
 warlords2-deluxe	2.2.4	82d9:067c	FUN_82d9_067c				472
 warlords2-deluxe	2.2.4	8360:0000	FUN_8360_0000				1423
 warlords2-deluxe	2.2.4	8360:058f	FUN_8360_058f				983
-warlords2-deluxe	2.2.4	8360:0966	FUN_8360_0966				472
+warlords2-deluxe	2.2.4	8360:0966	FUN_8360_0966			w2d_runFight	472
 warlords2-deluxe	2.2.4	8360:0b3e	FUN_8360_0b3e				1944
 warlords2-deluxe	2.2.4	8360:12d6	FUN_8360_12d6				413
 warlords2-deluxe	2.2.4	8360:1473	FUN_8360_1473				1245
@@ -12345,8 +12345,8 @@ warlords2-deluxe	2.2.4-fast-pc	1000:283d	FUN_1000_283d				93
 warlords2-deluxe	2.2.4-fast-pc	1000:289a	FUN_1000_289a				89
 warlords2-deluxe	2.2.4-fast-pc	1000:28f3	FUN_1000_28f3				23
 warlords2-deluxe	2.2.4-fast-pc	1000:290a	FUN_1000_290a				33
-warlords2-deluxe	2.2.4-fast-pc	1000:292b	FUN_1000_292b				17
-warlords2-deluxe	2.2.4-fast-pc	1000:293c	FUN_1000_293c				38
+warlords2-deluxe	2.2.4-fast-pc	1000:292b	FUN_1000_292b			w2d_srand	17
+warlords2-deluxe	2.2.4-fast-pc	1000:293c	FUN_1000_293c			w2d_rand	38
 warlords2-deluxe	2.2.4-fast-pc	1000:2962	FUN_1000_2962				47
 warlords2-deluxe	2.2.4-fast-pc	1000:2991	FUN_1000_2991				24
 warlords2-deluxe	2.2.4-fast-pc	1000:29a9	FUN_1000_29a9	_rmdir	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		24
@@ -12608,7 +12608,7 @@ warlords2-deluxe	2.2.4-fast-pc	1bb7:0635	FUN_1bb7_0635				30
 warlords2-deluxe	2.2.4-fast-pc	1bb7:0653	FUN_1bb7_0653				11
 warlords2-deluxe	2.2.4-fast-pc	1bb7:065e	FUN_1bb7_065e				11
 warlords2-deluxe	2.2.4-fast-pc	1bb7:0669	FUN_1bb7_0669				13
-warlords2-deluxe	2.2.4-fast-pc	1bb7:0676	FUN_1bb7_0676				133
+warlords2-deluxe	2.2.4-fast-pc	1bb7:0676	FUN_1bb7_0676			w2d_xDice	133
 warlords2-deluxe	2.2.4-fast-pc	1bb7:06fb	FUN_1bb7_06fb				31
 warlords2-deluxe	2.2.4-fast-pc	1bb7:071a	FUN_1bb7_071a				36
 warlords2-deluxe	2.2.4-fast-pc	1c2a:003d	FUN_1c2a_003d				46
@@ -13535,7 +13535,7 @@ warlords2-deluxe	2.2.4-fast-pc	76ab:0338	FUN_76ab_0338				238
 warlords2-deluxe	2.2.4-fast-pc	76ab:0426	FUN_76ab_0426				38
 warlords2-deluxe	2.2.4-fast-pc	76ab:044c	FUN_76ab_044c				204
 warlords2-deluxe	2.2.4-fast-pc	76ab:0518	FUN_76ab_0518				194
-warlords2-deluxe	2.2.4-fast-pc	76ab:05da	FUN_76ab_05da				180
+warlords2-deluxe	2.2.4-fast-pc	76ab:05da	FUN_76ab_05da			w2d_clearArmyRecord	180
 warlords2-deluxe	2.2.4-fast-pc	76ab:068e	FUN_76ab_068e				504
 warlords2-deluxe	2.2.4-fast-pc	76ab:0886	FUN_76ab_0886				132
 warlords2-deluxe	2.2.4-fast-pc	76ab:090a	FUN_76ab_090a				156
@@ -13710,7 +13710,7 @@ warlords2-deluxe	2.2.4-fast-pc	81e1:0000	FUN_81e1_0000				743
 warlords2-deluxe	2.2.4-fast-pc	81e1:02e7	FUN_81e1_02e7				181
 warlords2-deluxe	2.2.4-fast-pc	81e1:039c	FUN_81e1_039c				140
 warlords2-deluxe	2.2.4-fast-pc	81e1:0428	FUN_81e1_0428				86
-warlords2-deluxe	2.2.4-fast-pc	81e1:047e	FUN_81e1_047e				115
+warlords2-deluxe	2.2.4-fast-pc	81e1:047e	FUN_81e1_047e			w2d_getCityAt	115
 warlords2-deluxe	2.2.4-fast-pc	81e1:04f1	FUN_81e1_04f1			w2d_getRuinAt	71
 warlords2-deluxe	2.2.4-fast-pc	81e1:0538	FUN_81e1_0538				209
 warlords2-deluxe	2.2.4-fast-pc	81e1:0609	FUN_81e1_0609				26
@@ -13736,7 +13736,7 @@ warlords2-deluxe	2.2.4-fast-pc	82d9:0469	FUN_82d9_0469				531
 warlords2-deluxe	2.2.4-fast-pc	82d9:067c	FUN_82d9_067c				472
 warlords2-deluxe	2.2.4-fast-pc	8360:0000	FUN_8360_0000				1423
 warlords2-deluxe	2.2.4-fast-pc	8360:058f	FUN_8360_058f				983
-warlords2-deluxe	2.2.4-fast-pc	8360:0966	FUN_8360_0966				472
+warlords2-deluxe	2.2.4-fast-pc	8360:0966	FUN_8360_0966			w2d_runFight	472
 warlords2-deluxe	2.2.4-fast-pc	8360:0b3e	FUN_8360_0b3e				1944
 warlords2-deluxe	2.2.4-fast-pc	8360:12d6	FUN_8360_12d6				413
 warlords2-deluxe	2.2.4-fast-pc	8360:1473	FUN_8360_1473				1245
@@ -14785,8 +14785,8 @@ warlords2-deluxe	2.2.5-demo	1000:283d	FUN_1000_283d				93
 warlords2-deluxe	2.2.5-demo	1000:289a	FUN_1000_289a				89
 warlords2-deluxe	2.2.5-demo	1000:28f3	FUN_1000_28f3				23
 warlords2-deluxe	2.2.5-demo	1000:290a	FUN_1000_290a				33
-warlords2-deluxe	2.2.5-demo	1000:292b	FUN_1000_292b				17
-warlords2-deluxe	2.2.5-demo	1000:293c	FUN_1000_293c				38
+warlords2-deluxe	2.2.5-demo	1000:292b	FUN_1000_292b			w2d_srand	17
+warlords2-deluxe	2.2.5-demo	1000:293c	FUN_1000_293c			w2d_rand	38
 warlords2-deluxe	2.2.5-demo	1000:2962	FUN_1000_2962				47
 warlords2-deluxe	2.2.5-demo	1000:2991	FUN_1000_2991				24
 warlords2-deluxe	2.2.5-demo	1000:29a9	FUN_1000_29a9	_rmdir	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		24
@@ -15036,7 +15036,7 @@ warlords2-deluxe	2.2.5-demo	1a53:0642	FUN_1a53_0642				30
 warlords2-deluxe	2.2.5-demo	1a53:0660	FUN_1a53_0660				11
 warlords2-deluxe	2.2.5-demo	1a53:066b	FUN_1a53_066b				11
 warlords2-deluxe	2.2.5-demo	1a53:0676	FUN_1a53_0676				13
-warlords2-deluxe	2.2.5-demo	1a53:0683	FUN_1a53_0683				133
+warlords2-deluxe	2.2.5-demo	1a53:0683	FUN_1a53_0683			w2d_xDice	133
 warlords2-deluxe	2.2.5-demo	1a53:0708	FUN_1a53_0708				31
 warlords2-deluxe	2.2.5-demo	1a53:0727	FUN_1a53_0727				36
 warlords2-deluxe	2.2.5-demo	1ac7:003a	FUN_1ac7_003a				46
@@ -15979,7 +15979,7 @@ warlords2-deluxe	2.2.5-demo	7695:0338	FUN_7695_0338				238
 warlords2-deluxe	2.2.5-demo	7695:0426	FUN_7695_0426				38
 warlords2-deluxe	2.2.5-demo	7695:044c	FUN_7695_044c				204
 warlords2-deluxe	2.2.5-demo	7695:0518	FUN_7695_0518				194
-warlords2-deluxe	2.2.5-demo	7695:05da	FUN_7695_05da				180
+warlords2-deluxe	2.2.5-demo	7695:05da	FUN_7695_05da			w2d_clearArmyRecord	180
 warlords2-deluxe	2.2.5-demo	7695:068e	FUN_7695_068e				504
 warlords2-deluxe	2.2.5-demo	7695:0886	FUN_7695_0886				132
 warlords2-deluxe	2.2.5-demo	7695:090a	FUN_7695_090a				156
@@ -16146,7 +16146,7 @@ warlords2-deluxe	2.2.5-demo	80dc:0000	FUN_80dc_0000				743
 warlords2-deluxe	2.2.5-demo	80dc:02e7	FUN_80dc_02e7				179
 warlords2-deluxe	2.2.5-demo	80dc:039a	FUN_80dc_039a				138
 warlords2-deluxe	2.2.5-demo	80dc:0424	FUN_80dc_0424				86
-warlords2-deluxe	2.2.5-demo	80dc:047a	FUN_80dc_047a				115
+warlords2-deluxe	2.2.5-demo	80dc:047a	FUN_80dc_047a			w2d_getCityAt	115
 warlords2-deluxe	2.2.5-demo	80dc:04ed	FUN_80dc_04ed			w2d_getRuinAt	71
 warlords2-deluxe	2.2.5-demo	80dc:0534	FUN_80dc_0534				209
 warlords2-deluxe	2.2.5-demo	80dc:0605	FUN_80dc_0605				26
@@ -16172,7 +16172,7 @@ warlords2-deluxe	2.2.5-demo	81d3:0469	FUN_81d3_0469				531
 warlords2-deluxe	2.2.5-demo	81d3:067c	FUN_81d3_067c				472
 warlords2-deluxe	2.2.5-demo	825a:0000	FUN_825a_0000				1423
 warlords2-deluxe	2.2.5-demo	825a:058f	FUN_825a_058f				983
-warlords2-deluxe	2.2.5-demo	825a:0966	FUN_825a_0966				472
+warlords2-deluxe	2.2.5-demo	825a:0966	FUN_825a_0966			w2d_runFight	472
 warlords2-deluxe	2.2.5-demo	825a:0b3e	FUN_825a_0b3e				1944
 warlords2-deluxe	2.2.5-demo	825a:12d6	FUN_825a_12d6				413
 warlords2-deluxe	2.2.5-demo	825a:1473	FUN_825a_1473				1245
@@ -17218,8 +17218,8 @@ warlords2-deluxe	2.2.6	1000:283d	FUN_1000_283d				93
 warlords2-deluxe	2.2.6	1000:289a	FUN_1000_289a				89
 warlords2-deluxe	2.2.6	1000:28f3	FUN_1000_28f3				23
 warlords2-deluxe	2.2.6	1000:290a	FUN_1000_290a				33
-warlords2-deluxe	2.2.6	1000:292b	FUN_1000_292b				17
-warlords2-deluxe	2.2.6	1000:293c	FUN_1000_293c				38
+warlords2-deluxe	2.2.6	1000:292b	FUN_1000_292b			w2d_srand	17
+warlords2-deluxe	2.2.6	1000:293c	FUN_1000_293c			w2d_rand	38
 warlords2-deluxe	2.2.6	1000:2962	FUN_1000_2962				47
 warlords2-deluxe	2.2.6	1000:2991	FUN_1000_2991				24
 warlords2-deluxe	2.2.6	1000:29a9	FUN_1000_29a9	_rmdir	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		24
@@ -17469,7 +17469,7 @@ warlords2-deluxe	2.2.6	1a59:0643	FUN_1a59_0643				30
 warlords2-deluxe	2.2.6	1a59:0661	FUN_1a59_0661				11
 warlords2-deluxe	2.2.6	1a59:066c	FUN_1a59_066c				11
 warlords2-deluxe	2.2.6	1a59:0677	FUN_1a59_0677				13
-warlords2-deluxe	2.2.6	1a59:0684	FUN_1a59_0684				133
+warlords2-deluxe	2.2.6	1a59:0684	FUN_1a59_0684			w2d_xDice	133
 warlords2-deluxe	2.2.6	1a59:0709	FUN_1a59_0709				31
 warlords2-deluxe	2.2.6	1a59:0728	FUN_1a59_0728				36
 warlords2-deluxe	2.2.6	1acd:003b	FUN_1acd_003b				46
@@ -18408,7 +18408,7 @@ warlords2-deluxe	2.2.6	76d4:0338	FUN_76d4_0338				238
 warlords2-deluxe	2.2.6	76d4:0426	FUN_76d4_0426				38
 warlords2-deluxe	2.2.6	76d4:044c	FUN_76d4_044c				204
 warlords2-deluxe	2.2.6	76d4:0518	FUN_76d4_0518				194
-warlords2-deluxe	2.2.6	76d4:05da	FUN_76d4_05da				180
+warlords2-deluxe	2.2.6	76d4:05da	FUN_76d4_05da			w2d_clearArmyRecord	180
 warlords2-deluxe	2.2.6	76d4:068e	FUN_76d4_068e				504
 warlords2-deluxe	2.2.6	76d4:0886	FUN_76d4_0886				132
 warlords2-deluxe	2.2.6	76d4:090a	FUN_76d4_090a				156
@@ -18584,7 +18584,7 @@ warlords2-deluxe	2.2.6	820d:0000	FUN_820d_0000				743
 warlords2-deluxe	2.2.6	820d:02e7	FUN_820d_02e7				179
 warlords2-deluxe	2.2.6	820d:039a	FUN_820d_039a				138
 warlords2-deluxe	2.2.6	820d:0424	FUN_820d_0424				86
-warlords2-deluxe	2.2.6	820d:047a	FUN_820d_047a				115
+warlords2-deluxe	2.2.6	820d:047a	FUN_820d_047a			w2d_getCityAt	115
 warlords2-deluxe	2.2.6	820d:04ed	FUN_820d_04ed			w2d_getRuinAt	71
 warlords2-deluxe	2.2.6	820d:0534	FUN_820d_0534				209
 warlords2-deluxe	2.2.6	820d:0605	FUN_820d_0605				26
@@ -18610,7 +18610,7 @@ warlords2-deluxe	2.2.6	8304:0469	FUN_8304_0469				531
 warlords2-deluxe	2.2.6	8304:067c	FUN_8304_067c				472
 warlords2-deluxe	2.2.6	838b:0000	FUN_838b_0000				1423
 warlords2-deluxe	2.2.6	838b:058f	FUN_838b_058f				983
-warlords2-deluxe	2.2.6	838b:0966	FUN_838b_0966				472
+warlords2-deluxe	2.2.6	838b:0966	FUN_838b_0966			w2d_runFight	472
 warlords2-deluxe	2.2.6	838b:0b3e	FUN_838b_0b3e				1944
 warlords2-deluxe	2.2.6	838b:12d6	FUN_838b_12d6				413
 warlords2-deluxe	2.2.6	838b:1473	FUN_838b_1473				1245

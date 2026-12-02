@@ -51,7 +51,7 @@ def compare_donor(dos, research, version):
     symbols = read_rows(research / 'decompilation/symbols' / (build + '-W2GEO.tsv'))
     raw = (research / "references/local-builds" / EDITIONS[version] / "W2.EXE").read_bytes()
     functions = read_rows(research / "decompilation" / ("deluxe-" + version) / "functions.tsv")
-    scope, = [row for row in read_rows(HERE / 'combat-coverage.tsv') if row['edition'] == version]
+    scope, = [row for row in read_rows(HERE / 'combat-coverage.tsv') if row['edition'] == version and row['full_routine_entry'].endswith(':0b3e')]
     entry = scope['full_routine_entry']
     start = int(next(r['input_file_offset'] for r in functions if r['ghidra_entry'] == entry), 16)
     assert int(scope['original_file_offset'], 16) == start
@@ -215,13 +215,18 @@ class FieldCombat:
         self.events = []
         self.point = Point()
         self.active = False
+        self.city_packet = None
+        self.city_views = []
 
         def simple(kind, argc=0):
             def record(cpu,*_):
                 if not self.active: return
                 if argc:
                     p = struct.unpack('<'+'h'*argc, d.args(2*argc))
-                    assert (p[0],p[1]) == (self.point.x,self.point.y)
+                    if self.city_packet:
+                        self.city_views.append((kind, p[0], p[1]))
+                    else:
+                        assert (p[0],p[1]) == (self.point.x,self.point.y)
                     if argc == 3: assert p[2] == 1
                 self.events.append((kind, 1 if argc == 3 else 0, None))
             return record
@@ -235,7 +240,9 @@ class FieldCombat:
             if msg == 0x4a:
                 assert n == 0
                 return
-            assert n == {0x12:2, 0x13:24, 0x23:0, 0x24:6}[msg]
+            expected = {0x12:2, 0x13:24, 0x23:0, 0x24:6}
+            if self.city_packet: expected.update({7:4, 0x14:67, 0x1d:4, 0x22:0, 0x27:4, 0x55:6})
+            assert n == expected[msg], (hex(msg), n)
             payload = bytes(d.cpu.mem_read(seg*16+off,n)) if n else b''
             if msg in (0x12,0x13):
                 index = struct.unpack_from('<H',payload)[0]
@@ -244,10 +251,15 @@ class FieldCombat:
                 self.events.append((2 if msg==0x12 else 3,0,index))
             elif msg == 0x24:
                 x,y,owner = struct.unpack('<3h',payload)
-                assert (x,y) == (self.point.x,self.point.y)
+                if self.city_packet:
+                    self.city_views.append((7,x,y))
+                else:
+                    assert (x,y) == (self.point.x,self.point.y)
                 self.events.append((7,owner,None))
+            elif msg == 0x23:
+                if self.active or not self.city_packet: self.events.append((11,0,None))
             else:
-                self.events.append((11,0,None))
+                self.city_packet(msg,payload)
             d.cpu.mem_write(STACK+0x7000,struct.pack('<BBHH',0,0,msg,n)+payload)
 
         d.patch_call('killSender', 0x34, packet)

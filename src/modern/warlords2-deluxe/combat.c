@@ -1,4 +1,4 @@
-#include "combat.h"
+#include "combat_internal.h"
 #include <string.h>
 
 static int16_t word(int32_t value)
@@ -152,7 +152,6 @@ static void apply_field_losses(const W2DCombatSide *side, W2DArmy *const *record
 int16_t w2d_resolveFieldEncounter(W2DArmyOrders *orders, int16_t move_result,
                                   W2DBattle *battle, W2DFieldRoster *roster)
 {
-    W2DArmyMap *map = orders->map;
     W2DPoint point = orders->encounter;
     if (move_result != 3 || roster->tile_class == 10 ||
         point.x < 0 || point.y < 0 || point.x >= W2D_MAP_WIDTH || point.y >= W2D_MAP_HEIGHT ||
@@ -161,8 +160,18 @@ int16_t w2d_resolveFieldEncounter(W2DArmyOrders *orders, int16_t move_result,
         return -1;
 
     int16_t won = w2d_runFight(battle);
+    w2d_applyOrdinaryBattleResult(orders, battle, roster, point, won, -1);
+    return won;
+}
+
+void w2d_applyOrdinaryBattleResult(W2DArmyOrders *orders, W2DBattle *battle,
+                                   W2DFieldRoster *roster, W2DPoint owner_tile, int16_t won, int16_t capture_note)
+{
+    W2DArmyMap *map = orders->map;
+    W2DPoint point = orders->encounter;
     notify(roster, W2D_BATTLE_STATISTICS, point, 0, NULL);
     notify(roster, W2D_BATTLE_HISTORY, point, 0, NULL);
+    if (capture_note >= 0) notify(roster, W2D_BATTLE_CAPTURE_HISTORY, point, capture_note, NULL);
     map->selected = NULL;
     memset(map->group, 0, sizeof(map->group));
     orders->group_count = 0;
@@ -177,20 +186,19 @@ int16_t w2d_resolveFieldEncounter(W2DArmyOrders *orders, int16_t move_result,
     notify(roster, W2D_BATTLE_COUNT_CITIES, point, 0, NULL);
     notify(roster, W2D_BATTLE_ARMY_TOTALS, point, 0, NULL);
     notify(roster, W2D_BATTLE_CITY_TOTALS, point, 0, NULL);
-    uint8_t *flags = &map->tiles[2 * ((unsigned)point.y * W2D_MAP_WIDTH + point.x) + 1];
+    uint8_t *flags = &map->tiles[2 * ((unsigned)owner_tile.y * W2D_MAP_WIDTH + owner_tile.x) + 1];
     int16_t owner = won ? roster->attacker_side : battle->defender_side;
     *flags = (uint8_t)((*flags & 0xf0) | (owner & 15));
-    notify(roster, W2D_BATTLE_SET_OWNER, point, owner, NULL);
+    notify(roster, W2D_BATTLE_SET_OWNER, owner_tile, owner, NULL);
     if (!won) {
         notify(roster, W2D_BATTLE_REFRESH, point, 0, NULL);
     } else {
-        notify(roster, W2D_BATTLE_DRAW, point, 0, NULL);
-        notify(roster, W2D_BATTLE_DRAW_SECOND, point, 1, NULL);
+        notify(roster, W2D_BATTLE_DRAW, owner_tile, 0, NULL);
+        notify(roster, W2D_BATTLE_DRAW_SECOND, owner_tile, 1, NULL);
         if (roster->original_flags & 0x20) {
-            *flags &= 0xdf;
+            map->tiles[2 * ((unsigned)point.y * W2D_MAP_WIDTH + point.x) + 1] &= 0xdf;
             notify(roster, W2D_BATTLE_REQUEST_REFRESH, point, 0, NULL);
             notify(roster, W2D_BATTLE_REFRESH, point, 0, NULL);
         }
     }
-    return won;
 }

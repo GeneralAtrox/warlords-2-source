@@ -6347,7 +6347,7 @@ warlords2-deluxe	2.2	8197:0e91	FUN_8197_0e91				10
 warlords2-deluxe	2.2	8197:0e9b	FUN_8197_0e9b				44
 warlords2-deluxe	2.2	8197:0ec7	FUN_8197_0ec7				44
 warlords2-deluxe	2.2	8197:0ef3	FUN_8197_0ef3				110
-warlords2-deluxe	2.2	828f:0000	FUN_828f_0000				348
+warlords2-deluxe	2.2	828f:0000	FUN_828f_0000			w2d_setCityTileOwner	348
 warlords2-deluxe	2.2	828f:015c	FUN_828f_015c				481
 warlords2-deluxe	2.2	828f:033d	FUN_828f_033d				300
 warlords2-deluxe	2.2	828f:0469	FUN_828f_0469				531
@@ -6384,7 +6384,7 @@ warlords2-deluxe	2.2	856e:053d	FUN_856e_053d				45
 warlords2-deluxe	2.2	856e:058d	FUN_856e_058d				13
 warlords2-deluxe	2.2	856e:059a	FUN_856e_059a				21
 warlords2-deluxe	2.2	856e:05de	FUN_856e_05de				5
-warlords2-deluxe	2.2	85ce:0000	FUN_85ce_0000				113
+warlords2-deluxe	2.2	85ce:0000	FUN_85ce_0000			w2d_battleTerrain	113
 warlords2-deluxe	2.2	85ce:008d	FUN_85ce_008d				4084
 warlords2-deluxe	2.2	85ce:1081	FUN_85ce_1081				94
 warlords2-deluxe	2.2	85ce:10df	FUN_85ce_10df				119
@@ -8791,7 +8791,7 @@ warlords2-deluxe	2.2.3	81df:0e91	FUN_81df_0e91				10
 warlords2-deluxe	2.2.3	81df:0e9b	FUN_81df_0e9b				44
 warlords2-deluxe	2.2.3	81df:0ec7	FUN_81df_0ec7				44
 warlords2-deluxe	2.2.3	81df:0ef3	FUN_81df_0ef3				110
-warlords2-deluxe	2.2.3	82d7:0000	FUN_82d7_0000				348
+warlords2-deluxe	2.2.3	82d7:0000	FUN_82d7_0000			w2d_setCityTileOwner	348
 warlords2-deluxe	2.2.3	82d7:015c	FUN_82d7_015c				481
 warlords2-deluxe	2.2.3	82d7:033d	FUN_82d7_033d				300
 warlords2-deluxe	2.2.3	82d7:0469	FUN_82d7_0469				531
@@ -8828,7 +8828,7 @@ warlords2-deluxe	2.2.3	85b6:053d	FUN_85b6_053d				45
 warlords2-deluxe	2.2.3	85b6:058d	FUN_85b6_058d				13
 warlords2-deluxe	2.2.3	85b6:059a	FUN_85b6_059a				21
 warlords2-deluxe	2.2.3	85b6:05de	FUN_85b6_05de				5
-warlords2-deluxe	2.2.3	8616:0000	FUN_8616_0000				113
+warlords2-deluxe	2.2.3	8616:0000	FUN_8616_0000			w2d_battleTerrain	113
 warlords2-deluxe	2.2.3	8616:008d	FUN_8616_008d				4084
 warlords2-deluxe	2.2.3	8616:1081	FUN_8616_1081				94
 warlords2-deluxe	2.2.3	8616:10df	FUN_8616_10df				119
@@ -11248,7 +11248,7 @@ warlords2-deluxe	2.2.4	81e1:0e91	FUN_81e1_0e91				10
 warlords2-deluxe	2.2.4	81e1:0e9b	FUN_81e1_0e9b				44
 warlords2-deluxe	2.2.4	81e1:0ec7	FUN_81e1_0ec7				44
 warlords2-deluxe	2.2.4	81e1:0ef3	FUN_81e1_0ef3				110
-warlords2-deluxe	2.2.4	82d9:0000	FUN_82d9_0000				348
+warlords2-deluxe	2.2.4	82d9:0000	FUN_82d9_0000			w2d_setCityTileOwner	348
 warlords2-deluxe	2.2.4	82d9:015c	FUN_82d9_015c				481
 warlords2-deluxe	2.2.4	82d9:033d	FUN_82d9_033d				300
 warlords2-deluxe	2.2.4	82d9:0469	FUN_82d9_0469				531
@@ -11285,7 +11285,7 @@ warlords2-deluxe	2.2.4	85b8:053d	FUN_85b8_053d				53
 warlords2-deluxe	2.2.4	85b8:058d	FUN_85b8_058d				13
 warlords2-deluxe	2.2.4	85b8:059a	FUN_85b8_059a				44
 warlords2-deluxe	2.2.4	85b8:05de	FUN_85b8_05de				5
-warlords2-deluxe	2.2.4	8618:0000	FUN_8618_0000				113
+warlords2-deluxe	2.2.4	8618:0000	FUN_8618_0000			w2d_battleTerrain	113
 warlords2-deluxe	2.2.4	8618:008d	FUN_8618_008d				4084
 warlords2-deluxe	2.2.4	8618:1081	FUN_8618_1081				94
 warlords2-deluxe	2.2.4	8618:10df	FUN_8618_10df				119
@@ -13729,7 +13729,7 @@ warlords2-deluxe	2.2.4-fast-pc	81e1:0e91	FUN_81e1_0e91				10
 warlords2-deluxe	2.2.4-fast-pc	81e1:0e9b	FUN_81e1_0e9b				44
 warlords2-deluxe	2.2.4-fast-pc	81e1:0ec7	FUN_81e1_0ec7				44
 warlords2-deluxe	2.2.4-fast-pc	81e1:0ef3	FUN_81e1_0ef3				110
-warlords2-deluxe	2.2.4-fast-pc	82d9:0000	FUN_82d9_0000				348
+warlords2-deluxe	2.2.4-fast-pc	82d9:0000	FUN_82d9_0000			w2d_setCityTileOwner	348
 warlords2-deluxe	2.2.4-fast-pc	82d9:015c	FUN_82d9_015c				481
 warlords2-deluxe	2.2.4-fast-pc	82d9:033d	FUN_82d9_033d				300
 warlords2-deluxe	2.2.4-fast-pc	82d9:0469	FUN_82d9_0469				531
@@ -13766,7 +13766,7 @@ warlords2-deluxe	2.2.4-fast-pc	85b8:053d	FUN_85b8_053d				45
 warlords2-deluxe	2.2.4-fast-pc	85b8:058d	FUN_85b8_058d				13
 warlords2-deluxe	2.2.4-fast-pc	85b8:059a	FUN_85b8_059a				21
 warlords2-deluxe	2.2.4-fast-pc	85b8:05de	FUN_85b8_05de				5
-warlords2-deluxe	2.2.4-fast-pc	8618:0000	FUN_8618_0000				113
+warlords2-deluxe	2.2.4-fast-pc	8618:0000	FUN_8618_0000			w2d_battleTerrain	113
 warlords2-deluxe	2.2.4-fast-pc	8618:008d	FUN_8618_008d				4084
 warlords2-deluxe	2.2.4-fast-pc	8618:1081	FUN_8618_1081				94
 warlords2-deluxe	2.2.4-fast-pc	8618:10df	FUN_8618_10df				119
@@ -16165,7 +16165,7 @@ warlords2-deluxe	2.2.5-demo	80dc:0e8d	FUN_80dc_0e8d				10
 warlords2-deluxe	2.2.5-demo	80dc:0e97	FUN_80dc_0e97				44
 warlords2-deluxe	2.2.5-demo	80dc:0ec3	FUN_80dc_0ec3				44
 warlords2-deluxe	2.2.5-demo	80dc:0eef	FUN_80dc_0eef				110
-warlords2-deluxe	2.2.5-demo	81d3:0000	FUN_81d3_0000				348
+warlords2-deluxe	2.2.5-demo	81d3:0000	FUN_81d3_0000			w2d_setCityTileOwner	348
 warlords2-deluxe	2.2.5-demo	81d3:015c	FUN_81d3_015c				481
 warlords2-deluxe	2.2.5-demo	81d3:033d	FUN_81d3_033d				300
 warlords2-deluxe	2.2.5-demo	81d3:0469	FUN_81d3_0469				531
@@ -16202,7 +16202,7 @@ warlords2-deluxe	2.2.5-demo	84b2:053d	FUN_84b2_053d				45
 warlords2-deluxe	2.2.5-demo	84b2:058d	FUN_84b2_058d				13
 warlords2-deluxe	2.2.5-demo	84b2:059a	FUN_84b2_059a				21
 warlords2-deluxe	2.2.5-demo	84b2:05de	FUN_84b2_05de				5
-warlords2-deluxe	2.2.5-demo	8512:0000	FUN_8512_0000				113
+warlords2-deluxe	2.2.5-demo	8512:0000	FUN_8512_0000			w2d_battleTerrain	113
 warlords2-deluxe	2.2.5-demo	8512:008d	FUN_8512_008d				4084
 warlords2-deluxe	2.2.5-demo	8512:1081	FUN_8512_1081				94
 warlords2-deluxe	2.2.5-demo	8512:10df	FUN_8512_10df				119
@@ -18603,7 +18603,7 @@ warlords2-deluxe	2.2.6	820d:0e8d	FUN_820d_0e8d				10
 warlords2-deluxe	2.2.6	820d:0e97	FUN_820d_0e97				44
 warlords2-deluxe	2.2.6	820d:0ec3	FUN_820d_0ec3				44
 warlords2-deluxe	2.2.6	820d:0eef	FUN_820d_0eef				110
-warlords2-deluxe	2.2.6	8304:0000	FUN_8304_0000				348
+warlords2-deluxe	2.2.6	8304:0000	FUN_8304_0000			w2d_setCityTileOwner	348
 warlords2-deluxe	2.2.6	8304:015c	FUN_8304_015c				481
 warlords2-deluxe	2.2.6	8304:033d	FUN_8304_033d				300
 warlords2-deluxe	2.2.6	8304:0469	FUN_8304_0469				531
@@ -18640,7 +18640,7 @@ warlords2-deluxe	2.2.6	85e3:053d	FUN_85e3_053d				45
 warlords2-deluxe	2.2.6	85e3:058d	FUN_85e3_058d				13
 warlords2-deluxe	2.2.6	85e3:059a	FUN_85e3_059a				21
 warlords2-deluxe	2.2.6	85e3:05de	FUN_85e3_05de				5
-warlords2-deluxe	2.2.6	8643:0000	FUN_8643_0000				113
+warlords2-deluxe	2.2.6	8643:0000	FUN_8643_0000			w2d_battleTerrain	113
 warlords2-deluxe	2.2.6	8643:008d	FUN_8643_008d				4084
 warlords2-deluxe	2.2.6	8643:1081	FUN_8643_1081				94
 warlords2-deluxe	2.2.6	8643:10df	FUN_8643_10df				119

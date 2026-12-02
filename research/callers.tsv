@@ -735,6 +735,7 @@ warlords2-deluxe	2.2	8316:0b3e	FUN_8316_0b3e		988c:177c	w2d_setTerrain	Ghidra ta
 warlords2-deluxe	2.2	8316:12d6	FUN_8316_12d6		8197:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2	8316:1473	FUN_8316_1473		8316:0966	w2d_runFight	Ghidra target pair
 warlords2-deluxe	2.2	8316:222d	FUN_8316_222d		1b9c:067b	w2d_xDice	Ghidra target pair
+warlords2-deluxe	2.2	85ce:008d	FUN_85ce_008d		85ce:0000	w2d_battleTerrain	Ghidra target pair
 warlords2-deluxe	2.2	87c5:02ad	FUN_87c5_02ad		8197:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2	899d:0000	FUN_899d_0000		1b9c:067b	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2	899d:0000	FUN_899d_0000		8197:047e	w2d_getCityAt	Ghidra target pair
@@ -750,6 +751,7 @@ warlords2-deluxe	2.2	8ae6:0df7	FUN_8ae6_0df7		7661:0087	w2d_collectArmiesAt	Ghid
 warlords2-deluxe	2.2	8ed0:0000	FUN_8ed0_0000		6e3f:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2	90a8:0000	FUN_90a8_0000		8197:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2	90a8:03c5	FUN_90a8_03c5		8197:047e	w2d_getCityAt	Ghidra target pair
+warlords2-deluxe	2.2	90a8:03c5	FUN_90a8_03c5		828f:0000	w2d_setCityTileOwner	Ghidra target pair
 warlords2-deluxe	2.2	9158:2c44	FUN_9158_2c44		988c:177c	w2d_setTerrain	Ghidra target pair
 warlords2-deluxe	2.2	9158:2f2d	FUN_9158_2f2d		7661:05da	w2d_clearArmyRecord	Ghidra target pair
 warlords2-deluxe	2.2	94d2:13e1	FUN_94d2_13e1		6e3f:104f	w2d_lordsDistance	Ghidra target pair
@@ -805,6 +807,7 @@ warlords2-deluxe	2.2	abe1:12cc	FUN_abe1_12cc		8197:047e	w2d_getCityAt	Ghidra tar
 warlords2-deluxe	2.2	ae10:01cb	FUN_ae10_01cb		1b9c:067b	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2	aea1:064b	FUN_aea1_064b		7661:0087	w2d_collectArmiesAt	Ghidra target pair
 warlords2-deluxe	2.2	aea1:11e9	FUN_aea1_11e9		7661:0087	w2d_collectArmiesAt	Ghidra target pair
+warlords2-deluxe	2.2	aea1:23ba	FUN_aea1_23ba		85ce:0000	w2d_battleTerrain	Ghidra target pair
 warlords2-deluxe	2.2	b13f:03d7	FUN_b13f_03d7		1b9c:067b	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2	b1d3:0c5a	FUN_b1d3_0c5a		8197:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2	b1d3:1b3b	FUN_b1d3_1b3b		8197:047e	w2d_getCityAt	Ghidra target pair
@@ -915,6 +918,7 @@ warlords2-deluxe	2.2.3	835e:0b3e	FUN_835e_0b3e		98d4:177c	w2d_setTerrain	Ghidra 
 warlords2-deluxe	2.2.3	835e:12d6	FUN_835e_12d6		81df:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.3	835e:1473	FUN_835e_1473		835e:0966	w2d_runFight	Ghidra target pair
 warlords2-deluxe	2.2.3	835e:222d	FUN_835e_222d		1bb7:0676	w2d_xDice	Ghidra target pair
+warlords2-deluxe	2.2.3	8616:008d	FUN_8616_008d		8616:0000	w2d_battleTerrain	Ghidra target pair
 warlords2-deluxe	2.2.3	880d:02ad	FUN_880d_02ad		81df:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.3	89e5:0000	FUN_89e5_0000		1bb7:0676	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2.3	89e5:0000	FUN_89e5_0000		81df:047e	w2d_getCityAt	Ghidra target pair
@@ -930,6 +934,7 @@ warlords2-deluxe	2.2.3	8b2e:0df7	FUN_8b2e_0df7		76a9:0087	w2d_collectArmiesAt	Gh
 warlords2-deluxe	2.2.3	8f18:0000	FUN_8f18_0000		6e87:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.3	90f0:0000	FUN_90f0_0000		81df:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.3	90f0:03c5	FUN_90f0_03c5		81df:047e	w2d_getCityAt	Ghidra target pair
+warlords2-deluxe	2.2.3	90f0:03c5	FUN_90f0_03c5		82d7:0000	w2d_setCityTileOwner	Ghidra target pair
 warlords2-deluxe	2.2.3	91a0:2c44	FUN_91a0_2c44		98d4:177c	w2d_setTerrain	Ghidra target pair
 warlords2-deluxe	2.2.3	91a0:2f2d	FUN_91a0_2f2d		76a9:05da	w2d_clearArmyRecord	Ghidra target pair
 warlords2-deluxe	2.2.3	951a:13e1	FUN_951a_13e1		6e87:104f	w2d_lordsDistance	Ghidra target pair
@@ -984,6 +989,7 @@ warlords2-deluxe	2.2.3	ac29:12cc	FUN_ac29_12cc		81df:047e	w2d_getCityAt	Ghidra t
 warlords2-deluxe	2.2.3	ae58:01db	FUN_ae58_01db		1bb7:0676	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2.3	aeeb:064b	FUN_aeeb_064b		76a9:0087	w2d_collectArmiesAt	Ghidra target pair
 warlords2-deluxe	2.2.3	aeeb:11e9	FUN_aeeb_11e9		76a9:0087	w2d_collectArmiesAt	Ghidra target pair
+warlords2-deluxe	2.2.3	aeeb:23ba	FUN_aeeb_23ba		8616:0000	w2d_battleTerrain	Ghidra target pair
 warlords2-deluxe	2.2.3	b189:03d7	FUN_b189_03d7		1bb7:0676	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2.3	b21d:0c5a	FUN_b21d_0c5a		81df:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.3	b21d:1b3b	FUN_b21d_1b3b		81df:047e	w2d_getCityAt	Ghidra target pair
@@ -1094,6 +1100,7 @@ warlords2-deluxe	2.2.4	8360:0b3e	FUN_8360_0b3e		98d6:177c	w2d_setTerrain	Ghidra 
 warlords2-deluxe	2.2.4	8360:12d6	FUN_8360_12d6		81e1:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.4	8360:1473	FUN_8360_1473		8360:0966	w2d_runFight	Ghidra target pair
 warlords2-deluxe	2.2.4	8360:222d	FUN_8360_222d		1bb7:0676	w2d_xDice	Ghidra target pair
+warlords2-deluxe	2.2.4	8618:008d	FUN_8618_008d		8618:0000	w2d_battleTerrain	Ghidra target pair
 warlords2-deluxe	2.2.4	880f:02ad	FUN_880f_02ad		81e1:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.4	89e7:0000	FUN_89e7_0000		1bb7:0676	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2.4	89e7:0000	FUN_89e7_0000		81e1:047e	w2d_getCityAt	Ghidra target pair
@@ -1109,6 +1116,7 @@ warlords2-deluxe	2.2.4	8b30:0df7	FUN_8b30_0df7		76ab:0087	w2d_collectArmiesAt	Gh
 warlords2-deluxe	2.2.4	8f1a:0000	FUN_8f1a_0000		6e89:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.4	90f2:0000	FUN_90f2_0000		81e1:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.4	90f2:03c5	FUN_90f2_03c5		81e1:047e	w2d_getCityAt	Ghidra target pair
+warlords2-deluxe	2.2.4	90f2:03c5	FUN_90f2_03c5		82d9:0000	w2d_setCityTileOwner	Ghidra target pair
 warlords2-deluxe	2.2.4	91a2:2c44	FUN_91a2_2c44		98d6:177c	w2d_setTerrain	Ghidra target pair
 warlords2-deluxe	2.2.4	91a2:2f2d	FUN_91a2_2f2d		76ab:05da	w2d_clearArmyRecord	Ghidra target pair
 warlords2-deluxe	2.2.4	951c:13e1	FUN_951c_13e1		6e89:104f	w2d_lordsDistance	Ghidra target pair
@@ -1163,6 +1171,7 @@ warlords2-deluxe	2.2.4	ac2b:12cc	FUN_ac2b_12cc		81e1:047e	w2d_getCityAt	Ghidra t
 warlords2-deluxe	2.2.4	ae5a:01db	FUN_ae5a_01db		1bb7:0676	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2.4	aeed:064b	FUN_aeed_064b		76ab:0087	w2d_collectArmiesAt	Ghidra target pair
 warlords2-deluxe	2.2.4	aeed:11e9	FUN_aeed_11e9		76ab:0087	w2d_collectArmiesAt	Ghidra target pair
+warlords2-deluxe	2.2.4	aeed:23ba	FUN_aeed_23ba		8618:0000	w2d_battleTerrain	Ghidra target pair
 warlords2-deluxe	2.2.4	b18b:03d7	FUN_b18b_03d7		1bb7:0676	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2.4	b21f:0c5a	FUN_b21f_0c5a		81e1:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.4	b21f:1b3b	FUN_b21f_1b3b		81e1:047e	w2d_getCityAt	Ghidra target pair
@@ -1273,6 +1282,7 @@ warlords2-deluxe	2.2.4-fast-pc	8360:0b3e	FUN_8360_0b3e		98d6:177c	w2d_setTerrain
 warlords2-deluxe	2.2.4-fast-pc	8360:12d6	FUN_8360_12d6		81e1:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	8360:1473	FUN_8360_1473		8360:0966	w2d_runFight	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	8360:222d	FUN_8360_222d		1bb7:0676	w2d_xDice	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	8618:008d	FUN_8618_008d		8618:0000	w2d_battleTerrain	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	880f:02ad	FUN_880f_02ad		81e1:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	89e7:0000	FUN_89e7_0000		1bb7:0676	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	89e7:0000	FUN_89e7_0000		81e1:047e	w2d_getCityAt	Ghidra target pair
@@ -1288,6 +1298,7 @@ warlords2-deluxe	2.2.4-fast-pc	8b30:0df7	FUN_8b30_0df7		76ab:0087	w2d_collectArm
 warlords2-deluxe	2.2.4-fast-pc	8f1a:0000	FUN_8f1a_0000		6e89:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	90f2:0000	FUN_90f2_0000		81e1:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	90f2:03c5	FUN_90f2_03c5		81e1:047e	w2d_getCityAt	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	90f2:03c5	FUN_90f2_03c5		82d9:0000	w2d_setCityTileOwner	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	91a2:2c44	FUN_91a2_2c44		98d6:177c	w2d_setTerrain	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	91a2:2f2d	FUN_91a2_2f2d		76ab:05da	w2d_clearArmyRecord	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	951c:13e1	FUN_951c_13e1		6e89:104f	w2d_lordsDistance	Ghidra target pair
@@ -1342,6 +1353,7 @@ warlords2-deluxe	2.2.4-fast-pc	ac2b:12cc	FUN_ac2b_12cc		81e1:047e	w2d_getCityAt	
 warlords2-deluxe	2.2.4-fast-pc	ae5a:01db	FUN_ae5a_01db		1bb7:0676	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	aeed:064b	FUN_aeed_064b		76ab:0087	w2d_collectArmiesAt	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	aeed:11e9	FUN_aeed_11e9		76ab:0087	w2d_collectArmiesAt	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	aeed:23ba	FUN_aeed_23ba		8618:0000	w2d_battleTerrain	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	b18b:03d7	FUN_b18b_03d7		1bb7:0676	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	b21f:0c5a	FUN_b21f_0c5a		81e1:047e	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	b21f:1b3b	FUN_b21f_1b3b		81e1:047e	w2d_getCityAt	Ghidra target pair
@@ -1451,6 +1463,7 @@ warlords2-deluxe	2.2.5-demo	825a:0b3e	FUN_825a_0b3e		97ae:177c	w2d_setTerrain	Gh
 warlords2-deluxe	2.2.5-demo	825a:12d6	FUN_825a_12d6		80dc:047a	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	825a:1473	FUN_825a_1473		825a:0966	w2d_runFight	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	825a:222d	FUN_825a_222d		1a53:0683	w2d_xDice	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	8512:008d	FUN_8512_008d		8512:0000	w2d_battleTerrain	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	8709:02ad	FUN_8709_02ad		80dc:047a	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	88e1:0000	FUN_88e1_0000		1a53:0683	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	88e1:0000	FUN_88e1_0000		80dc:047a	w2d_getCityAt	Ghidra target pair
@@ -1466,6 +1479,7 @@ warlords2-deluxe	2.2.5-demo	8a2a:0df7	FUN_8a2a_0df7		7695:0087	w2d_collectArmies
 warlords2-deluxe	2.2.5-demo	8e14:0000	FUN_8e14_0000		6e73:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	8fec:0000	FUN_8fec_0000		80dc:047a	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	8fec:03c5	FUN_8fec_03c5		80dc:047a	w2d_getCityAt	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	8fec:03c5	FUN_8fec_03c5		81d3:0000	w2d_setCityTileOwner	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	909c:2b79	FUN_909c_2b79		97ae:177c	w2d_setTerrain	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	909c:2d03	FUN_909c_2d03		7695:05da	w2d_clearArmyRecord	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	93f4:13e1	FUN_93f4_13e1		6e73:104f	w2d_lordsDistance	Ghidra target pair
@@ -1518,6 +1532,7 @@ warlords2-deluxe	2.2.5-demo	aa37:019f	FUN_aa37_019f		80dc:047a	w2d_getCityAt	Ghi
 warlords2-deluxe	2.2.5-demo	ab03:127b	FUN_ab03_127b		80dc:047a	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	ad61:064b	FUN_ad61_064b		7695:0087	w2d_collectArmiesAt	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	ad61:11e9	FUN_ad61_11e9		7695:0087	w2d_collectArmiesAt	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	ad61:23ba	FUN_ad61_23ba		8512:0000	w2d_battleTerrain	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	afff:0246	FUN_afff_0246		1a53:0683	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	b067:0c5a	FUN_b067_0c5a		80dc:047a	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	b067:1b3b	FUN_b067_1b3b		80dc:047a	w2d_getCityAt	Ghidra target pair
@@ -1628,6 +1643,7 @@ warlords2-deluxe	2.2.6	838b:0b3e	FUN_838b_0b3e		9901:177c	w2d_setTerrain	Ghidra 
 warlords2-deluxe	2.2.6	838b:12d6	FUN_838b_12d6		820d:047a	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.6	838b:1473	FUN_838b_1473		838b:0966	w2d_runFight	Ghidra target pair
 warlords2-deluxe	2.2.6	838b:222d	FUN_838b_222d		1a59:0684	w2d_xDice	Ghidra target pair
+warlords2-deluxe	2.2.6	8643:008d	FUN_8643_008d		8643:0000	w2d_battleTerrain	Ghidra target pair
 warlords2-deluxe	2.2.6	883a:02ad	FUN_883a_02ad		820d:047a	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.6	8a12:0000	FUN_8a12_0000		1a59:0684	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2.6	8a12:0000	FUN_8a12_0000		820d:047a	w2d_getCityAt	Ghidra target pair
@@ -1643,6 +1659,7 @@ warlords2-deluxe	2.2.6	8b5b:0df7	FUN_8b5b_0df7		76d4:0087	w2d_collectArmiesAt	Gh
 warlords2-deluxe	2.2.6	8f45:0000	FUN_8f45_0000		6eb2:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.6	911d:0000	FUN_911d_0000		820d:047a	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.6	911d:03c5	FUN_911d_03c5		820d:047a	w2d_getCityAt	Ghidra target pair
+warlords2-deluxe	2.2.6	911d:03c5	FUN_911d_03c5		8304:0000	w2d_setCityTileOwner	Ghidra target pair
 warlords2-deluxe	2.2.6	91cd:2c44	FUN_91cd_2c44		9901:177c	w2d_setTerrain	Ghidra target pair
 warlords2-deluxe	2.2.6	91cd:2f2d	FUN_91cd_2f2d		76d4:05da	w2d_clearArmyRecord	Ghidra target pair
 warlords2-deluxe	2.2.6	9547:13e1	FUN_9547_13e1		6eb2:104f	w2d_lordsDistance	Ghidra target pair
@@ -1697,6 +1714,7 @@ warlords2-deluxe	2.2.6	ac56:12cc	FUN_ac56_12cc		820d:047a	w2d_getCityAt	Ghidra t
 warlords2-deluxe	2.2.6	ae85:01db	FUN_ae85_01db		1a59:0684	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2.6	af18:064b	FUN_af18_064b		76d4:0087	w2d_collectArmiesAt	Ghidra target pair
 warlords2-deluxe	2.2.6	af18:11e9	FUN_af18_11e9		76d4:0087	w2d_collectArmiesAt	Ghidra target pair
+warlords2-deluxe	2.2.6	af18:23ba	FUN_af18_23ba		8643:0000	w2d_battleTerrain	Ghidra target pair
 warlords2-deluxe	2.2.6	b1b6:03d7	FUN_b1b6_03d7		1a59:0684	w2d_xDice	Ghidra target pair
 warlords2-deluxe	2.2.6	b24a:0c5a	FUN_b24a_0c5a		820d:047a	w2d_getCityAt	Ghidra target pair
 warlords2-deluxe	2.2.6	b24a:1b3b	FUN_b24a_1b3b		820d:047a	w2d_getCityAt	Ghidra target pair

@@ -161,6 +161,48 @@ static void apply_treasury(W2DSavedCitySession *s, int side)
     put_word(s->player->state + 0x185 + 20 * side, s->game.gold[side]);
 }
 
+static void prepare_human_turn(W2DSavedCitySession *s)
+{
+    W2DSavedPlayer *p = s->player;
+    int side = s->world.side;
+    prepare_side_map(s, side);
+    for (unsigned i = 0; i < 17472u; ++i)
+        p->roads[i] = (p->roads[i] & 0xdf) | ((p->visibility[i] & (1u << side)) ? 32 : 0);
+    put_word(p->state + 0x159, 1);
+    refresh_side_armies(s, side);
+    apply_treasury(s, side);
+    p->turn_dialog = 1;
+}
+
+int w2d_enterFirstSide(W2DSavedCitySession *s)
+{
+    W2DSavedPlayer *p = s->player;
+    if (!p || !p->ready || !p->visibility || p->turn_dialog || s->turn != 1 || s->levels[s->world.side] ||
+        w2d_savedWord(p->state + 0x124) || w2d_savedWord(p->state + 0x12e) ||
+        w2d_savedWord(p->state + 0x15b) || w2d_savedWord(p->state + 0x2ee1))
+        return 0;
+    prepare_human_turn(s);
+    return 1;
+}
+
+static void finish_local_diplomacy(W2DSavedCitySession *s, int side)
+{
+    W2DSavedPlayer *p = s->player;
+    for (int i = 0; i < 8; ++i) {
+        if (i == side || !w2d_savedWord(p->state + 0x137 + 2*i)) continue;
+        uint8_t *out = p->orders.relations + 8*side + i;
+        uint8_t *back = p->orders.relations + 8*i + side;
+        unsigned current = *out & 3, previous = *out >> 6;
+        if (current == previous) continue;
+        /* The original rolls even when local play has no network penalty recipient. */
+        if (current == 2 && previous == 0) w2d_xDice(&p->seed,1,10,0);
+        else if ((current == 1 && previous == 0) || (current == 2 && previous == 1))
+            w2d_xDice(&p->seed,1,2,0);
+        *out = (*out & 63) | (uint8_t)(current << 6);
+        if ((*back >> 6) < current) *back = (*back & 63) | (uint8_t)(current << 6);
+    }
+}
+
 int w2d_endSavedTurn(W2DSavedCitySession *s)
 {
     W2DSavedPlayer *p = s->player;
@@ -168,7 +210,7 @@ int w2d_endSavedTurn(W2DSavedCitySession *s)
         return 0;
     uint8_t *g = p->state;
     int side = s->world.side, next = -1, cursor = w2d_savedWord(g + 0x173);
-    int wrap = w2d_savedWord(g + 0x118), new_round = 0, players = 0;
+    int wrap = w2d_savedWord(g + 0x118), new_round = 0, players = 0, computers = 0;
     if (cursor < 0 || cursor > 8 || (cursor == 8 && !wrap) || w2d_savedWord(g + 0x15b) ||
         w2d_savedWord(g + 0x2ee1) || w2d_savedWord(g + 0x124) || w2d_savedWord(g + 0x11e))
         return 0;
@@ -180,12 +222,9 @@ int w2d_endSavedTurn(W2DSavedCitySession *s)
     }
     for (int i = 0; i < 8; ++i) {
         if (w2d_savedWord(g + 0x137 + 2 * i)) {
-            if (!counts[i] || s->levels[i] != 0)
-                return 0;
+            if (!counts[i]) return 0;
             ++players;
-            unsigned rel = p->orders.relations[8 * side + i];
-            if (i != side && (rel & 3) != (rel >> 6))
-                return 0;
+            computers += s->levels[i] != 0;
         }
     }
     if (players < 2)
@@ -206,7 +245,7 @@ int w2d_endSavedTurn(W2DSavedCitySession *s)
             break;
         next = -1;
     }
-    if (next < 0)
+    if (next < 0 || s->levels[next] || (new_round && computers))
         return 0;
     if (new_round && w2d_savedWord(g + 0x11a) > 1) {
         for (int i = 0; i < s->game.city_count; ++i) {
@@ -225,6 +264,7 @@ int w2d_endSavedTurn(W2DSavedCitySession *s)
         if (at.x < 0 || at.x >= 112 || at.y < 0 || at.y >= 156)
             return 0;
     }
+    finish_local_diplomacy(s,side);
     if (new_round) {
         ++s->turn;
         put_word(g + 0x135, s->turn);
@@ -247,13 +287,7 @@ int w2d_endSavedTurn(W2DSavedCitySession *s)
     put_word(g + 0x118, wrap);
     put_word(g + 0x173, cursor);
     s->production.strength_bonus = w2d_savedWord(g + 0xf0 + 2 * next);
-    prepare_side_map(s, next);
-    for (unsigned i = 0; i < 17472u; ++i)
-        p->roads[i] = (p->roads[i] & 0xdf) | ((p->visibility[i] & (1u << next)) ? 32 : 0);
-    put_word(g + 0x159, 1);
-    refresh_side_armies(s, next);
-    apply_treasury(s, next);
-    p->turn_dialog = 1;
+    prepare_human_turn(s);
     return 1;
 }
 

@@ -4,6 +4,7 @@
 #include "sites.h"
 #include "new_world.h"
 #include "computer.h"
+#include "combat.h"
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -28,6 +29,7 @@ static W2cSearch rules;
 static W2cRandom random_state;
 static W2cNewWorld new_world;
 static W2cComputer computer;
+static W2cCombat combat;
 static W2cPathCache cache;
 static int16_t *weights;
 static int choice = -1, chosen_city = -1;
@@ -148,6 +150,15 @@ static size_t directory_length(const char *path, size_t end)
 static int setup_computers(const char *army_path)
 {
     turn.computer = &computer;
+    computer.combat = &combat;
+    combat.cities = cities;
+    combat.strength_bonus_limit = word(scenario + 0x112);
+    combat.alternate_dice = word(scenario + 0x126);
+    for (int owner = 0; owner < 8; ++owner)
+        for (int opponent = 0; opponent < 8; ++opponent)
+            for (int kind = 0; kind < 5; ++kind)
+                combat.losses[owner][opponent][kind] =
+                    word(scenario + 0x1163 + 2 * (40 * owner + 5 * opponent + kind));
     computer.random = &random_state;
     computer.unit_grades = (int8_t *)(scenario + 0x60b);
     computer.unit_records = types;
@@ -439,7 +450,13 @@ static void command_loop(void)
             continue;
         }
         if (!strcmp(line, "end")) {
+            unsigned previous = combat.battle_number;
             w2c_endTurn(&turn);
+            if (combat.battle_number != previous)
+                printf("Army %d %s %.16s at %d,%d. Attacker losses %d, defender losses %d.\n",
+                       combat.last_army, combat.attacker_won ? "captured" : "was defeated at",
+                       (char *)(scenario + 0x157d + 65 * combat.last_city + 4),
+                       combat.contact.x, combat.contact.y, combat.attacker_losses, combat.defender_losses);
             continue;
         }
         int index, x, y;

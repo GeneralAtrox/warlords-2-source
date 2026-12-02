@@ -35,7 +35,7 @@ class Computer(ct.Structure):
                 ("cards", (U8 * 103) * 8), ("rng", ct.POINTER(Random)), ("grades", ct.POINTER(ct.c_int8)),
                 ("records", ct.POINTER(U8)), ("defence", ct.POINTER(U8)), ("quest_active", WORD*8),
                 ("quest_type",WORD*8), ("quest_target",WORD*8), ("last_army",Point), ("target",Point),
-                ("encounter",WORD), ("attacker",WORD)]
+                ("encounter",WORD), ("attacker",WORD), ("combat",ct.c_void_p)]
 
 
 class CityBattle(Exception):
@@ -373,7 +373,7 @@ class ComputerDOS(NewWorldDOS):
         def at_battle(cpu,address,size,_):
             sp = STACK*16 + cpu.reg_read(UC_X86_REG_SP) + 4
             raise CityBattle(*struct.unpack("<3h",cpu.mem_read(sp,6)))
-        self.cpu.hook_add(UC_HOOK_CODE,at_battle,begin=pc,end=pc)
+        self.battle_hook = self.cpu.hook_add(UC_HOOK_CODE,at_battle,begin=pc,end=pc)
 
     def controlled_orders(self, lib, r, s, w, city):
         side = r.rules.current_side = 7

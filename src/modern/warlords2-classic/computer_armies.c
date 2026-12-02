@@ -1,4 +1,5 @@
 #include "computer.h"
+#include "combat.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -364,14 +365,15 @@ int w2c_marchComputerStack(W2cTurn *t, W2cPoint to, int silent)
         a->destination.x = a->destination.y = -1;
     }
     int city_battle = 0;
+    int city = -1;
     if (result == 5) {
         int later = rules(t)->edition == W2C_CLASSIC_111;
         W2cPoint tile = later ? t->world->encounter : to;
-        int city = later ? w2c_getCityAt(t, tile) : a->vector >> 1;
+        city = later ? w2c_getCityAt(t, tile) : a->vector >> 1;
         city_battle = map_class(t, tile) == 10 && city >= 0 && city < rules(t)->city_count &&
                       rules(t)->cities[city].owner != rules(t)->current_side;
     }
-    if (city_battle || result == 3) {
+    if ((city_battle && !w2c_enterOrAttackNeutralCity(t, city)) || result == 3) {
         /* The combat controller takes over at the encountered tile. Preserve the
          * army and pending city/field order until a combat outcome is available. */
         t->computer->encounter_result = (int16_t)result;

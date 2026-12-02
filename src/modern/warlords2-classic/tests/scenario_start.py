@@ -34,13 +34,11 @@ def run(native, dos, dosbox, install, save=None):
                 expected[out] = lines
                 batch += [f"W2START {name} UNITS.DAT {version} 1 > {out}", "if errorlevel 1 goto failed"]
         sessions = [
-            (
-                "TUTORIA",
-                install / "TUTORIA/TUTORIA",
-                ["1", "--play", "--seed", "22"],
-                ["move 3 58 64", "end", "armies", "end", "end", "quit"],
-                ["58,64", "army 5 reached 41,54 with 3 movement points.", "City battle at 40,55 awaits resolution."],
-            )
+            ("TUTORIA", install / "TUTORIA/TUTORIA", ["1", "--play", "--seed", str(seed)],
+             ["move 3 58 64", "end", "armies", "end"],
+             ["58,64", "Army 5 " + result + " Dragonwood at 40,55. " + losses])
+            for seed, result, losses in ((22, "was defeated at", "Attacker losses 1, defender losses 0."),
+                                         (23, "captured", "Attacker losses 0, defender losses 1."))
         ]
         if save:
             shutil.copyfile(save, work / "ROUND.SAV")
@@ -49,20 +47,21 @@ def run(native, dos, dosbox, install, save=None):
                     "ROUND.SAV",
                     save,
                     ["--resume"],
-                    ["move 16 82 24", "end", "quit"],
+                    ["move 16 82 24", "end"],
                     ["Round 20, side 4, gold 2694", "Round 20, side 6"],
                 )
             )
         for n, (short, base, args, commands, checks) in enumerate(sessions):
-            inp = f"I{n}.TXT"
-            data = ("\r\n".join(commands) + "\r\n").encode("ascii")
-            (work / inp).write_bytes(data)
-            for version in ("1.02", "1.02a", "1.11"):
+            for v, version in enumerate(("1.02", "1.02a", "1.11")):
+                inp = f"I{n}{v}.TXT"
+                remaining = ["end"] if short == "TUTORIA" and version == "1.11" else []
+                data = ("\r\n".join(commands + remaining + ["quit"]) + "\r\n").encode("ascii")
+                (work / inp).write_bytes(data)
                 output = subprocess.run(
                     [native, base, army_file, version, *args], input=data, check=True, capture_output=True
                 )
                 words = output.stdout.decode("cp437")
-                required = checks + ([f"Round {3 if version == '1.11' else 2}, side 7:"] if short == "TUTORIA" else [])
+                required = checks + ([f"Round {4 if version == '1.11' else 3}, side 0, gold"] if short == "TUTORIA" else [])
                 if any(line not in words for line in required):
                     raise ValueError((short, version, words))
                 out = f"O{len(expected):02}.TXT"

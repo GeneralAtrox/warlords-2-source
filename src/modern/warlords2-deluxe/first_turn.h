@@ -1,0 +1,13 @@
+#ifndef WARLORDS2_DELUXE_FIRST_TURN_H
+#define WARLORDS2_DELUXE_FIRST_TURN_H
+#include "scenario_garrison.h"
+#include "saved_city.h"
+
+void w2d_xInitDice(uint32_t *state, uint32_t clock_seconds);
+int w2d_openScenarioSession(const W2DScenario *scenario, const W2DArmy *armies,
+                            const W2DScenarioPosition *position, uint32_t clock_seconds,
+                            W2DSavedCitySession *session);
+int w2d_offerInstalledStartingHero(W2DSavedCitySession *session, const char *install);
+int w2d_setOfferedHeroName(W2DSavedCitySession *session, const char *name);
+int w2d_answerStartingHero(W2DSavedCitySession *session, int accepted);
+#endif

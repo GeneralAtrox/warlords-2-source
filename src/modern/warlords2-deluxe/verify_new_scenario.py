@@ -76,7 +76,7 @@ class ScenarioOracle:
         def string(seg, off):
             return bytes(d.cpu.mem_read(16 * seg + off, 160)).split(b'\0')[0].decode('ascii')
         def find_path(group, off, seg):
-            group_name = {0:'', 1:'TERRAIN', 2:'ARMY', 6:'SCENARIO'}[group]
+            group_name = {0:'', 1:'TERRAIN', 2:'ARMY', 6:'SCENARIO', 8:'DATA'}[group]
             rel = (Path(group_name) / string(seg, off).replace('\\','/')).as_posix()
             p = install / rel.upper()
             return p if p.exists() else install / rel.lower()

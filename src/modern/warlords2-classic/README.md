@@ -279,10 +279,34 @@ In the stock Tutorial, side 7 sends light infantry from Skullcrag to attack the 
 
 In all three originals, army 5 starts at (51,50), reaches (41,54) with three movement points and calls the combat routine with (40,55) and city-attack mode 1. The comparison executes all original tactical phases reached on these turns. It checks the 8,544 bytes of AI state, all 1,000 army records, every tile, city queues, treasuries and the random generator before combat. Seventy-five additional garrison cases per edition compare the ranked and consumed rosters with heroes, specialty units, flight requirements and minimum movement. The harness supplies file I/O, memory locks, presentation, human input and previously isolated side-preparation services. [Original executable checks](tests/computer_dos.py) · [16-bit and native command replay](tests/scenario_start.py) · [Function names, addresses and hashes](name-map.tsv)
 
-To see the expedition, start the Tutorial with `--play --seed 22` and enter `end` twice in the early editions or three times in 1.11. The console reports the encounter and stops at the combat handoff. City ownership and casualties still require the combat system. This path covers ordinary garrisons and solo expeditions against passive neutrals on a visible map. Hero and scouting orders, contested or over-capacity garrisons, late disbanding, multi-army expeditions, active assault plans and broader diplomacy remain partial. Loaded games still require restoration of saved AI records before using the computer phases.
+This path covers ordinary garrisons and solo expeditions against passive neutrals on a visible map. Hero and scouting orders, contested or over-capacity garrisons, late disbanding, multi-army expeditions, active assault plans and broader diplomacy remain partial. Loaded games still require restoration of saved AI records before using the computer phases.
 
 ```powershell
 python src/modern/warlords2-classic/tests/computer_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
+  "C:/Games/Warlords II Classic"
+```
+
+### Neutral city battles
+
+Start the Tutorial with `--play --seed 22` or `--play --seed 23`. Enter `end` twice in 1.02 or 1.02a, or three times in 1.11. Both seeds send army 5 from Skullcrag to Dragonwood. The game resolves the battle, the computer finishes its orders, and the human player can issue another command.
+
+| Seed | Attacking army 5 | Defending army 4 | Dragonwood | Human turn resumes |
+| --- | --- | --- | --- | --- |
+| 22 | Defeated | Survives | Neutral | Round 3 in 1.02 and 1.02a, round 4 in 1.11 |
+| 23 | Survives with 3 movement points | Defeated | Captured by side 7, with army 5 garrisoned at (39,55) | Same rounds |
+
+The army table supplies strength adjustments for the terrain, the strongest stack bonus and any enemy penalty. Each group fights in scenario grade order. The defender rolls first, then the attacker. If exactly one side hits, its opponent takes one wound. A fresh unit can sustain one wound and dies on the next. Surviving fighters carry wounds into the next duel. The comparison executes the original two die modes, empty rosters, tutorial hero protection, and battles with up to eight attackers and 32 defenders. Warlords III's `runFight` supports the interpretation of the result list. The constants, roll order and update rules in this port come from the three Classic executables. [Classic combat](combat.c) · [Warlords III fight code](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/Fight.cpp#L272)
+
+The original-executable replay checks all 1,000 army records, all cities and map tiles, both sides' treasuries, the eight computer records, casualty statistics and random state after every turn through both outcomes. The harness supplies the established file, presentation, fixed memory-handle and human-input services, while the original executables resolve each battle and transfer ownership. `tests/computer_dos.py` separately checks the position and movement allowance on entry. The playable city path supports ordinary armies against visible neutral cities. Field battles, hero items and medals, player-versus-player spoils, hidden-map combat, active quests and large victory-history events still require additional branches. [Original battle comparison](tests/combat_dos.py) · [Portable regression](tests/combat_test.c) · [Scenario sessions](tests/scenario_start.py)
+
+There are two edition differences in battle setup. In 1.02a and 1.11, army-table effect 4 grants an attacking stack one additional strength unless a defender cancels the fort bonus. In 1.11 the setup also compacts the selected army slots before deciding whether the attacker is a group. The comparison varies both units' effects from 0 through 4 in three formations and checks 24 terrain inputs and 72 independent duels per edition. [Formation and die comparisons](tests/combat_dos.py)
+
+The 1.11 computer city-attack wrapper begins at `1b54:02c8`. Its caller at `1b54:0187` enters it directly. The disassembly index splits its interior into additional entries and omits its starting address. The 546-byte span at file offset `0xd808` ends in a far return, with SHA-256 `b4402f5cf637dc9da076670ee61561b11feb6818c536d1feeb84201821dac536`. The wrapper is documented here separately from the indexed entries. [Per-release names and checks](name-map.tsv)
+
+```powershell
+python src/modern/warlords2-classic/tests/combat_dos.py `
   build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
   "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
   "C:/Games/Warlords II Classic"

@@ -40,7 +40,7 @@ static FILE *resource(const char *install, const char *group, const char *dir,
     char path[512];
     if (strlen(install) + strlen(group) + strlen(dir) + strlen(name) + strlen(ext) + 4 > sizeof(path))
         return NULL;
-    sprintf(path, "%s/%s/%s/%s%s", install, group, dir, name, ext);
+    sprintf(path, "%s/%s/%s%s%s%s", install, group, dir, *dir ? "/" : "", name, ext);
     return open_local(path, strlen(install));
 }
 
@@ -55,6 +55,17 @@ static int read_bytes(FILE *f, void *data, size_t length)
 FILE *w2d_openScenarioItemPool(const char *install, const W2DScenario *s)
 {
     return resource(install, "SCENARIO", s->prefix, s->item_prefix, ".ITM");
+}
+
+FILE *w2d_openScenarioHeroNames(const char *install, const char *prefix, int side)
+{
+    char name[9] = "HERONAM0";
+    if (side < 0 || side >= 8) return NULL;
+    name[7] = (char)('0' + side);
+    FILE *fp = resource(install,"SCENARIO",prefix,name,".DAT");
+    if (fp) return fp;
+    memcpy(name,"DEFNAME",7);
+    return resource(install,"DATA","",name,".DAT");
 }
 
 int w2d_readScenarioRoutes(const char *install, const W2DScenario *s, uint8_t routes[1200])

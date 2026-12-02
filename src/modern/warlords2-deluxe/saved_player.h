@@ -12,10 +12,16 @@ typedef struct W2DSavedPlayer {
     W2DPathfinder finder;
     uint32_t seed;
     int ready, turn_dialog;
+    uint8_t hero_movement, hero_strength, hero_female;
+    int16_t hero_city;
+    char hero_name[20];
 } W2DSavedPlayer;
 
 int16_t w2d_savedWord(const uint8_t *data);
 void w2d_freeSavedPlayer(W2DSavedPlayer *player);
+int w2d_bindLocalPosition(W2DSavedCitySession *session, const char prefix[8]);
+int w2d_bindArmySet(W2DSavedCitySession *session, const uint8_t records[29][62]);
+int w2d_enterFirstSide(W2DSavedCitySession *session);
 int w2d_buildArmyMovementAttributes(const uint8_t records[29][62], uint8_t attributes[29][6]);
 int16_t w2d_countHeroFlightItems(const uint8_t *game_state, int16_t army_index);
 #endif

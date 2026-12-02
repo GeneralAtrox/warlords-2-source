@@ -17,7 +17,9 @@ def main():
     install = args.install.resolve()
     catalog = (install/'DATA/SCENARIO.ALL').read_bytes()
     index, = [i for i in range(len(catalog)//84) if catalog[i*84:i*84+20].split(b'\0')[0] == b'Erythea Campaign']
-    script = ('\r\n'.join([str(index), 'off 0', 'human 0', 'start']) + '\r\n').encode()
+    commands = [str(index), 'off 0', 'human 0', 'human 1', 'start', 'begin', 'accept',
+                'build 1', 'done', 'armies', 'army 80', 'move 85 8', 'end', 'begin', 'decline', 'done', 'quit']
+    script = ('\r\n'.join(commands) + '\r\n').encode()
     if args.dosbox:
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)
@@ -25,7 +27,7 @@ def main():
             (path/'INPUT.TXT').write_bytes(script)
             conf = path/'RUN.CONF'
             conf.write_text('[sdl]\nfullscreen=false\n[cpu]\ncycles=max\n[mixer]\nnosound=true\n'
-                            f'[autoexec]\nmount c .\nmount d "{install}"\nc:\n'
+                            f'[autoexec]\nmount c .\nmount d "{install}"\nc:\nset W2D_RUNTIME_SEED=1\n'
                             'game --new d:/ < input.txt > output.txt\nif not errorlevel 1 echo PASS>passed.txt\nexit\n',
                             encoding='ascii')
             subprocess.run([str(args.dosbox.resolve()), '-conf', str(conf)], cwd=path, check=True,
@@ -35,19 +37,24 @@ def main():
             assert (path/'PASSED.TXT').is_file(), result
     else:
         result = subprocess.run([str(args.executable.resolve()), '--new', str(install)], input=script,
-                                capture_output=True, check=True).stdout.decode('cp437')
+                                capture_output=True,check=True,env=dict(os.environ,W2D_RUNTIME_SEED='1')).stdout.decode('cp437')
     expected = (f'{index}  Erythea Campaign', '80 cities  |  40 sites  |  army set ERYTHEA',
                 'human    home (86,8), 200 gold', 'off      home (86,8), 200 gold',
                 'human    home (86,8), 200 gold', 'Scenario and player setup accepted.',
                 'World turn 1: 12 rich sites, 8 placed items.',
                 'Side 0  Mirea  defence 2  unit 1 (1 turn)  unit 4 (2 turns)  unit 10 (2 turns)',
-                'Starting armies: 80. First side: 0 (Sirians), 1 army.')
+                'Starting armies: 80. First side: 0 (Sirians), 1 army.',
+                'Turn 1, side 0, 230 gold.', 'Sir Nick offers to join you at Mirea.',
+                'slot 1  unit 1  1 phase (producing)', 'Side 0 is ready for orders.',
+                '80  unit 28  (86,8)  movement 16  strength 5', 'Army 80 selected at (86,8).',
+                'Army 80 at (85,8), movement 0.', 'Turn 1, side 1, 101 gold.',
+                'Naraga offers to join you at Trogaar.', '66  Trogaar', 'Side 1 is ready for orders.')
     pos = 0
     for item in expected:
         at = result.find(item,pos)
         assert at >= 0, (item,result[-1500:])
         pos = at + len(item)
-    print('Erythea catalog selection, side removal, restoration and acceptance passed.')
+    print('Erythea catalog, opening hero, capital production, army movement and second local side passed.')
 
 
 if __name__ == '__main__': main()

@@ -21,6 +21,7 @@ typedef struct {
 } W2DProduction;
 
 int16_t w2d_findCityProductionSlot(const W2DCityRecord *city, int16_t type);
+int w2d_findOpenCitySquare(const W2DArmyMap *map, const uint8_t *city, W2DPoint *at);
 void w2d_applyCityProduction(W2DProduction *p);
 void w2d_chooseCityProduction(W2DProduction *p, int16_t slot);
 void w2d_stopCityProduction(W2DProduction *p);

@@ -145,7 +145,7 @@ class Round:
         for i, c in enumerate(self.queues):
             row = 0x157D + i * 65
             struct.pack_into("<bb", self.source, row + 44, c.current, c.remaining)
-            self.source[row + 48] = c.active
+            self.source[row + 48] = c.active & 255
             struct.pack_into("<hhh", self.source, row + 49, c.vectoring, c.target.x, c.target.y)
 
     def check(self, identity):

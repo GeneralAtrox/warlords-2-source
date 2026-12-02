@@ -19,29 +19,15 @@ void w2d_freeSavedCitySession(W2DSavedCitySession *s)
     memset(s, 0, sizeof(*s));
 }
 
-int w2d_readSavedCitySession(FILE *fp, W2DSavedCitySession *s)
+int w2d_bindLocalPosition(W2DSavedCitySession *s, const char prefix[8])
 {
-    uint8_t header[86];
-    uint8_t *g = NULL;
-    memset(s, 0, sizeof(*s));
-    if (!fp || sizeof(W2DArmy) != 22 || fread(header, 1, sizeof(header), fp) != sizeof(header) ||
-        (w2d_savedWord(header) != 0 && w2d_savedWord(header) != 1))
-        return 0;
-    g = (uint8_t *)malloc(12003);
-    if (!g || fread(g, 1, 12003, fp) != 12003)
-        goto invalid;
+    uint8_t *g = s->player->state;
     int16_t n = w2d_savedWord(g + 0x157b), count = w2d_savedWord(g + 0x181), side = w2d_savedWord(g + 0x110);
     if (n <= 0 || n > 100 || count < 0 || count > 1000 || side < 0 || side > 7 || w2d_savedWord(g + 0x135) < 1)
-        goto invalid;
+        return 0;
     s->game.cities = (W2DCityRecord *)malloc(n * sizeof(W2DCityRecord));
     s->game.movement_cities = (W2DCity *)malloc(n * sizeof(W2DCity));
-    s->map.tiles = (uint8_t *)malloc(34944u);
-    s->map.armies = (W2DArmy *)malloc(1000u * sizeof(W2DArmy));
-    if (!s->game.cities || !s->game.movement_cities || !s->map.tiles || !s->map.armies)
-        goto invalid;
-    if (fread(s->map.tiles, 1, 34944u, fp) != 34944u ||
-        fread(s->map.armies, sizeof(W2DArmy), 1000, fp) != 1000)
-        goto invalid;
+    if (!s->game.cities || !s->game.movement_cities) return 0;
     memcpy(s->game.cities, g + 0x157d, n * sizeof(W2DCityRecord));
     for (int i = 0; i < n; ++i) {
         const uint8_t *c = s->game.cities[i].bytes;
@@ -51,13 +37,13 @@ int w2d_readSavedCitySession(FILE *fp, W2DSavedCitySession *s)
         city->owner = (int8_t)c[21];
         if (city->position.x < 0 || city->position.x >= W2D_MAP_WIDTH - 1 || city->position.y < 0 ||
             city->position.y >= W2D_MAP_HEIGHT - 1 || (c[21] > 7 && c[21] != 15))
-            goto invalid;
+            return 0;
     }
     for (int i = 0; i < count; ++i) {
         W2DArmy *a = &s->map.armies[i];
         if (a->position.y >= 0 &&
             (a->position.x < 0 || a->position.x >= W2D_MAP_WIDTH || a->position.y >= W2D_MAP_HEIGHT))
-            goto invalid;
+            return 0;
     }
     for (int i = 0; i < 8; ++i) {
         s->levels[i] = w2d_savedWord(g + 0xd0 + 2 * i);
@@ -75,11 +61,31 @@ int w2d_readSavedCitySession(FILE *fp, W2DSavedCitySession *s)
     s->production.world = &s->world;
     s->production.capacity = 1000;
     s->production.strength_bonus = w2d_savedWord(g + 0xf0 + 2 * side);
-    /* Header bytes 2..9 are the eight-character scenario resource prefix. */
-    memcpy(s->scenario, header + 2, 8);
+    memcpy(s->scenario, prefix, 8);
     s->scenario[8] = 0;
+    s->player->seed = 1;
+    return 1;
+}
+
+int w2d_readSavedCitySession(FILE *fp, W2DSavedCitySession *s)
+{
+    uint8_t header[86];
+    memset(s, 0, sizeof(*s));
+    if (!fp || sizeof(W2DArmy) != 22 || fread(header, 1, sizeof(header), fp) != sizeof(header) ||
+        (w2d_savedWord(header) != 0 && w2d_savedWord(header) != 1))
+        return 0;
     s->player = (W2DSavedPlayer *)calloc(1, sizeof(W2DSavedPlayer));
-    if (!s->player) goto invalid;
+    if (!s->player) return 0;
+    uint8_t *g = s->player->state = (uint8_t *)malloc(12003);
+    if (!g || fread(g, 1, 12003, fp) != 12003)
+        goto invalid;
+    s->map.tiles = (uint8_t *)malloc(34944u);
+    s->map.armies = (W2DArmy *)malloc(1000u * sizeof(W2DArmy));
+    if (!s->map.tiles || !s->map.armies)
+        goto invalid;
+    if (fread(s->map.tiles, 1, 34944u, fp) != 34944u ||
+        fread(s->map.armies, sizeof(W2DArmy), 1000, fp) != 1000)
+        goto invalid;
     s->player->roads = (uint8_t *)malloc(17472u);
     if (!s->player->roads) goto invalid;
     if (fread(s->player->roads, 1, 17472u, fp) != 17472u) {
@@ -93,11 +99,9 @@ int w2d_readSavedCitySession(FILE *fp, W2DSavedCitySession *s)
             s->player->visibility = NULL;
         }
     }
-    s->player->state = g;
-    s->player->seed = 1;
+    if (!w2d_bindLocalPosition(s, (const char *)header + 2)) goto invalid;
     return 1;
 invalid:
-    free(g);
     w2d_freeSavedCitySession(s);
     return 0;
 }

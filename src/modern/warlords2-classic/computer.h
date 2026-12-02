@@ -28,6 +28,7 @@ typedef struct W2cComputer {
     int16_t quest_active[8], quest_type[8], quest_target[8];
     W2cPoint last_army, encounter_target;
     int16_t encounter_result, encounter_army;
+    struct W2cCombat *combat;
 } W2cComputer;
 
 typedef struct {

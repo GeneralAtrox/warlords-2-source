@@ -157,7 +157,7 @@ int16_t w2d_recruitCityArmy(W2DProduction *p, int16_t index, W2DPoint at, int16_
     return id;
 }
 
-static int find_city_space(const W2DArmyMap *map, const uint8_t *city, W2DPoint *at)
+int w2d_findOpenCitySquare(const W2DArmyMap *map, const uint8_t *city, W2DPoint *at)
 {
     for (int i = 0; i < 4; ++i) {
         at->x = (int16_t)(read16(city) + (i & 1));
@@ -231,7 +231,7 @@ int16_t w2d_runLocalCityProduction(W2DProduction *p, int16_t game_turn)
             return -1;
         if (city[LEFT] == 1 && g->gold[v->side] > 0) {
             W2DPoint at;
-            if (find_city_space(m, city, &at))
+            if (w2d_findOpenCitySquare(m, city, &at))
                 ++due;
         }
     }
@@ -246,7 +246,7 @@ int16_t w2d_runLocalCityProduction(W2DProduction *p, int16_t game_turn)
         send(p, 0x14, i);
         if (city->bytes[LEFT] == 0 && g->gold[v->side] > 0) {
             W2DPoint at;
-            if (find_city_space(m, city->bytes, &at)) {
+            if (w2d_findOpenCitySquare(m, city->bytes, &at)) {
                 W2DProductionReport *report = &p->reports[total++];
                 report->kind = 2;
                 report->city = i;

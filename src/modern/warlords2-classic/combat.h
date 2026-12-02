@@ -1,0 +1,32 @@
+#ifndef WARLORDS2_CLASSIC_COMBAT_H
+#define WARLORDS2_CLASSIC_COMBAT_H
+
+#include "computer.h"
+
+enum { W2C_ATTACKERS = 8, W2C_DEFENDERS = 32 };
+
+typedef struct {
+    int16_t index;
+    int8_t type, grade, strength, wounds, alive;
+} W2cFighter;
+
+typedef struct {
+    W2cFighter attackers[W2C_ATTACKERS], defenders[W2C_DEFENDERS];
+    int16_t attacker_count, defender_count, death_count, empty_battle;
+    uint8_t death_order[W2C_ATTACKERS + W2C_DEFENDERS]; /* 1 attacker, 0 defender. */
+} W2cBattle;
+
+typedef struct W2cCombat {
+    W2cCity *cities;
+    int16_t strength_bonus_limit, alternate_dice, entry_cost;
+    int16_t losses[8][8][5];
+    unsigned battle_number;
+    int16_t last_army, last_city, attacker_won, attacker_losses, defender_losses;
+    W2cPoint contact;
+} W2cCombat;
+
+int w2c_combatTerrainClass(const W2cMovement *movement, W2cPoint tile);
+int w2c_prepareCityBattle(W2cTurn *turn, W2cBattle *battle, int city);
+int w2c_resolveBattle(W2cBattle *battle, W2cRandom *random, int alternate_dice, int protect_attacking_hero);
+int w2c_enterOrAttackNeutralCity(W2cTurn *turn, int city);
+#endif

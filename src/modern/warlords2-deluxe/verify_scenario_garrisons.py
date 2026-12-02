@@ -150,6 +150,7 @@ class GarrisonOracle(WorldOracle):
                 assert original==lib.w2d_chooseGarrisonProduction(city,mode,traits,advantage)
                 assert bytes(city)==bytes(d.cpu.mem_read(self.gs+at,65))
             d.cpu.mem_write(self.gs,state)
+        return position
 
 
 def main():

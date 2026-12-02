@@ -67,29 +67,24 @@ int w2d_buildArmyMovementAttributes(const uint8_t records[29][62], uint8_t attri
     return 1;
 }
 
-int w2d_loadArmySet(W2DSavedCitySession *s, const char *path)
+int w2d_bindArmySet(W2DSavedCitySession *s, const uint8_t records[29][62])
 {
     W2DSavedPlayer *p = s->player;
     uint8_t submitted[29][6];
-    if (!p || !p->roads || !usable_map(s))
+    if (!p || !p->roads || !usable_map(s) || !w2d_buildArmyMovementAttributes(records, submitted))
         return 0;
-    FILE *file = fopen(path, "rb");
-    if (!file)
-        return 0;
-    uint8_t(*records)[62] = malloc(29u * 62u);
-    if (!records || fread(records, 62, 29, file) != 29 ||
-        !w2d_buildArmyMovementAttributes((const uint8_t(*)[62])records, submitted))
-        goto invalid;
-    if (fgetc(file) != EOF || ferror(file))
-        goto invalid;
-    fclose(file);
-    free(records);
     W2DPathfinder *f = &p->finder;
     if (!f->frame)
         f->frame = (W2DMovementFrame *)calloc(1, sizeof(*f->frame));
     if (!f->frame)
         return 0;
     memcpy(p->attributes, submitted, sizeof(submitted));
+    for (int i = 0; i < 29; ++i) {
+        if (w2d_savedWord(records[i]) == 28) {
+            p->hero_movement = records[i][28];
+            p->hero_strength = records[i][22];
+        }
+    }
     for (int i = 0; i < 29; ++i)
         p->transport[i] = submitted[i][0];
     for (int i = 0; i < 8; ++i)
@@ -124,10 +119,18 @@ int w2d_loadArmySet(W2DSavedCitySession *s, const char *path)
     w2d_setTerrain(f, s->world.side, 1);
     p->ready = 1;
     return 1;
-invalid:
-    free(records);
+}
+
+int w2d_loadArmySet(W2DSavedCitySession *s, const char *path)
+{
+    FILE *file = fopen(path, "rb");
+    if (!file) return 0;
+    uint8_t (*records)[62] = malloc(29u * 62u);
+    int loaded = records && fread(records, 62, 29, file) == 29 && fgetc(file) == EOF && !ferror(file);
     fclose(file);
-    return 0;
+    int ready = loaded && w2d_bindArmySet(s, (const uint8_t (*)[62])records);
+    free(records);
+    return ready;
 }
 
 int16_t w2d_countHeroFlightItems(const uint8_t *g, int16_t army)

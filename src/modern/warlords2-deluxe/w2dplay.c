@@ -3,10 +3,12 @@
 #include "scenario.h"
 #include "scenario_world.h"
 #include "scenario_garrison.h"
+#include "first_turn.h"
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 static void list_cities(const W2DSavedCitySession *s)
 {
@@ -48,7 +50,7 @@ static void list_armies(const W2DSavedCitySession *s)
     }
 }
 
-static int start_world(const char *install, W2DScenario *s)
+static int start_world(const char *install, W2DScenario *s, W2DSavedCitySession *session, uint32_t clock_seconds)
 {
     uint8_t *pool = NULL;
     size_t length = 0;
@@ -92,6 +94,10 @@ static int start_world(const char *install, W2DScenario *s)
             }
             printf("Starting armies: %d. First side: %d (%.20s), %d %s.\n",
                    count,side,(char *)s->state + 20*side,owned,owned == 1 ? "army" : "armies");
+            if (w2d_openScenarioSession(s,armies,position,clock_seconds,session))
+                printf("Turn %d, side %d, %d gold. Use begin to enter this player's turn.\n",
+                       session->turn,side,session->game.gold[side]);
+            else puts("The opening turn requires computer, tutorial or map processing outside this session.");
         }
         free(position);
     } else puts("The scenario requires a site or item setup outside the supported range.");
@@ -100,7 +106,7 @@ static int start_world(const char *install, W2DScenario *s)
     return ok;
 }
 
-static int new_scenario(const char *install, const char *folder)
+static int new_scenario(const char *install, const char *folder, W2DSavedCitySession *session, uint32_t clock_seconds)
 {
     static const uint8_t defaults[11] = {0,0,0,0,1,0,15,0,0,1,0};
     static W2DScenario s;
@@ -139,7 +145,7 @@ static int new_scenario(const char *install, const char *folder)
         int accepted = w2d_acceptScenarioSides(&s, defaults);
         if (accepted) {
             puts("Tutorial setup accepted automatically.");
-            accepted = start_world(install,&s);
+            accepted = start_world(install,&s,session,clock_seconds);
         }
         w2d_freeScenario(&s);
         return accepted ? 0 : 1;
@@ -165,7 +171,7 @@ static int new_scenario(const char *install, const char *folder)
                 continue;
             }
             puts("Scenario and player setup accepted.");
-            int ok = start_world(install,&s);
+            int ok = start_world(install,&s,session,clock_seconds);
             w2d_freeScenario(&s);
             return ok ? 0 : 1;
         }
@@ -186,26 +192,40 @@ int main(int argc, char **argv)
     static W2DSavedCitySession s;
     int at_turn_dialog = 0;
     char line[96];
-    if ((argc == 3 || argc == 4) && !strcmp(argv[1], "--new"))
-        return new_scenario(argv[2], argc == 4 ? argv[3] : NULL);
-    if (argc < 2 || argc > 3 || !strcmp(argv[1], "--new")) {
+    const char *install = NULL;
+    if ((argc == 3 || argc == 4) && !strcmp(argv[1], "--new")) {
+        install = argv[2];
+        uint32_t clock_seconds = (uint32_t)time(NULL);
+        const char *replay = getenv("W2D_RUNTIME_SEED");
+        if (replay) {
+            char *tail;
+            unsigned long value = strtoul(replay,&tail,10);
+            if (!*replay || *tail || value > 65535ul) {
+                fputs("W2D_RUNTIME_SEED must be an integer from 0 to 65535.\n",stderr);
+                return 2;
+            }
+            clock_seconds = (uint32_t)value;
+        }
+        int result = new_scenario(install, argc == 4 ? argv[3] : NULL, &s, clock_seconds);
+        if (result || !s.player) return result;
+        at_turn_dialog = 1;
+    } else if (argc < 2 || argc > 3 || !strcmp(argv[1], "--new")) {
         fputs("Usage: w2dplay local-deluxe.SAV [matching-army-set.DAT]\n"
               "       w2dplay --new installation-folder [scenario-folder-name]\n", stderr);
         return 2;
-    }
-    if (!w2d_openSavedCitySession(argv[1], &s)) {
+    } else if (!w2d_openSavedCitySession(argv[1], &s)) {
         fputs("Unable to read the Deluxe local-save city and army records.\n", stderr);
         return 1;
     }
-    printf("%.8s  |  saved turn %d  |  side %d  |  %d gold\n", s.scenario, s.turn, s.world.side,
-           s.game.gold[s.world.side]);
-    if (argc == 3 && !w2d_loadArmySet(&s, argv[2])) {
+    if (!install) printf("%.8s  |  saved turn %d  |  side %d  |  %d gold\n", s.scenario, s.turn, s.world.side,
+                         s.game.gold[s.world.side]);
+    if (!install && argc == 3 && !w2d_loadArmySet(&s, argv[2])) {
         fputs("Unable to prepare army movement with this save and army set.\n", stderr);
         w2d_freeSavedCitySession(&s);
         return 1;
     }
     puts("Commands: cities, city ID, build SLOT, stop, armies, army ID, move X Y, phase, end, begin, quit.");
-    list_cities(&s);
+    if (!at_turn_dialog) list_cities(&s);
     while (fputs("> ", stdout), fflush(stdout), fgets(line, sizeof(line), stdin)) {
         char command[12], tail[2];
         int arg = 0, y = 0;
@@ -216,8 +236,40 @@ int main(int argc, char **argv)
             *t = (char)tolower((unsigned char)*t);
         if (!strcmp(command, "quit"))
             break;
-        if (at_turn_dialog) {
-            if (!strcmp(command, "begin")) {
+        if (at_turn_dialog == 3) {
+            if (!strcmp(command,"done")) {
+                at_turn_dialog = 0;
+                printf("Side %d is ready for orders.\n",s.world.side);
+                continue;
+            }
+            if (strcmp(command,"build") && strcmp(command,"stop")) {
+                puts("Use build SLOT, stop or done to close the capital.");
+                continue;
+            }
+        }
+        if (at_turn_dialog == 1 || at_turn_dialog == 2) {
+            if (at_turn_dialog == 2) {
+                if (!strcmp(command,"name")) {
+                    char *name = line + strspn(line," \t");
+                    name += strcspn(name," \t\r\n");
+                    name += strspn(name," \t");
+                    name[strcspn(name,"\r\n")] = 0;
+                    if (*name && w2d_setOfferedHeroName(&s,name)) printf("Offered hero: %s.\n",name);
+                    else puts("Enter a name of 1 to 19 characters.");
+                } else if (!strcmp(command,"accept") || !strcmp(command,"decline")) {
+                    if (w2d_answerStartingHero(&s,!strcmp(command,"accept"))) {
+                        at_turn_dialog = 3;
+                        city_info(&s);
+                        puts("Use build SLOT, stop or done to close the capital.");
+                    } else puts("This hero requires a placement outside the supported starting city.");
+                } else puts("Use name NAME, accept, decline or quit.");
+            } else if (!strcmp(command,"begin") && s.turn == 1 && install) {
+                if (w2d_offerInstalledStartingHero(&s,install)) {
+                    at_turn_dialog = 2;
+                    printf("%s offers to join you at %.16s. Use name NAME, accept or decline.\n",
+                           s.player->hero_name,(char *)s.game.cities[s.player->hero_city].bytes + 4);
+                } else puts("Unable to prepare the opening hero offer for this side.");
+            } else if (!strcmp(command, "begin")) {
                 if (w2d_beginSavedTurn(&s)) {
                     at_turn_dialog = 0;
                     printf("Side %d is ready for orders.\n",s.world.side);

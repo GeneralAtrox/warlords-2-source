@@ -433,7 +433,7 @@ warlords2-classic	1.02	2012:09e3	FUN_2012_09e3				24
 warlords2-classic	1.02	2012:09fb	auto_str_plane_handle_not_allocated				438
 warlords2-classic	1.02	2012:0bb7	FUN_2012_0bb7				849
 warlords2-classic	1.02	2012:0f08	FUN_2012_0f08				657
-warlords2-classic	1.02	2012:1199	map_distance_impl				132
+warlords2-classic	1.02	2012:1199	map_distance_impl			w2c_lordsDistance	132
 warlords2-classic	1.02	2133:001e	FUN_2133_001e				19
 warlords2-classic	1.02	2133:0031	FUN_2133_0031				45
 warlords2-classic	1.02	2133:005e	FUN_2133_005e				55
@@ -2027,7 +2027,7 @@ warlords2-classic	1.02a	2011:09bb	FUN_2011_09bb				24
 warlords2-classic	1.02a	2011:09d3	FUN_2011_09d3				434
 warlords2-classic	1.02a	2011:0b85	FUN_2011_0b85				844
 warlords2-classic	1.02a	2011:0ed1	FUN_2011_0ed1				655
-warlords2-classic	1.02a	2011:1160	FUN_2011_1160				128
+warlords2-classic	1.02a	2011:1160	FUN_2011_1160			w2c_lordsDistance	128
 warlords2-classic	1.02a	212f:0011	FUN_212f_0011				19
 warlords2-classic	1.02a	212f:0024	FUN_212f_0024				44
 warlords2-classic	1.02a	212f:0050	FUN_212f_0050				54
@@ -3638,7 +3638,7 @@ warlords2-classic	1.11	20fb:0a19	FUN_20fb_0a19				24
 warlords2-classic	1.11	20fb:0a31	FUN_20fb_0a31				438
 warlords2-classic	1.11	20fb:0bed	FUN_20fb_0bed				865
 warlords2-classic	1.11	20fb:0f4e	FUN_20fb_0f4e				673
-warlords2-classic	1.11	20fb:11ef	map_distance_impl				132
+warlords2-classic	1.11	20fb:11ef	map_distance_impl			w2c_lordsDistance	132
 warlords2-classic	1.11	2222:0014	FUN_2222_0014				19
 warlords2-classic	1.11	2222:0027	FUN_2222_0027				44
 warlords2-classic	1.11	2222:0053	FUN_2222_0053				54

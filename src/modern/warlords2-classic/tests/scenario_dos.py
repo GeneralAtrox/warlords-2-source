@@ -6,9 +6,10 @@ from pathlib import Path
 import struct
 
 from compare_dos import Cache, Move, Point, PATH, MOVE, CACHE, START, STACK, guarded, ptr, VERSIONS
-from gameplay_dos import (CELLS, U8, U16, WORD, Distance, System, TileMap, PS, TERRAIN,
+from gameplay_dos import (CELLS, U8, U16, WORD, System, TileMap, PS, TERRAIN,
                           WEIGHTS, configure_game)
 from search_dos import SearchDOS, City, Rules
+from distance_dos import install_distance
 
 
 def test_scenario(lib, dos, version, scenario_path, side, status):
@@ -31,13 +32,11 @@ def test_scenario(lib, dos, version, scenario_path, side, status):
     terrain, weights = (U8 * CELLS)(), (WORD * CELLS)()
     target = cities[0].position
     move.to = Point(target.x, target.y)
-    move.origin = Point(target.x + (5 if target.x < 100 else -5),
-                        target.y + (3 if target.y < 140 else -3))
+    dx, dy = (12, 12) if side == 3 else (5, 3)
+    move.origin = Point(target.x + (dx if target.x < 98 else -dx),
+                        target.y + (dy if target.y < 140 else -dy))
     move.status = status
-    def distance(x, y, xx, yy):
-        return max(abs(x - xx), abs(y - yy))
-    metric = Distance(distance)
-    dos.memory(cache, move, 1, distance, terrain, weights)
+    dos.memory(cache, move, 1, None, terrain, weights)
     dos.cpu.mem_write(dos.tile_base, bytes(tiles))
     dos.cpu.mem_write(dos.class_base, bytes(classes))
     dos.cpu.mem_write(dos.visible, bytes(overlay))
@@ -52,7 +51,7 @@ def test_scenario(lib, dos, version, scenario_path, side, status):
     rules.current_side, rules.cities, rules.city_count = side, cities, city_count
     rules.visibility, rules.random_move_cost = overlay, random_cost
     system = System()
-    system.ready, system.distance = 1, metric
+    system.ready = 1
     system.cache, system.weights, system.terrain = ct.pointer(cache), weights, terrain
     system.map = TileMap(tiles, classes, costs)
     system.search = ct.addressof(rules)
@@ -107,6 +106,7 @@ if __name__ == "__main__":
         binary = (args.research / "references/local-builds" / directory / "WARLORD2.EXE").read_bytes()
         assert hashlib.sha256(binary).hexdigest() == digest
         dos = SearchDOS(binary, version, args.research / "decompilation" / ("classic-" + version))
+        install_distance(dos, binary)
         results = [test_scenario(lib, dos, version, path, side, status)
                    for path in maps for side in (0, 3, 14) for status in (0, 1, 2)]
         print(f"Classic {version}: {len(maps)} maps, {len(results)*4} terrain comparisons, "

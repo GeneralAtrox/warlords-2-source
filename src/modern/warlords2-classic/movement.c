@@ -87,7 +87,8 @@ void w2c_setMoveMemory(W2cMovement *system)
 
 int16_t w2c_testMovement(W2cMovement *system, W2cMove *move)
 {
-    int16_t distance = system->distance(move->to.x, move->to.y, move->from.x, move->from.y);
+    W2cMapDistance metric = system->distance ? system->distance : w2c_lordsDistance;
+    int16_t distance = metric(move->to.x, move->to.y, move->from.x, move->from.y);
     if (move->to.x < 0 || move->to.x >= W2C_MAP_WIDTH ||
         move->to.y < 0 || move->to.y >= W2C_MAP_HEIGHT)
         return 0;
@@ -117,7 +118,7 @@ int16_t w2c_testMovement(W2cMovement *system, W2cMove *move)
                 w2c_generatePath(system, move);
             if (system->debug_key == 13)
                 system->debug_trace(system, move);
-            w2c_setStorePath(system->cache, distance, move, distance >= 15, system->distance);
+            w2c_setStorePath(system->cache, distance, move, distance >= 15, metric);
         }
     }
     if (system->reset)

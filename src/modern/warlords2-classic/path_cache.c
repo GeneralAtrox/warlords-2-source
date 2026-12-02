@@ -1,6 +1,21 @@
 #include "path_cache.h"
 
+#include <math.h>
 #include <string.h>
+
+/* The DOS subtraction and the final narrowing both operate on a 16-bit word. */
+static int32_t signed_word(uint16_t word)
+{
+    return word <= 32767U ? (int32_t)word : (int32_t)word - 65536L;
+}
+
+int16_t w2c_lordsDistance(int16_t x1, int16_t y1, int16_t x2, int16_t y2)
+{
+    double dx = signed_word((uint16_t)((uint16_t)x1 - (uint16_t)x2));
+    double dy = signed_word((uint16_t)((uint16_t)y1 - (uint16_t)y2));
+    uint16_t length = (uint16_t)sqrt(dx * dx + dy * dy);
+    return (int16_t)signed_word(length);
+}
 
 void w2c_clearStore(W2cPathCache *cache, unsigned slot)
 {
@@ -74,6 +89,8 @@ int w2c_checkStore(W2cPathCache *cache, W2cMove *move, int full)
 void w2c_setStorePath(W2cPathCache *cache, int16_t distance, const W2cMove *move,
                       int full, W2cMapDistance map_distance)
 {
+    if (!map_distance)
+        map_distance = w2c_lordsDistance;
     int slot = 0;
     if (full) {
         int16_t shortest = 10000;

@@ -31,6 +31,7 @@ typedef struct {
 
 /* The Classic executable dispatches the distance calculation through a pointer. */
 typedef int16_t (*W2cMapDistance)(int16_t to_x, int16_t to_y, int16_t from_x, int16_t from_y);
+int16_t w2c_lordsDistance(int16_t x1, int16_t y1, int16_t x2, int16_t y2);
 
 /* Direct slot arguments are in [0, W2C_CACHE_SLOTS). */
 void w2c_clearStore(W2cPathCache *cache, unsigned slot);

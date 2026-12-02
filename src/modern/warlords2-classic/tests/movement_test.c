@@ -79,7 +79,6 @@ int main(void)
         system.map.tiles = tiles;
         system.map.classes = classes;
         system.map.move_cost = tile_costs;
-        system.distance = distance;
         system.search = &rules;
         rules.visibility = overlays;
         classes[0] = 7;

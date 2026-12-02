@@ -1,6 +1,6 @@
 # Warlords II Classic movement
 
-The C library reconstructs the resident pathfinder, AI area scan, terrain costing and route cache used in DOS Classic 1.02, 1.02a and 1.11. Given Classic scenario tiles, overlays, city records and a distance service, it constructs the movement map, finds an army's route and calculates how much of it the army can travel. [Movement API](movement.h) · [Search rules](search.h) · [Path-cache API](path_cache.h) · [Function name map](name-map.tsv)
+The C library reconstructs the resident pathfinder, AI area scan, terrain costing and route cache used in DOS Classic 1.02, 1.02a and 1.11. Given Classic scenario tiles, overlays, cost tables and city records, it constructs the movement map, finds an army's route and calculates how much of it the army can travel. [Movement API](movement.h) · [Search rules](search.h) · [Path-cache API](path_cache.h) · [Function name map](name-map.tsv)
 
 | Operation | Reconstructed behavior |
 | --- | --- |
@@ -11,7 +11,7 @@ The C library reconstructs the resident pathfinder, AI area scan, terrain costin
 
 The caller owns the cache and move buffers. The original used DOS memory handles and far pointers. The API takes the move’s 200 path bytes inline and preserves the DOS cache record layout. Caller-provided coordinates and slot numbers should describe a valid Classic game state. The movement-step API rejects direction indices outside 0–8. The original indexed adjacent memory for invalid inputs. Its upper-edge checks use equality with 112 and 156. The native code retains those exact comparisons.
 
-Classic calls the map-distance service indirectly. Supply the active service to `w2c_setStorePath` whenever a full search can visit an occupied slot. It receives the stored destination first, followed by the stored origin. The renderer and the `andTrackIt` debug display are outside this library.
+Classic calls the map-distance service indirectly. Its initializer registers `lordsDistance`, the default implementation for both the movement dispatcher and cache. When measuring an occupied slot, the cache passes the stored destination first, followed by the stored origin. The renderer and the `andTrackIt` debug display are outside this library.
 
 ## Evidence
 
@@ -65,11 +65,16 @@ python src/modern/warlords2-classic/tests/search_dos.py `
 
 `setTerrain` converts the row-major, 16-bit `.MAP` tiles and 8-bit `.RD` flags into a column-major movement grid. The original executables read tile classes at `.SCN` offset `0x710`, the city count at `0x157b` and the 65-byte city records at `0x157d`. A changed player or a forced refresh rebuilds every tile. For an unchanged player, an unforced call preserves the existing grid. Player 14 selects the random-map movement-cost table. The turn loop invokes this routine immediately after refreshing map ownership, at `8065:2194` in 1.02, `805e:2194` in 1.02a and `840c:21af` in 1.11. [Warlords III terrain builder](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/newmv.cpp#L821)
 
-The scenario comparison opens seven local Classic maps and runs each original executable and the compiled library with identical terrain, city data and map-distance service. For each edition it checks all 17,472 terrain bytes after each of 252 grid operations, then compares all weights, route bytes, endpoints and cache records for 63 sea, land and flying group searches. The early editions returned a route in 43 cases and 1.11 returned one in 40. The three changes affect player-14 land searches into the first city on TUTORIA, ERYTHEA and SORCERY. Native C reproduced every outcome. The SHA-256 of the 21 local scenario files in the test's declared order was `230f06059b0acde3f904dcaa2965eba3212b9e66813f39abf8b392d274894e77`. [Scenario comparison and input order](tests/scenario_dos.py)
+The scenario comparison opens seven local Classic maps and runs each original executable and the compiled library with identical terrain and city data. Both sides calculate their own distances. For each edition it checks all 17,472 terrain bytes after each of 252 grid operations, then compares all weights, route bytes, endpoints and cache records for 63 sea, land and flying group searches. The early editions returned a route in 45 cases and 1.11 returned one in 42. The three changes affect player-14 land searches into the first city on TUTORIA, ERYTHEA and SORCERY. Native C reproduced every outcome. The SHA-256 of the 21 local scenario files in the test's declared order was `230f06059b0acde3f904dcaa2965eba3212b9e66813f39abf8b392d274894e77`. [Scenario comparison and input order](tests/scenario_dos.py)
+
+The distance comparison follows the target written by the DOS initializer. It executes the game's hardware-coprocessor interrupt handler, square-root routine and float-to-integer conversion. The recovered C function agreed for all 17,472 separations on a 112 × 156 map and three extra signed-coordinate cases in each release. It reproduces the DOS 16-bit coordinate subtraction and truncates Euclidean distance. [Original distance comparison](tests/distance_dos.py) · [Warlords III distance routine](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/newmv.cpp#L1308)
 
 ```powershell
 python src/modern/warlords2-classic/tests/scenario_dos.py `
   build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
   "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
   "C:/Games/Warlords II Classic"
+python src/modern/warlords2-classic/tests/distance_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
 ```

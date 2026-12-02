@@ -1,0 +1,89 @@
+#include "movement.h"
+#include <stdio.h>
+#include <string.h>
+
+#define CHECK(test) do { if (!(test)) { fprintf(stderr, "check failed at line %d\n", __LINE__); return 1; } } while (0)
+
+static W2DMovementFrame frame;
+static W2DPathfinder finder;
+static uint8_t tiles[2u * 112u * 156u];
+static int8_t classes[256];
+static int16_t class_costs[12];
+static int allocations, legal_calls, resets, scans, generated;
+
+static W2DMovementFrame *allocate(void *context)
+{
+    (void)context;
+    ++allocations;
+    return &frame;
+}
+
+static void legal(void *context, W2DMove *move, int16_t distance)
+{
+    (void)context; (void)move; (void)distance;
+    ++legal_calls;
+}
+
+static void reset(void *context, W2DMove *move, int16_t setup)
+{
+    (void)context; (void)move; (void)setup;
+    ++resets;
+}
+
+static int16_t scan(void *context, W2DMove *move, int16_t pass)
+{
+    (void)context; (void)move;
+    ++scans;
+    return pass;
+}
+
+static void generate(void *context, W2DMove *move)
+{
+    (void)context;
+    ++generated;
+    move->path[0] = 2;
+    move->path[1] = 2;
+}
+
+int main(void)
+{
+    W2DMove move;
+    uint8_t costs[W2D_COST_STEPS];
+    int16_t stop = 0, sea, land;
+    finder.allocate_frame = allocate;
+    finder.set_legal = legal;
+    finder.reset_legal = reset;
+    finder.scan = scan;
+    finder.generate_path = generate;
+    finder.table.tile_bytes = tiles;
+    finder.table.tile_classes = classes;
+    finder.table.class_costs = class_costs;
+    class_costs[0] = 1;
+    memset(&move, 0, sizeof(move));
+    move.from.x = 10;
+    move.from.y = 10;
+    move.to.x = 11;
+    move.to.y = 10;
+    move.status = 1;
+    CHECK(w2d_testMovement(&finder, &move) == 1);
+    CHECK(allocations == 1 && legal_calls == 0 && move.path[0] == 2 && move.path[1] == 255);
+
+    move.to.x = 30;
+    CHECK(w2d_testMovement(&finder, &move) == 1);
+    CHECK(scans == 2 && generated == 1 && resets == 1 && frame.weights[10][10] == -10);
+    CHECK(frame.cache.slots[1].count == 2);
+    CHECK(w2d_testMovement(&finder, &move) == 1 && scans == 2 && move.path[1] == 2);
+    CHECK(w2d_terrainInfo(0x2d, &sea, &land) == 5 && sea == 8 && land == 0);
+    move.bonus = 32;
+    CHECK(w2d_terrainCost(&move, 0x0b, 32, &stop) == 3 && stop == 1);
+    CHECK(w2d_terrainCost(&move, 1, 32, &stop) == 128);
+    frame.terrain[11][10] = 0x0b;
+    CHECK(w2d_generateCosting(&move, &frame.terrain[0][0], 130, costs) == 1);
+    CHECK(costs[0] == 3 && costs[1] == 131 && costs[2] == 255);
+    w2d_scanThisArmyLoc(&finder, 19, 12, 12, 1, 0);
+    CHECK(finder.scan_radius == 19 && scans == 4 && generated == 1);
+    CHECK(w2d_lockMapSystem(&finder) == &frame && allocations == 1);
+    w2d_unlockMapSystem();
+    puts("Deluxe movement checks passed.");
+    return 0;
+}

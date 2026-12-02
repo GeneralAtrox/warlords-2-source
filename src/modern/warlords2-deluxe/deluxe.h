@@ -20,6 +20,14 @@ uint32_t w2d_xDataCRC32(const uint8_t *segment, uint16_t offset, int32_t length)
 typedef uint16_t (*W2DRead)(void *stream, uint8_t *bytes, uint16_t capacity);
 uint32_t w2d_xHandleCRC32(void *stream, W2DRead read);
 
+typedef struct {
+    void *context;
+    int16_t (*open)(void *, const char *, uint16_t);
+    uint16_t (*read)(void *, int16_t, uint8_t *, uint16_t);
+    void (*close)(void *, int16_t);
+} W2DFileDriver;
+uint32_t w2d_xFileCRC32(const W2DFileDriver *driver, const char *filename);
+
 /* The host supplies the current VGA colors and the fade transition driver.
  * Each span has count consecutive RGB triples. first + count must be <= 256. */
 typedef struct W2DPaletteDriver {
@@ -30,5 +38,11 @@ typedef struct W2DPaletteDriver {
 
 void w2d_xFadePortionToColor(const W2DPaletteDriver *palette, uint16_t first,
                              uint16_t count, int16_t red, int16_t green, int16_t blue);
+void w2d_clearPaletteAttributes(uint8_t attributes[256]);
+void w2d_xFadeToBlack(const W2DPaletteDriver *palette, uint8_t attributes[256]);
+void w2d_xFadeToColor(const W2DPaletteDriver *palette, uint8_t attributes[256],
+                      int16_t red, int16_t green, int16_t blue);
+void w2d_xFadePortionToBlack(const W2DPaletteDriver *palette, uint8_t attributes[256],
+                             uint16_t first, uint16_t count);
 
 #endif

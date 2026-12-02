@@ -1,5 +1,6 @@
 #include "deluxe.h"
 #include <math.h>
+#include <string.h>
 
 /* Convert a 16-bit DOS register to its signed value on any C99 implementation. */
 static int16_t signed_word(uint16_t bits)
@@ -77,6 +78,25 @@ uint32_t w2d_xHandleCRC32(void *stream, W2DRead read)
     return ~accumulator;
 }
 
+typedef struct { const W2DFileDriver *driver; int16_t handle; } W2DOpenFile;
+
+static uint16_t read_open_file(void *context, uint8_t *bytes, uint16_t capacity)
+{
+    W2DOpenFile *file = context;
+    return file->driver->read(file->driver->context, file->handle, bytes, capacity);
+}
+
+uint32_t w2d_xFileCRC32(const W2DFileDriver *driver, const char *filename)
+{
+    W2DOpenFile file;
+    file.driver = driver;
+    file.handle = driver->open(driver->context, filename, 0x8001);
+    if (file.handle < 0) return 0;
+    uint32_t checksum = w2d_xHandleCRC32(&file, read_open_file);
+    driver->close(driver->context, file.handle);
+    return checksum;
+}
+
 static int signed_byte(uint8_t bits)
 {
     return bits <= INT8_MAX ? (int)bits : (int)bits - 256;
@@ -91,6 +111,13 @@ void w2d_xFadePortionToColor(const W2DPaletteDriver *palette, uint16_t first,
     tint[1] = green;
     tint[2] = blue;
     palette->read_colors(palette->context, first, count, colors);
+    /* A black tint makes every channel zero for every signed DOS intensity.
+     * Keep both driver calls, including empty spans. */
+    if (red == 0 && green == 0 && blue == 0) {
+        memset(colors, 0, 3u * count);
+        palette->fade_to(palette->context, first, count, colors);
+        return;
+    }
     for (uint16_t i = 0; i < count; ++i) {
         uint8_t *rgb = colors + 3u * i;
         int intensity = (signed_byte(rgb[0]) + signed_byte(rgb[1]) + signed_byte(rgb[2])) / 3;
@@ -100,4 +127,29 @@ void w2d_xFadePortionToColor(const W2DPaletteDriver *palette, uint16_t first,
         }
     }
     palette->fade_to(palette->context, first, count, colors);
+}
+
+void w2d_clearPaletteAttributes(uint8_t attributes[256])
+{
+    memset(attributes, 0, 256);
+}
+
+void w2d_xFadePortionToBlack(const W2DPaletteDriver *palette, uint8_t attributes[256],
+                             uint16_t first, uint16_t count)
+{
+    w2d_xFadePortionToColor(palette, first, count, 0, 0, 0);
+    w2d_clearPaletteAttributes(attributes);
+}
+
+void w2d_xFadeToColor(const W2DPaletteDriver *palette, uint8_t attributes[256],
+                      int16_t red, int16_t green, int16_t blue)
+{
+    w2d_xFadePortionToColor(palette, 0, 256, red, green, blue);
+    w2d_clearPaletteAttributes(attributes);
+}
+
+void w2d_xFadeToBlack(const W2DPaletteDriver *palette, uint8_t attributes[256])
+{
+    w2d_xFadePortionToColor(palette, 0, 256, 0, 0, 0);
+    w2d_clearPaletteAttributes(attributes);
 }

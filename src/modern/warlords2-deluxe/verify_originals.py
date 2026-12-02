@@ -5,6 +5,7 @@ import ctypes as ct
 import hashlib
 import itertools
 import json
+import re
 from pathlib import Path
 import struct
 
@@ -69,7 +70,6 @@ class Original:
 
         self.entries = {}
         index = {row["ghidra_entry"]: row for row in read_rows(work / "functions.tsv")}
-        lengths = {row["analysis_address"]: int(row["length"]) for row in read_rows(work / "anchors.tsv")}
         for row in read_rows(HERE / "name-map.tsv"):
             if row["edition"] != version:
                 continue
@@ -78,10 +78,10 @@ class Original:
             self.entries[name] = (seg - 0x1000, off)
             f = index[row["address"]]
             start = int(f["input_file_offset"], 16)
-            size = lengths.get(row["address"], int(f["body_bytes"]))
+            size = int(re.search(r"Original W2.EXE 0x[\da-f]+, (\d+) bytes,", row["evidence"]).group(1))
             body = raw[start:start + size]
             assert hashlib.sha256(body).hexdigest() in row["evidence"], (version, name)
-            if name in ("xDataCRC32", "xHandleCRC32", "xFadePortionToColor"):
+            if row["name_basis"] == "original-symbol":
                 records = read_rows(research / "decompilation/symbols/deluxe-dos-2.2.4-gog-W2GEO.tsv")
                 rec, = [r for r in records if r["symbol"] == "_" + name and r["static_image_file_offset"]]
                 donor = (builds / "deluxe-dos-2.2.4-gog/W2GEO.EXE").read_bytes()
@@ -226,7 +226,7 @@ def verify_palette(dos, lib):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("library", type=Path, help="native warlords2_deluxe_probe DLL/shared library")
-    parser.add_argument("--research", type=Path, default=HERE.parents[2] / "ResearchFiles/Warlords 2")
+    parser.add_argument("--research", type=Path, required=True, help="Warlords 2 research directory")
     args = parser.parse_args()
     if not __debug__:
         raise SystemExit("Run Python without -O to enable comparisons.")

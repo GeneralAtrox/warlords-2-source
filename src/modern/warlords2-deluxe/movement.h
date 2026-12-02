@@ -1,0 +1,69 @@
+#ifndef WARLORDS2_DELUXE_MOVEMENT_H
+#define WARLORDS2_DELUXE_MOVEMENT_H
+
+#include <stdint.h>
+
+enum { W2D_MAP_WIDTH = 112, W2D_MAP_HEIGHT = 156, W2D_PATH_LENGTH = 200,
+       W2D_COST_STEPS = 100, W2D_CACHE_SLOTS = 20, W2D_PATH_END = 255 };
+
+typedef struct { int16_t x, y; } W2DPoint;
+typedef struct {
+    W2DPoint from, to;
+    int16_t bonus, status;
+    uint8_t path[W2D_PATH_LENGTH];
+} W2DMove;
+typedef struct {
+    int16_t count, status, bonus;
+    W2DPoint from, to;
+    uint8_t path[W2D_PATH_LENGTH];
+} W2DRoute;
+typedef struct { W2DRoute slots[W2D_CACHE_SLOTS]; } W2DRouteCache;
+typedef struct {
+    uint8_t terrain[W2D_MAP_WIDTH][W2D_MAP_HEIGHT];
+    W2DRouteCache cache;
+    int16_t weights[W2D_MAP_WIDTH][W2D_MAP_HEIGHT];
+} W2DMovementFrame;
+
+/* tile_bytes holds the original row-major, two-byte tile cells. For city border
+ * probes, provide a full addressable DOS segment or use a city with x,y >= 1. */
+typedef struct {
+    const uint8_t *tile_bytes;
+    const int8_t *tile_classes;
+    const int16_t *class_costs;
+} W2DTerrainTable;
+typedef struct {
+    W2DMovementFrame *frame;
+    int16_t ready, scan_radius;
+    W2DTerrainTable table;
+    void *context;
+    W2DMovementFrame *(*allocate_frame)(void *);
+    void (*set_legal)(void *, W2DMove *, int16_t);
+    int16_t (*scan)(void *, W2DMove *, int16_t);
+    void (*generate_path)(void *, W2DMove *);
+    void (*reset_legal)(void *, W2DMove *, int16_t);
+} W2DPathfinder;
+
+/* The terrain classes and destination cost are the values read from the game's
+ * tile and movement tables. The source path is overwritten only on success. */
+int16_t w2d_setShortDist(W2DMove *move, int16_t from_class, int16_t to_class, int16_t to_cost);
+int16_t w2d_terrainInfo(uint8_t tile, int16_t *sea, int16_t *land);
+int16_t w2d_terrainCost(const W2DMove *move, uint8_t tile, int16_t bonus, int16_t *stop_at_port);
+/* terrain is x-major, with W2D_MAP_HEIGHT bytes per column. */
+int16_t w2d_generateCosting(const W2DMove *move, const uint8_t *terrain,
+                            int16_t movement_points, uint8_t *costs);
+void w2d_clearStore(W2DRouteCache *cache, unsigned slot);
+void w2d_clearStorePaths(W2DRouteCache *cache, int ready);
+int16_t w2d_onStorePath(const W2DRouteCache *cache, W2DPoint from, unsigned slot);
+int16_t w2d_checkThisStore(W2DRouteCache *cache, W2DMove *move, unsigned slot);
+int16_t w2d_checkStore(W2DRouteCache *cache, W2DMove *move, int full);
+void w2d_setStorePath(W2DRouteCache *cache, int16_t distance, const W2DMove *move, int full);
+void w2d_andTrackIt(const W2DMove *move, void *context, void (*centre)(void *, int16_t, int16_t));
+int16_t w2d_inPortCity(const W2DTerrainTable *table, int16_t x, int16_t y);
+void w2d_setMoveMemory(W2DPathfinder *state);
+W2DMovementFrame *w2d_lockMapSystem(W2DPathfinder *state);
+void w2d_unlockMapSystem(void);
+int16_t w2d_testMovement(W2DPathfinder *state, W2DMove *move);
+void w2d_scanThisArmyLoc(W2DPathfinder *state, int16_t radius, int16_t x, int16_t y,
+                         int16_t status, int16_t bonus);
+
+#endif

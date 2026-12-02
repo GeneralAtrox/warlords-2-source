@@ -13,10 +13,12 @@ from verify_originals import DATA, STACK, END, HERE
 from verify_player import SavedPlayer, entry
 from verify_production import SavedSession, setup_library
 from verify_scenario_garrisons import GarrisonOracle, Position, Scenario, far, read_rows
+from verify_tutorial import TutorialTrace, verify_welcome, TUTORIAL_PAGE
 
 
 class OpeningPlayer(ct.Structure):
-    _fields_=SavedPlayer._fields_+[('hero_move',U8),('hero_strength',U8),('female',U8),('city',ct.c_int16),('name',ct.c_char*20)]
+    _fields_=SavedPlayer._fields_+[('hero_move',U8),('hero_strength',U8),('female',U8),('city',ct.c_int16),('name',ct.c_char*20),
+                                  ('tutorial_page',TUTORIAL_PAGE),('tutorial_context',ct.c_void_p)]
 
 
 class Opening(GarrisonOracle):
@@ -37,6 +39,7 @@ class Opening(GarrisonOracle):
         d.patch_call('xInitDice',11,clock)
         d.run('xInitDice')
         self.session=SavedSession()
+        self.tutorial=None
         self.flat=(research/'decompilation'/('deluxe-'+edition)/'flat-analysis.exe').read_bytes()
         self.header=struct.unpack_from('<H',self.flat,8)[0]*16
         at=d.location('mainMap',0x3a)
@@ -53,6 +56,9 @@ class Opening(GarrisonOracle):
             assert not self.session.player
             return
         self.player=ct.cast(self.session.player,ct.POINTER(OpeningPlayer)).contents
+        if s.prefix==b'TUTORIA':
+            self.tutorial=TutorialTrace(self)
+            self.player.tutorial_page=self.tutorial.callback
 
     def configure_scenario(self,s,options,seed):
         super().configure_scenario(s,options,seed)
@@ -75,6 +81,7 @@ class Opening(GarrisonOracle):
             observed=d.cpu.mem_read(original,len(actual))
             assert observed==actual,(tag,[(hex(i),a,b) for i,(a,b) in enumerate(zip(observed,actual)) if a!=b][:18])
         assert p.seed==struct.unpack('<I',d.cpu.mem_read(self.ds+d.word(d.location('rand',6)),4))[0]
+        if self.tutorial: self.tutorial.compare()
 
     def resume_to_banner(self):
         d=self.d
@@ -133,7 +140,11 @@ class Opening(GarrisonOracle):
                             ('nameHero',0xadf-0x979,lambda *_:None)]:
             d.patch_call(name,off,fn)
         # The original dialog has chosen and copied its hero's name and sex at this point.
-        d.cpu.mem_write(d.location('heroDialog',0xafe-0xaeb),bytes.fromhex('c9cb'))
+        if self.tutorial:
+            # Skip offer painting, then execute the tutorial checks after the last redraw.
+            d.cpu.mem_write(d.location('heroDialog',0xafe-0xaeb),b'\xe9'+struct.pack('<h',0xe50-0xb01))
+        else:
+            d.cpu.mem_write(d.location('heroDialog',0xafe-0xaeb),bytes.fromhex('c9cb'))
         d.run('dismiss',0)
         self.name_addr=self.ds+d.word(d.location('nameHero',0xac5-0x979))
         self.sex_addr=self.ds+d.word(d.location('nameHero',0xa9a-0x979))
@@ -166,13 +177,19 @@ class Opening(GarrisonOracle):
         panel_addr=self.ds+d.word(d.location('firstPanel',0x2f))
         assert s.world.panel.city==d.word(panel_addr+6)
 
-    def play_order(self):
+    def play_order(self, destination=(85,8)):
         d,s=self.d,self.session
         entry(d,self.rows,'selectArmy',0x703,583)
         entry(d,self.rows,'setDestination',0xc3d,67)
         d.entries['applyDestination']=(d.entries['setDestination'][0],0x24c)
         d.entries['closePanel']=(d.entries['firstPanel'][0],0x1f9)
         d.run('closePanel')
+        self.lib.w2d_tutorialPage(ct.byref(s),2,4)
+        if self.tutorial:
+            self.same()
+            d.run('closePanel')
+            self.lib.w2d_tutorialPage(ct.byref(s),2,4)
+            self.same()
         # Use the same local command receivers as the independently tested saved-game route.
         for delta,target in [(0x84,'relocateSelectedArmies'),(0xa0,'finishArmyMoveTile')]:
             send,off=far(d,'dispatchArmyRouteSteps',delta)
@@ -187,9 +204,14 @@ class Opening(GarrisonOracle):
         d.cpu.mem_write(d.location('applyDestination',0x34d-0x24c),b'\x90'*5)
         idx=next(i for i in range(s.map.army_count) if s.map.armies[i].owner==s.world.side and s.map.armies[i].kind==28)
         assert d.run('selectArmy',0x8880+22*idx,self.tile_ptr>>4)[0]==self.lib.w2d_selectSavedArmy(ct.byref(s),idx)==1
+        if self.tutorial:
+            self.tutorial.selected()
+            self.same()
+            assert d.run('selectArmy',0x8880+22*idx,self.tile_ptr>>4)[0]==self.lib.w2d_selectSavedArmy(ct.byref(s),idx)==1
+            self.tutorial.selected()
         self.same()
-        assert d.run('setDestination',85,8,instruction_limit=22000000)[0]==self.lib.w2d_moveSavedArmy(ct.byref(s),85,8)
-        assert (s.map.armies[idx].position.x,s.map.armies[idx].position.y)==(85,8)
+        assert d.run('setDestination',*destination,instruction_limit=22000000)[0]==self.lib.w2d_moveSavedArmy(ct.byref(s),*destination)
+        if not self.tutorial: assert (s.map.armies[idx].position.x,s.map.armies[idx].position.y)==(85,8)
         self.same()
 
     def end_turn(self):
@@ -224,6 +246,7 @@ def main():
     lib.w2d_endSavedTurn.argtypes=[session]
     lib.w2d_selectSavedArmy.argtypes=[session,ct.c_int16]
     lib.w2d_moveSavedArmy.argtypes=[session,ct.c_int16,ct.c_int16]
+    lib.w2d_tutorialPage.argtypes=[session,ct.c_int,U8]
     donor_dir=args.research/'references/local-builds/deluxe-dos-2.2.4-gog'
     donor=(donor_dir/'W2GEO.EXE').read_bytes()
     symbols={r['symbol']:r for r in read_rows(args.research/'decompilation/symbols/deluxe-dos-2.2.4-gog-W2GEO.tsv')}
@@ -240,9 +263,10 @@ def main():
         mapped=next(r for r in read_rows(HERE/'name-map.tsv') if r['edition']==version and r['name']=='w2d_xInitDice')
         at=int(index[mapped['address']]['input_file_offset'],16)
         assert [j for j in range(31) if raw[at+j]!=donor_init[j]]==[12,13,24,25]
-        ranges=[r for r in read_rows(HERE/'combat-coverage.tsv') if r['edition']==version and
-                'verify_first_turn.py' in r['comparison']]
-        assert len(ranges)==15
+        coverage=[r for r in read_rows(HERE/'combat-coverage.tsv') if r['edition']==version]
+        assert sum('verify_first_turn.py' in r['comparison'] for r in coverage)==15
+        assert sum('verify_tutorial.py' in r['comparison'] for r in coverage)==8
+        ranges=[r for r in coverage if 'verify_first_turn.py' in r['comparison'] or 'verify_tutorial.py' in r['comparison']]
         for r in ranges:
             addr=int(r['original_file_offset'],16)
             assert addr==int(index[r['full_routine_entry']]['input_file_offset'],16)
@@ -252,9 +276,12 @@ def main():
         for i in range(len(catalog)//84):
             name=catalog[84*i+60:84*i+68].split(b'\0')[0].decode().upper()
             if not args.all and name!=args.scenario.upper(): continue
-            fixtures=[(False,1),(True,1)]
-            if name=='ERYTHEA': fixtures.append((True,0x51f12345))
-            for accepted,clock_seconds in fixtures:
+            fixtures=[(False,1,None),(True,1,None)]
+            if name=='TUTORIA':
+                verify_welcome(args.research,version,install,lib,i,catalog[84*i:84*i+84])
+                fixtures=[(False,1,None),(True,1,((50,70),4)),(True,1,((54,58),5)),(True,1,((56,66),9))]
+            if name=='ERYTHEA': fixtures.append((True,0x51f12345,None))
+            for accepted,clock_seconds,tutorial_order in fixtures:
                 o=Opening(args.research,version,install,lib,clock_seconds)
                 assert o.compare_world(lib,i,catalog[84*i:84*i+84],0)
                 if not o.session.player:
@@ -269,6 +296,10 @@ def main():
                         o.end_turn()
                         o.offer()
                         o.answer(False)
+                    if tutorial_order:
+                        destination,last_page=tutorial_order
+                        o.play_order(destination)
+                        assert o.tutorial.expected==[0,1,2,3,last_page]
                 except Exception as exc: raise AssertionError((version,name,accepted)) from exc
                 finally: lib.w2d_freeSavedCitySession(ct.byref(o.session))
             else: checked.append(name)

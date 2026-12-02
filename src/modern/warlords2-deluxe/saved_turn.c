@@ -178,7 +178,7 @@ int w2d_enterFirstSide(W2DSavedCitySession *s)
 {
     W2DSavedPlayer *p = s->player;
     if (!p || !p->ready || !p->visibility || p->turn_dialog || s->turn != 1 || s->levels[s->world.side] ||
-        w2d_savedWord(p->state + 0x124) || w2d_savedWord(p->state + 0x12e) ||
+        w2d_savedWord(p->state + 0x124) ||
         w2d_savedWord(p->state + 0x15b) || w2d_savedWord(p->state + 0x2ee1))
         return 0;
     prepare_human_turn(s);

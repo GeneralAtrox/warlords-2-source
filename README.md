@@ -1,6 +1,6 @@
 # Warlords II source reconstruction
 
-Build Classic or Deluxe for Windows or 16-bit DOS. Classic can start a scenario, resume a save and play through the tutorial battle for Dragonwood. Deluxe can start a regular scenario, recruit the opening hero and give army and production orders. Full matches are still under reconstruction.
+Build Classic or Deluxe for Windows or 16-bit DOS. Classic can start a scenario, resume a save and play through the tutorial battle for Dragonwood. Deluxe can start every installed scenario, play the tutorial opening, recruit the opening hero and give army and production orders. Full matches are still under reconstruction.
 
 - [Build and run the tests](BUILD.md)
 - [Warlords II Classic source](src/modern/warlords2-classic/README.md) Â· [Function naming evidence](src/modern/warlords2-classic/name-map.tsv)

@@ -15,6 +15,8 @@ typedef struct W2DSavedPlayer {
     uint8_t hero_movement, hero_strength, hero_female;
     int16_t hero_city;
     char hero_name[20];
+    void (*tutorial_page)(void *context, int page);
+    void *tutorial_context;
 } W2DSavedPlayer;
 
 int16_t w2d_savedWord(const uint8_t *data);

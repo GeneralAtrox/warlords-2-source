@@ -1,4 +1,5 @@
 #include "saved_player.h"
+#include "tutorial.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -30,7 +31,7 @@ static int usable_map(const W2DSavedCitySession *s)
 {
     const uint8_t *g = s->player->state;
     int ruins = w2d_savedWord(g + 0x80f);
-    if (ruins < 0 || ruins > 40 || s->levels[s->world.side] || w2d_savedWord(g + 0x12e))
+    if (ruins < 0 || ruins > 40 || s->levels[s->world.side])
         return 0;
     for (unsigned i = 0; i < 17472u; ++i) {
         unsigned kind = g[0x710 + s->map.tiles[i * 2]];
@@ -123,6 +124,7 @@ int w2d_bindArmySet(W2DSavedCitySession *s, const uint8_t records[29][62])
 
 int w2d_loadArmySet(W2DSavedCitySession *s, const char *path)
 {
+    if (s->player && w2d_savedWord(s->player->state + 0x12e)) return 0;
     FILE *file = fopen(path, "rb");
     if (!file) return 0;
     uint8_t (*records)[62] = malloc(29u * 62u);
@@ -253,6 +255,8 @@ int w2d_selectSavedArmy(W2DSavedCitySession *s, int16_t index)
         }
         m->group[j] = group[i];
     }
+    w2d_tutorialPage(s,W2D_TUTORIAL_MOVE,8);
+    w2d_tutorialArmyPosition(s);
     return 1;
 }
 
@@ -272,5 +276,10 @@ int16_t w2d_moveSavedArmy(W2DSavedCitySession *s, int16_t x, int16_t y)
     W2DArmy *a = m->selected;
     if (a->order.x == a->position.x && a->order.y == a->position.y)
         a->order.x = a->order.y = -1;
+    if (result == 2) {
+        if (s->turn == 1) w2d_tutorialPage(s,W2D_TUTORIAL_END_TURN,0);
+    } else {
+        w2d_tutorialArmyPosition(s);
+    }
     return result;
 }

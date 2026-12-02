@@ -1,5 +1,6 @@
 #include "scenario.h"
 #include "saved_player.h"
+#include "tutorial.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -50,6 +51,54 @@ static int read_bytes(FILE *f, void *data, size_t length)
     int ok = fread(data, 1, length, f) == length;
     fclose(f);
     return ok;
+}
+
+static int resource_word(FILE *f, long at, unsigned *result)
+{
+    uint8_t word[2];
+    if (fseek(f,at,SEEK_SET) || fread(word,1,2,f) != 2) return 0;
+    *result = word[0] | ((unsigned)word[1] << 8);
+    return 1;
+}
+
+static FILE *tutorial_script(const char *install, int page)
+{
+    FILE *index = resource(install,"TEXT","","FILE",".TEX");
+    if (!index) return NULL;
+    unsigned group, count, where;
+    char path[24], dir[9], name[9];
+    int valid = resource_word(index,2L + 25*2,&group) && resource_word(index,2L + group,&count) &&
+                (unsigned)page < count && resource_word(index,4L + group + 2L*page,&where) &&
+                fseek(index,2L + where,SEEK_SET) == 0;
+    size_t n = valid ? fread(path,1,sizeof(path),index) : 0;
+    fclose(index);
+    if (!n || !memchr(path,0,n)) return NULL;
+    char *slash = strchr(path,'\\');
+    if (!slash || !directory_name(dir,path,(size_t)(slash-path))) return NULL;
+    while (*slash == '\\') ++slash;
+    char *dot = strchr(slash,'.');
+    if (!dot || strcmp(dot,".GFX") || !directory_name(name,slash,(size_t)(dot-slash))) return NULL;
+    return resource(install,"SCENARIO",dir,name,".GFX");
+}
+
+int w2d_writeTutorialPage(const char *install, int page, FILE *out)
+{
+    FILE *script = tutorial_script(install,page);
+    if (!script) return 0;
+    char line[256];
+    int complete = 0;
+    while (fgets(line,sizeof(line),script)) {
+        if (line[0] != '#') continue;
+        if (line[1] == 'E') { complete = 1; break; }
+        if (line[1] != 'C' && line[1] != 'L') continue;
+        char *start = strchr(line,'|');
+        char *end = start ? strchr(start + 1,'|') : NULL;
+        if (!end) break;
+        *end = 0;
+        if (fputs(start + 1,out) == EOF || fputc('\n',out) == EOF) break;
+    }
+    fclose(script);
+    return complete;
 }
 
 FILE *w2d_openScenarioItemPool(const char *install, const W2DScenario *s)

@@ -4,6 +4,7 @@
 #include "scenario_world.h"
 #include "scenario_garrison.h"
 #include "first_turn.h"
+#include "tutorial.h"
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -50,6 +51,12 @@ static void list_armies(const W2DSavedCitySession *s)
     }
 }
 
+static void show_tutorial(void *context, int page)
+{
+    if (!w2d_writeTutorialPage((const char *)context,page,stdout))
+        fprintf(stderr,"Unable to read tutorial page %d from this installation.\n",page);
+}
+
 static int start_world(const char *install, W2DScenario *s, W2DSavedCitySession *session, uint32_t clock_seconds)
 {
     uint8_t *pool = NULL;
@@ -94,10 +101,12 @@ static int start_world(const char *install, W2DScenario *s, W2DSavedCitySession 
             }
             printf("Starting armies: %d. First side: %d (%.20s), %d %s.\n",
                    count,side,(char *)s->state + 20*side,owned,owned == 1 ? "army" : "armies");
-            if (w2d_openScenarioSession(s,armies,position,clock_seconds,session))
+            if (w2d_openScenarioSession(s,armies,position,clock_seconds,session)) {
+                session->player->tutorial_page = show_tutorial;
+                session->player->tutorial_context = (void *)install;
                 printf("Turn %d, side %d, %d gold. Use begin to enter this player's turn.\n",
                        session->turn,side,session->game.gold[side]);
-            else puts("The opening turn requires computer, tutorial or map processing outside this session.");
+            } else puts("The opening turn requires computer or map processing outside this session.");
         }
         free(position);
     } else puts("The scenario requires a site or item setup outside the supported range.");
@@ -142,6 +151,7 @@ static int new_scenario(const char *install, const char *folder, W2DSavedCitySes
     printf("%s  |  %d cities  |  %d sites  |  army set %s\n", s.title,
            w2d_savedWord(s.state + 0x157b), w2d_savedWord(s.state + 0x80f), s.army_set);
     if (w2d_savedWord(s.state + 0x12e)) {
+        show_tutorial((void *)install,W2D_TUTORIAL_WELCOME);
         int accepted = w2d_acceptScenarioSides(&s, defaults);
         if (accepted) {
             puts("Tutorial setup accepted automatically.");
@@ -239,6 +249,7 @@ int main(int argc, char **argv)
         if (at_turn_dialog == 3) {
             if (!strcmp(command,"done")) {
                 at_turn_dialog = 0;
+                w2d_tutorialPage(&s,W2D_TUTORIAL_SELECT,4);
                 printf("Side %d is ready for orders.\n",s.world.side);
                 continue;
             }
@@ -305,9 +316,10 @@ int main(int argc, char **argv)
             }
         }
         else if (!strcmp(command, "city") && n == 2 && arg >= 0 && arg < s.game.city_count) {
-            if (w2d_selectSavedCity(&s, (int16_t)arg))
+            if (w2d_selectSavedCity(&s, (int16_t)arg)) {
                 city_info(&s);
-            else
+                if (s.player && w2d_savedWord(s.player->state + 0x12e)) at_turn_dialog = 3;
+            } else
                 puts("This city belongs to another side.");
         } else if (!strcmp(command, "build") && n == 2 && arg >= 1 && arg <= 4 &&
                    s.world.panel.city >= 0) {

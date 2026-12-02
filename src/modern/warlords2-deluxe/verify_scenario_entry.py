@@ -1,4 +1,4 @@
-"""Open Erythea from the installed catalog in the native or 16-bit DOS w2dplay."""
+"""Play Erythea and the installed tutorial through the native or DOS executable."""
 import argparse
 import os
 from pathlib import Path
@@ -7,18 +7,8 @@ import subprocess
 import tempfile
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('executable', type=Path)
-    parser.add_argument('--install', required=True, type=Path)
-    parser.add_argument('--dosbox', type=Path)
-    args = parser.parse_args()
-    if not __debug__: raise SystemExit('Run without -O.')
+def play(args, commands):
     install = args.install.resolve()
-    catalog = (install/'DATA/SCENARIO.ALL').read_bytes()
-    index, = [i for i in range(len(catalog)//84) if catalog[i*84:i*84+20].split(b'\0')[0] == b'Erythea Campaign']
-    commands = [str(index), 'off 0', 'human 0', 'human 1', 'start', 'begin', 'accept',
-                'build 1', 'done', 'armies', 'army 80', 'move 85 8', 'end', 'begin', 'decline', 'done', 'quit']
     script = ('\r\n'.join(commands) + '\r\n').encode()
     if args.dosbox:
         with tempfile.TemporaryDirectory() as folder:
@@ -38,7 +28,31 @@ def main():
     else:
         result = subprocess.run([str(args.executable.resolve()), '--new', str(install)], input=script,
                                 capture_output=True,check=True,env=dict(os.environ,W2D_RUNTIME_SEED='1')).stdout.decode('cp437')
-    expected = (f'{index}  Erythea Campaign', '80 cities  |  40 sites  |  army set ERYTHEA',
+    return result.replace('\r\n','\n')
+
+
+def check_text(result, expected):
+    pos = 0
+    for item in expected:
+        at = result.find(item,pos)
+        assert at >= 0, (item,result[-1500:])
+        pos = at + len(item)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('executable', type=Path)
+    parser.add_argument('--install', required=True, type=Path)
+    parser.add_argument('--dosbox', type=Path)
+    args = parser.parse_args()
+    if not __debug__: raise SystemExit('Run without -O.')
+    install = args.install.resolve()
+    catalog = (install/'DATA/SCENARIO.ALL').read_bytes()
+    titles=[catalog[i:i+20].split(b'\0')[0] for i in range(0,len(catalog),84)]
+    index=titles.index(b'Erythea Campaign')
+    result=play(args,[str(index), 'off 0', 'human 0', 'human 1', 'start', 'begin', 'accept',
+                     'build 1', 'done', 'armies', 'army 80', 'move 85 8', 'end', 'begin', 'decline', 'done', 'quit'])
+    check_text(result,(f'{index}  Erythea Campaign', '80 cities  |  40 sites  |  army set ERYTHEA',
                 'human    home (86,8), 200 gold', 'off      home (86,8), 200 gold',
                 'human    home (86,8), 200 gold', 'Scenario and player setup accepted.',
                 'World turn 1: 12 rich sites, 8 placed items.',
@@ -48,13 +62,18 @@ def main():
                 'slot 1  unit 1  1 phase (producing)', 'Side 0 is ready for orders.',
                 '80  unit 28  (86,8)  movement 16  strength 5', 'Army 80 selected at (86,8).',
                 'Army 80 at (85,8), movement 0.', 'Turn 1, side 1, 101 gold.',
-                'Naraga offers to join you at Trogaar.', '66  Trogaar', 'Side 1 is ready for orders.')
-    pos = 0
-    for item in expected:
-        at = result.find(item,pos)
-        assert at >= 0, (item,result[-1500:])
-        pos = at + len(item)
+                'Naraga offers to join you at Trogaar.', '66  Trogaar', 'Side 1 is ready for orders.'))
     print('Erythea catalog, opening hero, capital production, army movement and second local side passed.')
+    for move,script,ending in [('50 70','TFIGHT','(51,68), movement 7.'),('54 58','TSEARCH','(54,58), movement 1.'),
+                               ('56 66','TENDTURN','(56,66), movement 0.')]:
+        result=play(args,[str(titles.index(b'Tutorial')),'begin','accept','build 1','done','army 6','move '+move,'quit'])
+        pages=[]
+        for name in ['TWARLORD','THERO','TPROD','TSELECT','TMOVE',script]:
+            lines=(install/'SCENARIO/TUTORIA'/(name+'.GFX')).read_bytes().splitlines()
+            pages.append('\n'.join(line.split(b'|')[1].decode('cp437') for line in lines if line.startswith((b'#C',b'#L'))))
+        check_text(result,[pages[0],'6. First side: 0 (Knights)','434 gold',pages[1],pages[2],
+                          'slot 1  unit 2  1 phase (producing)',pages[3],pages[4],pages[5],ending])
+    print('Tutorial catalog, six opening pages per route and all three army destinations passed.')
 
 
 if __name__ == '__main__': main()

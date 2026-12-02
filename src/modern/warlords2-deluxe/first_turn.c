@@ -1,4 +1,5 @@
 #include "first_turn.h"
+#include "tutorial.h"
 #include "saved_player.h"
 #include "combat.h"
 #include <stdlib.h>
@@ -76,6 +77,7 @@ static int offer_starting_hero(W2DSavedCitySession *s, FILE *names)
     p->hero_female = sex != '0';
     p->hero_city = (int16_t)city;
     p->turn_dialog = 2;
+    w2d_tutorialPage(s,W2D_TUTORIAL_HERO,1);
     return 1;
 }
 

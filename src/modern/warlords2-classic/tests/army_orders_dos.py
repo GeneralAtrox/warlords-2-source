@@ -14,7 +14,8 @@ from distance_dos import install_distance
 
 
 class Army(ct.Structure):
-    _fields_ = [("position", Point), ("destination", Point), ("points", ct.c_int8)]
+    _fields_ = [("position", Point), ("destination", Point), ("points", ct.c_int8),
+                ("type", U8), ("owner", U8), ("flags", U16)]
 
 
 class Preview(ct.Structure):

@@ -6,6 +6,8 @@
 typedef struct {
     W2cPoint position, destination;
     int8_t movement_points;
+    uint8_t type, owner;
+    uint16_t flags;
 } W2cSelectedArmy;
 
 typedef struct {

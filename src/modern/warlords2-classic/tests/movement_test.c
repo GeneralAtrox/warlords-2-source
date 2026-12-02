@@ -1,6 +1,7 @@
 #include "movement.h"
 #include "search.h"
 #include "army_orders.h"
+#include "army_movement.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -118,21 +119,39 @@ int main(void)
         }
         {
             W2cSelection selection;
-            W2cSelectedArmy leader = {{5,5}, {-1,-1}, 3}, escort = {{5,5}, {-1,-1}, 2};
+            W2cSelectedArmy group[2] = {{{5,5}, {-1,-1}, 3}, {{5,5}, {-1,-1}, 2}};
             memset(&selection, 0, sizeof(selection));
             selection.movement = &system;
-            selection.leader = selection.armies[0] = &leader;
-            selection.armies[7] = &escort;
+            selection.leader = selection.armies[0] = &group[0];
+            selection.armies[7] = &group[1];
             selection.status = selection.multiple = 1;
             selection.group_movement_points = 2;
             selection.mouse_position = pick_destination;
             selection.tile_visible = visible_tile;
             selection.notify = record_order_event;
             w2c_setSelectedArmyDestination(&selection, 0, 1);
-            CHECK(leader.destination.x == 12 && escort.destination.y == 7);
+            CHECK(group[0].destination.x == 12 && group[1].destination.y == 7);
             CHECK(selection.preview.count == 7 && selection.preview.affordable == 2);
             CHECK(selection.preview.endpoint.x == 12 && selection.preview.endpoint.y == 7);
             CHECK(order_event == W2C_REFRESH_DISPLAY);
+            {
+                static const int8_t strength[9 * 29] = {0};
+                static const uint8_t relations[80] = {0}, flight[29] = {0};
+                W2cArmyWorld world;
+                memset(&world, 0, sizeof(world));
+                world.selection = &selection;
+                world.armies = group;
+                world.army_count = world.group_count = 2;
+                world.tiles = tiles;
+                world.strength = strength;
+                world.diplomacy = relations;
+                world.can_fly = flight;
+                CHECK(w2c_moveStack(&world, group[0].destination, 1) == 2);
+                CHECK(group[0].position.x == 7 && group[1].position.y == 7);
+                CHECK(group[0].movement_points == 1 && group[1].movement_points == 0);
+                CHECK(selection.group_movement_points == 0 && selection.preview.cursor == 2);
+                CHECK(tiles[7 * W2C_MAP_WIDTH + 7] & 0x1000);
+            }
         }
     }
     return 0;

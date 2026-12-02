@@ -59,6 +59,20 @@ python src/modern/warlords2-classic/tests/army_orders_dos.py `
 
 ## Connected route search
 
+### Executing an army move
+
+`moveStack` takes the lead army's order through route search, movement and bookkeeping. It checks friendly stack capacity, hostile armies, enemy cities and the movement budget. The selected group advances square by square to its last legal stopping place. The code updates each member's position and remaining movement points, changes occupancy on the map and handles embarkation and disembarkation. On contact it records the encounter square and returns a result to the caller. Timing, fog reveal, AI observation, sound and drawing use host services. [Army execution API](army_movement.h) · [Implementation](army_movement.c)
+
+The execution comparison runs the original DOS command, pathfinding, occupancy lookup, step placement and movement expenditure. Thirty-three cases per edition cover grouped and solo movement, a 100-step route, full friendly stacks, hostile contact, an impassable route, naval transitions, animation timing, player-level sound rules and partially spent movement points. It compares every army record and map tile, the encounter square, pointers to the armies found at the tile, the route preview, cache and return code. When an army ends a route with one point, 1.02 and 1.02a return the exhausted result. Classic 1.11 can leave it active beside a road, city or enemy army, or on an eligible site. The local site lookup executes the file's original Borland overlay code with its three segment relocations applied. [Original army execution checks](tests/army_movement_dos.py)
+
+```powershell
+python src/modern/warlords2-classic/tests/army_movement_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
+```
+
+### Searching the movement grid
+
 With a search context, the dispatcher runs `setLegal`, `doScan` and `generatePath` directly. Grid preparation marks all 17,472 tiles from movement attributes, unit type and map visibility. The scan works backwards from the destination. It first searches within six tiles of the rectangle containing both endpoints. A second pass can expand that margin to 50. Once the search reaches the origin, Classic 1.11 allows up to two extra sweeps. The early editions finish the current sweep. AI area scans stop at a caller-supplied radius.
 
 The original Classic 1.02 and 1.02a tracer derives its first preferred direction from two registers left by its callers. The search leaves the last neighbor's adjusted terrain cost in CX and the dispatcher holds its success value, one, in DI. After the first iteration, the tracer uses the last candidate examined in the previous iteration. Classic 1.11 instead uses the army's current tile. On an open plain from (5,5) to (12,7), the early games take four southeast, one east and two northeast steps. Classic 1.11 takes two southeast and five east. Both paths cost seven points. [Classic route implementation](search.c) · [Warlords III tracer](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/newmv.cpp#L929)

@@ -310,19 +310,19 @@ warlords2-classic	1.02	1a4c:0388	auto_str_out_of_memory_at				93
 warlords2-classic	1.02	1a8b:0001	move_stack_to				587
 warlords2-classic	1.02	1a8b:0254	enter_or_attack_city				546
 warlords2-classic	1.02	1a8b:0476	FUN_1a8b_0476				82
-warlords2-classic	1.02	1a8b:04c8	place_stack_at_step				817
-warlords2-classic	1.02	1a8b:07f9	walk_path				723
+warlords2-classic	1.02	1a8b:04c8	place_stack_at_step			w2c_placeStackAtStep	817
+warlords2-classic	1.02	1a8b:07f9	walk_path			w2c_walkPath	723
 warlords2-classic	1.02	1a8b:0acc	map_distance				24
 warlords2-classic	1.02	1a8b:0ae4	direction_between	direction_between	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_lordsDirection	105
 warlords2-classic	1.02	1a8b:0b4d	FUN_1a8b_0b4d			w2c_lordsCurmv0	77
 warlords2-classic	1.02	1a8b:0b9a	FUN_1a8b_0b9a				181
-warlords2-classic	1.02	1a8b:0c4f	move_stack_step				203
-warlords2-classic	1.02	1a8b:0d1a	sea_change_spend_moves				91
+warlords2-classic	1.02	1a8b:0c4f	move_stack_step			w2c_moveStack	203
+warlords2-classic	1.02	1a8b:0d1a	sea_change_spend_moves			w2c_spendSeaChangeMoves	91
 warlords2-classic	1.02	1b62:0005	army_add_strength	army_add_strength	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		31
 warlords2-classic	1.02	1b62:0024	FUN_1b62_0024				32
 warlords2-classic	1.02	1b62:0044	FUN_1b62_0044				57
-warlords2-classic	1.02	1b62:007d	armies_at_tile				298
-warlords2-classic	1.02	1b62:01a7	FUN_1b62_01a7				167
+warlords2-classic	1.02	1b62:007d	armies_at_tile			w2c_armiesAtTile	298
+warlords2-classic	1.02	1b62:01a7	FUN_1b62_01a7			w2c_updateVacatedTile	167
 warlords2-classic	1.02	1b62:024e	FUN_1b62_024e				148
 warlords2-classic	1.02	1b62:02e2	FUN_1b62_02e2				39
 warlords2-classic	1.02	1b62:0309	FUN_1b62_0309				181
@@ -1459,7 +1459,7 @@ warlords2-classic	1.02	828e:02bf	compute_upkeep				179
 warlords2-classic	1.02	828e:0372	compute_income				135
 warlords2-classic	1.02	828e:03f9	FUN_828e_03f9				81
 warlords2-classic	1.02	828e:044a	city_at	city_at	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		107
-warlords2-classic	1.02	828e:04b5	site_at	site_at	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		69
+warlords2-classic	1.02	828e:04b5	site_at	site_at	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_siteAt	69
 warlords2-classic	1.02	828e:04fa	nearest_city				343
 warlords2-classic	1.02	828e:0651	nearest_vector_target				172
 warlords2-classic	1.02	828e:06fd	FUN_828e_06fd				194
@@ -1902,19 +1902,19 @@ warlords2-classic	1.02a	1a58:0384	FUN_1a58_0384				93
 warlords2-classic	1.02a	1a96:000d	FUN_1a96_000d				587
 warlords2-classic	1.02a	1a96:0260	FUN_1a96_0260				546
 warlords2-classic	1.02a	1a96:0482	FUN_1a96_0482				82
-warlords2-classic	1.02a	1a96:04d4	FUN_1a96_04d4				817
-warlords2-classic	1.02a	1a96:0805	FUN_1a96_0805				723
+warlords2-classic	1.02a	1a96:04d4	FUN_1a96_04d4			w2c_placeStackAtStep	817
+warlords2-classic	1.02a	1a96:0805	FUN_1a96_0805			w2c_walkPath	723
 warlords2-classic	1.02a	1a96:0ad8	FUN_1a96_0ad8				24
 warlords2-classic	1.02a	1a96:0af0	direction_between	direction_between	upstream label	w2c_lordsDirection	105
 warlords2-classic	1.02a	1a96:0b59	FUN_1a96_0b59			w2c_lordsCurmv0	77
 warlords2-classic	1.02a	1a96:0ba6	FUN_1a96_0ba6				181
-warlords2-classic	1.02a	1a96:0c5b	FUN_1a96_0c5b				203
-warlords2-classic	1.02a	1a96:0d26	FUN_1a96_0d26				91
+warlords2-classic	1.02a	1a96:0c5b	FUN_1a96_0c5b			w2c_moveStack	203
+warlords2-classic	1.02a	1a96:0d26	FUN_1a96_0d26			w2c_spendSeaChangeMoves	91
 warlords2-classic	1.02a	1b6e:0001	army_add_strength	army_add_strength	upstream label		31
 warlords2-classic	1.02a	1b6e:0020	FUN_1b6e_0020				32
 warlords2-classic	1.02a	1b6e:0040	FUN_1b6e_0040				57
-warlords2-classic	1.02a	1b6e:0079	FUN_1b6e_0079				298
-warlords2-classic	1.02a	1b6e:01a3	FUN_1b6e_01a3				167
+warlords2-classic	1.02a	1b6e:0079	FUN_1b6e_0079			w2c_armiesAtTile	298
+warlords2-classic	1.02a	1b6e:01a3	FUN_1b6e_01a3			w2c_updateVacatedTile	167
 warlords2-classic	1.02a	1b6e:024a	FUN_1b6e_024a				148
 warlords2-classic	1.02a	1b6e:02de	FUN_1b6e_02de				39
 warlords2-classic	1.02a	1b6e:0305	FUN_1b6e_0305				181
@@ -3059,7 +3059,7 @@ warlords2-classic	1.02a	8287:02bf	FUN_8287_02bf				179
 warlords2-classic	1.02a	8287:0372	FUN_8287_0372				135
 warlords2-classic	1.02a	8287:03f9	FUN_8287_03f9				81
 warlords2-classic	1.02a	8287:044a	city_at	city_at	upstream label		107
-warlords2-classic	1.02a	8287:04b5	site_at	site_at	upstream label		69
+warlords2-classic	1.02a	8287:04b5	site_at	site_at	upstream label	w2c_siteAt	69
 warlords2-classic	1.02a	8287:04fa	FUN_8287_04fa				343
 warlords2-classic	1.02a	8287:0651	FUN_8287_0651				172
 warlords2-classic	1.02a	8287:06fd	FUN_8287_06fd				194
@@ -3512,20 +3512,20 @@ warlords2-classic	1.11	1b54:000d	FUN_1b54_000d				691
 warlords2-classic	1.11	1b54:0413	FUN_1b54_0413				49
 warlords2-classic	1.11	1b54:0444	FUN_1b54_0444				166
 warlords2-classic	1.11	1b54:04ea	FUN_1b54_04ea				82
-warlords2-classic	1.11	1b54:053c	FUN_1b54_053c				817
-warlords2-classic	1.11	1b54:086d	FUN_1b54_086d				741
-warlords2-classic	1.11	1b54:0b52	FUN_1b54_0b52				434
+warlords2-classic	1.11	1b54:053c	FUN_1b54_053c			w2c_placeStackAtStep	817
+warlords2-classic	1.11	1b54:086d	FUN_1b54_086d			w2c_walkPath	741
+warlords2-classic	1.11	1b54:0b52	FUN_1b54_0b52			w2c_canUseLastMovePoint	434
 warlords2-classic	1.11	1b54:0d04	FUN_1b54_0d04				24
 warlords2-classic	1.11	1b54:0d1c	direction_between	direction_between	upstream label	w2c_lordsDirection	105
 warlords2-classic	1.11	1b54:0d85	FUN_1b54_0d85			w2c_lordsCurmv0	77
 warlords2-classic	1.11	1b54:0dd2	FUN_1b54_0dd2				181
-warlords2-classic	1.11	1b54:0e87	FUN_1b54_0e87				203
-warlords2-classic	1.11	1b54:0f52	FUN_1b54_0f52				91
+warlords2-classic	1.11	1b54:0e87	FUN_1b54_0e87			w2c_moveStack	203
+warlords2-classic	1.11	1b54:0f52	FUN_1b54_0f52			w2c_spendSeaChangeMoves	91
 warlords2-classic	1.11	1c4e:000d	army_add_strength	army_add_strength	upstream label		31
 warlords2-classic	1.11	1c4e:002c	FUN_1c4e_002c				32
 warlords2-classic	1.11	1c4e:004c	FUN_1c4e_004c				57
-warlords2-classic	1.11	1c4e:0085	FUN_1c4e_0085				298
-warlords2-classic	1.11	1c4e:01af	FUN_1c4e_01af				167
+warlords2-classic	1.11	1c4e:0085	FUN_1c4e_0085			w2c_armiesAtTile	298
+warlords2-classic	1.11	1c4e:01af	FUN_1c4e_01af			w2c_updateVacatedTile	167
 warlords2-classic	1.11	1c4e:0256	FUN_1c4e_0256				148
 warlords2-classic	1.11	1c4e:02ea	FUN_1c4e_02ea				39
 warlords2-classic	1.11	1c4e:0311	FUN_1c4e_0311				181
@@ -4696,7 +4696,7 @@ warlords2-classic	1.11	8637:02bf	FUN_8637_02bf				179
 warlords2-classic	1.11	8637:0372	FUN_8637_0372				135
 warlords2-classic	1.11	8637:03f9	FUN_8637_03f9				81
 warlords2-classic	1.11	8637:044a	city_at	city_at	upstream label		107
-warlords2-classic	1.11	8637:04b5	site_at	site_at	upstream label		69
+warlords2-classic	1.11	8637:04b5	site_at	site_at	upstream label	w2c_siteAt	69
 warlords2-classic	1.11	8637:04fa	FUN_8637_04fa				343
 warlords2-classic	1.11	8637:0651	FUN_8637_0651				172
 warlords2-classic	1.11	8637:06fd	FUN_8637_06fd				194

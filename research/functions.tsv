@@ -6239,7 +6239,7 @@ warlords2-deluxe	2.2	7c89:00c0	FUN_7c89_00c0				94
 warlords2-deluxe	2.2	7c89:011e	FUN_7c89_011e				226
 warlords2-deluxe	2.2	7c89:0200	FUN_7c89_0200				265
 warlords2-deluxe	2.2	7c89:0309	FUN_7c89_0309				67
-warlords2-deluxe	2.2	7cbf:0000	FUN_7cbf_0000				106
+warlords2-deluxe	2.2	7cbf:0000	FUN_7cbf_0000			w2d_buildArmyMovementAttributes	106
 warlords2-deluxe	2.2	7cbf:006a	FUN_7cbf_006a				98
 warlords2-deluxe	2.2	7cd0:0000	FUN_7cd0_0000				87
 warlords2-deluxe	2.2	7cd0:0057	FUN_7cd0_0057				71
@@ -6543,7 +6543,7 @@ warlords2-deluxe	2.2	8ed0:0000	FUN_8ed0_0000				1429
 warlords2-deluxe	2.2	8ed0:0595	FUN_8ed0_0595				781
 warlords2-deluxe	2.2	8ed0:08a2	FUN_8ed0_08a2				176
 warlords2-deluxe	2.2	8ed0:0952	FUN_8ed0_0952				71
-warlords2-deluxe	2.2	8ed0:0999	FUN_8ed0_0999				71
+warlords2-deluxe	2.2	8ed0:0999	FUN_8ed0_0999			w2d_countHeroFlightItems	71
 warlords2-deluxe	2.2	8ed0:09e0	FUN_8ed0_09e0				49
 warlords2-deluxe	2.2	8ed0:0a11	FUN_8ed0_0a11				228
 warlords2-deluxe	2.2	8ed0:0af5	FUN_8ed0_0af5				505
@@ -8683,7 +8683,7 @@ warlords2-deluxe	2.2.3	7cd1:00c0	FUN_7cd1_00c0				94
 warlords2-deluxe	2.2.3	7cd1:011e	FUN_7cd1_011e				226
 warlords2-deluxe	2.2.3	7cd1:0200	FUN_7cd1_0200				265
 warlords2-deluxe	2.2.3	7cd1:0309	FUN_7cd1_0309				67
-warlords2-deluxe	2.2.3	7d07:0000	FUN_7d07_0000				106
+warlords2-deluxe	2.2.3	7d07:0000	FUN_7d07_0000			w2d_buildArmyMovementAttributes	106
 warlords2-deluxe	2.2.3	7d07:006a	FUN_7d07_006a				98
 warlords2-deluxe	2.2.3	7d18:0000	FUN_7d18_0000				87
 warlords2-deluxe	2.2.3	7d18:0057	FUN_7d18_0057				71
@@ -8987,7 +8987,7 @@ warlords2-deluxe	2.2.3	8f18:0000	FUN_8f18_0000				1429
 warlords2-deluxe	2.2.3	8f18:0595	FUN_8f18_0595				781
 warlords2-deluxe	2.2.3	8f18:08a2	FUN_8f18_08a2				176
 warlords2-deluxe	2.2.3	8f18:0952	FUN_8f18_0952				71
-warlords2-deluxe	2.2.3	8f18:0999	FUN_8f18_0999				71
+warlords2-deluxe	2.2.3	8f18:0999	FUN_8f18_0999			w2d_countHeroFlightItems	71
 warlords2-deluxe	2.2.3	8f18:09e0	FUN_8f18_09e0				49
 warlords2-deluxe	2.2.3	8f18:0a11	FUN_8f18_0a11				228
 warlords2-deluxe	2.2.3	8f18:0af5	FUN_8f18_0af5				505
@@ -11140,7 +11140,7 @@ warlords2-deluxe	2.2.4	7cd3:00c0	FUN_7cd3_00c0				94
 warlords2-deluxe	2.2.4	7cd3:011e	FUN_7cd3_011e				226
 warlords2-deluxe	2.2.4	7cd3:0200	FUN_7cd3_0200				265
 warlords2-deluxe	2.2.4	7cd3:0309	FUN_7cd3_0309				67
-warlords2-deluxe	2.2.4	7d09:0000	FUN_7d09_0000				106
+warlords2-deluxe	2.2.4	7d09:0000	FUN_7d09_0000			w2d_buildArmyMovementAttributes	106
 warlords2-deluxe	2.2.4	7d09:006a	FUN_7d09_006a				98
 warlords2-deluxe	2.2.4	7d1a:0000	FUN_7d1a_0000				87
 warlords2-deluxe	2.2.4	7d1a:0057	FUN_7d1a_0057				71
@@ -11452,7 +11452,7 @@ warlords2-deluxe	2.2.4	8f1a:0000	FUN_8f1a_0000				1429
 warlords2-deluxe	2.2.4	8f1a:0595	FUN_8f1a_0595				781
 warlords2-deluxe	2.2.4	8f1a:08a2	FUN_8f1a_08a2				176
 warlords2-deluxe	2.2.4	8f1a:0952	FUN_8f1a_0952				71
-warlords2-deluxe	2.2.4	8f1a:0999	FUN_8f1a_0999				71
+warlords2-deluxe	2.2.4	8f1a:0999	FUN_8f1a_0999			w2d_countHeroFlightItems	71
 warlords2-deluxe	2.2.4	8f1a:09e0	FUN_8f1a_09e0				49
 warlords2-deluxe	2.2.4	8f1a:0a11	FUN_8f1a_0a11				228
 warlords2-deluxe	2.2.4	8f1a:0af5	FUN_8f1a_0af5				505
@@ -13621,7 +13621,7 @@ warlords2-deluxe	2.2.4-fast-pc	7cd3:00c0	FUN_7cd3_00c0				94
 warlords2-deluxe	2.2.4-fast-pc	7cd3:011e	FUN_7cd3_011e				226
 warlords2-deluxe	2.2.4-fast-pc	7cd3:0200	FUN_7cd3_0200				265
 warlords2-deluxe	2.2.4-fast-pc	7cd3:0309	FUN_7cd3_0309				67
-warlords2-deluxe	2.2.4-fast-pc	7d09:0000	FUN_7d09_0000				106
+warlords2-deluxe	2.2.4-fast-pc	7d09:0000	FUN_7d09_0000			w2d_buildArmyMovementAttributes	106
 warlords2-deluxe	2.2.4-fast-pc	7d09:006a	FUN_7d09_006a				98
 warlords2-deluxe	2.2.4-fast-pc	7d1a:0000	FUN_7d1a_0000				87
 warlords2-deluxe	2.2.4-fast-pc	7d1a:0057	FUN_7d1a_0057				71
@@ -13925,7 +13925,7 @@ warlords2-deluxe	2.2.4-fast-pc	8f1a:0000	FUN_8f1a_0000				1429
 warlords2-deluxe	2.2.4-fast-pc	8f1a:0595	FUN_8f1a_0595				781
 warlords2-deluxe	2.2.4-fast-pc	8f1a:08a2	FUN_8f1a_08a2				176
 warlords2-deluxe	2.2.4-fast-pc	8f1a:0952	FUN_8f1a_0952				71
-warlords2-deluxe	2.2.4-fast-pc	8f1a:0999	FUN_8f1a_0999				71
+warlords2-deluxe	2.2.4-fast-pc	8f1a:0999	FUN_8f1a_0999			w2d_countHeroFlightItems	71
 warlords2-deluxe	2.2.4-fast-pc	8f1a:09e0	FUN_8f1a_09e0				49
 warlords2-deluxe	2.2.4-fast-pc	8f1a:0a11	FUN_8f1a_0a11				228
 warlords2-deluxe	2.2.4-fast-pc	8f1a:0af5	FUN_8f1a_0af5				505
@@ -16065,7 +16065,7 @@ warlords2-deluxe	2.2.5-demo	7cbd:00c0	FUN_7cbd_00c0				94
 warlords2-deluxe	2.2.5-demo	7cbd:011e	FUN_7cbd_011e				226
 warlords2-deluxe	2.2.5-demo	7cbd:0200	FUN_7cbd_0200				265
 warlords2-deluxe	2.2.5-demo	7cbd:0309	FUN_7cbd_0309				67
-warlords2-deluxe	2.2.5-demo	7cf3:0000	FUN_7cf3_0000				106
+warlords2-deluxe	2.2.5-demo	7cf3:0000	FUN_7cf3_0000			w2d_buildArmyMovementAttributes	106
 warlords2-deluxe	2.2.5-demo	7cf3:006a	FUN_7cf3_006a				98
 warlords2-deluxe	2.2.5-demo	7d04:0000	FUN_7d04_0000				87
 warlords2-deluxe	2.2.5-demo	7d04:0057	FUN_7d04_0057				71
@@ -16361,7 +16361,7 @@ warlords2-deluxe	2.2.5-demo	8e14:0000	FUN_8e14_0000				1429
 warlords2-deluxe	2.2.5-demo	8e14:0595	FUN_8e14_0595				781
 warlords2-deluxe	2.2.5-demo	8e14:08a2	FUN_8e14_08a2				176
 warlords2-deluxe	2.2.5-demo	8e14:0952	FUN_8e14_0952				71
-warlords2-deluxe	2.2.5-demo	8e14:0999	FUN_8e14_0999				71
+warlords2-deluxe	2.2.5-demo	8e14:0999	FUN_8e14_0999			w2d_countHeroFlightItems	71
 warlords2-deluxe	2.2.5-demo	8e14:09e0	FUN_8e14_09e0				49
 warlords2-deluxe	2.2.5-demo	8e14:0a11	FUN_8e14_0a11				228
 warlords2-deluxe	2.2.5-demo	8e14:0af5	FUN_8e14_0af5				505
@@ -18494,7 +18494,7 @@ warlords2-deluxe	2.2.6	7cfc:00c0	FUN_7cfc_00c0				94
 warlords2-deluxe	2.2.6	7cfc:011e	FUN_7cfc_011e				226
 warlords2-deluxe	2.2.6	7cfc:0200	FUN_7cfc_0200				265
 warlords2-deluxe	2.2.6	7cfc:0309	FUN_7cfc_0309				67
-warlords2-deluxe	2.2.6	7d32:0000	FUN_7d32_0000				106
+warlords2-deluxe	2.2.6	7d32:0000	FUN_7d32_0000			w2d_buildArmyMovementAttributes	106
 warlords2-deluxe	2.2.6	7d32:006a	FUN_7d32_006a				98
 warlords2-deluxe	2.2.6	7d43:0000	FUN_7d43_0000				87
 warlords2-deluxe	2.2.6	7d43:0057	FUN_7d43_0057				71
@@ -18799,7 +18799,7 @@ warlords2-deluxe	2.2.6	8f45:0000	FUN_8f45_0000				1429
 warlords2-deluxe	2.2.6	8f45:0595	FUN_8f45_0595				781
 warlords2-deluxe	2.2.6	8f45:08a2	FUN_8f45_08a2				176
 warlords2-deluxe	2.2.6	8f45:0952	FUN_8f45_0952				71
-warlords2-deluxe	2.2.6	8f45:0999	FUN_8f45_0999				71
+warlords2-deluxe	2.2.6	8f45:0999	FUN_8f45_0999			w2d_countHeroFlightItems	71
 warlords2-deluxe	2.2.6	8f45:09e0	FUN_8f45_09e0				49
 warlords2-deluxe	2.2.6	8f45:0a11	FUN_8f45_0a11				228
 warlords2-deluxe	2.2.6	8f45:0af5	FUN_8f45_0af5				51

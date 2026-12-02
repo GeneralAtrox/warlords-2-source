@@ -27,7 +27,7 @@ class Production(ct.Structure):
 
 class SavedSession(ct.Structure):
     _fields_=[('p',Production),('world',Victory),('game',Assault),('map',ArmyMap),('levels',I16*8),
-              ('turn',I16),('scenario',ct.c_char*17)]
+              ('turn',I16),('scenario',ct.c_char*17),('player',ct.c_void_p)]
 
 def setup_library(path):
     lib=native_library(path)

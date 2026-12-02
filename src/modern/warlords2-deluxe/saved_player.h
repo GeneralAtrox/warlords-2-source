@@ -1,0 +1,21 @@
+#ifndef WARLORDS2_DELUXE_SAVED_PLAYER_H
+#define WARLORDS2_DELUXE_SAVED_PLAYER_H
+#include "saved_city.h"
+#include "orders.h"
+
+typedef struct W2DSavedPlayer {
+    uint8_t *state, *roads, *visibility;
+    W2DRuin ruins[40];
+    uint8_t attributes[29][6], transport[29];
+    int16_t modes[8];
+    W2DArmyOrders orders;
+    W2DPathfinder finder;
+    uint32_t seed;
+    int ready, turn_dialog;
+} W2DSavedPlayer;
+
+int16_t w2d_savedWord(const uint8_t *data);
+void w2d_freeSavedPlayer(W2DSavedPlayer *player);
+int w2d_buildArmyMovementAttributes(const uint8_t records[29][62], uint8_t attributes[29][6]);
+int16_t w2d_countHeroFlightItems(const uint8_t *game_state, int16_t army_index);
+#endif

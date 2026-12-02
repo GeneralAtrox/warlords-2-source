@@ -1,0 +1,299 @@
+#include "saved_player.h"
+#include "deluxe.h"
+#include <string.h>
+
+static void put_word(uint8_t *p, int val)
+{
+    p[0] = (uint8_t)val;
+    p[1] = (uint8_t)((uint16_t)val >> 8);
+}
+
+static void prepare_capital(W2DSavedCitySession *s, int side)
+{
+    uint8_t *position = s->player->state + 0x189 + 20 * side;
+    int x = w2d_savedWord(position + 10), y = w2d_savedWord(position + 12);
+    int cap = w2d_getCityAt(s->game.movement_cities, s->game.city_count, x, y);
+    int valid = 0;
+    if (cap >= 0 && s->game.movement_cities[cap].owner == side) {
+        W2DPoint at = s->game.movement_cities[cap].position;
+        valid = s->map.finder->table.tile_classes[s->map.tiles[2u * (112u * at.y + at.x)]] == 10;
+    }
+    if (!valid) {
+        int nearest = 1000;
+        int from_x = w2d_savedWord(position), from_y = w2d_savedWord(position + 2);
+        for (int i = 0; i < s->game.city_count; ++i) {
+            W2DCity *c = &s->game.movement_cities[i];
+            if (c->owner != side)
+                continue;
+            int dist = w2d_lordsDistance(from_x, from_y, c->position.x, c->position.y);
+            if (dist < nearest) {
+                nearest = dist;
+                x = c->position.x;
+                y = c->position.y;
+            }
+        }
+    }
+    put_word(position, x);
+    put_word(position + 2, y);
+}
+
+static void prepare_side_map(W2DSavedCitySession *s, int side)
+{
+    W2DSavedPlayer *p = s->player;
+    for (int i = 0; i < s->map.ruin_count; ++i) {
+        const uint8_t *ruin = p->state + 0x811 + 31 * i;
+        W2DPoint at = p->ruins[i].position;
+        s->map.tiles[2u * (112u * at.y + at.x)] = ruin[24] == 1              ? 11
+                                                  : w2d_savedWord(ruin + 27) ? 10
+                                                                             : 12;
+    }
+    w2d_rebuildOccupancy(&s->production);
+    p->finder.world.side = (int16_t)side;
+    w2d_setTerrain(&p->finder, (int16_t)side, 1);
+    uint8_t *r = p->orders.relations;
+    int rising = 0, falling = 0;
+    for (int i = 0; i < 8; ++i) {
+        int rel = r[8 * i + side];
+        if (i == side)
+            continue;
+        if ((rel & 3) > ((rel & 12) >> 2))
+            rising = 1;
+        if ((rel & 3) < ((rel & 12) >> 2))
+            falling = 1;
+    }
+    r[9 * side] =
+        (r[9 * side] & 0xcf) | ((rising || falling) ? 0x10 : 0) | ((rising && !falling) ? 0x20 : 0);
+    for (int i = 0; i < s->map.army_count; ++i) {
+        W2DArmy *a = &s->map.armies[i];
+        if (a->owner == side && a->flags &&
+            w2d_getCityAt(s->game.movement_cities, s->game.city_count, a->position.x, a->position.y) >= 0)
+            a->flags &= 0xefff;
+    }
+    prepare_capital(s, side);
+}
+
+static void refresh_side_armies(W2DSavedCitySession *s, int side)
+{
+    uint8_t group_size[256] = {0};
+    for (int i = 0; i < s->map.army_count; ++i) {
+        W2DArmy *a = &s->map.armies[i];
+        if (a->owner == side && a->position.x >= 0)
+            ++group_size[a->bytes14to17[3]];
+    }
+    for (int i = 0; i < s->map.army_count; ++i) {
+        W2DArmy *a = &s->map.armies[i];
+        if (a->owner != side || a->position.x < 0)
+            continue;
+        unsigned id = a->bytes14to17[3];
+        if (id >= 2 && id < 255 && group_size[id] == 1)
+            a->bytes14to17[3] = 0;
+        int carry = a->movement < 3 ? a->movement : 2;
+        a->movement = (int8_t)((a->flags & 0x1000 ? 20 : a->byte6) + carry);
+        if (a->order.x == a->position.x && a->order.y == a->position.y)
+            a->order.x = a->order.y = -1;
+    }
+    for (int i = s->map.army_count - 1; i >= 0; --i) {
+        W2DArmy *hero = &s->map.armies[i];
+        if (hero->owner != side || hero->type != 28)
+            continue;
+        int bonus = 0;
+        for (int j = 0; j < 22; ++j) {
+            const uint8_t *item = s->player->state + 0xce9 + 29 * j;
+            if (item[22] == 3 && w2d_savedWord(item + 23) == i && item[20] == 6)
+                bonus = 1;
+        }
+        if (!bonus)
+            continue;
+        for (int j = s->map.army_count - 1, n = 0; j >= 0 && n < 8; --j) {
+            W2DArmy *a = &s->map.armies[j];
+            if (a->position.x == hero->position.x && a->position.y == hero->position.y) {
+                int v = a->movement + (int8_t)a->byte6;
+                a->movement = (int8_t)(v < 99 ? v : 99);
+                ++n;
+            }
+        }
+    }
+    for (int i = 0; i < s->map.army_count; ++i) {
+        W2DArmy *a = &s->map.armies[i];
+        if (a->owner != side)
+            continue;
+        if (a->movement < 0 || a->movement > 99)
+            a->movement = 99;
+        if (a->position.x >= 0 && !(a->flags & 1) && (int8_t)a->byte6 <= a->movement) {
+            unsigned tile = 112u * a->position.y + a->position.x;
+            int kind = s->map.finder->table.tile_classes[s->map.tiles[2u * tile]];
+            if (kind == 7 || kind == 4 || kind == 5 || kind == 1 || kind == 8 || kind == 9 ||
+                (s->player->roads[tile] & 31))
+                s->map.tiles[2u * tile + 1] |= 0x20;
+        }
+        a->flags &= 0xfdbf;
+    }
+}
+
+static void apply_treasury(W2DSavedCitySession *s, int side)
+{
+    int16_t income = 0, upkeep = 0, cities = 0, bonus = 0;
+    for (int i = 0; i < s->game.city_count; ++i) {
+        const uint8_t *c = s->game.cities[i].bytes;
+        if (c[21] == side) {
+            income += w2d_savedWord(c + 42);
+            ++cities;
+        }
+    }
+    for (int i = 0; i < s->map.army_count; ++i) {
+        W2DArmy *a = &s->map.armies[i];
+        if (a->owner != side)
+            continue;
+        if (a->position.x >= 0 && a->position.y >= 0) {
+            int v = (int8_t)a->bytes8to11[3];
+            upkeep += (a->flags & 0x1000) && v < 5 ? 4 : v;
+        }
+        if (a->type == 28) {
+            for (int j = 0; j < 22; ++j) {
+                const uint8_t *item = s->player->state + 0xce9 + 29 * j;
+                if (item[22] == 3 && w2d_savedWord(item + 23) == i && item[20] == 7)
+                    bonus += (int8_t)item[21];
+            }
+        }
+    }
+    int32_t total = (int32_t)s->game.gold[side] + (int16_t)(income + (int32_t)cities * bonus - upkeep);
+    s->game.gold[side] = (int16_t)(total < 0 ? 0 : total > 30000 ? 30000 : total);
+    put_word(s->player->state + 0x185 + 20 * side, s->game.gold[side]);
+}
+
+int w2d_endSavedTurn(W2DSavedCitySession *s)
+{
+    W2DSavedPlayer *p = s->player;
+    if (!p || !p->ready || !p->visibility || p->turn_dialog)
+        return 0;
+    uint8_t *g = p->state;
+    int side = s->world.side, next = -1, cursor = w2d_savedWord(g + 0x173);
+    int wrap = w2d_savedWord(g + 0x118), new_round = 0, players = 0;
+    if (cursor < 0 || cursor > 8 || (cursor == 8 && !wrap) || w2d_savedWord(g + 0x15b) ||
+        w2d_savedWord(g + 0x2ee1) || w2d_savedWord(g + 0x124) || w2d_savedWord(g + 0x11e))
+        return 0;
+    int counts[8] = {0};
+    for (int i = 0; i < s->game.city_count; ++i) {
+        unsigned owner = s->game.cities[i].bytes[21];
+        if (owner < 8)
+            ++counts[owner];
+    }
+    for (int i = 0; i < 8; ++i) {
+        if (w2d_savedWord(g + 0x137 + 2 * i)) {
+            if (!counts[i] || s->levels[i] != 0)
+                return 0;
+            ++players;
+            unsigned rel = p->orders.relations[8 * side + i];
+            if (i != side && (rel & 3) != (rel >> 6))
+                return 0;
+        }
+    }
+    if (players < 2)
+        return 0;
+    for (int n = 0; n < 8; ++n) {
+        if (wrap) {
+            if (w2d_savedWord(g + 0x122) || s->turn >= 32767)
+                return 0;
+            new_round = 1;
+            cursor = 0;
+            wrap = 0;
+        }
+        next = new_round ? cursor : w2d_savedWord(g + 0x163 + 2 * cursor);
+        if (next < 0 || next >= 8)
+            return 0;
+        wrap = ++cursor == 8;
+        if (w2d_savedWord(g + 0x137 + 2 * next))
+            break;
+        next = -1;
+    }
+    if (next < 0)
+        return 0;
+    if (new_round && w2d_savedWord(g + 0x11a) > 1) {
+        for (int i = 0; i < s->game.city_count; ++i) {
+            uint8_t *city = s->game.cities[i].bytes;
+            if (city[21] == 15 && city[48])
+                return 0;
+        }
+    }
+    for (int i = 0; i < 8; ++i) {
+        unsigned r = p->orders.relations[next * 8 + i];
+        if (i != next && (r & 3) != ((r & 12) >> 2))
+            return 0;
+    }
+    for (int i = 0; i < s->map.ruin_count; ++i) {
+        W2DPoint at = p->ruins[i].position;
+        if (at.x < 0 || at.x >= 112 || at.y < 0 || at.y >= 156)
+            return 0;
+    }
+    if (new_round) {
+        ++s->turn;
+        put_word(g + 0x135, s->turn);
+        for (int i = 0; i < 8; ++i) {
+            put_word(g + 0x163 + 2 * i, i);
+            if (!w2d_savedWord(g + 0x137 + 2 * i) && !s->levels[i]) {
+                s->levels[i] = 1;
+                put_word(g + 0xd0 + 2 * i, 1);
+            }
+        }
+    }
+    for (unsigned i = 0; i < 17472u; ++i)
+        if (p->roads[i] & 32)
+            p->visibility[i] |= (uint8_t)(1u << side);
+    s->map.selected = NULL;
+    memset(s->map.group, 0, sizeof(s->map.group));
+    s->world.panel.city = -1;
+    s->world.side = (int16_t)next;
+    put_word(g + 0x110, next);
+    put_word(g + 0x118, wrap);
+    put_word(g + 0x173, cursor);
+    s->production.strength_bonus = w2d_savedWord(g + 0xf0 + 2 * next);
+    prepare_side_map(s, next);
+    for (unsigned i = 0; i < 17472u; ++i)
+        p->roads[i] = (p->roads[i] & 0xdf) | ((p->visibility[i] & (1u << next)) ? 32 : 0);
+    put_word(g + 0x159, 1);
+    refresh_side_armies(s, next);
+    apply_treasury(s, next);
+    p->turn_dialog = 1;
+    return 1;
+}
+
+int w2d_beginSavedTurn(W2DSavedCitySession *s)
+{
+    W2DSavedPlayer *p = s->player;
+    if (!p || !p->turn_dialog || s->turn <= 1 || w2d_savedWord(p->state + 0x15d))
+        return 0;
+    int side = s->world.side, heroes = 0, owned_heroes = 0, cities = 0;
+    for (int i = 0; i < s->game.city_count; ++i)
+        if (s->game.cities[i].bytes[21] == side)
+            ++cities;
+    for (int i = 0; i < s->map.army_count; ++i) {
+        W2DArmy *a = &s->map.armies[i];
+        if (a->type != 28)
+            continue;
+        ++heroes;
+        if (a->owner != side)
+            continue;
+        ++owned_heroes;
+        int slot = (int8_t)a->bytes8to11[2];
+        if (slot < 0 || slot > 39)
+            return 0;
+        unsigned skill = p->state[0x5e3 + slot], level = skill & 3, experience = skill >> 2;
+        if ((level == 0 && experience > 14) || (level == 1 && experience > 29) ||
+            (level == 2 && experience > 59))
+            return 0;
+    }
+    uint32_t seed = p->seed;
+    if (heroes < 40 && owned_heroes < (cities > 39 ? 6 : 5)) {
+        int minimum = owned_heroes ? 1000 : 300;
+        /* The saved file omits the running process's random seed. An affordable
+           offer depends on that seed; leave the dialog open in those positions. */
+        if (s->game.gold[side] > minimum)
+            return 0;
+        w2d_xDice(&seed, 1, owned_heroes ? 600 : 400, (int16_t)minimum);
+    }
+    if (w2d_runLocalCityProduction(&s->production, s->turn) < 0)
+        return 0;
+    p->seed = seed;
+    p->turn_dialog = 0;
+    return 1;
+}

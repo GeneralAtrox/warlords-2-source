@@ -1,8 +1,9 @@
 #include "saved_city.h"
+#include "saved_player.h"
 #include <stdlib.h>
 #include <string.h>
 
-static int16_t word(const uint8_t *data)
+int16_t w2d_savedWord(const uint8_t *data)
 {
     uint16_t value = data[0] | ((uint16_t)data[1] << 8);
     return value <= 32767 ? (int16_t)value : (int16_t)((int32_t)value - 65536);
@@ -10,6 +11,7 @@ static int16_t word(const uint8_t *data)
 
 void w2d_freeSavedCitySession(W2DSavedCitySession *s)
 {
+    w2d_freeSavedPlayer(s->player);
     free(s->game.cities);
     free(s->game.movement_cities);
     free(s->map.armies);
@@ -23,13 +25,13 @@ int w2d_readSavedCitySession(FILE *fp, W2DSavedCitySession *s)
     uint8_t *g = NULL;
     memset(s, 0, sizeof(*s));
     if (!fp || sizeof(W2DArmy) != 22 || fread(header, 1, sizeof(header), fp) != sizeof(header) ||
-        (word(header) != 0 && word(header) != 1))
+        (w2d_savedWord(header) != 0 && w2d_savedWord(header) != 1))
         return 0;
     g = (uint8_t *)malloc(12003);
     if (!g || fread(g, 1, 12003, fp) != 12003)
         goto invalid;
-    int16_t n = word(g + 0x157b), count = word(g + 0x181), side = word(g + 0x110);
-    if (n <= 0 || n > 100 || count < 0 || count > 1000 || side < 0 || side > 7 || word(g + 0x135) < 1)
+    int16_t n = w2d_savedWord(g + 0x157b), count = w2d_savedWord(g + 0x181), side = w2d_savedWord(g + 0x110);
+    if (n <= 0 || n > 100 || count < 0 || count > 1000 || side < 0 || side > 7 || w2d_savedWord(g + 0x135) < 1)
         goto invalid;
     s->game.cities = (W2DCityRecord *)malloc(n * sizeof(W2DCityRecord));
     s->game.movement_cities = (W2DCity *)malloc(n * sizeof(W2DCity));
@@ -44,8 +46,8 @@ int w2d_readSavedCitySession(FILE *fp, W2DSavedCitySession *s)
     for (int i = 0; i < n; ++i) {
         const uint8_t *c = s->game.cities[i].bytes;
         W2DCity *city = &s->game.movement_cities[i];
-        city->position.x = word(c);
-        city->position.y = word(c + 2);
+        city->position.x = w2d_savedWord(c);
+        city->position.y = w2d_savedWord(c + 2);
         city->owner = (int8_t)c[21];
         if (city->position.x < 0 || city->position.x >= W2D_MAP_WIDTH - 1 || city->position.y < 0 ||
             city->position.y >= W2D_MAP_HEIGHT - 1 || (c[21] > 7 && c[21] != 15))
@@ -58,12 +60,12 @@ int w2d_readSavedCitySession(FILE *fp, W2DSavedCitySession *s)
             goto invalid;
     }
     for (int i = 0; i < 8; ++i) {
-        s->levels[i] = word(g + 0xd0 + 2 * i);
-        s->game.gold[i] = word(g + 0x185 + 20 * i);
+        s->levels[i] = w2d_savedWord(g + 0xd0 + 2 * i);
+        s->game.gold[i] = w2d_savedWord(g + 0x185 + 20 * i);
     }
     s->game.city_count = n;
     s->map.army_count = count;
-    s->turn = word(g + 0x135);
+    s->turn = w2d_savedWord(g + 0x135);
     s->world.game = &s->game;
     s->world.map = &s->map;
     s->world.side = side;
@@ -72,11 +74,27 @@ int w2d_readSavedCitySession(FILE *fp, W2DSavedCitySession *s)
     s->world.panel.city = -1;
     s->production.world = &s->world;
     s->production.capacity = 1000;
-    s->production.strength_bonus = word(g + 0xf0 + 2 * side);
+    s->production.strength_bonus = w2d_savedWord(g + 0xf0 + 2 * side);
     /* Header bytes 2..9 are the eight-character scenario resource prefix. */
     memcpy(s->scenario, header + 2, 8);
     s->scenario[8] = 0;
-    free(g);
+    s->player = (W2DSavedPlayer *)calloc(1, sizeof(W2DSavedPlayer));
+    if (!s->player) goto invalid;
+    s->player->roads = (uint8_t *)malloc(17472u);
+    if (!s->player->roads) goto invalid;
+    if (fread(s->player->roads, 1, 17472u, fp) != 17472u) {
+        free(s->player->roads);
+        s->player->roads = NULL;
+    } else {
+        s->player->visibility = (uint8_t *)malloc(17472u);
+        if (!s->player->visibility) goto invalid;
+        if (fread(s->player->visibility,1,17472u,fp) != 17472u) {
+            free(s->player->visibility);
+            s->player->visibility = NULL;
+        }
+    }
+    s->player->state = g;
+    s->player->seed = 1;
     return 1;
 invalid:
     free(g);

@@ -6057,10 +6057,10 @@ warlords2-deluxe	2.2	6e3f:0000	FUN_6e3f_0000				288
 warlords2-deluxe	2.2	6e3f:0337	FUN_6e3f_0337				681
 warlords2-deluxe	2.2	6e3f:05e0	FUN_6e3f_05e0				153
 warlords2-deluxe	2.2	6e3f:0679	FUN_6e3f_0679				171
-warlords2-deluxe	2.2	6e3f:0724	FUN_6e3f_0724				274
-warlords2-deluxe	2.2	6e3f:0836	FUN_6e3f_0836				507
+warlords2-deluxe	2.2	6e3f:0724	FUN_6e3f_0724			w2d_relocateSelectedArmies	274
+warlords2-deluxe	2.2	6e3f:0836	FUN_6e3f_0836			w2d_finishArmyMoveTile	507
 warlords2-deluxe	2.2	6e3f:0a31	FUN_6e3f_0a31				1168
-warlords2-deluxe	2.2	6e3f:0ec3	FUN_6e3f_0ec3				394
+warlords2-deluxe	2.2	6e3f:0ec3	FUN_6e3f_0ec3			w2d_canUseLastArmyMove	394
 warlords2-deluxe	2.2	6e3f:104f	map_distance_truncated	map_distance_truncated	behavioral label; 132-byte local comparison ignoring two far call targets	w2d_lordsDistance	132
 warlords2-deluxe	2.2	6e3f:10d3	map_direction_between	map_direction_between	behavioral label; nine signed direction branches agree with Classic and Warlords III; 107 original bytes identical across all six builds	w2d_lordsDirection	99
 warlords2-deluxe	2.2	6e3f:113e	map_step_direction	map_step_direction	behavioral label; direction-indexed 9-word x/y tables, far-pointer updates on success, 112-by-156 bounds; original instructions exercised under DOSBox	w2d_lordsCurmv0	83
@@ -6146,7 +6146,7 @@ warlords2-deluxe	2.2	7661:0000	FUN_7661_0000				42
 warlords2-deluxe	2.2	7661:002a	FUN_7661_002a				34
 warlords2-deluxe	2.2	7661:004c	FUN_7661_004c				59
 warlords2-deluxe	2.2	7661:0087	FUN_7661_0087				305
-warlords2-deluxe	2.2	7661:01b8	FUN_7661_01b8				169
+warlords2-deluxe	2.2	7661:01b8	FUN_7661_01b8			w2d_clearVacatedArmyTile	169
 warlords2-deluxe	2.2	7661:0261	FUN_7661_0261				153
 warlords2-deluxe	2.2	7661:02fa	FUN_7661_02fa				62
 warlords2-deluxe	2.2	7661:0338	FUN_7661_0338				238
@@ -6329,7 +6329,7 @@ warlords2-deluxe	2.2	8197:02e7	FUN_8197_02e7				181
 warlords2-deluxe	2.2	8197:039c	FUN_8197_039c				140
 warlords2-deluxe	2.2	8197:0428	FUN_8197_0428				86
 warlords2-deluxe	2.2	8197:047e	FUN_8197_047e				115
-warlords2-deluxe	2.2	8197:04f1	FUN_8197_04f1				71
+warlords2-deluxe	2.2	8197:04f1	FUN_8197_04f1			w2d_getRuinAt	71
 warlords2-deluxe	2.2	8197:0538	FUN_8197_0538				209
 warlords2-deluxe	2.2	8197:0609	FUN_8197_0609				26
 warlords2-deluxe	2.2	8197:0623	FUN_8197_0623				212
@@ -6665,7 +6665,7 @@ warlords2-deluxe	2.2	973f:0596	FUN_973f_0596				137
 warlords2-deluxe	2.2	973f:061f	FUN_973f_061f				1090
 warlords2-deluxe	2.2	973f:0a63	FUN_973f_0a63				290
 warlords2-deluxe	2.2	973f:0b85	FUN_973f_0b85				77
-warlords2-deluxe	2.2	973f:0bd2	FUN_973f_0bd2				107
+warlords2-deluxe	2.2	973f:0bd2	FUN_973f_0bd2			w2d_buildArmyRoutePreview	107
 warlords2-deluxe	2.2	973f:0c3d	FUN_973f_0c3d				67
 warlords2-deluxe	2.2	973f:0c80	FUN_973f_0c80				218
 warlords2-deluxe	2.2	973f:0d5a	FUN_973f_0d5a				28
@@ -8495,10 +8495,10 @@ warlords2-deluxe	2.2.3	6e87:0000	FUN_6e87_0000				288
 warlords2-deluxe	2.2.3	6e87:0337	FUN_6e87_0337				681
 warlords2-deluxe	2.2.3	6e87:05e0	FUN_6e87_05e0				153
 warlords2-deluxe	2.2.3	6e87:0679	FUN_6e87_0679				171
-warlords2-deluxe	2.2.3	6e87:0724	FUN_6e87_0724				274
-warlords2-deluxe	2.2.3	6e87:0836	FUN_6e87_0836				507
+warlords2-deluxe	2.2.3	6e87:0724	FUN_6e87_0724			w2d_relocateSelectedArmies	274
+warlords2-deluxe	2.2.3	6e87:0836	FUN_6e87_0836			w2d_finishArmyMoveTile	507
 warlords2-deluxe	2.2.3	6e87:0a31	FUN_6e87_0a31				1168
-warlords2-deluxe	2.2.3	6e87:0ec3	FUN_6e87_0ec3				394
+warlords2-deluxe	2.2.3	6e87:0ec3	FUN_6e87_0ec3			w2d_canUseLastArmyMove	394
 warlords2-deluxe	2.2.3	6e87:104f	map_distance_truncated	map_distance_truncated	behavioral label; 132-byte local comparison ignoring two far call targets	w2d_lordsDistance	132
 warlords2-deluxe	2.2.3	6e87:10d3	map_direction_between	map_direction_between	behavioral label; nine signed direction branches agree with Classic and Warlords III; 107 original bytes identical across all six builds	w2d_lordsDirection	99
 warlords2-deluxe	2.2.3	6e87:113e	map_step_direction	map_step_direction	behavioral label; direction-indexed 9-word x/y tables, far-pointer updates on success, 112-by-156 bounds; original instructions exercised under DOSBox	w2d_lordsCurmv0	83
@@ -8590,7 +8590,7 @@ warlords2-deluxe	2.2.3	76a9:0000	FUN_76a9_0000				42
 warlords2-deluxe	2.2.3	76a9:002a	FUN_76a9_002a				34
 warlords2-deluxe	2.2.3	76a9:004c	FUN_76a9_004c				59
 warlords2-deluxe	2.2.3	76a9:0087	FUN_76a9_0087				305
-warlords2-deluxe	2.2.3	76a9:01b8	FUN_76a9_01b8				169
+warlords2-deluxe	2.2.3	76a9:01b8	FUN_76a9_01b8			w2d_clearVacatedArmyTile	169
 warlords2-deluxe	2.2.3	76a9:0261	FUN_76a9_0261				153
 warlords2-deluxe	2.2.3	76a9:02fa	FUN_76a9_02fa				62
 warlords2-deluxe	2.2.3	76a9:0338	FUN_76a9_0338				238
@@ -8773,7 +8773,7 @@ warlords2-deluxe	2.2.3	81df:02e7	FUN_81df_02e7				181
 warlords2-deluxe	2.2.3	81df:039c	FUN_81df_039c				140
 warlords2-deluxe	2.2.3	81df:0428	FUN_81df_0428				86
 warlords2-deluxe	2.2.3	81df:047e	FUN_81df_047e				115
-warlords2-deluxe	2.2.3	81df:04f1	FUN_81df_04f1				71
+warlords2-deluxe	2.2.3	81df:04f1	FUN_81df_04f1			w2d_getRuinAt	71
 warlords2-deluxe	2.2.3	81df:0538	FUN_81df_0538				209
 warlords2-deluxe	2.2.3	81df:0609	FUN_81df_0609				26
 warlords2-deluxe	2.2.3	81df:0623	FUN_81df_0623				212
@@ -9109,7 +9109,7 @@ warlords2-deluxe	2.2.3	9787:0596	FUN_9787_0596				137
 warlords2-deluxe	2.2.3	9787:061f	FUN_9787_061f				1090
 warlords2-deluxe	2.2.3	9787:0a63	FUN_9787_0a63				290
 warlords2-deluxe	2.2.3	9787:0b85	FUN_9787_0b85				77
-warlords2-deluxe	2.2.3	9787:0bd2	FUN_9787_0bd2				107
+warlords2-deluxe	2.2.3	9787:0bd2	FUN_9787_0bd2			w2d_buildArmyRoutePreview	107
 warlords2-deluxe	2.2.3	9787:0c3d	FUN_9787_0c3d				67
 warlords2-deluxe	2.2.3	9787:0c80	FUN_9787_0c80				218
 warlords2-deluxe	2.2.3	9787:0d5a	FUN_9787_0d5a				28
@@ -10951,10 +10951,10 @@ warlords2-deluxe	2.2.4	6e89:0000	FUN_6e89_0000				288
 warlords2-deluxe	2.2.4	6e89:0337	FUN_6e89_0337				681
 warlords2-deluxe	2.2.4	6e89:05e0	FUN_6e89_05e0				153
 warlords2-deluxe	2.2.4	6e89:0679	FUN_6e89_0679				171
-warlords2-deluxe	2.2.4	6e89:0724	FUN_6e89_0724				274
-warlords2-deluxe	2.2.4	6e89:0836	FUN_6e89_0836				507
+warlords2-deluxe	2.2.4	6e89:0724	FUN_6e89_0724			w2d_relocateSelectedArmies	274
+warlords2-deluxe	2.2.4	6e89:0836	FUN_6e89_0836			w2d_finishArmyMoveTile	507
 warlords2-deluxe	2.2.4	6e89:0a31	FUN_6e89_0a31				1168
-warlords2-deluxe	2.2.4	6e89:0ec3	FUN_6e89_0ec3				394
+warlords2-deluxe	2.2.4	6e89:0ec3	FUN_6e89_0ec3			w2d_canUseLastArmyMove	394
 warlords2-deluxe	2.2.4	6e89:104f	map_distance_truncated	map_distance_truncated	behavioral label; 132-byte local comparison ignoring two far call targets	w2d_lordsDistance	132
 warlords2-deluxe	2.2.4	6e89:10d3	map_direction_between	map_direction_between	behavioral label; nine signed direction branches agree with Classic and Warlords III; 107 original bytes identical across all six builds	w2d_lordsDirection	99
 warlords2-deluxe	2.2.4	6e89:113e	map_step_direction	map_step_direction	behavioral label; direction-indexed 9-word x/y tables, far-pointer updates on success, 112-by-156 bounds; original instructions exercised under DOSBox	w2d_lordsCurmv0	83
@@ -11046,7 +11046,7 @@ warlords2-deluxe	2.2.4	76ab:0000	FUN_76ab_0000				42
 warlords2-deluxe	2.2.4	76ab:002a	FUN_76ab_002a				34
 warlords2-deluxe	2.2.4	76ab:004c	FUN_76ab_004c				59
 warlords2-deluxe	2.2.4	76ab:0087	FUN_76ab_0087				305
-warlords2-deluxe	2.2.4	76ab:01b8	FUN_76ab_01b8				169
+warlords2-deluxe	2.2.4	76ab:01b8	FUN_76ab_01b8			w2d_clearVacatedArmyTile	169
 warlords2-deluxe	2.2.4	76ab:0261	FUN_76ab_0261				153
 warlords2-deluxe	2.2.4	76ab:02fa	FUN_76ab_02fa				62
 warlords2-deluxe	2.2.4	76ab:0338	FUN_76ab_0338				238
@@ -11230,7 +11230,7 @@ warlords2-deluxe	2.2.4	81e1:02e7	FUN_81e1_02e7				181
 warlords2-deluxe	2.2.4	81e1:039c	FUN_81e1_039c				140
 warlords2-deluxe	2.2.4	81e1:0428	FUN_81e1_0428				86
 warlords2-deluxe	2.2.4	81e1:047e	FUN_81e1_047e				115
-warlords2-deluxe	2.2.4	81e1:04f1	FUN_81e1_04f1				71
+warlords2-deluxe	2.2.4	81e1:04f1	FUN_81e1_04f1			w2d_getRuinAt	71
 warlords2-deluxe	2.2.4	81e1:0538	FUN_81e1_0538				209
 warlords2-deluxe	2.2.4	81e1:0609	FUN_81e1_0609				26
 warlords2-deluxe	2.2.4	81e1:0623	FUN_81e1_0623				212
@@ -11581,7 +11581,7 @@ warlords2-deluxe	2.2.4	9789:0596	FUN_9789_0596				137
 warlords2-deluxe	2.2.4	9789:061f	FUN_9789_061f				1090
 warlords2-deluxe	2.2.4	9789:0a63	FUN_9789_0a63				290
 warlords2-deluxe	2.2.4	9789:0b85	FUN_9789_0b85				77
-warlords2-deluxe	2.2.4	9789:0bd2	FUN_9789_0bd2				107
+warlords2-deluxe	2.2.4	9789:0bd2	FUN_9789_0bd2			w2d_buildArmyRoutePreview	107
 warlords2-deluxe	2.2.4	9789:0c3d	FUN_9789_0c3d				67
 warlords2-deluxe	2.2.4	9789:0c80	FUN_9789_0c80				218
 warlords2-deluxe	2.2.4	9789:0d5a	FUN_9789_0d5a				28
@@ -13434,10 +13434,10 @@ warlords2-deluxe	2.2.4-fast-pc	6e89:0000	FUN_6e89_0000				288
 warlords2-deluxe	2.2.4-fast-pc	6e89:0337	FUN_6e89_0337				681
 warlords2-deluxe	2.2.4-fast-pc	6e89:05e0	FUN_6e89_05e0				153
 warlords2-deluxe	2.2.4-fast-pc	6e89:0679	FUN_6e89_0679				171
-warlords2-deluxe	2.2.4-fast-pc	6e89:0724	FUN_6e89_0724				274
-warlords2-deluxe	2.2.4-fast-pc	6e89:0836	FUN_6e89_0836				507
+warlords2-deluxe	2.2.4-fast-pc	6e89:0724	FUN_6e89_0724			w2d_relocateSelectedArmies	274
+warlords2-deluxe	2.2.4-fast-pc	6e89:0836	FUN_6e89_0836			w2d_finishArmyMoveTile	507
 warlords2-deluxe	2.2.4-fast-pc	6e89:0a31	FUN_6e89_0a31				1168
-warlords2-deluxe	2.2.4-fast-pc	6e89:0ec3	FUN_6e89_0ec3				394
+warlords2-deluxe	2.2.4-fast-pc	6e89:0ec3	FUN_6e89_0ec3			w2d_canUseLastArmyMove	394
 warlords2-deluxe	2.2.4-fast-pc	6e89:104f	map_distance_truncated	map_distance_truncated	behavioral label; 132-byte local comparison ignoring two far call targets	w2d_lordsDistance	132
 warlords2-deluxe	2.2.4-fast-pc	6e89:10d3	map_direction_between	map_direction_between	behavioral label; nine signed direction branches agree with Classic and Warlords III; 107 original bytes identical across all six builds	w2d_lordsDirection	99
 warlords2-deluxe	2.2.4-fast-pc	6e89:113e	map_step_direction	map_step_direction	behavioral label; direction-indexed 9-word x/y tables, far-pointer updates on success, 112-by-156 bounds; original instructions exercised under DOSBox	w2d_lordsCurmv0	83
@@ -13528,7 +13528,7 @@ warlords2-deluxe	2.2.4-fast-pc	76ab:0000	FUN_76ab_0000				42
 warlords2-deluxe	2.2.4-fast-pc	76ab:002a	FUN_76ab_002a				34
 warlords2-deluxe	2.2.4-fast-pc	76ab:004c	FUN_76ab_004c				59
 warlords2-deluxe	2.2.4-fast-pc	76ab:0087	FUN_76ab_0087				305
-warlords2-deluxe	2.2.4-fast-pc	76ab:01b8	FUN_76ab_01b8				169
+warlords2-deluxe	2.2.4-fast-pc	76ab:01b8	FUN_76ab_01b8			w2d_clearVacatedArmyTile	169
 warlords2-deluxe	2.2.4-fast-pc	76ab:0261	FUN_76ab_0261				153
 warlords2-deluxe	2.2.4-fast-pc	76ab:02fa	FUN_76ab_02fa				62
 warlords2-deluxe	2.2.4-fast-pc	76ab:0338	FUN_76ab_0338				238
@@ -13711,7 +13711,7 @@ warlords2-deluxe	2.2.4-fast-pc	81e1:02e7	FUN_81e1_02e7				181
 warlords2-deluxe	2.2.4-fast-pc	81e1:039c	FUN_81e1_039c				140
 warlords2-deluxe	2.2.4-fast-pc	81e1:0428	FUN_81e1_0428				86
 warlords2-deluxe	2.2.4-fast-pc	81e1:047e	FUN_81e1_047e				115
-warlords2-deluxe	2.2.4-fast-pc	81e1:04f1	FUN_81e1_04f1				71
+warlords2-deluxe	2.2.4-fast-pc	81e1:04f1	FUN_81e1_04f1			w2d_getRuinAt	71
 warlords2-deluxe	2.2.4-fast-pc	81e1:0538	FUN_81e1_0538				209
 warlords2-deluxe	2.2.4-fast-pc	81e1:0609	FUN_81e1_0609				26
 warlords2-deluxe	2.2.4-fast-pc	81e1:0623	FUN_81e1_0623				212
@@ -14047,7 +14047,7 @@ warlords2-deluxe	2.2.4-fast-pc	9789:0596	FUN_9789_0596				137
 warlords2-deluxe	2.2.4-fast-pc	9789:061f	FUN_9789_061f				1090
 warlords2-deluxe	2.2.4-fast-pc	9789:0a63	FUN_9789_0a63				290
 warlords2-deluxe	2.2.4-fast-pc	9789:0b85	FUN_9789_0b85				77
-warlords2-deluxe	2.2.4-fast-pc	9789:0bd2	FUN_9789_0bd2				107
+warlords2-deluxe	2.2.4-fast-pc	9789:0bd2	FUN_9789_0bd2			w2d_buildArmyRoutePreview	107
 warlords2-deluxe	2.2.4-fast-pc	9789:0c3d	FUN_9789_0c3d				67
 warlords2-deluxe	2.2.4-fast-pc	9789:0c80	FUN_9789_0c80				218
 warlords2-deluxe	2.2.4-fast-pc	9789:0d5a	FUN_9789_0d5a				28
@@ -15883,10 +15883,10 @@ warlords2-deluxe	2.2.5-demo	6e73:0000	FUN_6e73_0000				288
 warlords2-deluxe	2.2.5-demo	6e73:0337	FUN_6e73_0337				681
 warlords2-deluxe	2.2.5-demo	6e73:05e0	FUN_6e73_05e0				153
 warlords2-deluxe	2.2.5-demo	6e73:0679	FUN_6e73_0679				171
-warlords2-deluxe	2.2.5-demo	6e73:0724	FUN_6e73_0724				274
-warlords2-deluxe	2.2.5-demo	6e73:0836	FUN_6e73_0836				507
+warlords2-deluxe	2.2.5-demo	6e73:0724	FUN_6e73_0724			w2d_relocateSelectedArmies	274
+warlords2-deluxe	2.2.5-demo	6e73:0836	FUN_6e73_0836			w2d_finishArmyMoveTile	507
 warlords2-deluxe	2.2.5-demo	6e73:0a31	FUN_6e73_0a31				1168
-warlords2-deluxe	2.2.5-demo	6e73:0ec3	FUN_6e73_0ec3				394
+warlords2-deluxe	2.2.5-demo	6e73:0ec3	FUN_6e73_0ec3			w2d_canUseLastArmyMove	394
 warlords2-deluxe	2.2.5-demo	6e73:104f	map_distance_truncated	map_distance_truncated	behavioral label; 132-byte local comparison ignoring two far call targets	w2d_lordsDistance	132
 warlords2-deluxe	2.2.5-demo	6e73:10d3	map_direction_between	map_direction_between	behavioral label; nine signed direction branches agree with Classic and Warlords III; 107 original bytes identical across all six builds	w2d_lordsDirection	99
 warlords2-deluxe	2.2.5-demo	6e73:113e	map_step_direction	map_step_direction	behavioral label; direction-indexed 9-word x/y tables, far-pointer updates on success, 112-by-156 bounds; original instructions exercised under DOSBox	w2d_lordsCurmv0	83
@@ -15972,7 +15972,7 @@ warlords2-deluxe	2.2.5-demo	7695:0000	FUN_7695_0000				42
 warlords2-deluxe	2.2.5-demo	7695:002a	FUN_7695_002a				34
 warlords2-deluxe	2.2.5-demo	7695:004c	FUN_7695_004c				59
 warlords2-deluxe	2.2.5-demo	7695:0087	FUN_7695_0087				305
-warlords2-deluxe	2.2.5-demo	7695:01b8	FUN_7695_01b8				169
+warlords2-deluxe	2.2.5-demo	7695:01b8	FUN_7695_01b8			w2d_clearVacatedArmyTile	169
 warlords2-deluxe	2.2.5-demo	7695:0261	FUN_7695_0261				153
 warlords2-deluxe	2.2.5-demo	7695:02fa	FUN_7695_02fa				62
 warlords2-deluxe	2.2.5-demo	7695:0338	FUN_7695_0338				238
@@ -16147,7 +16147,7 @@ warlords2-deluxe	2.2.5-demo	80dc:02e7	FUN_80dc_02e7				179
 warlords2-deluxe	2.2.5-demo	80dc:039a	FUN_80dc_039a				138
 warlords2-deluxe	2.2.5-demo	80dc:0424	FUN_80dc_0424				86
 warlords2-deluxe	2.2.5-demo	80dc:047a	FUN_80dc_047a				115
-warlords2-deluxe	2.2.5-demo	80dc:04ed	FUN_80dc_04ed				71
+warlords2-deluxe	2.2.5-demo	80dc:04ed	FUN_80dc_04ed			w2d_getRuinAt	71
 warlords2-deluxe	2.2.5-demo	80dc:0534	FUN_80dc_0534				209
 warlords2-deluxe	2.2.5-demo	80dc:0605	FUN_80dc_0605				26
 warlords2-deluxe	2.2.5-demo	80dc:061f	FUN_80dc_061f				212
@@ -16484,7 +16484,7 @@ warlords2-deluxe	2.2.5-demo	9661:0596	FUN_9661_0596				137
 warlords2-deluxe	2.2.5-demo	9661:061f	FUN_9661_061f				1090
 warlords2-deluxe	2.2.5-demo	9661:0a63	FUN_9661_0a63				290
 warlords2-deluxe	2.2.5-demo	9661:0b85	FUN_9661_0b85				77
-warlords2-deluxe	2.2.5-demo	9661:0bd2	FUN_9661_0bd2				107
+warlords2-deluxe	2.2.5-demo	9661:0bd2	FUN_9661_0bd2			w2d_buildArmyRoutePreview	107
 warlords2-deluxe	2.2.5-demo	9661:0c3d	FUN_9661_0c3d				67
 warlords2-deluxe	2.2.5-demo	9661:0c80	FUN_9661_0c80				218
 warlords2-deluxe	2.2.5-demo	9661:0d5a	FUN_9661_0d5a				28
@@ -18312,10 +18312,10 @@ warlords2-deluxe	2.2.6	6eb2:0000	FUN_6eb2_0000				288
 warlords2-deluxe	2.2.6	6eb2:0337	FUN_6eb2_0337				681
 warlords2-deluxe	2.2.6	6eb2:05e0	FUN_6eb2_05e0				153
 warlords2-deluxe	2.2.6	6eb2:0679	FUN_6eb2_0679				171
-warlords2-deluxe	2.2.6	6eb2:0724	FUN_6eb2_0724				274
-warlords2-deluxe	2.2.6	6eb2:0836	FUN_6eb2_0836				507
+warlords2-deluxe	2.2.6	6eb2:0724	FUN_6eb2_0724			w2d_relocateSelectedArmies	274
+warlords2-deluxe	2.2.6	6eb2:0836	FUN_6eb2_0836			w2d_finishArmyMoveTile	507
 warlords2-deluxe	2.2.6	6eb2:0a31	FUN_6eb2_0a31				1168
-warlords2-deluxe	2.2.6	6eb2:0ec3	FUN_6eb2_0ec3				394
+warlords2-deluxe	2.2.6	6eb2:0ec3	FUN_6eb2_0ec3			w2d_canUseLastArmyMove	394
 warlords2-deluxe	2.2.6	6eb2:104f	map_distance_truncated	map_distance_truncated	behavioral label; 132-byte local comparison ignoring two far call targets	w2d_lordsDistance	132
 warlords2-deluxe	2.2.6	6eb2:10d3	map_direction_between	map_direction_between	behavioral label; nine signed direction branches agree with Classic and Warlords III; 107 original bytes identical across all six builds	w2d_lordsDirection	99
 warlords2-deluxe	2.2.6	6eb2:113e	map_step_direction	map_step_direction	behavioral label; direction-indexed 9-word x/y tables, far-pointer updates on success, 112-by-156 bounds; original instructions exercised under DOSBox	w2d_lordsCurmv0	83
@@ -18401,7 +18401,7 @@ warlords2-deluxe	2.2.6	76d4:0000	FUN_76d4_0000				42
 warlords2-deluxe	2.2.6	76d4:002a	FUN_76d4_002a				34
 warlords2-deluxe	2.2.6	76d4:004c	FUN_76d4_004c				59
 warlords2-deluxe	2.2.6	76d4:0087	FUN_76d4_0087				305
-warlords2-deluxe	2.2.6	76d4:01b8	FUN_76d4_01b8				169
+warlords2-deluxe	2.2.6	76d4:01b8	FUN_76d4_01b8			w2d_clearVacatedArmyTile	169
 warlords2-deluxe	2.2.6	76d4:0261	FUN_76d4_0261				153
 warlords2-deluxe	2.2.6	76d4:02fa	FUN_76d4_02fa				62
 warlords2-deluxe	2.2.6	76d4:0338	FUN_76d4_0338				238
@@ -18585,7 +18585,7 @@ warlords2-deluxe	2.2.6	820d:02e7	FUN_820d_02e7				179
 warlords2-deluxe	2.2.6	820d:039a	FUN_820d_039a				138
 warlords2-deluxe	2.2.6	820d:0424	FUN_820d_0424				86
 warlords2-deluxe	2.2.6	820d:047a	FUN_820d_047a				115
-warlords2-deluxe	2.2.6	820d:04ed	FUN_820d_04ed				71
+warlords2-deluxe	2.2.6	820d:04ed	FUN_820d_04ed			w2d_getRuinAt	71
 warlords2-deluxe	2.2.6	820d:0534	FUN_820d_0534				209
 warlords2-deluxe	2.2.6	820d:0605	FUN_820d_0605				26
 warlords2-deluxe	2.2.6	820d:061f	FUN_820d_061f				212
@@ -18921,7 +18921,7 @@ warlords2-deluxe	2.2.6	97b4:0596	FUN_97b4_0596				137
 warlords2-deluxe	2.2.6	97b4:061f	FUN_97b4_061f				1090
 warlords2-deluxe	2.2.6	97b4:0a63	FUN_97b4_0a63				290
 warlords2-deluxe	2.2.6	97b4:0b85	FUN_97b4_0b85				77
-warlords2-deluxe	2.2.6	97b4:0bd2	FUN_97b4_0bd2				107
+warlords2-deluxe	2.2.6	97b4:0bd2	FUN_97b4_0bd2			w2d_buildArmyRoutePreview	107
 warlords2-deluxe	2.2.6	97b4:0c3d	FUN_97b4_0c3d				67
 warlords2-deluxe	2.2.6	97b4:0c80	FUN_97b4_0c80				218
 warlords2-deluxe	2.2.6	97b4:0d5a	FUN_97b4_0d5a				28

@@ -98,6 +98,7 @@ warlords2-classic	1.11	w2c_testMovement	1592:0004	1592:01c4	w2c_setStorePath	159
 warlords2-classic	1.11	w2c_testMovement	1592:0004	1592:01d7	w2c_setStorePath	1592:1725	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_testMovement	1592:0004	1592:01e5	w2c_resetLegal	1592:0bd0	UNCONDITIONAL_CALL
 warlords2-deluxe	2.2	w2d_andTrackIt	988c:1e32		w2d_lordsCurmv0	6e3f:113e	Ghidra target pair
+warlords2-deluxe	2.2	w2d_canUseLastArmyMove	6e3f:0ec3		w2d_getRuinAt	8197:04f1	Ghidra target pair
 warlords2-deluxe	2.2	w2d_checkStore	988c:1f6f		w2d_checkThisStore	988c:1fc0	Ghidra target pair
 warlords2-deluxe	2.2	w2d_checkThisStore	988c:1fc0		w2d_onStorePath	988c:20c8	Ghidra target pair
 warlords2-deluxe	2.2	w2d_clearStorePaths	988c:0469		w2d_clearStore	988c:1eb4	Ghidra target pair
@@ -105,12 +106,14 @@ warlords2-deluxe	2.2	w2d_doScan	988c:048c		w2d_trySweep1	988c:0883	Ghidra target
 warlords2-deluxe	2.2	w2d_doScan	988c:048c		w2d_trySweep2	988c:0b30	Ghidra target pair
 warlords2-deluxe	2.2	w2d_doScan	988c:048c		w2d_trySweep3	988c:0de1	Ghidra target pair
 warlords2-deluxe	2.2	w2d_doScan	988c:048c		w2d_trySweep4	988c:1090	Ghidra target pair
+warlords2-deluxe	2.2	w2d_finishArmyMoveTile	6e3f:0836		w2d_terrainInfo	988c:259c	Ghidra target pair
 warlords2-deluxe	2.2	w2d_generateCosting	988c:23b3		w2d_lordsCurmv0	6e3f:113e	Ghidra target pair
 warlords2-deluxe	2.2	w2d_generateCosting	988c:23b3		w2d_terrainCost	988c:24a6	Ghidra target pair
 warlords2-deluxe	2.2	w2d_generatePath	988c:1b8e		w2d_lordsDirection	6e3f:10d3	Ghidra target pair
 warlords2-deluxe	2.2	w2d_inPortCity	988c:1ab2		w2d_lordsCurmv0	6e3f:113e	Ghidra target pair
 warlords2-deluxe	2.2	w2d_lockMapSystem	988c:2639		w2d_setMoveMemory	988c:0449	Ghidra target pair
 warlords2-deluxe	2.2	w2d_onStorePath	988c:20c8		w2d_lordsCurmv0	6e3f:113e	Ghidra target pair
+warlords2-deluxe	2.2	w2d_relocateSelectedArmies	6e3f:0724		w2d_clearVacatedArmyTile	7661:01b8	Ghidra target pair
 warlords2-deluxe	2.2	w2d_resetLegal	988c:15a8		w2d_resetCity	988c:16fc	Ghidra target pair
 warlords2-deluxe	2.2	w2d_scanThisArmyLoc	988c:25e8		w2d_testMovement	988c:0139	Ghidra target pair
 warlords2-deluxe	2.2	w2d_setLegal	988c:133f		w2d_resetLegal	988c:15a8	Ghidra target pair
@@ -139,6 +142,7 @@ warlords2-deluxe	2.2	w2d_xFadeToColor	2523:043d		w2d_xFadePortionToColor	2523:05
 warlords2-deluxe	2.2	w2d_xFileCRC32	1eea:0f89		w2d_xHandleCRC32	1eea:0fd2	Ghidra target pair
 warlords2-deluxe	2.2	w2d_xHandleCRC32	1eea:0fd2	1eea:0ff8	w2d_xorChecksumWords	1eea:0f39	Original DOS relative CALL
 warlords2-deluxe	2.2.3	w2d_andTrackIt	98d4:1e32		w2d_lordsCurmv0	6e87:113e	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_canUseLastArmyMove	6e87:0ec3		w2d_getRuinAt	81df:04f1	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_checkStore	98d4:1f6f		w2d_checkThisStore	98d4:1fc0	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_checkThisStore	98d4:1fc0		w2d_onStorePath	98d4:20c8	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_clearStorePaths	98d4:0469		w2d_clearStore	98d4:1eb4	Ghidra target pair
@@ -146,12 +150,14 @@ warlords2-deluxe	2.2.3	w2d_doScan	98d4:048c		w2d_trySweep1	98d4:0883	Ghidra targ
 warlords2-deluxe	2.2.3	w2d_doScan	98d4:048c		w2d_trySweep2	98d4:0b30	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_doScan	98d4:048c		w2d_trySweep3	98d4:0de1	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_doScan	98d4:048c		w2d_trySweep4	98d4:1090	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_finishArmyMoveTile	6e87:0836		w2d_terrainInfo	98d4:259c	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_generateCosting	98d4:23b3		w2d_lordsCurmv0	6e87:113e	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_generateCosting	98d4:23b3		w2d_terrainCost	98d4:24a6	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_generatePath	98d4:1b8e		w2d_lordsDirection	6e87:10d3	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_inPortCity	98d4:1ab2		w2d_lordsCurmv0	6e87:113e	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_lockMapSystem	98d4:2639		w2d_setMoveMemory	98d4:0449	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_onStorePath	98d4:20c8		w2d_lordsCurmv0	6e87:113e	Ghidra target pair
+warlords2-deluxe	2.2.3	w2d_relocateSelectedArmies	6e87:0724		w2d_clearVacatedArmyTile	76a9:01b8	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_resetLegal	98d4:15a8		w2d_resetCity	98d4:16fc	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_scanThisArmyLoc	98d4:25e8		w2d_testMovement	98d4:0139	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_setLegal	98d4:133f		w2d_resetLegal	98d4:15a8	Ghidra target pair
@@ -180,6 +186,7 @@ warlords2-deluxe	2.2.3	w2d_xFadeToColor	253f:043c		w2d_xFadePortionToColor	253f:
 warlords2-deluxe	2.2.3	w2d_xFileCRC32	1f05:0f84		w2d_xHandleCRC32	1f05:0fcd	Ghidra target pair
 warlords2-deluxe	2.2.3	w2d_xHandleCRC32	1f05:0fcd	1f05:0ff3	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
 warlords2-deluxe	2.2.4	w2d_andTrackIt	98d6:1e32		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_canUseLastArmyMove	6e89:0ec3		w2d_getRuinAt	81e1:04f1	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_checkStore	98d6:1f6f		w2d_checkThisStore	98d6:1fc0	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_checkThisStore	98d6:1fc0		w2d_onStorePath	98d6:20c8	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_clearStorePaths	98d6:0469		w2d_clearStore	98d6:1eb4	Ghidra target pair
@@ -187,12 +194,14 @@ warlords2-deluxe	2.2.4	w2d_doScan	98d6:048c		w2d_trySweep1	98d6:0883	Ghidra targ
 warlords2-deluxe	2.2.4	w2d_doScan	98d6:048c		w2d_trySweep2	98d6:0b30	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_doScan	98d6:048c		w2d_trySweep3	98d6:0de1	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_doScan	98d6:048c		w2d_trySweep4	98d6:1090	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_finishArmyMoveTile	6e89:0836		w2d_terrainInfo	98d6:259c	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_generateCosting	98d6:23b3		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_generateCosting	98d6:23b3		w2d_terrainCost	98d6:24a6	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_generatePath	98d6:1b8e		w2d_lordsDirection	6e89:10d3	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_inPortCity	98d6:1ab2		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_lockMapSystem	98d6:2639		w2d_setMoveMemory	98d6:0449	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_onStorePath	98d6:20c8		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
+warlords2-deluxe	2.2.4	w2d_relocateSelectedArmies	6e89:0724		w2d_clearVacatedArmyTile	76ab:01b8	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_resetLegal	98d6:15a8		w2d_resetCity	98d6:16fc	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_scanThisArmyLoc	98d6:25e8		w2d_testMovement	98d6:0139	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_setLegal	98d6:133f		w2d_resetLegal	98d6:15a8	Ghidra target pair
@@ -221,6 +230,7 @@ warlords2-deluxe	2.2.4	w2d_xFadeToColor	253f:043c		w2d_xFadePortionToColor	253f:
 warlords2-deluxe	2.2.4	w2d_xFileCRC32	1f05:0f84		w2d_xHandleCRC32	1f05:0fcd	Ghidra target pair
 warlords2-deluxe	2.2.4	w2d_xHandleCRC32	1f05:0fcd	1f05:0ff3	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_andTrackIt	98d6:1e32		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_canUseLastArmyMove	6e89:0ec3		w2d_getRuinAt	81e1:04f1	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_checkStore	98d6:1f6f		w2d_checkThisStore	98d6:1fc0	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_checkThisStore	98d6:1fc0		w2d_onStorePath	98d6:20c8	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_clearStorePaths	98d6:0469		w2d_clearStore	98d6:1eb4	Ghidra target pair
@@ -228,12 +238,14 @@ warlords2-deluxe	2.2.4-fast-pc	w2d_doScan	98d6:048c		w2d_trySweep1	98d6:0883	Ghi
 warlords2-deluxe	2.2.4-fast-pc	w2d_doScan	98d6:048c		w2d_trySweep2	98d6:0b30	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_doScan	98d6:048c		w2d_trySweep3	98d6:0de1	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_doScan	98d6:048c		w2d_trySweep4	98d6:1090	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_finishArmyMoveTile	6e89:0836		w2d_terrainInfo	98d6:259c	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_generateCosting	98d6:23b3		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_generateCosting	98d6:23b3		w2d_terrainCost	98d6:24a6	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_generatePath	98d6:1b8e		w2d_lordsDirection	6e89:10d3	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_inPortCity	98d6:1ab2		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_lockMapSystem	98d6:2639		w2d_setMoveMemory	98d6:0449	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_onStorePath	98d6:20c8		w2d_lordsCurmv0	6e89:113e	Ghidra target pair
+warlords2-deluxe	2.2.4-fast-pc	w2d_relocateSelectedArmies	6e89:0724		w2d_clearVacatedArmyTile	76ab:01b8	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_resetLegal	98d6:15a8		w2d_resetCity	98d6:16fc	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_scanThisArmyLoc	98d6:25e8		w2d_testMovement	98d6:0139	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_setLegal	98d6:133f		w2d_resetLegal	98d6:15a8	Ghidra target pair
@@ -262,6 +274,7 @@ warlords2-deluxe	2.2.4-fast-pc	w2d_xFadeToColor	253f:043c		w2d_xFadePortionToCol
 warlords2-deluxe	2.2.4-fast-pc	w2d_xFileCRC32	1f05:0f84		w2d_xHandleCRC32	1f05:0fcd	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	w2d_xHandleCRC32	1f05:0fcd	1f05:0ff3	w2d_xorChecksumWords	1f05:0f34	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	w2d_andTrackIt	97ae:1e32		w2d_lordsCurmv0	6e73:113e	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_canUseLastArmyMove	6e73:0ec3		w2d_getRuinAt	80dc:04ed	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_checkStore	97ae:1f6f		w2d_checkThisStore	97ae:1fc0	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_checkThisStore	97ae:1fc0		w2d_onStorePath	97ae:20c8	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_clearStorePaths	97ae:0469		w2d_clearStore	97ae:1eb4	Ghidra target pair
@@ -269,12 +282,14 @@ warlords2-deluxe	2.2.5-demo	w2d_doScan	97ae:048c		w2d_trySweep1	97ae:0883	Ghidra
 warlords2-deluxe	2.2.5-demo	w2d_doScan	97ae:048c		w2d_trySweep2	97ae:0b30	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_doScan	97ae:048c		w2d_trySweep3	97ae:0de1	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_doScan	97ae:048c		w2d_trySweep4	97ae:1090	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_finishArmyMoveTile	6e73:0836		w2d_terrainInfo	97ae:259c	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_generateCosting	97ae:23b3		w2d_lordsCurmv0	6e73:113e	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_generateCosting	97ae:23b3		w2d_terrainCost	97ae:24a6	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_generatePath	97ae:1b8e		w2d_lordsDirection	6e73:10d3	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_inPortCity	97ae:1ab2		w2d_lordsCurmv0	6e73:113e	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_lockMapSystem	97ae:2639		w2d_setMoveMemory	97ae:0449	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_onStorePath	97ae:20c8		w2d_lordsCurmv0	6e73:113e	Ghidra target pair
+warlords2-deluxe	2.2.5-demo	w2d_relocateSelectedArmies	6e73:0724		w2d_clearVacatedArmyTile	7695:01b8	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_resetLegal	97ae:15a8		w2d_resetCity	97ae:16fc	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_scanThisArmyLoc	97ae:25e8		w2d_testMovement	97ae:0139	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_setLegal	97ae:133f		w2d_resetLegal	97ae:15a8	Ghidra target pair
@@ -303,6 +318,7 @@ warlords2-deluxe	2.2.5-demo	w2d_xFadeToColor	23dc:0439		w2d_xFadePortionToColor	
 warlords2-deluxe	2.2.5-demo	w2d_xFileCRC32	1da2:0f81		w2d_xHandleCRC32	1da2:0fca	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	w2d_xHandleCRC32	1da2:0fca	1da2:0ff0	w2d_xorChecksumWords	1da2:0f31	Original DOS relative CALL
 warlords2-deluxe	2.2.6	w2d_andTrackIt	9901:1e32		w2d_lordsCurmv0	6eb2:113e	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_canUseLastArmyMove	6eb2:0ec3		w2d_getRuinAt	820d:04ed	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_checkStore	9901:1f6f		w2d_checkThisStore	9901:1fc0	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_checkThisStore	9901:1fc0		w2d_onStorePath	9901:20c8	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_clearStorePaths	9901:0469		w2d_clearStore	9901:1eb4	Ghidra target pair
@@ -310,12 +326,14 @@ warlords2-deluxe	2.2.6	w2d_doScan	9901:048c		w2d_trySweep1	9901:0883	Ghidra targ
 warlords2-deluxe	2.2.6	w2d_doScan	9901:048c		w2d_trySweep2	9901:0b30	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_doScan	9901:048c		w2d_trySweep3	9901:0de1	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_doScan	9901:048c		w2d_trySweep4	9901:1090	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_finishArmyMoveTile	6eb2:0836		w2d_terrainInfo	9901:259c	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_generateCosting	9901:23b3		w2d_lordsCurmv0	6eb2:113e	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_generateCosting	9901:23b3		w2d_terrainCost	9901:24a6	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_generatePath	9901:1b8e		w2d_lordsDirection	6eb2:10d3	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_inPortCity	9901:1ab2		w2d_lordsCurmv0	6eb2:113e	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_lockMapSystem	9901:2639		w2d_setMoveMemory	9901:0449	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_onStorePath	9901:20c8		w2d_lordsCurmv0	6eb2:113e	Ghidra target pair
+warlords2-deluxe	2.2.6	w2d_relocateSelectedArmies	6eb2:0724		w2d_clearVacatedArmyTile	76d4:01b8	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_resetLegal	9901:15a8		w2d_resetCity	9901:16fc	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_scanThisArmyLoc	9901:25e8		w2d_testMovement	9901:0139	Ghidra target pair
 warlords2-deluxe	2.2.6	w2d_setLegal	9901:133f		w2d_resetLegal	9901:15a8	Ghidra target pair

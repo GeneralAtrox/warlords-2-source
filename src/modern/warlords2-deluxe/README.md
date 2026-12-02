@@ -1,6 +1,6 @@
 # Warlords II Deluxe DOS
 
-The C99 library reconstructs 41 routines across Deluxe 2.2, 2.2.3, 2.2.4, the 2.2.4 fast-PC build, the 2.2.5 limited-play demo and 2.2.6. The [name map](name-map.tsv) records 246 edition-specific entries with the original file offset, length, SHA-256, segmented address, naming evidence and verification method. Segmented addresses use Ghidra load segment 1000h.
+The C99 library reconstructs 47 routines across Deluxe 2.2, 2.2.3, 2.2.4, the 2.2.4 fast-PC build, the 2.2.5 limited-play demo and 2.2.6. The [name map](name-map.tsv) records 282 edition-specific entries with the original file offset, length, SHA-256, segmented address, naming evidence and verification method. Segmented addresses use Ghidra load segment 1000h.
 
 ## Movement and gameplay
 
@@ -21,6 +21,12 @@ The library implements all 29 indexed entries of the movement overlay. All six o
 | `setMoveMemory`, `lockMapSystem`, `unlockMapSystem` | Allocation and cache initialisation on first use, existing-frame return, and the empty unlock routine. The host provides the movement frame in place of the original EMS allocation. |
 
 The pathfinder uses the reconstructed terrain legality, wavefront, route trace and city cleanup by default. Integrated tests start with raw two-byte map tiles, flags, class costs and city records, call `setTerrain` and `testMovement`, then compare the original and native frames, paths, flags and return values. The host supplies the current player state, terrain-cost refresh and EMS-backed movement frame. The tests model the refresh service on both sides and run the original player-control predicate. Separate dispatcher tests can override internal calls to force both passes and observe call order. [Terrain and legality implementation](legality.c) · [Search implementation](search.c) A full game executable remains outstanding. Tile and path buffers follow the original addressable input domains. The native step rejects keys above 8. Normal camera paths have a 255 terminator.
+
+## Selected armies on the main map
+
+Six further routines connect route directions to the map, the 22-byte army records, and remaining movement at sea. Preview generation preserves the direction order, the last coordinate and the next preview index. Moving a group updates each selected army, clears the two occupancy bits at the old tile when empty, and advances the route. The arrival handler sets the destination owner and occupancy. Entering or leaving water can change army flag `0x1000` and consume the remaining movement points. The last-point query checks the selected square for eligible ruins and neighbouring squares for roads, cities and enemy armies.
+
+The tests compare the complete records, map flags, route, selected army pointers and display callback order. Display and AI notification services are supplied by the host. The original cross-version source parallel for `getRuinAt` checks the same forward list and first matching position. The other five names describe verified Deluxe behavior. The DOS tile-cleanup loop scans all records backwards to retain the lowest matching index. The C version searches forwards and returns at the first match; both preserve the occupied tile and return exactly the same army pointer. [Army implementation](army.c) · [Original-instruction verifier](verify_armies.py) · [Warlords III ruin lookup](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/ds.cpp#L400) · [Warlords III movement reference](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/move.cpp)
 
 ## Installed scenario comparison
 
@@ -47,7 +53,8 @@ python "$module/verify_gameplay.py" $probe --research $research
 python "$module/verify_search.py" $probe --research $research
 python "$module/verify_legality.py" $probe --research $research
 python "$module/verify_setup.py" $probe --research $research
+python "$module/verify_armies.py" $probe --research $research
 python "$module/verify_scenarios.py" $probe --research $research --install 'C:/Games/GOG Galaxy/Games/Warlords 2'
 ```
 
-Each verifier checks the original/flattened image identities and each mapped routine's bytes. Unicorn executes the original movement and SAGE instructions including the Borland math helpers. File, display and EMS services receive controlled inputs with observed parameters. The 1,365 baseline, 3,655 gameplay, 264 search, 128 terrain/legality and 70 setup comparisons give 5,482 synthetic cases per edition and 32,892 across the six editions. [Baseline verifier](verify_originals.py) Â· [Gameplay verifier](verify_gameplay.py) Â· [Asset-free gameplay checks](test_movement.c)
+Each verifier checks the original/flattened image identities and each mapped routine's bytes. Unicorn executes the original movement and SAGE instructions including the Borland math helpers. File, display and EMS services receive controlled inputs with observed parameters. The 1,365 baseline, 3,655 gameplay, 264 search, 128 terrain/legality 70 setup and 295 army comparisons give 5,777 synthetic cases per edition and 34,662 across the six editions. [Baseline verifier](verify_originals.py) Â· [Gameplay verifier](verify_gameplay.py) Â· [Asset-free gameplay checks](test_movement.c)

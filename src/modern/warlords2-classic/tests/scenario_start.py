@@ -15,6 +15,8 @@ def run(native, dos, dosbox, install, save=None):
         shutil.copyfile(dos, work / "W2START.EXE")
         army_file = install / "TERRAIN0/ARMYTYPE.DAT"
         shutil.copyfile(army_file, work / "UNITS.DAT")
+        (work / "CARDS").mkdir()
+        shutil.copyfile(install / "CARDS/K000.CRD", work / "CARDS/K000.CRD")
         expected = {}
         batch = ["@echo off"]
         for name in names:

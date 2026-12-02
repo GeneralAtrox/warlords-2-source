@@ -180,7 +180,7 @@ class NewWorldDOS(SitesDOS):
         return super().service(cpu, addr, size, data)
 
 
-def check(d, lib, path, army, seed, variant):
+def check(d, lib, path, army, seed, variant, before_order=None, after_opening=None):
     raw = bytearray(path.read_bytes())
     if variant:
         struct.pack_into("<h", raw, 0x124, 1)
@@ -237,6 +237,8 @@ def check(d, lib, path, army, seed, variant):
         w.region[i] = raw[0x157D + 65 * i + 47]
     d.run("srand", seed)
     lib.w2c_srand(ct.byref(rng), seed)
+    if before_order:
+        before_order(d, lib, r, s, w, rng)
     # These two calls precede the new-game dispatcher in the original menu entry.
     r.turn.service = Service(
         lambda _, event, arg: lib.w2c_dice(ct.byref(rng), 1, arg, -1) if event == 15 else 0
@@ -333,6 +335,8 @@ def check(d, lib, path, army, seed, variant):
     lib.w2c_saveSideExploration(ct.byref(r.turn))
     equal("end-of-turn view", r.overlay, d.cpu.mem_read(d.visible, CELLS))
     equal("end-of-turn explored", ct.string_at(w.explored, CELLS), d.cpu.mem_read(16 * d.FOG + 512, CELLS))
+    if after_opening:
+        after_opening(d, lib, r, s, w, rng)
     if variant == 2:
         # Positive all-cities-seen path. A visibility bit on any of the four city tiles suffices.
         for city in r.cities:

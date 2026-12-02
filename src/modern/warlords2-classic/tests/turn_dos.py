@@ -39,6 +39,7 @@ Turn._fields_ = [
     ("unit_traits",ct.POINTER(U8)), ("neutral_level",WORD), ("gold",WORD*8), ("enhanced",WORD*8),
     ("economy",Economy), ("recruits",ct.c_void_p), ("recruit_capacity",WORD), ("recruit_count",WORD),
     ("surrender",WORD), ("surrender_shown",WORD), ("tutorial",WORD), ("tutorial_flags",U8), ("score",WORD*8), ("selected_hero",ct.c_void_p), ("world_map",ct.c_void_p),
+    ("computer",ct.c_void_p),
 ]
 
 

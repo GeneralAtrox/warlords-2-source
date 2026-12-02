@@ -1,0 +1,59 @@
+#ifndef WARLORDS2_CLASSIC_COMPUTER_H
+#define WARLORDS2_CLASSIC_COMPUTER_H
+
+#include "new_world.h"
+
+enum { W2C_CARD_BYTES = 103 };
+/* Each of the four original campaign plans occupies 92 bytes. */
+typedef struct {
+    int16_t active, field_02, target, donor[4], fields_0e[37], minimum_move, flags;
+} W2cAIPlan;
+
+typedef struct {
+    int16_t settings[43];
+    uint8_t role[100], turns_held[100], flags[100], garrison[100], reserve[100];
+    int16_t plan_count;
+    W2cAIPlan plans[4];
+    int16_t opponent[7][8];
+} W2cAIPlayer;
+
+typedef struct W2cComputer {
+    W2cAIPlayer player[8];
+    int16_t personality[8], side_policy[8], distribute_cities;
+    uint8_t card[8][W2C_CARD_BYTES];
+    W2cRandom *random;
+    int8_t *unit_grades;
+    const uint8_t *unit_records;
+    uint8_t *city_defence;
+    int16_t quest_active[8], quest_type[8], quest_target[8];
+} W2cComputer;
+
+typedef struct {
+    int16_t index[6], city[6], site[6], flight_item[6];
+} W2cAIHeroes;
+
+int w2c_configureSetupSides(W2cTurn *turn, W2cCity *cities);
+void w2c_applyComputerCard(W2cTurn *turn, int side, int difficulty);
+void w2c_initComputerPlayer(W2cTurn *turn, int side);
+void w2c_initComputerPlayers(W2cTurn *turn);
+void w2c_prepareComputerCities(W2cTurn *turn);
+void w2c_claimNearbyRegion(W2cTurn *turn);
+void w2c_collectComputerHeroes(W2cTurn *turn, W2cAIHeroes *heroes);
+void w2c_prepareComputerHeroes(W2cTurn *turn);
+void w2c_markFlyingCities(W2cTurn *turn);
+void w2c_checkCitySeen(W2cTurn *turn, int city);
+void w2c_clearSeenCityFlags(W2cTurn *turn);
+void w2c_evaluateComputerCities(W2cTurn *turn, int side);
+int w2c_neutralNeighbours(const W2cTurn *turn, int city, uint8_t neighbours[6], uint8_t costs[6]);
+void w2c_reviewHiddenProduction(W2cTurn *turn);
+int w2c_canSupplyPlan(const W2cTurn *turn, int city, int allow_assigned);
+int w2c_armySlotForPlan(W2cTurn *turn, int city, int16_t *slot);
+void w2c_selectPlanSuppliers(W2cTurn *turn, int plan);
+void w2c_refreshPlanSuppliers(W2cTurn *turn);
+int w2c_replacementProductionSlot(const W2cTurn *turn, int city);
+void w2c_buyProductionType(W2cTurn *turn, int city, int slot, int row);
+void w2c_buyFlyingProduction(W2cTurn *turn, int city);
+void w2c_computerProduction(W2cTurn *turn);
+void w2c_vectorPlanProduction(W2cTurn *turn);
+
+#endif

@@ -257,3 +257,22 @@ python src/modern/warlords2-classic/tests/new_world_dos.py `
   "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
   "C:/Games/Warlords II Classic"
 ```
+
+### Computer players in the Classic Tutorial
+
+The setup menu initializes all eight players' strategy records before selecting the first side and building the world. It changes inactive slots to computer-controlled and uses the active computer's 103-byte personality card. These operations consume the same random sequence later used for starting garrisons and sites. The console locates `CARDS` beside `TERRAIN0` in a local installation. With `UNITS.DAT` in the current directory, it looks in the current directory's `CARDS` folder. The supplied Tutorial uses `K000.CRD`. All-human scenarios require no card files. [Setup and personalities](computer.c) · [Scenario adapter](scenario_start.c)
+
+Classic 1.02 and 1.02a take two unit preferences and 29 unit grades from the card. Classic 1.11 initializes those preferences to −1, preserves the scenario's grades, and allows the card to clear a strategy flag previously enabled by difficulty. After buying a flying unit, 1.02a and 1.11 sort the city's production choices. The 1.02 purchase retains the slot order. [Production decisions](computer_production.c) · [Edition evidence](name-map.tsv)
+
+Computer players claim nearby regions and evaluate cities using terrain, ownership, exploration, available flying units and routes to neutral cities. The recovered production phase checks running queues and treasury, can buy production, selects the next unit by city role and routes deliveries from up to four suppliers per active plan. The Warlords III donor separates similar army selection and purchasing decisions. The Classic implementation follows each DOS executable's own role table and unit scores. [Classic implementation](computer_production.c) · [Warlords III army production](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/Aiprod.cpp#L34)
+
+The executable comparison reads all 27 stock cards in each edition. With Tutorial seed 22, it goes through the original setup menu, world creation, first human production choice and two computer turns. It compares all 8,544 personality bytes, city queues, unit grades, random state, treasuries, diplomacy, army slots and map tiles. Skullcrag selects unit 2 and recruits it on the following turn. Controlled cases cover 15 city roles, the flying-unit purchase, four suppliers, vector destinations and a deficit that stops production. [Original comparison](tests/computer_dos.py) · [Portable regression](tests/computer_test.c)
+
+This comparison runs the original computer dispatcher with the remaining field-army strategy phases held at their call boundaries. The Tutorial has no computer hero during these turns. The hero phase currently identifies the reserved quest city and gathers heroes, their locations and flight items. Subsequent hero orders, assaults, combat, garrison positioning, broader diplomacy and new campaign-plan selection remain open. Loaded games still require restoration of their stored AI records before using the computer phases. DOS file handles, memory locks, presentation and player input are supplied by the comparison harness.
+
+```powershell
+python src/modern/warlords2-classic/tests/computer_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
+  "C:/Games/Warlords II Classic"
+```

@@ -68,6 +68,7 @@ typedef struct W2cTurn {
     int16_t diplomacy_score[8];
     W2cSelectedArmy *selected_hero;
     struct W2cNewWorld *world_map;
+    struct W2cComputer *computer;
 } W2cTurn;
 
 void w2c_refreshMapOwners(W2cArmyWorld *world);

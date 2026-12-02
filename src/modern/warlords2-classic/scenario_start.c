@@ -3,6 +3,7 @@
 #include "random.h"
 #include "sites.h"
 #include "new_world.h"
+#include "computer.h"
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -26,6 +27,7 @@ static W2cMovement movement;
 static W2cSearch rules;
 static W2cRandom random_state;
 static W2cNewWorld new_world;
+static W2cComputer computer;
 static W2cPathCache cache;
 static int16_t *weights;
 static int choice = -1, chosen_city = -1;
@@ -136,7 +138,52 @@ static int16_t service(W2cTurn *t, W2cTurnEvent event, int16_t arg)
     return 0;
 }
 
-static int connect_scenario(int later, int validate_homes, int saved)
+static size_t directory_length(const char *path, size_t end)
+{
+    while (end && path[end - 1] != '/' && path[end - 1] != '\\')
+        --end;
+    return end;
+}
+
+static int setup_computers(const char *army_path)
+{
+    turn.computer = &computer;
+    computer.random = &random_state;
+    computer.unit_grades = (int8_t *)(scenario + 0x60b);
+    computer.unit_records = types;
+    computer.city_defence = defence;
+    computer.distribute_cities = word(scenario + 0x128);
+    for (int side = 0; side < 8; ++side) {
+        computer.personality[side] = word(scenario + 0xc0 + 2 * side);
+        computer.quest_active[side] = word(scenario + 0x1103 + 12 * side);
+        computer.quest_type[side] = word(scenario + 0x1105 + 12 * side);
+        computer.quest_target[side] = word(scenario + 0x1109 + 12 * side);
+    }
+    if (!w2c_configureSetupSides(&turn, cities))
+        return 0;
+    size_t dir = directory_length(army_path, strlen(army_path));
+    size_t root = dir ? directory_length(army_path, dir - 1) : 0;
+    for (int side = 0; side < 8; ++side) {
+        if (!turn.active[side] || turn.levels[side] != 1)
+            continue;
+        int index = word(scenario + 0xe0 + 2 * side);
+        int kind = computer.personality[side];
+        char path[512];
+        if (index < 0 || index > 999 || kind < 0 || kind > 2 || root + 16 >= sizeof(path))
+            return 0;
+        memcpy(path, army_path, root);
+        sprintf(path + root, "CARDS/%c%03d.CRD", "KLW"[kind], index);
+        if (!read_file(path, computer.card[side], W2C_CARD_BYTES))
+            return 0;
+        int plans = word(computer.card[side] + 8);
+        if (plans < 0 || plans > 4)
+            return 0;
+    }
+    w2c_initComputerPlayers(&turn);
+    return 1;
+}
+
+static int connect_scenario(int later, int validate_homes, int saved, const char *army_path)
 {
     static const int16_t costs[12] = {1, 1, 1, 2, 4, 6, 0, 2, 5, 2, 1, 2};
     if (!saved)
@@ -285,6 +332,8 @@ static int connect_scenario(int later, int validate_homes, int saved)
         turn.displayed_side = rules.current_side;
         return 1;
     }
+    if (!setup_computers(army_path))
+        return 0;
     w2c_setTurnOrder(&turn);
     w2c_nextSide(&turn);
     W2cStartup start = {&turn, cities, defence, types, 0, roll, NULL};
@@ -479,7 +528,7 @@ int main(int argc, char **argv)
                !read_scenario_file(argv[1], ".RD", overlay, CELLS * sizeof(*overlay)) ||
                !read_item_file(argv[1]))
         return 1;
-    if (!connect_scenario(strcmp(argv[3], "1.11") == 0, strcmp(argv[3], "1.02") != 0, saved)) {
+    if (!connect_scenario(strcmp(argv[3], "1.11") == 0, strcmp(argv[3], "1.02") != 0, saved, argv[2])) {
         fputs("Unsupported Classic scenario or save.\n", stderr);
         return 1;
     }

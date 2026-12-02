@@ -1,4 +1,5 @@
 #include "new_world.h"
+#include "computer.h"
 #include "turn.h"
 #include "search.h"
 #include "production.h"
@@ -163,7 +164,19 @@ void w2c_turnLoop(W2cTurn *turn)
             w2c_clearSingleArmyGroups(turn);
             w2c_resetMovement(turn);
             w2c_countCitiesOwned(turn);
+            if (turn->computer) {
+                turn->diplomacy[rules->current_side * 9] &= 0xf0;
+                w2c_prepareComputerCities(turn);
+                w2c_claimNearbyRegion(turn);
+                w2c_prepareComputerHeroes(turn);
+            }
             turn->service(turn, W2C_COMPUTER_TURN, rules->current_side);
+            if (turn->computer) {
+                w2c_evaluateComputerCities(turn, rules->current_side);
+                w2c_computerProduction(turn);
+                w2c_vectorPlanProduction(turn);
+                w2c_scoreDiplomacy(turn);
+            }
         }
         turn->service(turn, W2C_END_COMPUTER_DISPLAY, 0);
         w2c_nextSide(turn);

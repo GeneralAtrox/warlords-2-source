@@ -195,9 +195,10 @@ int16_t w2d_testMovement(W2DPathfinder *state, W2DMove *move)
     if (frame->weights[move->to.x][move->to.y] != 30001 || (frame->terrain[move->to.x][move->to.y] & 128)) {
         frame->weights[move->from.x][move->from.y] = -10;
         for (int16_t pass = 0; pass < 2 && !result; ++pass)
-            result = state->scan(state->context, move, pass);
+            result = state->scan ? state->scan(state->context, move, pass) : w2d_doScan(state, move, pass);
         if (result == 1 && !(move->bonus & 16)) {
-            state->generate_path(state->context, move);
+            if (state->generate_path) state->generate_path(state->context, move);
+            else w2d_generatePath(state, move);
             w2d_setStorePath(&state->frame->cache, distance, move, distance >= 15);
         }
     }

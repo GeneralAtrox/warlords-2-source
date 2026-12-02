@@ -46,10 +46,19 @@ SCAN = ct.CFUNCTYPE(I16, ct.c_void_p, PM, I16)
 GENERATE = ct.CFUNCTYPE(None, ct.c_void_p, PM)
 
 
+class Bounds(ct.Structure):
+    _fields_ = [("low", Point), ("high", Point)]
+
+
+class ScanState(ct.Structure):
+    _fields_ = [("active", Bounds), ("limit", Bounds), ("positive", Point), ("negative", Point),
+                ("phase", I16), ("scanned", I16), ("reached", I16), ("random_map", I16), ("port_penalty", I16)]
+
+
 class Finder(ct.Structure):
     _fields_ = [("frame", ct.POINTER(Frame)), ("ready", I16), ("radius", I16), ("table", Table),
                 ("context", ct.c_void_p), ("allocate", ALLOC), ("legal", LEGAL), ("scan", SCAN),
-                ("generate", GENERATE), ("reset", LEGAL)]
+                ("generate", GENERATE), ("reset", LEGAL), ("search", ScanState)]
 
 
 class FileDriver(ct.Structure):
@@ -75,6 +84,10 @@ def configure(lib):
         "lockMapSystem": (ct.c_void_p, [ct.POINTER(Finder)]),
         "inPortCity": (I16, [ct.POINTER(Table), I16, I16]),
     }
+    signatures["generatePath"] = (None, [ct.POINTER(Finder), PM])
+    signatures["doScan"] = (I16, [ct.POINTER(Finder), PM, I16])
+    for i in range(1, 5):
+        signatures["trySweep" + str(i)] = (None, [ct.POINTER(ScanState), ct.POINTER(Frame), PM])
     for name, (result, args) in signatures.items():
         fn = getattr(lib, "w2d_" + name)
         fn.argtypes, fn.restype = args, result
@@ -138,7 +151,7 @@ class Gameplay(Original):
         self.patch_call("xFileCRC32", 0x17, open_file)
         self.patch_call("xFileCRC32", 0x39, close)
 
-    def setup_dispatch(self):
+    def setup_dispatch(self, keep_search=False):
         ds = self.cpu.reg_read(UC_X86_REG_DS) * 16
         self.radius = ds + self.word(self.location("scanThisArmyLoc", 11))
         self.ems_pointer = ds + self.word(self.location("setMoveMemory", 13))
@@ -162,6 +175,8 @@ class Gameplay(Original):
             return call
         for label, off, more in (("legal", 0xf3, True), ("scan", 0x185, True),
                                  ("generate", 0x1b6, False), ("reset", 0x1f9, True)):
+            if keep_search and label in ("scan", "generate"):
+                continue
             self.patch_call("testMovement", off, boundary(label, more))
 
     def args(self, count):

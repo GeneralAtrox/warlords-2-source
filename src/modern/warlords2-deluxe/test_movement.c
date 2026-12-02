@@ -84,6 +84,23 @@ int main(void)
     CHECK(finder.scan_radius == 19 && scans == 4 && generated == 1);
     CHECK(w2d_lockMapSystem(&finder) == &frame && allocations == 1);
     w2d_unlockMapSystem();
+    memset(&frame, 0, sizeof(frame));
+    for (int x = 0; x < W2D_MAP_WIDTH; ++x)
+        for (int y = 0; y < W2D_MAP_HEIGHT; ++y) frame.weights[x][y] = 30001;
+    for (int x = 10; x <= 21; ++x) {
+        frame.terrain[x][10] = 17;
+        frame.weights[x][10] = 30000;
+    }
+    finder.scan = NULL;
+    finder.generate_path = NULL;
+    finder.search.phase = 32766;
+    move.from.x = move.from.y = move.to.y = 10;
+    move.to.x = 21;
+    move.bonus = 0;
+    CHECK(w2d_testMovement(&finder, &move) == 1);
+    for (int i = 0; i < 11; ++i) CHECK(move.path[i] == 2);
+    CHECK(move.path[11] == 255 && frame.weights[21][10] == 21);
+    CHECK(frame.cache.slots[0].count == 2 && finder.search.phase < 0);
     puts("Deluxe movement checks passed.");
     return 0;
 }

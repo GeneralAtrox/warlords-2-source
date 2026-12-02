@@ -31,6 +31,12 @@ typedef struct {
     const int8_t *tile_classes;
     const int16_t *class_costs;
 } W2DTerrainTable;
+typedef struct { W2DPoint low, high; } W2DBounds;
+typedef struct {
+    W2DBounds active, limit;
+    W2DPoint positive, negative;
+    int16_t phase, scanned, reached, random_map, port_penalty;
+} W2DScanState;
 typedef struct {
     W2DMovementFrame *frame;
     int16_t ready, scan_radius;
@@ -41,6 +47,7 @@ typedef struct {
     int16_t (*scan)(void *, W2DMove *, int16_t);
     void (*generate_path)(void *, W2DMove *);
     void (*reset_legal)(void *, W2DMove *, int16_t);
+    W2DScanState search;
 } W2DPathfinder;
 
 /* The terrain classes and destination cost are the values read from the game's
@@ -62,6 +69,12 @@ int16_t w2d_inPortCity(const W2DTerrainTable *table, int16_t x, int16_t y);
 void w2d_setMoveMemory(W2DPathfinder *state);
 W2DMovementFrame *w2d_lockMapSystem(W2DPathfinder *state);
 void w2d_unlockMapSystem(void);
+void w2d_trySweep1(W2DScanState *s, W2DMovementFrame *frame, const W2DMove *move);
+void w2d_trySweep2(W2DScanState *s, W2DMovementFrame *frame, const W2DMove *move);
+void w2d_trySweep3(W2DScanState *s, W2DMovementFrame *frame, const W2DMove *move);
+void w2d_trySweep4(W2DScanState *s, W2DMovementFrame *frame, const W2DMove *move);
+int16_t w2d_doScan(W2DPathfinder *state, const W2DMove *move, int16_t pass);
+void w2d_generatePath(const W2DPathfinder *state, W2DMove *move);
 int16_t w2d_testMovement(W2DPathfinder *state, W2DMove *move);
 void w2d_scanThisArmyLoc(W2DPathfinder *state, int16_t radius, int16_t x, int16_t y,
                          int16_t status, int16_t bonus);

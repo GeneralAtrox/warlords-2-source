@@ -1,6 +1,6 @@
 # Warlords II Deluxe DOS
 
-The C99 library reconstructs 29 routines across Deluxe 2.2, 2.2.3, 2.2.4, the 2.2.4 fast-PC build, the 2.2.5 limited-play demo and 2.2.6. The [name map](name-map.tsv) records 174 edition-specific entries with the original file offset, length, SHA-256, segmented address, naming evidence and verification method. Segmented addresses use Ghidra load segment 1000h.
+The C99 library reconstructs 35 routines across Deluxe 2.2, 2.2.3, 2.2.4, the 2.2.4 fast-PC build, the 2.2.5 limited-play demo and 2.2.6. The [name map](name-map.tsv) records 210 edition-specific entries with the original file offset, length, SHA-256, segmented address, naming evidence and verification method. Segmented addresses use Ghidra load segment 1000h.
 
 ## Movement and gameplay
 
@@ -12,11 +12,13 @@ The movement overlay contains 29 indexed entries with the same relative entry of
 | `inPortCity`, `setShortDist` | City-corner correction and a directional walk around the city to detect a sea exit. The single-step fast path distinguishes land, sea, flying, mountains and impassable destinations. |
 | `terrainInfo`, `terrainCost`, `generateCosting` | Packed terrain flags, group-specific cost, route truncation at borders/terminators, optional cost output and movement budget. Deluxe carries an embark/disembark flag forward, charging 128 for subsequent steps. |
 | `clearStorePaths`, `clearStore`, `checkStore`, `checkThisStore`, `onStorePath`, `setStorePath` | Twenty route slots, 214 bytes each. The game distinguishes scratch slot zero from long-distance slots 1–19. The verifier compares every cache byte, guard bytes, route suffixes, ties and cache-hit results. |
+| `doScan`, `trySweep1` through `trySweep4` | Expand weighted paths in four traversal orders. A reverse axis starts one below its high bound. The signed phase counter selects the fourth sweep after rollover. Tests check every terrain, route-cache and weight byte, clipped bounds, port costs, flags and counter values. |
+| `generatePath` | Trace from the destination toward the source in eight-direction preference order, then reverse up to 198 steps. A partial route rewrites the source coordinate. Deluxe random-map diagonals require the sea flag and a tile class other than 1. |
 | `andTrackIt` | The display centres before the direction is read. The Original instructions and C agree on every position, including the last tile and a failed step. |
 | `testMovement`, `scanThisArmyLoc` | The pathfinder validates the destination, clears 200 direction bytes, checks the cache, handles adjacent moves, and attempts up to two searches. Success writes the route when appropriate. The AI caller sets its radius, assigns both endpoints to the army tile and sets bonus bit 0x10. Tests compare all visible movement-frame bytes, path outputs and scan events. |
 | `setMoveMemory`, `lockMapSystem`, `unlockMapSystem` | Allocation and cache initialisation on first use, existing-frame return, and the empty unlock routine. The host provides the movement frame in place of the original EMS allocation. |
 
-The pathfinder interface supplies four search services during this stage: setting legality, executing a wavefront scan, generating a full route and restoring legality. The tests exercise the real dispatcher with scripted service results, including both passes, failure, AI mode, illegal destinations and city exceptions. A full game executable remains outstanding. Tile and path buffers follow the original addressable input domains. The native step rejects keys above 8. Normal camera paths have a 255 terminator.
+The pathfinder uses the reconstructed wavefront and reverse trace by default. Two game services still supply and restore terrain legality. Integrated tests start at `testMovement` with a prepared terrain frame and exercise the original sweeps, port and movement costs, tracing and route storage through to the return value. Isolated dispatcher tests can override scan and trace to force both passes and observe call order. [Search implementation](search.c) A full game executable remains outstanding. Tile and path buffers follow the original addressable input domains. The native step rejects keys above 8. Normal camera paths have a 255 terminator.
 
 ## SAGE file and palette services
 
@@ -24,7 +26,7 @@ The original debug records in W2GEO.EXE give seven recovered names, including `x
 
 ### Proven optimization
 
-A zero tint makes each output component exactly zero for every possible input intensity. The source clears the output span in one operation and preserves the palette read and submission, their order, parameters, and the subsequent attribute reset. Both zero-length and nonempty spans were compared with the original code. The DOS pathfinder also stores the local debug key as −1 immediately before comparing it with 13. The resulting unreachable camera call is omitted from the dispatcher. The camera routine itself is available and tested.
+A zero tint makes each output component exactly zero for every possible input intensity. The source clears the output span in one operation and preserves the palette read and submission, their order, parameters, and the subsequent attribute reset. Both zero-length and nonempty spans were compared with the original code. The DOS pathfinder also stores the local debug key as −1 immediately before comparing it with 13. The resulting unreachable camera call is omitted from the dispatcher. The camera routine itself is available and tested. Each of the four sweeps intersects the active rectangle with the scan limit once before traversal. Original out-of-range cells only continued the loop. Reverse directions still exclude the original high endpoint before clipping. Full-frame comparisons include each edge, corner and interior case.
 
 ## Repeating the checks
 
@@ -36,6 +38,7 @@ $probe = 'build/native/src/modern/warlords2-deluxe/Release/warlords2_deluxe_prob
 $research = 'C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2'
 python "$module/verify_originals.py" $probe --research $research
 python "$module/verify_gameplay.py" $probe --research $research
+python "$module/verify_search.py" $probe --research $research
 ```
 
-Each verifier checks the original/flattened image identities and each mapped routine's bytes. Unicorn executes the original movement and SAGE instructions including the Borland math helpers. File, display and EMS services receive controlled inputs with observed parameters. The 1,365 baseline comparisons and 3,655 gameplay comparisons give 5,020 cases per edition and 30,120 across the six editions. [Baseline verifier](verify_originals.py) · [Gameplay verifier](verify_gameplay.py) · [Asset-free gameplay checks](test_movement.c)
+Each verifier checks the original/flattened image identities and each mapped routine's bytes. Unicorn executes the original movement and SAGE instructions including the Borland math helpers. File, display and EMS services receive controlled inputs with observed parameters. The 1,365 baseline, 3,655 gameplay and 264 search comparisons give 5,284 cases per edition and 31,704 across the six editions. [Baseline verifier](verify_originals.py) · [Gameplay verifier](verify_gameplay.py) · [Asset-free gameplay checks](test_movement.c)

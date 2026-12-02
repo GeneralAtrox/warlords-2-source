@@ -6693,17 +6693,17 @@ warlords2-deluxe	2.2	988c:0139	FUN_988c_0139			w2d_testMovement	518
 warlords2-deluxe	2.2	988c:033f	FUN_988c_033f			w2d_setShortDist	266
 warlords2-deluxe	2.2	988c:0449	FUN_988c_0449			w2d_setMoveMemory	32
 warlords2-deluxe	2.2	988c:0469	FUN_988c_0469			w2d_clearStorePaths	35
-warlords2-deluxe	2.2	988c:048c	FUN_988c_048c				1015
-warlords2-deluxe	2.2	988c:0883	FUN_988c_0883				685
-warlords2-deluxe	2.2	988c:0b30	FUN_988c_0b30				689
-warlords2-deluxe	2.2	988c:0de1	FUN_988c_0de1				687
-warlords2-deluxe	2.2	988c:1090	FUN_988c_1090				687
+warlords2-deluxe	2.2	988c:048c	FUN_988c_048c			w2d_doScan	1015
+warlords2-deluxe	2.2	988c:0883	FUN_988c_0883			w2d_trySweep1	685
+warlords2-deluxe	2.2	988c:0b30	FUN_988c_0b30			w2d_trySweep2	689
+warlords2-deluxe	2.2	988c:0de1	FUN_988c_0de1			w2d_trySweep3	687
+warlords2-deluxe	2.2	988c:1090	FUN_988c_1090			w2d_trySweep4	687
 warlords2-deluxe	2.2	988c:133f	FUN_988c_133f				617
 warlords2-deluxe	2.2	988c:15a8	FUN_988c_15a8				340
 warlords2-deluxe	2.2	988c:16fc	FUN_988c_16fc				128
 warlords2-deluxe	2.2	988c:177c	FUN_988c_177c				614
 warlords2-deluxe	2.2	988c:1ab2	FUN_988c_1ab2			w2d_inPortCity	220
-warlords2-deluxe	2.2	988c:1b8e	FUN_988c_1b8e				676
+warlords2-deluxe	2.2	988c:1b8e	FUN_988c_1b8e			w2d_generatePath	676
 warlords2-deluxe	2.2	988c:1e32	FUN_988c_1e32			w2d_andTrackIt	130
 warlords2-deluxe	2.2	988c:1eb4	FUN_988c_1eb4			w2d_clearStore	187
 warlords2-deluxe	2.2	988c:1f6f	FUN_988c_1f6f			w2d_checkStore	81
@@ -9137,17 +9137,17 @@ warlords2-deluxe	2.2.3	98d4:0139	FUN_98d4_0139			w2d_testMovement	518
 warlords2-deluxe	2.2.3	98d4:033f	FUN_98d4_033f			w2d_setShortDist	266
 warlords2-deluxe	2.2.3	98d4:0449	FUN_98d4_0449			w2d_setMoveMemory	32
 warlords2-deluxe	2.2.3	98d4:0469	FUN_98d4_0469			w2d_clearStorePaths	35
-warlords2-deluxe	2.2.3	98d4:048c	FUN_98d4_048c				1015
-warlords2-deluxe	2.2.3	98d4:0883	FUN_98d4_0883				685
-warlords2-deluxe	2.2.3	98d4:0b30	FUN_98d4_0b30				689
-warlords2-deluxe	2.2.3	98d4:0de1	FUN_98d4_0de1				687
-warlords2-deluxe	2.2.3	98d4:1090	FUN_98d4_1090				687
+warlords2-deluxe	2.2.3	98d4:048c	FUN_98d4_048c			w2d_doScan	1015
+warlords2-deluxe	2.2.3	98d4:0883	FUN_98d4_0883			w2d_trySweep1	685
+warlords2-deluxe	2.2.3	98d4:0b30	FUN_98d4_0b30			w2d_trySweep2	689
+warlords2-deluxe	2.2.3	98d4:0de1	FUN_98d4_0de1			w2d_trySweep3	687
+warlords2-deluxe	2.2.3	98d4:1090	FUN_98d4_1090			w2d_trySweep4	687
 warlords2-deluxe	2.2.3	98d4:133f	FUN_98d4_133f				617
 warlords2-deluxe	2.2.3	98d4:15a8	FUN_98d4_15a8				340
 warlords2-deluxe	2.2.3	98d4:16fc	FUN_98d4_16fc				128
 warlords2-deluxe	2.2.3	98d4:177c	FUN_98d4_177c				614
 warlords2-deluxe	2.2.3	98d4:1ab2	FUN_98d4_1ab2			w2d_inPortCity	220
-warlords2-deluxe	2.2.3	98d4:1b8e	FUN_98d4_1b8e				676
+warlords2-deluxe	2.2.3	98d4:1b8e	FUN_98d4_1b8e			w2d_generatePath	676
 warlords2-deluxe	2.2.3	98d4:1e32	FUN_98d4_1e32			w2d_andTrackIt	130
 warlords2-deluxe	2.2.3	98d4:1eb4	FUN_98d4_1eb4			w2d_clearStore	187
 warlords2-deluxe	2.2.3	98d4:1f6f	FUN_98d4_1f6f			w2d_checkStore	81
@@ -11609,17 +11609,17 @@ warlords2-deluxe	2.2.4	98d6:0139	FUN_98d6_0139			w2d_testMovement	518
 warlords2-deluxe	2.2.4	98d6:033f	FUN_98d6_033f			w2d_setShortDist	266
 warlords2-deluxe	2.2.4	98d6:0449	FUN_98d6_0449			w2d_setMoveMemory	32
 warlords2-deluxe	2.2.4	98d6:0469	FUN_98d6_0469			w2d_clearStorePaths	35
-warlords2-deluxe	2.2.4	98d6:048c	FUN_98d6_048c				1015
-warlords2-deluxe	2.2.4	98d6:0883	FUN_98d6_0883				685
-warlords2-deluxe	2.2.4	98d6:0b30	FUN_98d6_0b30				689
-warlords2-deluxe	2.2.4	98d6:0de1	FUN_98d6_0de1				687
-warlords2-deluxe	2.2.4	98d6:1090	FUN_98d6_1090				687
+warlords2-deluxe	2.2.4	98d6:048c	FUN_98d6_048c			w2d_doScan	1015
+warlords2-deluxe	2.2.4	98d6:0883	FUN_98d6_0883			w2d_trySweep1	685
+warlords2-deluxe	2.2.4	98d6:0b30	FUN_98d6_0b30			w2d_trySweep2	689
+warlords2-deluxe	2.2.4	98d6:0de1	FUN_98d6_0de1			w2d_trySweep3	687
+warlords2-deluxe	2.2.4	98d6:1090	FUN_98d6_1090			w2d_trySweep4	687
 warlords2-deluxe	2.2.4	98d6:133f	FUN_98d6_133f				617
 warlords2-deluxe	2.2.4	98d6:15a8	FUN_98d6_15a8				340
 warlords2-deluxe	2.2.4	98d6:16fc	FUN_98d6_16fc				128
 warlords2-deluxe	2.2.4	98d6:177c	FUN_98d6_177c				614
 warlords2-deluxe	2.2.4	98d6:1ab2	FUN_98d6_1ab2			w2d_inPortCity	220
-warlords2-deluxe	2.2.4	98d6:1b8e	FUN_98d6_1b8e				676
+warlords2-deluxe	2.2.4	98d6:1b8e	FUN_98d6_1b8e			w2d_generatePath	676
 warlords2-deluxe	2.2.4	98d6:1e32	FUN_98d6_1e32			w2d_andTrackIt	130
 warlords2-deluxe	2.2.4	98d6:1eb4	FUN_98d6_1eb4			w2d_clearStore	187
 warlords2-deluxe	2.2.4	98d6:1f6f	FUN_98d6_1f6f			w2d_checkStore	81
@@ -14075,17 +14075,17 @@ warlords2-deluxe	2.2.4-fast-pc	98d6:0139	FUN_98d6_0139			w2d_testMovement	518
 warlords2-deluxe	2.2.4-fast-pc	98d6:033f	FUN_98d6_033f			w2d_setShortDist	266
 warlords2-deluxe	2.2.4-fast-pc	98d6:0449	FUN_98d6_0449			w2d_setMoveMemory	32
 warlords2-deluxe	2.2.4-fast-pc	98d6:0469	FUN_98d6_0469			w2d_clearStorePaths	35
-warlords2-deluxe	2.2.4-fast-pc	98d6:048c	FUN_98d6_048c				1015
-warlords2-deluxe	2.2.4-fast-pc	98d6:0883	FUN_98d6_0883				685
-warlords2-deluxe	2.2.4-fast-pc	98d6:0b30	FUN_98d6_0b30				689
-warlords2-deluxe	2.2.4-fast-pc	98d6:0de1	FUN_98d6_0de1				687
-warlords2-deluxe	2.2.4-fast-pc	98d6:1090	FUN_98d6_1090				687
+warlords2-deluxe	2.2.4-fast-pc	98d6:048c	FUN_98d6_048c			w2d_doScan	1015
+warlords2-deluxe	2.2.4-fast-pc	98d6:0883	FUN_98d6_0883			w2d_trySweep1	685
+warlords2-deluxe	2.2.4-fast-pc	98d6:0b30	FUN_98d6_0b30			w2d_trySweep2	689
+warlords2-deluxe	2.2.4-fast-pc	98d6:0de1	FUN_98d6_0de1			w2d_trySweep3	687
+warlords2-deluxe	2.2.4-fast-pc	98d6:1090	FUN_98d6_1090			w2d_trySweep4	687
 warlords2-deluxe	2.2.4-fast-pc	98d6:133f	FUN_98d6_133f				617
 warlords2-deluxe	2.2.4-fast-pc	98d6:15a8	FUN_98d6_15a8				340
 warlords2-deluxe	2.2.4-fast-pc	98d6:16fc	FUN_98d6_16fc				128
 warlords2-deluxe	2.2.4-fast-pc	98d6:177c	FUN_98d6_177c				614
 warlords2-deluxe	2.2.4-fast-pc	98d6:1ab2	FUN_98d6_1ab2			w2d_inPortCity	220
-warlords2-deluxe	2.2.4-fast-pc	98d6:1b8e	FUN_98d6_1b8e				676
+warlords2-deluxe	2.2.4-fast-pc	98d6:1b8e	FUN_98d6_1b8e			w2d_generatePath	676
 warlords2-deluxe	2.2.4-fast-pc	98d6:1e32	FUN_98d6_1e32			w2d_andTrackIt	130
 warlords2-deluxe	2.2.4-fast-pc	98d6:1eb4	FUN_98d6_1eb4			w2d_clearStore	187
 warlords2-deluxe	2.2.4-fast-pc	98d6:1f6f	FUN_98d6_1f6f			w2d_checkStore	81
@@ -16512,17 +16512,17 @@ warlords2-deluxe	2.2.5-demo	97ae:0139	FUN_97ae_0139			w2d_testMovement	518
 warlords2-deluxe	2.2.5-demo	97ae:033f	FUN_97ae_033f			w2d_setShortDist	266
 warlords2-deluxe	2.2.5-demo	97ae:0449	FUN_97ae_0449			w2d_setMoveMemory	32
 warlords2-deluxe	2.2.5-demo	97ae:0469	FUN_97ae_0469			w2d_clearStorePaths	35
-warlords2-deluxe	2.2.5-demo	97ae:048c	FUN_97ae_048c				1015
-warlords2-deluxe	2.2.5-demo	97ae:0883	FUN_97ae_0883				685
-warlords2-deluxe	2.2.5-demo	97ae:0b30	FUN_97ae_0b30				689
-warlords2-deluxe	2.2.5-demo	97ae:0de1	FUN_97ae_0de1				687
-warlords2-deluxe	2.2.5-demo	97ae:1090	FUN_97ae_1090				687
+warlords2-deluxe	2.2.5-demo	97ae:048c	FUN_97ae_048c			w2d_doScan	1015
+warlords2-deluxe	2.2.5-demo	97ae:0883	FUN_97ae_0883			w2d_trySweep1	685
+warlords2-deluxe	2.2.5-demo	97ae:0b30	FUN_97ae_0b30			w2d_trySweep2	689
+warlords2-deluxe	2.2.5-demo	97ae:0de1	FUN_97ae_0de1			w2d_trySweep3	687
+warlords2-deluxe	2.2.5-demo	97ae:1090	FUN_97ae_1090			w2d_trySweep4	687
 warlords2-deluxe	2.2.5-demo	97ae:133f	FUN_97ae_133f				617
 warlords2-deluxe	2.2.5-demo	97ae:15a8	FUN_97ae_15a8				340
 warlords2-deluxe	2.2.5-demo	97ae:16fc	FUN_97ae_16fc				128
 warlords2-deluxe	2.2.5-demo	97ae:177c	FUN_97ae_177c				614
 warlords2-deluxe	2.2.5-demo	97ae:1ab2	FUN_97ae_1ab2			w2d_inPortCity	220
-warlords2-deluxe	2.2.5-demo	97ae:1b8e	FUN_97ae_1b8e				676
+warlords2-deluxe	2.2.5-demo	97ae:1b8e	FUN_97ae_1b8e			w2d_generatePath	676
 warlords2-deluxe	2.2.5-demo	97ae:1e32	FUN_97ae_1e32			w2d_andTrackIt	130
 warlords2-deluxe	2.2.5-demo	97ae:1eb4	FUN_97ae_1eb4			w2d_clearStore	187
 warlords2-deluxe	2.2.5-demo	97ae:1f6f	FUN_97ae_1f6f			w2d_checkStore	81
@@ -18949,17 +18949,17 @@ warlords2-deluxe	2.2.6	9901:0139	FUN_9901_0139			w2d_testMovement	518
 warlords2-deluxe	2.2.6	9901:033f	FUN_9901_033f			w2d_setShortDist	266
 warlords2-deluxe	2.2.6	9901:0449	FUN_9901_0449			w2d_setMoveMemory	32
 warlords2-deluxe	2.2.6	9901:0469	FUN_9901_0469			w2d_clearStorePaths	35
-warlords2-deluxe	2.2.6	9901:048c	FUN_9901_048c				1015
-warlords2-deluxe	2.2.6	9901:0883	FUN_9901_0883				685
-warlords2-deluxe	2.2.6	9901:0b30	FUN_9901_0b30				689
-warlords2-deluxe	2.2.6	9901:0de1	FUN_9901_0de1				687
-warlords2-deluxe	2.2.6	9901:1090	FUN_9901_1090				687
+warlords2-deluxe	2.2.6	9901:048c	FUN_9901_048c			w2d_doScan	1015
+warlords2-deluxe	2.2.6	9901:0883	FUN_9901_0883			w2d_trySweep1	685
+warlords2-deluxe	2.2.6	9901:0b30	FUN_9901_0b30			w2d_trySweep2	689
+warlords2-deluxe	2.2.6	9901:0de1	FUN_9901_0de1			w2d_trySweep3	687
+warlords2-deluxe	2.2.6	9901:1090	FUN_9901_1090			w2d_trySweep4	687
 warlords2-deluxe	2.2.6	9901:133f	FUN_9901_133f				617
 warlords2-deluxe	2.2.6	9901:15a8	FUN_9901_15a8				340
 warlords2-deluxe	2.2.6	9901:16fc	FUN_9901_16fc				128
 warlords2-deluxe	2.2.6	9901:177c	FUN_9901_177c				614
 warlords2-deluxe	2.2.6	9901:1ab2	FUN_9901_1ab2			w2d_inPortCity	220
-warlords2-deluxe	2.2.6	9901:1b8e	FUN_9901_1b8e				676
+warlords2-deluxe	2.2.6	9901:1b8e	FUN_9901_1b8e			w2d_generatePath	676
 warlords2-deluxe	2.2.6	9901:1e32	FUN_9901_1e32			w2d_andTrackIt	130
 warlords2-deluxe	2.2.6	9901:1eb4	FUN_9901_1eb4			w2d_clearStore	187
 warlords2-deluxe	2.2.6	9901:1f6f	FUN_9901_1f6f			w2d_checkStore	81

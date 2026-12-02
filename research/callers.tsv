@@ -137,7 +137,6 @@ warlords2-deluxe	2.2	973f:061f	FUN_973f_061f		988c:0139	w2d_testMovement	Ghidra 
 warlords2-deluxe	2.2	973f:061f	FUN_973f_061f		988c:23b3	w2d_generateCosting	Ghidra target pair
 warlords2-deluxe	2.2	988c:177c	FUN_988c_177c		988c:0449	w2d_setMoveMemory	Ghidra target pair
 warlords2-deluxe	2.2	988c:177c	FUN_988c_177c		988c:1ab2	w2d_inPortCity	Ghidra target pair
-warlords2-deluxe	2.2	988c:1b8e	FUN_988c_1b8e		6e3f:10d3	w2d_lordsDirection	Ghidra target pair
 warlords2-deluxe	2.2	a3e0:06c7	FUN_a3e0_06c7		6e3f:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2	a7cd:04c9	FUN_a7cd_04c9		6e3f:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2	a7cd:05c4	FUN_a7cd_05c4		6e3f:104f	w2d_lordsDistance	Ghidra target pair
@@ -209,7 +208,6 @@ warlords2-deluxe	2.2.3	9787:061f	FUN_9787_061f		98d4:0139	w2d_testMovement	Ghidr
 warlords2-deluxe	2.2.3	9787:061f	FUN_9787_061f		98d4:23b3	w2d_generateCosting	Ghidra target pair
 warlords2-deluxe	2.2.3	98d4:177c	FUN_98d4_177c		98d4:0449	w2d_setMoveMemory	Ghidra target pair
 warlords2-deluxe	2.2.3	98d4:177c	FUN_98d4_177c		98d4:1ab2	w2d_inPortCity	Ghidra target pair
-warlords2-deluxe	2.2.3	98d4:1b8e	FUN_98d4_1b8e		6e87:10d3	w2d_lordsDirection	Ghidra target pair
 warlords2-deluxe	2.2.3	a428:06c7	FUN_a428_06c7		6e87:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.3	a815:04c9	FUN_a815_04c9		6e87:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.3	a815:06ba	FUN_a815_06ba		6e87:104f	w2d_lordsDistance	Ghidra target pair
@@ -280,7 +278,6 @@ warlords2-deluxe	2.2.4	9789:061f	FUN_9789_061f		98d6:0139	w2d_testMovement	Ghidr
 warlords2-deluxe	2.2.4	9789:061f	FUN_9789_061f		98d6:23b3	w2d_generateCosting	Ghidra target pair
 warlords2-deluxe	2.2.4	98d6:177c	FUN_98d6_177c		98d6:0449	w2d_setMoveMemory	Ghidra target pair
 warlords2-deluxe	2.2.4	98d6:177c	FUN_98d6_177c		98d6:1ab2	w2d_inPortCity	Ghidra target pair
-warlords2-deluxe	2.2.4	98d6:1b8e	FUN_98d6_1b8e		6e89:10d3	w2d_lordsDirection	Ghidra target pair
 warlords2-deluxe	2.2.4	a42a:06c7	FUN_a42a_06c7		6e89:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.4	a817:04c9	FUN_a817_04c9		6e89:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.4	a817:06ba	FUN_a817_06ba		6e89:104f	w2d_lordsDistance	Ghidra target pair
@@ -351,7 +348,6 @@ warlords2-deluxe	2.2.4-fast-pc	9789:061f	FUN_9789_061f		98d6:0139	w2d_testMoveme
 warlords2-deluxe	2.2.4-fast-pc	9789:061f	FUN_9789_061f		98d6:23b3	w2d_generateCosting	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	98d6:177c	FUN_98d6_177c		98d6:0449	w2d_setMoveMemory	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	98d6:177c	FUN_98d6_177c		98d6:1ab2	w2d_inPortCity	Ghidra target pair
-warlords2-deluxe	2.2.4-fast-pc	98d6:1b8e	FUN_98d6_1b8e		6e89:10d3	w2d_lordsDirection	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	a42a:06c7	FUN_a42a_06c7		6e89:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	a817:04c9	FUN_a817_04c9		6e89:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.4-fast-pc	a817:06ba	FUN_a817_06ba		6e89:104f	w2d_lordsDistance	Ghidra target pair
@@ -422,7 +418,6 @@ warlords2-deluxe	2.2.5-demo	9661:061f	FUN_9661_061f		97ae:0139	w2d_testMovement	
 warlords2-deluxe	2.2.5-demo	9661:061f	FUN_9661_061f		97ae:23b3	w2d_generateCosting	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	97ae:177c	FUN_97ae_177c		97ae:0449	w2d_setMoveMemory	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	97ae:177c	FUN_97ae_177c		97ae:1ab2	w2d_inPortCity	Ghidra target pair
-warlords2-deluxe	2.2.5-demo	97ae:1b8e	FUN_97ae_1b8e		6e73:10d3	w2d_lordsDirection	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	a302:06c7	FUN_a302_06c7		6e73:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	a6ef:04c9	FUN_a6ef_04c9		6e73:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.5-demo	a6ef:06ba	FUN_a6ef_06ba		6e73:104f	w2d_lordsDistance	Ghidra target pair
@@ -493,7 +488,6 @@ warlords2-deluxe	2.2.6	97b4:061f	FUN_97b4_061f		9901:0139	w2d_testMovement	Ghidr
 warlords2-deluxe	2.2.6	97b4:061f	FUN_97b4_061f		9901:23b3	w2d_generateCosting	Ghidra target pair
 warlords2-deluxe	2.2.6	9901:177c	FUN_9901_177c		9901:0449	w2d_setMoveMemory	Ghidra target pair
 warlords2-deluxe	2.2.6	9901:177c	FUN_9901_177c		9901:1ab2	w2d_inPortCity	Ghidra target pair
-warlords2-deluxe	2.2.6	9901:1b8e	FUN_9901_1b8e		6eb2:10d3	w2d_lordsDirection	Ghidra target pair
 warlords2-deluxe	2.2.6	a455:06c7	FUN_a455_06c7		6eb2:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.6	a842:04c9	FUN_a842_04c9		6eb2:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2.6	a842:06ba	FUN_a842_06ba		6eb2:104f	w2d_lordsDistance	Ghidra target pair

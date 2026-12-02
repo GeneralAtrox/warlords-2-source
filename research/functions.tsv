@@ -3,7 +3,7 @@ warlords2-classic	1.02	1000:0000	_start				343
 warlords2-classic	1.02	1000:0157	_cleanup				19
 warlords2-classic	1.02	1000:016a	_checknull				1
 warlords2-classic	1.02	1000:016b	_terminate				18
-warlords2-classic	1.02	1000:017d	__save_vectors				67
+warlords2-classic	1.02	1000:017d	__save_vectors	__save_vectors	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		67
 warlords2-classic	1.02	1000:01c0	_restorezero	__restorezero	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		45
 warlords2-classic	1.02	1000:01ed	__run_startup_procs				68
 warlords2-classic	1.02	1000:0231	__run_exit_procs				65
@@ -13,7 +13,7 @@ warlords2-classic	1.02	1000:02b5	digpak_sound_status				6
 warlords2-classic	1.02	1000:02bb	digpak_massage_audio	_MassageAudio	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		19
 warlords2-classic	1.02	1000:02ce	digpak_play2	_DigPlay2	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		19
 warlords2-classic	1.02	1000:02e1	digpak_0694	_DigPlayLoop	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		19
-warlords2-classic	1.02	1000:0391	sound_driver_present				86
+warlords2-classic	1.02	1000:0391	sound_driver_present	sound_driver_present	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		86
 warlords2-classic	1.02	1000:03f5	digpak_load_driver				176
 warlords2-classic	1.02	1000:04a5	digpak_unload_driver				42
 warlords2-classic	1.02	1000:0543	dos_close	_mfclose	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		24
@@ -49,11 +49,11 @@ warlords2-classic	1.02	1000:0cfd	midpak_070c				6
 warlords2-classic	1.02	1000:0d1b	midpak_070d	_RegisterXmidiFile	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		18
 warlords2-classic	1.02	1000:0d3b	midpak_load_driver				176
 warlords2-classic	1.02	1000:0deb	midpak_unload_driver				42
-warlords2-classic	1.02	1000:0e15	midpak_0710				33
+warlords2-classic	1.02	1000:0e15	midpak_0710	midpak_0710	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		33
 warlords2-classic	1.02	1000:0e4d	__ovr_error				30
 warlords2-classic	1.02	1000:10bf	FUN_1000_10bf				4
 warlords2-classic	1.02	1000:10c3	__fpu_limit				154
-warlords2-classic	1.02	1000:115d	__trim_zeros				35
+warlords2-classic	1.02	1000:115d	__trim_zeros	__trim_zeros	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		35
 warlords2-classic	1.02	1000:1180	__realcvt				405
 warlords2-classic	1.02	1000:1315	FUN_1000_1315				5
 warlords2-classic	1.02	1000:131a	__scantod				779
@@ -64,43 +64,43 @@ warlords2-classic	1.02	1000:16af	__xcvt				48
 warlords2-classic	1.02	1000:18bb	__fpe_handler				175
 warlords2-classic	1.02	1000:196c	__pow10_near				201
 warlords2-classic	1.02	1000:1a35	__pow10				11
-warlords2-classic	1.02	1000:1a40	matherr				42
+warlords2-classic	1.02	1000:1a40	matherr	matherr	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		42
 warlords2-classic	1.02	1000:1a6a	sqrt				68
 warlords2-classic	1.02	1000:1aae	__matherr_raise				169
-warlords2-classic	1.02	1000:1b57	__ftol				44
+warlords2-classic	1.02	1000:1b57	__ftol	__ftol	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		44
 warlords2-classic	1.02	1000:1b83	atexit				45
-warlords2-classic	1.02	1000:1bb6	biostime				19
-warlords2-classic	1.02	1000:1bcf	_bios_timeofday				33
+warlords2-classic	1.02	1000:1bb6	biostime	biostime	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		19
+warlords2-classic	1.02	1000:1bcf	_bios_timeofday	_bios_timeofday	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		33
 warlords2-classic	1.02	1000:1bf0	clock				73
-warlords2-classic	1.02	1000:1c39	getdate				27
-warlords2-classic	1.02	1000:1c54	gettime				27
+warlords2-classic	1.02	1000:1c39	getdate	getdate	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		27
+warlords2-classic	1.02	1000:1c54	gettime	gettime	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		27
 warlords2-classic	1.02	1000:1c6f	FUN_1000_1c6f				1
 warlords2-classic	1.02	1000:1c70	__exit				87
 warlords2-classic	1.02	1000:1cc7	exit				15
 warlords2-classic	1.02	1000:1cd6	_exit	__exit	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		18
-warlords2-classic	1.02	1000:1d02	__F_SCOPY				28
+warlords2-classic	1.02	1000:1d02	__F_SCOPY	__F_SCOPY	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		28
 warlords2-classic	1.02	1000:1d1e	__getdate_raw	_getdate	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		19
 warlords2-classic	1.02	1000:1d31	__gettime_raw	_gettime	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		19
 warlords2-classic	1.02	1000:1d44	__F_LDIV				7
 warlords2-classic	1.02	1000:1d53	__F_LMOD				8
-warlords2-classic	1.02	1000:1d61	__long_divmod				145
-warlords2-classic	1.02	1000:1df2	__F_LXLSH				33
+warlords2-classic	1.02	1000:1d61	__long_divmod	__long_divmod	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		145
+warlords2-classic	1.02	1000:1df2	__F_LXLSH	__F_LXLSH	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		33
 warlords2-classic	1.02	1000:1e13	__F_PADD				77
-warlords2-classic	1.02	1000:1e79	__F_SPUSH				33
+warlords2-classic	1.02	1000:1e79	__F_SPUSH	__F_SPUSH	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		33
 warlords2-classic	1.02	1000:1e9a	__IOerror				57
 warlords2-classic	1.02	1000:1ed3	__DOSerror	__DOSERROR	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		18
 warlords2-classic	1.02	1000:1ee5	isatty	_isatty	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		17
 warlords2-classic	1.02	1000:1ef6	__longtoa	__LONGTOA	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		130
 warlords2-classic	1.02	1000:1f78	FUN_1000_1f78	__UTOA	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		32
 warlords2-classic	1.02	1000:1f98	lseek				41
-warlords2-classic	1.02	1000:1fc1	__N_LXMUL				23
-warlords2-classic	1.02	1000:1fd8	__N_PCMP				33
+warlords2-classic	1.02	1000:1fc1	__N_LXMUL	__N_LXMUL	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		23
+warlords2-classic	1.02	1000:1fd8	__N_PCMP	__N_PCMP	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		33
 warlords2-classic	1.02	1000:1ff9	srand				17
 warlords2-classic	1.02	1000:200a	rand				38
 warlords2-classic	1.02	1000:2030	__scanner				20
-warlords2-classic	1.02	1000:2044	__scan_next_arg				27
+warlords2-classic	1.02	1000:2044	__scan_next_arg	__scan_next_arg	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		27
 warlords2-classic	1.02	1000:205f	__scanner_body				870
-warlords2-classic	1.02	1000:2524	__scan_digit				43
+warlords2-classic	1.02	1000:2524	__scan_digit	__scan_digit	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		43
 warlords2-classic	1.02	1000:254f	__scantol				418
 warlords2-classic	1.02	1000:26f1	segread	_segread	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		32
 warlords2-classic	1.02	1000:2711	setdate	_setdate	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		21
@@ -119,20 +119,20 @@ warlords2-classic	1.02	1000:292d	__vp_flush				52
 warlords2-classic	1.02	1000:2961	__vprinter_body				1071
 warlords2-classic	1.02	1000:2dc0	__screen_offset				37
 warlords2-classic	1.02	1000:2de5	__vram_copy				122
-warlords2-classic	1.02	1000:2e5f	bioskey				37
+warlords2-classic	1.02	1000:2e5f	bioskey	bioskey	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		37
 warlords2-classic	1.02	1000:2e84	__cputn				292
-warlords2-classic	1.02	1000:2fd2	__rom_strcmp				45
+warlords2-classic	1.02	1000:2fd2	__rom_strcmp	__rom_strcmp	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		45
 warlords2-classic	1.02	1000:2fff	__ega_installed				14
 warlords2-classic	1.02	1000:300d	__video_int				139
 warlords2-classic	1.02	1000:30b5	__crtinit				194
 warlords2-classic	1.02	1000:31a2	__heap_release_last				99
-warlords2-classic	1.02	1000:3205	__heap_join_free				113
-warlords2-classic	1.02	1000:3276	__heap_unlink				41
-warlords2-classic	1.02	1000:329f	__heap_link				55
+warlords2-classic	1.02	1000:3205	__heap_join_free	__heap_join_free	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		113
+warlords2-classic	1.02	1000:3276	__heap_unlink	__heap_unlink	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		41
+warlords2-classic	1.02	1000:329f	__heap_link	__heap_link	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		55
 warlords2-classic	1.02	1000:32d6	free				41
 warlords2-classic	1.02	1000:32ff	__heap_create				100
 warlords2-classic	1.02	1000:3363	__heap_extend				90
-warlords2-classic	1.02	1000:33bd	__heap_split				35
+warlords2-classic	1.02	1000:33bd	__heap_split	__heap_split	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		35
 warlords2-classic	1.02	1000:33e0	malloc				10
 warlords2-classic	1.02	1000:33ea	farmalloc				125
 warlords2-classic	1.02	1000:3467	__heap_grow_copy				124
@@ -167,13 +167,13 @@ warlords2-classic	1.02	1000:3f47	atoi	_atoi	Original compiler symbol: byte-ident
 warlords2-classic	1.02	1000:3f58	fflush				203
 warlords2-classic	1.02	1000:4025	flushall				66
 warlords2-classic	1.02	1000:4067	fprintf				28
-warlords2-classic	1.02	1000:4083	__ftell_adjust				130
+warlords2-classic	1.02	1000:4083	__ftell_adjust	__ftell_adjust	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		130
 warlords2-classic	1.02	1000:4105	fseek				128
 warlords2-classic	1.02	1000:4185	ftell				224
 warlords2-classic	1.02	1000:4265	getenv				112
-warlords2-classic	1.02	1000:42d5	itoa				43
-warlords2-classic	1.02	1000:4300	ultoa				29
-warlords2-classic	1.02	1000:431d	ltoa				40
+warlords2-classic	1.02	1000:42d5	itoa	itoa	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		43
+warlords2-classic	1.02	1000:4300	ultoa	ultoa	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		29
+warlords2-classic	1.02	1000:431d	ltoa	ltoa	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		40
 warlords2-classic	1.02	1000:4345	memcpy	_memcpy	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		36
 warlords2-classic	1.02	1000:4369	setmem	_setmem	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		36
 warlords2-classic	1.02	1000:438d	memset	_memset	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		31
@@ -184,10 +184,10 @@ warlords2-classic	1.02	1000:4578	putchar				20
 warlords2-classic	1.02	1000:458c	__fputn				510
 warlords2-classic	1.02	1000:478f	puts				88
 warlords2-classic	1.02	1000:47e7	setvbuf				282
-warlords2-classic	1.02	1000:4904	__strputn				64
+warlords2-classic	1.02	1000:4904	__strputn	__strputn	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		64
 warlords2-classic	1.02	1000:4944	sprintf				34
 warlords2-classic	1.02	1000:4966	vsprintf				33
-warlords2-classic	1.02	1000:4987	__sgetc				40
+warlords2-classic	1.02	1000:4987	__sgetc	__sgetc	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		40
 warlords2-classic	1.02	1000:49af	__sungetc				11
 warlords2-classic	1.02	1000:49ba	sscanf				35
 warlords2-classic	1.02	1000:49dd	vsscanf				36
@@ -230,12 +230,12 @@ warlords2-classic	1.02	1555:1ab9	FUN_1555_1ab9			w2c_scanThisArmyLoc	81
 warlords2-classic	1.02	1555:1b0a	FUN_1555_1b0a				36
 warlords2-classic	1.02	1555:1b2e	FUN_1555_1b2e				18
 warlords2-classic	1.02	1709:0000	FUN_1709_0000				37
-warlords2-classic	1.02	170b:0006	open				52
-warlords2-classic	1.02	170b:003a	close				20
-warlords2-classic	1.02	170b:004e	write				31
-warlords2-classic	1.02	170b:006d	read				31
+warlords2-classic	1.02	170b:0006	open	open	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		52
+warlords2-classic	1.02	170b:003a	close	close	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		20
+warlords2-classic	1.02	170b:004e	write	write	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		31
+warlords2-classic	1.02	170b:006d	read	read	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		31
 warlords2-classic	1.02	170b:008c	FUN_170b_008c				29
-warlords2-classic	1.02	170b:00a9	filelength				65
+warlords2-classic	1.02	170b:00a9	filelength	filelength	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		65
 warlords2-classic	1.02	1719:000a	FUN_1719_000a				77
 warlords2-classic	1.02	1719:0059	FUN_1719_0059				128
 warlords2-classic	1.02	1726:0009	FUN_1726_0009				1145
@@ -313,12 +313,12 @@ warlords2-classic	1.02	1a8b:0476	FUN_1a8b_0476				82
 warlords2-classic	1.02	1a8b:04c8	place_stack_at_step				817
 warlords2-classic	1.02	1a8b:07f9	walk_path				723
 warlords2-classic	1.02	1a8b:0acc	map_distance				24
-warlords2-classic	1.02	1a8b:0ae4	direction_between			w2c_lordsDirection	105
+warlords2-classic	1.02	1a8b:0ae4	direction_between	direction_between	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_lordsDirection	105
 warlords2-classic	1.02	1a8b:0b4d	FUN_1a8b_0b4d			w2c_lordsCurmv0	77
 warlords2-classic	1.02	1a8b:0b9a	FUN_1a8b_0b9a				181
 warlords2-classic	1.02	1a8b:0c4f	move_stack_step				203
 warlords2-classic	1.02	1a8b:0d1a	sea_change_spend_moves				91
-warlords2-classic	1.02	1b62:0005	army_add_strength				31
+warlords2-classic	1.02	1b62:0005	army_add_strength	army_add_strength	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		31
 warlords2-classic	1.02	1b62:0024	FUN_1b62_0024				32
 warlords2-classic	1.02	1b62:0044	FUN_1b62_0044				57
 warlords2-classic	1.02	1b62:007d	armies_at_tile				298
@@ -635,10 +635,10 @@ warlords2-classic	1.02	484e:0a31	FUN_484e_0a31				23
 warlords2-classic	1.02	484e:0a48	FUN_484e_0a48				33
 warlords2-classic	1.02	484e:0a69	FUN_484e_0a69				132
 warlords2-classic	1.02	484e:0aed	diplomatic_rating				458
-warlords2-classic	1.02	484e:0cc7	diplomacy_flag_pending				236
+warlords2-classic	1.02	484e:0cc7	diplomacy_flag_pending	diplomacy_flag_pending	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		236
 warlords2-classic	1.02	484e:0db3	diplomacy_apply				688
 warlords2-classic	1.02	484e:1063	diplomacy_score_update				346
-warlords2-classic	1.02	484e:11bd	diplomacy_init				165
+warlords2-classic	1.02	484e:11bd	diplomacy_init	diplomacy_init	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		165
 warlords2-classic	1.02	4976:0000	auto_ui_temple				283
 warlords2-classic	1.02	4976:011b	FUN_4976_011b				23
 warlords2-classic	1.02	4976:0132	FUN_4976_0132				53
@@ -885,7 +885,7 @@ warlords2-classic	1.02	5db9:0656	FUN_5db9_0656				126
 warlords2-classic	1.02	5db9:06d4	ai_production				369
 warlords2-classic	1.02	5db9:085f	ai_vectoring				186
 warlords2-classic	1.02	5db9:0919	ai_hero_city				146
-warlords2-classic	1.02	5db9:09ab	is_computer_turn				44
+warlords2-classic	1.02	5db9:09ab	is_computer_turn	is_computer_turn	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		44
 warlords2-classic	1.02	5db9:09d7	ai_record_battle				283
 warlords2-classic	1.02	5db9:0af2	ai_rebuilding				223
 warlords2-classic	1.02	5db9:0bd1	ai_buy_production_type				178
@@ -938,9 +938,9 @@ warlords2-classic	1.02	623c:0c7e	FUN_623c_0c7e				266
 warlords2-classic	1.02	623c:0d88	FUN_623c_0d88				33
 warlords2-classic	1.02	623c:0da9	save_ai_data				86
 warlords2-classic	1.02	623c:0dff	FUN_623c_0dff				91
-warlords2-classic	1.02	623c:0e5a	set_city_production				182
-warlords2-classic	1.02	623c:0f10	vector_city_to				197
-warlords2-classic	1.02	623c:0fd5	city_is_building				104
+warlords2-classic	1.02	623c:0e5a	set_city_production	set_city_production	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		182
+warlords2-classic	1.02	623c:0f10	vector_city_to	vector_city_to	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		197
+warlords2-classic	1.02	623c:0fd5	city_is_building	city_is_building	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		104
 warlords2-classic	1.02	623c:103d	best_production_for				408
 warlords2-classic	1.02	623c:11d5	ai_city_flag_check				244
 warlords2-classic	1.02	623c:12c9	FUN_623c_12c9				233
@@ -972,7 +972,7 @@ warlords2-classic	1.02	649c:0000	FUN_649c_0000				97
 warlords2-classic	1.02	649c:0061	FUN_649c_0061				114
 warlords2-classic	1.02	649c:00d3	FUN_649c_00d3				43
 warlords2-classic	1.02	649c:00fe	FUN_649c_00fe				109
-warlords2-classic	1.02	649c:016b	city_make_ruins				478
+warlords2-classic	1.02	649c:016b	city_make_ruins	city_make_ruins	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		478
 warlords2-classic	1.02	64d2:0000	FUN_64d2_0000				52
 warlords2-classic	1.02	64d2:0034	FUN_64d2_0034				51
 warlords2-classic	1.02	64d2:0067	FUN_64d2_0067				208
@@ -1007,7 +1007,7 @@ warlords2-classic	1.02	66d4:04ef	load_item_pool				733
 warlords2-classic	1.02	66d4:07cf	side_gold_per_city				165
 warlords2-classic	1.02	66d4:0874	hero_double_move_items				64
 warlords2-classic	1.02	66d4:08b4	hero_flight_items				64
-warlords2-classic	1.02	66d4:08f4	item_reserved				42
+warlords2-classic	1.02	66d4:08f4	item_reserved	item_reserved	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		42
 warlords2-classic	1.02	66d4:091e	mark_rich_sites				212
 warlords2-classic	1.02	66d4:09f2	FUN_66d4_09f2				324
 warlords2-classic	1.02	66d4:0b36	FUN_66d4_0b36				227
@@ -1054,7 +1054,7 @@ warlords2-classic	1.02	6a89:11af	FUN_6a89_11af				229
 warlords2-classic	1.02	6a89:1294	FUN_6a89_1294				229
 warlords2-classic	1.02	6a89:1379	FUN_6a89_1379				252
 warlords2-classic	1.02	6a89:1475	FUN_6a89_1475				97
-warlords2-classic	1.02	6bd8:0000	set_city_tiles				204
+warlords2-classic	1.02	6bd8:0000	set_city_tiles	set_city_tiles	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		204
 warlords2-classic	1.02	6bd8:00cc	setup_garrisons				398
 warlords2-classic	1.02	6bd8:025a	neutral_production_turn				295
 warlords2-classic	1.02	6bd8:0381	produce_garrison				151
@@ -1131,7 +1131,7 @@ warlords2-classic	1.02	6f8c:0d39	FUN_6f8c_0d39				15
 warlords2-classic	1.02	6f8c:0d48	FUN_6f8c_0d48				7
 warlords2-classic	1.02	6f8c:0d4f	army_can_arrive				136
 warlords2-classic	1.02	6f8c:0dd7	city_produce_army				448
-warlords2-classic	1.02	7087:0000	city_slot_of_type				51
+warlords2-classic	1.02	7087:0000	city_slot_of_type	city_slot_of_type	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		51
 warlords2-classic	1.02	7087:0033	FUN_7087_0033				49
 warlords2-classic	1.02	7087:0064	FUN_7087_0064				100
 warlords2-classic	1.02	7087:00c8	ui_choose_production				55
@@ -1139,13 +1139,13 @@ warlords2-classic	1.02	7087:00ff	city_start_chosen_production				134
 warlords2-classic	1.02	7087:0185	ui_stop_production				152
 warlords2-classic	1.02	7087:021d	FUN_7087_021d				110
 warlords2-classic	1.02	7087:028b	ui_vector_set_destination				389
-warlords2-classic	1.02	7087:0410	cities_vectoring_to				254
+warlords2-classic	1.02	7087:0410	cities_vectoring_to	cities_vectoring_to	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		254
 warlords2-classic	1.02	7087:050e	ui_vector_button				298
 warlords2-classic	1.02	7087:0638	ui_vector_help				246
 warlords2-classic	1.02	7087:072e	ui_vector_map_click				438
 warlords2-classic	1.02	7087:08e4	ui_city_dialog_map				74
-warlords2-classic	1.02	7087:0930	city_compute_defence				31
-warlords2-classic	1.02	7087:094f	city_production_count				41
+warlords2-classic	1.02	7087:0930	city_compute_defence	city_compute_defence	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		31
+warlords2-classic	1.02	7087:094f	city_production_count	city_production_count	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		41
 warlords2-classic	1.02	7087:0978	FUN_7087_0978				98
 warlords2-classic	1.02	7087:09da	auto_ui_build_production				980
 warlords2-classic	1.02	7087:0dae	FUN_7087_0dae				284
@@ -1196,14 +1196,14 @@ warlords2-classic	1.02	7563:0000	hero_offer_check				508
 warlords2-classic	1.02	7563:01fc	hero_brings_allies				261
 warlords2-classic	1.02	7563:0301	FUN_7563_0301				26
 warlords2-classic	1.02	7563:031b	hero_recruit				470
-warlords2-classic	1.02	7563:04f1	hero_add_experience				136
+warlords2-classic	1.02	7563:04f1	hero_add_experience	hero_add_experience	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		136
 warlords2-classic	1.02	7563:0579	hero_check_promotions				249
 warlords2-classic	1.02	7563:0672	hero_promote				597
 warlords2-classic	1.02	7563:08c7	FUN_7563_08c7				124
 warlords2-classic	1.02	7563:0943	FUN_7563_0943				180
 warlords2-classic	1.02	7563:09f7	FUN_7563_09f7				336
-warlords2-classic	1.02	7563:0b47	standard_planted_at				146
-warlords2-classic	1.02	7563:0bd9	standard_gone_stop_vectors				142
+warlords2-classic	1.02	7563:0b47	standard_planted_at	standard_planted_at	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		146
+warlords2-classic	1.02	7563:0bd9	standard_gone_stop_vectors	standard_gone_stop_vectors	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		142
 warlords2-classic	1.02	7563:0c67	load_hero_name				245
 warlords2-classic	1.02	7563:0d5c	auto_ui_hero_emerges				1200
 warlords2-classic	1.02	7563:120c	FUN_7563_120c				114
@@ -1453,13 +1453,13 @@ warlords2-classic	1.02	8065:2004	FUN_8065_2004				66
 warlords2-classic	1.02	8065:2046	FUN_8065_2046				46
 warlords2-classic	1.02	8065:2074	end_turn				175
 warlords2-classic	1.02	8065:2123	turn_loop				312
-warlords2-classic	1.02	8065:225b	game_turn				29
-warlords2-classic	1.02	828e:0000	refresh_map_owners				703
+warlords2-classic	1.02	8065:225b	game_turn	game_turn	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		29
+warlords2-classic	1.02	828e:0000	refresh_map_owners	refresh_map_owners	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		703
 warlords2-classic	1.02	828e:02bf	compute_upkeep				179
 warlords2-classic	1.02	828e:0372	compute_income				135
 warlords2-classic	1.02	828e:03f9	FUN_828e_03f9				81
-warlords2-classic	1.02	828e:044a	city_at				107
-warlords2-classic	1.02	828e:04b5	site_at				69
+warlords2-classic	1.02	828e:044a	city_at	city_at	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		107
+warlords2-classic	1.02	828e:04b5	site_at	site_at	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		69
 warlords2-classic	1.02	828e:04fa	nearest_city				343
 warlords2-classic	1.02	828e:0651	nearest_vector_target				172
 warlords2-classic	1.02	828e:06fd	FUN_828e_06fd				194
@@ -1656,12 +1656,12 @@ warlords2-classic	1.02a	1000:16af	FUN_1000_16af				48
 warlords2-classic	1.02a	1000:18bb	FUN_1000_18bb				175
 warlords2-classic	1.02a	1000:196c	FUN_1000_196c				201
 warlords2-classic	1.02a	1000:1a35	FUN_1000_1a35				11
-warlords2-classic	1.02a	1000:1a40	FUN_1000_1a40				42
+warlords2-classic	1.02a	1000:1a40	FUN_1000_1a40	matherr	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		42
 warlords2-classic	1.02a	1000:1a6a	FUN_1000_1a6a				68
 warlords2-classic	1.02a	1000:1aae	FUN_1000_1aae				169
-warlords2-classic	1.02a	1000:1b57	FUN_1000_1b57				44
+warlords2-classic	1.02a	1000:1b57	FUN_1000_1b57	__ftol	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		44
 warlords2-classic	1.02a	1000:1b83	FUN_1000_1b83				45
-warlords2-classic	1.02a	1000:1bb6	FUN_1000_1bb6				19
+warlords2-classic	1.02a	1000:1bb6	FUN_1000_1bb6	biostime	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		19
 warlords2-classic	1.02a	1000:1bcf	_bios_timeofday	_bios_timeofday	upstream label		33
 warlords2-classic	1.02a	1000:1bf0	FUN_1000_1bf0				73
 warlords2-classic	1.02a	1000:1c39	getdate	getdate	upstream label		27
@@ -1675,7 +1675,7 @@ warlords2-classic	1.02a	1000:1d1e	FUN_1000_1d1e	_getdate	Original compiler symbo
 warlords2-classic	1.02a	1000:1d31	FUN_1000_1d31	_gettime	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		19
 warlords2-classic	1.02a	1000:1d44	FUN_1000_1d44				7
 warlords2-classic	1.02a	1000:1d53	FUN_1000_1d53				8
-warlords2-classic	1.02a	1000:1d61	FUN_1000_1d61				145
+warlords2-classic	1.02a	1000:1d61	FUN_1000_1d61	__long_divmod	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		145
 warlords2-classic	1.02a	1000:1df2	__F_LXLSH	__F_LXLSH	upstream label		33
 warlords2-classic	1.02a	1000:1e13	FUN_1000_1e13				77
 warlords2-classic	1.02a	1000:1e79	__F_SPUSH	__F_SPUSH	upstream label		33
@@ -1685,7 +1685,7 @@ warlords2-classic	1.02a	1000:1ee5	FUN_1000_1ee5	_isatty	Original compiler symbol
 warlords2-classic	1.02a	1000:1ef6	FUN_1000_1ef6	__LONGTOA	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		130
 warlords2-classic	1.02a	1000:1f78	FUN_1000_1f78	__UTOA	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		32
 warlords2-classic	1.02a	1000:1f98	FUN_1000_1f98				41
-warlords2-classic	1.02a	1000:1fc1	FUN_1000_1fc1				23
+warlords2-classic	1.02a	1000:1fc1	FUN_1000_1fc1	__N_LXMUL	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		23
 warlords2-classic	1.02a	1000:1fd8	__N_PCMP	__N_PCMP	upstream label		33
 warlords2-classic	1.02a	1000:1ff9	FUN_1000_1ff9				17
 warlords2-classic	1.02a	1000:200a	FUN_1000_200a				38
@@ -1718,7 +1718,7 @@ warlords2-classic	1.02a	1000:2fff	FUN_1000_2fff				14
 warlords2-classic	1.02a	1000:300d	__video_int	__video_int	upstream label		139
 warlords2-classic	1.02a	1000:30b5	FUN_1000_30b5				194
 warlords2-classic	1.02a	1000:31a2	__heap_release_last	__heap_release_last	upstream label		99
-warlords2-classic	1.02a	1000:3205	FUN_1000_3205				113
+warlords2-classic	1.02a	1000:3205	FUN_1000_3205	__heap_join_free	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		113
 warlords2-classic	1.02a	1000:3276	__heap_unlink	__heap_unlink	upstream label		41
 warlords2-classic	1.02a	1000:329f	__heap_link	__heap_link	upstream label		55
 warlords2-classic	1.02a	1000:32d6	free	free	upstream label		41
@@ -1823,7 +1823,7 @@ warlords2-classic	1.02a	1555:1b0a	FUN_1555_1b0a				36
 warlords2-classic	1.02a	1555:1b2e	FUN_1555_1b2e				18
 warlords2-classic	1.02a	1709:0000	FUN_1709_0000				37
 warlords2-classic	1.02a	170b:0006	open	open	upstream label		52
-warlords2-classic	1.02a	170b:003a	FUN_170b_003a				20
+warlords2-classic	1.02a	170b:003a	FUN_170b_003a	close	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		20
 warlords2-classic	1.02a	170b:004e	write	write	upstream label		31
 warlords2-classic	1.02a	170b:006d	read	read	upstream label		31
 warlords2-classic	1.02a	170b:008c	FUN_170b_008c				29
@@ -2726,7 +2726,7 @@ warlords2-classic	1.02a	6f59:0b91	FUN_6f59_0b91				110
 warlords2-classic	1.02a	6f59:0bff	FUN_6f59_0bff				336
 warlords2-classic	1.02a	6f59:0d4f	FUN_6f59_0d4f				136
 warlords2-classic	1.02a	6f59:0dd7	FUN_6f59_0dd7				447
-warlords2-classic	1.02a	7054:0000	FUN_7054_0000				12
+warlords2-classic	1.02a	7054:0000	FUN_7054_0000	city_slot_of_type	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		12
 warlords2-classic	1.02a	7054:000d	FUN_7054_000d				38
 warlords2-classic	1.02a	7054:0033	FUN_7054_0033				49
 warlords2-classic	1.02a	7054:0064	FUN_7054_0064				100
@@ -3254,12 +3254,12 @@ warlords2-classic	1.11	1000:16af	FUN_1000_16af				48
 warlords2-classic	1.11	1000:18bb	FUN_1000_18bb				175
 warlords2-classic	1.11	1000:196c	FUN_1000_196c				201
 warlords2-classic	1.11	1000:1a35	FUN_1000_1a35				11
-warlords2-classic	1.11	1000:1a40	FUN_1000_1a40				42
+warlords2-classic	1.11	1000:1a40	FUN_1000_1a40	matherr	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		42
 warlords2-classic	1.11	1000:1a6a	FUN_1000_1a6a				68
 warlords2-classic	1.11	1000:1aae	FUN_1000_1aae				169
-warlords2-classic	1.11	1000:1b57	FUN_1000_1b57				44
+warlords2-classic	1.11	1000:1b57	FUN_1000_1b57	__ftol	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		44
 warlords2-classic	1.11	1000:1b83	FUN_1000_1b83				45
-warlords2-classic	1.11	1000:1bb6	FUN_1000_1bb6				19
+warlords2-classic	1.11	1000:1bb6	FUN_1000_1bb6	biostime	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		19
 warlords2-classic	1.11	1000:1bcf	_bios_timeofday	_bios_timeofday	upstream label		33
 warlords2-classic	1.11	1000:1bf0	FUN_1000_1bf0				73
 warlords2-classic	1.11	1000:1c39	getdate	getdate	upstream label		27
@@ -3273,7 +3273,7 @@ warlords2-classic	1.11	1000:1d1e	FUN_1000_1d1e	_getdate	Original compiler symbol
 warlords2-classic	1.11	1000:1d31	FUN_1000_1d31	_gettime	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		19
 warlords2-classic	1.11	1000:1d44	FUN_1000_1d44				7
 warlords2-classic	1.11	1000:1d53	FUN_1000_1d53				8
-warlords2-classic	1.11	1000:1d61	FUN_1000_1d61				145
+warlords2-classic	1.11	1000:1d61	FUN_1000_1d61	__long_divmod	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		145
 warlords2-classic	1.11	1000:1df2	__F_LXLSH	__F_LXLSH	upstream label		33
 warlords2-classic	1.11	1000:1e13	FUN_1000_1e13				77
 warlords2-classic	1.11	1000:1e79	__F_SPUSH	__F_SPUSH	upstream label		33
@@ -3283,7 +3283,7 @@ warlords2-classic	1.11	1000:1ee5	FUN_1000_1ee5	_isatty	Original compiler symbol:
 warlords2-classic	1.11	1000:1ef6	FUN_1000_1ef6	__LONGTOA	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		130
 warlords2-classic	1.11	1000:1f78	FUN_1000_1f78	__UTOA	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		32
 warlords2-classic	1.11	1000:1f98	FUN_1000_1f98				41
-warlords2-classic	1.11	1000:1fc1	FUN_1000_1fc1				23
+warlords2-classic	1.11	1000:1fc1	FUN_1000_1fc1	__N_LXMUL	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		23
 warlords2-classic	1.11	1000:1fd8	__N_PCMP	__N_PCMP	upstream label		33
 warlords2-classic	1.11	1000:1ff9	FUN_1000_1ff9				17
 warlords2-classic	1.11	1000:200a	FUN_1000_200a				38
@@ -3316,7 +3316,7 @@ warlords2-classic	1.11	1000:2fff	FUN_1000_2fff				14
 warlords2-classic	1.11	1000:300d	__video_int	__video_int	upstream label		139
 warlords2-classic	1.11	1000:30b5	FUN_1000_30b5				194
 warlords2-classic	1.11	1000:31a2	__heap_release_last	__heap_release_last	upstream label		99
-warlords2-classic	1.11	1000:3205	FUN_1000_3205				113
+warlords2-classic	1.11	1000:3205	FUN_1000_3205	__heap_join_free	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		113
 warlords2-classic	1.11	1000:3276	__heap_unlink	__heap_unlink	upstream label		41
 warlords2-classic	1.11	1000:329f	__heap_link	__heap_link	upstream label		55
 warlords2-classic	1.11	1000:32d6	free	free	upstream label		41
@@ -3364,9 +3364,9 @@ warlords2-classic	1.11	1000:410e	__ftell_adjust	__ftell_adjust	upstream label		1
 warlords2-classic	1.11	1000:4190	FUN_1000_4190				128
 warlords2-classic	1.11	1000:4210	FUN_1000_4210				224
 warlords2-classic	1.11	1000:42f0	FUN_1000_42f0				112
-warlords2-classic	1.11	1000:4360	FUN_1000_4360				43
-warlords2-classic	1.11	1000:438b	FUN_1000_438b				29
-warlords2-classic	1.11	1000:43a8	FUN_1000_43a8				40
+warlords2-classic	1.11	1000:4360	FUN_1000_4360	itoa	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		43
+warlords2-classic	1.11	1000:438b	FUN_1000_438b	ultoa	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		29
+warlords2-classic	1.11	1000:43a8	FUN_1000_43a8	ltoa	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		40
 warlords2-classic	1.11	1000:43d0	memcpy	_memcpy	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		36
 warlords2-classic	1.11	1000:43f4	setmem	_setmem	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		36
 warlords2-classic	1.11	1000:4418	memset	_memset	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		31
@@ -3380,7 +3380,7 @@ warlords2-classic	1.11	1000:4872	FUN_1000_4872				282
 warlords2-classic	1.11	1000:498f	FUN_1000_498f				89
 warlords2-classic	1.11	1000:49e8	FUN_1000_49e8				65
 warlords2-classic	1.11	1000:4a48	FUN_1000_4a48				195
-warlords2-classic	1.11	1000:4c68	FUN_1000_4c68				64
+warlords2-classic	1.11	1000:4c68	FUN_1000_4c68	__strputn	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		64
 warlords2-classic	1.11	1000:4ca8	FUN_1000_4ca8				34
 warlords2-classic	1.11	1000:4cca	FUN_1000_4cca				33
 warlords2-classic	1.11	1000:4ceb	__sgetc	__sgetc	upstream label		40
@@ -3430,7 +3430,7 @@ warlords2-classic	1.11	1592:1b3f	FUN_1592_1b3f				36
 warlords2-classic	1.11	1592:1b63	FUN_1592_1b63				18
 warlords2-classic	1.11	1749:0005	FUN_1749_0005				37
 warlords2-classic	1.11	174b:000a	open	open	upstream label		52
-warlords2-classic	1.11	174b:003e	FUN_174b_003e				20
+warlords2-classic	1.11	174b:003e	FUN_174b_003e	close	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		20
 warlords2-classic	1.11	174b:0052	write	write	upstream label		31
 warlords2-classic	1.11	174b:0071	read	read	upstream label		31
 warlords2-classic	1.11	174b:0090	FUN_174b_0090				29

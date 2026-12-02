@@ -77,6 +77,15 @@ def main():
     parser.add_argument("--write", action="store_true", help="Regenerate the repository indexes")
     args = parser.parse_args()
     editions = read_table(RESEARCH / "editions.tsv")
+    classic_matches = {}
+    for row in read_table(RESEARCH / "classic-edition-matches.tsv"):
+        for edition, prefix in ((row["edition"], ""), ("1.02", "baseline_")):
+            key = (edition, row[prefix + "address"])
+            evidence = (row["community_name"], int(row[prefix + "file_offset"], 16),
+                        int(row["bytes"]), row[prefix + "sha256"])
+            if key in classic_matches and classic_matches[key] != evidence:
+                raise ValueError(f"Conflicting Classic edition evidence at {key}")
+            classic_matches[key] = evidence
     donor_names = {}
     for record in read_table(RESEARCH / "donor-symbols.tsv"):
         key = (record["family"], record["edition"], record["address"])
@@ -119,6 +128,15 @@ def main():
         labels = evidence_labels(folder, family)
         for address, item in index.items():
             label, basis = labels.get(address, ("", ""))
+            match = classic_matches.get((version, address)) if family.endswith("classic") else None
+            if match:
+                hand_name, start, length, digest = match
+                if (start != int(item["original_file_offset"], 16) or
+                        hashlib.sha256(image[start:start + length]).hexdigest() != digest):
+                    raise ValueError(f"Classic edition comparison differs at {version} {address}")
+                if hand_name and not label:
+                    label = hand_name
+                    basis = "Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)"
             donor = donor_names.get((family, version, address))
             if donor:
                 start = int(donor["file_offset"], 16)

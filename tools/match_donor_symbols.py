@@ -21,7 +21,7 @@ def table(path):
         return list(csv.DictReader(stream, delimiter="\t"))
 
 
-def routine(image, start, limit):
+def routine(image, start, limit, *, reject_indirect_calls=False):
     """Follow every reachable branch; exclude bodies with gaps, tail jumps or undecoded bytes."""
     pending = [0]
     visited = {}
@@ -52,6 +52,8 @@ def routine(image, start, limit):
             elif ins.bytes[0] == 0x9a and ins.size == 5:
                 offset, segment = struct.unpack_from("<HH", ins.bytes, 1)
                 calls.append((i, "far", segment * 16 + offset))
+            elif reject_indirect_calls:
+                return
         pending.append(i + ins.size)
     end = 0
     for start_ip, length in sorted(visited.items()):

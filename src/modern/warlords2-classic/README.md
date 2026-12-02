@@ -193,7 +193,7 @@ $game = "C:/Games/Warlords II Classic"
   "$game/TUTORIA/TUTORIA" "$game/TERRAIN0/ARMYTYPE.DAT" 1.02a 1
 ```
 
-With the local tutorial data this opens Origin, shows 434 gold and offers Light Inf. Selecting slot 1 queues that unit for one turn. The 16-bit DOS build takes the same arguments. The default run stops after the opening production choice. The interactive mode continues through subsequent turns. The program currently uses the scenario’s stored site records. Quest and hero-offer decisions, combat resolution, full computer strategy and the graphical interface remain outside the console. The adapter reads `.SCN`, `.MAP`, `.RD` and either local army definition file. [Scenario adapter](scenario_start.c) · [Startup routines](startup.c)
+With the local tutorial data this opens Origin, shows 434 gold and offers Light Inf. Selecting slot 1 queues that unit for one turn. The 16-bit DOS build takes the same arguments. The default run stops after the opening production choice. The interactive mode continues through subsequent turns. New games generate sites from the original scenario and its item pool. Saved games retain the stored sites. Quest and hero-offer decisions, combat resolution, full computer strategy and the graphical interface remain outside the console. The adapter reads `.SCN`, `.MAP`, `.RD`, an available `.ITM` item pool and either local army definition file. [Scenario adapter](scenario_start.c) · [Startup routines](startup.c)
 
 Classic replaces unit type 5 in the scenario's production choices, refreshes each slot from the army database, sorts by the absolute signed database value at byte 30, then rolls for local variations in strength, movement, cost and training time. The first active home city becomes the starting point for distributing additional cities when that option is enabled. Defenders are produced in reverse city-table order. Classic 1.11 rolls for one to four defenders in a distributed game, where the two early releases create one per city. The 1.02 research index supplies labels including `setup_capitals`, `setup_city_production` and `setup_garrisons`. Warlords III provides a comparable capital-assignment phase. Its scenario data format differs. [Original entry evidence](name-map.tsv) · [Warlords III city initialization](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/load.cpp#L1303)
 
@@ -223,4 +223,18 @@ Use `--resume` with a Classic save path in place of the scenario prefix to conti
 ```powershell
 & build/classic-native/src/modern/warlords2-classic/Release/W2START.exe `
   "C:/Games/Warlords II Classic/SAVE/A14T20S4.SAV" "$game/TERRAIN0/ARMYTYPE.DAT" 1.02a --resume
+```
+
+
+### Site and treasure setup
+
+Before assigning capitals, Classic marks three tenths of the sites as rich. Temples keep their type. The game reads names and powers from the scenario’s fixed-width `.ITM` file, chooses fourteen distinct items, and reserves some slots for stronger powers. Each placed item and site record point to each other. The remaining sites receive contents and guards based on richness and distance from an active capital. With hidden sites enabled, rich sites start undiscovered. If the item file is absent, the original keeps the scenario’s existing item records. [Setup rules](sites.c)
+
+Classic 1.11 builds its guardian lists from the chosen army database. Earlier releases use fixed lists. The 1.11 item placement code can abandon a placement after repeated attempts. Each executable matched 21 seeded worlds built from the seven original maps, 161 placed items, 180 rich sites and the exact DOS random-generator state. The comparisons cover all 22 item records, the complete map and all site types, contents, guards and discovery flags. They then use the generated world and the continuing random state for the starting cities, defenders and first human production order. The test supplies local file reads at the DOS file service boundary. The executable itself parses the item rows, draws the items and assigns them. Full-game seed parity also depends on the original AI setup between capital assignment and garrison setup. The console currently omits its AI city-neighbour tables, initial political scoring and fog-of-war initialization. Warlords III has corresponding ruin and site setup functions with a different scenario layout. [Warlords III ruin initialization](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/load.cpp#L1080) · [Warlords III site initialization](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/load.cpp#L1185) · [Original executable comparison](tests/sites_dos.py) · [Asset-free site test](tests/sites_test.c)
+
+```powershell
+python src/modern/warlords2-classic/tests/sites_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
+  "C:/Games/Warlords II Classic"
 ```

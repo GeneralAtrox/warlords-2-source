@@ -19,7 +19,7 @@ def run(native, dos, dosbox, install, save=None):
         batch = ["@echo off"]
         for name in names:
             base = install / name / name
-            for ext in (".SCN", ".MAP", ".RD"):
+            for ext in (".SCN", ".MAP", ".RD", ".ITM"):
                 shutil.copyfile(base.with_suffix(ext), work / (name + ext))
             for version in ("1.02", "1.02a", "1.11"):
                 output = subprocess.run(

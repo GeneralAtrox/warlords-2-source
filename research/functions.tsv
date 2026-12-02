@@ -1002,13 +1002,13 @@ warlords2-classic	1.02	6536:17c9	FUN_6536_17c9				73
 warlords2-classic	1.02	6536:1812	FUN_6536_1812				92
 warlords2-classic	1.02	6536:186e	FUN_6536_186e				246
 warlords2-classic	1.02	6536:1964	FUN_6536_1964				105
-warlords2-classic	1.02	66d4:0000	setup_random_sites				1263
-warlords2-classic	1.02	66d4:04ef	load_item_pool				733
+warlords2-classic	1.02	66d4:0000	setup_random_sites			w2c_setupRandomSites	1263
+warlords2-classic	1.02	66d4:04ef	load_item_pool			w2c_loadItemPool	733
 warlords2-classic	1.02	66d4:07cf	side_gold_per_city			w2c_sideGoldPerCity	165
 warlords2-classic	1.02	66d4:0874	hero_double_move_items			w2c_heroDoubleMoveItems	64
 warlords2-classic	1.02	66d4:08b4	hero_flight_items			w2c_heroFlightItems	64
-warlords2-classic	1.02	66d4:08f4	item_reserved	item_reserved	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		42
-warlords2-classic	1.02	66d4:091e	mark_rich_sites				212
+warlords2-classic	1.02	66d4:08f4	item_reserved	item_reserved	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_itemReserved	42
+warlords2-classic	1.02	66d4:091e	mark_rich_sites			w2c_markRichSites	212
 warlords2-classic	1.02	66d4:09f2	FUN_66d4_09f2			w2c_updateSiteTiles	324
 warlords2-classic	1.02	66d4:0b36	FUN_66d4_0b36				227
 warlords2-classic	1.02	66d4:0c21	FUN_66d4_0c21				47
@@ -2601,13 +2601,13 @@ warlords2-classic	1.02a	64f9:17c9	FUN_64f9_17c9				73
 warlords2-classic	1.02a	64f9:1812	FUN_64f9_1812				92
 warlords2-classic	1.02a	64f9:186e	FUN_64f9_186e				246
 warlords2-classic	1.02a	64f9:1964	FUN_64f9_1964				105
-warlords2-classic	1.02a	6697:0000	FUN_6697_0000				1263
-warlords2-classic	1.02a	6697:04ef	FUN_6697_04ef				733
+warlords2-classic	1.02a	6697:0000	FUN_6697_0000			w2c_setupRandomSites	1263
+warlords2-classic	1.02a	6697:04ef	FUN_6697_04ef			w2c_loadItemPool	733
 warlords2-classic	1.02a	6697:07cf	FUN_6697_07cf			w2c_sideGoldPerCity	165
 warlords2-classic	1.02a	6697:0874	FUN_6697_0874			w2c_heroDoubleMoveItems	64
 warlords2-classic	1.02a	6697:08b4	FUN_6697_08b4			w2c_heroFlightItems	64
-warlords2-classic	1.02a	6697:08f4	item_reserved	item_reserved	upstream label		42
-warlords2-classic	1.02a	6697:091e	mark_rich_sites	mark_rich_sites	upstream label		212
+warlords2-classic	1.02a	6697:08f4	item_reserved	item_reserved	upstream label	w2c_itemReserved	42
+warlords2-classic	1.02a	6697:091e	mark_rich_sites	mark_rich_sites	upstream label	w2c_markRichSites	212
 warlords2-classic	1.02a	6697:09f2	FUN_6697_09f2			w2c_updateSiteTiles	324
 warlords2-classic	1.02a	6697:0b36	FUN_6697_0b36				227
 warlords2-classic	1.02a	6697:0c21	FUN_6697_0c21				47
@@ -4226,13 +4226,13 @@ warlords2-classic	1.11	6773:18bb	FUN_6773_18bb				73
 warlords2-classic	1.11	6773:1904	FUN_6773_1904				92
 warlords2-classic	1.11	6773:1960	FUN_6773_1960				246
 warlords2-classic	1.11	6773:1a56	FUN_6773_1a56				105
-warlords2-classic	1.11	6920:0000	FUN_6920_0000				1347
-warlords2-classic	1.11	6920:0543	FUN_6920_0543				733
+warlords2-classic	1.11	6920:0000	FUN_6920_0000			w2c_setupRandomSites	1347
+warlords2-classic	1.11	6920:0543	FUN_6920_0543			w2c_loadItemPool	733
 warlords2-classic	1.11	6920:0823	FUN_6920_0823			w2c_sideGoldPerCity	165
 warlords2-classic	1.11	6920:08c8	FUN_6920_08c8			w2c_heroDoubleMoveItems	64
 warlords2-classic	1.11	6920:0908	FUN_6920_0908			w2c_heroFlightItems	64
-warlords2-classic	1.11	6920:0948	item_reserved	item_reserved	upstream label		42
-warlords2-classic	1.11	6920:0972	mark_rich_sites	mark_rich_sites	upstream label		212
+warlords2-classic	1.11	6920:0948	item_reserved	item_reserved	upstream label	w2c_itemReserved	42
+warlords2-classic	1.11	6920:0972	mark_rich_sites	mark_rich_sites	upstream label	w2c_markRichSites	212
 warlords2-classic	1.11	6920:0a46	FUN_6920_0a46			w2c_updateSiteTiles	324
 warlords2-classic	1.11	6920:0b8a	FUN_6920_0b8a				227
 warlords2-classic	1.11	6920:0c75	FUN_6920_0c75				47
@@ -4240,7 +4240,7 @@ warlords2-classic	1.11	6920:0ca4	FUN_6920_0ca4				703
 warlords2-classic	1.11	6920:0f63	FUN_6920_0f63				33
 warlords2-classic	1.11	6920:0f84	FUN_6920_0f84				33
 warlords2-classic	1.11	6920:0fa5	auto_file_hitem_gfx	auto_file_hitem_gfx	upstream heuristic		30
-warlords2-classic	1.11	6920:0fc3	FUN_6920_0fc3				437
+warlords2-classic	1.11	6920:0fc3	FUN_6920_0fc3			w2c_rankSiteGuardians	437
 warlords2-classic	1.11	6a39:0000	FUN_6a39_0000				1271
 warlords2-classic	1.11	6a39:04f7	FUN_6a39_04f7				43
 warlords2-classic	1.11	6a39:0522	FUN_6a39_0522				900

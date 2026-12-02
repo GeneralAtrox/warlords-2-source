@@ -1,6 +1,7 @@
 /* Console adapter for the recovered Classic city setup and opening human turn. */
 #include "startup.h"
 #include "random.h"
+#include "sites.h"
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -12,6 +13,8 @@ static uint16_t *tiles;
 static uint8_t defence[MAX_CITIES], traits[W2C_UNIT_TYPES * 6], diplomacy[80], fly[W2C_UNIT_TYPES];
 static W2cCity cities[MAX_CITIES];
 static W2cSite sites[MAX_SITES];
+static uint8_t site_contents[MAX_SITES], site_guards[MAX_SITES], item_pool[4 + 26 * 50];
+static size_t item_pool_bytes;
 static W2cItem items[22];
 static W2cCityProduction production[MAX_CITIES];
 static W2cSelectedArmy *armies;
@@ -62,6 +65,24 @@ static int read_scenario_file(const char *prefix, const char *ext, void *data, s
     strcpy(path, prefix);
     strcat(path, ext);
     return read_file(path, data, length);
+}
+
+static int read_item_file(const char *prefix)
+{
+    char path[512];
+    if (strlen(prefix) + 4 >= sizeof(path))
+        return 0;
+    strcpy(path, prefix);
+    strcat(path, ".ITM");
+    FILE *f = fopen(path, "rb");
+    if (!f)
+        return errno == ENOENT;
+    item_pool_bytes = fread(item_pool, 1, sizeof(item_pool), f);
+    int ok = item_pool_bytes > 0 && fgetc(f) == EOF && !ferror(f);
+    fclose(f);
+    if (!ok)
+        fprintf(stderr, "Invalid Classic item file: %s\n", path);
+    return ok;
 }
 
 static int in_map(W2cPoint p, int margin)
@@ -164,6 +185,8 @@ static int connect_scenario(int later, int validate_homes, int saved)
         if (!in_map(sites[i].position, 0))
             return 0;
         sites[i].type = row[24];
+        site_contents[i] = row[25];
+        site_guards[i] = row[26];
         sites[i].rich = (uint16_t)word(row + 27);
         sites[i].revealed_to = (uint16_t)word(row + 29);
     }
@@ -263,6 +286,11 @@ static int connect_scenario(int later, int validate_homes, int saved)
     w2c_nextSide(&turn);
     W2cStartup start = {&turn, cities, defence, types, 0, roll, NULL};
     start.distribute_cities = word(scenario + 0x128);
+    W2cSiteSetup site_setup = {sites, items, site_contents, site_guards, NULL, 0, &random_state};
+    site_setup.item_file = item_pool_bytes ? item_pool : NULL;
+    site_setup.item_bytes = item_pool_bytes;
+    if (!w2c_setupRandomSites(&start, &site_setup))
+        return 0;
     w2c_setupCapitals(&start);
     w2c_setupGarrisons(&start);
     w2c_diplomacyInit(&turn, word(scenario + 0x11c));
@@ -442,7 +470,8 @@ int main(int argc, char **argv)
         }
     } else if (!read_scenario_file(argv[1], ".SCN", scenario, sizeof(scenario)) ||
                !read_scenario_file(argv[1], ".MAP", tiles, CELLS * sizeof(*tiles)) ||
-               !read_scenario_file(argv[1], ".RD", overlay, CELLS * sizeof(*overlay)))
+               !read_scenario_file(argv[1], ".RD", overlay, CELLS * sizeof(*overlay)) ||
+               !read_item_file(argv[1]))
         return 1;
     if (!connect_scenario(strcmp(argv[3], "1.11") == 0, strcmp(argv[3], "1.02") != 0, saved)) {
         fputs("Unsupported Classic scenario or save.\n", stderr);

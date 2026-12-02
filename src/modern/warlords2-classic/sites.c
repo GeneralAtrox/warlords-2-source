@@ -1,0 +1,216 @@
+#include "sites.h"
+
+int16_t w2c_itemReserved(const W2cItem *item)
+{
+    return item->power == 6 || item->power == 5 || (item->power == 2 && item->amount > 1) || item->power == 8;
+}
+
+void w2c_markRichSites(W2cTurn *turn, W2cSiteSetup *s)
+{
+    int count = turn->world->site_count;
+    for (int i = 0; i < count; ++i) {
+        s->sites[i].rich = 0;
+        s->sites[i].revealed_to = 255;
+    }
+    for (int j = 0; j < 3 * count / 10; ++j) {
+        int i;
+        do {
+            i = w2c_dice(s->random, 1, count, -1);
+        } while (s->sites[i].type == 1 || s->sites[i].rich);
+        s->sites[i].rich = 1;
+        if (turn->hide_sites)
+            s->sites[i].revealed_to = 0;
+    }
+}
+
+int w2c_loadItemPool(W2cSiteSetup *s, int16_t reserved)
+{
+    if (!s->item_file)
+        return 1; /* DOS returns immediately if the file cannot be opened. */
+    const uint8_t *file = s->item_file;
+    if (s->item_bytes < 4 || file[0] < '0' || file[0] > '9' || file[1] < '0' || file[1] > '9')
+        return 0;
+    int entries = (file[0] - '0') * 10 + file[1] - '0';
+    if (entries < 14 || entries > 50 || s->item_bytes < 4u + 26u * entries)
+        return 0;
+    uint8_t used[50] = {0}, reserved_item[50];
+    int rare = 0;
+    for (int i = 0; i < entries; ++i) {
+        const uint8_t *row = file + 4 + 26 * i;
+        W2cItem candidate;
+        candidate.power = (int8_t)(row[21] - '0');
+        candidate.amount = (int8_t)(row[23] - '0');
+        reserved_item[i] = (uint8_t)w2c_itemReserved(&candidate);
+        rare += reserved_item[i];
+    }
+    if (rare < reserved || entries - rare < 14 - reserved)
+        return 0;
+    for (int i = 8; i < 22; ++i) {
+        int n;
+        do {
+            n = w2c_dice(s->random, 1, entries, -1);
+        } while (used[n] || reserved_item[n] != (i < 8 + reserved));
+        used[n] = 1;
+        const uint8_t *row = file + 4 + 26 * n;
+        W2cItem *item = &s->items[i];
+        int k = 0;
+        while (k < 19 && row[k] && row[k] != ' ') {
+            item->name[k] = row[k] == '_' ? ' ' : (char)row[k];
+            ++k;
+        }
+        item->name[k] = 0;
+        item->power = (int8_t)(row[21] - '0');
+        item->amount = (int8_t)(row[23] - '0');
+    }
+    return 1;
+}
+
+static int word(const uint8_t *row, int i)
+{
+    return (int16_t)((uint16_t)row[i] | (uint16_t)row[i + 1] << 8);
+}
+
+void w2c_rankSiteGuardians(const uint8_t *types, uint8_t *rich, uint8_t *distant, uint8_t *nearby, int16_t nr,
+                           int16_t nd, int16_t nn)
+{
+    int rank[29], idx = 0;
+    uint8_t unit[29], row[62];
+    for (int id = 0; id < 29; ++id) {
+        if (id == 5 || id == 28)
+            continue;
+        w2c_armytypeLookup(types, id, row);
+        if (!word(row, 48))
+            continue;
+        int score = word(row, 22) + 3 * (word(row, 40) + word(row, 42) + word(row, 44) + word(row, 46)) +
+                    2 * (word(row, 52) + word(row, 54)) + word(row, 28) / 5;
+        int j = idx++;
+        for (; j > 0 && score < rank[j - 1]; --j) {
+            rank[j] = rank[j - 1];
+            unit[j] = unit[j - 1];
+        }
+        rank[j] = score;
+        unit[j] = (uint8_t)id;
+    }
+    if (!idx)
+        return;
+    int last = idx - 1;
+    for (int i = 0; i < nr; ++i) {
+        rich[i] = unit[last];
+        if (last > 0)
+            --last;
+    }
+    for (int i = 0; i < nd; ++i) {
+        distant[i] = unit[last];
+        if (last > 0)
+            --last;
+    }
+    /* The DOS index starts at zero and only increments when already positive. */
+    for (int i = 0; i < nn; ++i)
+        nearby[i] = unit[0];
+}
+
+static int near_capital(const W2cTurn *t, W2cPoint point)
+{
+    for (int i = 0; i < 8; ++i)
+        if (t->active[i] && w2c_lordsDistance(t->home[i].x, t->home[i].y, point.x, point.y) < 15)
+            return 1;
+    return 0;
+}
+
+int w2c_setupRandomSites(W2cStartup *startup, W2cSiteSetup *s)
+{
+    W2cTurn *t = startup->turn;
+    int n = t->world->site_count, eligible = 0;
+    if (n < 0 || n > 40)
+        return 0;
+    uint8_t used[40] = {0};
+    uint8_t rich_guards[4] = {25, 23, 27, 19}, distant_guards[3] = {24, 20, 26}, nearby_guards[2] = {22, 20};
+    static const uint8_t rich_contents[3] = {5, 5, 4}, distant_contents[5] = {3, 4, 5, 3, 4},
+                         nearby_contents[3] = {3, 4, 5};
+    int latest = t->world->selection->movement->search->edition == W2C_CLASSIC_111;
+    if (latest)
+        w2c_rankSiteGuardians(startup->unit_records, rich_guards, distant_guards, nearby_guards, 4, 3, 2);
+    for (int i = 0; i < n; ++i)
+        eligible += s->sites[i].type != 1;
+    if (eligible < n * 3 / 10)
+        return 0;
+    w2c_markRichSites(t, s);
+    int reserved = n * 2 / 10;
+    if (!w2c_loadItemPool(s, reserved))
+        return 0;
+    int active_reserved = w2c_dice(s->random, 2, 3, 1);
+    if (active_reserved > reserved)
+        active_reserved = reserved;
+    for (int i = 0; i < n; ++i) {
+        W2cPoint p = s->sites[i].position;
+        t->world->tiles[(unsigned)p.y * W2C_MAP_WIDTH + p.x] &= 0xbfff;
+        used[i] = (uint8_t)(s->sites[i].type == 1);
+    }
+    int limit = n / 3 + w2c_dice(s->random, 1, 5, -3) + 8;
+    if (limit > 22)
+        limit = 22;
+    /* The original early editions retry forever when presented with an impossible pool. */
+    if (!latest) {
+        int available[2] = {0, 0};
+        for (int i = 0; i < n; ++i)
+            if (!used[i])
+                ++available[s->sites[i].rich != 0];
+        for (int i = 8; i < limit; ++i)
+            if (i < 8 + active_reserved || i >= 8 + reserved)
+                if (--available[w2c_itemReserved(&s->items[i])] < 0)
+                    return 0;
+    }
+    for (int i = 8; i < 22; ++i) {
+        W2cItem *item = &s->items[i];
+        item->location = 0;
+        if (i >= limit || (i >= 8 + active_reserved && i < 8 + reserved))
+            continue;
+        int rare = w2c_itemReserved(item), attempts = 0, j;
+        if (!n || (rare && n * 3 / 10 == 0))
+            return 0;
+        do {
+            ++attempts;
+            j = w2c_dice(s->random, 1, n, -1);
+            if (rare != (s->sites[j].rich != 0))
+                continue;
+            if (!used[j]) {
+                used[j] = 1;
+                break;
+            }
+            if (latest && attempts >= 101)
+                break;
+        } while (1);
+        item->carrier = (int16_t)j;
+        if (!latest || attempts < 101) {
+            item->location = 2;
+            s->sites[j].type = 2;
+            s->contents[j] = (uint8_t)i;
+        }
+    }
+    for (int i = 0; i < n; ++i) {
+        if (used[i])
+            continue;
+        W2cSite *site = &s->sites[i];
+        if (site->rich)
+            site->type = rich_contents[w2c_dice(s->random, 1, 3, -1)];
+        else if (near_capital(t, site->position))
+            site->type = nearby_contents[w2c_dice(s->random, 1, 3, -1)];
+        else
+            site->type = distant_contents[w2c_dice(s->random, 1, 5, -1)];
+        s->contents[i] = 0;
+    }
+    for (int i = 0; i < n; ++i) {
+        W2cSite *site = &s->sites[i];
+        if (site->type == 1)
+            s->guards[i] = 0;
+        else if (site->type != 5)
+            s->guards[i] = (uint8_t)w2c_dice(s->random, 1, 9, 0);
+        else if (site->rich)
+            s->guards[i] = rich_guards[w2c_dice(s->random, 1, 4, -1)];
+        else if (near_capital(t, site->position))
+            s->guards[i] = nearby_guards[w2c_dice(s->random, 1, 2, -1)];
+        else
+            s->guards[i] = distant_guards[w2c_dice(s->random, 1, 3, -1)];
+    }
+    return 1;
+}

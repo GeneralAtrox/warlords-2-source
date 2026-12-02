@@ -16,8 +16,7 @@ typedef enum {
     W2C_HUMAN_TURN,
     W2C_CHECK_ELIMINATIONS,
     W2C_CHECK_VICTORY,
-    W2C_NEUTRAL_PRODUCTION,
-    W2C_WRITE_HISTORY,
+    W2C_WRITE_HISTORY = 13,
     W2C_DRAW_TURN_STRIP,
     W2C_ROLL_SIDE,
     W2C_BEGIN_SITE_REDRAW,
@@ -36,6 +35,9 @@ typedef struct W2cTurn {
     int16_t (*service)(struct W2cTurn *, W2cTurnEvent, int16_t argument);
     int16_t hide_sites, cities_owned[8];
     W2cPoint home[8], capitol[8];
+    struct W2cCityProduction *production;
+    const uint8_t *unit_traits; /* 29 rows, six bytes per unit type. */
+    int16_t neutral_level, gold[8], enhanced[8];
 } W2cTurn;
 
 void w2c_refreshMapOwners(W2cArmyWorld *world);

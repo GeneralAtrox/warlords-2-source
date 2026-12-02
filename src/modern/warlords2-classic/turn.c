@@ -1,5 +1,6 @@
 #include "turn.h"
 #include "search.h"
+#include "production.h"
 
 void w2c_refreshMapOwners(W2cArmyWorld *world)
 {
@@ -83,7 +84,7 @@ void w2c_nextSide(W2cTurn *turn)
             turn->service(turn, W2C_CHECK_ELIMINATIONS, 0);
             turn->service(turn, W2C_CHECK_VICTORY, 0);
             /* The DOS call between victory and production has an empty body. */
-            turn->service(turn, W2C_NEUTRAL_PRODUCTION, 0);
+            w2c_doNeutralProduction(turn);
             turn->service(turn, W2C_WRITE_HISTORY, 0);
             turn->service(turn, W2C_DRAW_TURN_STRIP, 1);
         }

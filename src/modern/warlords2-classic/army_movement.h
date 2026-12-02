@@ -37,6 +37,7 @@ typedef struct W2cArmyWorld {
     int16_t site_count;
     uint32_t (*event)(struct W2cArmyWorld *, W2cMoveEvent, W2cPoint);
     int16_t player_level; /* The error-sound branch reads the side's level directly. */
+    int16_t army_capacity; /* DOS reserves 1,000 slots. Free slots have owner 255. */
 } W2cArmyWorld;
 
 W2cSelectedArmy *w2c_armiesAtTile(W2cArmyWorld *world, W2cPoint tile, int16_t *count);

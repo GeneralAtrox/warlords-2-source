@@ -8,6 +8,8 @@ typedef struct {
     int8_t movement_points;
     uint8_t type, owner;
     uint16_t flags;
+    int8_t base_movement, strength, home_city, experience, upkeep;
+    uint8_t orders, vector, arrival, reserved;
 } W2cSelectedArmy;
 
 typedef struct {

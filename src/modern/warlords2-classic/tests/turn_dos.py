@@ -28,7 +28,8 @@ Turn._fields_ = [
     ("order", WORD * 8), ("index", WORD), ("wrap", WORD), ("random_order", WORD), ("displayed", WORD),
     ("round", U16), ("game_over", WORD), ("stop", WORD), ("after_ai", WORD), ("force_ai", WORD),
     ("service", Service), ("hide_sites", WORD), ("cities_owned", WORD * 8),
-    ("home", Point * 8), ("capitol", Point * 8),
+    ("home", Point * 8), ("capitol", Point * 8), ("production",ct.c_void_p),
+    ("unit_traits",ct.POINTER(U8)), ("neutral_level",WORD), ("gold",WORD*8), ("enhanced",WORD*8),
 ]
 
 
@@ -38,13 +39,18 @@ class TurnDOS(MoveDOS):
         for name in ("turnLoop", "nextSide", "setTurnOrder", "refreshMapOwners", "flagPendingDiplomacy",
                      "disembarkCityArmies", "getCityAt", "getNearestCityAt", "countCitiesOwned", "updateSiteTiles"):
             load_overlay(self, binary, folder, name)
+        for name in ("doNeutralProduction","produceGarrison","cityIsBuilding","bestProductionFor",
+                     "setCityProduction","gameTurn","vectorCityTo"):
+            load_overlay(self,binary,folder,name)
+        load_overlay(self,binary,folder,"cityProduceArmy",end_ip=0x0f97 if version=="1.02a" else None)
+        load_overlay(self,binary,folder,"citySlotOfType",end_ip=0x33 if version=="1.02a" else None)
         load_overlay(self, binary, folder, "repositionCapitol", end_ip=0x12a7 if version == "1.11" else None)
         with (folder/"calls.tsv").open() as stream:
             edges = list(csv.DictReader(stream, delimiter="\t"))
         self.turn_hooks = {}
         for name, jobs in (
             ("turnLoop", (0,1,2,None,None,None,None,None,None,3,4,5,6,7,None,8,9)),
-            ("nextSide", (None,10,11,-1,12,13,14)),
+            ("nextSide", (None,10,11,-1,None,13,14)),
             ("setTurnOrder", (15,15)),
             ("updateSiteTiles", (16,17,18)),
         ):
@@ -136,6 +142,7 @@ def compare_turn(dos, lib, case):
     if case=="destroyed_capitol":
         tiles[25*112+44]=7
     word(dos.city_count,len(city_records))
+    word(base+0x11a,0)
     armies=(Army*5)()
     army_inputs=[(10,10,2),(23,15,2),(22,14,5),(20,33,0),(0,-1,7)]
     raw=bytearray([0xab]*(22*len(armies)))

@@ -107,7 +107,7 @@ python src/modern/warlords2-classic/tests/distance_dos.py `
 
 ## Advancing a game turn
 
-The Classic turn loop advances from a computer side to a human side, rebuilding tile ownership and movement costs before each side acts. It skips inactive sides, increments the round on wrap, and restores the play order. In a random-order game it swaps two sides twenty times, using the game's forty die results. The diplomacy check compares each other side's current and proposed relations and records pending changes. The host still supplies the all-cities-seen check, elimination, production, AI decisions, input, drawing, sound and history. [Turn code](turn.c) Â· [Turn services](turn.h)
+The Classic turn loop advances from a computer side to a human side, rebuilding tile ownership and movement costs before each side acts. It skips inactive sides, increments the round on wrap, and restores the play order. In a random-order game it swaps two sides twenty times, using the game's forty die results. The diplomacy check compares each other side's current and proposed relations and records pending changes. The host still supplies the all-cities-seen check, elimination, player-owned production, AI decisions, input, drawing, sound and history. [Turn code](turn.c) Â· [Turn services](turn.h)
 
 `warlords2_classic_turn_test` runs on Windows and 16-bit DOS without assets. It advances from computer side 2 to human side 5, updates the sites each player knows about, disembarks an army inside a city, and selects a replacement home city for side 5. One input order then moves an army from (10,10) to (14,10), updates the square's owner and reduces the army's movement points from eight to four. [Executable turn fixture](tests/turn_test.c)
 
@@ -130,6 +130,22 @@ Each executable matched 156 city lookup cases covering the four-square footprint
 
 ```powershell
 python src/modern/warlords2-classic/tests/side_upkeep_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
+  "C:/Games/Warlords II Classic"
+```
+
+
+## Neutral city production
+
+At round rollover Classic advances the queues of enabled neutral cities on intact city terrain. When a queue finishes, its unit is allocated in the first free army slot, placed on the city tile and given zero movement points. A city with fewer than four defenders can choose another unit. Classic scores its four slots using time, strength, movement and army traits. After round five the outgoing player's treasury can prevent the new order. Warlords III supplies the name `doNeutralProduction` and a comparable countdown. The DOS instructions establish the Classic ranking, treasury and garrison rules. [Classic production code](production.c) · [Warlords III production](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/prod.cpp#L827)
+
+Each of the three DOS executables matched 105 production rounds drawn from seven local scenario maps. The fixtures used each map's city slots and player treasuries with five starting states, including the shipped queues and controlled in-progress queues. The active cases produced 118 armies per release. After each round the comparison checked all 1,000 army records, every tile, each city record and all player treasuries. Another 23 cases covered the seven ranking modes, vectored armies, the round-five affordability threshold, the actual round caller and exhaustion of the army pool. The DOS garrison code writes zero to address `0000:0007` after a failed allocation. C preserves the resulting game-state changes and guards that null write. [Original executable comparison](tests/production_dos.py) · [Asset-free round test](tests/production_test.c)
+
+The local 1.02a index splits the city-slot lookup and omits the final far-return instruction from its army producer. The comparison loads both complete bodies and records their full hashes. [Edition evidence](name-map.tsv)
+
+```powershell
+python src/modern/warlords2-classic/tests/production_dos.py `
   build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
   "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
   "C:/Games/Warlords II Classic"

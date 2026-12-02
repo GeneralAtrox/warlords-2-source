@@ -28,7 +28,7 @@ World._fields_ = [("selection", Sel), ("armies", ArmyPtr), ("army_count", WORD),
                   ("tiles", ct.POINTER(U16)), ("relations", ct.POINTER(U8)), ("flight", ct.POINTER(U8)),
                   ("strength", ct.POINTER(ct.c_int8)), ("at_tile", ArmyPtr * 8), ("change", WORD),
                   ("encounter", Point), ("sites", ct.POINTER(Site)), ("site_count", WORD), ("event", Event),
-                  ("player_level", WORD)]
+                  ("player_level", WORD), ("army_capacity", WORD)]
 
 
 class MoveDOS(ArmyDOS):

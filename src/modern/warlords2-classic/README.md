@@ -1,6 +1,6 @@
-# Warlords II Classic path cache
+# Warlords II Classic movement
 
-The C library reconstructs the resident movement cache used in DOS Classic 1.02, 1.02a and 1.11. It can store a route, find a suffix starting at a particular tile, and replay movement steps within the Classic map bounds. [Public C API](path_cache.h) · [Function name map](name-map.tsv)
+The C library reconstructs the resident pathfinder dispatcher, AI area-scan caller, adjacent movement, terrain costing and route cache used in DOS Classic 1.02, 1.02a and 1.11. [Movement API](movement.h) · [Path-cache API](path_cache.h) · [Function name map](name-map.tsv)
 
 | Operation | Reconstructed behavior |
 | --- | --- |
@@ -15,16 +15,32 @@ Classic calls the map-distance service indirectly. Supply the active service to 
 
 ## Evidence
 
-The seven function names are inferred from matching Warlords III source. The name map records the segmented Ghidra address at load segment 0x1000, original file offset, SHA-256 of the function body, Warlords III source location and behavior checked for each edition. The lookup label is from the published 1.02 export or the local 1.02a/1.11 function index. Some local labels already carry the donated source spelling. [Movement cache source](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/newmv.cpp) · [Movement structures](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/newmv.h) · [Movement step source](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/Aiutil.cpp)
+The seven original cache and step function names are inferred from matching Warlords III source. The name map records the segmented Ghidra address at load segment 0x1000, original file offset, SHA-256 of the function body, Warlords III source location and behavior checked for each edition. The lookup label is from the published 1.02 export or the local 1.02a/1.11 function index. Some local labels already carry the donated source spelling. [Movement cache source](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/newmv.cpp) · [Movement structures](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/newmv.h) · [Movement step source](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/Aiutil.cpp)
 
 The ordinary CTest uses synthetic paths. For the separate executable comparison, build the native shared target and run the following from the repository root. The example uses a Windows x64 Release build, Python with Unicorn 2.x, and the local research collection.
 
 ```powershell
-cmake -S . -B build/early-warlords-native
-cmake --build build/early-warlords-native --config Release --target warlords2_classic_compare
+cmake -S . -B build/classic-native
+cmake --build build/classic-native --config Release --target warlords2_classic_compare
 python src/modern/warlords2-classic/tests/compare_dos.py `
-  build/early-warlords-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
   "ResearchFiles/Warlords 2/references/local-builds"
 ```
 
 The comparison checks the input digest, executes each original entry in a 16-bit CPU emulator, and calls the compiled library on the same inputs. It supplies the DOS memory lock/unlock services and a deterministic callback through the original map-distance dispatch vector. All cache decisions and step arithmetic execute from the selected game binary. Each edition passed 262 cases covering the entire cache and path buffers, guard bytes, return values and callback arguments. [Executable comparison](tests/compare_dos.py) · [Asset-free CTest](tests/path_cache_test.c)
+
+## Gameplay callers
+
+`scanThisArmyLoc` builds a movement request with a common origin and destination, stores the AI scan radius and requests an area search. Its callee `testMovement` checks destination bounds, initializes movement memory, tries both cache modes, and handles adjacent tiles without a wavefront search. The slow path seeds the **destination** weight with −1, calls up to two wavefront passes, traces a successful route and caches it at the distance threshold of 15. DOS 1.11 passes distance to grid preparation. The native context exposes it to the preparation callback for every release. Classic's post-trace debug display reads an uninitialized stack word. The context models it explicitly as `debug_key`; zero selects ordinary gameplay.
+
+`generateCosting` follows up to 100 movement steps and returns the number affordable within a movement-point budget. Its terrain-cost callee carries a port-stop flag between steps. After a stop, later steps cost 128. Each optional output byte holds the cumulative cost capped at 255. The no-output path stops at the first unaffordable step. Every step costs 0–128 and the 100-step limit caps the total at 12,800, inside signed 16-bit range. Further steps cannot become affordable. The loop reads only the caller's path and terrain and updates local variables; when a caller requests costs it still fills and verifies the entire output.
+
+The gameplay comparison executes all seven new functions inside each archived executable, including real cache and adjacent-step calls inside the dispatcher. It compares returned values, all path and cache bytes, all map weights, and the ordered grid/scan/trace callbacks. The terrain tests include every terrain byte across movement modes, bonuses and both port-stop states. For a native Release build:
+
+```powershell
+python src/modern/warlords2-classic/tests/gameplay_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
+```
+
+The first seven gameplay callers passed 8,329 cases per edition. Grid creation, wavefront scanning, tracing and display can be supplied independently through the movement context. [Original-instruction checks](tests/gameplay_dos.py) · [Portable movement test](tests/movement_test.c)

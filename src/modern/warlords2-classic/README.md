@@ -179,3 +179,29 @@ python src/modern/warlords2-classic/tests/recruitment_dos.py `
   "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
   "C:/Games/Warlords II Classic"
 ```
+
+
+## Start a Classic scenario
+
+`W2START` opens a local Classic scenario, assigns the player capitals, sets up each city's production choices and starting defenders, and runs the opening human turn. Supply a scenario path without an extension, the matching 62-byte-record army definition file and the edition. Omit the final slot number to view the available orders. Specify a slot from 1 to 4 to queue that unit during the original first-round home-city choice. The program reads the original files and keeps the live turn state in memory.
+
+```powershell
+cmake -S . -B build/classic-native
+cmake --build build/classic-native --config Release --target warlords2_classic_start
+$game = "C:/Games/Warlords II Classic"
+& build/classic-native/src/modern/warlords2-classic/Release/W2START.exe `
+  "$game/TUTORIA/TUTORIA" "$game/TERRAIN0/ARMYTYPE.DAT" 1.02a 1
+```
+
+With the local tutorial data this opens Origin, shows 434 gold and offers Light Inf. Selecting slot 1 queues that unit for one turn. The 16-bit DOS build takes the same arguments. This console program stops after the opening production choice. It uses repeatable host-supplied die rolls and the scenario's stored site records. Random site initialization, quests, hero offers, the graphical interface and later turns are outside the program. The adapter reads `.SCN`, `.MAP`, `.RD` and either local army definition file. [Scenario adapter](scenario_start.c) · [Startup routines](startup.c)
+
+Classic replaces unit type 5 in the scenario's production choices, refreshes each slot from the army database, sorts by the absolute signed database value at byte 30, then rolls for local variations in strength, movement, cost and training time. The first active home city becomes the starting point for distributing additional cities when that option is enabled. Defenders are produced in reverse city-table order. Classic 1.11 rolls for one to four defenders in a distributed game, where the two early releases create one per city. The 1.02 research index supplies labels including `setup_capitals`, `setup_city_production` and `setup_garrisons`. Warlords III provides a comparable capital-assignment phase. Its scenario data format differs. [Original entry evidence](name-map.tsv) · [Warlords III city initialization](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/load.cpp#L1303)
+
+Each original executable ran 21 startup and opening-turn comparisons across the seven maps, two army-definition files and three settings for starting cities and neutral defenders. Classic 1.02 and 1.02a each produced 1,158 defenders. Classic 1.11 produced 1,797. The tests matched the city options, defence, owners, every army and map tile, all six traits for each of the 29 unit types, every die request, the treasuries and the selected opening order. The independent Windows and DOS builds also matched their console output for all 21 map/edition combinations. These counts refer to separate comparisons. The DOS harness supplies identical die results, the locked army-file data and a single home-screen selection. The original routines handle the rest of the city setup and order. [Original executable comparison](tests/startup_dos.py) · [DOS console comparison](tests/scenario_start.py) · [Asset-free startup test](tests/startup_test.c)
+
+```powershell
+python src/modern/warlords2-classic/tests/startup_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
+  "C:/Games/Warlords II Classic"
+```

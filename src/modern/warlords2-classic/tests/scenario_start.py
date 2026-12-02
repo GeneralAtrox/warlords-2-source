@@ -1,0 +1,64 @@
+"""Compare native and 16-bit first-turn output on seven local Classic scenarios."""
+
+import argparse
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+
+def run(native, dos, dosbox, install):
+    names = ("DRAGON", "ERYTHEA", "HADESHA", "ISLADIA", "RANDOM", "SORCERY", "TUTORIA")
+    with tempfile.TemporaryDirectory() as directory:
+        work = Path(directory)
+        shutil.copyfile(dos, work / "W2START.EXE")
+        army_file = install / "TERRAIN0/ARMYTYPE.DAT"
+        shutil.copyfile(army_file, work / "UNITS.DAT")
+        expected = {}
+        batch = ["@echo off"]
+        for name in names:
+            base = install / name / name
+            for ext in (".SCN", ".MAP", ".RD"):
+                shutil.copyfile(base.with_suffix(ext), work / (name + ext))
+            for version in ("1.02", "1.02a", "1.11"):
+                output = subprocess.run(
+                    [native, base, army_file, version, "1"], check=True, capture_output=True
+                )
+                lines = output.stdout.decode("cp437").splitlines()
+                if len(lines) < 4 or "Round 1, side 0" not in lines[1] or "Queued unit " not in lines[-1]:
+                    raise ValueError((name, version, lines))
+                out = f"O{len(expected):02}.TXT"
+                expected[out] = lines
+                batch += [f"W2START {name} UNITS.DAT {version} 1 > {out}", "if errorlevel 1 goto failed"]
+        batch += ["echo PASS>STATUS.TXT", "goto done", ":failed", "echo FAIL>STATUS.TXT", ":done"]
+        (work / "RUN.BAT").write_bytes(("\r\n".join(batch) + "\r\n").encode("ascii"))
+        config = work / "dosbox.conf"
+        config.write_text(
+            "[sdl]\nfullscreen=false\n[dosbox]\nmemsize=8\n[cpu]\ncycles=max\n[mixer]\nnosound=true\n[autoexec]\nmount c .\nc:\ncall RUN.BAT\nexit\n",
+            encoding="ascii",
+        )
+        subprocess.run(
+            [dosbox, "-conf", config],
+            cwd=work,
+            env=dict(os.environ, SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy"),
+            timeout=180,
+            check=True,
+            capture_output=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+        for filename, lines in expected.items():
+            result = (work / filename).read_text(encoding="cp437").splitlines()
+            if lines != result:
+                raise ValueError((filename, lines, result))
+        if (work / "STATUS.TXT").read_text().strip() != "PASS":
+            raise SystemExit("DOS program failed")
+        print(f"{len(expected)} complete opening human turns matched on Windows and DOS.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for n in ("native", "dos", "dosbox", "install"):
+        parser.add_argument(n, type=Path)
+    args = parser.parse_args()
+    run(*(getattr(args, n).resolve() for n in ("native", "dos", "dosbox", "install")))

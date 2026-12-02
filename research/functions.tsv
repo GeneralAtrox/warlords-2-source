@@ -638,7 +638,7 @@ warlords2-classic	1.02	484e:0aed	diplomatic_rating				458
 warlords2-classic	1.02	484e:0cc7	diplomacy_flag_pending	diplomacy_flag_pending	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_flagPendingDiplomacy	236
 warlords2-classic	1.02	484e:0db3	diplomacy_apply				688
 warlords2-classic	1.02	484e:1063	diplomacy_score_update				346
-warlords2-classic	1.02	484e:11bd	diplomacy_init	diplomacy_init	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		165
+warlords2-classic	1.02	484e:11bd	diplomacy_init	diplomacy_init	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_diplomacyInit	165
 warlords2-classic	1.02	4976:0000	auto_ui_temple				283
 warlords2-classic	1.02	4976:011b	FUN_4976_011b				23
 warlords2-classic	1.02	4976:0132	FUN_4976_0132				53
@@ -1054,8 +1054,8 @@ warlords2-classic	1.02	6a89:11af	FUN_6a89_11af				229
 warlords2-classic	1.02	6a89:1294	FUN_6a89_1294				229
 warlords2-classic	1.02	6a89:1379	FUN_6a89_1379				252
 warlords2-classic	1.02	6a89:1475	FUN_6a89_1475				97
-warlords2-classic	1.02	6bd8:0000	set_city_tiles	set_city_tiles	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		204
-warlords2-classic	1.02	6bd8:00cc	setup_garrisons				398
+warlords2-classic	1.02	6bd8:0000	set_city_tiles	set_city_tiles	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_setCityTiles	204
+warlords2-classic	1.02	6bd8:00cc	setup_garrisons			w2c_setupGarrisons	398
 warlords2-classic	1.02	6bd8:025a	neutral_production_turn			w2c_doNeutralProduction	295
 warlords2-classic	1.02	6bd8:0381	produce_garrison			w2c_produceGarrison	151
 warlords2-classic	1.02	6c1b:0000	FUN_6c1b_0000				249
@@ -1144,8 +1144,8 @@ warlords2-classic	1.02	7087:050e	ui_vector_button				298
 warlords2-classic	1.02	7087:0638	ui_vector_help				246
 warlords2-classic	1.02	7087:072e	ui_vector_map_click				438
 warlords2-classic	1.02	7087:08e4	ui_city_dialog_map				74
-warlords2-classic	1.02	7087:0930	city_compute_defence	city_compute_defence	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		31
-warlords2-classic	1.02	7087:094f	city_production_count	city_production_count	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		41
+warlords2-classic	1.02	7087:0930	city_compute_defence	city_compute_defence	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_cityComputeDefence	31
+warlords2-classic	1.02	7087:094f	city_production_count	city_production_count	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_cityProductionCount	41
 warlords2-classic	1.02	7087:0978	FUN_7087_0978				98
 warlords2-classic	1.02	7087:09da	auto_ui_build_production				980
 warlords2-classic	1.02	7087:0dae	FUN_7087_0dae				284
@@ -1158,9 +1158,9 @@ warlords2-classic	1.02	7087:11f4	FUN_7087_11f4				165
 warlords2-classic	1.02	7087:1299	buy_production_type				246
 warlords2-classic	1.02	7087:138f	armytype_get_stats_price				157
 warlords2-classic	1.02	7087:142c	armytype_get_stats				128
-warlords2-classic	1.02	7087:14ac	armytype_lookup				72
+warlords2-classic	1.02	7087:14ac	armytype_lookup			w2c_armytypeLookup	72
 warlords2-classic	1.02	7087:14f4	FUN_7087_14f4				80
-warlords2-classic	1.02	7087:1544	sort_city_production				621
+warlords2-classic	1.02	7087:1544	sort_city_production			w2c_sortCityProduction	621
 warlords2-classic	1.02	7204:0000	city_dialog_show				737
 warlords2-classic	1.02	7204:02e1	auto_tutorial_hook_4				90
 warlords2-classic	1.02	7204:033b	FUN_7204_033b				22
@@ -1214,7 +1214,7 @@ warlords2-classic	1.02	7563:12f9	auto_ui_hero_emerges_2				857
 warlords2-classic	1.02	7563:1652	auto_ui_hero_levels				1056
 warlords2-classic	1.02	7563:1a7a	FUN_7563_1a7a				33
 warlords2-classic	1.02	7563:1a9b	random_magical_type				107
-warlords2-classic	1.02	7715:0000	build_army_move_flags				106
+warlords2-classic	1.02	7715:0000	build_army_move_flags			w2c_buildArmyMoveFlags	106
 warlords2-classic	1.02	7715:006a	FUN_7715_006a				66
 warlords2-classic	1.02	7721:0000	FUN_7721_0000				114
 warlords2-classic	1.02	7721:0072	FUN_7721_0072				18
@@ -1274,8 +1274,8 @@ warlords2-classic	1.02	79de:0054	auto_file_stand_pck				337
 warlords2-classic	1.02	79fa:0000	FUN_79fa_0000				717
 warlords2-classic	1.02	79fa:02cd	auto_file_area_dat				669
 warlords2-classic	1.02	79fa:056a	auto_str_join_data_not_found				608
-warlords2-classic	1.02	79fa:07ca	setup_capitals				683
-warlords2-classic	1.02	79fa:0a75	setup_city_production				1106
+warlords2-classic	1.02	79fa:07ca	setup_capitals			w2c_setupCapitals	683
+warlords2-classic	1.02	79fa:0a75	setup_city_production			w2c_setupCityProduction	1106
 warlords2-classic	1.02	7ae8:0000	FUN_7ae8_0000				82
 warlords2-classic	1.02	7ae8:0052	FUN_7ae8_0052				326
 warlords2-classic	1.02	7ae8:0198	FUN_7ae8_0198				23
@@ -2233,7 +2233,7 @@ warlords2-classic	1.02a	480c:0aed	FUN_480c_0aed				458
 warlords2-classic	1.02a	480c:0cc7	diplomacy_flag_pending	diplomacy_flag_pending	upstream label	w2c_flagPendingDiplomacy	236
 warlords2-classic	1.02a	480c:0db3	FUN_480c_0db3				688
 warlords2-classic	1.02a	480c:1063	diplomacy_score_update	diplomacy_score_update	upstream label		346
-warlords2-classic	1.02a	480c:11bd	diplomacy_init	diplomacy_init	upstream label		165
+warlords2-classic	1.02a	480c:11bd	diplomacy_init	diplomacy_init	upstream label	w2c_diplomacyInit	165
 warlords2-classic	1.02a	4934:0000	FUN_4934_0000				283
 warlords2-classic	1.02a	4934:011b	FUN_4934_011b				23
 warlords2-classic	1.02a	4934:0132	FUN_4934_0132				53
@@ -2653,8 +2653,8 @@ warlords2-classic	1.02a	6a4c:122e	FUN_6a4c_122e				229
 warlords2-classic	1.02a	6a4c:1313	FUN_6a4c_1313				229
 warlords2-classic	1.02a	6a4c:13f8	FUN_6a4c_13f8				252
 warlords2-classic	1.02a	6a4c:14f4	FUN_6a4c_14f4				97
-warlords2-classic	1.02a	6ba3:0000	set_city_tiles	set_city_tiles	upstream label		204
-warlords2-classic	1.02a	6ba3:00cc	FUN_6ba3_00cc				398
+warlords2-classic	1.02a	6ba3:0000	set_city_tiles	set_city_tiles	upstream label	w2c_setCityTiles	204
+warlords2-classic	1.02a	6ba3:00cc	FUN_6ba3_00cc			w2c_setupGarrisons	398
 warlords2-classic	1.02a	6ba3:025a	FUN_6ba3_025a			w2c_doNeutralProduction	295
 warlords2-classic	1.02a	6ba3:0381	produce_garrison	produce_garrison	upstream label	w2c_produceGarrison	151
 warlords2-classic	1.02a	6be6:0000	FUN_6be6_0000				249
@@ -2740,8 +2740,8 @@ warlords2-classic	1.02a	7054:050e	ui_vector_button	ui_vector_button	upstream lab
 warlords2-classic	1.02a	7054:0638	ui_vector_help	ui_vector_help	upstream label		246
 warlords2-classic	1.02a	7054:072e	FUN_7054_072e				438
 warlords2-classic	1.02a	7054:08e4	FUN_7054_08e4				74
-warlords2-classic	1.02a	7054:0930	city_compute_defence	city_compute_defence	upstream label		31
-warlords2-classic	1.02a	7054:094f	city_production_count	city_production_count	upstream label		41
+warlords2-classic	1.02a	7054:0930	city_compute_defence	city_compute_defence	upstream label	w2c_cityComputeDefence	31
+warlords2-classic	1.02a	7054:094f	city_production_count	city_production_count	upstream label	w2c_cityProductionCount	41
 warlords2-classic	1.02a	7054:0978	FUN_7054_0978				98
 warlords2-classic	1.02a	7054:09da	FUN_7054_09da				980
 warlords2-classic	1.02a	7054:0dae	FUN_7054_0dae				284
@@ -2755,9 +2755,9 @@ warlords2-classic	1.02a	7054:124a	FUN_7054_124a				165
 warlords2-classic	1.02a	7054:12ef	FUN_7054_12ef				246
 warlords2-classic	1.02a	7054:13e5	FUN_7054_13e5				157
 warlords2-classic	1.02a	7054:1482	FUN_7054_1482				128
-warlords2-classic	1.02a	7054:1502	FUN_7054_1502				72
+warlords2-classic	1.02a	7054:1502	FUN_7054_1502			w2c_armytypeLookup	72
 warlords2-classic	1.02a	7054:154a	FUN_7054_154a				80
-warlords2-classic	1.02a	7054:159a	sort_city_production	sort_city_production	upstream label		621
+warlords2-classic	1.02a	7054:159a	sort_city_production	sort_city_production	upstream label	w2c_sortCityProduction	621
 warlords2-classic	1.02a	71d6:0000	FUN_71d6_0000				737
 warlords2-classic	1.02a	71d6:02e1	auto_tutorial_hook_4	auto_tutorial_hook_4	upstream heuristic		90
 warlords2-classic	1.02a	71d6:033b	FUN_71d6_033b				22
@@ -2812,7 +2812,7 @@ warlords2-classic	1.02a	7539:1652	FUN_7539_1652				1056
 warlords2-classic	1.02a	7539:1a7a	FUN_7539_1a7a				33
 warlords2-classic	1.02a	7539:1a9b	FUN_7539_1a9b				107
 warlords2-classic	1.02a	7539:1b06	FUN_7539_1b06				105
-warlords2-classic	1.02a	76f1:0000	FUN_76f1_0000				106
+warlords2-classic	1.02a	76f1:0000	FUN_76f1_0000			w2c_buildArmyMoveFlags	106
 warlords2-classic	1.02a	76f1:006a	FUN_76f1_006a				66
 warlords2-classic	1.02a	76fd:0000	FUN_76fd_0000				114
 warlords2-classic	1.02a	76fd:0072	FUN_76fd_0072				18
@@ -2872,8 +2872,8 @@ warlords2-classic	1.02a	79cc:0054	FUN_79cc_0054				361
 warlords2-classic	1.02a	79e9:0000	FUN_79e9_0000				812
 warlords2-classic	1.02a	79e9:032c	FUN_79e9_032c				669
 warlords2-classic	1.02a	79e9:05c9	FUN_79e9_05c9				608
-warlords2-classic	1.02a	79e9:0829	FUN_79e9_0829				683
-warlords2-classic	1.02a	79e9:0ad4	FUN_79e9_0ad4				1106
+warlords2-classic	1.02a	79e9:0829	FUN_79e9_0829			w2c_setupCapitals	683
+warlords2-classic	1.02a	79e9:0ad4	FUN_79e9_0ad4			w2c_setupCityProduction	1106
 warlords2-classic	1.02a	7add:0000	FUN_7add_0000				82
 warlords2-classic	1.02a	7add:0052	FUN_7add_0052				326
 warlords2-classic	1.02a	7add:0198	FUN_7add_0198				23
@@ -3847,7 +3847,7 @@ warlords2-classic	1.11	49aa:0aed	FUN_49aa_0aed				458
 warlords2-classic	1.11	49aa:0cc7	diplomacy_flag_pending	diplomacy_flag_pending	upstream label	w2c_flagPendingDiplomacy	236
 warlords2-classic	1.11	49aa:0db3	FUN_49aa_0db3				688
 warlords2-classic	1.11	49aa:1063	diplomacy_score_update	diplomacy_score_update	upstream label		346
-warlords2-classic	1.11	49aa:11bd	diplomacy_init	diplomacy_init	upstream label		165
+warlords2-classic	1.11	49aa:11bd	diplomacy_init	diplomacy_init	upstream label	w2c_diplomacyInit	165
 warlords2-classic	1.11	4ad2:0000	FUN_4ad2_0000				283
 warlords2-classic	1.11	4ad2:011b	FUN_4ad2_011b				23
 warlords2-classic	1.11	4ad2:0132	FUN_4ad2_0132				53
@@ -4281,8 +4281,8 @@ warlords2-classic	1.11	6cfb:12c5	FUN_6cfb_12c5				229
 warlords2-classic	1.11	6cfb:13aa	FUN_6cfb_13aa				229
 warlords2-classic	1.11	6cfb:148f	FUN_6cfb_148f				252
 warlords2-classic	1.11	6cfb:158b	FUN_6cfb_158b				97
-warlords2-classic	1.11	6e5b:0000	set_city_tiles	set_city_tiles	upstream label		204
-warlords2-classic	1.11	6e5b:00cc	FUN_6e5b_00cc				449
+warlords2-classic	1.11	6e5b:0000	set_city_tiles	set_city_tiles	upstream label	w2c_setCityTiles	204
+warlords2-classic	1.11	6e5b:00cc	FUN_6e5b_00cc			w2c_setupGarrisons	449
 warlords2-classic	1.11	6e5b:028d	FUN_6e5b_028d			w2c_doNeutralProduction	295
 warlords2-classic	1.11	6e5b:03b4	produce_garrison	produce_garrison	upstream label	w2c_produceGarrison	151
 warlords2-classic	1.11	6ea1:0000	FUN_6ea1_0000				249
@@ -4371,8 +4371,8 @@ warlords2-classic	1.11	7312:050e	FUN_7312_050e				298
 warlords2-classic	1.11	7312:0638	FUN_7312_0638				246
 warlords2-classic	1.11	7312:072e	FUN_7312_072e				438
 warlords2-classic	1.11	7312:08e4	FUN_7312_08e4				74
-warlords2-classic	1.11	7312:0930	city_compute_defence	city_compute_defence	upstream label		31
-warlords2-classic	1.11	7312:094f	city_production_count	city_production_count	upstream label		41
+warlords2-classic	1.11	7312:0930	city_compute_defence	city_compute_defence	upstream label	w2c_cityComputeDefence	31
+warlords2-classic	1.11	7312:094f	city_production_count	city_production_count	upstream label	w2c_cityProductionCount	41
 warlords2-classic	1.11	7312:0978	FUN_7312_0978				98
 warlords2-classic	1.11	7312:09da	FUN_7312_09da				988
 warlords2-classic	1.11	7312:0db6	FUN_7312_0db6				293
@@ -4386,9 +4386,9 @@ warlords2-classic	1.11	7312:12f7	FUN_7312_12f7				170
 warlords2-classic	1.11	7312:13a1	FUN_7312_13a1				246
 warlords2-classic	1.11	7312:1497	FUN_7312_1497				157
 warlords2-classic	1.11	7312:1534	FUN_7312_1534				128
-warlords2-classic	1.11	7312:15b4	FUN_7312_15b4				72
+warlords2-classic	1.11	7312:15b4	FUN_7312_15b4			w2c_armytypeLookup	72
 warlords2-classic	1.11	7312:15fc	FUN_7312_15fc				80
-warlords2-classic	1.11	7312:164c	sort_city_production	sort_city_production	upstream label		621
+warlords2-classic	1.11	7312:164c	sort_city_production	sort_city_production	upstream label	w2c_sortCityProduction	621
 warlords2-classic	1.11	749f:0000	FUN_749f_0000				737
 warlords2-classic	1.11	749f:02e1	auto_tutorial_hook_4	auto_tutorial_hook_4	upstream heuristic		90
 warlords2-classic	1.11	749f:033b	FUN_749f_033b				22
@@ -4444,7 +4444,7 @@ warlords2-classic	1.11	7803:16a5	FUN_7803_16a5				1056
 warlords2-classic	1.11	7803:1acd	FUN_7803_1acd				33
 warlords2-classic	1.11	7803:1aee	FUN_7803_1aee				107
 warlords2-classic	1.11	7803:1b59	FUN_7803_1b59				105
-warlords2-classic	1.11	79c1:0000	FUN_79c1_0000				106
+warlords2-classic	1.11	79c1:0000	FUN_79c1_0000			w2c_buildArmyMoveFlags	106
 warlords2-classic	1.11	79c1:006a	FUN_79c1_006a				66
 warlords2-classic	1.11	79cd:0000	FUN_79cd_0000				114
 warlords2-classic	1.11	79cd:0072	FUN_79cd_0072				18
@@ -4507,8 +4507,8 @@ warlords2-classic	1.11	7d0c:0054	FUN_7d0c_0054				361
 warlords2-classic	1.11	7d29:0000	FUN_7d29_0000				817
 warlords2-classic	1.11	7d29:0331	FUN_7d29_0331				669
 warlords2-classic	1.11	7d29:05ce	FUN_7d29_05ce				608
-warlords2-classic	1.11	7d29:082e	FUN_7d29_082e				683
-warlords2-classic	1.11	7d29:0ad9	FUN_7d29_0ad9				1106
+warlords2-classic	1.11	7d29:082e	FUN_7d29_082e			w2c_setupCapitals	683
+warlords2-classic	1.11	7d29:0ad9	FUN_7d29_0ad9			w2c_setupCityProduction	1106
 warlords2-classic	1.11	7e1d:0000	FUN_7e1d_0000				82
 warlords2-classic	1.11	7e1d:0052	FUN_7e1d_0052				326
 warlords2-classic	1.11	7e1d:0198	FUN_7e1d_0198				23

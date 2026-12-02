@@ -6,6 +6,7 @@
 typedef struct {
     W2cPoint position;
     uint8_t type;
+    uint16_t rich, revealed_to;
 } W2cSite;
 typedef enum {
     W2C_HIDE_POINTER,

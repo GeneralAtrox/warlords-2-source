@@ -3,13 +3,17 @@ import csv
 import struct
 
 
-def load_overlay(dos, binary, research, name):
+def load_overlay(dos, binary, research, name, end_ip=None):
     seg, ip = dos.entries[name]
     address = f"{seg+0x1000:04x}:{ip:04x}"
     with (research / "functions.tsv").open() as stream:
         entry = next(r for r in csv.DictReader(stream, delimiter="\t") if r["address"] == address)
     start = int(entry["original_file_offset"], 16)
     size = int(entry["body_bytes"])
+    if end_ip is not None:
+        # A separately established fall-through fragment and shared epilogue.
+        assert end_ip > ip + size
+        size = end_ip - ip
     body = bytearray(binary[start:start+size])
     mz = struct.unpack_from("<14H", binary)
     header = mz[4]*16

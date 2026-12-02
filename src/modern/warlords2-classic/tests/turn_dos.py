@@ -3,6 +3,7 @@ import argparse
 import csv
 import ctypes as ct
 import hashlib
+import itertools
 from pathlib import Path
 import struct
 
@@ -10,8 +11,8 @@ from unicorn import UC_HOOK_CODE
 from unicorn.x86_const import UC_X86_REG_AX, UC_X86_REG_SP
 from compare_dos import Cache, Move, Point, STACK, START, WORD, ptr, VERSIONS
 from gameplay_dos import CELLS, U8, U16, System, TileMap, WEIGHTS, TERRAIN, configure_game
-from army_orders_dos import Army, Selection, Notify
-from army_movement_dos import MoveDOS, World, PW
+from army_orders_dos import Army, Selection, Notify, Visible
+from army_movement_dos import MoveDOS, Site, World, PW
 from search_dos import City, Rules
 from overlay_dos import load_overlay
 
@@ -26,22 +27,26 @@ Turn._fields_ = [
     ("world", PW), ("diplomacy", ct.POINTER(U8)), ("levels", WORD * 8), ("active", WORD * 8),
     ("order", WORD * 8), ("index", WORD), ("wrap", WORD), ("random_order", WORD), ("displayed", WORD),
     ("round", U16), ("game_over", WORD), ("stop", WORD), ("after_ai", WORD), ("force_ai", WORD),
-    ("service", Service),
+    ("service", Service), ("hide_sites", WORD), ("cities_owned", WORD * 8),
+    ("home", Point * 8), ("capitol", Point * 8),
 ]
 
 
 class TurnDOS(MoveDOS):
     def __init__(self, binary, version, folder):
         super().__init__(binary, version, folder)
-        for name in ("turnLoop", "nextSide", "setTurnOrder", "refreshMapOwners", "flagPendingDiplomacy"):
+        for name in ("turnLoop", "nextSide", "setTurnOrder", "refreshMapOwners", "flagPendingDiplomacy",
+                     "disembarkCityArmies", "getCityAt", "getNearestCityAt", "countCitiesOwned", "updateSiteTiles"):
             load_overlay(self, binary, folder, name)
+        load_overlay(self, binary, folder, "repositionCapitol", end_ip=0x12a7 if version == "1.11" else None)
         with (folder/"calls.tsv").open() as stream:
             edges = list(csv.DictReader(stream, delimiter="\t"))
         self.turn_hooks = {}
         for name, jobs in (
-            ("turnLoop", (0,1,2,3,None,None,None,4,5,6,7,8,9,10,None,11,12)),
-            ("nextSide", (None,13,14,-1,15,16,17)),
-            ("setTurnOrder", (18,18)),
+            ("turnLoop", (0,1,2,None,None,None,None,None,None,3,4,5,6,7,None,8,9)),
+            ("nextSide", (None,10,11,-1,12,13,14)),
+            ("setTurnOrder", (15,15)),
+            ("updateSiteTiles", (16,17,18)),
         ):
             seg, ip = self.entries[name]
             caller = f"{seg+0x1000:04x}:{ip:04x}"
@@ -59,19 +64,32 @@ class TurnDOS(MoveDOS):
                 self.cpu.mem_write(target, bytes((0xcb,)))
                 if action == -1:
                     continue  # Empty DOS routine between the victory check and production.
-                if action == 12:
+                if action == 9:
                     self.human = target
                 self.turn_hooks[pc] = action
                 self.cpu.hook_add(UC_HOOK_CODE,self.observe_turn,begin=pc,end=pc)
         base = self.location("turnLoop")
         self.displayed = self.ds*16+self.word(base+0xc3)
         self.after_ai = self.ds*16+self.word(base+0xea)
+        self.owned = self.ds*16+self.word(self.location("countCitiesOwned")+0xd)
+
+    def service_order(self, cpu, address, size, data):
+        if self.army_services[address] == "visible" and getattr(self, "visible_corners", None) is not None:
+            args = 16*STACK+cpu.reg_read(UC_X86_REG_SP)+4
+            mode, x, y = struct.unpack("<3h",cpu.mem_read(args,6))
+            assert mode == 1
+            self.visible_input = int((x,y) in self.visible_corners)
+        return super().service_order(cpu, address, size, data)
 
     def observe_turn(self, cpu, pc, size, data):
         event = self.turn_hooks[pc]
         args = 16*STACK+cpu.reg_read(UC_X86_REG_SP)
-        value = self.word(args) if event in (3,5,7,9,12,17) else 0
-        if event == 18:
+        value = self.word(args) if event in (4,6,9,14) else 0
+        if event == 17:
+            mode,x,y = struct.unpack("<3h",cpu.mem_read(args,6))
+            assert mode == 0
+            value = self.site_positions.index((x,y))
+        if event == 15:
             assert struct.unpack("<3h",cpu.mem_read(args,6)) == (1,8,-1)
             value = 8
             cpu.reg_write(UC_X86_REG_AX,self.rolls[self.roll_index%len(self.rolls)])
@@ -105,24 +123,29 @@ def compare_turn(dos, lib, case):
         tiles[i] = 7 | ((i%16)<<8) | (0x3000 if i%7==0 else 0) | (0x8000 if i%11==0 else 0)
     costs,classes=(WORD*12)(*([1]*12)),(U8*256)()
     classes[7],classes[10]=7,10
-    city_records=[(22,14,3),(35,27,15)]
-    cities=(City*2)()
+    city_records=[(22,14,3),(35,27,15),(44,25,2),(45,36,2),(75,25,5)]
+    if case=="no_cities_owned":
+        city_records = [(x,y,15 if owner==2 else owner) for x,y,owner in city_records]
+    cities=(City*len(city_records))()
     for j,(x,y,owner) in enumerate(city_records):
         cities[j]=City(Point(x,y),owner)
         dos.cpu.mem_write(base+0x157d+65*j,struct.pack("<hh",x,y))
         dos.cpu.mem_write(base+0x157d+65*j+21,bytes((owner,)))
         for xx in (x,x+1):
             for yy in (y,y+1): tiles[yy*112+xx]=10
-    word(dos.city_count,2)
+    if case=="destroyed_capitol":
+        tiles[25*112+44]=7
+    word(dos.city_count,len(city_records))
     armies=(Army*5)()
-    army_inputs=[(10,10,2),(22,14,1),(22,14,3),(20,33,0),(0,-1,7)]
+    army_inputs=[(10,10,2),(23,15,2),(22,14,5),(20,33,0),(0,-1,7)]
     raw=bytearray([0xab]*(22*len(armies)))
     for j,(x,y,owner) in enumerate(army_inputs):
         a=armies[j]
         a.position,a.destination,a.points,a.type,a.owner=Point(x,y),Point(-1,-1),8,4,owner
         struct.pack_into("<hhBB",raw,j*22,x,y,4,owner)
         raw[j*22+7]=8
-        struct.pack_into("<H",raw,j*22+12,0)
+        a.flags = 0x1082 if j in (1,2,3) else 0
+        struct.pack_into("<H",raw,j*22+12,a.flags)
         struct.pack_into("<hh",raw,j*22+18,-1,-1)
     word(base+0x181,len(armies))
     dos.cpu.mem_write(16*dos.pool_seg+dos.pool_off,bytes(raw))
@@ -136,6 +159,17 @@ def compare_turn(dos, lib, case):
     dos.cpu.mem_write(dos.class_base,bytes(classes))
     dos.cpu.mem_write(dos.cost_base,bytes(costs))
     dos.cpu.mem_write(dos.visible,bytes(overlay))
+    site_data = [(60,50,1,0,0), (61,50,0,0,255), (62,50,0,1,4), (63,50,0,1,0)]
+    sites = (Site * len(site_data))()
+    dos.site_positions = []
+    word(base+0x80f,len(sites))
+    for i,(x,y,kind,rich,seen) in enumerate(site_data):
+        sites[i] = Site(Point(x,y),kind,rich,seen)
+        dos.site_positions.append((x,y))
+        start = base+0x811+31*i
+        dos.cpu.mem_write(start,struct.pack("<hh",x,y))
+        dos.cpu.mem_write(start+24,bytes((kind,)))
+        dos.cpu.mem_write(start+27,struct.pack("<HH",rich,seen))
     terrain,weights=(U8*CELLS)(*([171]*CELLS)),(WORD*CELLS)()
     dos.memory(cache,move,1,None,terrain,weights)
     diplomacy=(U8*80)(*[(i*7+3)&255 for i in range(80)])
@@ -144,16 +178,30 @@ def compare_turn(dos, lib, case):
     dos.cpu.mem_write(base+0x60b,bytes(strength))
     for i in range(29): dos.cpu.mem_write(dos.fly_base+6*i,bytes(1))
     rules.edition=int(dos.version=="1.11")
-    rules.current_side,rules.cities,rules.city_count,rules.visibility=2,cities,2,overlay
+    rules.current_side,rules.cities,rules.city_count,rules.visibility=2,cities,len(cities),overlay
     system.map,system.cache,system.terrain,system.weights=TileMap(tiles,classes,costs),ct.pointer(cache),terrain,weights
     system.ready,system.search=1,ct.addressof(rules)
     s.system,s.leader,s.armies[0],s.status=ct.pointer(system),ct.pointer(armies[0]),ct.pointer(armies[0]),1
     s.notify=Notify(lambda *_:None)
     world.selection,world.armies,world.army_count,world.group_count=ct.pointer(s),armies,len(armies),1
     world.tiles,world.relations,world.strength,world.flight=tiles,diplomacy,strength,flight
+    world.sites, world.site_count = sites, len(sites)
     turn.world,turn.diplomacy=ct.pointer(world),diplomacy
+    turn.hide_sites = int(case in ("army_order","computer_then_human","round_wrap"))
+    word(base+0x11e,turn.hide_sites)
+    for side in range(8):
+        turn.home[side] = Point(47,31)
+        turn.capitol[side] = Point(75,25) if side == 5 else Point(22,14)
+        if case=="destroyed_capitol" and side==2:
+            turn.capitol[side] = Point(45,26)
+        turn.cities_owned[side] = 123
+        dos.cpu.mem_write(base+0x189+20*side,bytes(turn.home[side]))
+        dos.cpu.mem_write(base+0x193+20*side,bytes(turn.capitol[side]))
+    dos.cpu.mem_write(dos.owned,bytes(turn.cities_owned))
     turn.order[:]=list(range(8))
     turn.active[2]=turn.active[5]=1
+    if case=="one_active":
+        turn.active[5]=0
     if case in ("computer_then_human","round_wrap","shuffled_round","all_computers","stop_after_computer"):
         turn.levels[2]=1
     if case=="all_computers":
@@ -183,10 +231,10 @@ def compare_turn(dos, lib, case):
     observed,roll=[],[0]
     def service(_,event,arg):
         observed.append((event,arg))
-        if event==18:
+        if event==15:
             i=roll[0];roll[0]+=1
             return dos.rolls[i%len(dos.rolls)]
-        if event==12 and play:
+        if event==9 and play:
             lib.w2c_moveStack(ct.byref(world),Point(14,10),1)
         return 0
     turn.service=Service(service)
@@ -197,6 +245,10 @@ def compare_turn(dos, lib, case):
     assert (turn.index,turn.wrap,turn.round,turn.displayed & 65535,rules.current_side)==tuple(
         dos.word(a) for a in (base+0x173,base+0x118,base+0x135,dos.displayed,dos.side)), name
     assert bytes(turn.order)==dos.cpu.mem_read(base+0x163,16),name
+    assert bytes(turn.cities_owned)==dos.cpu.mem_read(dos.owned,16),(name,"cities owned")
+    for side in range(8):
+        assert bytes(turn.home[side])==dos.cpu.mem_read(base+0x189+20*side,4),(name,"home",side)
+        assert bytes(turn.capitol[side])==dos.cpu.mem_read(base+0x193+20*side,4),(name,"capitol",side)
     assert bytes(diplomacy[:64])==dos.cpu.mem_read(base+0x153b,64),name
     actual_tiles=dos.cpu.mem_read(dos.tile_base,2*CELLS)
     if bytes(tiles)!=actual_tiles:
@@ -207,10 +259,48 @@ def compare_turn(dos, lib, case):
     for j,a in enumerate(armies):
         struct.pack_into("<hh",raw,j*22,a.position.x,a.position.y)
         struct.pack_into("<b",raw,j*22+7,a.points)
+        struct.pack_into("<H",raw,j*22+12,a.flags)
         struct.pack_into("<hh",raw,j*22+18,a.destination.x,a.destination.y)
     assert bytes(raw)==dos.cpu.mem_read(16*dos.pool_seg+dos.pool_off,len(raw)),(name,"armies")
     if play:
         assert (armies[0].position.x,armies[0].position.y,armies[0].points)==(14,10,4),name
+
+
+def compare_city_lookup(dos, lib):
+    rows = [(20,22,2), (22,20,5), (20,22,3), (50,50,15)]
+    cities = (City*len(rows))()
+    for i, (x,y,side) in enumerate(rows):
+        cities[i] = City(Point(x,y),side)
+        dos.cpu.mem_write(dos.city_count+2+65*i,struct.pack("<hh",x,y))
+        dos.cpu.mem_write(dos.city_count+23+65*i,bytes((side,)))
+    dos.cpu.mem_write(dos.city_count,struct.pack("<H",len(rows)))
+    turn, world, selection, system, rules = Turn(), World(), Selection(), System(), Rules()
+    turn.world,world.selection,selection.system,system.search = ct.pointer(world),ct.pointer(selection),ct.pointer(system),ct.addressof(rules)
+    rules.cities, rules.city_count = cities, len(rows)
+    lib.w2c_getNearestCityAt.argtypes,lib.w2c_getNearestCityAt.restype = [PT,Point,WORD,WORD],WORD
+    lib.w2c_getCityAt.argtypes,lib.w2c_getCityAt.restype = [PT,Point],WORD
+    comparisons=0
+    for x,y in itertools.product(range(19,25),repeat=2):
+        expected = dos.run("getCityAt",x,y)
+        assert lib.w2c_getCityAt(ct.byref(turn),Point(x,y)) == expected,(dos.version,x,y)
+        comparisons+=1
+    for hidden, seen_only, owner, visible in itertools.product((0,1),(0,1),(2,3,5,7,14,15),
+                         (set(),{(20,22),(22,20)},{(21,22),(23,21)},{(20,23)},{(21,23),(51,51)})):
+        rules.hidden_map = hidden
+        dos.cpu.mem_write(dos.hidden,struct.pack("<H",hidden))
+        dos.visible_corners, dos.calls = visible, []
+        checked = []
+        def lookup(_, p):
+            checked.append((p.x,p.y))
+            return int((p.x,p.y) in visible)
+        selection.visible = Visible(lookup)
+        expected = dos.run("getNearestCityAt",20,20,owner,seen_only)
+        actual = lib.w2c_getNearestCityAt(ct.byref(turn),Point(20,20),owner,seen_only)
+        assert actual == expected,(dos.version,hidden,seen_only,owner,visible,actual,expected)
+        assert checked == [value[1:] for value in dos.calls if isinstance(value,tuple)]
+        comparisons+=1
+    dos.visible_corners = None
+    return comparisons
 
 
 if __name__=="__main__":
@@ -222,10 +312,11 @@ if __name__=="__main__":
     lib.w2c_turnLoop.argtypes,lib.w2c_turnLoop.restype=[PT],None
     lib.w2c_moveStack.argtypes,lib.w2c_moveStack.restype=[PW,Point,WORD],WORD
     scenarios=("stopped","single_flag","human","army_order","computer_then_human","stop_after_computer",
-               "all_computers","round_wrap","shuffled_round")
+               "all_computers","round_wrap","shuffled_round","one_active","destroyed_capitol","no_cities_owned")
     for version,(directory,digest) in VERSIONS.items():
         b=(args.research/"references/local-builds"/directory/"WARLORD2.EXE").read_bytes()
         assert hashlib.sha256(b).hexdigest()==digest
         dos=TurnDOS(b,version,args.research/"decompilation"/("classic-"+version))
         for case in scenarios: compare_turn(dos,lib,case)
-        print(f"Classic {version}: {len(scenarios)} original turn-loop comparisons, including an army move.")
+        lookups = compare_city_lookup(dos,lib)
+        print(f"Classic {version}: {len(scenarios)} original turn loops, {lookups} city lookups.")

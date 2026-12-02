@@ -111,12 +111,12 @@ void w2c_turnLoop(W2cTurn *turn)
         turn->service(turn, W2C_DRAIN_INPUT, 0);
         if (computer_only)
             turn->service(turn, W2C_POLL_COMPUTER_GAME, 0);
-        turn->service(turn, W2C_UPDATE_SITES, rules->current_side);
+        w2c_updateSiteTiles(turn, rules->current_side);
         w2c_refreshMapOwners(world);
         w2c_setTerrain(movement, rules->current_side, 1);
         w2c_flagPendingDiplomacy(turn);
-        turn->service(turn, W2C_UPDATE_ARMIES_IN_CITIES, 0);
-        turn->service(turn, W2C_UPDATE_HOME_CITY, rules->current_side);
+        w2c_disembarkCityArmies(turn);
+        w2c_repositionCapitol(turn, rules->current_side);
         turn->service(turn, W2C_CHECK_CITIES_SEEN, 0);
         update_active_side(turn);
         if (world->player_level != 1) {

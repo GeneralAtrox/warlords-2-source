@@ -107,15 +107,30 @@ python src/modern/warlords2-classic/tests/distance_dos.py `
 
 ## Advancing a game turn
 
-The Classic turn loop now advances from a computer side to a human side, rebuilding tile ownership and movement costs before each side acts. It skips inactive sides, increments the round on wrap, and restores the play order. In a random-order game it swaps two sides twenty times, using the game's forty die results. The diplomacy check compares each other side's current and proposed relations and records pending changes. The host supplies site and city updates, elimination checks, AI decisions, input, drawing, sound and history through ordered callbacks. [Turn code](turn.c) · [Turn services](turn.h)
+The Classic turn loop advances from a computer side to a human side, rebuilding tile ownership and movement costs before each side acts. It skips inactive sides, increments the round on wrap, and restores the play order. In a random-order game it swaps two sides twenty times, using the game's forty die results. The diplomacy check compares each other side's current and proposed relations and records pending changes. The host still supplies the all-cities-seen check, elimination, production, AI decisions, input, drawing, sound and history. [Turn code](turn.c) · [Turn services](turn.h)
 
-`warlords2_classic_turn_test` is an asset-free executable for native or 16-bit DOS. It starts on computer side 2, advances to human side 5 and supplies one army order. The recovered game code moves the army from (10,10) to (14,10), updates the square's owner, and reduces the army's movement points from eight to four. The test checks all four outcomes. [Executable turn fixture](tests/turn_test.c)
+`warlords2_classic_turn_test` runs on Windows and 16-bit DOS without assets. It advances from computer side 2 to human side 5, updates the sites each player knows about, disembarks an army inside a city, and selects a replacement home city for side 5. One input order then moves an army from (10,10) to (14,10), updates the square's owner and reduces the army's movement points from eight to four. [Executable turn fixture](tests/turn_test.c)
 
-The DOS comparison loads five original turn-related overlays using the executable's FBOV relocation and entry tables. All three releases matched for nine cases, including immediate exit, a single active termination flag, human and computer dispatch, fixed and shuffled round transitions, and the human army action. Each comparison checks side, round, play order, diplomacy, every tile owner, the movement grid, army records and the sequence of external system calls. [DOS turn comparison](tests/turn_dos.py)
+The DOS comparison loads the turn routines using the executable's FBOV relocation and entry tables. Each release matched for twelve turn cases, including immediate exit, human and computer dispatch, fixed and shuffled round transitions, and a lost or destroyed capitol. The comparison checks side, round, order, diplomacy, every tile, the movement grid, army records, player home coordinates, city counts and the sequence of external system calls. [DOS turn comparison](tests/turn_dos.py)
 
 ```powershell
 ctest --test-dir build/classic-native -C Release -R warlords2_classic_turn --output-on-failure
 python src/modern/warlords2-classic/tests/turn_dos.py `
   build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
   "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
+```
+
+### Site and city upkeep
+
+The turn loop sets each site's tile ID before it rebuilds movement terrain. The DOS site record supplies its type, whether it was chosen as a rich site, and the bitmask of players who have discovered it. With hidden sites enabled the game draws each change as it goes. Army upkeep clears the embarkation flag for the current side's armies on any of the four squares of a city. [Upkeep source](side_upkeep.c)
+
+`repositionCapitol` restores the player's original capitol coordinates when available. If another player holds the capitol or its terrain no longer represents a city, Classic looks up the nearest owned city from the player's previous home. One active side bypasses the city count and returns directly to its capitol coordinates. The DOS instructions establish these rules. Warlords III supplies names for the capitol and city lookups. Its nearest-city search uses a different distance calculation. In Classic 1.11 the local research index splits `repositionCapitol` at `6a39:11e1` and `6a39:12a3`. The original instructions fall through the first split and jump to the common epilogue at the second. The comparison loads the complete 371-byte span as one routine. [Warlords III city lookups](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/ds.cpp#L432) · [Warlords III capitol](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/ds.cpp#L1059) · [Edition evidence](name-map.tsv)
+
+Each executable matched 156 city lookup cases covering the four-square footprint, overlapping cities, equal distances, ownership filters and hidden-map corner checks. A separate comparison loads the seven original Classic scenario maps and checks city counts, player home coordinates and every map word after site and city upkeep for all eight sides. The user supplies the scenario files locally. [City lookup fixtures](tests/turn_dos.py) · [Original scenario comparison](tests/side_upkeep_dos.py)
+
+```powershell
+python src/modern/warlords2-classic/tests/side_upkeep_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
+  "C:/Games/Warlords II Classic"
 ```

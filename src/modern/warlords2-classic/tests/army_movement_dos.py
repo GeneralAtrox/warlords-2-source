@@ -15,7 +15,7 @@ from overlay_dos import load_overlay
 
 
 class Site(ct.Structure):
-    _fields_ = [("position", Point), ("type", U8)]
+    _fields_ = [("position", Point), ("type", U8), ("rich", U16), ("revealed_to", U16)]
 
 
 class World(ct.Structure):

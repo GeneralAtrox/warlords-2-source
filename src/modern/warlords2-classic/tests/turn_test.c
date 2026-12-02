@@ -22,12 +22,14 @@ static int16_t play_turn(W2cTurn *turn, W2cTurnEvent event, int16_t arg)
     return 0;
 }
 
-int main(void)
+static int play_fixture(W2cSearchEdition edition)
 {
     static uint8_t diplomacy[80], classes[256], flight[29];
     static int8_t strength[9 * 29];
     static int16_t costs[12];
-    W2cSelectedArmy army = {{10, 10}, {-1, -1}, 8, 4, 5, 0};
+    W2cSelectedArmy armies[2] = {{{10, 10}, {-1, -1}, 8, 4, 5, 0}, {{41, 41}, {-1, -1}, 5, 2, 2, 0x1082}};
+    const W2cCity cities[] = {{{40, 40}, 2}, {{45, 42}, 5}, {{74, 25}, 5}};
+    const W2cSite sites[] = {{{65, 52}, 1, 0, 0}, {{66, 52}, 0, 1, 4}, {{67, 52}, 0, 1, 32}};
     W2cTurn turn;
     W2cArmyWorld world;
     W2cSelection selection;
@@ -38,13 +40,21 @@ int main(void)
     memset(&selection, 0, sizeof(selection));
     memset(&movement, 0, sizeof(movement));
     memset(&rules, 0, sizeof(rules));
+    memset(&cache, 0, sizeof(cache));
+    computer_turns = 0;
+    move_result = -1;
     for (unsigned i = 0; i < W2C_MAP_WIDTH * W2C_MAP_HEIGHT; ++i)
         tiles[i] = 7;
     classes[7] = 7;
+    classes[10] = 10;
     costs[7] = 1;
-    rules.edition = W2C_CLASSIC_111;
+    for (int i = 0; i < 3; ++i)
+        tiles[cities[i].position.y * W2C_MAP_WIDTH + cities[i].position.x] = 10;
+    rules.edition = edition;
     rules.current_side = 2;
     rules.visibility = flags;
+    rules.cities = cities;
+    rules.city_count = 3;
     movement.cache = &cache;
     movement.weights = weights;
     movement.terrain = terrain;
@@ -53,11 +63,14 @@ int main(void)
     movement.map.move_cost = costs;
     movement.search = &rules;
     selection.movement = &movement;
-    selection.leader = selection.armies[0] = &army;
+    selection.leader = selection.armies[0] = &armies[0];
     selection.status = 1;
     world.selection = &selection;
-    world.armies = &army;
-    world.army_count = world.group_count = 1;
+    world.armies = armies;
+    world.army_count = 2;
+    world.group_count = 1;
+    world.sites = sites;
+    world.site_count = 3;
     world.tiles = tiles;
     world.diplomacy = diplomacy;
     world.strength = strength;
@@ -66,16 +79,31 @@ int main(void)
     turn.diplomacy = diplomacy;
     turn.round = 1;
     turn.active[2] = turn.active[5] = 1;
+    turn.capitol[2] = turn.capitol[5] = cities[0].position;
+    turn.home[5].x = 47;
+    turn.home[5].y = 42;
+    turn.hide_sites = 1;
     turn.levels[2] = 1;
     turn.service = play_turn;
     w2c_setTurnOrder(&turn);
     turn.order_index = 3;
     w2c_turnLoop(&turn);
-    if (computer_turns != 1 || move_result != 0 || turn.displayed_side != 5 || army.position.x != 14 ||
-        army.position.y != 10 || army.movement_points != 4 ||
+    if (computer_turns != 1 || move_result != 0 || turn.displayed_side != 5 || armies[0].position.x != 14 ||
+        armies[0].position.y != 10 || armies[0].movement_points != 4 ||
         (tiles[10 * W2C_MAP_WIDTH + 14] & 0x1f00) != 0x1500)
         return 1;
+    if (armies[1].flags != 0x82 || turn.cities_owned[2] != 1 || turn.cities_owned[5] != 2 ||
+        turn.home[2].x != 40 || turn.home[2].y != 40 || turn.home[5].x != 45 || turn.home[5].y != 42 ||
+        (uint8_t)tiles[52 * W2C_MAP_WIDTH + 65] != 11 || (uint8_t)tiles[52 * W2C_MAP_WIDTH + 66] != 9 ||
+        (uint8_t)tiles[52 * W2C_MAP_WIDTH + 67] != 10)
+        return 1;
     printf("Round %u, side %d: army moved from (10,10) to (%d,%d), %d movement points remain.\n",
-           (unsigned)turn.round, turn.displayed_side, army.position.x, army.position.y, army.movement_points);
+           (unsigned)turn.round, turn.displayed_side, armies[0].position.x, armies[0].position.y,
+           armies[0].movement_points);
     return 0;
+}
+
+int main(void)
+{
+    return play_fixture(W2C_CLASSIC_102) || play_fixture(W2C_CLASSIC_111);
 }

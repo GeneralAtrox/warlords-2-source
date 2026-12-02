@@ -1,7 +1,4 @@
 family	edition	unported_entry	listing_label	site	callee_entry	compiled_callee	evidence
-warlords2-classic	1.02	1555:0d9e	path_build_cost_grid	1555:0dae	1555:02f2	w2c_setMoveMemory	UNCONDITIONAL_CALL
-warlords2-classic	1.02	1555:0d9e	path_build_cost_grid	1555:0edb	1555:109d	w2c_inPortCity	UNCONDITIONAL_CALL
-warlords2-classic	1.02	1555:0d9e	path_build_cost_grid	1555:0ff6	1555:109d	w2c_inPortCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1555:13e4	andTrackIt	1555:145d	1a8b:0b4d	w2c_lordsCurmv0	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1555:1b0a	FUN_1555_1b0a	1555:1b15	1555:02f2	w2c_setMoveMemory	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1a8b:04c8	place_stack_at_step	1a8b:053d	1a8b:0b4d	w2c_lordsCurmv0	UNCONDITIONAL_CALL
@@ -13,6 +10,7 @@ warlords2-classic	1.02	1c8c:0007	FUN_1c8c_0007	1c8c:0178	1555:18be	w2c_generateC
 warlords2-classic	1.02	1c8c:041f	FUN_1c8c_041f	1c8c:0443	1a8b:0b4d	w2c_lordsCurmv0	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1c8c:0529	stack_movement_mode	1c8c:07ab	1555:000a	w2c_testMovement	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1c8c:0529	stack_movement_mode	1c8c:07c2	1555:18be	w2c_generateCosting	UNCONDITIONAL_CALL
+warlords2-classic	1.02	5311:0000	FUN_5311_0000	5311:00e3	1555:0d9e	w2c_setTerrain	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5311:0c1c	FUN_5311_0c1c	5311:0c58	1555:000a	w2c_testMovement	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5311:0c1c	FUN_5311_0c1c	5311:0ca7	1a8b:0b4d	w2c_lordsCurmv0	UNCONDITIONAL_CALL
 warlords2-classic	1.02	563e:0996	ai_assault_gather	563e:0a79	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
@@ -20,14 +18,16 @@ warlords2-classic	1.02	57ea:177f	FUN_57ea_177f	57ea:1872	1555:109d	w2c_inPortCit
 warlords2-classic	1.02	57ea:1bab	FUN_57ea_1bab	57ea:1c31	1555:109d	w2c_inPortCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02	59bf:0a85	FUN_59bf_0a85	59bf:0af2	1a8b:0b4d	w2c_lordsCurmv0	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5ad0:0c5b	ai_send_army_home	5ad0:0eea	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
+warlords2-classic	1.02	623c:0398	FUN_623c_0398	623c:0402	1555:0d9e	w2c_setTerrain	UNCONDITIONAL_CALL
 warlords2-classic	1.02	623c:0398	FUN_623c_0398	623c:058d	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
 warlords2-classic	1.02	623c:0398	FUN_623c_0398	623c:05e9	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
 warlords2-classic	1.02	623c:0dff	FUN_623c_0dff	623c:0e51	1555:0350	w2c_clearStorePaths	UNCONDITIONAL_CALL
 warlords2-classic	1.02	623c:1771	FUN_623c_1771	623c:1829	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
 warlords2-classic	1.02	623c:1851	FUN_623c_1851	623c:186d	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	1555:0d9e	FUN_1555_0d9e	1555:0dae	1555:02f2	w2c_setMoveMemory	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	1555:0d9e	FUN_1555_0d9e	1555:0edb	1555:109d	w2c_inPortCity	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	1555:0d9e	FUN_1555_0d9e	1555:0ff6	1555:109d	w2c_inPortCity	UNCONDITIONAL_CALL
+warlords2-classic	1.02	67cc:0a6b	after_battle	67cc:0f69	1555:0d9e	w2c_setTerrain	UNCONDITIONAL_CALL
+warlords2-classic	1.02	7721:02d3	auto_ui_load_game_2	7721:0391	1555:0d9e	w2c_setTerrain	UNCONDITIONAL_CALL
+warlords2-classic	1.02	7721:12f2	auto_file_rmaptemp_dat_2	7721:138a	1555:0d9e	w2c_setTerrain	UNCONDITIONAL_CALL
+warlords2-classic	1.02	8065:2123	turn_loop	8065:2194	1555:0d9e	w2c_setTerrain	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1555:13e4	andTrackIt	1555:145d	1a96:0b59	w2c_lordsCurmv0	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1555:1b0a	FUN_1555_1b0a	1555:1b15	1555:02f2	w2c_setMoveMemory	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1a96:04d4	FUN_1a96_04d4	1a96:0549	1a96:0b59	w2c_lordsCurmv0	UNCONDITIONAL_CALL
@@ -39,6 +39,7 @@ warlords2-classic	1.02a	1c98:0003	FUN_1c98_0003	1c98:0174	1555:18be	w2c_generate
 warlords2-classic	1.02a	1c98:041b	FUN_1c98_041b	1c98:043f	1a96:0b59	w2c_lordsCurmv0	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1c98:0525	FUN_1c98_0525	1c98:07a7	1555:000a	w2c_testMovement	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1c98:0525	FUN_1c98_0525	1c98:07be	1555:18be	w2c_generateCosting	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	52cf:0000	FUN_52cf_0000	52cf:00e3	1555:0d9e	w2c_setTerrain	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	52cf:0c1c	FUN_52cf_0c1c	52cf:0c58	1555:000a	w2c_testMovement	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	52cf:0c1c	FUN_52cf_0c1c	52cf:0ca7	1a96:0b59	w2c_lordsCurmv0	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	55fe:0996	FUN_55fe_0996	55fe:0a79	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
@@ -46,14 +47,16 @@ warlords2-classic	1.02a	57aa:177f	FUN_57aa_177f	57aa:1872	1555:109d	w2c_inPortCi
 warlords2-classic	1.02a	57aa:1bab	FUN_57aa_1bab	57aa:1c31	1555:109d	w2c_inPortCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	597f:0a85	FUN_597f_0a85	597f:0af2	1a96:0b59	w2c_lordsCurmv0	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5a90:0c10	FUN_5a90_0c10	5a90:0eb9	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	61ff:0398	FUN_61ff_0398	61ff:0402	1555:0d9e	w2c_setTerrain	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	61ff:0398	FUN_61ff_0398	61ff:058d	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	61ff:0398	FUN_61ff_0398	61ff:05e9	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	61ff:0dff	FUN_61ff_0dff	61ff:0e51	1555:0350	w2c_clearStorePaths	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	61ff:1778	FUN_61ff_1778	61ff:1830	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	61ff:1858	FUN_61ff_1858	61ff:1874	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
-warlords2-classic	1.11	1592:0dcf	FUN_1592_0dcf	1592:0ddf	1592:02ef	w2c_setMoveMemory	UNCONDITIONAL_CALL
-warlords2-classic	1.11	1592:0dcf	FUN_1592_0dcf	1592:0f0c	1592:10ce	w2c_inPortCity	UNCONDITIONAL_CALL
-warlords2-classic	1.11	1592:0dcf	FUN_1592_0dcf	1592:1027	1592:10ce	w2c_inPortCity	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	678f:0a6b	FUN_678f_0a6b	678f:0f69	1555:0d9e	w2c_setTerrain	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	76fd:02e7	FUN_76fd_02e7	76fd:03b1	1555:0d9e	w2c_setTerrain	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	76fd:13da	FUN_76fd_13da	76fd:1480	1555:0d9e	w2c_setTerrain	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	805e:2123	FUN_805e_2123	805e:2194	1555:0d9e	w2c_setTerrain	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1592:1419	andTrackIt	1592:1492	1b54:0d85	w2c_lordsCurmv0	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1592:1b3f	FUN_1592_1b3f	1592:1b4a	1592:02ef	w2c_setMoveMemory	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1b54:053c	FUN_1b54_053c	1b54:05b1	1b54:0d85	w2c_lordsCurmv0	UNCONDITIONAL_CALL
@@ -65,6 +68,7 @@ warlords2-classic	1.11	1d78:000f	FUN_1d78_000f	1d78:0180	1592:18f3	w2c_generateC
 warlords2-classic	1.11	1d78:0427	FUN_1d78_0427	1d78:044b	1b54:0d85	w2c_lordsCurmv0	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1d78:0531	FUN_1d78_0531	1d78:07d3	1592:0004	w2c_testMovement	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1d78:0531	FUN_1d78_0531	1d78:07ea	1592:18f3	w2c_generateCosting	UNCONDITIONAL_CALL
+warlords2-classic	1.11	549a:0000	FUN_549a_0000	549a:00e3	1592:0dcf	w2c_setTerrain	UNCONDITIONAL_CALL
 warlords2-classic	1.11	549a:0c3f	FUN_549a_0c3f	549a:0c7b	1592:0004	w2c_testMovement	UNCONDITIONAL_CALL
 warlords2-classic	1.11	549a:0c3f	FUN_549a_0c3f	549a:0cca	1b54:0d85	w2c_lordsCurmv0	UNCONDITIONAL_CALL
 warlords2-classic	1.11	57cb:0996	FUN_57cb_0996	57cb:0a79	1592:1aee	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
@@ -72,11 +76,16 @@ warlords2-classic	1.11	598c:1783	FUN_598c_1783	598c:1876	1592:10ce	w2c_inPortCit
 warlords2-classic	1.11	598c:1baf	FUN_598c_1baf	598c:1c35	1592:10ce	w2c_inPortCity	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5b61:0a85	FUN_5b61_0a85	5b61:0af2	1b54:0d85	w2c_lordsCurmv0	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5c85:0be7	FUN_5c85_0be7	5c85:0e76	1592:1aee	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
+warlords2-classic	1.11	6470:0398	FUN_6470_0398	6470:0402	1592:0dcf	w2c_setTerrain	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6470:0398	FUN_6470_0398	6470:058d	1592:1aee	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6470:0398	FUN_6470_0398	6470:05e9	1592:1aee	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6470:0dff	FUN_6470_0dff	6470:0e51	1592:034d	w2c_clearStorePaths	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6470:1778	FUN_6470_1778	6470:1830	1592:1aee	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6470:1858	FUN_6470_1858	6470:186f	1592:1aee	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
+warlords2-classic	1.11	6a39:0a6b	FUN_6a39_0a6b	6a39:0fc6	1592:0dcf	w2c_setTerrain	UNCONDITIONAL_CALL
+warlords2-classic	1.11	79cd:03f7	FUN_79cd_03f7	79cd:04c1	1592:0dcf	w2c_setTerrain	UNCONDITIONAL_CALL
+warlords2-classic	1.11	79cd:1754	FUN_79cd_1754	79cd:17fa	1592:0dcf	w2c_setTerrain	UNCONDITIONAL_CALL
+warlords2-classic	1.11	840c:213e	FUN_840c_213e	840c:21af	1592:0dcf	w2c_setTerrain	UNCONDITIONAL_CALL
 warlords2-deluxe	2.2	1605:07f7	FUN_1605_07f7		1eea:0f89	w2d_xFileCRC32	Ghidra target pair
 warlords2-deluxe	2.2	1605:0edf	FUN_1605_0edf		6e3f:104f	w2d_lordsDistance	Ghidra target pair
 warlords2-deluxe	2.2	2523:03a3	FUN_2523_03a3		2523:02bd	w2d_clearPaletteAttributes	Ghidra target pair

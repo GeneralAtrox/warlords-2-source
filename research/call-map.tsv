@@ -14,6 +14,9 @@ warlords2-classic	1.02	w2c_scanThisArmyLoc	1555:1ab9	1555:1b02	w2c_testMovement	
 warlords2-classic	1.02	w2c_setLegal	1555:08bf	1555:0928	w2c_resetLegal	1555:0bde	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_setMoveMemory	1555:02f2	1555:034b	w2c_clearStorePaths	1555:0350	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_setShortDist	1555:020e	1555:02da	w2c_lordsDirection	1a8b:0ae4	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_setTerrain	1555:0d9e	1555:0dae	w2c_setMoveMemory	1555:02f2	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_setTerrain	1555:0d9e	1555:0edb	w2c_inPortCity	1555:109d	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_setTerrain	1555:0d9e	1555:0ff6	w2c_inPortCity	1555:109d	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_testMovement	1555:000a	1555:0060	w2c_setMoveMemory	1555:02f2	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_testMovement	1555:000a	1555:008f	w2c_checkStore	1555:1508	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_testMovement	1555:000a	1555:00ae	w2c_checkStore	1555:1508	UNCONDITIONAL_CALL
@@ -39,6 +42,9 @@ warlords2-classic	1.02a	w2c_scanThisArmyLoc	1555:1ab9	1555:1b02	w2c_testMovement
 warlords2-classic	1.02a	w2c_setLegal	1555:08bf	1555:0928	w2c_resetLegal	1555:0bde	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_setMoveMemory	1555:02f2	1555:034b	w2c_clearStorePaths	1555:0350	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_setShortDist	1555:020e	1555:02da	w2c_lordsDirection	1a96:0af0	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_setTerrain	1555:0d9e	1555:0dae	w2c_setMoveMemory	1555:02f2	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_setTerrain	1555:0d9e	1555:0edb	w2c_inPortCity	1555:109d	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_setTerrain	1555:0d9e	1555:0ff6	w2c_inPortCity	1555:109d	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_testMovement	1555:000a	1555:0060	w2c_setMoveMemory	1555:02f2	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_testMovement	1555:000a	1555:008f	w2c_checkStore	1555:1508	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_testMovement	1555:000a	1555:00ae	w2c_checkStore	1555:1508	UNCONDITIONAL_CALL
@@ -66,6 +72,9 @@ warlords2-classic	1.11	w2c_scanThisArmyLoc	1592:1aee	1592:1b37	w2c_testMovement	
 warlords2-classic	1.11	w2c_setLegal	1592:08d6	1592:090c	w2c_resetLegal	1592:0bd0	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_setMoveMemory	1592:02ef	1592:0348	w2c_clearStorePaths	1592:034d	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_setShortDist	1592:020b	1592:02d7	w2c_lordsDirection	1b54:0d1c	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_setTerrain	1592:0dcf	1592:0ddf	w2c_setMoveMemory	1592:02ef	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_setTerrain	1592:0dcf	1592:0f0c	w2c_inPortCity	1592:10ce	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_setTerrain	1592:0dcf	1592:1027	w2c_inPortCity	1592:10ce	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_testMovement	1592:0004	1592:005a	w2c_setMoveMemory	1592:02ef	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_testMovement	1592:0004	1592:0089	w2c_checkStore	1592:153d	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_testMovement	1592:0004	1592:00a8	w2c_checkStore	1592:153d	UNCONDITIONAL_CALL

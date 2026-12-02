@@ -12,6 +12,7 @@ static W2cPathCache cache;
 static uint16_t tiles[W2C_MAP_WIDTH * W2C_MAP_HEIGHT];
 static uint8_t classes[256];
 static int16_t tile_costs[128];
+static uint8_t overlays[W2C_MAP_WIDTH * W2C_MAP_HEIGHT];
 static int passes, resets, allocations;
 
 static int16_t distance(int16_t x, int16_t y, int16_t xx, int16_t yy)
@@ -80,13 +81,17 @@ int main(void)
         system.map.move_cost = tile_costs;
         system.distance = distance;
         system.search = &rules;
-        memset(terrain, 16 | 1, sizeof(terrain));
+        rules.visibility = overlays;
+        classes[0] = 7;
+        tile_costs[7] = 1;
         for (int edition = 0; edition < 2; ++edition) {
             rules.edition = (W2cSearchEdition)edition;
             system.memory_ready = 0;
             move.from.x = 5; move.from.y = 5;
             move.to.x = 12; move.to.y = 7;
             move.status = 1; move.bonus = 0;
+            w2c_setTerrain(&system, 0, 1);
+            CHECK(terrain[100] == 1);
             CHECK(w2c_testMovement(&system, &move) == 1);
             CHECK(memcmp(move.path, expected[edition], 8) == 0);
             CHECK(move.to.x == 12 && move.to.y == 7);

@@ -18,6 +18,8 @@ typedef struct W2cSearch {
     const uint8_t *visibility;
     const W2cCity *cities;
     int16_t city_count, current_side, cities_marked, marked_city;
+    int16_t terrain_side; /* Last side whose movement costs were built. */
+    const int16_t *random_move_cost; /* Twelve costs indexed by Classic terrain class. */
 } W2cSearch;
 
 void w2c_setLegal(W2cMovement *system, W2cMove *move, int16_t distance);
@@ -26,5 +28,6 @@ void w2c_generatePath(W2cMovement *system, W2cMove *move);
 int16_t w2c_inPortCity(const W2cTerrainMap *map, W2cPoint tile);
 void w2c_resetCity(W2cMovement *system, int16_t index, int16_t entering);
 void w2c_resetLegal(W2cMovement *system, W2cMove *move, int16_t entering);
+void w2c_setTerrain(W2cMovement *system, int16_t player, int16_t forced);
 
 #endif

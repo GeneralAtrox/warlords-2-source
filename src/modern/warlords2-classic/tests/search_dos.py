@@ -19,7 +19,8 @@ class Rules(ct.Structure):
     _fields_ = [("edition", ct.c_int), ("random_map", WORD), ("hidden_map", WORD),
                 ("computer_turn", WORD), ("radius", WORD), ("sea_penalty", WORD),
                 ("last_neighbor_cost", WORD), ("visibility", ct.POINTER(U8)), ("cities", ct.POINTER(City)),
-                ("city_count", WORD), ("current_side", WORD), ("marked", WORD), ("marked_city", WORD)]
+                ("city_count", WORD), ("current_side", WORD), ("marked", WORD), ("marked_city", WORD),
+                ("terrain_side", WORD), ("random_move_cost", ct.POINTER(WORD))]
 
 
 class SearchDOS(GameplayDOS):

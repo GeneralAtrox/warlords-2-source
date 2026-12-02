@@ -19,6 +19,55 @@ static int terrain_class(const W2cMovement *system, int x, int y)
     return system->map.classes[(uint8_t)system->map.tiles[(size_t)y * W2C_MAP_WIDTH + x]];
 }
 
+void w2c_setTerrain(W2cMovement *system, int16_t player, int16_t forced)
+{
+    W2cSearch *rules = system->search;
+    if (!system->memory_ready)
+        w2c_setMoveMemory(system);
+    if (!forced && rules->terrain_side == player)
+        return;
+    rules->terrain_side = player;
+    rules->random_map = player == 14;
+    const int16_t *costs = rules->random_map ? rules->random_move_cost : system->map.move_cost;
+    for (int x = W2C_MAP_WIDTH; x-- > 0;) {
+        for (int y = W2C_MAP_HEIGHT; y-- > 0;) {
+            size_t row = (size_t)y * W2C_MAP_WIDTH + x;
+            uint16_t tile = system->map.tiles[row];
+            int kind = system->map.classes[(uint8_t)tile];
+            uint8_t terrain = (rules->visibility[row] & 31) ? 1 : (uint8_t)costs[kind];
+            switch (kind) {
+            case 1: terrain |= LAND | SEA; break;
+            case 2: case 3: terrain |= SEA; break;
+            case 4: terrain |= 64; break;
+            case 5: terrain |= 32; break;
+            case 10: {
+                W2cPoint pos;
+                pos.x = (int16_t)x;
+                pos.y = (int16_t)y;
+                if (((tile >> 8) & 15) != player)
+                    terrain = 0;
+                else if (w2c_inPortCity(&system->map, pos))
+                    terrain |= LAND | SEA;
+                terrain |= CITY;
+                break;
+            }
+            }
+            if (tile & 0x8000)
+                terrain |= LAND;
+            system->terrain[at(x, y)] = terrain;
+        }
+    }
+    /* A razed coastal city can still serve as a port on all four tiles. */
+    for (int i = rules->city_count; i-- > 0;) {
+        W2cPoint pos = rules->cities[i].position;
+        if (terrain_class(system, pos.x, pos.y) == 10 || !w2c_inPortCity(&system->map, pos))
+            continue;
+        for (int dx_city = 0; dx_city < 2; ++dx_city)
+            for (int dy_city = 0; dy_city < 2; ++dy_city)
+                system->terrain[at(pos.x + dx_city, pos.y + dy_city)] |= LAND | SEA;
+    }
+}
+
 int16_t w2c_inPortCity(const W2cTerrainMap *map, W2cPoint tile)
 {
     static const uint8_t perimeter[] = {0,2,2,4,4,4,6,6,6,0,0,0};

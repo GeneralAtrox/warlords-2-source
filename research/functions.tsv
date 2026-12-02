@@ -214,7 +214,7 @@ warlords2-classic	1.02	1555:0350	clearStorePaths	clearStorePaths	inferred W3 sou
 warlords2-classic	1.02	1555:0373	path_wavefront			w2c_doScan	1356
 warlords2-classic	1.02	1555:08bf	path_prepare_grid			w2c_setLegal	799
 warlords2-classic	1.02	1555:0bde	path_mark_cities			w2c_resetLegal	448
-warlords2-classic	1.02	1555:0d9e	path_build_cost_grid				747
+warlords2-classic	1.02	1555:0d9e	path_build_cost_grid			w2c_setTerrain	747
 warlords2-classic	1.02	1555:109d	FUN_1555_109d			w2c_inPortCity	222
 warlords2-classic	1.02	1555:117b	path_trace			w2c_generatePath	617
 warlords2-classic	1.02	1555:13e4	andTrackIt	andTrackIt	inferred W3 source equivalent		136
@@ -1806,7 +1806,7 @@ warlords2-classic	1.02a	1555:0350	clearStorePaths	clearStorePaths	inferred W3 so
 warlords2-classic	1.02a	1555:0373	FUN_1555_0373			w2c_doScan	1356
 warlords2-classic	1.02a	1555:08bf	FUN_1555_08bf			w2c_setLegal	799
 warlords2-classic	1.02a	1555:0bde	FUN_1555_0bde			w2c_resetLegal	448
-warlords2-classic	1.02a	1555:0d9e	FUN_1555_0d9e				747
+warlords2-classic	1.02a	1555:0d9e	FUN_1555_0d9e			w2c_setTerrain	747
 warlords2-classic	1.02a	1555:109d	FUN_1555_109d			w2c_inPortCity	222
 warlords2-classic	1.02a	1555:117b	FUN_1555_117b			w2c_generatePath	617
 warlords2-classic	1.02a	1555:13e4	andTrackIt	andTrackIt	inferred W3 source equivalent		136
@@ -3413,7 +3413,7 @@ warlords2-classic	1.11	1592:0370	FUN_1592_0370			w2c_doScan	1382
 warlords2-classic	1.11	1592:08d6	FUN_1592_08d6			w2c_setLegal	762
 warlords2-classic	1.11	1592:0bd0	FUN_1592_0bd0			w2c_resetLegal	252
 warlords2-classic	1.11	1592:0ccc	FUN_1592_0ccc			w2c_resetCity	259
-warlords2-classic	1.11	1592:0dcf	FUN_1592_0dcf				747
+warlords2-classic	1.11	1592:0dcf	FUN_1592_0dcf			w2c_setTerrain	747
 warlords2-classic	1.11	1592:10ce	FUN_1592_10ce			w2c_inPortCity	222
 warlords2-classic	1.11	1592:11ac	FUN_1592_11ac			w2c_generatePath	621
 warlords2-classic	1.11	1592:1419	andTrackIt	andTrackIt	inferred W3 source equivalent		136

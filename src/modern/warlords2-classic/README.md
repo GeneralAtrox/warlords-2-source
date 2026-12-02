@@ -104,3 +104,18 @@ python src/modern/warlords2-classic/tests/distance_dos.py `
   build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
   "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
 ```
+
+## Advancing a game turn
+
+The Classic turn loop now advances from a computer side to a human side, rebuilding tile ownership and movement costs before each side acts. It skips inactive sides, increments the round on wrap, and restores the play order. In a random-order game it swaps two sides twenty times, using the game's forty die results. The diplomacy check compares each other side's current and proposed relations and records pending changes. The host supplies site and city updates, elimination checks, AI decisions, input, drawing, sound and history through ordered callbacks. [Turn code](turn.c) · [Turn services](turn.h)
+
+`warlords2_classic_turn_test` is an asset-free executable for native or 16-bit DOS. It starts on computer side 2, advances to human side 5 and supplies one army order. The recovered game code moves the army from (10,10) to (14,10), updates the square's owner, and reduces the army's movement points from eight to four. The test checks all four outcomes. [Executable turn fixture](tests/turn_test.c)
+
+The DOS comparison loads five original turn-related overlays using the executable's FBOV relocation and entry tables. All three releases matched for nine cases, including immediate exit, a single active termination flag, human and computer dispatch, fixed and shuffled round transitions, and the human army action. Each comparison checks side, round, play order, diplomacy, every tile owner, the movement grid, army records and the sequence of external system calls. [DOS turn comparison](tests/turn_dos.py)
+
+```powershell
+ctest --test-dir build/classic-native -C Release -R warlords2_classic_turn --output-on-failure
+python src/modern/warlords2-classic/tests/turn_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
+```

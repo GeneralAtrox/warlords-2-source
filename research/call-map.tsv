@@ -12,6 +12,7 @@ warlords2-classic	1.02	w2c_moveStack	1a8b:0c4f	1a8b:0c87	w2c_testMovement	1555:0
 warlords2-classic	1.02	w2c_moveStack	1a8b:0c4f	1a8b:0ccd	w2c_projectRoute	1c8c:0963	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_moveStack	1a8b:0c4f	1a8b:0cea	w2c_walkPath	1a8b:07f9	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_moveStack	1a8b:0c4f	1a8b:0cfb	w2c_spendSeaChangeMoves	1a8b:0d1a	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_nextSide	8065:17f6	8065:1814	w2c_setTurnOrder	8065:1732	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_onStorePath	1555:165c	1555:16cf	w2c_lordsCurmv0	1a8b:0b4d	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_placeStackAtStep	1a8b:04c8	1a8b:053d	w2c_lordsCurmv0	1a8b:0b4d	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_placeStackAtStep	1a8b:04c8	1a8b:05a4	w2c_updateVacatedTile	1b62:01a7	UNCONDITIONAL_CALL
@@ -38,6 +39,10 @@ warlords2-classic	1.02	w2c_testMovement	1555:000a	1555:019e	w2c_generatePath	155
 warlords2-classic	1.02	w2c_testMovement	1555:000a	1555:01c7	w2c_setStorePath	1555:16f0	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_testMovement	1555:000a	1555:01da	w2c_setStorePath	1555:16f0	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_testMovement	1555:000a	1555:01e8	w2c_resetLegal	1555:0bde	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_turnLoop	8065:2123	8065:2183	w2c_refreshMapOwners	828e:0000	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_turnLoop	8065:2123	8065:2194	w2c_setTerrain	1555:0d9e	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_turnLoop	8065:2123	8065:219c	w2c_flagPendingDiplomacy	484e:0cc7	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_turnLoop	8065:2123	8065:2203	w2c_nextSide	8065:17f6	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_walkPath	1a8b:07f9	1a8b:085c	w2c_generateCosting	1555:18be	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_walkPath	1a8b:07f9	1a8b:0899	w2c_lordsCurmv0	1a8b:0b4d	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_walkPath	1a8b:07f9	1a8b:0973	w2c_armiesAtTile	1b62:007d	UNCONDITIONAL_CALL
@@ -55,6 +60,7 @@ warlords2-classic	1.02a	w2c_moveStack	1a96:0c5b	1a96:0c93	w2c_testMovement	1555:
 warlords2-classic	1.02a	w2c_moveStack	1a96:0c5b	1a96:0cd9	w2c_projectRoute	1c98:095f	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_moveStack	1a96:0c5b	1a96:0cf6	w2c_walkPath	1a96:0805	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_moveStack	1a96:0c5b	1a96:0d07	w2c_spendSeaChangeMoves	1a96:0d26	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_nextSide	805e:17f6	805e:1814	w2c_setTurnOrder	805e:1732	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_onStorePath	1555:165c	1555:16cf	w2c_lordsCurmv0	1a96:0b59	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_placeStackAtStep	1a96:04d4	1a96:0549	w2c_lordsCurmv0	1a96:0b59	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_placeStackAtStep	1a96:04d4	1a96:05b0	w2c_updateVacatedTile	1b6e:01a3	UNCONDITIONAL_CALL
@@ -81,6 +87,10 @@ warlords2-classic	1.02a	w2c_testMovement	1555:000a	1555:019e	w2c_generatePath	15
 warlords2-classic	1.02a	w2c_testMovement	1555:000a	1555:01c7	w2c_setStorePath	1555:16f0	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_testMovement	1555:000a	1555:01da	w2c_setStorePath	1555:16f0	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_testMovement	1555:000a	1555:01e8	w2c_resetLegal	1555:0bde	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_turnLoop	805e:2123	805e:2183	w2c_refreshMapOwners	8287:0000	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_turnLoop	805e:2123	805e:2194	w2c_setTerrain	1555:0d9e	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_turnLoop	805e:2123	805e:219c	w2c_flagPendingDiplomacy	480c:0cc7	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_turnLoop	805e:2123	805e:2203	w2c_nextSide	805e:17f6	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_walkPath	1a96:0805	1a96:0868	w2c_generateCosting	1555:18be	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_walkPath	1a96:0805	1a96:08a5	w2c_lordsCurmv0	1a96:0b59	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_walkPath	1a96:0805	1a96:097f	w2c_armiesAtTile	1b6e:0079	UNCONDITIONAL_CALL
@@ -99,6 +109,7 @@ warlords2-classic	1.11	w2c_moveStack	1b54:0e87	1b54:0ebf	w2c_testMovement	1592:0
 warlords2-classic	1.11	w2c_moveStack	1b54:0e87	1b54:0f05	w2c_projectRoute	1d78:098b	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_moveStack	1b54:0e87	1b54:0f22	w2c_walkPath	1b54:086d	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_moveStack	1b54:0e87	1b54:0f33	w2c_spendSeaChangeMoves	1b54:0f52	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_nextSide	840c:1811	840c:182f	w2c_setTurnOrder	840c:174d	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_onStorePath	1592:1691	1592:1704	w2c_lordsCurmv0	1b54:0d85	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_placeStackAtStep	1b54:053c	1b54:05b1	w2c_lordsCurmv0	1b54:0d85	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_placeStackAtStep	1b54:053c	1b54:0618	w2c_updateVacatedTile	1c4e:01af	UNCONDITIONAL_CALL
@@ -127,6 +138,10 @@ warlords2-classic	1.11	w2c_testMovement	1592:0004	1592:019b	w2c_generatePath	159
 warlords2-classic	1.11	w2c_testMovement	1592:0004	1592:01c4	w2c_setStorePath	1592:1725	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_testMovement	1592:0004	1592:01d7	w2c_setStorePath	1592:1725	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_testMovement	1592:0004	1592:01e5	w2c_resetLegal	1592:0bd0	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_turnLoop	840c:213e	840c:219e	w2c_refreshMapOwners	8637:0000	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_turnLoop	840c:213e	840c:21af	w2c_setTerrain	1592:0dcf	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_turnLoop	840c:213e	840c:21b7	w2c_flagPendingDiplomacy	49aa:0cc7	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_turnLoop	840c:213e	840c:221e	w2c_nextSide	840c:1811	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_walkPath	1b54:086d	1b54:08d0	w2c_generateCosting	1592:18f3	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_walkPath	1b54:086d	1b54:090d	w2c_lordsCurmv0	1b54:0d85	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_walkPath	1b54:086d	1b54:09e7	w2c_armiesAtTile	1c4e:0085	UNCONDITIONAL_CALL

@@ -635,7 +635,7 @@ warlords2-classic	1.02	484e:0a31	FUN_484e_0a31				23
 warlords2-classic	1.02	484e:0a48	FUN_484e_0a48				33
 warlords2-classic	1.02	484e:0a69	FUN_484e_0a69				132
 warlords2-classic	1.02	484e:0aed	diplomatic_rating				458
-warlords2-classic	1.02	484e:0cc7	diplomacy_flag_pending	diplomacy_flag_pending	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		236
+warlords2-classic	1.02	484e:0cc7	diplomacy_flag_pending	diplomacy_flag_pending	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_flagPendingDiplomacy	236
 warlords2-classic	1.02	484e:0db3	diplomacy_apply				688
 warlords2-classic	1.02	484e:1063	diplomacy_score_update				346
 warlords2-classic	1.02	484e:11bd	diplomacy_init	diplomacy_init	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		165
@@ -1441,8 +1441,8 @@ warlords2-classic	1.02	8065:1463	FUN_8065_1463				14
 warlords2-classic	1.02	8065:1471	FUN_8065_1471				540
 warlords2-classic	1.02	8065:168d	FUN_8065_168d				104
 warlords2-classic	1.02	8065:16f5	FUN_8065_16f5				61
-warlords2-classic	1.02	8065:1732	turn_order				196
-warlords2-classic	1.02	8065:17f6	next_side				181
+warlords2-classic	1.02	8065:1732	turn_order			w2c_setTurnOrder	196
+warlords2-classic	1.02	8065:17f6	next_side			w2c_nextSide	181
 warlords2-classic	1.02	8065:18ab	eliminate_sides				578
 warlords2-classic	1.02	8065:1aed	end_game_check				865
 warlords2-classic	1.02	8065:1e4e	FUN_8065_1e4e				127
@@ -1452,9 +1452,9 @@ warlords2-classic	1.02	8065:1fbd	FUN_8065_1fbd				71
 warlords2-classic	1.02	8065:2004	FUN_8065_2004				66
 warlords2-classic	1.02	8065:2046	FUN_8065_2046				46
 warlords2-classic	1.02	8065:2074	end_turn				175
-warlords2-classic	1.02	8065:2123	turn_loop				312
+warlords2-classic	1.02	8065:2123	turn_loop			w2c_turnLoop	312
 warlords2-classic	1.02	8065:225b	game_turn	game_turn	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		29
-warlords2-classic	1.02	828e:0000	refresh_map_owners	refresh_map_owners	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		703
+warlords2-classic	1.02	828e:0000	refresh_map_owners	refresh_map_owners	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_refreshMapOwners	703
 warlords2-classic	1.02	828e:02bf	compute_upkeep				179
 warlords2-classic	1.02	828e:0372	compute_income				135
 warlords2-classic	1.02	828e:03f9	FUN_828e_03f9				81
@@ -2230,7 +2230,7 @@ warlords2-classic	1.02a	480c:0a31	FUN_480c_0a31				23
 warlords2-classic	1.02a	480c:0a48	FUN_480c_0a48				33
 warlords2-classic	1.02a	480c:0a69	FUN_480c_0a69				132
 warlords2-classic	1.02a	480c:0aed	FUN_480c_0aed				458
-warlords2-classic	1.02a	480c:0cc7	diplomacy_flag_pending	diplomacy_flag_pending	upstream label		236
+warlords2-classic	1.02a	480c:0cc7	diplomacy_flag_pending	diplomacy_flag_pending	upstream label	w2c_flagPendingDiplomacy	236
 warlords2-classic	1.02a	480c:0db3	FUN_480c_0db3				688
 warlords2-classic	1.02a	480c:1063	diplomacy_score_update	diplomacy_score_update	upstream label		346
 warlords2-classic	1.02a	480c:11bd	diplomacy_init	diplomacy_init	upstream label		165
@@ -3041,8 +3041,8 @@ warlords2-classic	1.02a	805e:1463	FUN_805e_1463				14
 warlords2-classic	1.02a	805e:1471	FUN_805e_1471				540
 warlords2-classic	1.02a	805e:168d	FUN_805e_168d				104
 warlords2-classic	1.02a	805e:16f5	FUN_805e_16f5				61
-warlords2-classic	1.02a	805e:1732	turn_order	turn_order	upstream label		196
-warlords2-classic	1.02a	805e:17f6	next_side	next_side	upstream label		181
+warlords2-classic	1.02a	805e:1732	turn_order	turn_order	upstream label	w2c_setTurnOrder	196
+warlords2-classic	1.02a	805e:17f6	next_side	next_side	upstream label	w2c_nextSide	181
 warlords2-classic	1.02a	805e:18ab	FUN_805e_18ab				578
 warlords2-classic	1.02a	805e:1aed	FUN_805e_1aed				865
 warlords2-classic	1.02a	805e:1e4e	FUN_805e_1e4e				127
@@ -3052,9 +3052,9 @@ warlords2-classic	1.02a	805e:1fbd	FUN_805e_1fbd				71
 warlords2-classic	1.02a	805e:2004	FUN_805e_2004				66
 warlords2-classic	1.02a	805e:2046	FUN_805e_2046				46
 warlords2-classic	1.02a	805e:2074	FUN_805e_2074				175
-warlords2-classic	1.02a	805e:2123	FUN_805e_2123				312
+warlords2-classic	1.02a	805e:2123	FUN_805e_2123			w2c_turnLoop	312
 warlords2-classic	1.02a	805e:225b	game_turn	game_turn	upstream label		29
-warlords2-classic	1.02a	8287:0000	refresh_map_owners	refresh_map_owners	upstream label		703
+warlords2-classic	1.02a	8287:0000	refresh_map_owners	refresh_map_owners	upstream label	w2c_refreshMapOwners	703
 warlords2-classic	1.02a	8287:02bf	FUN_8287_02bf				179
 warlords2-classic	1.02a	8287:0372	FUN_8287_0372				135
 warlords2-classic	1.02a	8287:03f9	FUN_8287_03f9				81
@@ -3844,7 +3844,7 @@ warlords2-classic	1.11	49aa:0a31	FUN_49aa_0a31				23
 warlords2-classic	1.11	49aa:0a48	FUN_49aa_0a48				33
 warlords2-classic	1.11	49aa:0a69	FUN_49aa_0a69				132
 warlords2-classic	1.11	49aa:0aed	FUN_49aa_0aed				458
-warlords2-classic	1.11	49aa:0cc7	diplomacy_flag_pending	diplomacy_flag_pending	upstream label		236
+warlords2-classic	1.11	49aa:0cc7	diplomacy_flag_pending	diplomacy_flag_pending	upstream label	w2c_flagPendingDiplomacy	236
 warlords2-classic	1.11	49aa:0db3	FUN_49aa_0db3				688
 warlords2-classic	1.11	49aa:1063	diplomacy_score_update	diplomacy_score_update	upstream label		346
 warlords2-classic	1.11	49aa:11bd	diplomacy_init	diplomacy_init	upstream label		165
@@ -4678,8 +4678,8 @@ warlords2-classic	1.11	840c:147e	FUN_840c_147e				14
 warlords2-classic	1.11	840c:148c	FUN_840c_148c				540
 warlords2-classic	1.11	840c:16a8	FUN_840c_16a8				104
 warlords2-classic	1.11	840c:1710	FUN_840c_1710				61
-warlords2-classic	1.11	840c:174d	turn_order	turn_order	upstream label		196
-warlords2-classic	1.11	840c:1811	next_side	next_side	upstream label		181
+warlords2-classic	1.11	840c:174d	turn_order	turn_order	upstream label	w2c_setTurnOrder	196
+warlords2-classic	1.11	840c:1811	next_side	next_side	upstream label	w2c_nextSide	181
 warlords2-classic	1.11	840c:18c6	FUN_840c_18c6				578
 warlords2-classic	1.11	840c:1b08	FUN_840c_1b08				865
 warlords2-classic	1.11	840c:1e69	FUN_840c_1e69				127
@@ -4689,9 +4689,9 @@ warlords2-classic	1.11	840c:1fd8	FUN_840c_1fd8				71
 warlords2-classic	1.11	840c:201f	FUN_840c_201f				66
 warlords2-classic	1.11	840c:2061	FUN_840c_2061				46
 warlords2-classic	1.11	840c:208f	FUN_840c_208f				175
-warlords2-classic	1.11	840c:213e	FUN_840c_213e				312
+warlords2-classic	1.11	840c:213e	FUN_840c_213e			w2c_turnLoop	312
 warlords2-classic	1.11	840c:2276	game_turn	game_turn	upstream label		29
-warlords2-classic	1.11	8637:0000	refresh_map_owners	refresh_map_owners	upstream label		703
+warlords2-classic	1.11	8637:0000	refresh_map_owners	refresh_map_owners	upstream label	w2c_refreshMapOwners	703
 warlords2-classic	1.11	8637:02bf	FUN_8637_02bf				179
 warlords2-classic	1.11	8637:0372	FUN_8637_0372				135
 warlords2-classic	1.11	8637:03f9	FUN_8637_03f9				81

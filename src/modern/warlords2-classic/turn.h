@@ -1,0 +1,45 @@
+#ifndef WARLORDS2_CLASSIC_TURN_H
+#define WARLORDS2_CLASSIC_TURN_H
+
+#include "army_movement.h"
+
+typedef enum {
+    W2C_TURN_MEMORY_CHECK,
+    W2C_DRAIN_INPUT,
+    W2C_POLL_COMPUTER_GAME,
+    W2C_UPDATE_SITES,
+    W2C_UPDATE_ARMIES_IN_CITIES,
+    W2C_UPDATE_HOME_CITY,
+    W2C_CHECK_CITIES_SEEN,
+    W2C_PLAY_TURN_MUSIC,
+    W2C_BEGIN_COMPUTER_DISPLAY,
+    W2C_COMPUTER_TURN,
+    W2C_END_COMPUTER_DISPLAY,
+    W2C_POLL_SOUND,
+    W2C_HUMAN_TURN,
+    W2C_CHECK_ELIMINATIONS,
+    W2C_CHECK_VICTORY,
+    W2C_NEUTRAL_PRODUCTION,
+    W2C_WRITE_HISTORY,
+    W2C_DRAW_TURN_STRIP,
+    W2C_ROLL_SIDE
+} W2cTurnEvent;
+
+typedef struct W2cTurn {
+    W2cArmyWorld *world;
+    uint8_t *diplomacy;
+    int16_t levels[8], active[8], order[8];
+    int16_t order_index, new_round, random_order, displayed_side;
+    uint16_t round;
+    int16_t game_over, stop_flag, stop_after_computer, force_computer;
+    /* The shuffle asks for a dice result from 0 through 7. Other events return no value. */
+    int16_t (*service)(struct W2cTurn *, W2cTurnEvent, int16_t argument);
+} W2cTurn;
+
+void w2c_refreshMapOwners(W2cArmyWorld *world);
+void w2c_flagPendingDiplomacy(W2cTurn *turn);
+void w2c_setTurnOrder(W2cTurn *turn);
+void w2c_nextSide(W2cTurn *turn);
+void w2c_turnLoop(W2cTurn *turn);
+
+#endif

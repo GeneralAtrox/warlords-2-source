@@ -1,6 +1,5 @@
 """Run actual Classic army moves and compare their gameplay effects with C."""
 import argparse
-import csv
 import ctypes as ct
 import hashlib
 from pathlib import Path
@@ -12,6 +11,7 @@ from compare_dos import Cache, Move, Point, STACK, CACHE, START, guarded, ptr, V
 from gameplay_dos import CELLS, U8, U16, System, TileMap, WEIGHTS, TERRAIN, configure_game
 from army_orders_dos import ArmyDOS, Army, ArmyPtr, Selection, Sel, Notify
 from search_dos import Rules
+from overlay_dos import load_overlay
 
 
 class Site(ct.Structure):
@@ -47,43 +47,10 @@ class MoveDOS(ArmyDOS):
                        ((0x18,0),(0x328,1),(0x30,2),(0x4a,3),(0xd0,4),(0x109,5),(0x122,6),
                         (0x12a,7),(0x12f,8),(0x143,9))}
         self.screen.update({self.far_target(issue + off): job for off,job in ((0xb6,10),(0xbb,11),(0xc0,12))})
-        self.load_site_overlay(binary, folder, version)
+        assert load_overlay(self, binary, folder, "siteAt") == [13, 33, 53]
         for address in self.screen:
             self.cpu.mem_write(address, bytes((0xcb,)))
             self.cpu.hook_add(UC_HOOK_CODE, self.render, begin=address, end=address)
-
-    def load_site_overlay(self, binary, folder, version):
-        original_ip = self.entries["siteAt"][1]
-        with (folder / "functions.tsv").open() as stream:
-            entry = next(r for r in csv.DictReader(stream,delimiter="\t") if r["name"] == "site_at")
-        start = int(entry["original_file_offset"], 16)
-        length = int(entry["body_bytes"])
-        body = bytearray(binary[start:start+length])
-        mz = struct.unpack_from("<14H", binary)
-        end = (mz[2]-1)*512 + (mz[1] or 512)
-        assert binary[end:end+4] == b"FBOV"
-        _, table, nseg = struct.unpack_from("<3I", binary, end+4)
-        fixed = []
-        for i in range(nseg):
-            seg, _, flags, _ = struct.unpack_from("<4H", binary, table+i*8)
-            if flags != 3: continue
-            off, size, fix_size = struct.unpack_from("<IHH", binary, mz[4]*16 + seg*16 + 4)
-            code = end + 16 + off
-            if code + original_ip != start: continue
-            for (where,) in struct.iter_unpack("<H", binary[code+size:code+size+fix_size]):
-                relative = where - original_ip
-                if 0 <= relative < length:
-                    sel = struct.unpack_from("<H", body, relative)[0]
-                    resolved = struct.unpack_from("<H", binary, table+sel)[0]
-                    assert sel % 8 == 0 and sel // 8 < nseg
-                    struct.pack_into("<H", body, relative, resolved)
-                    fixed.append(relative)
-        assert sorted(fixed) == [13,33,53], fixed
-        self.cpu.mem_write(self.location("siteAt"), bytes(body))
-        if version == "1.11":
-            target = self.far_target(self.location("canUseLastMovePoint")+0x56)
-            seg,ip = self.entries["siteAt"]
-            self.cpu.mem_write(target,struct.pack("<BHH",0xea,ip,seg))
 
     def render(self, cpu, address, size, data):
         job = self.screen[address]

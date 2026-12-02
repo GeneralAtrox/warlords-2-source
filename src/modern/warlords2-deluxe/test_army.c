@@ -1,4 +1,4 @@
-#include "army.h"
+#include "orders.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -15,6 +15,10 @@ static uint8_t terrain_flags[W2D_MAP_HEIGHT * W2D_MAP_WIDTH];
 static uint8_t transport[29];
 static int8_t classes[256];
 static int view_calls;
+static W2DArmyOrders orders;
+static int16_t levels[8], modes[8], class_costs[12];
+static int8_t priorities[9 * 29];
+static uint8_t relations[72];
 
 static int16_t view(void *context, W2DArmyMapEvent event, int16_t x, int16_t y, int16_t value)
 {
@@ -56,6 +60,31 @@ int main(void)
     CHECK(tiles[2u*(13*112+10)+1] == 0x12);
     terrain_flags[13*112+11] = 1;
     CHECK(w2d_canUseLastArmyMove(&map, 1) && !w2d_canUseLastArmyMove(&map, 0));
+    orders.map = &map;
+    orders.player_levels = levels;
+    orders.player_modes = modes;
+    orders.army_priorities = priorities;
+    orders.relations = relations;
+    orders.status = 1;
+    orders.group_count = 2;
+    orders.group_points = 8;
+    armies[0].movement = 8;
+    armies[1].movement = 7;
+    finder.ready = 1;
+    finder.table.tile_bytes = tiles;
+    finder.table.class_costs = class_costs;
+    class_costs[0] = 1;
+    for (int x = 10; x <= 20; ++x) frame.terrain[x][13] = 17;
+    CHECK(w2d_orderSelectedArmy(&orders, 15, 13, 0) == 0);
+    CHECK(orders.affordable == 5 && orders.group_points == 3 && map.route.index == 5);
+    CHECK(armies[0].position.x == 15 && armies[1].position.x == 15);
+    CHECK(armies[0].movement == 3 && armies[1].movement == 2);
+    tiles[2u * (13*112 + 17)] = 1;
+    tiles[2u * (13*112 + 17) + 1] = 3;
+    classes[1] = 10;
+    CHECK(w2d_orderSelectedArmy(&orders, 18, 13, 1) == 5);
+    CHECK(orders.encounter.x == 17 && orders.encounter.y == 13);
+    CHECK(armies[0].position.x == 16 && orders.group_points == 2);
     puts("Deluxe army movement checks passed.");
     return 0;
 }

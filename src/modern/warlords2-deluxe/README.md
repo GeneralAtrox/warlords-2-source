@@ -1,6 +1,6 @@
 # Warlords II Deluxe DOS
 
-The C99 library reconstructs 47 routines across Deluxe 2.2, 2.2.3, 2.2.4, the 2.2.4 fast-PC build, the 2.2.5 limited-play demo and 2.2.6. The [name map](name-map.tsv) records 282 edition-specific entries with the original file offset, length, SHA-256, segmented address, naming evidence and verification method. Segmented addresses use Ghidra load segment 1000h.
+The C99 library reconstructs 52 routines across Deluxe 2.2, 2.2.3, 2.2.4, the 2.2.4 fast-PC build, the 2.2.5 limited-play demo and 2.2.6. The [name map](name-map.tsv) records 312 edition-specific entries with the original file offset, length, SHA-256, segmented address, naming evidence and verification method. Segmented addresses use Ghidra load segment 1000h.
 
 ## Movement and gameplay
 
@@ -28,9 +28,19 @@ Six further routines connect route directions to the map, the 22-byte army recor
 
 The tests compare the complete records, map flags, route, selected army pointers and display callback order. Display and AI notification services are supplied by the host. The original cross-version source parallel for `getRuinAt` checks the same forward list and first matching position. The other five names describe verified Deluxe behavior. The DOS tile-cleanup loop scans all records backwards to retain the lowest matching index. The C version searches forwards and returns at the first match; both preserve the occupied tile and return exactly the same army pointer. [Army implementation](army.c) · [Original-instruction verifier](verify_armies.py) · [Warlords III ruin lookup](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/ds.cpp#L400) · [Warlords III movement reference](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/move.cpp)
 
+### Army orders, movement points and encounters
+
+Five connected routines handle a map order from its requested destination through the final army and group movement budgets. The controller searches the route, decides how many steps can be taken, records the location of an enemy army or city, and subtracts the cost from each participating army. A square too full for the group, or occupied by a non-hostile foreign army, can be crossed if a later square is available. The original collects up to eight occupants in descending record order. Its saved priority uses the previous candidate’s unit type in the current owner’s table. The C library preserves that choice.
+
+The six executables each passed 356 synthetic order and occupancy comparisons. These include quiet and visible orders, single armies and groups, war declaration at an eligible ruin, occupied and full squares, zero movement points, embarkation and a full 100-step costing buffer. In the last case the DOS routine reads an adjacent local byte when inspecting the next cost. The host may supply its initial value in `cost_tail_scratch`. The verifier sets that original byte explicitly. For a ruin tile missing its record, the comparable DOS read comes from the byte preceding the ruin array at the expected record-field offset. [Order controller](orders.c) · [Public state and events](orders.h) · [Original-instruction comparisons](verify_orders.py)
+
+The order checker delivers movement commands synchronously to the matching DOS or C game-state receivers. The transport, screen updates, and army/diplomacy notifications are controlled test boundaries. It compares the order and payload of those calls along with changes to every army record, the tile map, frame, preview, movement points, encounter coordinates and return code.
+
 ## Installed scenario comparison
 
 The scenario verifier read all 61 maps in the local GOG Deluxe installation. It loads the first 17,472 two-byte cells of each MAP, the RD flags, and the SCN terrain classes and 65-byte city records. For each release, three searches per scenario use the original executable’s initial movement costs and a fixed port penalty of 12. They test an ordinary ground group, a flying group and the random-map ground rules. The source and DOS matched every terrain byte, weight, route, endpoint, cache entry and return value on all 1,098 searches. Each release returned a route in 108 of 183 cases. The SHA-256 of the 183 local input files in the verifier’s sorted scenario order, using MAP, RD and SCN within each, is `bcea04a55eaf4a1e80fb72354839f12c69d42b5fb611e1533519d2b368d931ff`. [Scenario verifier](verify_scenarios.py)
+
+The order comparison uses those same scenario files with a controlled single army and a five-member stack. For each release, all 122 complete orders agreed on the route, records, budgets, map flags, notifications and return value. 102 orders moved the selected army. The original reported 78 enemy-city stops, 24 movement-budget stops and 20 rejected orders. This gives 732 complete selected-army orders across six releases. [Scenario order verifier](verify_scenario_orders.py)
 
 ## SAGE file and palette services
 
@@ -54,7 +64,9 @@ python "$module/verify_search.py" $probe --research $research
 python "$module/verify_legality.py" $probe --research $research
 python "$module/verify_setup.py" $probe --research $research
 python "$module/verify_armies.py" $probe --research $research
+python "$module/verify_orders.py" $probe --research $research
 python "$module/verify_scenarios.py" $probe --research $research --install 'C:/Games/GOG Galaxy/Games/Warlords 2'
+python "$module/verify_scenario_orders.py" $probe --research $research --install 'C:/Games/GOG Galaxy/Games/Warlords 2'
 ```
 
-Each verifier checks the original/flattened image identities and each mapped routine's bytes. Unicorn executes the original movement and SAGE instructions including the Borland math helpers. File, display and EMS services receive controlled inputs with observed parameters. The 1,365 baseline, 3,655 gameplay, 264 search, 128 terrain/legality 70 setup and 295 army comparisons give 5,777 synthetic cases per edition and 34,662 across the six editions. [Baseline verifier](verify_originals.py) Â· [Gameplay verifier](verify_gameplay.py) Â· [Asset-free gameplay checks](test_movement.c)
+Each verifier checks the original/flattened image identities and each mapped routine's bytes. Unicorn executes the original movement and SAGE instructions including the Borland math helpers. File, display and EMS services receive controlled inputs with observed parameters. The 1,365 baseline, 3,655 gameplay, 264 search, 128 terrain/legality 70 setup, 295 army and 356 order comparisons give 6,133 synthetic cases per edition and 36,798 across the six editions. [Baseline verifier](verify_originals.py) Â· [Gameplay verifier](verify_gameplay.py) Â· [Asset-free gameplay checks](test_movement.c)

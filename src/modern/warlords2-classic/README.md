@@ -193,7 +193,7 @@ $game = "C:/Games/Warlords II Classic"
   "$game/TUTORIA/TUTORIA" "$game/TERRAIN0/ARMYTYPE.DAT" 1.02a 1
 ```
 
-With the local tutorial data this opens Origin, shows 434 gold and offers Light Inf. Selecting slot 1 queues that unit for one turn. The 16-bit DOS build takes the same arguments. This console program stops after the opening production choice. It uses repeatable host-supplied die rolls and the scenario's stored site records. Random site initialization, quests, hero offers, the graphical interface and later turns are outside the program. The adapter reads `.SCN`, `.MAP`, `.RD` and either local army definition file. [Scenario adapter](scenario_start.c) · [Startup routines](startup.c)
+With the local tutorial data this opens Origin, shows 434 gold and offers Light Inf. Selecting slot 1 queues that unit for one turn. The 16-bit DOS build takes the same arguments. The default run stops after the opening production choice. The interactive mode continues through subsequent turns. The program currently uses the scenario’s stored site records. Quest and hero-offer decisions, combat resolution, full computer strategy and the graphical interface remain outside the console. The adapter reads `.SCN`, `.MAP`, `.RD` and either local army definition file. [Scenario adapter](scenario_start.c) · [Startup routines](startup.c)
 
 Classic replaces unit type 5 in the scenario's production choices, refreshes each slot from the army database, sorts by the absolute signed database value at byte 30, then rolls for local variations in strength, movement, cost and training time. The first active home city becomes the starting point for distributing additional cities when that option is enabled. Defenders are produced in reverse city-table order. Classic 1.11 rolls for one to four defenders in a distributed game, where the two early releases create one per city. The 1.02 research index supplies labels including `setup_capitals`, `setup_city_production` and `setup_garrisons`. Warlords III provides a comparable capital-assignment phase. Its scenario data format differs. [Original entry evidence](name-map.tsv) · [Warlords III city initialization](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/load.cpp#L1303)
 
@@ -204,4 +204,23 @@ python src/modern/warlords2-classic/tests/startup_dos.py `
   build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
   "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
   "C:/Games/Warlords II Classic"
+```
+
+
+### Move armies and play further turns
+
+Add `--play` to list armies and cities, move one of the current side’s armies, queue a production slot, or end the turn. The original human end-turn sequence clears the selection, advances the side order, and runs the next turn. Movement points refresh before control passes to a human or computer side, including the two-point carryover, ship allowance, hero item bonuses and the overflow fix present in 1.02a and 1.11. The same C works in DOS and Windows. Original Borland `rand` and the Classic dice routine accept a reproducible 16-bit seed, defaulting to 1. The comparison checked 4,608 outputs and exact generator states per release. [Game commands](scenario_start.c) · [Turn and movement rules](play.c) · [Original RNG comparison](tests/random_dos.py)
+
+```powershell
+& build/classic-native/src/modern/warlords2-classic/Release/W2START.exe `
+  "$game/TUTORIA/TUTORIA" "$game/TERRAIN0/ARMYTYPE.DAT" 1.11 1 --seed 22 --play
+```
+
+For this tutorial session, `armies` shows Light Infantry as army 3. Enter `move 3 58 64` and then `end`. The unit moves from Origin to (58,64). On round two the original movement refresh gives it 14 points and the queued recruit appears at Origin. The console passes through computer-side economy and production. Computer strategy, battles and other user-interface actions still have host entry points.
+
+Use `--resume` with a Classic save path in place of the scenario prefix to continue its stored human turn. The adapter reads the original 84-byte-header DOS layout and preserves the current side’s existing treasury. It keeps the session in memory. The locally supplied `A14T20S4.SAV` tournament file has 44 cities, 225 army slots and 128 live armies. Round 20 opens on side 4 with 2,694 gold. All three executables accepted that state in the comparison harness. Each matched five moves and nine human end-turns through round 22, including every army record, city queue, map word, treasury and diplomacy score. The save data alone does not identify which 1.0x executable wrote it. [Original turn and save comparisons](tests/play_dos.py) · [Cross-platform command sessions](tests/scenario_start.py)
+
+```powershell
+& build/classic-native/src/modern/warlords2-classic/Release/W2START.exe `
+  "C:/Games/Warlords II Classic/SAVE/A14T20S4.SAV" "$game/TERRAIN0/ARMYTYPE.DAT" 1.02a --resume
 ```

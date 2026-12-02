@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 
 
-def run(native, dos, dosbox, install):
+def run(native, dos, dosbox, install, save=None):
     names = ("DRAGON", "ERYTHEA", "HADESHA", "ISLADIA", "RANDOM", "SORCERY", "TUTORIA")
     with tempfile.TemporaryDirectory() as directory:
         work = Path(directory)
@@ -31,6 +31,43 @@ def run(native, dos, dosbox, install):
                 out = f"O{len(expected):02}.TXT"
                 expected[out] = lines
                 batch += [f"W2START {name} UNITS.DAT {version} 1 > {out}", "if errorlevel 1 goto failed"]
+        sessions = [
+            (
+                "TUTORIA",
+                install / "TUTORIA/TUTORIA",
+                ["1", "--play", "--seed", "22"],
+                ["move 3 58 64", "end", "armies", "end", "quit"],
+                ["58,64", "Round 3, side 0"],
+            )
+        ]
+        if save:
+            shutil.copyfile(save, work / "ROUND.SAV")
+            sessions.append(
+                (
+                    "ROUND.SAV",
+                    save,
+                    ["--resume"],
+                    ["move 16 82 24", "end", "quit"],
+                    ["Round 20, side 4, gold 2694", "Round 20, side 6"],
+                )
+            )
+        for n, (short, base, args, commands, checks) in enumerate(sessions):
+            inp = f"I{n}.TXT"
+            data = ("\r\n".join(commands) + "\r\n").encode("ascii")
+            (work / inp).write_bytes(data)
+            for version in ("1.02", "1.02a", "1.11"):
+                output = subprocess.run(
+                    [native, base, army_file, version, *args], input=data, check=True, capture_output=True
+                )
+                words = output.stdout.decode("cp437")
+                if any(line not in words for line in checks):
+                    raise ValueError((short, version, words))
+                out = f"O{len(expected):02}.TXT"
+                expected[out] = words.splitlines()
+                batch += [
+                    f"W2START {short} UNITS.DAT {version} {' '.join(args)} < {inp} > {out}",
+                    "if errorlevel 1 goto failed",
+                ]
         batch += ["echo PASS>STATUS.TXT", "goto done", ":failed", "echo FAIL>STATUS.TXT", ":done"]
         (work / "RUN.BAT").write_bytes(("\r\n".join(batch) + "\r\n").encode("ascii"))
         config = work / "dosbox.conf"
@@ -53,12 +90,16 @@ def run(native, dos, dosbox, install):
                 raise ValueError((filename, lines, result))
         if (work / "STATUS.TXT").read_text().strip() != "PASS":
             raise SystemExit("DOS program failed")
-        print(f"{len(expected)} complete opening human turns matched on Windows and DOS.")
+        print(f"{len(expected)} scenario and multi-turn sessions matched on Windows and DOS.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for n in ("native", "dos", "dosbox", "install"):
         parser.add_argument(n, type=Path)
+    parser.add_argument("--save", type=Path)
     args = parser.parse_args()
-    run(*(getattr(args, n).resolve() for n in ("native", "dos", "dosbox", "install")))
+    run(
+        *(getattr(args, n).resolve() for n in ("native", "dos", "dosbox", "install")),
+        save=args.save.resolve() if args.save else None,
+    )

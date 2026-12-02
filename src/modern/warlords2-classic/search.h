@@ -4,7 +4,7 @@
 #include "movement.h"
 
 /* Classic 1.02a retains the path-search rules from 1.02. */
-typedef enum { W2C_CLASSIC_102 = 0, W2C_CLASSIC_111 = 1 } W2cSearchEdition;
+typedef enum { W2C_CLASSIC_102 = 0, W2C_CLASSIC_111 = 1, W2C_CLASSIC_102A = 2 } W2cSearchEdition;
 typedef struct {
     W2cPoint position;
     uint8_t owner;

@@ -39,7 +39,11 @@ typedef enum {
     W2C_OPEN_HOME_PRODUCTION,
     W2C_SHOW_PRODUCTION_REPORT,
     W2C_REFRESH_PRODUCTION_DISPLAY,
-    W2C_TUTORIAL_PRODUCTION_MESSAGE
+    W2C_TUTORIAL_PRODUCTION_MESSAGE,
+    W2C_ROLL_DIPLOMACY,
+    W2C_END_TURN_DISPLAY,
+    W2C_END_TURN_REDRAW,
+    W2C_END_HOTSEAT_DISPLAY
 } W2cTurnEvent;
 
 typedef struct W2cTurn {
@@ -61,12 +65,21 @@ typedef struct W2cTurn {
     int16_t recruit_capacity, recruit_count;
     int16_t surrender_pending, surrender_shown, tutorial;
     uint8_t tutorial_flags;
+    int16_t diplomacy_score[8];
+    W2cSelectedArmy *selected_hero;
 } W2cTurn;
 
 void w2c_refreshMapOwners(W2cArmyWorld *world);
 void w2c_flagPendingDiplomacy(W2cTurn *turn);
 void w2c_setTurnOrder(W2cTurn *turn);
 void w2c_nextSide(W2cTurn *turn);
+int16_t w2c_heroFlightItems(W2cTurn *turn, int16_t hero);
+void w2c_stackMovementMode(W2cTurn *turn);
+void w2c_clearSingleArmyGroups(W2cTurn *turn);
+int16_t w2c_heroDoubleMoveItems(W2cTurn *turn, int16_t army_index);
+void w2c_resetMovement(W2cTurn *turn);
+void w2c_scoreDiplomacy(W2cTurn *turn);
+void w2c_endTurn(W2cTurn *turn);
 void w2c_turnLoop(W2cTurn *turn);
 int16_t w2c_getCityAt(const W2cTurn *turn, W2cPoint tile);
 int16_t w2c_getNearestCityAt(const W2cTurn *turn, W2cPoint origin, int16_t owner, int16_t visible_only);

@@ -122,7 +122,7 @@ void w2c_resetLegal(W2cMovement *system, W2cMove *move, int16_t entering)
     if ((!rules->cities_marked && !entering) ||
         (rules->edition == W2C_CLASSIC_111 && rules->random_map))
         return;
-    if (rules->edition == W2C_CLASSIC_102 && !entering) {
+    if (rules->edition != W2C_CLASSIC_111 && !entering) {
         if (rules->marked_city >= 0) {
             w2c_resetCity(system, rules->marked_city, 0);
             rules->cities_marked = 0;
@@ -130,12 +130,12 @@ void w2c_resetLegal(W2cMovement *system, W2cMove *move, int16_t entering)
         return;
     }
     int target_is_city = terrain_class(system, move->to.x, move->to.y) == 10;
-    if (rules->edition == W2C_CLASSIC_102)
+    if (rules->edition != W2C_CLASSIC_111)
         rules->marked_city = -1;
     for (int16_t i = rules->city_count; i-- > 0;) {
         if (target_is_city && contains_tile(&rules->cities[i], move->to)) {
             w2c_resetCity(system, i, entering);
-            if (rules->edition == W2C_CLASSIC_102) {
+            if (rules->edition != W2C_CLASSIC_111) {
                 rules->marked_city = i;
                 rules->cities_marked = entering;
                 return;

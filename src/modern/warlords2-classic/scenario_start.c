@@ -1,5 +1,7 @@
 /* Console adapter for the recovered Classic city setup and opening human turn. */
 #include "startup.h"
+#include "random.h"
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -7,7 +9,7 @@
 enum { CELLS = W2C_MAP_WIDTH * W2C_MAP_HEIGHT, MAX_CITIES = 100, MAX_SITES = 40 };
 static uint8_t scenario[12001], *overlay, *terrain, types[W2C_UNIT_TYPES * W2C_TYPE_BYTES];
 static uint16_t *tiles;
-static uint8_t defence[MAX_CITIES], traits[W2C_UNIT_TYPES * 6], diplomacy[64], fly[W2C_UNIT_TYPES];
+static uint8_t defence[MAX_CITIES], traits[W2C_UNIT_TYPES * 6], diplomacy[80], fly[W2C_UNIT_TYPES];
 static W2cCity cities[MAX_CITIES];
 static W2cSite sites[MAX_SITES];
 static W2cItem items[22];
@@ -18,7 +20,9 @@ static W2cArmyWorld world;
 static W2cSelection selection;
 static W2cMovement movement;
 static W2cSearch rules;
-static uint32_t seed = 1;
+static W2cRandom random_state;
+static W2cPathCache cache;
+static int16_t *weights;
 static int choice = -1, chosen_city = -1;
 
 static int16_t word(const uint8_t *p)
@@ -65,16 +69,23 @@ static int in_map(W2cPoint p, int margin)
     return p.x >= 0 && p.y >= 0 && p.x < W2C_MAP_WIDTH - margin && p.y < W2C_MAP_HEIGHT - margin;
 }
 
-/* Host supplies deterministic rolls for a repeatable session. */
 static int16_t roll(void *context, int16_t faces, int16_t adjustment)
 {
     (void)context;
-    seed = seed * 1664525UL + 1013904223UL;
-    return (int16_t)(1 + (seed >> 16) % (uint16_t)faces + adjustment);
+    return w2c_dice(&random_state, 1, faces, adjustment);
+}
+
+static void order_notice(W2cSelection *unused, W2cOrderEvent notice)
+{
+    (void)unused;
+    if (notice == W2C_ORDER_REJECTED)
+        puts("No route.");
 }
 
 static int16_t service(W2cTurn *t, W2cTurnEvent event, int16_t arg)
 {
+    if (event == W2C_ROLL_DIPLOMACY)
+        return roll(NULL, arg, 0);
     if (event == W2C_ROLL_SIDE)
         return roll(NULL, arg, -1);
     if (event == W2C_ROLL_RECRUIT_OFFSET)
@@ -102,7 +113,7 @@ static int16_t service(W2cTurn *t, W2cTurnEvent event, int16_t arg)
     return 0;
 }
 
-static int connect_scenario(int later, int validate_homes)
+static int connect_scenario(int later, int validate_homes, int saved)
 {
     static const int16_t costs[12] = {1, 1, 1, 2, 4, 6, 0, 2, 5, 2, 1, 2};
     rules.city_count = word(scenario + 0x157b);
@@ -182,13 +193,16 @@ static int connect_scenario(int later, int validate_homes)
     world.diplomacy = diplomacy;
     world.can_fly = fly;
     turn.diplomacy = diplomacy;
-    memcpy(diplomacy, scenario + 0x153b, 64);
+    memcpy(diplomacy, scenario + 0x153b, sizeof(diplomacy));
     movement.map.tiles = tiles;
     movement.map.move_cost = costs;
     movement.map.classes = scenario + 0x710;
     movement.terrain = terrain;
+    movement.weights = weights;
+    movement.cache = &cache;
+    selection.notify = order_notice;
     movement.memory_ready = 1;
-    rules.edition = later ? W2C_CLASSIC_111 : W2C_CLASSIC_102;
+    rules.edition = later ? W2C_CLASSIC_111 : validate_homes ? W2C_CLASSIC_102A : W2C_CLASSIC_102;
     rules.visibility = overlay;
     rules.cities = cities;
     turn.economy.items = items;
@@ -201,30 +215,52 @@ static int connect_scenario(int later, int validate_homes)
     turn.tutorial = word(scenario + 0x12e);
     turn.tutorial_flags = scenario[0x134];
     turn.service = service;
-    turn.round = 1;
+    turn.round = saved ? (uint16_t)word(scenario + 0x135) : 1;
+    turn.random_order = word(scenario + 0x122);
+    rules.hidden_map = word(scenario + 0x124);
+    turn.order_index = word(scenario + 0x173);
+    turn.new_round = word(scenario + 0x118);
     for (int i = 0; i < 8; ++i) {
         turn.levels[i] = word(scenario + 0xd0 + 2 * i);
         turn.enhanced[i] = word(scenario + 0xf0 + 2 * i);
         turn.active[i] = word(scenario + 0x137 + 2 * i);
         turn.home[i] = point(scenario + 0x189 + 20 * i);
+        turn.capitol[i] = point(scenario + 0x193 + 20 * i);
+        turn.diplomacy_score[i] = word(scenario + 0x10e3 + 2 * i);
         turn.order[i] = word(scenario + 0x163 + 2 * i);
-        if (validate_homes && w2c_getCityAt(&turn, turn.home[i]) < 0) {
+        if (!saved && validate_homes && w2c_getCityAt(&turn, turn.home[i]) < 0) {
             turn.levels[i] = 1;
             turn.active[i] = 0;
         }
-        turn.gold[i] = turn.active[i] ? word(scenario + 0x185 + 20 * i) : 0;
+        turn.gold[i] = (saved || turn.active[i]) ? word(scenario + 0x185 + 20 * i) : 0;
     }
     rules.current_side = word(scenario + 0x110);
     if (rules.current_side < 0 || rules.current_side >= 8 || !turn.active[rules.current_side] ||
         turn.levels[rules.current_side] == 1)
         return 0;
+    w2c_buildArmyMoveFlags(types, traits);
+    for (int i = 0; i < 29; ++i)
+        fly[i] = traits[i * 6];
+    if (saved) {
+        unsigned seen = 0;
+        for (int i = 0; i < 8; ++i) {
+            if (turn.order[i] < 0 || turn.order[i] > 7 || (seen & (1U << turn.order[i])))
+                return 0;
+            seen |= 1U << turn.order[i];
+        }
+        world.army_count = word(scenario + 0x181);
+        if (world.army_count < 0 || world.army_count > 1000 || turn.order_index < 0 || turn.order_index > 8)
+            return 0;
+        w2c_setTerrain(&movement, rules.current_side, 1);
+        turn.displayed_side = rules.current_side;
+        return 1;
+    }
     for (int i = 0; i < 1000; ++i) {
         armies[i].owner = 255;
         armies[i].position.x = armies[i].position.y = -1;
     }
-    w2c_buildArmyMoveFlags(types, traits);
-    for (int i = 0; i < 29; ++i)
-        fly[i] = traits[i * 6];
+    w2c_setTurnOrder(&turn);
+    w2c_nextSide(&turn);
     W2cStartup start = {&turn, cities, defence, types, 0, roll, NULL};
     start.distribute_cities = word(scenario + 0x128);
     w2c_setupCapitals(&start);
@@ -233,45 +269,197 @@ static int connect_scenario(int later, int validate_homes)
     return 1;
 }
 
+static int read_save(const char *path)
+{
+    FILE *f = fopen(path, "rb");
+    if (!f) {
+        fprintf(stderr, "Cannot open %s\n", path);
+        return 0;
+    }
+    int ok = fseek(f, 84, SEEK_SET) == 0 && fread(scenario, 1, sizeof(scenario), f) == sizeof(scenario) &&
+             fread(tiles, sizeof(*tiles), CELLS, f) == CELLS;
+    uint8_t row[22];
+    for (int i = 0; ok && i < 1000; ++i) {
+        if (fread(row, 1, 22, f) != 22) {
+            ok = 0;
+            break;
+        }
+        W2cSelectedArmy *a = &armies[i];
+        a->position = point(row);
+        a->type = row[4];
+        a->owner = row[5];
+        a->base_movement = (int8_t)row[6];
+        a->movement_points = (int8_t)row[7];
+        a->strength = (int8_t)row[8];
+        a->home_city = (int8_t)row[9];
+        a->experience = (int8_t)row[10];
+        a->upkeep = (int8_t)row[11];
+        a->flags = (uint16_t)word(row + 12);
+        a->orders = row[14];
+        a->vector = row[15];
+        a->arrival = row[16];
+        a->reserved = row[17];
+        a->destination = point(row + 18);
+        if (i < word(scenario + 0x181) && a->owner != 255) {
+            if ((a->owner > 7 && a->owner != 15) || a->type >= 29)
+                ok = 0;
+            if (!in_map(a->position, 0) &&
+                !(a->position.y == -1 && (a->position.x == -1 || a->position.x == -2)))
+                ok = 0;
+        }
+    }
+    if (ok)
+        ok = fread(overlay, 1, CELLS, f) == CELLS;
+    fclose(f);
+    return ok;
+}
+
+static void show_armies(void)
+{
+    for (int i = 0; i < world.army_count; ++i) {
+        const W2cSelectedArmy *a = &armies[i];
+        if (a->owner == rules.current_side && in_map(a->position, 0)) {
+            uint8_t row[W2C_TYPE_BYTES];
+            w2c_armytypeLookup(types, a->type, row);
+            printf("Army %d: %.*s at %d,%d with %d movement points.\n", i, 20, (char *)(row + 2),
+                   a->position.x, a->position.y, a->movement_points);
+        }
+    }
+}
+
+static void command_loop(void)
+{
+    char line[128];
+    puts("Commands: armies, cities, move ARMY X Y, build CITY SLOT, end, quit.");
+    for (;;) {
+        printf("Round %u, side %d, gold %d> ", (unsigned)turn.round, rules.current_side,
+               turn.gold[rules.current_side]);
+        fflush(stdout);
+        if (!fgets(line, sizeof(line), stdin)) {
+            puts("");
+            break;
+        }
+        line[strcspn(line, "\r\n")] = 0;
+        if (!strcmp(line, "quit"))
+            break;
+        if (!strcmp(line, "armies")) {
+            show_armies();
+            continue;
+        }
+        if (!strcmp(line, "end")) {
+            w2c_endTurn(&turn);
+            continue;
+        }
+        int index, x, y;
+        char tail;
+        if (sscanf(line, "move %d %d %d %c", &index, &x, &y, &tail) == 3) {
+            W2cPoint p;
+            p.x = (int16_t)x;
+            p.y = (int16_t)y;
+            if (index < 0 || index >= world.army_count || !in_map(p, 0) || x != p.x || y != p.y ||
+                armies[index].owner != rules.current_side || !in_map(armies[index].position, 0)) {
+                puts("Invalid army or destination.");
+                continue;
+            }
+            memset(selection.armies, 0, sizeof(selection.armies));
+            selection.leader = selection.armies[0] = &armies[index];
+            w2c_stackMovementMode(&turn);
+            int result = w2c_moveStack(&world, p, 1);
+            printf("Army %d now at %d,%d with %d movement points (result %d).\n", index,
+                   armies[index].position.x, armies[index].position.y, armies[index].movement_points, result);
+            continue;
+        }
+        if (sscanf(line, "build %d %d %c", &index, &x, &tail) == 2) {
+            if (index < 0 || index >= rules.city_count || cities[index].owner != rules.current_side ||
+                x < 1 || x > 4 || production[index].units[x - 1] < 0 ||
+                !w2c_setCityProduction(&turn, index, production[index].units[x - 1], 0, -1)) {
+                puts("That production order is unavailable.");
+                continue;
+            }
+            printf("City %d queued unit %d.\n", index, production[index].current);
+            continue;
+        }
+        if (!strcmp(line, "cities")) {
+            for (int i = 0; i < rules.city_count; ++i)
+                if (cities[i].owner == rules.current_side)
+                    printf("City %d: %.*s at %d,%d, production %d, remaining %d.\n", i, 16,
+                           (char *)(scenario + 0x157d + 65 * i + 4), cities[i].position.x,
+                           cities[i].position.y, production[i].current, production[i].remaining);
+            continue;
+        }
+        puts("Use armies, cities, move ARMY X Y, build CITY SLOT, end or quit.");
+    }
+}
+
 int main(int argc, char **argv)
 {
-    if (argc < 4 || argc > 5 ||
-        (strcmp(argv[3], "1.02") && strcmp(argv[3], "1.02a") && strcmp(argv[3], "1.11"))) {
-        fputs("Usage: W2START scenario-prefix armytype.dat 1.02|1.02a|1.11 [slot 1-4]\n", stderr);
+    if (argc < 4 || (strcmp(argv[3], "1.02") && strcmp(argv[3], "1.02a") && strcmp(argv[3], "1.11"))) {
+        fputs("Usage: W2START scenario-prefix|save-file armytype.dat 1.02|1.02a|1.11 [slot 1-4] [--seed N] "
+              "[--play] [--resume]\n",
+              stderr);
         return 2;
     }
-    if (argc == 5) {
-        if (argv[4][0] < '1' || argv[4][0] > '4' || argv[4][1]) {
-            fputs("Select slot 1 to 4.\n", stderr);
+    int play = 0, saved = 0;
+    uint16_t seed = 1;
+    for (int i = 4; i < argc; ++i) {
+        if (!strcmp(argv[i], "--play"))
+            play = 1;
+        else if (!strcmp(argv[i], "--resume"))
+            saved = play = 1;
+        else if (!strcmp(argv[i], "--seed") && i + 1 < argc) {
+            char *tail;
+            errno = 0;
+            const char *arg = argv[++i];
+            unsigned long n = strtoul(arg, &tail, 10);
+            if (errno || !*arg || *tail || n > 65535UL) {
+                fputs("Use seed 0 to 65535.\n", stderr);
+                return 2;
+            }
+            seed = (uint16_t)n;
+        } else if (argv[i][0] >= '1' && argv[i][0] <= '4' && !argv[i][1])
+            choice = argv[i][0] - '1';
+        else {
+            fputs("Unrecognized option.\n", stderr);
             return 2;
         }
-        choice = argv[4][0] - '1';
     }
+    w2c_srand(&random_state, seed);
     tiles = calloc(CELLS, sizeof(*tiles));
     overlay = calloc(CELLS, sizeof(*overlay));
     terrain = calloc(CELLS, sizeof(*terrain));
     armies = calloc(1000, sizeof(*armies));
-    if (!tiles || !overlay || !terrain || !armies) {
+    weights = calloc(CELLS, sizeof(*weights));
+    if (!tiles || !overlay || !terrain || !armies || !weights) {
         fputs("Insufficient memory for the scenario.\n", stderr);
         return 1;
     }
-    if (!read_scenario_file(argv[1], ".SCN", scenario, sizeof(scenario)) ||
-        !read_scenario_file(argv[1], ".MAP", tiles, CELLS * sizeof(*tiles)) ||
-        !read_scenario_file(argv[1], ".RD", overlay, CELLS * sizeof(*overlay)) ||
-        !read_file(argv[2], types, sizeof(types)))
+    if (!read_file(argv[2], types, sizeof(types)))
         return 1;
-    if (!connect_scenario(strcmp(argv[3], "1.11") == 0, strcmp(argv[3], "1.02") != 0)) {
-        fputs("Unsupported Classic scenario data or opening computer side.\n", stderr);
+    if (saved) {
+        if (!read_save(argv[1])) {
+            fputs("Unsupported or truncated Classic save.\n", stderr);
+            return 1;
+        }
+    } else if (!read_scenario_file(argv[1], ".SCN", scenario, sizeof(scenario)) ||
+               !read_scenario_file(argv[1], ".MAP", tiles, CELLS * sizeof(*tiles)) ||
+               !read_scenario_file(argv[1], ".RD", overlay, CELLS * sizeof(*overlay)))
+        return 1;
+    if (!connect_scenario(strcmp(argv[3], "1.11") == 0, strcmp(argv[3], "1.02") != 0, saved)) {
+        fputs("Unsupported Classic scenario or save.\n", stderr);
         return 1;
     }
     int count = 0;
     for (int i = 0; i < world.army_count; ++i)
         count += armies[i].owner != 255;
-    printf("Classic %s: %d cities, %d starting armies.\n", argv[3], rules.city_count, count);
-    w2c_turnLoop(&turn);
-    if (choice >= 0 && chosen_city < 0) {
+    printf("Classic %s: %d cities, %d %sarmies.\n", argv[3], rules.city_count, count,
+           saved ? "" : "starting ");
+    if (!saved)
+        w2c_turnLoop(&turn);
+    if (!saved && choice >= 0 && chosen_city < 0) {
         fputs("That production slot is unavailable.\n", stderr);
         return 1;
     }
+    if (play)
+        command_loop();
     return 0;
 }

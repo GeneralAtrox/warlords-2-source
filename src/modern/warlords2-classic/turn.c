@@ -127,6 +127,8 @@ void w2c_turnLoop(W2cTurn *turn)
             w2c_recalcIncome(turn);
             w2c_computeUpkeep(turn);
             turn->service(turn, W2C_HUMAN_ARMY_PREPARATION, rules->current_side);
+            w2c_clearSingleArmyGroups(turn);
+            w2c_resetMovement(turn);
             w2c_applyIncome(turn);
             turn->service(turn, W2C_HUMAN_TURN, rules->current_side);
             w2c_humanProductionPhase(turn,0);
@@ -145,6 +147,8 @@ void w2c_turnLoop(W2cTurn *turn)
             w2c_applyIncome(turn);
             w2c_doSideProduction(turn);
             turn->service(turn, W2C_COMPUTER_ARMY_PREPARATION, rules->current_side);
+            w2c_clearSingleArmyGroups(turn);
+            w2c_resetMovement(turn);
             w2c_countCitiesOwned(turn);
             turn->service(turn, W2C_COMPUTER_TURN, rules->current_side);
         }

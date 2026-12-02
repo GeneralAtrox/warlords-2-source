@@ -86,7 +86,7 @@ def compare(dos, lib, path, army_file, spread, neutral):
     r = Round(dos, path, "shipped")
     units = (U8 * (29 * 62)).from_buffer_copy(army_file.read_bytes())
     s = Startup(ct.pointer(r.turn), r.cities, (U8 * r.n)(), units, spread)
-    r.rules.edition = int(dos.version == "1.11")
+    r.rules.edition = {"1.02": 0, "1.02a": 2, "1.11": 1}[dos.version]
     r.world.army_count = 10
     r.turn.round = 1
     r.turn.neutral_level = neutral
@@ -141,7 +141,7 @@ def compare(dos, lib, path, army_file, spread, neutral):
     return sum(a.owner != 255 for a in r.armies)
 
 
-def compare_opening(dos, lib, r, path, diplomacy):
+def connect_turn(dos, lib, r, path, diplomacy=None):
     side = r.word(0x110)
     r.rules.current_side = side
     r.write_word(0x110, side)
@@ -180,10 +180,11 @@ def compare_opening(dos, lib, r, path, diplomacy):
         a.type = r.source[row + 24]
         a.rich, a.revealed_to = struct.unpack_from("<HH", r.source, row + 27)
         dos.site_positions.append((x, y))
-    r.write_word(0x11C, diplomacy)
-    dos.run("diplomacyInit")
-    lib.w2c_diplomacyInit(ct.byref(r.turn), diplomacy)
-    assert bytes(r.relations) == dos.cpu.mem_read(dos.map_data + 0x153B, 64)
+    if diplomacy is not None:
+        r.write_word(0x11C, diplomacy)
+        dos.run("diplomacyInit")
+        lib.w2c_diplomacyInit(ct.byref(r.turn), diplomacy)
+        assert bytes(r.relations) == dos.cpu.mem_read(dos.map_data + 0x153B, 64)
     r.cache = Cache()
     r.terrain = (U8 * CELLS)()
     r.weights = (WORD * CELLS)()
@@ -209,6 +210,11 @@ def compare_opening(dos, lib, r, path, diplomacy):
     dos.cpu.mem_write(dos.owned, bytes(16))
     dos.cpu.mem_write(dos.displayed, struct.pack("<h", -1))
     r.turn.displayed = -1
+
+
+def compare_opening(dos, lib, r, path, diplomacy):
+    connect_turn(dos, lib, r, path, diplomacy)
+    side = r.rules.current_side
     city = next(
         i
         for i, c in enumerate(r.cities)

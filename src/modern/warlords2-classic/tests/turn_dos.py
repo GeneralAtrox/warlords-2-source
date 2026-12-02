@@ -38,7 +38,7 @@ Turn._fields_ = [
     ("home", Point * 8), ("capitol", Point * 8), ("production",ct.c_void_p),
     ("unit_traits",ct.POINTER(U8)), ("neutral_level",WORD), ("gold",WORD*8), ("enhanced",WORD*8),
     ("economy",Economy), ("recruits",ct.c_void_p), ("recruit_capacity",WORD), ("recruit_count",WORD),
-    ("surrender",WORD), ("surrender_shown",WORD), ("tutorial",WORD), ("tutorial_flags",U8),
+    ("surrender",WORD), ("surrender_shown",WORD), ("tutorial",WORD), ("tutorial_flags",U8), ("score",WORD*8), ("selected_hero",ct.c_void_p),
 ]
 
 
@@ -80,15 +80,17 @@ class TurnDOS(MoveDOS):
         report_pointer = self.ds*16+self.word(self.location("doSideProduction")+0x14)
         self.report=0xd2000
         self.cpu.mem_write(report_pointer,struct.pack("<HH",0,0xd200))
+        for name in ("resetMovement","heroDoubleMoveItems"):
+            load_overlay(self,binary,folder,name)
         self.hero_offer=0
         self.turn_hooks = {}
         human_jobs=[-1]*len(calls_from("originalHuman"))
         assert len(human_jobs)==41
-        for i in (2,3,4,12,22,40):human_jobs[i]=None
+        for i in (2,3,4,9,10,12,22,40):human_jobs[i]=None
         for i,action in ((0,19),(8,20),(13,9),(39,-3)):human_jobs[i]=action
         computer_jobs=[-1]*30
-        for i in (9,19,20,24):computer_jobs[i]=None
-        for i,action in ((10,23),(16,22),(21,24),(25,6)):computer_jobs[i]=action
+        for i in (9,19,20,21,22,24):computer_jobs[i]=None
+        for i,action in ((10,23),(16,22),(21,-4),(25,6)):computer_jobs[i]=action
         for name, jobs in (
             ("turnLoop", (0,1,2,None,None,None,None,None,None,3,4,5,21,7,None,8,None)),
             ("nextSide", (None,10,11,-1,None,13,14)),
@@ -111,6 +113,10 @@ class TurnDOS(MoveDOS):
                 else:
                     assert self.cpu.mem_read(pc-1,2) == bytes((0x0e,0xe8))
                     target = pc+3+struct.unpack("<h",self.cpu.mem_read(pc+1,2))[0]
+                if action==-4:
+                    self.turn_hooks[pc]=24
+                    self.cpu.hook_add(UC_HOOK_CODE,self.observe_turn,begin=pc,end=pc)
+                    continue
                 if not (name=="turnLoop" and action==21):
                     self.cpu.mem_write(target, bytes((0xcb,)))
                 if action == -1:
@@ -229,11 +235,14 @@ def compare_turn(dos, lib, case):
         a=armies[j]
         a.position,a.destination,a.points,a.type,a.owner=Point(x,y),Point(-1,-1),8,4,owner
         struct.pack_into("<hhBB",raw,j*22,x,y,4,owner)
+        a.base_movement=6
+        raw[j*22+6]=6
         raw[j*22+7]=8
         a.flags = 0x1082 if j in (1,2,3) else 0
         a.upkeep=1+j
         raw[j*22+11]=a.upkeep
         struct.pack_into("<H",raw,j*22+12,a.flags)
+        raw[j*22+17]=a.reserved
         struct.pack_into("<hh",raw,j*22+18,-1,-1)
     if recruit:raw=bytearray(b"".join(map(army_bytes,armies)))
     word(base+0x181,len(armies))
@@ -266,7 +275,7 @@ def compare_turn(dos, lib, case):
     dos.cpu.mem_write(base+0x153b,bytes(diplomacy[:64]))
     dos.cpu.mem_write(base+0x60b,bytes(strength))
     for i in range(29): dos.cpu.mem_write(dos.fly_base+6*i,bytes(1))
-    rules.edition=int(dos.version=="1.11")
+    rules.edition={"1.02":0,"1.02a":2,"1.11":1}[dos.version]
     rules.current_side,rules.cities,rules.city_count,rules.visibility=2,cities,len(cities),overlay
     system.map,system.cache,system.terrain,system.weights=TileMap(tiles,classes,costs),ct.pointer(cache),terrain,weights
     system.ready,system.search=1,ct.addressof(rules)
@@ -364,6 +373,7 @@ def compare_turn(dos, lib, case):
         struct.pack_into("<hh",raw,j*22,a.position.x,a.position.y)
         struct.pack_into("<b",raw,j*22+7,a.points)
         struct.pack_into("<H",raw,j*22+12,a.flags)
+        raw[j*22+17]=a.reserved
         struct.pack_into("<hh",raw,j*22+18,a.destination.x,a.destination.y)
     if recruit:
         raw=bytearray(b"".join(map(army_bytes,armies)))

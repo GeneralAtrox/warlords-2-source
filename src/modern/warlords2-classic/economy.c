@@ -23,6 +23,26 @@ static void list_hero_items(W2cEconomy *economy, int16_t hero)
     }
 }
 
+static int16_t count_hero_items(W2cTurn *turn, int16_t hero, int power)
+{
+    W2cEconomy *economy = &turn->economy;
+    list_hero_items(economy, hero);
+    int16_t count = 0;
+    for (int i = 0; i < economy->carried_count; ++i)
+        count += economy->items[economy->carried[i]].power == power;
+    return count;
+}
+
+int16_t w2c_heroDoubleMoveItems(W2cTurn *turn, int16_t hero)
+{
+    return count_hero_items(turn, hero, 6);
+}
+
+int16_t w2c_heroFlightItems(W2cTurn *turn, int16_t hero)
+{
+    return count_hero_items(turn, hero, 5);
+}
+
 int16_t w2c_sideGoldPerCity(W2cTurn *turn, int16_t player)
 {
     W2cEconomy *economy = &turn->economy;

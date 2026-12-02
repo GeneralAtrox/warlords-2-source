@@ -87,6 +87,7 @@ static int play_fixture(W2cSearchEdition edition)
     queues[0].income = 15;
     queues[1].income = 10;
     queues[2].income = 7;
+    armies[0].base_movement = 6;
     armies[0].upkeep = 2;
     armies[1].upkeep = 4;
     armies[2].upkeep = 1;

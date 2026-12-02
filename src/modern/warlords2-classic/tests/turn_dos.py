@@ -21,7 +21,7 @@ class Turn(ct.Structure):
     pass
 
 class Item(ct.Structure):
-    _fields_=[("name",ct.c_char*20),("power",ct.c_int8),("amount",ct.c_int8),("location",ct.c_int8),("carrier",WORD)]
+    _fields_=[("name",ct.c_char*20),("power",ct.c_int8),("amount",ct.c_int8),("location",ct.c_int8),("carrier",WORD),("x",WORD),("y",WORD)]
 
 class Economy(ct.Structure):
     _fields_=[("items",ct.POINTER(Item)),("income",WORD*8),("upkeep",WORD*8),("count",WORD),
@@ -37,7 +37,8 @@ Turn._fields_ = [
     ("service", Service), ("hide_sites", WORD), ("cities_owned", WORD * 8),
     ("home", Point * 8), ("capitol", Point * 8), ("production",ct.c_void_p),
     ("unit_traits",ct.POINTER(U8)), ("neutral_level",WORD), ("gold",WORD*8), ("enhanced",WORD*8),
-    ("economy",Economy),
+    ("economy",Economy), ("recruits",ct.c_void_p), ("recruit_capacity",WORD), ("recruit_count",WORD),
+    ("surrender",WORD), ("surrender_shown",WORD), ("tutorial",WORD), ("tutorial_flags",U8),
 ]
 
 
@@ -67,14 +68,27 @@ class TurnDOS(MoveDOS):
             load_overlay(self,binary,folder,name)
         # The DOS code's eight CS-relative switch entries immediately follow the instruction body.
         load_overlay(self,binary,folder,"originalInventory",end_ip=0x942 if version=="1.11" else 0x70b)
+        for name in ("doSideProduction","armyCanArrive","standardPlantedAt","stopMissingStandardVectors"):
+            load_overlay(self,binary,folder,name)
+        load_overlay(self,binary,folder,"cityFreeTile",end_ip=0xd4f if version=="1.02" else None)
+        load_overlay(self,binary,folder,"humanProductionPhase",end_ip=0x62a if version=="1.02a" else None)
+        seg,_=self.entries["doSideProduction"]
+        for ip in (0x9,0x6b2):  # The test supplies the locked 801-byte production-report buffer.
+            pc=seg*16+ip
+            assert self.cpu.mem_read(pc,2)==bytes((0x0e,0xe8))
+            self.cpu.mem_write(pc,bytes((0x90,))*4)
+        report_pointer = self.ds*16+self.word(self.location("doSideProduction")+0x14)
+        self.report=0xd2000
+        self.cpu.mem_write(report_pointer,struct.pack("<HH",0,0xd200))
+        self.hero_offer=0
         self.turn_hooks = {}
         human_jobs=[-1]*len(calls_from("originalHuman"))
         assert len(human_jobs)==41
-        for i in (2,3,4,12,22):human_jobs[i]=None
-        for i,action in ((0,19),(8,20),(13,9),(40,-3)):human_jobs[i]=action
+        for i in (2,3,4,12,22,40):human_jobs[i]=None
+        for i,action in ((0,19),(8,20),(13,9),(39,-3)):human_jobs[i]=action
         computer_jobs=[-1]*30
-        for i in (9,19,24):computer_jobs[i]=None
-        for i,action in ((10,23),(16,22),(20,24),(25,6)):computer_jobs[i]=action
+        for i in (9,19,20,24):computer_jobs[i]=None
+        for i,action in ((10,23),(16,22),(21,24),(25,6)):computer_jobs[i]=action
         for name, jobs in (
             ("turnLoop", (0,1,2,None,None,None,None,None,None,3,4,5,21,7,None,8,None)),
             ("nextSide", (None,10,11,-1,None,13,14)),
@@ -82,6 +96,7 @@ class TurnDOS(MoveDOS):
             ("updateSiteTiles", (16,17,18)),
             ("originalHuman",human_jobs),
             ("originalComputer",computer_jobs),
+            ("humanProductionPhase",(None,26,27,28,29,30,31,30,32,None,33,34,-1,35,-1)),
         ):
             seg, ip = self.entries[name]
             caller = f"{seg+0x1000:04x}:{ip:04x}"
@@ -126,6 +141,10 @@ class TurnDOS(MoveDOS):
         value = self.word(args) if event in (4,6,9,14) else 0
         if event in (6,9,19,20,21,22,23,24):
             value = self.word(self.side)
+        if event in (30,32):
+            value=self.word(args)
+        if event==29:
+            cpu.reg_write(UC_X86_REG_AX,self.hero_offer)
         if event == 17:
             mode,x,y = struct.unpack("<3h",cpu.mem_read(args,6))
             assert mode == 0
@@ -158,9 +177,10 @@ class TurnDOS(MoveDOS):
 
 
 def compare_turn(dos, lib, case):
-    from production_dos import Production
+    from production_dos import Production, army_bytes
     base = dos.map_data
     play = case == "army_order"
+    recruit = case in ("human_recruit","computer_recruit")
     def word(address,value):
         dos.cpu.mem_write(address,struct.pack("<H",value & 65535))
     turn,world,s,system,rules=Turn(),World(),Selection(),System(),Rules()
@@ -178,18 +198,32 @@ def compare_turn(dos, lib, case):
     turn.production=ct.addressof(queues)
     for j,(x,y,owner) in enumerate(city_records):
         cities[j]=City(Point(x,y),owner)
+        dos.cpu.mem_write(base+0x157d+65*j,bytes(65))
         dos.cpu.mem_write(base+0x157d+65*j,struct.pack("<hh",x,y))
         dos.cpu.mem_write(base+0x157d+65*j+21,bytes((owner,)))
         queues[j].income=10+j
         word(base+0x157d+65*j+42,queues[j].income)
         for xx in (x,x+1):
             for yy in (y,y+1): tiles[yy*112+xx]=10
+    if recruit:
+        q=queues[2]
+        q.units[:]=(3,-1,-1,-1)
+        q.time[0],q.strength[0],q.movement[0],q.cost[0]=2,5,14,8
+        q.current,q.remaining=3,1
+        pos=base+0x157d+65*2
+        dos.cpu.mem_write(pos+22,b"".join(bytes(getattr(q,n)) for n in ("units","time","strength","movement","cost")))
+        dos.cpu.mem_write(pos+44,bytes((3,1)))
     if case=="destroyed_capitol":
         tiles[25*112+44]=7
     word(dos.city_count,len(city_records))
     word(base+0x11a,0)
-    armies=(Army*5)()
+    for off in (0x15d,0x15f,0x12e,0x134):
+        word(base+off,0)
+    for i in range(8):
+        dos.cpu.mem_write(base+0xcff+29*i,bytes(1))
     army_inputs=[(10,10,2),(23,15,2),(22,14,5),(20,33,0),(0,-1,7)]
+    if recruit:army_inputs.append((-1,-1,255))
+    armies=(Army*len(army_inputs))()
     raw=bytearray([0xab]*(22*len(armies)))
     for j,(x,y,owner) in enumerate(army_inputs):
         a=armies[j]
@@ -201,6 +235,7 @@ def compare_turn(dos, lib, case):
         raw[j*22+11]=a.upkeep
         struct.pack_into("<H",raw,j*22+12,a.flags)
         struct.pack_into("<hh",raw,j*22+18,-1,-1)
+    if recruit:raw=bytearray(b"".join(map(army_bytes,armies)))
     word(base+0x181,len(armies))
     dos.cpu.mem_write(16*dos.pool_seg+dos.pool_off,bytes(raw))
     leader_pointer=struct.pack("<HH",dos.pool_off,dos.pool_seg)
@@ -238,6 +273,7 @@ def compare_turn(dos, lib, case):
     s.system,s.leader,s.armies[0],s.status=ct.pointer(system),ct.pointer(armies[0]),ct.pointer(armies[0]),1
     s.notify=Notify(lambda *_:None)
     world.selection,world.armies,world.army_count,world.group_count=ct.pointer(s),armies,len(armies),1
+    world.army_capacity=len(armies)
     world.tiles,world.relations,world.strength,world.flight=tiles,diplomacy,strength,flight
     world.sites, world.site_count = sites, len(sites)
     turn.world,turn.diplomacy=ct.pointer(world),diplomacy
@@ -260,11 +296,11 @@ def compare_turn(dos, lib, case):
     turn.active[2]=turn.active[5]=1
     if case=="one_active":
         turn.active[5]=0
-    if case in ("computer_then_human","landless_computer","computer_upkeep_change","round_wrap","shuffled_round","all_computers","stop_after_computer"):
+    if case in ("computer_recruit","computer_then_human","landless_computer","computer_upkeep_change","round_wrap","shuffled_round","all_computers","stop_after_computer"):
         turn.levels[2]=1
     if case=="all_computers":
         turn.levels[5]=1
-    if case in ("stop_after_computer","all_computers","shuffled_round","round_wrap"):
+    if case in ("computer_recruit","stop_after_computer","all_computers","shuffled_round","round_wrap"):
         turn.after_ai=1
     turn.wrap=int(case in ("round_wrap","shuffled_round"))
     turn.random_order=int(case=="shuffled_round")
@@ -329,6 +365,12 @@ def compare_turn(dos, lib, case):
         struct.pack_into("<b",raw,j*22+7,a.points)
         struct.pack_into("<H",raw,j*22+12,a.flags)
         struct.pack_into("<hh",raw,j*22+18,a.destination.x,a.destination.y)
+    if recruit:
+        raw=bytearray(b"".join(map(army_bytes,armies)))
+        a=armies[-1]
+        assert (a.type,a.owner,a.position.x,a.position.y,a.home_city,turn.recruit_count)==(3,2,44,25,2,1),name
+        q=queues[2]
+        assert (q.current,q.remaining)==struct.unpack("<bb",dos.cpu.mem_read(base+0x157d+65*2+44,2)),name
     assert bytes(raw)==dos.cpu.mem_read(16*dos.pool_seg+dos.pool_off,len(raw)),(name,"armies")
     if play:
         assert (armies[0].position.x,armies[0].position.y,armies[0].points)==(14,10,4),name
@@ -381,7 +423,7 @@ if __name__=="__main__":
     lib.w2c_moveStack.argtypes,lib.w2c_moveStack.restype=[PW,Point,WORD],WORD
     scenarios=("stopped","single_flag","human","army_order","computer_then_human","stop_after_computer",
                "all_computers","round_wrap","shuffled_round","one_active","destroyed_capitol","no_cities_owned",
-               "landless_computer","human_upkeep_change","computer_upkeep_change")
+               "landless_computer","human_upkeep_change","computer_upkeep_change","human_recruit","computer_recruit")
     for version,(directory,digest) in VERSIONS.items():
         b=(args.research/"references/local-builds"/directory/"WARLORD2.EXE").read_bytes()
         assert hashlib.sha256(b).hexdigest()==digest

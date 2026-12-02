@@ -1,4 +1,4 @@
-add_library(warlords2_classic_core STATIC path_cache.c movement.c search.c army_orders.c army_movement.c turn.c side_upkeep.c production.c economy.c)
+add_library(warlords2_classic_core STATIC path_cache.c movement.c search.c army_orders.c army_movement.c turn.c side_upkeep.c production.c economy.c recruitment.c)
 target_include_directories(warlords2_classic_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 if(UNIX)
     target_link_libraries(warlords2_classic_core PRIVATE m)
@@ -18,9 +18,13 @@ if(BUILD_TESTING)
     target_link_libraries(warlords2_classic_production_test PRIVATE warlords2_classic_core)
     add_test(NAME warlords2_classic_production COMMAND warlords2_classic_production_test)
 
+    add_executable(warlords2_classic_recruitment_test tests/recruitment_test.c)
+    target_link_libraries(warlords2_classic_recruitment_test PRIVATE warlords2_classic_core)
+    add_test(NAME warlords2_classic_recruitment COMMAND warlords2_classic_recruitment_test)
+
     if(NOT CMAKE_CROSSCOMPILING)
         # ctypes loads the same source for the optional comparison against DOS.
-        add_library(warlords2_classic_compare SHARED EXCLUDE_FROM_ALL path_cache.c movement.c search.c army_orders.c army_movement.c turn.c side_upkeep.c production.c economy.c)
+        add_library(warlords2_classic_compare SHARED EXCLUDE_FROM_ALL path_cache.c movement.c search.c army_orders.c army_movement.c turn.c side_upkeep.c production.c economy.c recruitment.c)
         set_target_properties(warlords2_classic_compare PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
         if(UNIX)
             target_link_libraries(warlords2_classic_compare PRIVATE m)

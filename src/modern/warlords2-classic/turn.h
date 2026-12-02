@@ -28,7 +28,18 @@ typedef enum {
     W2C_COMPUTER_PRESENTATION_AND_DIPLOMACY,
     W2C_COMPUTER_HERO_PREPARATION,
     W2C_COMPUTER_WITHOUT_CITY,
-    W2C_COMPUTER_PRODUCTION_AND_ARMY_PREPARATION
+    W2C_COMPUTER_ARMY_PREPARATION,
+    W2C_ROLL_RECRUIT_OFFSET,
+    W2C_SHOW_FINAL_RESULT,
+    W2C_SHOW_SURRENDER,
+    W2C_HERO_PROMOTIONS,
+    W2C_HERO_OFFER,
+    W2C_HERO_MUSIC,
+    W2C_SHOW_HERO_OFFER,
+    W2C_OPEN_HOME_PRODUCTION,
+    W2C_SHOW_PRODUCTION_REPORT,
+    W2C_REFRESH_PRODUCTION_DISPLAY,
+    W2C_TUTORIAL_PRODUCTION_MESSAGE
 } W2cTurnEvent;
 
 typedef struct W2cTurn {
@@ -38,7 +49,7 @@ typedef struct W2cTurn {
     int16_t order_index, new_round, random_order, displayed_side;
     uint16_t round;
     int16_t game_over, stop_flag, stop_after_computer, force_computer;
-    /* The shuffle asks for a dice result from 0 through 7. Other events return no value. */
+    /* The shuffle requests 0..7, nearby recruitment requests -1..1, and the hero offer returns a flag. */
     int16_t (*service)(struct W2cTurn *, W2cTurnEvent, int16_t argument);
     int16_t hide_sites, cities_owned[8];
     W2cPoint home[8], capitol[8];
@@ -46,6 +57,10 @@ typedef struct W2cTurn {
     const uint8_t *unit_traits; /* 29 rows, six bytes per unit type. */
     int16_t neutral_level, gold[8], enhanced[8];
     W2cEconomy economy;
+    struct W2cRecruit *recruits;
+    int16_t recruit_capacity, recruit_count;
+    int16_t surrender_pending, surrender_shown, tutorial;
+    uint8_t tutorial_flags;
 } W2cTurn;
 
 void w2c_refreshMapOwners(W2cArmyWorld *world);

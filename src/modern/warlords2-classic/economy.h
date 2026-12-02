@@ -8,6 +8,7 @@ typedef struct {
     char name[20];
     int8_t power, amount, location;
     int16_t carrier;
+    int16_t x, y;
 } W2cItem;
 
 typedef struct {

@@ -1,6 +1,7 @@
 #include "turn.h"
 #include "search.h"
 #include "production.h"
+#include "recruitment.h"
 
 void w2c_refreshMapOwners(W2cArmyWorld *world)
 {
@@ -128,6 +129,7 @@ void w2c_turnLoop(W2cTurn *turn)
             turn->service(turn, W2C_HUMAN_ARMY_PREPARATION, rules->current_side);
             w2c_applyIncome(turn);
             turn->service(turn, W2C_HUMAN_TURN, rules->current_side);
+            w2c_humanProductionPhase(turn,0);
             turn->displayed_side = rules->current_side;
             return;
         }
@@ -141,7 +143,8 @@ void w2c_turnLoop(W2cTurn *turn)
         } else {
             turn->service(turn, W2C_COMPUTER_HERO_PREPARATION, rules->current_side);
             w2c_applyIncome(turn);
-            turn->service(turn, W2C_COMPUTER_PRODUCTION_AND_ARMY_PREPARATION, rules->current_side);
+            w2c_doSideProduction(turn);
+            turn->service(turn, W2C_COMPUTER_ARMY_PREPARATION, rules->current_side);
             w2c_countCitiesOwned(turn);
             turn->service(turn, W2C_COMPUTER_TURN, rules->current_side);
         }

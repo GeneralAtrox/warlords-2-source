@@ -107,11 +107,11 @@ python src/modern/warlords2-classic/tests/distance_dos.py `
 
 ## Advancing a game turn
 
-The Classic turn loop advances from a computer side to a human side, rebuilding tile ownership and movement costs before each side acts. It skips inactive sides, increments the round on wrap, and restores the play order. In a random-order game it swaps two sides twenty times, using the game's forty die results. The diplomacy check compares each other side's current and proposed relations and records pending changes. The host still supplies the all-cities-seen check, elimination, player-owned production, AI decisions, input, drawing, sound and history. [Turn code](turn.c) Â· [Turn services](turn.h)
+The Classic turn loop advances from a computer side to a human side, rebuilding tile ownership and movement costs before each side acts. It skips inactive sides, increments the round on wrap, and restores the play order. In a random-order game it swaps two sides twenty times, using the game's forty die results. The diplomacy check compares each other side's current and proposed relations and records pending changes. The host still supplies the all-cities-seen check, elimination, AI decisions, input, drawing, sound and history. [Turn code](turn.c) Â· [Turn services](turn.h)
 
 `warlords2_classic_turn_test` runs on Windows and 16-bit DOS without assets. It advances from computer side 2 to human side 5, updates the sites each player knows about, disembarks an army inside a city, and selects a replacement home city for side 5. One input order then moves an army from (10,10) to (14,10), updates the square's owner and reduces the army's movement points from eight to four. [Executable turn fixture](tests/turn_test.c)
 
-The DOS comparison loads the turn routines using the executable's FBOV relocation and entry tables. Each release matched for fifteen turn cases, including immediate exit, human and computer dispatch, fixed and shuffled round transitions, and a lost or destroyed capitol. The comparison checks side, round, order, diplomacy, every tile, the movement grid, army records, player home coordinates, city counts and the sequence of external system calls. [DOS turn comparison](tests/turn_dos.py)
+The DOS comparison loads the turn routines using the executable's FBOV relocation and entry tables. Each release matched for seventeen turn cases, including immediate exit, human and computer dispatch, fixed and shuffled round transitions, and a lost or destroyed capitol, and a new unit recruited during human and computer turns. The comparison checks side, round, order, diplomacy, every tile, the movement grid, army records, player home coordinates, city counts and the sequence of external system calls. [DOS turn comparison](tests/turn_dos.py)
 
 ```powershell
 ctest --test-dir build/classic-native -C Release -R warlords2_classic_turn --output-on-failure
@@ -154,7 +154,7 @@ python src/modern/warlords2-classic/tests/production_dos.py `
 
 ## Player income and upkeep
 
-At human turn start Classic counts cities and calculates income and troop upkeep before army preparation. It calculates the figures again when crediting gold. Computer players receive gold after hero preparation if they own a city. The original computer handler skips that phase for landless sides. The C turn loop calls the financial routines at those positions. Diplomacy, hero preparation, player-owned production, AI decisions and presentation still have host entry points. [Turn order](turn.c) · [Economy routines](economy.c)
+At human turn start Classic counts cities and calculates income and troop upkeep before army preparation. It calculates the figures again when crediting gold. Computer players receive gold after hero preparation if they own a city. The original computer handler skips that phase for landless sides. The C turn loop calls the financial routines at those positions. Diplomacy, hero preparation, AI decisions and presentation still have host entry points. [Turn order](turn.c) · [Economy routines](economy.c)
 
 Owned cities contribute their recorded revenue. Each income item carried by a hero adds its signed bonus once per owned city. Classic considers all 22 scenario item slots and preserves the inventory list and item names from the last hero inspected. Army expenses include player-owned units on the map. An embarked unit with recorded upkeep below five pays four. Warlords III preserves the `recalcIncome` name and the relationship between cities and held income items. [Warlords III income](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/ds.cpp#L121) · [Warlords III treasury application](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/turn.cpp#L1120)
 
@@ -162,6 +162,19 @@ Classic 1.02 and 1.02a add net income to a signed 16-bit balance and set a negat
 
 ```powershell
 python src/modern/warlords2-classic/tests/economy_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
+  "C:/Games/Warlords II Classic"
+```
+
+## Player-owned cities and recruitment
+
+Classic processes delayed transfers before advancing the player's city queues. A city recruits on its first available corner or sends its unit to another city or the player's planted standard. A dispatched unit advances from status 101 to 102 on the next side turn, then attempts to arrive on the following turn. If ownership, terrain or capacity prevents arrival, the unit returns to its origin. If it cannot arrive there, its army slot is released. On the human player's first round the original opens the home production screen. Later rounds follow the normal report path. Computer sides run production after treasury credit and before army preparation. The host supplies the report display, first-round production choice and hero offer. [Recruitment](recruitment.c) · [Turn dispatch](turn.c) · [Warlords III production reporting and transfers](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/prod.cpp#L459)
+
+For each executable, 280 side-production cycles across seven original scenarios produced 71 arrivals, 77 dispatches and 140 locally recruited units. The comparisons check all 1,000 army records, all city records, every tile, the treasuries and each report's event, unit, source, destination and army pointer. Ten human-start cases cover the first-round gate, hero offers, victory, surrender, tutorial and resumed stages. Five crowded-city cases check the optional twenty-attempt placement limit with controlled die results. Full turn tests reach recruitment through the original human and computer handlers. The original report uses four 100-byte columns, 100 far pointers and a count. The C caller supplies report capacity and can query the total separately. On army exhaustion C records a null army and unit ID 255. DOS reads the report's unit type through its null pointer. [Executable comparisons](tests/recruitment_dos.py) · [Version and name evidence](name-map.tsv)
+
+```powershell
+python src/modern/warlords2-classic/tests/recruitment_dos.py `
   build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
   "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
   "C:/Games/Warlords II Classic"

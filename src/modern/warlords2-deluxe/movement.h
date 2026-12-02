@@ -31,6 +31,19 @@ typedef struct {
     const int8_t *tile_classes;
     const int16_t *class_costs;
 } W2DTerrainTable;
+/* The original move descriptor binds the caller's path buffer. W2DMove
+ * instead owns its buffer when passed through the portable search API. */
+typedef struct {
+    W2DPoint from, to;
+    int16_t bonus, status;
+    uint8_t *path;
+} W2DMoveData;
+typedef struct {
+    void *context;
+    int16_t (*open)(void *, int16_t, const char *, uint16_t);
+    int16_t (*read_line)(void *, int16_t, char *, uint16_t);
+    void (*close)(void *, int16_t);
+} W2DTerrainFile;
 typedef struct { W2DPoint low, high; } W2DBounds;
 typedef struct {
     W2DBounds active, limit;
@@ -85,6 +98,11 @@ void w2d_trySweep3(W2DScanState *s, W2DMovementFrame *frame, const W2DMove *move
 void w2d_trySweep4(W2DScanState *s, W2DMovementFrame *frame, const W2DMove *move);
 int16_t w2d_doScan(W2DPathfinder *state, const W2DMove *move, int16_t pass);
 void w2d_generatePath(const W2DPathfinder *state, W2DMove *move);
+void w2d_setMoveData(W2DMoveData *move, W2DPoint position, W2DPoint order,
+                     int16_t bonus, int16_t status, uint8_t *path);
+/* filename must hold directory, a backslash, TERRINFO.DAT and the NUL byte. */
+void w2d_setupRandomMoveCost(int16_t *costs, const char *directory, char *filename,
+                             const W2DTerrainFile *files);
 void w2d_resetCity(W2DPathfinder *state, int16_t city, int16_t setup);
 void w2d_resetLegal(W2DPathfinder *state, const W2DMove *move, int16_t setup);
 void w2d_setLegal(W2DPathfinder *state, const W2DMove *move, int16_t distance);

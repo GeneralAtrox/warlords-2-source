@@ -78,7 +78,9 @@ class Original:
             self.entries[name] = (seg - 0x1000, off)
             f = index[row["address"]]
             start = int(f["input_file_offset"], 16)
-            size = int(re.search(r"Original W2.EXE 0x[\da-f]+, (\d+) bytes,", row["evidence"]).group(1))
+            address, count = re.search(r"Original W2.EXE (0x[\da-f]+), (\d+) bytes,", row["evidence"]).groups()
+            assert int(address, 16) == start, (version, name, address, start)
+            size = int(count)
             body = raw[start:start + size]
             assert hashlib.sha256(body).hexdigest() in row["evidence"], (version, name)
             if row["name_basis"] == "original-symbol":

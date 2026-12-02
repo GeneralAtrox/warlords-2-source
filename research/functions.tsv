@@ -6688,7 +6688,7 @@ warlords2-deluxe	2.2	9864:0150	FUN_9864_0150				42
 warlords2-deluxe	2.2	9864:020f	FUN_9864_020f				13
 warlords2-deluxe	2.2	9864:021c	FUN_9864_021c				21
 warlords2-deluxe	2.2	9864:0268	FUN_9864_0268				5
-warlords2-deluxe	2.2	988c:0000	FUN_988c_0000				313
+warlords2-deluxe	2.2	988c:0000	FUN_988c_0000			w2d_setupRandomMoveCost	313
 warlords2-deluxe	2.2	988c:0139	FUN_988c_0139			w2d_testMovement	518
 warlords2-deluxe	2.2	988c:033f	FUN_988c_033f			w2d_setShortDist	266
 warlords2-deluxe	2.2	988c:0449	FUN_988c_0449			w2d_setMoveMemory	32
@@ -6710,7 +6710,7 @@ warlords2-deluxe	2.2	988c:1f6f	FUN_988c_1f6f			w2d_checkStore	81
 warlords2-deluxe	2.2	988c:1fc0	FUN_988c_1fc0			w2d_checkThisStore	264
 warlords2-deluxe	2.2	988c:20c8	FUN_988c_20c8			w2d_onStorePath	171
 warlords2-deluxe	2.2	988c:2173	FUN_988c_2173			w2d_setStorePath	479
-warlords2-deluxe	2.2	988c:2354	FUN_988c_2354				95
+warlords2-deluxe	2.2	988c:2354	FUN_988c_2354			w2d_setMoveData	95
 warlords2-deluxe	2.2	988c:23b3	FUN_988c_23b3			w2d_generateCosting	243
 warlords2-deluxe	2.2	988c:24a6	FUN_988c_24a6			w2d_terrainCost	246
 warlords2-deluxe	2.2	988c:259c	FUN_988c_259c			w2d_terrainInfo	76
@@ -9132,7 +9132,7 @@ warlords2-deluxe	2.2.3	98ac:0150	FUN_98ac_0150				42
 warlords2-deluxe	2.2.3	98ac:020f	FUN_98ac_020f				13
 warlords2-deluxe	2.2.3	98ac:021c	FUN_98ac_021c				21
 warlords2-deluxe	2.2.3	98ac:0268	FUN_98ac_0268				5
-warlords2-deluxe	2.2.3	98d4:0000	FUN_98d4_0000				313
+warlords2-deluxe	2.2.3	98d4:0000	FUN_98d4_0000			w2d_setupRandomMoveCost	313
 warlords2-deluxe	2.2.3	98d4:0139	FUN_98d4_0139			w2d_testMovement	518
 warlords2-deluxe	2.2.3	98d4:033f	FUN_98d4_033f			w2d_setShortDist	266
 warlords2-deluxe	2.2.3	98d4:0449	FUN_98d4_0449			w2d_setMoveMemory	32
@@ -9154,7 +9154,7 @@ warlords2-deluxe	2.2.3	98d4:1f6f	FUN_98d4_1f6f			w2d_checkStore	81
 warlords2-deluxe	2.2.3	98d4:1fc0	FUN_98d4_1fc0			w2d_checkThisStore	264
 warlords2-deluxe	2.2.3	98d4:20c8	FUN_98d4_20c8			w2d_onStorePath	171
 warlords2-deluxe	2.2.3	98d4:2173	FUN_98d4_2173			w2d_setStorePath	479
-warlords2-deluxe	2.2.3	98d4:2354	FUN_98d4_2354				95
+warlords2-deluxe	2.2.3	98d4:2354	FUN_98d4_2354			w2d_setMoveData	95
 warlords2-deluxe	2.2.3	98d4:23b3	FUN_98d4_23b3			w2d_generateCosting	243
 warlords2-deluxe	2.2.3	98d4:24a6	FUN_98d4_24a6			w2d_terrainCost	246
 warlords2-deluxe	2.2.3	98d4:259c	FUN_98d4_259c			w2d_terrainInfo	76
@@ -11604,7 +11604,7 @@ warlords2-deluxe	2.2.4	98ae:0150	FUN_98ae_0150				42
 warlords2-deluxe	2.2.4	98ae:020f	FUN_98ae_020f				13
 warlords2-deluxe	2.2.4	98ae:021c	FUN_98ae_021c				21
 warlords2-deluxe	2.2.4	98ae:0268	FUN_98ae_0268				5
-warlords2-deluxe	2.2.4	98d6:0000	FUN_98d6_0000				313
+warlords2-deluxe	2.2.4	98d6:0000	FUN_98d6_0000			w2d_setupRandomMoveCost	313
 warlords2-deluxe	2.2.4	98d6:0139	FUN_98d6_0139			w2d_testMovement	518
 warlords2-deluxe	2.2.4	98d6:033f	FUN_98d6_033f			w2d_setShortDist	266
 warlords2-deluxe	2.2.4	98d6:0449	FUN_98d6_0449			w2d_setMoveMemory	32
@@ -11626,7 +11626,7 @@ warlords2-deluxe	2.2.4	98d6:1f6f	FUN_98d6_1f6f			w2d_checkStore	81
 warlords2-deluxe	2.2.4	98d6:1fc0	FUN_98d6_1fc0			w2d_checkThisStore	264
 warlords2-deluxe	2.2.4	98d6:20c8	FUN_98d6_20c8			w2d_onStorePath	171
 warlords2-deluxe	2.2.4	98d6:2173	FUN_98d6_2173			w2d_setStorePath	479
-warlords2-deluxe	2.2.4	98d6:2354	FUN_98d6_2354				95
+warlords2-deluxe	2.2.4	98d6:2354	FUN_98d6_2354			w2d_setMoveData	95
 warlords2-deluxe	2.2.4	98d6:23b3	FUN_98d6_23b3			w2d_generateCosting	243
 warlords2-deluxe	2.2.4	98d6:24a6	FUN_98d6_24a6			w2d_terrainCost	246
 warlords2-deluxe	2.2.4	98d6:259c	FUN_98d6_259c			w2d_terrainInfo	76
@@ -14070,7 +14070,7 @@ warlords2-deluxe	2.2.4-fast-pc	98ae:0150	FUN_98ae_0150				42
 warlords2-deluxe	2.2.4-fast-pc	98ae:020f	FUN_98ae_020f				13
 warlords2-deluxe	2.2.4-fast-pc	98ae:021c	FUN_98ae_021c				21
 warlords2-deluxe	2.2.4-fast-pc	98ae:0268	FUN_98ae_0268				5
-warlords2-deluxe	2.2.4-fast-pc	98d6:0000	FUN_98d6_0000				313
+warlords2-deluxe	2.2.4-fast-pc	98d6:0000	FUN_98d6_0000			w2d_setupRandomMoveCost	313
 warlords2-deluxe	2.2.4-fast-pc	98d6:0139	FUN_98d6_0139			w2d_testMovement	518
 warlords2-deluxe	2.2.4-fast-pc	98d6:033f	FUN_98d6_033f			w2d_setShortDist	266
 warlords2-deluxe	2.2.4-fast-pc	98d6:0449	FUN_98d6_0449			w2d_setMoveMemory	32
@@ -14092,7 +14092,7 @@ warlords2-deluxe	2.2.4-fast-pc	98d6:1f6f	FUN_98d6_1f6f			w2d_checkStore	81
 warlords2-deluxe	2.2.4-fast-pc	98d6:1fc0	FUN_98d6_1fc0			w2d_checkThisStore	264
 warlords2-deluxe	2.2.4-fast-pc	98d6:20c8	FUN_98d6_20c8			w2d_onStorePath	171
 warlords2-deluxe	2.2.4-fast-pc	98d6:2173	FUN_98d6_2173			w2d_setStorePath	479
-warlords2-deluxe	2.2.4-fast-pc	98d6:2354	FUN_98d6_2354				95
+warlords2-deluxe	2.2.4-fast-pc	98d6:2354	FUN_98d6_2354			w2d_setMoveData	95
 warlords2-deluxe	2.2.4-fast-pc	98d6:23b3	FUN_98d6_23b3			w2d_generateCosting	243
 warlords2-deluxe	2.2.4-fast-pc	98d6:24a6	FUN_98d6_24a6			w2d_terrainCost	246
 warlords2-deluxe	2.2.4-fast-pc	98d6:259c	FUN_98d6_259c			w2d_terrainInfo	76
@@ -16507,7 +16507,7 @@ warlords2-deluxe	2.2.5-demo	9786:0150	FUN_9786_0150				42
 warlords2-deluxe	2.2.5-demo	9786:020f	FUN_9786_020f				13
 warlords2-deluxe	2.2.5-demo	9786:021c	FUN_9786_021c				21
 warlords2-deluxe	2.2.5-demo	9786:0268	FUN_9786_0268				5
-warlords2-deluxe	2.2.5-demo	97ae:0000	FUN_97ae_0000				313
+warlords2-deluxe	2.2.5-demo	97ae:0000	FUN_97ae_0000			w2d_setupRandomMoveCost	313
 warlords2-deluxe	2.2.5-demo	97ae:0139	FUN_97ae_0139			w2d_testMovement	518
 warlords2-deluxe	2.2.5-demo	97ae:033f	FUN_97ae_033f			w2d_setShortDist	266
 warlords2-deluxe	2.2.5-demo	97ae:0449	FUN_97ae_0449			w2d_setMoveMemory	32
@@ -16529,7 +16529,7 @@ warlords2-deluxe	2.2.5-demo	97ae:1f6f	FUN_97ae_1f6f			w2d_checkStore	81
 warlords2-deluxe	2.2.5-demo	97ae:1fc0	FUN_97ae_1fc0			w2d_checkThisStore	264
 warlords2-deluxe	2.2.5-demo	97ae:20c8	FUN_97ae_20c8			w2d_onStorePath	171
 warlords2-deluxe	2.2.5-demo	97ae:2173	FUN_97ae_2173			w2d_setStorePath	479
-warlords2-deluxe	2.2.5-demo	97ae:2354	FUN_97ae_2354				95
+warlords2-deluxe	2.2.5-demo	97ae:2354	FUN_97ae_2354			w2d_setMoveData	95
 warlords2-deluxe	2.2.5-demo	97ae:23b3	FUN_97ae_23b3			w2d_generateCosting	243
 warlords2-deluxe	2.2.5-demo	97ae:24a6	FUN_97ae_24a6			w2d_terrainCost	246
 warlords2-deluxe	2.2.5-demo	97ae:259c	FUN_97ae_259c			w2d_terrainInfo	76
@@ -18944,7 +18944,7 @@ warlords2-deluxe	2.2.6	98d9:0150	FUN_98d9_0150				42
 warlords2-deluxe	2.2.6	98d9:020f	FUN_98d9_020f				13
 warlords2-deluxe	2.2.6	98d9:021c	FUN_98d9_021c				21
 warlords2-deluxe	2.2.6	98d9:0268	FUN_98d9_0268				5
-warlords2-deluxe	2.2.6	9901:0000	FUN_9901_0000				313
+warlords2-deluxe	2.2.6	9901:0000	FUN_9901_0000			w2d_setupRandomMoveCost	313
 warlords2-deluxe	2.2.6	9901:0139	FUN_9901_0139			w2d_testMovement	518
 warlords2-deluxe	2.2.6	9901:033f	FUN_9901_033f			w2d_setShortDist	266
 warlords2-deluxe	2.2.6	9901:0449	FUN_9901_0449			w2d_setMoveMemory	32
@@ -18966,7 +18966,7 @@ warlords2-deluxe	2.2.6	9901:1f6f	FUN_9901_1f6f			w2d_checkStore	81
 warlords2-deluxe	2.2.6	9901:1fc0	FUN_9901_1fc0			w2d_checkThisStore	264
 warlords2-deluxe	2.2.6	9901:20c8	FUN_9901_20c8			w2d_onStorePath	171
 warlords2-deluxe	2.2.6	9901:2173	FUN_9901_2173			w2d_setStorePath	479
-warlords2-deluxe	2.2.6	9901:2354	FUN_9901_2354				95
+warlords2-deluxe	2.2.6	9901:2354	FUN_9901_2354			w2d_setMoveData	95
 warlords2-deluxe	2.2.6	9901:23b3	FUN_9901_23b3			w2d_generateCosting	243
 warlords2-deluxe	2.2.6	9901:24a6	FUN_9901_24a6			w2d_terrainCost	246
 warlords2-deluxe	2.2.6	9901:259c	FUN_9901_259c			w2d_terrainInfo	76

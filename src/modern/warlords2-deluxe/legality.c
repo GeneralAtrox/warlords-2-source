@@ -1,4 +1,5 @@
 #include "movement.h"
+#include <string.h>
 
 static int16_t tile_class(const W2DPathfinder *state, W2DPoint point)
 {
@@ -91,4 +92,37 @@ void w2d_setTerrain(W2DPathfinder *state, int16_t player, int16_t forced)
         for (int x = at.x; x <= at.x + 1; ++x)
             for (int y = at.y; y <= at.y + 1; ++y) state->frame->terrain[x][y] |= 24;
     }
+}
+
+
+void w2d_setMoveData(W2DMoveData *move, W2DPoint position, W2DPoint order,
+                     int16_t bonus, int16_t status, uint8_t *path)
+{
+    move->from = position;
+    move->to = order;
+    move->bonus = bonus;
+    move->status = status;
+    move->path = path;
+}
+
+void w2d_setupRandomMoveCost(int16_t *costs, const char *directory, char *filename,
+                             const W2DTerrainFile *files)
+{
+    char line[128];
+    int available[4];
+    strcpy(filename, directory);
+    strcat(filename, "\\TERRINFO.DAT");
+    int16_t handle = files->open(files->context, 1, filename, 0x8001);
+    if (handle < 0) return;
+    for (int i = 0; i < 32; ++i) files->read_line(files->context, handle, line, 127);
+    for (int i = 0; i < 4; ++i) {
+        files->read_line(files->context, handle, line, 127);
+        available[i] = line[0] != '0';
+    }
+    files->close(files->context, handle);
+    if (available[0] && available[1] && available[2] && available[3]) return;
+    costs[4] = available[0] ? 4 : 6;
+    costs[5] = available[1] ? 5 : 6;
+    costs[6] = 6;
+    costs[8] = available[3] ? 5 : 6;
 }

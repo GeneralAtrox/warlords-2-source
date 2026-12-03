@@ -194,6 +194,8 @@ void w2c_turnLoop(W2cTurn *turn)
                 if (turn->computer->encounter_result) return;
                 w2c_marchComputerArmies(turn);
                 if (turn->computer->encounter_result) return;
+                w2c_quickCityAttacks(turn);
+                if (turn->computer->encounter_result) return;
                 w2c_reviewStrandedArmies(turn);
                 if (turn->computer->encounter_result) return;
                 w2c_computerProduction(turn);

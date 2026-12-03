@@ -681,3 +681,9 @@ After the first movement pass, the computer directs idle armies outside cities t
 Classic 1.02 clears an order to a ruined city on the first pass when the army has exactly two points above its base movement. The later editions do so whenever the army still has its base movement. The last pass requires exactly two extra points in 1.02 and at least two in 1.02a and 1.11.
 
 Seven original cases per edition compare disbanding a weak unit, returning a group, failing to find refuge, reacting to a ruined destination with and without bonus movement, and retrying with two or more extra points. The replay compares every army record, map tile, strategy record and random state. [Original rescue comparisons](tests/rescue_dos.py) · [Function and caller evidence](name-map.tsv)
+
+### Opportunistic garrison attacks
+
+After the second movement pass, eligible garrisons assess nearby neutral cities and cities held by an enemy at war. The computer compares estimated travel turns and uses combat odds to break a tie. A small party stays home if it has zero estimated odds against a close threat. If the treasury holds fewer than 40 gold and upkeep exceeds income, the attack threshold falls from 85 to 65 percent.
+
+Nine original cases per edition cover undersized parties, defense orders, rallying garrisons, travel time, an undiscovered destination, a threat veto, the treasury threshold, and a march that captures Dragonwood. The comparison checks army records, the map, casualties, computer strategy and random state. The capture also compares ownership, production and treasuries. [Original garrison attack comparisons](tests/quick_attack_dos.py) · [Function and caller evidence](name-map.tsv)

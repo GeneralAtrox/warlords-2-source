@@ -894,8 +894,8 @@ warlords2-classic	1.02	5db9:0dc9	ai_debug_log				5
 warlords2-classic	1.02	5e97:0000	FUN_5e97_0000			w2c_computerConquest	128
 warlords2-classic	1.02	5e97:0080	ai_sage_visit				781
 warlords2-classic	1.02	5e97:038d	FUN_5e97_038d				301
-warlords2-classic	1.02	5e97:04ba	ai_phase_quick_attack				133
-warlords2-classic	1.02	5e97:053f	FUN_5e97_053f				721
+warlords2-classic	1.02	5e97:04ba	ai_phase_quick_attack			w2c_quickCityAttacks	133
+warlords2-classic	1.02	5e97:053f	FUN_5e97_053f			w2c_tryQuickCityAttack	721
 warlords2-classic	1.02	5f19:0000	ai_phase_assault_xx				443
 warlords2-classic	1.02	5f19:01bb	FUN_5f19_01bb				580
 warlords2-classic	1.02	5f19:03ff	FUN_5f19_03ff				211
@@ -933,7 +933,7 @@ warlords2-classic	1.02	623c:010b	FUN_623c_010b			w2c_allocateCityRegions	653
 warlords2-classic	1.02	623c:0398	FUN_623c_0398			w2c_buildCityNeighbours	945
 warlords2-classic	1.02	623c:0749	FUN_623c_0749			w2c_selectCityNeighbours	734
 warlords2-classic	1.02	623c:0a27	FUN_623c_0a27			w2c_nearestRegionCity	192
-warlords2-classic	1.02	623c:0ae7	FUN_623c_0ae7			w2c_issueSoloExpeditionOrder	407
+warlords2-classic	1.02	623c:0ae7	FUN_623c_0ae7			issue_city_order	407
 warlords2-classic	1.02	623c:0c7e	FUN_623c_0c7e			w2c_setArmyOrderTarget	266
 warlords2-classic	1.02	623c:0d88	FUN_623c_0d88				33
 warlords2-classic	1.02	623c:0da9	save_ai_data				86
@@ -2489,8 +2489,8 @@ warlords2-classic	1.02a	5d7b:0dd0	FUN_5d7b_0dd0				5
 warlords2-classic	1.02a	5e5a:0000	FUN_5e5a_0000			w2c_computerConquest	128
 warlords2-classic	1.02a	5e5a:0080	FUN_5e5a_0080				781
 warlords2-classic	1.02a	5e5a:038d	FUN_5e5a_038d				301
-warlords2-classic	1.02a	5e5a:04ba	FUN_5e5a_04ba				133
-warlords2-classic	1.02a	5e5a:053f	FUN_5e5a_053f				721
+warlords2-classic	1.02a	5e5a:04ba	FUN_5e5a_04ba			w2c_quickCityAttacks	133
+warlords2-classic	1.02a	5e5a:053f	FUN_5e5a_053f			w2c_tryQuickCityAttack	721
 warlords2-classic	1.02a	5edc:0000	FUN_5edc_0000				443
 warlords2-classic	1.02a	5edc:01bb	FUN_5edc_01bb				580
 warlords2-classic	1.02a	5edc:03ff	FUN_5edc_03ff				211
@@ -2532,7 +2532,7 @@ warlords2-classic	1.02a	61ff:010b	FUN_61ff_010b			w2c_allocateCityRegions	653
 warlords2-classic	1.02a	61ff:0398	FUN_61ff_0398			w2c_buildCityNeighbours	945
 warlords2-classic	1.02a	61ff:0749	FUN_61ff_0749			w2c_selectCityNeighbours	734
 warlords2-classic	1.02a	61ff:0a27	FUN_61ff_0a27			w2c_nearestRegionCity	192
-warlords2-classic	1.02a	61ff:0ae7	FUN_61ff_0ae7			w2c_issueSoloExpeditionOrder	407
+warlords2-classic	1.02a	61ff:0ae7	FUN_61ff_0ae7			issue_city_order	407
 warlords2-classic	1.02a	61ff:0c7e	FUN_61ff_0c7e			w2c_setArmyOrderTarget	266
 warlords2-classic	1.02a	61ff:0d88	FUN_61ff_0d88				33
 warlords2-classic	1.02a	61ff:0da9	FUN_61ff_0da9				86
@@ -4116,8 +4116,8 @@ warlords2-classic	1.11	5fa1:0d0b	FUN_5fa1_0d0b				5
 warlords2-classic	1.11	6073:0000	FUN_6073_0000			w2c_computerConquest	127
 warlords2-classic	1.11	6073:0080	FUN_6073_0080				852
 warlords2-classic	1.11	6073:03d4	FUN_6073_03d4				301
-warlords2-classic	1.11	6073:0501	FUN_6073_0501				133
-warlords2-classic	1.11	6073:0586	FUN_6073_0586				719
+warlords2-classic	1.11	6073:0501	FUN_6073_0501			w2c_quickCityAttacks	133
+warlords2-classic	1.11	6073:0586	FUN_6073_0586			w2c_tryQuickCityAttack	719
 warlords2-classic	1.11	6073:0857	FUN_6073_0857				571
 warlords2-classic	1.11	611e:0000	FUN_611e_0000				443
 warlords2-classic	1.11	611e:01bb	FUN_611e_01bb				182
@@ -4157,7 +4157,7 @@ warlords2-classic	1.11	6470:010b	FUN_6470_010b			w2c_allocateCityRegions	653
 warlords2-classic	1.11	6470:0398	FUN_6470_0398			w2c_buildCityNeighbours	945
 warlords2-classic	1.11	6470:0749	FUN_6470_0749			w2c_selectCityNeighbours	734
 warlords2-classic	1.11	6470:0a27	FUN_6470_0a27			w2c_nearestRegionCity	192
-warlords2-classic	1.11	6470:0ae7	FUN_6470_0ae7			w2c_issueSoloExpeditionOrder	407
+warlords2-classic	1.11	6470:0ae7	FUN_6470_0ae7			issue_city_order	407
 warlords2-classic	1.11	6470:0c7e	FUN_6470_0c7e			w2c_setArmyOrderTarget	266
 warlords2-classic	1.11	6470:0d88	FUN_6470_0d88				33
 warlords2-classic	1.11	6470:0da9	FUN_6470_0da9				86

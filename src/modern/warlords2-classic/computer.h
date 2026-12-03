@@ -70,6 +70,7 @@ int w2c_mayAttackCity(const W2cTurn *turn, int city);
 int w2c_retargetCapturedCity(W2cTurn *turn);
 void w2c_marchComputerArmies(W2cTurn *turn);
 void w2c_rescueStrandedArmies(W2cTurn *turn);
+void w2c_quickCityAttacks(W2cTurn *turn);
 void w2c_reviewStrandedArmies(W2cTurn *turn);
 void w2c_dispatchNeutralExpeditions(W2cTurn *turn);
 int w2c_neutralNeighbours(const W2cTurn *turn, int city, uint8_t neighbours[6], uint8_t costs[6]);

@@ -732,6 +732,11 @@ int w2c_issueSoloExpeditionOrder(W2cTurn *t, int army, int city)
     return issue_city_order(t, &army, 1, city, 0x80);
 }
 
+int w2c_issueSoloScoutOrder(W2cTurn *t, int army)
+{
+    return issue_roster_order(t, &army, 1, 4, 0, 0x20);
+}
+
 static int chooseAlternateCity(W2cTurn *t, int war, int16_t scan_distance)
 {
     W2cSelection *s = t->world->selection;
@@ -757,7 +762,7 @@ static int chooseAlternateCity(W2cTurn *t, int war, int16_t scan_distance)
         if (owner == side)
             cost += 20;
         else
-            chance = w2c_estimateComputerCityAttackAt(t, i, approach);
+            chance = w2c_estimateComputerCityAttack(t, i);
         int score = -2;
         if (chance >= 51 && cost < s->group_movement_points)
             score = 400 + 10 * chance - cost;
@@ -783,7 +788,7 @@ static int rerouteCityAssault(W2cTurn *t, int city, W2cPoint target)
         war = 1;
     if (war && estimate >= 51)
         return city;
-    int alternate = chooseAlternateCity(t, war, t->world->selection->group_movement_points);
+    int alternate = chooseAlternateCity(t, war, 15);
     return alternate < 0 ? city : alternate;
 }
 

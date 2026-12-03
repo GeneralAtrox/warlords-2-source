@@ -510,7 +510,7 @@ int w2c_findScoutAssault(W2cTurn *turn, int index, W2cPoint nearby)
             break;
         }
     }
-    if (city < 0)
+    if (city < 0 || !w2c_issueSoloScoutOrder(turn, index))
         return -1;
     int threshold = 75;
     if (army->type != 28 && army->strength < 4) {
@@ -599,6 +599,7 @@ static void send_ruin_scout(W2cTurn *turn, int index, int city)
     if (found) {
         army->flags |= 0x200;
         rejected = w2c_marchComputerStack(turn, destination, 0) == 1;
+        army->flags |= 0x40;
     }
     if (rejected) {
         army->orders &= 0xf0;
@@ -614,13 +615,8 @@ finish_order:
 void w2c_scoutFromCity(W2cTurn *turn, int index, int city)
 {
     W2cSelectedArmy *army = &turn->world->armies[index];
-    W2cSelection *selection = turn->world->selection;
-    army->orders = (army->orders & 0xf0) | 4;
-    army->flags = (army->flags & (uint16_t)~0xa0U) | 0x20;
-    army->vector &= 1;
-    army->reserved = 0;
-    memset(selection->armies, 0, sizeof(selection->armies));
-    selection->armies[0] = army;
+    if (!w2c_issueSoloScoutOrder(turn, index))
+        return;
     int attempts = army->movement_points / 5 + 2;
     while (attempts-- > 0) {
         W2cPoint previous = army->position;

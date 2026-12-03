@@ -74,6 +74,7 @@ int w2c_nearestArmyDistance(const W2cTurn *turn, W2cPoint from, int owner);
 int w2c_unreservedNeutral(const W2cTurn *turn, int city, const int8_t reservations[100]);
 void w2c_setArmyOrderTarget(W2cTurn *turn, W2cSelectedArmy *army, int order, int target);
 int w2c_issueSoloExpeditionOrder(W2cTurn *turn, int army, int city);
+int w2c_issueSoloScoutOrder(W2cTurn *turn, int army);
 W2cSelectedArmy *w2c_nextComputerArmy(W2cTurn *turn);
 int w2c_selectArmyGroup(W2cTurn *turn, W2cSelectedArmy *leader);
 int w2c_marchComputerStack(W2cTurn *turn, W2cPoint destination, int silent);

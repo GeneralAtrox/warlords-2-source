@@ -319,6 +319,8 @@ def compare_assaults(lib, dos, scenario, install, rng_state):
         assert dos.cpu.mem_read(rng_state, 4) == bytes(rng), (dos.version, case, "scout target RNG")
         if original:
             assert issued == [(p.x, p.y, 0)], (dos.version, case, issued)
+        else:
+            assert army_bytes(r.armies[0]) == dos.cpu.mem_read(pool, 22), (dos.version, case, "scout order after declining")
     print(dos.version, "eight combat estimates, hero decisions and scout assault orders matched", flush=True)
 
 

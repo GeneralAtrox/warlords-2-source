@@ -6,6 +6,7 @@
 #include "computer.h"
 #include "combat.h"
 #include "city_conquest.h"
+#include "hero_inventory.h"
 #include <ctype.h>
 #include <errno.h>
 #include <stdio.h>
@@ -486,7 +487,8 @@ static void show_battle(void)
 static void command_loop(void)
 {
     char line[128];
-    puts("Commands: armies, cities, move ARMY X Y, step ARMY DIRECTION, build CITY SLOT, end, quit.");
+    puts("Commands: armies, cities, move ARMY X Y, step ARMY DIRECTION, inventory HERO, "
+         "drop HERO ITEM, take HERO ITEM, plant HERO, build CITY SLOT, end, quit.");
     for (;;) {
         if (computer.encounter_result) {
             int id = computer.encounter_army;
@@ -542,6 +544,43 @@ static void command_loop(void)
         }
         int index, x, y;
         char tail;
+        if (sscanf(line, "inventory %d %c", &index, &tail) == 1) {
+            if (index < 0 || index >= world.army_count || armies[index].type != 28 ||
+                armies[index].owner != rules.current_side || !in_map(armies[index].position, 0)) {
+                puts("Choose an active hero.");
+                continue;
+            }
+            int battle = w2c_heroBattleItems(&turn, index);
+            int command = w2c_heroCommandItems(&turn, index);
+            int flight = w2c_heroFlightItems(&turn, (int16_t)index);
+            printf("Hero %d: item bonuses battle %d, command %d, flight items %d.\n",
+                   index, battle, command, flight);
+            w2c_listHeroInventory(&turn, index, 1);
+            for (int j = 0; j < turn.economy.carried_count; ++j) {
+                int item = turn.economy.carried[j];
+                printf("Item %d: %.20s (%s).\n", item, items[item].name,
+                       items[item].location == 3 ? "carried" : "on ground");
+            }
+            continue;
+        }
+        if (sscanf(line, "drop %d %d %c", &index, &x, &tail) == 2 ||
+            sscanf(line, "take %d %d %c", &index, &x, &tail) == 2) {
+            int take = line[0] == 't';
+            int changed = take ? w2c_pickUpHeroItem(&turn, index, x) : w2c_dropHeroItem(&turn, index, x);
+            if (changed)
+                printf("Hero %d %s item %d.\n", index, take ? "picked up" : "dropped", x);
+            else
+                puts("That item is unavailable to this hero.");
+            continue;
+        }
+        if (sscanf(line, "plant %d %c", &index, &tail) == 1) {
+            if (w2c_plantStandard(&turn, index))
+                printf("Hero %d planted standard %d at %d,%d.\n", index, rules.current_side,
+                       armies[index].position.x, armies[index].position.y);
+            else
+                puts("The hero cannot plant their standard here.");
+            continue;
+        }
         char direction[4];
         if (sscanf(line, "step %d %3s %c", &index, direction, &tail) == 2) {
             static const char *const directions[8] = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
@@ -609,7 +648,8 @@ static void command_loop(void)
                            cities[i].position.y, production[i].current, production[i].remaining);
             continue;
         }
-        puts("Use armies, cities, move ARMY X Y, step ARMY DIRECTION, build CITY SLOT, end or quit.");
+        puts("Use armies, cities, move ARMY X Y, step ARMY DIRECTION, inventory HERO, "
+             "drop HERO ITEM, take HERO ITEM, plant HERO, build CITY SLOT, end or quit.");
     }
 }
 

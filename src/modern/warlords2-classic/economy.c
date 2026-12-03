@@ -1,32 +1,42 @@
 #include "economy.h"
+#include "hero_inventory.h"
 #include "production.h"
 #include "search.h"
 #include <string.h>
 
-/* The income caller selects mode 2 of the DOS inventory browser. */
-static void list_hero_items(W2cEconomy *economy, int16_t hero)
+static void append_item(W2cEconomy *economy, int16_t index)
 {
+    int slot = economy->carried_count++;
+    const W2cItem *item = &economy->items[index];
+    economy->carried[slot] = index;
+    size_t len = 0;
+    while (len < sizeof(item->name) && item->name[len])
+        ++len;
+    memcpy(economy->carried_names[slot], item->name, len);
+    economy->carried_names[slot][len] = '\0';
+}
+
+void w2c_listHeroInventory(W2cTurn *turn, int hero, int include_ground)
+{
+    W2cEconomy *economy = &turn->economy;
     economy->carried_count = 0;
     if (!economy->items)
         return;
-    for (int16_t i = 0; i < 22; ++i) {
-        const W2cItem *item = &economy->items[i];
-        if (item->location == 3 && item->carrier == hero) {
-            int slot = economy->carried_count++;
-            economy->carried[slot] = i;
-            size_t len = 0;
-            while (len < sizeof(item->name) && item->name[len])
-                ++len;
-            memcpy(economy->carried_names[slot], item->name, len);
-            economy->carried_names[slot][len] = '\0';
-        }
+    for (int16_t i = 0; i < 22; ++i)
+        if (economy->items[i].location == 3 && economy->items[i].carrier == hero)
+            append_item(economy, i);
+    if (include_ground && hero >= 0 && hero < turn->world->army_count) {
+        W2cPoint p = turn->world->armies[hero].position;
+        for (int16_t i = 0; i < 22; ++i)
+            if (economy->items[i].location == 1 && economy->items[i].x == p.x && economy->items[i].y == p.y)
+                append_item(economy, i);
     }
 }
 
 static int16_t count_hero_items(W2cTurn *turn, int16_t hero, int power)
 {
     W2cEconomy *economy = &turn->economy;
-    list_hero_items(economy, hero);
+    w2c_listHeroInventory(turn, hero, 0);
     int16_t count = 0;
     for (int i = 0; i < economy->carried_count; ++i)
         count += economy->items[economy->carried[i]].power == power;
@@ -51,7 +61,7 @@ int16_t w2c_sideGoldPerCity(W2cTurn *turn, int16_t player)
         const W2cSelectedArmy *army = &turn->world->armies[i];
         if (army->owner != player || army->type != 28)
             continue;
-        list_hero_items(economy, i);
+        w2c_listHeroInventory(turn, i, 0);
         for (int j = 0; j < economy->carried_count; ++j) {
             const W2cItem *item = &economy->items[economy->carried[j]];
             if (item->power == 7)

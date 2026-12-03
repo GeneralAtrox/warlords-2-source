@@ -12,7 +12,7 @@ typedef struct {
 } W2cItem;
 
 typedef struct {
-    const W2cItem *items; /* The DOS scenario has 22 item slots. */
+    W2cItem *items; /* The DOS scenario has 22 item slots. */
     int16_t income[8], upkeep[8];
     int16_t carried_count, carried[30];
     char carried_names[30][32];

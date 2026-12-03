@@ -1042,8 +1042,8 @@ warlords2-classic	1.02	6a35:04c5	FUN_6a35_04c5				49
 warlords2-classic	1.02	6a35:04f6	FUN_6a35_04f6				46
 warlords2-classic	1.02	6a89:0000	combat_terrain_class			w2c_combatTerrainClass	123
 warlords2-classic	1.02	6a89:008b	combat_setup			w2c_prepareLandBattle	3215
-warlords2-classic	1.02	6a89:0d1a	hero_battle_items				87
-warlords2-classic	1.02	6a89:0d71	hero_command_items				112
+warlords2-classic	1.02	6a89:0d1a	hero_battle_items			w2c_heroBattleItems	87
+warlords2-classic	1.02	6a89:0d71	hero_command_items			w2c_heroCommandItems	112
 warlords2-classic	1.02	6a89:0de1	FUN_6a89_0de1				105
 warlords2-classic	1.02	6a89:0e4a	auto_ui_fighting_order				541
 warlords2-classic	1.02	6a89:1067	FUN_6a89_1067				147
@@ -1199,9 +1199,9 @@ warlords2-classic	1.02	7563:031b	hero_recruit				470
 warlords2-classic	1.02	7563:04f1	hero_add_experience	hero_add_experience	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		136
 warlords2-classic	1.02	7563:0579	hero_check_promotions				249
 warlords2-classic	1.02	7563:0672	hero_promote				597
-warlords2-classic	1.02	7563:08c7	FUN_7563_08c7				124
-warlords2-classic	1.02	7563:0943	FUN_7563_0943				180
-warlords2-classic	1.02	7563:09f7	FUN_7563_09f7				336
+warlords2-classic	1.02	7563:08c7	FUN_7563_08c7			w2c_pickUpHeroItem	124
+warlords2-classic	1.02	7563:0943	FUN_7563_0943			w2c_dropHeroItem	180
+warlords2-classic	1.02	7563:09f7	FUN_7563_09f7			w2c_plantStandard	336
 warlords2-classic	1.02	7563:0b47	standard_planted_at	standard_planted_at	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_standardPlantedAt	146
 warlords2-classic	1.02	7563:0bd9	standard_gone_stop_vectors	standard_gone_stop_vectors	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_stopMissingStandardVectors	142
 warlords2-classic	1.02	7563:0c67	load_hero_name				245
@@ -1267,7 +1267,7 @@ warlords2-classic	1.02	796c:023e	FUN_796c_023e				72
 warlords2-classic	1.02	796c:0286	FUN_796c_0286				56
 warlords2-classic	1.02	796c:02be	FUN_796c_02be				67
 warlords2-classic	1.02	796c:0301	FUN_796c_0301				216
-warlords2-classic	1.02	796c:03d9	list_carried_items				802
+warlords2-classic	1.02	796c:03d9	list_carried_items			w2c_listHeroInventory	802
 warlords2-classic	1.02	79de:0000	auto_str_fatal_error				79
 warlords2-classic	1.02	79de:004f	FUN_79de_004f				5
 warlords2-classic	1.02	79de:0054	auto_file_stand_pck				337
@@ -2641,8 +2641,8 @@ warlords2-classic	1.02a	69f8:04c5	FUN_69f8_04c5				49
 warlords2-classic	1.02a	69f8:04f6	FUN_69f8_04f6				46
 warlords2-classic	1.02a	6a4c:0000	FUN_6a4c_0000			w2c_combatTerrainClass	123
 warlords2-classic	1.02a	6a4c:008b	FUN_6a4c_008b			w2c_prepareLandBattle	3342
-warlords2-classic	1.02a	6a4c:0d99	FUN_6a4c_0d99				87
-warlords2-classic	1.02a	6a4c:0df0	FUN_6a4c_0df0				112
+warlords2-classic	1.02a	6a4c:0d99	FUN_6a4c_0d99			w2c_heroBattleItems	87
+warlords2-classic	1.02a	6a4c:0df0	FUN_6a4c_0df0			w2c_heroCommandItems	112
 warlords2-classic	1.02a	6a4c:0e60	FUN_6a4c_0e60				105
 warlords2-classic	1.02a	6a4c:0ec9	FUN_6a4c_0ec9				541
 warlords2-classic	1.02a	6a4c:10e6	FUN_6a4c_10e6				147
@@ -2796,9 +2796,9 @@ warlords2-classic	1.02a	7539:031b	FUN_7539_031b				470
 warlords2-classic	1.02a	7539:04f1	hero_add_experience	hero_add_experience	upstream label		136
 warlords2-classic	1.02a	7539:0579	hero_check_promotions	hero_check_promotions	upstream label		249
 warlords2-classic	1.02a	7539:0672	FUN_7539_0672				597
-warlords2-classic	1.02a	7539:08c7	FUN_7539_08c7				124
-warlords2-classic	1.02a	7539:0943	FUN_7539_0943				180
-warlords2-classic	1.02a	7539:09f7	FUN_7539_09f7				336
+warlords2-classic	1.02a	7539:08c7	FUN_7539_08c7			w2c_pickUpHeroItem	124
+warlords2-classic	1.02a	7539:0943	FUN_7539_0943			w2c_dropHeroItem	180
+warlords2-classic	1.02a	7539:09f7	FUN_7539_09f7			w2c_plantStandard	336
 warlords2-classic	1.02a	7539:0b47	standard_planted_at	standard_planted_at	upstream label	w2c_standardPlantedAt	146
 warlords2-classic	1.02a	7539:0bd9	standard_gone_stop_vectors	standard_gone_stop_vectors	upstream label	w2c_stopMissingStandardVectors	142
 warlords2-classic	1.02a	7539:0c67	FUN_7539_0c67				245
@@ -2865,7 +2865,7 @@ warlords2-classic	1.02a	795a:023e	FUN_795a_023e				72
 warlords2-classic	1.02a	795a:0286	FUN_795a_0286				56
 warlords2-classic	1.02a	795a:02be	FUN_795a_02be				67
 warlords2-classic	1.02a	795a:0301	FUN_795a_0301				216
-warlords2-classic	1.02a	795a:03d9	FUN_795a_03d9				802
+warlords2-classic	1.02a	795a:03d9	FUN_795a_03d9			w2c_listHeroInventory	802
 warlords2-classic	1.02a	79cc:0000	FUN_79cc_0000				79
 warlords2-classic	1.02a	79cc:004f	FUN_79cc_004f				5
 warlords2-classic	1.02a	79cc:0054	FUN_79cc_0054				361
@@ -4269,8 +4269,8 @@ warlords2-classic	1.11	6ca7:04c5	FUN_6ca7_04c5				49
 warlords2-classic	1.11	6ca7:04f6	FUN_6ca7_04f6				46
 warlords2-classic	1.11	6cfb:0000	FUN_6cfb_0000			w2c_combatTerrainClass	123
 warlords2-classic	1.11	6cfb:008b	FUN_6cfb_008b			w2c_prepareLandBattle	3490
-warlords2-classic	1.11	6cfb:0e2d	FUN_6cfb_0e2d				87
-warlords2-classic	1.11	6cfb:0e84	FUN_6cfb_0e84				112
+warlords2-classic	1.11	6cfb:0e2d	FUN_6cfb_0e2d			w2c_heroBattleItems	87
+warlords2-classic	1.11	6cfb:0e84	FUN_6cfb_0e84			w2c_heroCommandItems	112
 warlords2-classic	1.11	6cfb:0ef4	FUN_6cfb_0ef4				105
 warlords2-classic	1.11	6cfb:0f5d	FUN_6cfb_0f5d				544
 warlords2-classic	1.11	6cfb:117d	FUN_6cfb_117d				147
@@ -4428,9 +4428,9 @@ warlords2-classic	1.11	7803:031b	FUN_7803_031b				491
 warlords2-classic	1.11	7803:0506	hero_add_experience	hero_add_experience	upstream label		136
 warlords2-classic	1.11	7803:058e	FUN_7803_058e				249
 warlords2-classic	1.11	7803:0687	FUN_7803_0687				597
-warlords2-classic	1.11	7803:08dc	FUN_7803_08dc				124
-warlords2-classic	1.11	7803:0958	FUN_7803_0958				180
-warlords2-classic	1.11	7803:0a0c	FUN_7803_0a0c				336
+warlords2-classic	1.11	7803:08dc	FUN_7803_08dc			w2c_pickUpHeroItem	124
+warlords2-classic	1.11	7803:0958	FUN_7803_0958			w2c_dropHeroItem	180
+warlords2-classic	1.11	7803:0a0c	FUN_7803_0a0c			w2c_plantStandard	336
 warlords2-classic	1.11	7803:0b5c	standard_planted_at	standard_planted_at	upstream label	w2c_standardPlantedAt	146
 warlords2-classic	1.11	7803:0bee	standard_gone_stop_vectors	standard_gone_stop_vectors	upstream label	w2c_stopMissingStandardVectors	142
 warlords2-classic	1.11	7803:0c7c	FUN_7803_0c7c				307
@@ -4500,7 +4500,7 @@ warlords2-classic	1.11	7c76:023e	FUN_7c76_023e				72
 warlords2-classic	1.11	7c76:0286	FUN_7c76_0286				56
 warlords2-classic	1.11	7c76:02be	FUN_7c76_02be				67
 warlords2-classic	1.11	7c76:0301	FUN_7c76_0301				216
-warlords2-classic	1.11	7c76:03d9	FUN_7c76_03d9				1363
+warlords2-classic	1.11	7c76:03d9	FUN_7c76_03d9			w2c_listHeroInventory	1363
 warlords2-classic	1.11	7d0c:0000	FUN_7d0c_0000				79
 warlords2-classic	1.11	7d0c:004f	FUN_7d0c_004f				5
 warlords2-classic	1.11	7d0c:0054	FUN_7d0c_0054				361

@@ -54,7 +54,7 @@ def field_formations(d, lib, r, records):
     print(f"{d.version}: 75 field formations matched on open ground, forest and hills.",flush=True)
 
 
-def check(d, lib, path, pool, saved, types, seed, group=False):
+def check(d, lib, path, pool, saved, types, seed, group=False, encounter=None):
     r, world, rng, random_address = restore_save(
         d.version, lib, d, d.binary, d.folder, path, pool, types, saved[86501:103973], seed)
     d.ai = Computer()
@@ -121,6 +121,9 @@ def check(d, lib, path, pool, saved, types, seed, group=False):
         snapshot("turn " + str(side))
     for round_no, side in ((20,6),(21,0),(21,2)):
         end_turn(round_no,side)
+    if encounter:
+        encounter(d,lib,r,world,combat,snapshot,end_turn)
+        return
     unit = r.armies[8]
     assert (unit.owner,unit.position.x,unit.position.y) == (2,100,78)
     targets = [i for i,a in enumerate(r.armies) if (a.position.x,a.position.y,a.owner)==(101,78,4)]

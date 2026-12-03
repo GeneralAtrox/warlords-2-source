@@ -78,6 +78,21 @@ def run(native, dos, dosbox, install, save=None):
                     required += ["Group of 2 stepped W (result 0).","Group of 2 stepped W (result 2)."]
                 sessions.append(("ROUND.SAV",save,["--resume","--seed",str(seed)],
                                  orders+["end"],required+["Round 21, side 4, gold"]))
+            hero_turn = ["end", "end", "end"]
+            equipment = ["inventory 5", "plant 5", "step 5 W", "plant 5", "inventory 5",
+                         "drop 5 9", "drop 5 18", "drop 5 8", "inventory 5", "take 5 2",
+                         "take 5 18", "take 5 8", "take 5 9", "inventory 5", "step 5 W", "end"]
+            sessions.append(("ROUND.SAV", save, ["--resume", "--seed", "42"], hero_turn + equipment,
+                             ["Group of 8 stepped W (result 0).", "The hero cannot plant their standard here.",
+                              "Hero 5 planted standard 2 at 90,86.", "Item 2: Orange Standard (on ground).",
+                              "Hero 5: item bonuses battle 2, command 3, flight items 0.",
+                              "Hero 5: item bonuses battle 4, command 6, flight items 1.",
+                              "Round 21, side 4, gold"]))
+            for drop, points in ((False, 19), (True, 7)):
+                orders = (["drop 5 9"] if drop else []) + ["move 5 88 81", "end"]
+                sessions.append(("ROUND.SAV", save, ["--resume", "--seed", "42"], hero_turn + orders,
+                                 [f"Army 5 now at 88,81 with {points} movement points (result 0).",
+                                  "Round 21, side 4, gold"]))
         for n, (short, base, args, commands, checks) in enumerate(sessions):
             for v, version in enumerate(("1.02", "1.02a", "1.11")):
                 inp = f"I{n}{v}.TXT"

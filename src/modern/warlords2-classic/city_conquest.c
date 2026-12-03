@@ -121,6 +121,45 @@ int w2c_finishConquest(W2cTurn *t, int city, W2cConquest decision)
     return 1;
 }
 
+W2cAssaultConquest w2c_assaultConquest(W2cTurn *t, int city, int flags, int objectives)
+{
+    const W2cSearch *map = t->world->selection->movement->search;
+    int side = map->current_side;
+    W2cPoint point = map->cities[city].position, capitol = t->capitol[side];
+    if (point.x == capitol.x && point.y == capitol.y)
+        return W2C_ASSAULT_OCCUPIED;
+    int late = map->edition == W2C_CLASSIC_111;
+    int raze = objectives >= 2 && (flags & 1), pillage = flags & 4;
+    if (raze) {
+        int neighbors = 0;
+        for (int i = 0; i < 6; ++i) {
+            int other = t->world_map->neighbour[city][i];
+            if (other < map->city_count && map->cities[other].owner == side && t->world_map->cost[city][i] < 45)
+                ++neighbors;
+        }
+        if (neighbors > 2)
+            return W2C_ASSAULT_RETAINED;
+        if (w2c_citySackValue(t, city) < (late ? 900 : 400) && (!late || t->computer->combat->allow_raze)) {
+            w2c_makeCityRuins(t, city);
+            change_diplomacy(t, side, 15, 10);
+            return W2C_ASSAULT_RAZED;
+        }
+    }
+    int region = t->world_map->region[city];
+    int free_to_loot = t->computer->personality[side] != 2 || (region < 8 && !t->levels[region]);
+    if (raze || (flags & 2)) {
+        int16_t sack = w2c_citySackValue(t, city);
+        int permitted = !late || (w2c_dice(t->computer->random, 1, 2, -1) && sack >= 900) || free_to_loot;
+        pillage = permitted && !w2c_sackCity(t, city, side, sack, 1);
+    }
+    if (pillage) {
+        int16_t value = w2c_cityPillageValue(t, city);
+        if (!late || (w2c_dice(t->computer->random, 1, 2, -1) && value > 299) || free_to_loot)
+            w2c_pillageCity(t, city, side, value, 1);
+    }
+    return raze ? W2C_ASSAULT_RETAINED : W2C_ASSAULT_OCCUPIED;
+}
+
 int w2c_computerConquest(W2cTurn *t, int city, int previous_owner)
 {
     const W2cSearch *map = t->world->selection->movement->search;

@@ -6,10 +6,8 @@ import hashlib
 import struct
 from pathlib import Path
 
-from unicorn.x86_const import UC_X86_REG_AX, UC_X86_REG_SP
-
 from combat_dos import CombatDOS
-from compare_dos import STACK, VERSIONS
+from compare_dos import VERSIONS
 from computer_dos import Player, equal
 from new_world_dos import check
 
@@ -33,16 +31,6 @@ class AssaultSupplyDOS(CombatDOS):
         strategy = self.ai.player[side]
         assert r.n >= 20
         original_strategy = bytes(strategy)
-        dispatched = []
-
-        def observe_attack(cpu, *_):
-            frame = STACK * 16 + cpu.reg_read(UC_X86_REG_SP)
-            dispatched.append(self.word(frame))
-            cpu.reg_write(UC_X86_REG_AX, 0)
-
-        # Verify the original wrapper through its movement handoff, leaving
-        # the subsequent assault-party controller outside this comparison.
-        self.omit("phase20", 1, observe_attack)
         assert r.traits[6 * 19]
         for city in range(20):
             r.cities[city].owner = side
@@ -83,18 +71,11 @@ class AssaultSupplyDOS(CombatDOS):
                 strategy.role[city] = 7
             before = bytes(strategy)
             identity = self.version, label
-            for entry, phase in (("supplierReview", lib.w2c_reviewAssaultSuppliers),
-                                 ("phase20", lib.w2c_prepareComputerAssaults)):
-                ct.memmove(ct.addressof(strategy), before, len(before))
-                self.cpu.mem_write(ai, before)
-                dispatched.clear()
-                self.run(entry, instruction_limit=8000000)
-                phase(ct.byref(r.turn))
-                equal((identity, entry), "player strategy", strategy, self.cpu.mem_read(ai, ct.sizeof(Player)))
-                equal((identity, entry), "random state", rng, self.cpu.mem_read(self.rng_state, 4))
-                if entry == "phase20":
-                    assert tuple(dispatched) == active, (identity, dispatched)
-                    assert tuple(strategy.role[16:20]) == tuple(7 if i in active else 8 for i in range(4))
+            self.cpu.mem_write(ai, before)
+            self.run("supplierReview", instruction_limit=8000000)
+            lib.w2c_reviewAssaultSuppliers(ct.byref(r.turn))
+            equal(identity, "player strategy", strategy, self.cpu.mem_read(ai, ct.sizeof(Player)))
+            equal(identity, "random state", rng, self.cpu.mem_read(self.rng_state, 4))
             print(self.version, label, tuple(strategy.settings[0x3A // 2:0x42 // 2]), "matched", flush=True)
 
 

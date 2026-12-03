@@ -6,7 +6,9 @@
 enum { W2C_CARD_BYTES = 103 };
 /* Each of the four original campaign plans occupies 92 bytes. */
 typedef struct {
-    int16_t active, field_02, target, donor[4], fields_0e[37], minimum_move, flags;
+    int16_t active, opponent, target, donor[4];
+    int16_t objectives[6], fields_1a[6], objective_cost[6], objective_priority[6];
+    int16_t party_leader[4], staging_city[6], fields_52[3], minimum_move, flags;
 } W2cAIPlan;
 
 typedef struct {
@@ -57,6 +59,9 @@ void w2c_evaluateComputerCities(W2cTurn *turn, int side);
 int w2c_wantedGarrison(const W2cTurn *turn, int city);
 void w2c_reviewAssaultSuppliers(W2cTurn *turn);
 void w2c_prepareComputerAssaults(W2cTurn *turn);
+void w2c_clearAssaultPlan(W2cTurn *turn, int index);
+int w2c_revalidateAssault(W2cTurn *turn, int index);
+int w2c_runAssaultParty(W2cTurn *turn, int index);
 int w2c_rankGarrison(W2cTurn *turn, int city, int count, int16_t *input, int16_t *sorted);
 int w2c_positionCityGarrison(W2cTurn *turn, int city, int force);
 void w2c_reviewGarrisons(W2cTurn *turn);

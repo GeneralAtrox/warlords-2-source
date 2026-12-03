@@ -7,4 +7,6 @@ int16_t w2c_cityPillageValue(const W2cTurn *turn, int city);
 int16_t w2c_citySackValue(const W2cTurn *turn, int city);
 int w2c_computerConquest(W2cTurn *turn, int city, int previous_owner);
 int w2c_finishConquest(W2cTurn *turn, int city, W2cConquest decision);
+typedef enum { W2C_ASSAULT_OCCUPIED, W2C_ASSAULT_RETAINED, W2C_ASSAULT_RAZED } W2cAssaultConquest;
+W2cAssaultConquest w2c_assaultConquest(W2cTurn *turn, int city, int flags, int objectives);
 #endif

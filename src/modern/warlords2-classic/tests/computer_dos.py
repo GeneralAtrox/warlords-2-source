@@ -20,8 +20,10 @@ from turn_dos import Service
 
 
 class Plan(ct.Structure):
-    _fields_ = [("active", WORD), ("unused", WORD), ("target", WORD), ("donor", WORD * 4),
-                ("fields", WORD * 37), ("minimum", WORD), ("flags", WORD)]
+    _fields_ = [("active", WORD), ("opponent", WORD), ("target", WORD), ("donor", WORD * 4),
+                ("objectives", WORD * 6), ("fields_1a", WORD * 6), ("objective_cost", WORD * 6),
+                ("objective_priority", WORD * 6), ("party_leader", WORD * 4), ("staging_city", WORD * 6),
+                ("fields_52", WORD * 3), ("minimum", WORD), ("flags", WORD)]
 
 
 class Player(ct.Structure):

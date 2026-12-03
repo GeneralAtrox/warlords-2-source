@@ -2122,7 +2122,7 @@ warlords2-deluxe	2.2	place_recruited_ally	a92f:148d	a92f:14bf	w2d_collectArmiesA
 warlords2-deluxe	2.2	place_recruited_ally	a92f:148d	a92f:1532	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	place_recruited_ally	a92f:148d	a92f:1546	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	quiet_assault_rally	7183:00d8	7183:0111	w2d_getCityAt	8197:047e	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2	quiet_assault_rally	7183:00d8	7183:01da	assault_has_target	7183:047f	Original DOS relative CALL
+warlords2-deluxe	2.2	quiet_assault_rally	7183:00d8	7183:01da	w2d_refreshAssaultTargets	7183:047f	Original DOS relative CALL
 warlords2-deluxe	2.2	quiet_assault_rally	7183:00d8	7183:01e7	cancel_assault_plan	7183:0709	Original DOS relative CALL
 warlords2-deluxe	2.2	quiet_assault_rally	7183:00d8	7183:01f2	quiet_assault_rally	7183:1766	Original DOS relative CALL
 warlords2-deluxe	2.2	quiet_assault_rally	7183:00d8	7183:028c	advance_assault_company	7183:0a56	Original DOS relative CALL
@@ -2432,7 +2432,7 @@ warlords2-deluxe	2.2.3	place_recruited_ally	a977:148d	a977:14bf	w2d_collectArmie
 warlords2-deluxe	2.2.3	place_recruited_ally	a977:148d	a977:1532	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	place_recruited_ally	a977:148d	a977:1546	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	quiet_assault_rally	71cb:00d8	71cb:0111	w2d_getCityAt	81df:047e	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.3	quiet_assault_rally	71cb:00d8	71cb:01da	assault_has_target	71cb:047f	Original DOS relative CALL
+warlords2-deluxe	2.2.3	quiet_assault_rally	71cb:00d8	71cb:01da	w2d_refreshAssaultTargets	71cb:047f	Original DOS relative CALL
 warlords2-deluxe	2.2.3	quiet_assault_rally	71cb:00d8	71cb:01e7	cancel_assault_plan	71cb:0709	Original DOS relative CALL
 warlords2-deluxe	2.2.3	quiet_assault_rally	71cb:00d8	71cb:01f2	quiet_assault_rally	71cb:1766	Original DOS relative CALL
 warlords2-deluxe	2.2.3	quiet_assault_rally	71cb:00d8	71cb:028c	advance_assault_company	71cb:0a56	Original DOS relative CALL
@@ -2742,7 +2742,7 @@ warlords2-deluxe	2.2.4	place_recruited_ally	a979:148d	a979:14bf	w2d_collectArmie
 warlords2-deluxe	2.2.4	place_recruited_ally	a979:148d	a979:1532	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	place_recruited_ally	a979:148d	a979:1546	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	quiet_assault_rally	71cd:00d8	71cd:0111	w2d_getCityAt	81e1:047e	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.4	quiet_assault_rally	71cd:00d8	71cd:01da	assault_has_target	71cd:047f	Original DOS relative CALL
+warlords2-deluxe	2.2.4	quiet_assault_rally	71cd:00d8	71cd:01da	w2d_refreshAssaultTargets	71cd:047f	Original DOS relative CALL
 warlords2-deluxe	2.2.4	quiet_assault_rally	71cd:00d8	71cd:01e7	cancel_assault_plan	71cd:0709	Original DOS relative CALL
 warlords2-deluxe	2.2.4	quiet_assault_rally	71cd:00d8	71cd:01f2	quiet_assault_rally	71cd:1766	Original DOS relative CALL
 warlords2-deluxe	2.2.4	quiet_assault_rally	71cd:00d8	71cd:028c	advance_assault_company	71cd:0a56	Original DOS relative CALL
@@ -3052,7 +3052,7 @@ warlords2-deluxe	2.2.4-fast-pc	place_recruited_ally	a979:148d	a979:14bf	w2d_coll
 warlords2-deluxe	2.2.4-fast-pc	place_recruited_ally	a979:148d	a979:1532	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	place_recruited_ally	a979:148d	a979:1546	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	quiet_assault_rally	71cd:00d8	71cd:0111	w2d_getCityAt	81e1:047e	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.4-fast-pc	quiet_assault_rally	71cd:00d8	71cd:01da	assault_has_target	71cd:047f	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	quiet_assault_rally	71cd:00d8	71cd:01da	w2d_refreshAssaultTargets	71cd:047f	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	quiet_assault_rally	71cd:00d8	71cd:01e7	cancel_assault_plan	71cd:0709	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	quiet_assault_rally	71cd:00d8	71cd:01f2	quiet_assault_rally	71cd:1766	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	quiet_assault_rally	71cd:00d8	71cd:028c	advance_assault_company	71cd:0a56	Original DOS relative CALL
@@ -3363,7 +3363,7 @@ warlords2-deluxe	2.2.5-demo	place_recruited_ally	a851:148d	a851:14bf	w2d_collect
 warlords2-deluxe	2.2.5-demo	place_recruited_ally	a851:148d	a851:1532	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	place_recruited_ally	a851:148d	a851:1546	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	quiet_assault_rally	71b7:00d8	71b7:0111	w2d_getCityAt	80dc:047a	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.5-demo	quiet_assault_rally	71b7:00d8	71b7:01da	assault_has_target	71b7:047f	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	quiet_assault_rally	71b7:00d8	71b7:01da	w2d_refreshAssaultTargets	71b7:047f	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	quiet_assault_rally	71b7:00d8	71b7:01e7	cancel_assault_plan	71b7:0709	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	quiet_assault_rally	71b7:00d8	71b7:01f2	quiet_assault_rally	71b7:1766	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	quiet_assault_rally	71b7:00d8	71b7:028c	advance_assault_company	71b7:0a56	Original DOS relative CALL
@@ -3675,7 +3675,7 @@ warlords2-deluxe	2.2.6	place_recruited_ally	a9a4:148d	a9a4:14bf	w2d_collectArmie
 warlords2-deluxe	2.2.6	place_recruited_ally	a9a4:148d	a9a4:1532	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	place_recruited_ally	a9a4:148d	a9a4:1546	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	quiet_assault_rally	71f6:00d8	71f6:0111	w2d_getCityAt	820d:047a	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.6	quiet_assault_rally	71f6:00d8	71f6:01da	assault_has_target	71f6:047f	Original DOS relative CALL
+warlords2-deluxe	2.2.6	quiet_assault_rally	71f6:00d8	71f6:01da	w2d_refreshAssaultTargets	71f6:047f	Original DOS relative CALL
 warlords2-deluxe	2.2.6	quiet_assault_rally	71f6:00d8	71f6:01e7	cancel_assault_plan	71f6:0709	Original DOS relative CALL
 warlords2-deluxe	2.2.6	quiet_assault_rally	71f6:00d8	71f6:01f2	quiet_assault_rally	71f6:1766	Original DOS relative CALL
 warlords2-deluxe	2.2.6	quiet_assault_rally	71f6:00d8	71f6:028c	advance_assault_company	71f6:0a56	Original DOS relative CALL

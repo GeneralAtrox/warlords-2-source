@@ -6084,7 +6084,7 @@ warlords2-deluxe	2.2	6f7b:1fc9	FUN_6f7b_1fc9				163
 warlords2-deluxe	2.2	7183:0000	FUN_7183_0000			w2d_advanceExistingAssault	216
 warlords2-deluxe	2.2	7183:00d8	FUN_7183_00d8			quiet_assault_rally	613
 warlords2-deluxe	2.2	7183:033d	FUN_7183_033d				322
-warlords2-deluxe	2.2	7183:047f	FUN_7183_047f			assault_has_target	531
+warlords2-deluxe	2.2	7183:047f	FUN_7183_047f			w2d_refreshAssaultTargets	531
 warlords2-deluxe	2.2	7183:0694	FUN_7183_0694				117
 warlords2-deluxe	2.2	7183:0709	FUN_7183_0709			cancel_assault_plan	128
 warlords2-deluxe	2.2	7183:0789	FUN_7183_0789			launch_rally_assault	474
@@ -8522,7 +8522,7 @@ warlords2-deluxe	2.2.3	6fc3:1fc9	FUN_6fc3_1fc9				163
 warlords2-deluxe	2.2.3	71cb:0000	FUN_71cb_0000			w2d_advanceExistingAssault	216
 warlords2-deluxe	2.2.3	71cb:00d8	FUN_71cb_00d8			quiet_assault_rally	613
 warlords2-deluxe	2.2.3	71cb:033d	FUN_71cb_033d				322
-warlords2-deluxe	2.2.3	71cb:047f	FUN_71cb_047f			assault_has_target	531
+warlords2-deluxe	2.2.3	71cb:047f	FUN_71cb_047f			w2d_refreshAssaultTargets	531
 warlords2-deluxe	2.2.3	71cb:0694	FUN_71cb_0694				117
 warlords2-deluxe	2.2.3	71cb:0709	FUN_71cb_0709			cancel_assault_plan	128
 warlords2-deluxe	2.2.3	71cb:0789	FUN_71cb_0789			launch_rally_assault	474
@@ -10979,7 +10979,7 @@ warlords2-deluxe	2.2.4	6fc5:1fc9	FUN_6fc5_1fc9				163
 warlords2-deluxe	2.2.4	71cd:0000	FUN_71cd_0000			w2d_advanceExistingAssault	216
 warlords2-deluxe	2.2.4	71cd:00d8	FUN_71cd_00d8			quiet_assault_rally	613
 warlords2-deluxe	2.2.4	71cd:033d	FUN_71cd_033d				322
-warlords2-deluxe	2.2.4	71cd:047f	FUN_71cd_047f			assault_has_target	531
+warlords2-deluxe	2.2.4	71cd:047f	FUN_71cd_047f			w2d_refreshAssaultTargets	531
 warlords2-deluxe	2.2.4	71cd:0694	FUN_71cd_0694				117
 warlords2-deluxe	2.2.4	71cd:0709	FUN_71cd_0709			cancel_assault_plan	128
 warlords2-deluxe	2.2.4	71cd:0789	FUN_71cd_0789			launch_rally_assault	474
@@ -13461,7 +13461,7 @@ warlords2-deluxe	2.2.4-fast-pc	6fc5:1fc9	FUN_6fc5_1fc9				163
 warlords2-deluxe	2.2.4-fast-pc	71cd:0000	FUN_71cd_0000			w2d_advanceExistingAssault	216
 warlords2-deluxe	2.2.4-fast-pc	71cd:00d8	FUN_71cd_00d8			quiet_assault_rally	613
 warlords2-deluxe	2.2.4-fast-pc	71cd:033d	FUN_71cd_033d				322
-warlords2-deluxe	2.2.4-fast-pc	71cd:047f	FUN_71cd_047f			assault_has_target	531
+warlords2-deluxe	2.2.4-fast-pc	71cd:047f	FUN_71cd_047f			w2d_refreshAssaultTargets	531
 warlords2-deluxe	2.2.4-fast-pc	71cd:0694	FUN_71cd_0694				117
 warlords2-deluxe	2.2.4-fast-pc	71cd:0709	FUN_71cd_0709			cancel_assault_plan	128
 warlords2-deluxe	2.2.4-fast-pc	71cd:0789	FUN_71cd_0789			launch_rally_assault	474
@@ -15910,7 +15910,7 @@ warlords2-deluxe	2.2.5-demo	6faf:1fc9	FUN_6faf_1fc9				163
 warlords2-deluxe	2.2.5-demo	71b7:0000	FUN_71b7_0000			w2d_advanceExistingAssault	216
 warlords2-deluxe	2.2.5-demo	71b7:00d8	FUN_71b7_00d8			quiet_assault_rally	613
 warlords2-deluxe	2.2.5-demo	71b7:033d	FUN_71b7_033d				322
-warlords2-deluxe	2.2.5-demo	71b7:047f	FUN_71b7_047f			assault_has_target	531
+warlords2-deluxe	2.2.5-demo	71b7:047f	FUN_71b7_047f			w2d_refreshAssaultTargets	531
 warlords2-deluxe	2.2.5-demo	71b7:0694	FUN_71b7_0694				117
 warlords2-deluxe	2.2.5-demo	71b7:0709	FUN_71b7_0709			cancel_assault_plan	128
 warlords2-deluxe	2.2.5-demo	71b7:0789	FUN_71b7_0789			launch_rally_assault	474
@@ -18339,7 +18339,7 @@ warlords2-deluxe	2.2.6	6fee:1fc9	FUN_6fee_1fc9				163
 warlords2-deluxe	2.2.6	71f6:0000	FUN_71f6_0000			w2d_advanceExistingAssault	216
 warlords2-deluxe	2.2.6	71f6:00d8	FUN_71f6_00d8			quiet_assault_rally	613
 warlords2-deluxe	2.2.6	71f6:033d	FUN_71f6_033d				322
-warlords2-deluxe	2.2.6	71f6:047f	FUN_71f6_047f			assault_has_target	531
+warlords2-deluxe	2.2.6	71f6:047f	FUN_71f6_047f			w2d_refreshAssaultTargets	531
 warlords2-deluxe	2.2.6	71f6:0694	FUN_71f6_0694				117
 warlords2-deluxe	2.2.6	71f6:0709	FUN_71f6_0709			cancel_assault_plan	128
 warlords2-deluxe	2.2.6	71f6:0789	FUN_71f6_0789			launch_rally_assault	474

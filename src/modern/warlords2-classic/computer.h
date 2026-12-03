@@ -50,6 +50,7 @@ void w2c_collectComputerHeroes(W2cTurn *turn, W2cAIHeroes *heroes);
 void w2c_prepareComputerHeroes(W2cTurn *turn);
 void w2c_runComputerRuinGoals(W2cTurn *turn, const W2cAIHeroes *heroes);
 void w2c_scoutWithArmy(W2cTurn *turn, int index);
+void w2c_scoutFromCity(W2cTurn *turn, int index, int city);
 void w2c_resumeComputerScouts(W2cTurn *turn);
 void w2c_markFlyingCities(W2cTurn *turn);
 void w2c_checkCitySeen(W2cTurn *turn, int city);

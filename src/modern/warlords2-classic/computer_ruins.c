@@ -524,7 +524,7 @@ int w2c_findScoutAssault(W2cTurn *turn, int index, W2cPoint nearby)
     return w2c_estimateComputerCityAttack(turn, city) >= threshold ? city : -1;
 }
 
-static void send_ruin_scout(W2cTurn *turn, int index)
+static void send_ruin_scout(W2cTurn *turn, int index, int city)
 {
     W2cArmyWorld *world = turn->world;
     W2cSelectedArmy *army = &world->armies[index];
@@ -566,7 +566,16 @@ static void send_ruin_scout(W2cTurn *turn, int index)
 frontier_move:
     selection->leader = army;
     int rejected = 1;
-    if (frontier || (turn->unit_traits[6 * army->type] && find_hidden_city(turn, army->position, &destination))) {
+    int found = frontier || (turn->unit_traits[6 * army->type] && find_hidden_city(turn, army->position, &destination));
+    if (!found && city >= 0) {
+        int8_t reservations[100] = {0};
+        int target = w2c_unreservedNeutral(turn, city, reservations);
+        if (target != 255) {
+            destination = selection->movement->search->cities[target].position;
+            found = 1;
+        }
+    }
+    if (found) {
         army->flags |= 0x200;
         rejected = w2c_marchComputerStack(turn, destination, 0) == 1;
     }
@@ -581,7 +590,7 @@ finish_order:
         army->destination.x = army->destination.y = -1;
 }
 
-void w2c_scoutWithArmy(W2cTurn *turn, int index)
+void w2c_scoutFromCity(W2cTurn *turn, int index, int city)
 {
     W2cSelectedArmy *army = &turn->world->armies[index];
     W2cSelection *selection = turn->world->selection;
@@ -594,11 +603,16 @@ void w2c_scoutWithArmy(W2cTurn *turn, int index)
     int attempts = army->movement_points / 5 + 2;
     while (attempts-- > 0) {
         W2cPoint previous = army->position;
-        send_ruin_scout(turn, index);
+        send_ruin_scout(turn, index, city);
         if (turn->computer->encounter_result || army->movement_points < 4 || !(army->flags & 0x20) ||
             (army->position.x == previous.x && army->position.y == previous.y))
             break;
     }
+}
+
+void w2c_scoutWithArmy(W2cTurn *turn, int index)
+{
+    w2c_scoutFromCity(turn, index, -1);
 }
 
 void w2c_followRuinAllies(W2cTurn *turn, W2cPoint position)

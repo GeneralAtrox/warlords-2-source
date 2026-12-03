@@ -1,0 +1,111 @@
+"""Compare consecutive turns in a shipped Classic scenario with one human side."""
+
+import argparse
+import ctypes as ct
+import hashlib
+import struct
+from pathlib import Path
+
+from unicorn import UC_HOOK_CODE
+from unicorn.x86_const import UC_X86_REG_CS, UC_X86_REG_IP
+
+from assault_plan_dos import AssaultPlanDOS
+from compare_dos import VERSIONS
+from computer_dos import Player, equal
+from new_world_dos import check
+from production_dos import army_bytes
+
+
+class CampaignDOS(AssaultPlanDOS):
+    def before_order(self, d, lib, r, s, w, rng):
+        super().before_order(d, lib, r, s, w, rng, expected_cards=None)
+
+    def compare_campaign(self, _dos, lib, r, startup, world, rng):
+        combat = self.open_planner(lib, r, rng)
+        # The comparison keeps the original file-backed army table resident.
+        for index, name in enumerate(("armiesLock", "armiesUnlock")):
+            self.alias(name, "armyPrice", index)
+            self.load(name)
+            pc = self.location(name)
+            self.cpu.mem_write(pc, b"\xcb")
+            self.cpu.ctl_remove_cache(pc, pc + 1)
+        self.omit("selectGroup", len(self.edges_from("selectGroup")) - 1)
+        if self.version == "1.11":
+            self.load("refreshHero", 0x9F2)
+        reached = []
+        def on_computer(cpu, *_):
+            side = self.word(self.side)
+            cpu.mem_write(self.locked_ai, struct.pack("<HH", side * ct.sizeof(Player), self.AI_SEG))
+            reached.append(side)
+
+        entry = self.location("computerTurn")
+        self.cpu.hook_add(UC_HOOK_CODE, on_computer, begin=entry, end=entry)
+        expected_sides = [i for i in r.turn.order if i and r.turn.active[i]]
+        assert r.rules.current_side == 0 and expected_sides
+        for _ in range(self.rounds):
+            identity = self.version, self.scenario, r.turn.round
+            reached.clear()
+            try:
+                self.run("endTurn", instruction_limit=1500000000)
+            except Exception:
+                cs = self.cpu.reg_read(UC_X86_REG_CS) + 0x1000
+                ip = self.cpu.reg_read(UC_X86_REG_IP)
+                print(identity, f"{cs:04x}:{ip:04x}", reached, flush=True)
+                raise
+            lib.w2c_endTurn(ct.byref(r.turn))
+            assert not self.ai.encounter, (identity, self.ai.attacker, self.ai.target.x, self.ai.target.y)
+            assert reached == expected_sides and r.rules.current_side == self.word(self.side) == 0
+            for city in range(r.n):
+                row = 0x157d + 65*city
+                r.source[row+20] = startup.defence[city]
+                r.source[row+21] = r.cities[city].owner
+                r.source[row+47] = world.region[city]
+                for j, field in enumerate(("units", "time", "strength", "movement", "cost")):
+                    r.source[row+22+4*j:row+26+4*j] = bytes(getattr(r.queues[city], field))
+            try:
+                r.check(identity)
+            except AssertionError:
+                pool = self.pool_seg*16 + self.pool_off
+                differences = []
+                for i, army in enumerate(r.armies[:r.world.army_count]):
+                    native = army_bytes(army)
+                    original = self.cpu.mem_read(pool + 22*i, 22)
+                    if native != original:
+                        differences.append((i, native.hex(), original.hex()))
+                if differences:
+                    print("Army differences", differences[:12], flush=True)
+                raise
+            for value, address, label in (
+                (self.ai.player, self.AI_SEG*16, "computer records"),
+                (rng, self.rng_state, "random state"),
+                (combat.losses, self.map_data + 0x1163, "casualties"),
+                (r.relations, self.map_data + 0x153B, "diplomacy"),
+                (r.turn.score, self.map_data + 0x10E3, "political scores"),
+                (world.viewport, self.map_data + 0x17D, "viewport"),
+                (r.overlay, self.visible, "visibility"),
+            ):
+                equal(identity, label, value, self.cpu.mem_read(address, ct.sizeof(value)))
+            assert r.turn.round == self.word(self.map_data + 0x135) == identity[2] + 1
+            print(*identity, reached, "matched", flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("library", "research", "install"):
+        parser.add_argument(name, type=Path)
+    parser.add_argument("--edition", choices=VERSIONS, action="append")
+    parser.add_argument("--scenario", default="SORCERY")
+    parser.add_argument("--rounds", type=int, default=2)
+    args = parser.parse_args()
+    if not __debug__:
+        raise SystemExit("Run without -O to enable comparisons")
+    lib = ct.CDLL(str(args.library.resolve()))
+    types = (args.install / "TERRAIN0/ARMYTYPE.DAT").read_bytes()
+    for edition in args.edition or VERSIONS:
+        directory, digest = VERSIONS[edition]
+        binary = (args.research / "references/local-builds" / directory / "WARLORD2.EXE").read_bytes()
+        assert hashlib.sha256(binary).hexdigest() == digest
+        d = CampaignDOS(binary, edition, args.research / "decompilation" / ("classic-" + edition), args.install)
+        d.seed, d.scenario, d.rounds = 23, args.scenario, args.rounds
+        scenario = args.install / args.scenario / (args.scenario + ".SCN")
+        check(d, lib, scenario, types, d.seed, 2, d.before_order, d.compare_campaign)

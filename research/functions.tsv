@@ -811,17 +811,17 @@ warlords2-classic	1.02	563e:1864	auto_str_is_being_razed			w2c_assaultConquest	3
 warlords2-classic	1.02	563e:199c	auto_str_is_being_sacked			w2c_assaultConquest	142
 warlords2-classic	1.02	563e:1a2a	auto_str_is_being_pillaged			w2c_assaultConquest	130
 warlords2-classic	1.02	57ea:0000	ai_phase_neutral			w2c_dispatchNeutralExpeditions	181
-warlords2-classic	1.02	57ea:00b5	ai_neutral_targets				321
+warlords2-classic	1.02	57ea:00b5	ai_neutral_targets			w2c_dispatchNeutralExpeditions	321
 warlords2-classic	1.02	57ea:01f6	ai_neutral_neighbours			w2c_neutralNeighbours	265
 warlords2-classic	1.02	57ea:02ff	FUN_57ea_02ff			w2c_reviewHiddenProduction	171
-warlords2-classic	1.02	57ea:03aa	FUN_57ea_03aa			w2c_musterForPassiveNeutral	797
+warlords2-classic	1.02	57ea:03aa	FUN_57ea_03aa			muster_neutral_expeditions	797
 warlords2-classic	1.02	57ea:06c7	FUN_57ea_06c7			w2c_sendToPassiveNeutral	622
 warlords2-classic	1.02	57ea:0935	FUN_57ea_0935			w2c_unreservedNeutral	76
 warlords2-classic	1.02	57ea:0981	FUN_57ea_0981				189
 warlords2-classic	1.02	57ea:0a3e	FUN_57ea_0a3e			w2c_nearestArmyDistance	219
-warlords2-classic	1.02	57ea:0b19	FUN_57ea_0b19				818
-warlords2-classic	1.02	57ea:0e4b	FUN_57ea_0e4b			w2c_followRuinAllies	251
-warlords2-classic	1.02	57ea:0f46	FUN_57ea_0f46				354
+warlords2-classic	1.02	57ea:0b19	FUN_57ea_0b19			muster_neutral_expeditions	818
+warlords2-classic	1.02	57ea:0e4b	FUN_57ea_0e4b			w2c_scoutFromCity	251
+warlords2-classic	1.02	57ea:0f46	FUN_57ea_0f46			send_ruin_scout	354
 warlords2-classic	1.02	57ea:10a8	FUN_57ea_10a8			w2c_findScoutAssault	579
 warlords2-classic	1.02	57ea:12eb	FUN_57ea_12eb				662
 warlords2-classic	1.02	57ea:1581	FUN_57ea_1581				205
@@ -2406,17 +2406,17 @@ warlords2-classic	1.02a	55fe:1864	FUN_55fe_1864			w2c_assaultConquest	312
 warlords2-classic	1.02a	55fe:199c	FUN_55fe_199c			w2c_assaultConquest	142
 warlords2-classic	1.02a	55fe:1a2a	FUN_55fe_1a2a			w2c_assaultConquest	130
 warlords2-classic	1.02a	57aa:0000	ai_phase_neutral	ai_phase_neutral	upstream label	w2c_dispatchNeutralExpeditions	181
-warlords2-classic	1.02a	57aa:00b5	FUN_57aa_00b5				321
+warlords2-classic	1.02a	57aa:00b5	FUN_57aa_00b5			w2c_dispatchNeutralExpeditions	321
 warlords2-classic	1.02a	57aa:01f6	FUN_57aa_01f6			w2c_neutralNeighbours	265
 warlords2-classic	1.02a	57aa:02ff	FUN_57aa_02ff			w2c_reviewHiddenProduction	171
-warlords2-classic	1.02a	57aa:03aa	FUN_57aa_03aa			w2c_musterForPassiveNeutral	797
+warlords2-classic	1.02a	57aa:03aa	FUN_57aa_03aa			muster_neutral_expeditions	797
 warlords2-classic	1.02a	57aa:06c7	FUN_57aa_06c7			w2c_sendToPassiveNeutral	622
 warlords2-classic	1.02a	57aa:0935	FUN_57aa_0935			w2c_unreservedNeutral	76
 warlords2-classic	1.02a	57aa:0981	FUN_57aa_0981				189
 warlords2-classic	1.02a	57aa:0a3e	FUN_57aa_0a3e			w2c_nearestArmyDistance	219
-warlords2-classic	1.02a	57aa:0b19	FUN_57aa_0b19				818
-warlords2-classic	1.02a	57aa:0e4b	FUN_57aa_0e4b			w2c_followRuinAllies	251
-warlords2-classic	1.02a	57aa:0f46	FUN_57aa_0f46				354
+warlords2-classic	1.02a	57aa:0b19	FUN_57aa_0b19			muster_neutral_expeditions	818
+warlords2-classic	1.02a	57aa:0e4b	FUN_57aa_0e4b			w2c_scoutFromCity	251
+warlords2-classic	1.02a	57aa:0f46	FUN_57aa_0f46			send_ruin_scout	354
 warlords2-classic	1.02a	57aa:10a8	FUN_57aa_10a8			w2c_findScoutAssault	579
 warlords2-classic	1.02a	57aa:12eb	FUN_57aa_12eb				662
 warlords2-classic	1.02a	57aa:1581	FUN_57aa_1581				205
@@ -4030,17 +4030,17 @@ warlords2-classic	1.11	57cb:1884	FUN_57cb_1884			w2c_assaultConquest	358
 warlords2-classic	1.11	57cb:19ea	FUN_57cb_19ea			w2c_assaultConquest	267
 warlords2-classic	1.11	57cb:1af5	FUN_57cb_1af5			w2c_assaultConquest	255
 warlords2-classic	1.11	598c:0000	ai_phase_neutral	ai_phase_neutral	upstream label	w2c_dispatchNeutralExpeditions	181
-warlords2-classic	1.11	598c:00b5	FUN_598c_00b5				321
+warlords2-classic	1.11	598c:00b5	FUN_598c_00b5			w2c_dispatchNeutralExpeditions	321
 warlords2-classic	1.11	598c:01f6	FUN_598c_01f6			w2c_neutralNeighbours	265
 warlords2-classic	1.11	598c:02ff	FUN_598c_02ff			w2c_reviewHiddenProduction	171
-warlords2-classic	1.11	598c:03aa	FUN_598c_03aa			w2c_musterForPassiveNeutral	799
+warlords2-classic	1.11	598c:03aa	FUN_598c_03aa			muster_neutral_expeditions	799
 warlords2-classic	1.11	598c:06c9	FUN_598c_06c9			w2c_sendToPassiveNeutral	622
 warlords2-classic	1.11	598c:0937	FUN_598c_0937			w2c_unreservedNeutral	76
 warlords2-classic	1.11	598c:0983	FUN_598c_0983				189
 warlords2-classic	1.11	598c:0a40	FUN_598c_0a40			w2c_nearestArmyDistance	219
-warlords2-classic	1.11	598c:0b1b	FUN_598c_0b1b				820
-warlords2-classic	1.11	598c:0e4f	FUN_598c_0e4f			w2c_followRuinAllies	251
-warlords2-classic	1.11	598c:0f4a	FUN_598c_0f4a				354
+warlords2-classic	1.11	598c:0b1b	FUN_598c_0b1b			muster_neutral_expeditions	820
+warlords2-classic	1.11	598c:0e4f	FUN_598c_0e4f			w2c_scoutFromCity	251
+warlords2-classic	1.11	598c:0f4a	FUN_598c_0f4a			send_ruin_scout	354
 warlords2-classic	1.11	598c:10ac	FUN_598c_10ac			w2c_findScoutAssault	579
 warlords2-classic	1.11	598c:12ef	FUN_598c_12ef				662
 warlords2-classic	1.11	598c:1585	FUN_598c_1585				205

@@ -20,11 +20,16 @@ from search_dos import City
 from turn_dos import Service
 
 
+class HeroBattleRecords(ct.Structure):
+    _fields_ = [("name", (ct.c_char * 20) * 40), ("active", WORD * 40),
+                ("advancement", ct.c_uint8 * 40), ("history", (ct.c_uint8 * 43) * 8)]
+
+
 class Combat(ct.Structure):
     _fields_ = [("cities", ct.POINTER(City)), ("limit", WORD), ("alternate", WORD), ("cost", WORD),
                 ("losses", WORD * 320), ("count", ct.c_uint), ("army", WORD), ("city", WORD),
                 ("won", WORD), ("attacker_losses", WORD), ("defender_losses", WORD), ("contact", Point),
-                ("capture_pending", WORD), ("allow_raze", WORD)]
+                ("capture_pending", WORD), ("allow_raze", WORD), ("heroes", ct.POINTER(HeroBattleRecords))]
 
 
 class Fighter(ct.Structure):
@@ -176,6 +181,9 @@ class CombatDOS(ComputerDOS):
         self.cpu.mem_write(self.locked_ai - 4, struct.pack("<HH", 0, self.GRAPH))
         self.reply = lambda job: 1 if job in (2, 5) else 0xffffffff if job == 8 else 0
         combat = Combat()
+        heroes = HeroBattleRecords()
+        lib.w2c_readHeroBattleRecords(ct.byref(heroes), bytes(r.source))
+        combat.heroes = ct.pointer(heroes)
         combat.cities, combat.limit, combat.alternate = r.cities, r.word(0x112), r.word(0x126)
         combat.allow_raze = self.version != "1.11" or r.word(0x114)
         combat.losses[:] = struct.unpack_from("<320h", r.source, 0x1163)

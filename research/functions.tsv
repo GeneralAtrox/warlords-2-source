@@ -318,7 +318,7 @@ warlords2-classic	1.02	1a8b:0b4d	FUN_1a8b_0b4d			w2c_lordsCurmv0	77
 warlords2-classic	1.02	1a8b:0b9a	FUN_1a8b_0b9a				181
 warlords2-classic	1.02	1a8b:0c4f	move_stack_step			w2c_moveStack	203
 warlords2-classic	1.02	1a8b:0d1a	sea_change_spend_moves			w2c_spendSeaChangeMoves	91
-warlords2-classic	1.02	1b62:0005	army_add_strength	army_add_strength	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		31
+warlords2-classic	1.02	1b62:0005	army_add_strength	army_add_strength	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_addArmyStrength	31
 warlords2-classic	1.02	1b62:0024	FUN_1b62_0024				32
 warlords2-classic	1.02	1b62:0044	FUN_1b62_0044				57
 warlords2-classic	1.02	1b62:007d	armies_at_tile			w2c_armiesAtTile	298
@@ -1024,7 +1024,7 @@ warlords2-classic	1.02	67cc:0a6b	after_battle			w2c_applyBattleOutcome	1644
 warlords2-classic	1.02	67cc:10d7	FUN_67cc_10d7			w2c_repositionCapitol	371
 warlords2-classic	1.02	67cc:124a	auto_ui_being_attacked			w2c_fightNeutralCity	1129
 warlords2-classic	1.02	67cc:16b3	FUN_67cc_16b3				26
-warlords2-classic	1.02	67cc:16cd	hero_drop_items				361
+warlords2-classic	1.02	67cc:16cd	hero_drop_items			w2c_dropDeadHeroItems	361
 warlords2-classic	1.02	67cc:1836	FUN_67cc_1836				523
 warlords2-classic	1.02	67cc:1a41	FUN_67cc_1a41				190
 warlords2-classic	1.02	67cc:1aff	FUN_67cc_1aff			w2c_recordBattleLosses	1050
@@ -1097,7 +1097,7 @@ warlords2-classic	1.02	6d51:1161	FUN_6d51_1161				59
 warlords2-classic	1.02	6d51:119c	FUN_6d51_119c				59
 warlords2-classic	1.02	6d51:11d7	FUN_6d51_11d7				78
 warlords2-classic	1.02	6d51:1225	FUN_6d51_1225				31
-warlords2-classic	1.02	6d51:1244	FUN_6d51_1244				235
+warlords2-classic	1.02	6d51:1244	FUN_6d51_1244			w2c_recordHeroDeath	235
 warlords2-classic	1.02	6d51:132f	FUN_6d51_132f				487
 warlords2-classic	1.02	6d51:1516	auto_ui_history_events				398
 warlords2-classic	1.02	6d51:16ba	FUN_6d51_16ba				544
@@ -1196,7 +1196,7 @@ warlords2-classic	1.02	7563:0000	hero_offer_check				508
 warlords2-classic	1.02	7563:01fc	hero_brings_allies				261
 warlords2-classic	1.02	7563:0301	FUN_7563_0301				26
 warlords2-classic	1.02	7563:031b	hero_recruit				470
-warlords2-classic	1.02	7563:04f1	hero_add_experience	hero_add_experience	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		136
+warlords2-classic	1.02	7563:04f1	hero_add_experience	hero_add_experience	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_addHeroExperience	136
 warlords2-classic	1.02	7563:0579	hero_check_promotions				249
 warlords2-classic	1.02	7563:0672	hero_promote				597
 warlords2-classic	1.02	7563:08c7	FUN_7563_08c7			w2c_pickUpHeroItem	124
@@ -1910,7 +1910,7 @@ warlords2-classic	1.02a	1a96:0b59	FUN_1a96_0b59			w2c_lordsCurmv0	77
 warlords2-classic	1.02a	1a96:0ba6	FUN_1a96_0ba6				181
 warlords2-classic	1.02a	1a96:0c5b	FUN_1a96_0c5b			w2c_moveStack	203
 warlords2-classic	1.02a	1a96:0d26	FUN_1a96_0d26			w2c_spendSeaChangeMoves	91
-warlords2-classic	1.02a	1b6e:0001	army_add_strength	army_add_strength	upstream label		31
+warlords2-classic	1.02a	1b6e:0001	army_add_strength	army_add_strength	upstream label	w2c_addArmyStrength	31
 warlords2-classic	1.02a	1b6e:0020	FUN_1b6e_0020				32
 warlords2-classic	1.02a	1b6e:0040	FUN_1b6e_0040				57
 warlords2-classic	1.02a	1b6e:0079	FUN_1b6e_0079			w2c_armiesAtTile	298
@@ -2623,7 +2623,7 @@ warlords2-classic	1.02a	678f:0a6b	FUN_678f_0a6b			w2c_applyBattleOutcome	1644
 warlords2-classic	1.02a	678f:10d7	FUN_678f_10d7			w2c_repositionCapitol	371
 warlords2-classic	1.02a	678f:124a	FUN_678f_124a			w2c_fightNeutralCity	1129
 warlords2-classic	1.02a	678f:16b3	FUN_678f_16b3				26
-warlords2-classic	1.02a	678f:16cd	FUN_678f_16cd				361
+warlords2-classic	1.02a	678f:16cd	FUN_678f_16cd			w2c_dropDeadHeroItems	361
 warlords2-classic	1.02a	678f:1836	FUN_678f_1836				523
 warlords2-classic	1.02a	678f:1a41	FUN_678f_1a41				190
 warlords2-classic	1.02a	678f:1aff	FUN_678f_1aff			w2c_recordBattleLosses	1050
@@ -2697,7 +2697,7 @@ warlords2-classic	1.02a	6d1c:1161	FUN_6d1c_1161				59
 warlords2-classic	1.02a	6d1c:119c	FUN_6d1c_119c				59
 warlords2-classic	1.02a	6d1c:11d7	FUN_6d1c_11d7				78
 warlords2-classic	1.02a	6d1c:1225	FUN_6d1c_1225				31
-warlords2-classic	1.02a	6d1c:1244	FUN_6d1c_1244				235
+warlords2-classic	1.02a	6d1c:1244	FUN_6d1c_1244			w2c_recordHeroDeath	235
 warlords2-classic	1.02a	6d1c:132f	FUN_6d1c_132f				487
 warlords2-classic	1.02a	6d1c:1516	FUN_6d1c_1516				398
 warlords2-classic	1.02a	6d1c:16ba	FUN_6d1c_16ba				544
@@ -2793,7 +2793,7 @@ warlords2-classic	1.02a	7539:0000	FUN_7539_0000				508
 warlords2-classic	1.02a	7539:01fc	FUN_7539_01fc				261
 warlords2-classic	1.02a	7539:0301	FUN_7539_0301				26
 warlords2-classic	1.02a	7539:031b	FUN_7539_031b				470
-warlords2-classic	1.02a	7539:04f1	hero_add_experience	hero_add_experience	upstream label		136
+warlords2-classic	1.02a	7539:04f1	hero_add_experience	hero_add_experience	upstream label	w2c_addHeroExperience	136
 warlords2-classic	1.02a	7539:0579	hero_check_promotions	hero_check_promotions	upstream label		249
 warlords2-classic	1.02a	7539:0672	FUN_7539_0672				597
 warlords2-classic	1.02a	7539:08c7	FUN_7539_08c7			w2c_pickUpHeroItem	124
@@ -3521,7 +3521,7 @@ warlords2-classic	1.11	1b54:0d85	FUN_1b54_0d85			w2c_lordsCurmv0	77
 warlords2-classic	1.11	1b54:0dd2	FUN_1b54_0dd2				181
 warlords2-classic	1.11	1b54:0e87	FUN_1b54_0e87			w2c_moveStack	203
 warlords2-classic	1.11	1b54:0f52	FUN_1b54_0f52			w2c_spendSeaChangeMoves	91
-warlords2-classic	1.11	1c4e:000d	army_add_strength	army_add_strength	upstream label		31
+warlords2-classic	1.11	1c4e:000d	army_add_strength	army_add_strength	upstream label	w2c_addArmyStrength	31
 warlords2-classic	1.11	1c4e:002c	FUN_1c4e_002c				32
 warlords2-classic	1.11	1c4e:004c	FUN_1c4e_004c				57
 warlords2-classic	1.11	1c4e:0085	FUN_1c4e_0085			w2c_armiesAtTile	298
@@ -4251,7 +4251,7 @@ warlords2-classic	1.11	6a39:11e1	FUN_6a39_11e1				194
 warlords2-classic	1.11	6a39:12a3	FUN_6a39_12a3				4
 warlords2-classic	1.11	6a39:12a7	FUN_6a39_12a7			w2c_fightNeutralCity	1127
 warlords2-classic	1.11	6a39:170e	FUN_6a39_170e				26
-warlords2-classic	1.11	6a39:1728	FUN_6a39_1728				361
+warlords2-classic	1.11	6a39:1728	FUN_6a39_1728			w2c_dropDeadHeroItems	361
 warlords2-classic	1.11	6a39:1891	FUN_6a39_1891				523
 warlords2-classic	1.11	6a39:1a9c	FUN_6a39_1a9c				190
 warlords2-classic	1.11	6a39:1b5a	FUN_6a39_1b5a			w2c_recordBattleLosses	1050
@@ -4328,7 +4328,7 @@ warlords2-classic	1.11	6fd7:1179	FUN_6fd7_1179				59
 warlords2-classic	1.11	6fd7:11b4	FUN_6fd7_11b4				59
 warlords2-classic	1.11	6fd7:11ef	FUN_6fd7_11ef				78
 warlords2-classic	1.11	6fd7:123d	FUN_6fd7_123d				31
-warlords2-classic	1.11	6fd7:125c	FUN_6fd7_125c				250
+warlords2-classic	1.11	6fd7:125c	FUN_6fd7_125c			w2c_recordHeroDeath	250
 warlords2-classic	1.11	6fd7:1356	FUN_6fd7_1356				181
 warlords2-classic	1.11	6fd7:140b	FUN_6fd7_140b				305
 warlords2-classic	1.11	6fd7:153d	FUN_6fd7_153d				398
@@ -4425,7 +4425,7 @@ warlords2-classic	1.11	7803:0000	FUN_7803_0000				508
 warlords2-classic	1.11	7803:01fc	FUN_7803_01fc				261
 warlords2-classic	1.11	7803:0301	FUN_7803_0301				26
 warlords2-classic	1.11	7803:031b	FUN_7803_031b				491
-warlords2-classic	1.11	7803:0506	hero_add_experience	hero_add_experience	upstream label		136
+warlords2-classic	1.11	7803:0506	hero_add_experience	hero_add_experience	upstream label	w2c_addHeroExperience	136
 warlords2-classic	1.11	7803:058e	FUN_7803_058e				249
 warlords2-classic	1.11	7803:0687	FUN_7803_0687				597
 warlords2-classic	1.11	7803:08dc	FUN_7803_08dc			w2c_pickUpHeroItem	124

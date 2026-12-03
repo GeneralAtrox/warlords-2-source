@@ -410,3 +410,18 @@ python src/modern/warlords2-classic/tests/hero_inventory_dos.py `
   build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
   $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV"
 ```
+
+## The hero's battle south of Garmisch-P
+
+In the WC97 save, end three turns to reach side 2, then enter `step 5 S`. The hero and seven companions attack seven side-4 units at (91,87). Seed 42 costs the party one unit. Seed 4 costs four units and awards army 26 a medal. Both victories give the surviving hero one experience point. [Battle and aftermath](combat.c) · [Original replay](tests/hero_combat_dos.py)
+
+The same square can be attacked with the hero alone by entering `move 5 91 87`. With seed 1 the equipped hero defeats all seven defenders. Drop items 2, 4, 6, 8, 18 and 19 at Garmisch-P before giving that same order, and the hero falls after defeating two. With seed 2, a fully equipped hero falls after defeating four. The death clears the hero's active slot, puts all nine possessions on the battle square, updates hero and standard loss counters for both sides, and records the hero's name in the side's two-event history. [Command sessions](tests/scenario_start.py)
+
+The comparison runs these five orders against each of the three original executables. At the resolver entry it checks the army index, type, order and final strength of every fighter. After each battle and again at the next human turn it checks the army pool, character experience and active flags, item records, losses, side history, map, economy, opponents and random state. The DOS presentation calls for the medal dialog are skipped while the original medal chance, recipient roll, rank and strength changes run. This part covers an attacking hero on visible, unfortified land. Defending heroes, hero sieges and the mountain escort order still require separate comparisons. The Warlords III source uses related terms for group item powers and medals. [Classic function evidence](name-map.tsv) · [Warlords III combat](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/Fight.cpp#L942)
+
+```powershell
+$research = "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
+python src/modern/warlords2-classic/tests/hero_combat_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV"
+```

@@ -66,6 +66,8 @@ static int field_formation(void)
     static W2cSelection selection;
     static W2cArmyWorld world;
     static W2cSelectedArmy units[4];
+    static W2cHeroBattleRecords heroes;
+    static W2cItem items[22];
     static int8_t grades[9 * W2C_UNIT_TYPES];
     static uint8_t classes[256], records[W2C_UNIT_TYPES * W2C_TYPE_BYTES];
     uint16_t tiles[] = {0x1200, 0x1400, 0x1400};
@@ -107,7 +109,27 @@ static int field_formation(void)
     if (!w2c_prepareLandBattle(&turn, &battle, -1) || battle.defenders[0].strength != 5)
         return 0;
     units[1].type = 28;
-    return !w2c_prepareLandBattle(&turn, &battle, -1);
+    if (w2c_prepareLandBattle(&turn, &battle, -1))
+        return 0;
+    units[1].type = 1;
+    units[0].type = 28;
+    records[28 * W2C_TYPE_BYTES] = 28;
+    combat.heroes = &heroes;
+    turn.economy.items = items;
+    items[2].location = items[8].location = items[18].location = 3;
+    items[2].power = 8;
+    items[8].power = 2;
+    items[8].amount = 3;
+    items[18].power = 1;
+    items[18].amount = 2;
+    if (!w2c_prepareLandBattle(&turn, &battle, -1) || battle.attackers[0].strength != 13)
+        return 0;
+    records[W2C_TYPE_BYTES + 52] = 2;
+    if (!w2c_prepareLandBattle(&turn, &battle, -1) || battle.attackers[0].strength != 7)
+        return 0;
+    heroes.advancement[0] = (59u << 2) | 1u;
+    w2c_addHeroExperience(&heroes, &units[0], 2);
+    return heroes.advancement[0] == ((60u << 2) | 1u);
 }
 
 int main(void)

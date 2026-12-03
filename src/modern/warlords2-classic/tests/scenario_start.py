@@ -93,6 +93,16 @@ def run(native, dos, dosbox, install, save=None):
                 sessions.append(("ROUND.SAV", save, ["--resume", "--seed", "42"], hero_turn + orders,
                                  [f"Army 5 now at 88,81 with {points} movement points (result 0).",
                                   "Round 21, side 4, gold"]))
+            for grouped, seed, drop, lost, killed in ((True,42,False,1,7),(True,4,False,4,7),
+                                                      (False,1,False,0,7),(False,2,False,1,4),
+                                                      (False,1,True,1,2)):
+                orders = [f"drop 5 {i}" for i in (2,4,6,8,18,19)] if drop else []
+                orders += ["step 5 S" if grouped else "move 5 91 87", "end"]
+                result = "won" if killed == 7 else "lost"
+                expected_battle = (f"Army 5 {result} the field battle at 91,87. "
+                                   f"Attacker losses {lost}, defender losses {killed}.")
+                sessions.append(("ROUND.SAV", save, ["--resume", "--seed", str(seed)],
+                                 hero_turn + orders, [expected_battle, "Round 21, side 4, gold"]))
         for n, (short, base, args, commands, checks) in enumerate(sessions):
             for v, version in enumerate(("1.02", "1.02a", "1.11")):
                 inp = f"I{n}{v}.TXT"

@@ -33,6 +33,7 @@ static W2cRandom random_state;
 static W2cNewWorld new_world;
 static W2cComputer computer;
 static W2cCombat combat;
+static W2cHeroBattleRecords hero_records;
 static W2cPathCache cache;
 static int16_t *weights;
 static int choice = -1, chosen_city = -1;
@@ -161,6 +162,8 @@ static void connect_combat(void)
     turn.computer = &computer;
     computer.combat = &combat;
     combat.cities = cities;
+    w2c_readHeroBattleRecords(&hero_records, scenario);
+    combat.heroes = &hero_records;
     combat.strength_bonus_limit = word(scenario + 0x112);
     combat.alternate_dice = word(scenario + 0x126);
     combat.allow_raze = rules.edition != W2C_CLASSIC_111 || word(scenario + 0x114);

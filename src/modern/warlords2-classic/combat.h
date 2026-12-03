@@ -24,7 +24,19 @@ typedef struct W2cCombat {
     int16_t last_army, last_city, attacker_won, attacker_losses, defender_losses;
     W2cPoint contact;
     int16_t capture_pending, allow_raze;
+    /* The save stores 40 named hero slots, separately from the mobile army pool. */
+    struct W2cHeroBattleRecords *heroes;
 } W2cCombat;
+
+typedef struct W2cHeroBattleRecords {
+    char name[40][20];
+    int16_t active[40];
+    uint8_t advancement[40], history[8][43];
+} W2cHeroBattleRecords;
+
+void w2c_readHeroBattleRecords(W2cHeroBattleRecords *heroes, const uint8_t scenario[12001]);
+void w2c_addHeroExperience(W2cHeroBattleRecords *heroes, const W2cSelectedArmy *army, int16_t points);
+void w2c_addArmyStrength(W2cSelectedArmy *army, int8_t amount);
 
 int w2c_combatTerrainClass(const W2cMovement *movement, W2cPoint tile);
 int w2c_prepareLandBattle(W2cTurn *turn, W2cBattle *battle, int city);

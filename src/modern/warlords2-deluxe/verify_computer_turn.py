@@ -5,7 +5,7 @@ import struct
 from unicorn import UC_HOOK_CODE
 from unicorn.x86_const import UC_X86_REG_AX
 from verify_assaults import far, CityRecord
-from verify_originals import END
+from verify_originals import END, STACK
 from verify_player import entry
 from verify_production import SavedSession
 
@@ -28,6 +28,24 @@ def computer_opening(o):
     # Toolbar, progress dialog and event polling are external presentation services.
     for delta in (0x17,0x24,0x169,0x17d,0x185,0x1b8,0x1c0):
         d.patch_call('computerStart',delta,lambda *_:None)
+    def connect_receivers(*_):
+        from verify_local_battle import install_local_packets
+        seg,off=d.entries['runFight']
+        d.entries['apply']=(seg,off+472)
+        d.entries['humanManager']=(seg,0)
+        d.entries['unitstage']=far(d,'humanManager',0x2e2)
+        d.entries['unitdef']=far(d,'unitstage',0x9a5-0x8d)
+        d.cpu.mem_write(STACK+0x4000,o.army_set_bytes)
+        d.cpu.mem_write(o.ds+d.word(d.location('unitdef',0x13)),struct.pack('<HH',0x4000,STACK>>4))
+        for pos in (5,0x46): d.patch_call('unitdef',pos,lambda *_:None)
+        active=d.location('xDice',-0x23)
+        assert d.cpu.mem_read(active,7)==bytes.fromhex('55 8b ec 8a 46 06 a2')
+        assert d.cpu.mem_read(o.ds+d.word(active+7),1)==bytes([1])
+        o.outgoing_reputation=d.word(o.gs+0x10e3)
+        install_local_packets(o)
+        d.cpu.ctl_flush_tb()
+    before=d.location('endTurn')
+    d.cpu.hook_add(UC_HOOK_CODE,connect_receivers,begin=before,end=before)
     progress=[]
     def allow(cpu,*_):
         progress.append(struct.unpack('<h',d.args(2))[0])
@@ -40,6 +58,9 @@ def computer_opening(o):
     def entered(*_):
         assert o.lib.w2d_endScenarioTurn(ct.byref(s))
         assert s.world.side==1 and o.player.dialog==4
+        penalties=[struct.unpack('<2h',body) for code,body in o.local_packets if code==0x1e]
+        assert len(penalties)==7 and all(side==0 and 11<=value<=20 for side,value in penalties)
+        assert d.word(o.gs+0x10e3)==s.world.penalties[0]==o.outgoing_reputation+sum(n for _,n in penalties)
         o.same()
         visited.append('computer')
     d.cpu.hook_add(UC_HOOK_CODE,entered,begin=d.location('computerMain'),end=d.location('computerMain'))
@@ -56,7 +77,7 @@ def computer_opening(o):
     d.cpu.hook_add(UC_HOOK_CODE,reached,begin=at,end=at)
     d.cpu.ctl_flush_tb()
     d.run('endTurn',instruction_limit=35000000)
-    assert visited==['computer','planner','hero','ordered','standing','cities'] and progress==[5,10,15,20,25,30,40,45,50,55]
+    assert visited==['computer','planner','hero','ordered','standing','cities','neutral_order','neutral_battle','neutral_end','production','vectors'] and progress==[5,10,15,20,25,30,40,45,50,55,60,65,70,75,80,85,90,100]
     count_cities(o)
 
 

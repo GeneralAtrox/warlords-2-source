@@ -326,7 +326,7 @@ void w2d_recordBattleCasualties(uint8_t *game, const W2DArmy *army_base,
 
 static int16_t resolve_battle(W2DArmyOrders *orders, int16_t result, W2DBattle *battle,
                            W2DFieldRoster *r, W2DAssaultState *s, uint8_t *game_state,
-                           W2DComputerPlan *plans, W2DPoint target, int check_only)
+                           W2DComputerPlan *plans, W2DPoint target, int check_only, int computer_order)
 {
     W2DArmyMap *map = orders->map;
     if ((result != 3 && result != 5) || !map->selected || !s->cities || !s->movement_cities || !s->units ||
@@ -370,7 +370,7 @@ static int16_t resolve_battle(W2DArmyOrders *orders, int16_t result, W2DBattle *
         }
     }
     if (check_only) return 1;
-    approach_battle(orders,target,tile_class,s->camera);
+    if (!computer_order) approach_battle(orders,target,tile_class,s->camera);
     memset(map->group,0,sizeof(map->group));
     memcpy(map->group,att,(size_t)na*sizeof(*att));
     orders->group_count = (int16_t)na;
@@ -421,6 +421,12 @@ static int16_t resolve_battle(W2DArmyOrders *orders, int16_t result, W2DBattle *
     w2d_applyOrdinaryBattleResult(orders,battle,r,origin,won,note);
     if (won) {
         if (city_battle) take_city(orders,battle,r,s,(int16_t)index);
+        if (computer_order) {
+            for (int i=0; i<orders->group_count; ++i) {
+                map->group[i]->position=target;
+                map->group[i]->order.x=map->group[i]->order.y=-1;
+            }
+        }
         map->tiles[cell(target)+1] |= 0x10;
         int16_t count;
         map->selected = w2d_collectArmiesAt(orders,target.x,target.y,&count);
@@ -428,7 +434,7 @@ static int16_t resolve_battle(W2DArmyOrders *orders, int16_t result, W2DBattle *
     else if (city_battle) event(r,W2D_BATTLE_CITY_RECORD,origin,(int16_t)index,NULL);
     no_hero_medal_roll(orders,battle,s,won);
     event(r, W2D_BATTLE_AFTER_REWARDS, target, won, NULL);
-    if (won && city_battle) event(r, W2D_BATTLE_OCCUPATION_DIALOG, target, (int16_t)index, NULL);
+    if (won && city_battle && !computer_order) event(r, W2D_BATTLE_OCCUPATION_DIALOG, target, (int16_t)index, NULL);
     return won;
 }
 
@@ -436,12 +442,18 @@ int16_t w2d_resolveCityAssault(W2DArmyOrders *orders, int16_t result, W2DBattle 
                                W2DFieldRoster *roster, W2DAssaultState *state)
 {
     if (result != 5) return -1;
-    return resolve_battle(orders,result,battle,roster,state,NULL,NULL,orders->encounter,0);
+    return resolve_battle(orders,result,battle,roster,state,NULL,NULL,orders->encounter,0,0);
 }
 
 int16_t w2d_resolveLocalBattle(W2DArmyOrders *orders, int16_t result, W2DBattle *battle,
                                     W2DFieldRoster *roster, W2DAssaultState *state, uint8_t *game_state,
                                     W2DComputerPlan *plans, W2DPoint target, int check_only)
 {
-    return resolve_battle(orders,result,battle,roster,state,game_state,plans,target,check_only);
+    return resolve_battle(orders,result,battle,roster,state,game_state,plans,target,check_only,0);
+}
+
+int16_t w2d_resolveNeutralArmyBattle(W2DArmyOrders *orders, W2DBattle *battle, W2DFieldRoster *roster,
+                                     W2DAssaultState *state, uint8_t *game_state, W2DComputerPlan *plans)
+{
+    return resolve_battle(orders,5,battle,roster,state,game_state,plans,orders->encounter,0,1);
 }

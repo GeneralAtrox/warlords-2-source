@@ -223,6 +223,8 @@ class Opening(GarrisonOracle):
         d,s=self.d,self.session
         entry(d,self.rows,'endTurn',0x2a49 if self.edition=='2.2.5-demo' else 0x2b14,304)
         for delta in [0x1f,0x32,0x6c]: d.patch_call('endTurn',delta,lambda *_:None)
+        from verify_local_battle import install_local_packets
+        install_local_packets(self)
         d.run('endTurn',instruction_limit=26000000)
         assert self.lib.w2d_endSavedTurn(ct.byref(s))==1
         self.same()
@@ -275,8 +277,9 @@ def main():
         assert sum('verify_computer_turn.py' in r['comparison'] for r in coverage)==4
         assert sum('verify_computer_hero.py' in r['comparison'] for r in coverage)==10
         assert sum('verify_computer_cities.py' in r['comparison'] for r in coverage)==7
+        assert sum('verify_neutral_orders.py' in r['comparison'] for r in coverage)==11
         ranges=[r for r in coverage if any(name in r['comparison'] for name in
-                ('verify_first_turn.py','verify_tutorial.py','verify_local_battle.py','verify_computer_turn.py','verify_strategic.py','verify_computer_hero.py','verify_computer_cities.py'))]
+                ('verify_first_turn.py','verify_tutorial.py','verify_local_battle.py','verify_computer_turn.py','verify_strategic.py','verify_computer_hero.py','verify_computer_cities.py','verify_neutral_orders.py'))]
         for r in ranges:
             addr=int(r['original_file_offset'],16)
             assert addr==int(index[r['full_routine_entry']]['input_file_offset'],16)
@@ -334,6 +337,8 @@ def main():
                             if clock==1:
                                 from verify_computer_hero import direct_hero_checks
                                 from verify_computer_cities import direct_city_checks
+                                from verify_neutral_orders import direct_neutral_checks
+                                direct_neutral_checks(o)
                                 direct_city_checks(o)
                                 direct_hero_checks(o)
                                 o.strategy.compare_reset_inputs()

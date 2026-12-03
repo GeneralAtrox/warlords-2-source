@@ -6073,9 +6073,9 @@ warlords2-deluxe	2.2	6f7b:024a	FUN_6f7b_024a			w2d_findNearbyNeutralCities	271
 warlords2-deluxe	2.2	6f7b:0359	FUN_6f7b_0359				190
 warlords2-deluxe	2.2	6f7b:0417	FUN_6f7b_0417				867
 warlords2-deluxe	2.2	6f7b:077a	FUN_6f7b_077a				206
-warlords2-deluxe	2.2	6f7b:0a18	FUN_6f7b_0a18				86
+warlords2-deluxe	2.2	6f7b:0a18	FUN_6f7b_0a18			w2d_findUnassignedNeutralCity	86
 warlords2-deluxe	2.2	6f7b:0a6e	FUN_6f7b_0a6e				202
-warlords2-deluxe	2.2	6f7b:0b38	FUN_6f7b_0b38				223
+warlords2-deluxe	2.2	6f7b:0b38	FUN_6f7b_0b38			w2d_nearestPlayerArmyDistance	223
 warlords2-deluxe	2.2	6f7b:0c17	FUN_6f7b_0c17				869
 warlords2-deluxe	2.2	6f7b:0f7c	FUN_6f7b_0f7c				258
 warlords2-deluxe	2.2	6f7b:107e	FUN_6f7b_107e				437
@@ -6112,12 +6112,12 @@ warlords2-deluxe	2.2	7359:084a	FUN_7359_084a				802
 warlords2-deluxe	2.2	7359:0b6e	FUN_7359_0b6e			w2d_findNearestCityInRegion	205
 warlords2-deluxe	2.2	7359:0c3b	FUN_7359_0c3b				529
 warlords2-deluxe	2.2	7359:0e4e	FUN_7359_0e4e				293
-warlords2-deluxe	2.2	7359:0f76	FUN_7359_0f76				39
+warlords2-deluxe	2.2	7359:0f76	FUN_7359_0f76			w2d_nearestCityCorner	39
 warlords2-deluxe	2.2	7359:0f9d	FUN_7359_0f9d				81
 warlords2-deluxe	2.2	7359:0fee	FUN_7359_0fee				86
 warlords2-deluxe	2.2	7359:1044	FUN_7359_1044				191
 warlords2-deluxe	2.2	7359:1103	FUN_7359_1103				204
-warlords2-deluxe	2.2	7359:11cf	FUN_7359_11cf				108
+warlords2-deluxe	2.2	7359:11cf	FUN_7359_11cf			w2d_cityProductionUnderway	108
 warlords2-deluxe	2.2	7359:123b	FUN_7359_123b				422
 warlords2-deluxe	2.2	7359:13e1	FUN_7359_13e1				267
 warlords2-deluxe	2.2	7359:14ec	FUN_7359_14ec				249
@@ -8511,9 +8511,9 @@ warlords2-deluxe	2.2.3	6fc3:024a	FUN_6fc3_024a			w2d_findNearbyNeutralCities	271
 warlords2-deluxe	2.2.3	6fc3:0359	FUN_6fc3_0359				21
 warlords2-deluxe	2.2.3	6fc3:0417	FUN_6fc3_0417				867
 warlords2-deluxe	2.2.3	6fc3:077a	FUN_6fc3_077a				670
-warlords2-deluxe	2.2.3	6fc3:0a18	FUN_6fc3_0a18				86
+warlords2-deluxe	2.2.3	6fc3:0a18	FUN_6fc3_0a18			w2d_findUnassignedNeutralCity	86
 warlords2-deluxe	2.2.3	6fc3:0a6e	FUN_6fc3_0a6e				202
-warlords2-deluxe	2.2.3	6fc3:0b38	FUN_6fc3_0b38				223
+warlords2-deluxe	2.2.3	6fc3:0b38	FUN_6fc3_0b38			w2d_nearestPlayerArmyDistance	223
 warlords2-deluxe	2.2.3	6fc3:0c17	FUN_6fc3_0c17				869
 warlords2-deluxe	2.2.3	6fc3:0f7c	FUN_6fc3_0f7c				258
 warlords2-deluxe	2.2.3	6fc3:107e	FUN_6fc3_107e				437
@@ -8556,12 +8556,12 @@ warlords2-deluxe	2.2.3	73a1:084a	FUN_73a1_084a				802
 warlords2-deluxe	2.2.3	73a1:0b6e	FUN_73a1_0b6e			w2d_findNearestCityInRegion	205
 warlords2-deluxe	2.2.3	73a1:0c3b	FUN_73a1_0c3b				529
 warlords2-deluxe	2.2.3	73a1:0e4e	FUN_73a1_0e4e				293
-warlords2-deluxe	2.2.3	73a1:0f76	FUN_73a1_0f76				39
+warlords2-deluxe	2.2.3	73a1:0f76	FUN_73a1_0f76			w2d_nearestCityCorner	39
 warlords2-deluxe	2.2.3	73a1:0f9d	FUN_73a1_0f9d				81
 warlords2-deluxe	2.2.3	73a1:0fee	FUN_73a1_0fee				86
 warlords2-deluxe	2.2.3	73a1:1044	FUN_73a1_1044				191
 warlords2-deluxe	2.2.3	73a1:1103	FUN_73a1_1103				204
-warlords2-deluxe	2.2.3	73a1:11cf	FUN_73a1_11cf				108
+warlords2-deluxe	2.2.3	73a1:11cf	FUN_73a1_11cf			w2d_cityProductionUnderway	108
 warlords2-deluxe	2.2.3	73a1:123b	FUN_73a1_123b				422
 warlords2-deluxe	2.2.3	73a1:13e1	FUN_73a1_13e1				267
 warlords2-deluxe	2.2.3	73a1:14ec	FUN_73a1_14ec				249
@@ -10968,9 +10968,9 @@ warlords2-deluxe	2.2.4	6fc5:0359	FUN_6fc5_0359				21
 warlords2-deluxe	2.2.4	6fc5:03b8	caseD_1				95
 warlords2-deluxe	2.2.4	6fc5:0417	FUN_6fc5_0417				867
 warlords2-deluxe	2.2.4	6fc5:077a	FUN_6fc5_077a				670
-warlords2-deluxe	2.2.4	6fc5:0a18	FUN_6fc5_0a18				86
+warlords2-deluxe	2.2.4	6fc5:0a18	FUN_6fc5_0a18			w2d_findUnassignedNeutralCity	86
 warlords2-deluxe	2.2.4	6fc5:0a6e	FUN_6fc5_0a6e				202
-warlords2-deluxe	2.2.4	6fc5:0b38	FUN_6fc5_0b38				223
+warlords2-deluxe	2.2.4	6fc5:0b38	FUN_6fc5_0b38			w2d_nearestPlayerArmyDistance	223
 warlords2-deluxe	2.2.4	6fc5:0c17	FUN_6fc5_0c17				869
 warlords2-deluxe	2.2.4	6fc5:0f7c	FUN_6fc5_0f7c				258
 warlords2-deluxe	2.2.4	6fc5:107e	FUN_6fc5_107e				437
@@ -11012,12 +11012,12 @@ warlords2-deluxe	2.2.4	73a3:084a	FUN_73a3_084a				802
 warlords2-deluxe	2.2.4	73a3:0b6e	FUN_73a3_0b6e			w2d_findNearestCityInRegion	205
 warlords2-deluxe	2.2.4	73a3:0c3b	FUN_73a3_0c3b				529
 warlords2-deluxe	2.2.4	73a3:0e4e	FUN_73a3_0e4e				293
-warlords2-deluxe	2.2.4	73a3:0f76	FUN_73a3_0f76				39
+warlords2-deluxe	2.2.4	73a3:0f76	FUN_73a3_0f76			w2d_nearestCityCorner	39
 warlords2-deluxe	2.2.4	73a3:0f9d	FUN_73a3_0f9d				81
 warlords2-deluxe	2.2.4	73a3:0fee	FUN_73a3_0fee				86
 warlords2-deluxe	2.2.4	73a3:1044	FUN_73a3_1044				191
 warlords2-deluxe	2.2.4	73a3:1103	FUN_73a3_1103				204
-warlords2-deluxe	2.2.4	73a3:11cf	FUN_73a3_11cf				108
+warlords2-deluxe	2.2.4	73a3:11cf	FUN_73a3_11cf			w2d_cityProductionUnderway	108
 warlords2-deluxe	2.2.4	73a3:123b	FUN_73a3_123b				422
 warlords2-deluxe	2.2.4	73a3:13e1	FUN_73a3_13e1				267
 warlords2-deluxe	2.2.4	73a3:14ec	FUN_73a3_14ec				249
@@ -13450,9 +13450,9 @@ warlords2-deluxe	2.2.4-fast-pc	6fc5:024a	FUN_6fc5_024a			w2d_findNearbyNeutralCi
 warlords2-deluxe	2.2.4-fast-pc	6fc5:0359	FUN_6fc5_0359				21
 warlords2-deluxe	2.2.4-fast-pc	6fc5:0417	FUN_6fc5_0417				867
 warlords2-deluxe	2.2.4-fast-pc	6fc5:077a	FUN_6fc5_077a				670
-warlords2-deluxe	2.2.4-fast-pc	6fc5:0a18	FUN_6fc5_0a18				86
+warlords2-deluxe	2.2.4-fast-pc	6fc5:0a18	FUN_6fc5_0a18			w2d_findUnassignedNeutralCity	86
 warlords2-deluxe	2.2.4-fast-pc	6fc5:0a6e	FUN_6fc5_0a6e				202
-warlords2-deluxe	2.2.4-fast-pc	6fc5:0b38	FUN_6fc5_0b38				223
+warlords2-deluxe	2.2.4-fast-pc	6fc5:0b38	FUN_6fc5_0b38			w2d_nearestPlayerArmyDistance	223
 warlords2-deluxe	2.2.4-fast-pc	6fc5:0c17	FUN_6fc5_0c17				869
 warlords2-deluxe	2.2.4-fast-pc	6fc5:0f7c	FUN_6fc5_0f7c				258
 warlords2-deluxe	2.2.4-fast-pc	6fc5:107e	FUN_6fc5_107e				437
@@ -13494,12 +13494,12 @@ warlords2-deluxe	2.2.4-fast-pc	73a3:084a	FUN_73a3_084a				802
 warlords2-deluxe	2.2.4-fast-pc	73a3:0b6e	FUN_73a3_0b6e			w2d_findNearestCityInRegion	205
 warlords2-deluxe	2.2.4-fast-pc	73a3:0c3b	FUN_73a3_0c3b				529
 warlords2-deluxe	2.2.4-fast-pc	73a3:0e4e	FUN_73a3_0e4e				293
-warlords2-deluxe	2.2.4-fast-pc	73a3:0f76	FUN_73a3_0f76				39
+warlords2-deluxe	2.2.4-fast-pc	73a3:0f76	FUN_73a3_0f76			w2d_nearestCityCorner	39
 warlords2-deluxe	2.2.4-fast-pc	73a3:0f9d	FUN_73a3_0f9d				81
 warlords2-deluxe	2.2.4-fast-pc	73a3:0fee	FUN_73a3_0fee				86
 warlords2-deluxe	2.2.4-fast-pc	73a3:1044	FUN_73a3_1044				191
 warlords2-deluxe	2.2.4-fast-pc	73a3:1103	FUN_73a3_1103				204
-warlords2-deluxe	2.2.4-fast-pc	73a3:11cf	FUN_73a3_11cf				108
+warlords2-deluxe	2.2.4-fast-pc	73a3:11cf	FUN_73a3_11cf			w2d_cityProductionUnderway	108
 warlords2-deluxe	2.2.4-fast-pc	73a3:123b	FUN_73a3_123b				422
 warlords2-deluxe	2.2.4-fast-pc	73a3:13e1	FUN_73a3_13e1				267
 warlords2-deluxe	2.2.4-fast-pc	73a3:14ec	FUN_73a3_14ec				249
@@ -15899,9 +15899,9 @@ warlords2-deluxe	2.2.5-demo	6faf:024a	FUN_6faf_024a			w2d_findNearbyNeutralCitie
 warlords2-deluxe	2.2.5-demo	6faf:0359	FUN_6faf_0359				190
 warlords2-deluxe	2.2.5-demo	6faf:0417	FUN_6faf_0417				867
 warlords2-deluxe	2.2.5-demo	6faf:077a	FUN_6faf_077a				670
-warlords2-deluxe	2.2.5-demo	6faf:0a18	FUN_6faf_0a18				86
+warlords2-deluxe	2.2.5-demo	6faf:0a18	FUN_6faf_0a18			w2d_findUnassignedNeutralCity	86
 warlords2-deluxe	2.2.5-demo	6faf:0a6e	FUN_6faf_0a6e				202
-warlords2-deluxe	2.2.5-demo	6faf:0b38	FUN_6faf_0b38				223
+warlords2-deluxe	2.2.5-demo	6faf:0b38	FUN_6faf_0b38			w2d_nearestPlayerArmyDistance	223
 warlords2-deluxe	2.2.5-demo	6faf:0c17	FUN_6faf_0c17				869
 warlords2-deluxe	2.2.5-demo	6faf:0f7c	FUN_6faf_0f7c				258
 warlords2-deluxe	2.2.5-demo	6faf:107e	FUN_6faf_107e				437
@@ -15938,12 +15938,12 @@ warlords2-deluxe	2.2.5-demo	738d:084a	FUN_738d_084a				802
 warlords2-deluxe	2.2.5-demo	738d:0b6e	FUN_738d_0b6e			w2d_findNearestCityInRegion	205
 warlords2-deluxe	2.2.5-demo	738d:0c3b	FUN_738d_0c3b				529
 warlords2-deluxe	2.2.5-demo	738d:0e4e	FUN_738d_0e4e				293
-warlords2-deluxe	2.2.5-demo	738d:0f76	FUN_738d_0f76				39
+warlords2-deluxe	2.2.5-demo	738d:0f76	FUN_738d_0f76			w2d_nearestCityCorner	39
 warlords2-deluxe	2.2.5-demo	738d:0f9d	FUN_738d_0f9d				81
 warlords2-deluxe	2.2.5-demo	738d:0fee	FUN_738d_0fee				86
 warlords2-deluxe	2.2.5-demo	738d:1044	FUN_738d_1044				191
 warlords2-deluxe	2.2.5-demo	738d:1103	FUN_738d_1103				204
-warlords2-deluxe	2.2.5-demo	738d:11cf	FUN_738d_11cf				108
+warlords2-deluxe	2.2.5-demo	738d:11cf	FUN_738d_11cf			w2d_cityProductionUnderway	108
 warlords2-deluxe	2.2.5-demo	738d:123b	FUN_738d_123b				422
 warlords2-deluxe	2.2.5-demo	738d:13e1	FUN_738d_13e1				267
 warlords2-deluxe	2.2.5-demo	738d:14ec	FUN_738d_14ec				249
@@ -18328,9 +18328,9 @@ warlords2-deluxe	2.2.6	6fee:024a	FUN_6fee_024a			w2d_findNearbyNeutralCities	271
 warlords2-deluxe	2.2.6	6fee:0359	FUN_6fee_0359				190
 warlords2-deluxe	2.2.6	6fee:0417	FUN_6fee_0417				867
 warlords2-deluxe	2.2.6	6fee:077a	FUN_6fee_077a				670
-warlords2-deluxe	2.2.6	6fee:0a18	FUN_6fee_0a18				86
+warlords2-deluxe	2.2.6	6fee:0a18	FUN_6fee_0a18			w2d_findUnassignedNeutralCity	86
 warlords2-deluxe	2.2.6	6fee:0a6e	FUN_6fee_0a6e				202
-warlords2-deluxe	2.2.6	6fee:0b38	FUN_6fee_0b38				223
+warlords2-deluxe	2.2.6	6fee:0b38	FUN_6fee_0b38			w2d_nearestPlayerArmyDistance	223
 warlords2-deluxe	2.2.6	6fee:0c17	FUN_6fee_0c17				869
 warlords2-deluxe	2.2.6	6fee:0f7c	FUN_6fee_0f7c				258
 warlords2-deluxe	2.2.6	6fee:107e	FUN_6fee_107e				437
@@ -18367,12 +18367,12 @@ warlords2-deluxe	2.2.6	73cc:084a	FUN_73cc_084a				802
 warlords2-deluxe	2.2.6	73cc:0b6e	FUN_73cc_0b6e			w2d_findNearestCityInRegion	205
 warlords2-deluxe	2.2.6	73cc:0c3b	FUN_73cc_0c3b				529
 warlords2-deluxe	2.2.6	73cc:0e4e	FUN_73cc_0e4e				293
-warlords2-deluxe	2.2.6	73cc:0f76	FUN_73cc_0f76				39
+warlords2-deluxe	2.2.6	73cc:0f76	FUN_73cc_0f76			w2d_nearestCityCorner	39
 warlords2-deluxe	2.2.6	73cc:0f9d	FUN_73cc_0f9d				81
 warlords2-deluxe	2.2.6	73cc:0fee	FUN_73cc_0fee				86
 warlords2-deluxe	2.2.6	73cc:1044	FUN_73cc_1044				191
 warlords2-deluxe	2.2.6	73cc:1103	FUN_73cc_1103				204
-warlords2-deluxe	2.2.6	73cc:11cf	FUN_73cc_11cf				108
+warlords2-deluxe	2.2.6	73cc:11cf	FUN_73cc_11cf			w2d_cityProductionUnderway	108
 warlords2-deluxe	2.2.6	73cc:123b	FUN_73cc_123b				422
 warlords2-deluxe	2.2.6	73cc:13e1	FUN_73cc_13e1				267
 warlords2-deluxe	2.2.6	73cc:14ec	FUN_73cc_14ec				249

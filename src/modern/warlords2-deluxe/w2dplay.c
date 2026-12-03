@@ -1,6 +1,7 @@
 #include "saved_city.h"
 #include "saved_player.h"
 #include "computer_cities.h"
+#include "computer_neutral.h"
 #include "scenario.h"
 #include "scenario_world.h"
 #include "scenario_garrison.h"
@@ -55,6 +56,49 @@ static void list_armies(const W2DSavedCitySession *s)
     }
 }
 
+static void run_neutral_army_orders(W2DSavedCitySession *s)
+{
+    W2DNeutralOrder order;
+    if (!w2d_beginNeutralCityOrder(s,&order)) {
+        puts("Computer turn reached neutral-city garrison selection.");
+        return;
+    }
+    const W2DArmy *unit=s->map.armies+order.army;
+    printf("Army %d ordered to %.16s. At (%d,%d) with %d movement.\n",order.army,
+           (const char *)s->game.cities[order.target].bytes+4,unit->position.x,unit->position.y,unit->movement);
+    while (s->player->turn_dialog==W2D_COMPUTER_NEUTRAL_BATTLE) {
+        int target=order.target;
+        int result=w2d_fightNeutralCity(s,&order);
+        if (result<0) {
+            puts("Computer turn reached an unresolved city encounter.");
+            return;
+        }
+        printf("Army %d %s %.16s.\n",order.army,result ? "captured" : "was defeated at",
+               (const char *)s->game.cities[target].bytes+4);
+        if (!w2d_continueNeutralOrder(s,&order)) return;
+        if (order.target!=target)
+            printf("Army %d ordered onward to %.16s.\n",order.army,(const char *)s->game.cities[order.target].bytes+4);
+    }
+    if (!w2d_finishNeutralCityOrders(s,&order)) {
+        puts("Computer turn reached the next neutral-city order.");
+        return;
+    }
+    if (unit->owner==s->world.side)
+        printf("Army %d at (%d,%d) with %d movement after neutral-city orders.\n",
+               order.army,unit->position.x,unit->position.y,unit->movement);
+    if (!w2d_processComputerProduction(s)) {
+        puts("Computer turn reached its remaining army and production decisions.");
+        return;
+    }
+    for (int i=s->game.city_count; i-- > 0;) {
+        const uint8_t *city=s->game.cities[i].bytes;
+        if (city[21]==s->world.side && city[45])
+            printf("%.16s is training unit %d (%d turns remaining).\n",
+                   (const char *)city+4,(int8_t)city[44],city[45]);
+    }
+    puts("Computer turn reached end-of-turn diplomacy.");
+}
+
 static void run_computer_opening(W2DSavedCitySession *s, const char *install)
 {
     if (!w2d_beginComputerOpening(s,install)) {
@@ -78,6 +122,7 @@ static void run_computer_opening(W2DSavedCitySession *s, const char *install)
                 const uint8_t *plan=p->plans[s->world.side].bytes;
                 printf("Computer city counts: %d friendly, %d enemy, %d neutral. Next: neutral city orders.\n",
                        w2d_savedWord(plan+2),w2d_savedWord(plan+4),w2d_savedWord(plan+6));
+                run_neutral_army_orders(s);
             } else puts("Computer turn reached city evaluation.");
         }
     }

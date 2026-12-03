@@ -13,6 +13,61 @@ from verify_strategic import compare_saved_plans, install_saved_plans, PLAN_BASE
 from verify_production import SavedSession
 
 
+def install_local_packets(opening):
+    if hasattr(opening,"local_packets"):
+        return opening.local_packets
+    d=opening.d
+    seg,off=d.entries["runFight"]
+    d.entries["apply"]=(seg,off+472)
+    packets=[]
+    d.entries['killSender']=far(d,'apply',0x1d2)
+    net=d.entries['killSender'][0]
+    switch=bytes(d.cpu.mem_read(net*16,32)).index(b'\x55\x8b\xec')
+    d.entries['commandSwitch']=(net,switch)
+    tx_seg,tx_off=far(d,'killSender',0x34)
+    tx=16*tx_seg+tx_off
+    def packet(cpu,*_):
+        msg,off,sg,n=struct.unpack('<4H',d.args(8))
+        if msg==0x4a: return
+        assert n<=1024
+        body=bytes(cpu.mem_read(16*sg+off,n))
+        packets.append((msg,body))
+        cpu.mem_write(STACK+0x6400,struct.pack('<BBHH',0,0,msg,n)+body)
+    hook=d.cpu.hook_add(UC_HOOK_CODE,packet,begin=tx,end=tx)
+    # Feed each packet straight back into the real receiver while preserving the
+    # active visibility plane and the game-side packet format and ordering.
+    loop=(b'\x55\x89\xe5\x83\x7e\x06\x4a\x74\x0e\x68'+struct.pack('<H',STACK>>4)+
+          b'\x68\x00\x64\x9a'+struct.pack('<HH',switch,net)+b'\x83\xc4\x04\x5d\xcb')
+    undo=[(tx,bytes(d.cpu.mem_read(tx,len(loop))),hook)]
+    d.cpu.mem_write(tx,loop)
+    undo.append(d.patch_call('killSender',0x4c,lambda *_:None))
+    head=bytes(d.cpu.mem_read(d.location('commandSwitch'),96))
+    table=struct.unpack_from('<H',head,head.index(b'\x2e\xff\xa7')+3)[0]
+    for cmd,size in [(7,48),(0x22,48),(0x14,95),(0x1d,150)]:
+        addr=d.word(16*net+table+2*(cmd-4))
+        label='packet'+str(cmd)
+        d.entries[label]=(net,addr)
+        code=bytes(d.cpu.mem_read(16*net+addr,size))
+        if cmd==0x14: calls=[code.index(b'\xb9\x41\x00\x9a')+8]
+        elif cmd==0x1d: calls=[code.index(b'\x9a',code.index(b'\x85\x01\x00\x00')+4)]
+        elif cmd==7: calls=[code.index(b'\x9a')]
+        else: calls=[code.index(b'\x9a'),code.index(b'\x9a',code.index(b'\x9a')+5)]
+        for offset in calls: undo.append(d.patch_call(label,offset,lambda *_:None))
+    opening.packet_transport_undo=undo
+    opening.local_packets=packets
+    d.cpu.ctl_flush_tb()
+    return packets
+
+
+def restore_local_transport(opening):
+    d=opening.d
+    for address,previous,hook in reversed(opening.packet_transport_undo):
+        d.cpu.hook_del(hook)
+        d.cpu.mem_write(address,previous)
+    d.cpu.ctl_flush_tb()
+    del opening.local_packets, opening.packet_transport_undo
+
+
 class LocalCombat:
     def __init__(self,opening):
         self.opening=opening
@@ -69,39 +124,8 @@ class LocalCombat:
         d.cpu.ctl_flush_tb()
 
     def link_packets(self):
-        d=self.opening.d
-        d.entries['killSender']=far(d,'apply',0x1d2)
-        net=d.entries['killSender'][0]
-        switch=bytes(d.cpu.mem_read(net*16,32)).index(b'\x55\x8b\xec')
-        d.entries['commandSwitch']=(net,switch)
-        tx_seg,tx_off=far(d,'killSender',0x34)
-        tx=16*tx_seg+tx_off
-        def packet(cpu,*_):
-            msg,off,sg,n=struct.unpack('<4H',d.args(8))
-            if msg==0x4a: return
-            assert n<=1024
-            body=bytes(cpu.mem_read(16*sg+off,n))
-            self.packets.append((msg,body))
-            cpu.mem_write(STACK+0x6400,struct.pack('<BBHH',0,0,msg,n)+body)
-        d.cpu.hook_add(UC_HOOK_CODE,packet,begin=tx,end=tx)
-        # Feed each packet straight back into the real receiver while preserving the
-        # active visibility plane and the game-side packet format and ordering.
-        loop=(b'\x55\x89\xe5\x83\x7e\x06\x4a\x74\x0e\x68'+struct.pack('<H',STACK>>4)+
-              b'\x68\x00\x64\x9a'+struct.pack('<HH',switch,net)+b'\x83\xc4\x04\x5d\xcb')
-        d.cpu.mem_write(tx,loop)
-        d.patch_call('killSender',0x4c,lambda *_:None)
-        head=bytes(d.cpu.mem_read(d.location('commandSwitch'),96))
-        table=struct.unpack_from('<H',head,head.index(b'\x2e\xff\xa7')+3)[0]
-        for cmd,size in [(7,48),(0x22,48),(0x14,95),(0x1d,150)]:
-            addr=d.word(16*net+table+2*(cmd-4))
-            label='packet'+str(cmd)
-            d.entries[label]=(net,addr)
-            code=bytes(d.cpu.mem_read(16*net+addr,size))
-            if cmd==0x14: calls=[code.index(b'\xb9\x41\x00\x9a')+8]
-            elif cmd==0x1d: calls=[code.index(b'\x9a',code.index(b'\x85\x01\x00\x00')+4)]
-            elif cmd==7: calls=[code.index(b'\x9a')]
-            else: calls=[code.index(b'\x9a'),code.index(b'\x9a',code.index(b'\x9a')+5)]
-            for offset in calls: d.patch_call(label,offset,lambda *_:None)
+        self.packets=install_local_packets(self.opening)
+        self.packets.clear()
 
     def compare_battle(self):
         o,core=self.opening,self.core

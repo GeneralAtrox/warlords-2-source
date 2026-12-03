@@ -44,7 +44,8 @@ def trace_cities(o,visited):
         visited.append('cities')
     end=d.location('armyAI',0x2b5)
     d.cpu.hook_add(UC_HOOK_CODE,after_evaluation,begin=end,end=end)
-    d.cpu.mem_write(end,b'\xbc\x04\xfe\xea'+struct.pack('<HH',0,END>>4))
+    from verify_neutral_orders import trace_neutral
+    trace_neutral(o,visited)
 
 
 def direct_city_checks(o):

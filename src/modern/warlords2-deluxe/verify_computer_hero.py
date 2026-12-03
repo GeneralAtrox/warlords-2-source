@@ -15,7 +15,8 @@ def trace_computer_hero(o,visited):
     d,s=o.d,o.session
     d.entries['heroAI']=far(d,'armyAI',0x115)
     # The original formatting, planning, progress and order callbacks run.
-    # The byte-pattern logger and the inactive local network sender are bounded.
+    # The byte-pattern logger and its presentation callbacks are supplied here.
+    # The actual receiver handles local gameplay commands from the human end turn.
     for delta in (0x72,0x7d,0xc6): d.patch_call('armyAI',delta,lambda *_:None)
     o.lib.w2d_prepareComputerHeroOrder.argtypes=[ct.POINTER(SavedSession)]
     at=d.location('heroAI',0x11c)
@@ -60,8 +61,12 @@ def trace_computer_hero(o,visited):
         assert original_steps==rebuilt_steps and len(original_steps)>2,(original_steps,rebuilt_steps)
         at=o.ds+d.word(d.location('orderSelectedArmy',0x124f+2-0x1243))
         off,sg=struct.unpack('<HH',d.cpu.mem_read(at,4))
-        assert off+16*sg==o.tile_ptr+34944+81*22
-        assert ct.addressof(s.map.selected.contents)==ct.addressof(s.map.armies[81])
+        assert (off,sg)==(0,0) and not s.map.selected
+        members=struct.unpack('<16H',d.cpu.mem_read(at-0x24,32))
+        assert members[0]+16*members[1]==o.tile_ptr+34944+81*22 and not any(members[2:])
+        assert ct.addressof(s.map.group[0].contents)==ct.addressof(s.map.armies[81])
+        assert s.map.armies[81].flags&0x40
+        assert [msg for msg,body in o.local_packets][-2:]==[8,6]
         assert moved==1 and o.player.dialog==7,(moved,tuple(o.player.computer_heroes))
         o.same()
         assert tuple(o.player.computer_heroes[24:])==o.chosen_targets

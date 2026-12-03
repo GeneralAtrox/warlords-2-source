@@ -16,6 +16,7 @@ int w2d_isNearVisibleTile(const uint8_t *roads, int16_t x, int16_t y);
 int w2d_isComputerHeroSiteEligible(W2DSavedCitySession *s, int16_t site, int16_t hero);
 int w2d_isComputerHeroItemEligible(W2DSavedCitySession *s, int16_t item);
 int16_t w2d_chooseComputerHeroObjective(W2DComputerHeroes *targets, int slot, int garrison, uint32_t *seed);
+void w2d_finishComputerArmyOrder(W2DArmyMap *map);
 int w2d_orderComputerHeroToSite(W2DSavedCitySession *s);
 int w2d_prepareComputerHeroOrder(W2DSavedCitySession *s);
 #endif

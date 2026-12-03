@@ -69,8 +69,10 @@ def main():
                        'Army 80 at (85,8), movement 0.','Turn 1, computer side 1, 101 gold.',
                        'Computer hero 81 ordered to Ussyrus Stone. Now at (47,110), movement 0.',
                        'Computer city counts: 1 friendly, 7 enemy, 72 neutral. Next: neutral city orders.',
-                       '13  unit 22  (48,121)  movement 14','81  unit 28  (47,110)  movement 0'])
-    print('A human Erythea turn passed to the Stone Giants, whose hero reached Ussyrus Stone before the computer evaluated 80 cities.')
+                       'Army 13 captured Wayrith.', 'Army 13 ordered onward to Point Haar.', 'Army 13 at (62,112) with 0 movement after neutral-city orders.',
+                       'Trogaar is training unit 9 (2 turns remaining).', 'Wayrith is training unit 0 (2 turns remaining).',
+                       '13  unit 22  (62,112)  movement 0','81  unit 28  (47,110)  movement 0'])
+    print('A human Erythea turn passed to the Stone Giants, who captured Wayrith and started production in both of their cities.')
     def lesson(name):
         lines=(install/'SCENARIO/TUTORIA'/(name+'.GFX')).read_bytes().splitlines()
         return '\n'.join(line.split(b'|')[1].decode('cp437') for line in lines if line.startswith((b'#C',b'#L')))

@@ -10,7 +10,7 @@ from verify_armies import Ruin, configure_army
 from verify_gameplay import DATA, EDITIONS, Gameplay, I16, Finder, Frame, STACK, configure
 from verify_orders import Controller, Orders, configure_orders
 from verify_originals import read_rows
-from verify_local_battle import LocalCombat
+from verify_local_battle import LocalCombat, install_local_packets, restore_local_transport
 from verify_assaults import Bonuses
 from verify_combat import Battle
 from verify_production import SavedSession, far, setup_library
@@ -181,7 +181,9 @@ class PlayerOracle:
         # Return from the human-start entry at its first start-of-turn dialog drawing block.
         assert d.cpu.mem_read(human+0x2d7,3)==bytes.fromhex("168d46")
         d.cpu.mem_write(human+0x2d7,bytes.fromhex("8b7ebe8b76c0c9cb"))
-        d.run("endHumanTurn",instruction_limit=28000000)
+        install_local_packets(self)
+        try: d.run("endHumanTurn",instruction_limit=28000000)
+        finally: restore_local_transport(self)
         assert self.lib.w2d_endSavedTurn(ct.byref(s))==1
         self.compare_saved_state()
         assert self.player.seed==struct.unpack("<I",d.cpu.mem_read(self.seed,4))[0]

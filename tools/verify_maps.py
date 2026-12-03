@@ -132,7 +132,7 @@ def verified_classic_labels(research, editions, deluxe_sites):
     return verified
 
 
-def deluxe_calls(folder, image, index, records, checksum):
+def deluxe_calls(folder, image, index, records, checksum, strategy_ranges):
     flat = (folder / "flat-analysis.exe").read_bytes()
     header = struct.unpack_from("<H", flat, 8)[0] * 16
     exported = list(normalize_calls(folder, "warlords2-deluxe"))
@@ -146,7 +146,19 @@ def deluxe_calls(folder, image, index, records, checksum):
         relocated = bytes.fromhex(row["relocated_bytes"])
         pos = int(row["original_file_offset"], 16)
         offset = header + (cs-0x1000)*16 + ip
-        if ((caller, target) not in observed or caller not in index or target not in index or cs != caller_cs or ip < first or
+        # The original dispatch tables hide some neutral-army calls from Ghidra.
+        # Those sites are traced by the executable comparison and must be inside
+        # the complete hashed caller recorded for this release.
+        traced = (caller, target) not in observed
+        if traced:
+            scope = strategy_ranges.get(caller)
+            if not scope:
+                raise ValueError(f"Missing traced Deluxe caller at {site}")
+            first_byte, size, digest = scope
+            if (pos < first_byte or pos + len(original) > first_byte + size or
+                    hashlib.sha256(image[first_byte:first_byte+size]).hexdigest() != digest):
+                raise ValueError(f"Traced Deluxe call is outside its verified caller at {site}")
+        if (caller not in index or target not in index or cs != caller_cs or ip < first or
                 pos != int(index[caller]["input_file_offset"], 16) + ip - first or
                 image[pos:pos+len(original)] != original or flat[offset:offset+len(relocated)] != relocated):
             raise ValueError(f"Unverified Deluxe call bytes at {site}")
@@ -162,6 +174,8 @@ def deluxe_calls(folder, image, index, records, checksum):
         dest_seg, dest_ip = (int(part, 16) for part in target.split(":"))
         if destination != dest_seg*16 + dest_ip or (caller, site) in located:
             raise ValueError(f"Incorrect or duplicate Deluxe call at {site}")
+        if traced:
+            proof += " (executed neutral-order caller)"
         located[caller, site] = (target, proof)
     for caller, site, target, proof in checksum:
         previous = located.get((caller, site))
@@ -220,6 +234,11 @@ def main():
                 raise ValueError(f"Invalid or duplicate entry {entry} {address}")
             maps[entry][address] = row
 
+    strategy_ranges = {}
+    for row in read_table(ROOT / "src/modern/warlords2-deluxe/combat-coverage.tsv"):
+        if "verify_neutral_orders.py" in row["comparison"]:
+            scope = (int(row["original_file_offset"], 16), int(row["full_routine_bytes"]), row["full_routine_sha256"])
+            strategy_ranges.setdefault(row["edition"], {})[row["full_routine_entry"]] = scope
     inventory, graph, ported, callers, coverage = [], [], [], [], []
     for edition in editions:
         family, version = edition["family"], edition["edition"]
@@ -263,7 +282,7 @@ def main():
                               names.get(address, ""), item["body_bytes"]))
         if family.endswith("deluxe"):
             calls = deluxe_calls(folder, image, index, deluxe_sites[version],
-                                 deluxe_checksum_calls(image, names, index, mapped))
+                                 deluxe_checksum_calls(image, names, index, mapped), strategy_ranges[version])
         else:
             calls = normalize_calls(folder, family)
         incoming = set()

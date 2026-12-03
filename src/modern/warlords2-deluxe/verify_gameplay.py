@@ -131,8 +131,10 @@ class Gameplay(Original):
             assert op == 0x9a
             off, seg = struct.unpack("<HH", self.cpu.mem_read(at + 1, 4))
             target = seg * 16 + off
+        previous=bytes(self.cpu.mem_read(target,1))
         self.cpu.mem_write(target, b"\xcb")
-        self.cpu.hook_add(UC_HOOK_CODE, callback, begin=target, end=target)
+        hook=self.cpu.hook_add(UC_HOOK_CODE, callback, begin=target, end=target)
+        return target,previous,hook
 
     def setup(self):
         ds = self.cpu.reg_read(UC_X86_REG_DS) * 16

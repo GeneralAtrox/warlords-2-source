@@ -204,10 +204,15 @@ static void finish_local_diplomacy(W2DSavedCitySession *s, int side)
         uint8_t *back = p->orders.relations + 8*i + side;
         unsigned current = *out & 3, previous = *out >> 6;
         if (current == previous) continue;
-        /* The original rolls even when local play has no network penalty recipient. */
-        if (current == 2 && previous == 0) w2d_xDice(&p->seed,1,10,0);
+        int penalty = 0;
+        if (current == 2 && previous == 0) penalty = 10 + w2d_xDice(&p->seed,1,10,0);
         else if ((current == 1 && previous == 0) || (current == 2 && previous == 1))
-            w2d_xDice(&p->seed,1,2,0);
+            penalty = 1 + w2d_xDice(&p->seed,1,2,0);
+        if (penalty) {
+            uint8_t *record = p->state + 0x10e3 + 2*side;
+            put_word(record,(uint16_t)w2d_savedWord(record) + (unsigned)penalty);
+            s->world.penalties[side] = w2d_savedWord(record);
+        }
         *out = (*out & 63) | (uint8_t)(current << 6);
         if ((*back >> 6) < current) *back = (*back & 63) | (uint8_t)(current << 6);
     }

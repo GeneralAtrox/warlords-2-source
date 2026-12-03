@@ -9,6 +9,7 @@ import tempfile
 import uuid
 from ctypes import wintypes as wt
 import re
+import struct
 import subprocess
 import time
 
@@ -287,6 +288,30 @@ def check_groups(args):
         print("Army group selection, joining, splitting, and a single-army move verified", flush=True)
 
 
+def check_temple(args):
+    save = bytearray(Path(args[1]).read_bytes())
+    army = 84 + 12001 + 112 * 156 * 2 + 69 * 22
+    assert struct.unpack_from("<hhBB", save, army) == (55, 70, 12, 4)
+    flags, = struct.unpack_from("<H", save, army + 12)
+    assert flags & 2
+    # Use the saved Temple garrison, with its existing blessing removed so both paths are testable.
+    struct.pack_into("<H", save, army + 12, flags & ~2)
+    with tempfile.TemporaryDirectory() as temp:
+        source = Path(temp) / "TEMPLE.SAV"
+        source.write_bytes(save)
+        with board_process([args[0], source, *args[2:]]) as window:
+            orders = win32gui.GetSubMenu(win32gui.GetMenu(window), 0)
+            bless = next(command for command, label in menu_entries(orders) if label == "Bless at temple")
+            assert win32gui.GetMenuState(orders, bless, win32con.MF_BYCOMMAND) & win32con.MF_GRAYED
+            assert "Army 69 at 55,70" in select_map_tile(window, 55, 70)
+            assert win32gui.GetMenuState(orders, bless, win32con.MF_BYCOMMAND) == 0
+            win32gui.SendMessage(window, win32con.WM_COMMAND, bless, 0)
+            assert "Temple blessed 1 army" in win32gui.GetWindowText(window)
+            win32gui.SendMessage(window, win32con.WM_COMMAND, bless, 0)
+            assert "No new blessings at this temple" in win32gui.GetWindowText(window)
+            print("Temple entry, blessing and repeat blessing verified", flush=True)
+
+
 def on_private_desktop():
     # Run the driver and its children on a separate desktop. Never switch the
     # user's input desktop. Ordinary window painting and input remain available.
@@ -340,3 +365,4 @@ if __name__ == "__main__":
         tournament = [args.executable, args.save, army_types, version, "--resume", "--seed", "42", "--board"]
         check_inventory(tournament)
         check_groups(tournament)
+        check_temple(tournament)

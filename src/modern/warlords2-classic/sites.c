@@ -1,8 +1,54 @@
 #include "sites.h"
+#include "combat.h"
+#include "computer.h"
 
 int16_t w2c_itemReserved(const W2cItem *item)
 {
     return item->power == 6 || item->power == 5 || (item->power == 2 && item->amount > 1) || item->power == 8;
+}
+
+int16_t w2c_selectedTemple(const W2cTurn *turn)
+{
+    const W2cArmyWorld *world = turn->world;
+    const W2cSelection *s = world->selection;
+    const W2cSelectedArmy *leader = s->leader;
+    if (!leader || leader->movement_points <= 0 || leader->owner != s->movement->search->current_side)
+        return -1;
+    W2cPoint p = leader->position;
+    if (p.x < 0 || p.x >= W2C_MAP_WIDTH || p.y < 0 || p.y >= W2C_MAP_HEIGHT)
+        return -1;
+    uint16_t tile = world->tiles[(unsigned)p.y * W2C_MAP_WIDTH + p.x];
+    if (s->movement->map.classes[(uint8_t)tile] != 11 || (turn->selected_hero && (tile & 0x4000)))
+        return -1;
+    int16_t site = w2c_siteAt(world, p);
+    return site >= 0 && world->sites[site].type == 1 ? site : -1;
+}
+
+int16_t w2c_blessArmiesAtTemple(W2cTurn *turn, int16_t site)
+{
+    const W2cArmyWorld *world = turn->world;
+    if (site < 0 || site >= world->site_count || world->sites[site].type != 1)
+        return 0;
+    unsigned temple = 0;
+    for (int i = 0; i < site; ++i)
+        temple += world->sites[i].type == 1;
+    if (temple >= 4)
+        return 0;
+    uint16_t flag = (uint16_t)(2u << temple);
+    W2cCombat *combat = turn->computer ? turn->computer->combat : 0;
+    const W2cSelection *s = world->selection;
+    int16_t blessed = 0;
+    for (int i = 0; i < (s->multiple ? 8 : 1); ++i) {
+        W2cSelectedArmy *army = s->multiple ? s->armies[i] : s->leader;
+        if (!army || (army->flags & flag))
+            continue;
+        w2c_addArmyStrength(army, 1);
+        army->flags |= flag;
+        if (combat && combat->heroes)
+            w2c_addHeroExperience(combat->heroes, army, 1);
+        ++blessed;
+    }
+    return blessed;
 }
 
 void w2c_markRichSites(W2cTurn *turn, W2cSiteSetup *s)

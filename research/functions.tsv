@@ -981,10 +981,10 @@ warlords2-classic	1.02	64d2:04cc	FUN_64d2_04cc				60
 warlords2-classic	1.02	64d2:0508	toggle_side_enhanced				55
 warlords2-classic	1.02	64d2:053f	toggle_side_observe				55
 warlords2-classic	1.02	64d2:0576	auto_file_options_snd				185
-warlords2-classic	1.02	6536:0000	site_search				424
+warlords2-classic	1.02	6536:0000	site_search			w2c_selectedTemple	424
 warlords2-classic	1.02	6536:01ab	ruin_search				1538
 warlords2-classic	1.02	6536:07ad	guardian_fight_hero_dies				244
-warlords2-classic	1.02	6536:08a1	temple_bless				511
+warlords2-classic	1.02	6536:08a1	temple_bless			w2c_blessArmiesAtTemple	511
 warlords2-classic	1.02	6536:0aa0	sage_visit				122
 warlords2-classic	1.02	6536:0b1a	sage_gem				181
 warlords2-classic	1.02	6536:0bcf	FUN_6536_0bcf				38
@@ -2580,10 +2580,10 @@ warlords2-classic	1.02a	6495:04cc	FUN_6495_04cc				60
 warlords2-classic	1.02a	6495:0508	toggle_side_enhanced	toggle_side_enhanced	upstream label		55
 warlords2-classic	1.02a	6495:053f	toggle_side_observe	toggle_side_observe	upstream label		55
 warlords2-classic	1.02a	6495:0576	FUN_6495_0576				185
-warlords2-classic	1.02a	64f9:0000	FUN_64f9_0000				424
+warlords2-classic	1.02a	64f9:0000	FUN_64f9_0000			w2c_selectedTemple	424
 warlords2-classic	1.02a	64f9:01ab	FUN_64f9_01ab				1538
 warlords2-classic	1.02a	64f9:07ad	FUN_64f9_07ad				244
-warlords2-classic	1.02a	64f9:08a1	FUN_64f9_08a1				511
+warlords2-classic	1.02a	64f9:08a1	FUN_64f9_08a1			w2c_blessArmiesAtTemple	511
 warlords2-classic	1.02a	64f9:0aa0	FUN_64f9_0aa0				122
 warlords2-classic	1.02a	64f9:0b1a	FUN_64f9_0b1a				181
 warlords2-classic	1.02a	64f9:0bcf	FUN_64f9_0bcf				38
@@ -4205,10 +4205,10 @@ warlords2-classic	1.11	670f:04cc	FUN_670f_04cc				60
 warlords2-classic	1.11	670f:0508	toggle_side_enhanced	toggle_side_enhanced	upstream label		55
 warlords2-classic	1.11	670f:053f	toggle_side_observe	toggle_side_observe	upstream label		55
 warlords2-classic	1.11	670f:0576	FUN_670f_0576				185
-warlords2-classic	1.11	6773:0000	FUN_6773_0000				424
+warlords2-classic	1.11	6773:0000	FUN_6773_0000			w2c_selectedTemple	424
 warlords2-classic	1.11	6773:01ab	FUN_6773_01ab				1641
 warlords2-classic	1.11	6773:0814	FUN_6773_0814				244
-warlords2-classic	1.11	6773:0908	FUN_6773_0908				511
+warlords2-classic	1.11	6773:0908	FUN_6773_0908			w2c_blessArmiesAtTemple	511
 warlords2-classic	1.11	6773:0b07	FUN_6773_0b07				122
 warlords2-classic	1.11	6773:0b81	FUN_6773_0b81				242
 warlords2-classic	1.11	6773:0c73	FUN_6773_0c73				38

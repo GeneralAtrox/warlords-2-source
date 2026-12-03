@@ -12,6 +12,7 @@
 #include "groups.h"
 #include "hero_inventory.h"
 #include "new_world.h"
+#include "sites.h"
 
 enum { SIZE_PX = W2C_VIEW_SIZE * W2C_TILE_PIXELS };
 typedef struct {
@@ -34,7 +35,7 @@ static int clamp(int position, int low, int high)
 }
 
 enum { NEXT = 1, MOVE, ALL, DEFEND, END_TURN, OCCUPY, PILLAGE, SACK, RAZE, SLOT1, SLOT4 = SLOT1 + 3, STOP, DELIVERY, LOCAL };
-enum { JOIN_GROUPS = LOCAL + 1, SPLIT_GROUPS, SELECT_GROUP, TOGGLE_ARMY = SELECT_GROUP + 8, GROUP_END = TOGGLE_ARMY + 8 };
+enum { BLESS = LOCAL + 1, JOIN_GROUPS, SPLIT_GROUPS, SELECT_GROUP, TOGGLE_ARMY = SELECT_GROUP + 8, GROUP_END = TOGGLE_ARMY + 8 };
 enum { HERO_COMMAND = 100, TAKE_ITEM = 22, PLANT_STANDARD = 2 * TAKE_ITEM, HERO_ACTIONS = PLANT_STANDARD + 1 };
 
 static void refresh_city_menu(Board *b)
@@ -205,6 +206,8 @@ static void redraw(HWND window, Board *board)
     }
     refresh_city_menu(board);
     refresh_hero_menu(board);
+    unsigned temple = w2c_selectedTemple(t) >= 0 ? MF_ENABLED : MF_GRAYED;
+    EnableMenuItem(GetSubMenu(GetMenu(window), 0), BLESS, MF_BYCOMMAND | temple);
     SetWindowTextA(window, status);
     SetWindowTextA(board->status, status + strlen("Warlords II Classic | "));
 
@@ -328,6 +331,18 @@ static void order(Board *board, unsigned command)
         if (s->leader)
             w2c_defendSelectedArmies(t);
         break;
+    case BLESS: {
+        int16_t temple = w2c_selectedTemple(t);
+        if (temple >= 0) {
+            int count = w2c_blessArmiesAtTemple(t, temple);
+            if (count)
+                snprintf(board->last_action, sizeof(board->last_action), " | Temple blessed %d %s", count,
+                         count == 1 ? "army" : "armies");
+            else
+                snprintf(board->last_action, sizeof(board->last_action), " | No new blessings at this temple");
+        }
+        break;
+    }
     case END_TURN:
         board->city = -1;
         w2c_endTurn(t);
@@ -505,6 +520,7 @@ int w2c_playBoardWindow(W2cTurn *turn, const char *army_file, const W2cBoardName
                                   "Pillage city",  "Sack city",        "Raze city"};
     for (unsigned i = 0; i < sizeof(names) / sizeof(names[0]); ++i)
         AppendMenuA(menu, MF_STRING, i + 1, names[i]);
+    AppendMenuA(menu, MF_GRAYED, BLESS, "Bless at temple");
     b->city_menu = CreatePopupMenu();
     AppendMenuA(bar, MF_POPUP, (UINT_PTR)b->city_menu, "&City");
     b->hero_menu = CreatePopupMenu();

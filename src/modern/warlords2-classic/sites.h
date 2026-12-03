@@ -13,6 +13,8 @@ typedef struct {
     W2cRandom *random;
 } W2cSiteSetup;
 
+int16_t w2c_selectedTemple(const W2cTurn *turn);
+int16_t w2c_blessArmiesAtTemple(W2cTurn *turn, int16_t site);
 int16_t w2c_itemReserved(const W2cItem *item);
 void w2c_markRichSites(W2cTurn *turn, W2cSiteSetup *sites);
 int w2c_loadItemPool(W2cSiteSetup *sites, int16_t reserved);

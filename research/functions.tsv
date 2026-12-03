@@ -6041,7 +6041,7 @@ warlords2-deluxe	2.2	6c24:0e7b	FUN_6c24_0e7b				321
 warlords2-deluxe	2.2	6c24:0fbc	FUN_6c24_0fbc				530
 warlords2-deluxe	2.2	6c24:11ce	FUN_6c24_11ce			w2d_chooseComputerHeroObjective	330
 warlords2-deluxe	2.2	6c24:1318	FUN_6c24_1318			w2d_searchAlliedSite	374
-warlords2-deluxe	2.2	6c24:148e	FUN_6c24_148e				612
+warlords2-deluxe	2.2	6c24:148e	FUN_6c24_148e			rank_hero_targets	612
 warlords2-deluxe	2.2	6c24:16f2	FUN_6c24_16f2				429
 warlords2-deluxe	2.2	6c24:189f	FUN_6c24_189f			rank_hero_cities	771
 warlords2-deluxe	2.2	6c24:1ba2	FUN_6c24_1ba2			w2d_isComputerHeroSiteEligible	283
@@ -8479,7 +8479,7 @@ warlords2-deluxe	2.2.3	6c6c:0e7b	FUN_6c6c_0e7b				321
 warlords2-deluxe	2.2.3	6c6c:0fbc	FUN_6c6c_0fbc				530
 warlords2-deluxe	2.2.3	6c6c:11ce	FUN_6c6c_11ce			w2d_chooseComputerHeroObjective	330
 warlords2-deluxe	2.2.3	6c6c:1318	FUN_6c6c_1318			w2d_searchAlliedSite	374
-warlords2-deluxe	2.2.3	6c6c:148e	FUN_6c6c_148e				612
+warlords2-deluxe	2.2.3	6c6c:148e	FUN_6c6c_148e			rank_hero_targets	612
 warlords2-deluxe	2.2.3	6c6c:16f2	FUN_6c6c_16f2				429
 warlords2-deluxe	2.2.3	6c6c:189f	FUN_6c6c_189f			rank_hero_cities	771
 warlords2-deluxe	2.2.3	6c6c:1ba2	FUN_6c6c_1ba2			w2d_isComputerHeroSiteEligible	283
@@ -10935,7 +10935,7 @@ warlords2-deluxe	2.2.4	6c6e:0e7b	FUN_6c6e_0e7b				321
 warlords2-deluxe	2.2.4	6c6e:0fbc	FUN_6c6e_0fbc				530
 warlords2-deluxe	2.2.4	6c6e:11ce	FUN_6c6e_11ce			w2d_chooseComputerHeroObjective	330
 warlords2-deluxe	2.2.4	6c6e:1318	FUN_6c6e_1318			w2d_searchAlliedSite	374
-warlords2-deluxe	2.2.4	6c6e:148e	FUN_6c6e_148e				612
+warlords2-deluxe	2.2.4	6c6e:148e	FUN_6c6e_148e			rank_hero_targets	612
 warlords2-deluxe	2.2.4	6c6e:16f2	FUN_6c6e_16f2				429
 warlords2-deluxe	2.2.4	6c6e:189f	FUN_6c6e_189f			rank_hero_cities	771
 warlords2-deluxe	2.2.4	6c6e:1ba2	FUN_6c6e_1ba2			w2d_isComputerHeroSiteEligible	283
@@ -13418,7 +13418,7 @@ warlords2-deluxe	2.2.4-fast-pc	6c6e:0e7b	FUN_6c6e_0e7b				321
 warlords2-deluxe	2.2.4-fast-pc	6c6e:0fbc	FUN_6c6e_0fbc				530
 warlords2-deluxe	2.2.4-fast-pc	6c6e:11ce	FUN_6c6e_11ce			w2d_chooseComputerHeroObjective	330
 warlords2-deluxe	2.2.4-fast-pc	6c6e:1318	FUN_6c6e_1318			w2d_searchAlliedSite	374
-warlords2-deluxe	2.2.4-fast-pc	6c6e:148e	FUN_6c6e_148e				612
+warlords2-deluxe	2.2.4-fast-pc	6c6e:148e	FUN_6c6e_148e			rank_hero_targets	612
 warlords2-deluxe	2.2.4-fast-pc	6c6e:16f2	FUN_6c6e_16f2				429
 warlords2-deluxe	2.2.4-fast-pc	6c6e:189f	FUN_6c6e_189f			rank_hero_cities	771
 warlords2-deluxe	2.2.4-fast-pc	6c6e:1ba2	FUN_6c6e_1ba2			w2d_isComputerHeroSiteEligible	283
@@ -15867,7 +15867,7 @@ warlords2-deluxe	2.2.5-demo	6c58:0e7b	FUN_6c58_0e7b				321
 warlords2-deluxe	2.2.5-demo	6c58:0fbc	FUN_6c58_0fbc				530
 warlords2-deluxe	2.2.5-demo	6c58:11ce	FUN_6c58_11ce			w2d_chooseComputerHeroObjective	330
 warlords2-deluxe	2.2.5-demo	6c58:1318	FUN_6c58_1318			w2d_searchAlliedSite	374
-warlords2-deluxe	2.2.5-demo	6c58:148e	FUN_6c58_148e				612
+warlords2-deluxe	2.2.5-demo	6c58:148e	FUN_6c58_148e			rank_hero_targets	612
 warlords2-deluxe	2.2.5-demo	6c58:16f2	FUN_6c58_16f2				429
 warlords2-deluxe	2.2.5-demo	6c58:189f	FUN_6c58_189f			rank_hero_cities	771
 warlords2-deluxe	2.2.5-demo	6c58:1ba2	FUN_6c58_1ba2			w2d_isComputerHeroSiteEligible	283
@@ -18296,7 +18296,7 @@ warlords2-deluxe	2.2.6	6c97:0e7b	FUN_6c97_0e7b				321
 warlords2-deluxe	2.2.6	6c97:0fbc	FUN_6c97_0fbc				530
 warlords2-deluxe	2.2.6	6c97:11ce	FUN_6c97_11ce			w2d_chooseComputerHeroObjective	330
 warlords2-deluxe	2.2.6	6c97:1318	FUN_6c97_1318			w2d_searchAlliedSite	374
-warlords2-deluxe	2.2.6	6c97:148e	FUN_6c97_148e				612
+warlords2-deluxe	2.2.6	6c97:148e	FUN_6c97_148e			rank_hero_targets	612
 warlords2-deluxe	2.2.6	6c97:16f2	FUN_6c97_16f2				429
 warlords2-deluxe	2.2.6	6c97:189f	FUN_6c97_189f			rank_hero_cities	771
 warlords2-deluxe	2.2.6	6c97:1ba2	FUN_6c97_1ba2			w2d_isComputerHeroSiteEligible	283

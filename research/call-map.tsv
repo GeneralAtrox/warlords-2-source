@@ -2108,6 +2108,7 @@ warlords2-deluxe	2.2	order_multiple_computer_heroes	6c24:0000	6c24:00e9	w2d_sear
 warlords2-deluxe	2.2	order_multiple_computer_heroes	6c24:0000	6c24:0114	arrange_city_garrison	677b:0267	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	order_multiple_computer_heroes	6c24:0000	6c24:01ad	w2d_isComputerHeroSiteEligible	6c24:1ba2	Original DOS relative CALL
 warlords2-deluxe	2.2	order_multiple_computer_heroes	6c24:0000	6c24:01da	w2d_assignHeroSiteMission	6c24:0a7f	Original DOS relative CALL
+warlords2-deluxe	2.2	order_multiple_computer_heroes	6c24:0000	6c24:0316	rank_hero_targets	6c24:148e	Original DOS relative CALL
 warlords2-deluxe	2.2	order_multiple_computer_heroes	6c24:0000	6c24:0332	rank_hero_cities	6c24:189f	Original DOS relative CALL
 warlords2-deluxe	2.2	order_multiple_computer_heroes	6c24:0000	6c24:0340	w2d_chooseComputerHeroObjective	6c24:11ce	Original DOS relative CALL
 warlords2-deluxe	2.2	place_recruited_ally	a92f:148d	a92f:14bf	w2d_collectArmiesAt	7661:0087	Original DOS far CALL with overlay fixup
@@ -2127,6 +2128,8 @@ warlords2-deluxe	2.2	rank_assault_rivals	65ea:0f8e	65ea:12b9	w2d_getCityAt	8197:
 warlords2-deluxe	2.2	rank_hero_cities	6c24:189f	6c24:1a73	w2d_lordsDistance	6e3f:104f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	rank_hero_cities	6c24:189f	6c24:1aac	w2d_predictCityVictory	7359:1833	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	rank_hero_cities	6c24:189f	6c24:1b05	w2d_lordsDistance	6e3f:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	rank_hero_targets	6c24:148e	6c24:1532	w2d_isComputerHeroSiteEligible	6c24:1ba2	Original DOS relative CALL
+warlords2-deluxe	2.2	rank_hero_targets	6c24:148e	6c24:1565	w2d_lordsDistance	6e3f:104f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	rank_recruitment_city	6503:09cb	6503:0a1e	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	rank_recruitment_city	6503:09cb	6503:0a3d	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	rank_recruitment_city	6503:09cb	6503:0a5c	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
@@ -2415,6 +2418,7 @@ warlords2-deluxe	2.2.3	order_multiple_computer_heroes	6c6c:0000	6c6c:00e9	w2d_se
 warlords2-deluxe	2.2.3	order_multiple_computer_heroes	6c6c:0000	6c6c:0114	arrange_city_garrison	67c3:0267	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	order_multiple_computer_heroes	6c6c:0000	6c6c:01ad	w2d_isComputerHeroSiteEligible	6c6c:1ba2	Original DOS relative CALL
 warlords2-deluxe	2.2.3	order_multiple_computer_heroes	6c6c:0000	6c6c:01da	w2d_assignHeroSiteMission	6c6c:0a7f	Original DOS relative CALL
+warlords2-deluxe	2.2.3	order_multiple_computer_heroes	6c6c:0000	6c6c:0316	rank_hero_targets	6c6c:148e	Original DOS relative CALL
 warlords2-deluxe	2.2.3	order_multiple_computer_heroes	6c6c:0000	6c6c:0332	rank_hero_cities	6c6c:189f	Original DOS relative CALL
 warlords2-deluxe	2.2.3	order_multiple_computer_heroes	6c6c:0000	6c6c:0340	w2d_chooseComputerHeroObjective	6c6c:11ce	Original DOS relative CALL
 warlords2-deluxe	2.2.3	place_recruited_ally	a977:148d	a977:14bf	w2d_collectArmiesAt	76a9:0087	Original DOS far CALL with overlay fixup
@@ -2434,6 +2438,8 @@ warlords2-deluxe	2.2.3	rank_assault_rivals	6632:0f8e	6632:12b9	w2d_getCityAt	81d
 warlords2-deluxe	2.2.3	rank_hero_cities	6c6c:189f	6c6c:1a73	w2d_lordsDistance	6e87:104f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	rank_hero_cities	6c6c:189f	6c6c:1aac	w2d_predictCityVictory	73a1:1833	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	rank_hero_cities	6c6c:189f	6c6c:1b05	w2d_lordsDistance	6e87:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	rank_hero_targets	6c6c:148e	6c6c:1532	w2d_isComputerHeroSiteEligible	6c6c:1ba2	Original DOS relative CALL
+warlords2-deluxe	2.2.3	rank_hero_targets	6c6c:148e	6c6c:1565	w2d_lordsDistance	6e87:104f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	rank_recruitment_city	654b:09cb	654b:0a1e	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	rank_recruitment_city	654b:09cb	654b:0a3d	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	rank_recruitment_city	654b:09cb	654b:0a5c	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
@@ -2722,6 +2728,7 @@ warlords2-deluxe	2.2.4	order_multiple_computer_heroes	6c6e:0000	6c6e:00e9	w2d_se
 warlords2-deluxe	2.2.4	order_multiple_computer_heroes	6c6e:0000	6c6e:0114	arrange_city_garrison	67c5:0267	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	order_multiple_computer_heroes	6c6e:0000	6c6e:01ad	w2d_isComputerHeroSiteEligible	6c6e:1ba2	Original DOS relative CALL
 warlords2-deluxe	2.2.4	order_multiple_computer_heroes	6c6e:0000	6c6e:01da	w2d_assignHeroSiteMission	6c6e:0a7f	Original DOS relative CALL
+warlords2-deluxe	2.2.4	order_multiple_computer_heroes	6c6e:0000	6c6e:0316	rank_hero_targets	6c6e:148e	Original DOS relative CALL
 warlords2-deluxe	2.2.4	order_multiple_computer_heroes	6c6e:0000	6c6e:0332	rank_hero_cities	6c6e:189f	Original DOS relative CALL
 warlords2-deluxe	2.2.4	order_multiple_computer_heroes	6c6e:0000	6c6e:0340	w2d_chooseComputerHeroObjective	6c6e:11ce	Original DOS relative CALL
 warlords2-deluxe	2.2.4	place_recruited_ally	a979:148d	a979:14bf	w2d_collectArmiesAt	76ab:0087	Original DOS far CALL with overlay fixup
@@ -2741,6 +2748,8 @@ warlords2-deluxe	2.2.4	rank_assault_rivals	6634:0f8e	6634:12b9	w2d_getCityAt	81e
 warlords2-deluxe	2.2.4	rank_hero_cities	6c6e:189f	6c6e:1a73	w2d_lordsDistance	6e89:104f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	rank_hero_cities	6c6e:189f	6c6e:1aac	w2d_predictCityVictory	73a3:1833	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	rank_hero_cities	6c6e:189f	6c6e:1b05	w2d_lordsDistance	6e89:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	rank_hero_targets	6c6e:148e	6c6e:1532	w2d_isComputerHeroSiteEligible	6c6e:1ba2	Original DOS relative CALL
+warlords2-deluxe	2.2.4	rank_hero_targets	6c6e:148e	6c6e:1565	w2d_lordsDistance	6e89:104f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	rank_recruitment_city	654d:09cb	654d:0a1e	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	rank_recruitment_city	654d:09cb	654d:0a3d	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	rank_recruitment_city	654d:09cb	654d:0a5c	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
@@ -3029,6 +3038,7 @@ warlords2-deluxe	2.2.4-fast-pc	order_multiple_computer_heroes	6c6e:0000	6c6e:00e
 warlords2-deluxe	2.2.4-fast-pc	order_multiple_computer_heroes	6c6e:0000	6c6e:0114	arrange_city_garrison	67c5:0267	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	order_multiple_computer_heroes	6c6e:0000	6c6e:01ad	w2d_isComputerHeroSiteEligible	6c6e:1ba2	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	order_multiple_computer_heroes	6c6e:0000	6c6e:01da	w2d_assignHeroSiteMission	6c6e:0a7f	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	order_multiple_computer_heroes	6c6e:0000	6c6e:0316	rank_hero_targets	6c6e:148e	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	order_multiple_computer_heroes	6c6e:0000	6c6e:0332	rank_hero_cities	6c6e:189f	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	order_multiple_computer_heroes	6c6e:0000	6c6e:0340	w2d_chooseComputerHeroObjective	6c6e:11ce	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	place_recruited_ally	a979:148d	a979:14bf	w2d_collectArmiesAt	76ab:0087	Original DOS far CALL with overlay fixup
@@ -3048,6 +3058,8 @@ warlords2-deluxe	2.2.4-fast-pc	rank_assault_rivals	6634:0f8e	6634:12b9	w2d_getCi
 warlords2-deluxe	2.2.4-fast-pc	rank_hero_cities	6c6e:189f	6c6e:1a73	w2d_lordsDistance	6e89:104f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	rank_hero_cities	6c6e:189f	6c6e:1aac	w2d_predictCityVictory	73a3:1833	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	rank_hero_cities	6c6e:189f	6c6e:1b05	w2d_lordsDistance	6e89:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	rank_hero_targets	6c6e:148e	6c6e:1532	w2d_isComputerHeroSiteEligible	6c6e:1ba2	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	rank_hero_targets	6c6e:148e	6c6e:1565	w2d_lordsDistance	6e89:104f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	rank_recruitment_city	654d:09cb	654d:0a1e	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	rank_recruitment_city	654d:09cb	654d:0a3d	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	rank_recruitment_city	654d:09cb	654d:0a5c	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
@@ -3337,6 +3349,7 @@ warlords2-deluxe	2.2.5-demo	order_multiple_computer_heroes	6c58:0000	6c58:00e9	w
 warlords2-deluxe	2.2.5-demo	order_multiple_computer_heroes	6c58:0000	6c58:0114	arrange_city_garrison	67af:0267	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	order_multiple_computer_heroes	6c58:0000	6c58:01ad	w2d_isComputerHeroSiteEligible	6c58:1ba2	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	order_multiple_computer_heroes	6c58:0000	6c58:01da	w2d_assignHeroSiteMission	6c58:0a7f	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	order_multiple_computer_heroes	6c58:0000	6c58:0316	rank_hero_targets	6c58:148e	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	order_multiple_computer_heroes	6c58:0000	6c58:0332	rank_hero_cities	6c58:189f	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	order_multiple_computer_heroes	6c58:0000	6c58:0340	w2d_chooseComputerHeroObjective	6c58:11ce	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	place_recruited_ally	a851:148d	a851:14bf	w2d_collectArmiesAt	7695:0087	Original DOS far CALL with overlay fixup
@@ -3356,6 +3369,8 @@ warlords2-deluxe	2.2.5-demo	rank_assault_rivals	661e:0f8e	661e:12b9	w2d_getCityA
 warlords2-deluxe	2.2.5-demo	rank_hero_cities	6c58:189f	6c58:1a73	w2d_lordsDistance	6e73:104f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	rank_hero_cities	6c58:189f	6c58:1aac	w2d_predictCityVictory	738d:1833	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	rank_hero_cities	6c58:189f	6c58:1b05	w2d_lordsDistance	6e73:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	rank_hero_targets	6c58:148e	6c58:1532	w2d_isComputerHeroSiteEligible	6c58:1ba2	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	rank_hero_targets	6c58:148e	6c58:1565	w2d_lordsDistance	6e73:104f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	rank_recruitment_city	6537:09cb	6537:0a1e	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	rank_recruitment_city	6537:09cb	6537:0a3d	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	rank_recruitment_city	6537:09cb	6537:0a5c	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
@@ -3646,6 +3661,7 @@ warlords2-deluxe	2.2.6	order_multiple_computer_heroes	6c97:0000	6c97:00e9	w2d_se
 warlords2-deluxe	2.2.6	order_multiple_computer_heroes	6c97:0000	6c97:0114	arrange_city_garrison	67ee:0267	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	order_multiple_computer_heroes	6c97:0000	6c97:01ad	w2d_isComputerHeroSiteEligible	6c97:1ba2	Original DOS relative CALL
 warlords2-deluxe	2.2.6	order_multiple_computer_heroes	6c97:0000	6c97:01da	w2d_assignHeroSiteMission	6c97:0a7f	Original DOS relative CALL
+warlords2-deluxe	2.2.6	order_multiple_computer_heroes	6c97:0000	6c97:0316	rank_hero_targets	6c97:148e	Original DOS relative CALL
 warlords2-deluxe	2.2.6	order_multiple_computer_heroes	6c97:0000	6c97:0332	rank_hero_cities	6c97:189f	Original DOS relative CALL
 warlords2-deluxe	2.2.6	order_multiple_computer_heroes	6c97:0000	6c97:0340	w2d_chooseComputerHeroObjective	6c97:11ce	Original DOS relative CALL
 warlords2-deluxe	2.2.6	place_recruited_ally	a9a4:148d	a9a4:14bf	w2d_collectArmiesAt	76d4:0087	Original DOS far CALL with overlay fixup
@@ -3665,6 +3681,8 @@ warlords2-deluxe	2.2.6	rank_assault_rivals	665d:0f8e	665d:12b9	w2d_getCityAt	820
 warlords2-deluxe	2.2.6	rank_hero_cities	6c97:189f	6c97:1a73	w2d_lordsDistance	6eb2:104f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	rank_hero_cities	6c97:189f	6c97:1aac	w2d_predictCityVictory	73cc:1833	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	rank_hero_cities	6c97:189f	6c97:1b05	w2d_lordsDistance	6eb2:104f	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	rank_hero_targets	6c97:148e	6c97:1532	w2d_isComputerHeroSiteEligible	6c97:1ba2	Original DOS relative CALL
+warlords2-deluxe	2.2.6	rank_hero_targets	6c97:148e	6c97:1565	w2d_lordsDistance	6eb2:104f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	rank_recruitment_city	6576:09cb	6576:0a1e	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	rank_recruitment_city	6576:09cb	6576:0a3d	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	rank_recruitment_city	6576:09cb	6576:0a5c	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup

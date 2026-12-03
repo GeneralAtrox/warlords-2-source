@@ -1587,8 +1587,6 @@ warlords2-deluxe	2.2	6c24:0e7b	FUN_6c24_0e7b	6c24:0f7f	7359:0c3b	w2d_orderGarris
 warlords2-deluxe	2.2	6c24:0fbc	FUN_6c24_0fbc	6c24:1104	6e3f:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	6c24:0fbc	FUN_6c24_0fbc	6c24:112d	7359:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	6c24:0fbc	FUN_6c24_0fbc	6c24:119b	7359:0c3b	w2d_orderGarrisonAssault	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2	6c24:148e	FUN_6c24_148e	6c24:1532	6c24:1ba2	w2d_isComputerHeroSiteEligible	Original DOS relative CALL
-warlords2-deluxe	2.2	6c24:148e	FUN_6c24_148e	6c24:1565	6e3f:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	6c24:16f2	FUN_6c24_16f2	6c24:17b4	6c24:1cbd	w2d_isComputerHeroItemEligible	Original DOS relative CALL
 warlords2-deluxe	2.2	6c24:16f2	FUN_6c24_16f2	6c24:1857	6e3f:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	6e3f:0000	FUN_6e3f_0000	6e3f:0058	6c24:046c	w2d_collectDroppedHeroItems	Original DOS far CALL with overlay fixup
@@ -2105,8 +2103,6 @@ warlords2-deluxe	2.2.3	6c6c:0e7b	FUN_6c6c_0e7b	6c6c:0f7f	73a1:0c3b	w2d_orderGarr
 warlords2-deluxe	2.2.3	6c6c:0fbc	FUN_6c6c_0fbc	6c6c:1104	6e87:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	6c6c:0fbc	FUN_6c6c_0fbc	6c6c:112d	73a1:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	6c6c:0fbc	FUN_6c6c_0fbc	6c6c:119b	73a1:0c3b	w2d_orderGarrisonAssault	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.3	6c6c:148e	FUN_6c6c_148e	6c6c:1532	6c6c:1ba2	w2d_isComputerHeroSiteEligible	Original DOS relative CALL
-warlords2-deluxe	2.2.3	6c6c:148e	FUN_6c6c_148e	6c6c:1565	6e87:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	6c6c:16f2	FUN_6c6c_16f2	6c6c:17b4	6c6c:1cbd	w2d_isComputerHeroItemEligible	Original DOS relative CALL
 warlords2-deluxe	2.2.3	6c6c:16f2	FUN_6c6c_16f2	6c6c:1857	6e87:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	6e87:0000	FUN_6e87_0000	6e87:0058	6c6c:046c	w2d_collectDroppedHeroItems	Original DOS far CALL with overlay fixup
@@ -2624,8 +2620,6 @@ warlords2-deluxe	2.2.4	6c6e:0e7b	FUN_6c6e_0e7b	6c6e:0f7f	73a3:0c3b	w2d_orderGarr
 warlords2-deluxe	2.2.4	6c6e:0fbc	FUN_6c6e_0fbc	6c6e:1104	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	6c6e:0fbc	FUN_6c6e_0fbc	6c6e:112d	73a3:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	6c6e:0fbc	FUN_6c6e_0fbc	6c6e:119b	73a3:0c3b	w2d_orderGarrisonAssault	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.4	6c6e:148e	FUN_6c6e_148e	6c6e:1532	6c6e:1ba2	w2d_isComputerHeroSiteEligible	Original DOS relative CALL
-warlords2-deluxe	2.2.4	6c6e:148e	FUN_6c6e_148e	6c6e:1565	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	6c6e:16f2	FUN_6c6e_16f2	6c6e:17b4	6c6e:1cbd	w2d_isComputerHeroItemEligible	Original DOS relative CALL
 warlords2-deluxe	2.2.4	6c6e:16f2	FUN_6c6e_16f2	6c6e:1857	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	6e89:0000	FUN_6e89_0000	6e89:0058	6c6e:046c	w2d_collectDroppedHeroItems	Original DOS far CALL with overlay fixup
@@ -3139,8 +3133,6 @@ warlords2-deluxe	2.2.4-fast-pc	6c6e:0e7b	FUN_6c6e_0e7b	6c6e:0f7f	73a3:0c3b	w2d_o
 warlords2-deluxe	2.2.4-fast-pc	6c6e:0fbc	FUN_6c6e_0fbc	6c6e:1104	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	6c6e:0fbc	FUN_6c6e_0fbc	6c6e:112d	73a3:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	6c6e:0fbc	FUN_6c6e_0fbc	6c6e:119b	73a3:0c3b	w2d_orderGarrisonAssault	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.4-fast-pc	6c6e:148e	FUN_6c6e_148e	6c6e:1532	6c6e:1ba2	w2d_isComputerHeroSiteEligible	Original DOS relative CALL
-warlords2-deluxe	2.2.4-fast-pc	6c6e:148e	FUN_6c6e_148e	6c6e:1565	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	6c6e:16f2	FUN_6c6e_16f2	6c6e:17b4	6c6e:1cbd	w2d_isComputerHeroItemEligible	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	6c6e:16f2	FUN_6c6e_16f2	6c6e:1857	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	6e89:0000	FUN_6e89_0000	6e89:0058	6c6e:046c	w2d_collectDroppedHeroItems	Original DOS far CALL with overlay fixup
@@ -3657,8 +3649,6 @@ warlords2-deluxe	2.2.5-demo	6c58:0e7b	FUN_6c58_0e7b	6c58:0f7f	738d:0c3b	w2d_orde
 warlords2-deluxe	2.2.5-demo	6c58:0fbc	FUN_6c58_0fbc	6c58:1104	6e73:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6c58:0fbc	FUN_6c58_0fbc	6c58:112d	738d:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6c58:0fbc	FUN_6c58_0fbc	6c58:119b	738d:0c3b	w2d_orderGarrisonAssault	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.5-demo	6c58:148e	FUN_6c58_148e	6c58:1532	6c58:1ba2	w2d_isComputerHeroSiteEligible	Original DOS relative CALL
-warlords2-deluxe	2.2.5-demo	6c58:148e	FUN_6c58_148e	6c58:1565	6e73:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6c58:16f2	FUN_6c58_16f2	6c58:17b4	6c58:1cbd	w2d_isComputerHeroItemEligible	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	6c58:16f2	FUN_6c58_16f2	6c58:1857	6e73:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6e73:0000	FUN_6e73_0000	6e73:0058	6c58:046c	w2d_collectDroppedHeroItems	Original DOS far CALL with overlay fixup
@@ -4156,8 +4146,6 @@ warlords2-deluxe	2.2.6	6c97:0e7b	FUN_6c97_0e7b	6c97:0f7f	73cc:0c3b	w2d_orderGarr
 warlords2-deluxe	2.2.6	6c97:0fbc	FUN_6c97_0fbc	6c97:1104	6eb2:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	6c97:0fbc	FUN_6c97_0fbc	6c97:112d	73cc:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	6c97:0fbc	FUN_6c97_0fbc	6c97:119b	73cc:0c3b	w2d_orderGarrisonAssault	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.6	6c97:148e	FUN_6c97_148e	6c97:1532	6c97:1ba2	w2d_isComputerHeroSiteEligible	Original DOS relative CALL
-warlords2-deluxe	2.2.6	6c97:148e	FUN_6c97_148e	6c97:1565	6eb2:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	6c97:16f2	FUN_6c97_16f2	6c97:17b4	6c97:1cbd	w2d_isComputerHeroItemEligible	Original DOS relative CALL
 warlords2-deluxe	2.2.6	6c97:16f2	FUN_6c97_16f2	6c97:1857	6eb2:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	6eb2:0000	FUN_6eb2_0000	6eb2:0058	6c97:046c	w2d_collectDroppedHeroItems	Original DOS far CALL with overlay fixup

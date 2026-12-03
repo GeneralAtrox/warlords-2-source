@@ -316,6 +316,17 @@ static int rank_hero_cities(W2DSavedCitySession *s, int id, W2DComputerHeroes *h
     return 1;
 }
 
+static int hero_site_already_assigned(const W2DSavedCitySession *s, const W2DComputerHeroes *heroes,
+                                      int slot, int site)
+{
+    for (int i=0; i<6; ++i) {
+        if (i==slot || heroes->army[i]<0) continue;
+        const W2DArmy *hero=s->map.armies+heroes->army[i];
+        if ((hero->bytes14to17[0]&15)==3 && (hero->bytes14to17[1]>>1)==site) return 1;
+    }
+    return 0;
+}
+
 static int rank_hero_targets(W2DSavedCitySession *s, W2DComputerHeroes *h, int slot)
 {
     W2DSavedPlayer *p=s->player;
@@ -335,8 +346,8 @@ static int rank_hero_targets(W2DSavedCitySession *s, W2DComputerHeroes *h, int s
         const W2DRuin *r=s->map.ruins+i;
         int is_temple=r->kind==1;
         if (is_temple && temple>=4) return 0;
-        if (w2d_isComputerHeroSiteEligible(s,(int16_t)i,(int16_t)id) &&
-            (!is_temple || !(hero->flags&(2u<<temple)))) {
+        int available=is_temple ? !(hero->flags&(2u<<temple)) : !hero_site_already_assigned(s,h,slot,i);
+        if (available && w2d_isComputerHeroSiteEligible(s,(int16_t)i,(int16_t)id)) {
             int d=distance(r->position,at);
             if (d<=site_range && d<h->site_distance) {
                 h->site=(int16_t)i;
@@ -386,6 +397,18 @@ static int order_multiple_computer_heroes(W2DSavedCitySession *s, W2DComputerHer
         for (int attempt=0; attempt<2 && hero->movement>=(attempt ? 4 : 2); ++attempt) {
             int continuing=(hero->bytes14to17[0]&15)==3;
             int site=hero->bytes14to17[1]>>1;
+            if (continuing && (site>=s->map.ruin_count ||
+                               !w2d_isComputerHeroSiteEligible(s,(int16_t)site,(int16_t)id))) {
+                for (int i=s->map.army_count; i-- > 0;) {
+                    W2DArmy *unit=s->map.armies+i;
+                    if (unit->owner!=s->world.side || (unit->bytes14to17[0]&15)!=3 ||
+                        unit->position.x!=hero->position.x || unit->position.y!=hero->position.y) continue;
+                    unit->bytes14to17[0]&=0xf0;
+                    unit->bytes14to17[1]&=1;
+                    unit->order.x=unit->order.y=-1;
+                }
+                continuing=0;
+            }
             if (continuing) h->site=-1;
             else {
                 uint32_t seed=p->seed;

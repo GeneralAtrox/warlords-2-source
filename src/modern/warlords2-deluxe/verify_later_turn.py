@@ -115,8 +115,20 @@ def third_computer_opening(o):
     with ExitStack() as o.computer_checks:
         o.watch_computer(d.location('computerMain'),computer)
         o.watch_computer(d.location('armyAI'),planner)
+        def strategy_step(name,expected):
+            def compare(*_):
+                assert getattr(o.lib,'w2d_'+name)(ct.byref(s))
+                assert o.player.dialog==expected
+                o.same()
+                visited.append(name)
+            return compare
+        o.watch_computer(d.location('rankSites'),strategy_step('prepareComputerHeroOrder',6))
+        o.watch_computer(d.location('armyAI',0x121),strategy_step('orderComputerHeroToSite',7))
+        o.watch_computer(d.location('armyAI',0x258),strategy_step('processStandingArmyOrders',10))
+        o.watch_computer(d.location('armyAI',0x2b5),strategy_step('evaluateComputerCities',11))
         d.run('endTurn',instruction_limit=65000000)
-    assert visited==['computer','planner']
+    assert visited==['computer','planner','prepareComputerHeroOrder','orderComputerHeroToSite',
+                     'processStandingArmyOrders','evaluateComputerCities']
 
 
 def verify_second_strategy(o,cleared):

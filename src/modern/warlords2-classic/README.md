@@ -451,13 +451,28 @@ python src/modern/warlords2-classic/tests/defending_hero_dos.py `
 
 Resume the WC97 save with seed 17 and enter `end` four times to reach side 4 in round 21. Enter `step 56 W` to attack Sydney. Army 180 leads five units against side 2's three defenders. One attacker falls and the survivors take the city. Occupying or razing Sydney leaves 3,101 gold. Pillaging leaves 3,601 and sacking leaves 3,751. Seed 1 loses all five attackers and the defender keeps the city.
 
-Garmisch-P gives the two players an alternative sequence. With seed 1, end three turns, enter `step 5 W` to move the party out of the city, then `end`. Side 4's `step 25 N` attacks the two remaining garrison troops. One attacker falls. Pillaging Garmisch-P leaves side 4 with 3,601 gold. These sieges use the original city region, full defensive bonus, incoming production orders and opponent statistics. Human sieges involving heroes or the original large-victory history branch still require recovery. [Command sessions](tests/scenario_start.py) · [Siege code](combat.c)
+Garmisch-P gives the two players an alternative sequence. With seed 1, end three turns, enter `step 5 W` to move the party out of the city, then `end`. Side 4's `step 25 N` attacks the two remaining garrison troops. One attacker falls. Pillaging Garmisch-P leaves side 4 with 3,601 gold. These sieges use the original city region, full defensive bonus, incoming production orders and opponent statistics. [Command sessions](tests/scenario_start.py) · [Siege code](combat.c)
 
 Eight replays per edition compare the original response to each order, all four choices at Sydney, city records and all four map squares, every army, both treasuries, opponent records and the handoff to side 6. Two cases vary the starting rules or treasury. A relationship with low bits equal to one blocks the attack on Sydney. With side 2 holding 4,000 gold in its two cities, capture removes 2,000 and transfers 1,000 to the attacker. A treasury that starts at 29,999 therefore finishes at 30,999 in 1.02 and 1.02a, and 30,000 in 1.11. The same controlled case gives both players an incoming unit and sets an active city production order. The capture releases the former owner's incoming unit, preserves the attacker's and cancels the city order to Sydney. [Original siege replays](tests/player_city_dos.py) · [Per-edition evidence](name-map.tsv)
 
 ```powershell
 $research = "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
 python src/modern/warlords2-classic/tests/player_city_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV"
+```
+
+## Heroes and city battle histories
+
+In the WC97 Round A save, end three turns to play side 2 in round 21. With seed 1, `move 5 105 94` sends Roger from Garmisch-P to C. d'Ampezzo. He defeats five defenders, gains two experience points and takes 34 gold. At Garmisch-P, ending the turn with the hero and garrison still in place defeats side 4's seven-unit attack (`step 25 N`), at a cost of four defenders. Moving six units out first (`move ID 90 86` for IDs 5, 11, 26, 27, 32 and 84) leaves four defenders. Side 4 takes the city with three losses and records a victory under its side number.
+
+Seoul shows what happens when a named hero assaults a reinforced city. From the same save, end four turns to reach side 4. Move armies 147 and 43 to (84,69), then end three turns to reach side 2 in round 22. Enter `move 5 84 69`. Roger approaches the four-square city from the south and engages at (84,70). Seed 1 kills eight defenders, awards two experience, transfers 39 gold and records the city ID and Roger's name. Seed 2 kills four defenders before Roger falls. The original writes his death with the city ID and leaves all nine carried items at (84,70). Both sequences continue through side 4's turn.
+
+All three DOS editions call the same two-slot history writer for a city victory when the defender count is at least four and the combined starting rosters contain at least eight units. The replay checks its six 16-bit argument words and name, every army, all item locations, packed hero history and advancement, both players' gold, the city, and the subsequent turn. Two separate replays change only the priorities in a full history record. The victory replaces priority 7 when the two slots hold 2 and 7, and preserves both slots when they hold 1 and 4. Warlords III also records named city victories, with a different defender threshold. Classic's thresholds and event layout come from each Classic executable. [Original executable replays](tests/hero_siege_dos.py) · [Function and address evidence](name-map.tsv) · [Warlords III battle history](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/Fight.cpp#L926)
+
+```powershell
+$research = "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
+python src/modern/warlords2-classic/tests/hero_siege_dos.py `
   build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
   $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV"
 ```

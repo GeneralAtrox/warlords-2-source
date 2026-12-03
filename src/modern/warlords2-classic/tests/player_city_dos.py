@@ -14,6 +14,17 @@ from play_dos import load_parts
 from production_dos import army_bytes
 
 
+def compare_city_state(d, r, world, combat, snapshot, label):
+    for i in range(r.n):
+        row = 0x157d + 65*i
+        r.source[row+20] = d.ai.defence[i]
+        r.source[row+21] = r.cities[i].owner
+        r.source[row+22:row+26] = bytes(r.queues[i].units)
+        r.source[row+47] = world.region[i]
+    snapshot(label)
+    compare_hero_records(d,r,combat,label)
+
+
 def siege(d, lib, r, world, combat, snapshot, end_turn):
     prepare_battle(d)
     def select(index):
@@ -21,14 +32,7 @@ def siege(d, lib, r, world, combat, snapshot, end_turn):
         lib.w2c_selectArmyGroup(ct.byref(r.turn),ct.byref(r.armies[index]))
         assert r.world.group_count == d.word(d.groups)
     def compare(label):
-        for i in range(r.n):
-            row = 0x157d + 65*i
-            r.source[row+20] = d.ai.defence[i]
-            r.source[row+21] = r.cities[i].owner
-            r.source[row+22:row+26] = bytes(r.queues[i].units)
-            r.source[row+47] = world.region[i]
-        snapshot(label)
-        compare_hero_records(d,r,combat,label)
+        compare_city_state(d, r, world, combat, snapshot, label)
     # The positive-loot path formats a dialog. Leave the historical balance
     # transfer, the city takeover and all three ownership scans executable.
     for i in (21,22,23):

@@ -1097,7 +1097,7 @@ warlords2-classic	1.02	6d51:1161	FUN_6d51_1161				59
 warlords2-classic	1.02	6d51:119c	FUN_6d51_119c				59
 warlords2-classic	1.02	6d51:11d7	FUN_6d51_11d7				78
 warlords2-classic	1.02	6d51:1225	FUN_6d51_1225				31
-warlords2-classic	1.02	6d51:1244	FUN_6d51_1244			w2c_recordHeroDeath	235
+warlords2-classic	1.02	6d51:1244	FUN_6d51_1244			w2c_recordBattleHistory	235
 warlords2-classic	1.02	6d51:132f	FUN_6d51_132f				487
 warlords2-classic	1.02	6d51:1516	auto_ui_history_events				398
 warlords2-classic	1.02	6d51:16ba	FUN_6d51_16ba				544
@@ -2697,7 +2697,7 @@ warlords2-classic	1.02a	6d1c:1161	FUN_6d1c_1161				59
 warlords2-classic	1.02a	6d1c:119c	FUN_6d1c_119c				59
 warlords2-classic	1.02a	6d1c:11d7	FUN_6d1c_11d7				78
 warlords2-classic	1.02a	6d1c:1225	FUN_6d1c_1225				31
-warlords2-classic	1.02a	6d1c:1244	FUN_6d1c_1244			w2c_recordHeroDeath	235
+warlords2-classic	1.02a	6d1c:1244	FUN_6d1c_1244			w2c_recordBattleHistory	235
 warlords2-classic	1.02a	6d1c:132f	FUN_6d1c_132f				487
 warlords2-classic	1.02a	6d1c:1516	FUN_6d1c_1516				398
 warlords2-classic	1.02a	6d1c:16ba	FUN_6d1c_16ba				544
@@ -4328,7 +4328,7 @@ warlords2-classic	1.11	6fd7:1179	FUN_6fd7_1179				59
 warlords2-classic	1.11	6fd7:11b4	FUN_6fd7_11b4				59
 warlords2-classic	1.11	6fd7:11ef	FUN_6fd7_11ef				78
 warlords2-classic	1.11	6fd7:123d	FUN_6fd7_123d				31
-warlords2-classic	1.11	6fd7:125c	FUN_6fd7_125c			w2c_recordHeroDeath	250
+warlords2-classic	1.11	6fd7:125c	FUN_6fd7_125c			w2c_recordBattleHistory	250
 warlords2-classic	1.11	6fd7:1356	FUN_6fd7_1356				181
 warlords2-classic	1.11	6fd7:140b	FUN_6fd7_140b				305
 warlords2-classic	1.11	6fd7:153d	FUN_6fd7_153d				398

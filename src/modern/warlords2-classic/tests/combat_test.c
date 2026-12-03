@@ -149,6 +149,14 @@ static int field_formation(void)
     if (!w2c_prepareCityBattle(&turn, &battle, 0) || battle.defender_count != 3 ||
         battle.defenders[0].strength != 8)
         return 0;
+    units[1].type = 28;
+    if (!w2c_prepareCityBattle(&turn, &battle, 0) || battle.defender_count != 3 ||
+        (battle.defenders[0].type != 28 && battle.defenders[1].type != 28 && battle.defenders[2].type != 28))
+        return 0;
+    combat.heroes = NULL;
+    if (w2c_prepareCityBattle(&turn, &battle, 0))
+        return 0;
+    combat.heroes = &heroes;
     city.owner = 2;
     return !w2c_prepareCityBattle(&turn, &battle, 0);
 }

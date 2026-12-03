@@ -121,6 +121,24 @@ def run(native, dos, dosbox, install, save=None):
                              hero_turn + ["step 5 W", "end", "step 25 N", "pillage", "end"],
                              ["Army 125 captured Garmisch-P at 91,86. Attacker losses 1, defender losses 2.",
                               "City 30: pillage. Treasury 3601.", "Round 21, side 6, gold"]))
+            sessions.append(("ROUND.SAV", save, ["--resume","--seed","1"],
+                             hero_turn + ["move 5 105 94", "occupy", "end"],
+                             ["Army 5 captured C. d'Ampezzo at 105,94. Attacker losses 0, defender losses 5.",
+                              "City 41: occupy. Treasury 34.", "Round 21, side 4, gold"]))
+            reduce_garrison = [f"move {i} 90 86" for i in (5,11,26,27,32,84)]
+            sessions.append(("ROUND.SAV", save, ["--resume","--seed","1"],
+                             hero_turn + reduce_garrison + ["end", "step 25 N", "occupy", "end"],
+                             ["Army 125 captured Garmisch-P at 91,86. Attacker losses 3, defender losses 4.",
+                              "Round 21, side 6, gold"]))
+            sessions.append(("ROUND.SAV", save, ["--resume","--seed","1"],
+                             hero_turn + ["end", "step 25 N", "end"],
+                             ["Army 125 was defeated at Garmisch-P at 91,86. Attacker losses 7, defender losses 4.",
+                              "Round 21, side 6, gold"]))
+            reinforce = hero_turn + ["end", "move 147 84 69", "move 43 84 69", "end", "end", "end", "move 5 84 69"]
+            for seed, tail, battle in ((1,["occupy"],"captured Seoul at 84,70. Attacker losses 0, defender losses 8."),
+                                       (2,[],"was defeated at Seoul at 84,70. Attacker losses 1, defender losses 4.")):
+                sessions.append(("ROUND.SAV", save, ["--resume","--seed",str(seed)], reinforce + tail + ["end"],
+                                 ["Army 5 " + battle, "Round 22, side 4, gold"]))
         for n, (short, base, args, commands, checks) in enumerate(sessions):
             for v, version in enumerate(("1.02", "1.02a", "1.11")):
                 inp = f"I{n}{v}.TXT"

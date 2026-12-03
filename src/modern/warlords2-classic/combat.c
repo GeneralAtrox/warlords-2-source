@@ -103,7 +103,7 @@ static int supported_fighter(const W2cCombat *combat, const W2cSelectedArmy *a, 
         return 0;
     if (a->type != 28)
         return a->type < 28;
-    return city < 0 && terrain != 6 && combat->heroes && a->experience >= 0 && a->experience < 40;
+    return terrain != 6 && combat->heroes && a->experience >= 0 && a->experience < 40;
 }
 
 /* A negative city selects the single contested square instead of a city footprint. */
@@ -155,7 +155,7 @@ int w2c_prepareLandBattle(W2cTurn *t, W2cBattle *b, int city)
     /* Victory in a large siege also writes a historical event. */
     if (city < 0 && !b->defender_count)
         return 0;
-    if (city >= 0 && b->defender_count > 3 && b->attacker_count + b->defender_count > 7)
+    if (!combat->heroes && city >= 0 && b->defender_count > 3 && b->attacker_count + b->defender_count > 7)
         return 0;
     int ground = w2c_combatTerrainClass(s->movement, world->encounter);
     BattleBonuses offence = group_bonuses(t, b->attackers, b->attacker_count, ground);
@@ -354,26 +354,26 @@ void w2c_addHeroExperience(W2cHeroBattleRecords *heroes, const W2cSelectedArmy *
     *record = (uint8_t)((*record & 3) | ((amount < 60 ? amount : 60) << 2));
 }
 
-static void w2c_recordHeroDeath(W2cTurn *t, const W2cSelectedArmy *a, int city)
+static void w2c_recordBattleHistory(W2cTurn *t, int side, uint8_t priority, int detail, int city, const char *name)
 {
     W2cHeroBattleRecords *heroes = t->computer->combat->heroes;
-    uint8_t *event = heroes->history[a->owner];
+    uint8_t *event = heroes->history[side];
     int slot = event[0];
     if (slot < 2)
         ++event[0];
     else {
         slot = event[1] <= event[2];
-        if (event[1 + slot] <= 1)
+        if (event[1 + slot] <= priority)
             return;
     }
-    event[1 + slot] = 1;
-    event[3 + 2 * slot] = (uint8_t)city;
-    event[4 + 2 * slot] = (uint8_t)((uint16_t)city >> 8);
-    event[7 + 2 * slot] = event[8 + 2 * slot] = 0;
-    const char *name = heroes->name[a->experience];
+    event[1 + slot] = priority;
+    event[3 + 2 * slot] = (uint8_t)detail;
+    event[4 + 2 * slot] = (uint8_t)((uint16_t)detail >> 8);
+    event[7 + 2 * slot] = (uint8_t)city;
+    event[8 + 2 * slot] = (uint8_t)((uint16_t)city >> 8);
     /* The two text slots are 16 bytes apart. DOS takes the terminating byte
      * from the hero name even when it falls into the following packed field. */
-    size_t destination = a->owner * sizeof(heroes->history[0]) + 11 + 16 * slot;
+    size_t destination = side * sizeof(heroes->history[0]) + 11 + 16 * slot;
     uint8_t *history = (uint8_t *)heroes->history;
     for (size_t i = 0; i < sizeof(heroes->name[0]); ++i, ++destination) {
         if (destination < sizeof(heroes->history))
@@ -439,6 +439,12 @@ static void w2c_applyBattleOutcome(W2cTurn *t, const W2cBattle *battle, int city
     W2cCombat *combat = t->computer->combat;
     int side = s->movement->search->current_side;
     w2c_recordBattleLosses(t, battle, side, defender);
+    if (city >= 0 && combat->attacker_won && battle->defender_count > 3 &&
+        battle->attacker_count + battle->defender_count > 7) {
+        const W2cSelectedArmy *hero = t->selected_hero;
+        w2c_recordBattleHistory(t, side, 5, hero ? -1 : side, city,
+                                hero ? combat->heroes->name[hero->experience] : "");
+    }
     combat->attacker_losses = combat->defender_losses = 0;
     memset(s->armies, 0, sizeof(s->armies));
     w->group_count = 0;
@@ -450,7 +456,7 @@ static void w2c_applyBattleOutcome(W2cTurn *t, const W2cBattle *battle, int city
                 w2c_addHeroExperience(combat->heroes, a, city >= 0 ? 2 : 1);
         } else {
             if (a->type == 28) {
-                w2c_recordHeroDeath(t, a, city);
+                w2c_recordBattleHistory(t, a->owner, 1, city, 0, combat->heroes->name[a->experience]);
                 w2c_dropDeadHeroItems(t, battle->attackers[i].index, combat->contact);
             }
             w2c_releaseArmy(a);
@@ -463,7 +469,7 @@ static void w2c_applyBattleOutcome(W2cTurn *t, const W2cBattle *battle, int city
         W2cSelectedArmy *a = &w->armies[fighter->index];
         if (!battle->defenders[i].alive) {
             if (a->type == 28) {
-                w2c_recordHeroDeath(t, a, city);
+                w2c_recordBattleHistory(t, a->owner, 1, city, 0, combat->heroes->name[a->experience]);
                 w2c_dropDeadHeroItems(t, fighter->index, combat->contact);
             }
             w2c_releaseArmy(a);

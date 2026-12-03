@@ -1609,7 +1609,7 @@ int w2c_runAssaultParty(W2cTurn *t, int index)
     return 1;
 }
 
-static void w2c_sendToPassiveNeutral(W2cTurn *t, int city, int army, int8_t reservations[100])
+static void w2c_sendToPassiveNeutral(W2cTurn *t, int city, int army, int8_t reservations[100], int *scout_instead)
 {
     const W2cSearch *map = rules(t);
     W2cComputer *ai = t->computer;
@@ -1621,7 +1621,11 @@ static void w2c_sendToPassiveNeutral(W2cTurn *t, int city, int army, int8_t rese
         int best = -1, best_score = 1000;
         for (int i = 6; i-- > 0;) {
             int other = next[i];
-            if (other == 255 || (player(t)->flags[other] & 1) || reservations[other] >= 3)
+            if (other == 255 || (player(t)->flags[other] & 1))
+                continue;
+            /* A known target rules out scouting even when its incoming quota is full. */
+            *scout_instead = 0;
+            if (reservations[other] >= 3)
                 continue;
             int score = w2c_dice(ai->random, 1, 10, 0) + cost[i] + 10 * reservations[other];
             if (cost[i] >= 41)
@@ -1651,7 +1655,7 @@ static void w2c_sendToPassiveNeutral(W2cTurn *t, int city, int army, int8_t rese
     }
 }
 
-static int collect_neutral_expeditions(W2cTurn *t, int city, int scouts, int roster[8])
+static int collect_neutral_expeditions(W2cTurn *t, int city, int scouts, int roster[8], int *reserves)
 {
     W2cPoint origin = rules(t)->cities[city].position;
     int distance = w2c_nearestArmyDistance(t, origin, -1);
@@ -1666,6 +1670,7 @@ static int collect_neutral_expeditions(W2cTurn *t, int city, int scouts, int ros
     for (int i = 0; i < 4; ++i)
         active |= strategy->plans[i].active != 0;
     keep += threats < 2 ? threats : 2;
+    *reserves = keep;
     int n = 0, flight_only = scouts && w2c_gameTurn(t) > 10;
     for (int i = t->world->army_count; i-- > 0 && n < 8;) {
         const W2cSelectedArmy *a = &t->world->armies[i];
@@ -1683,8 +1688,9 @@ static int collect_neutral_expeditions(W2cTurn *t, int city, int scouts, int ros
 
 static int muster_neutral_expeditions(W2cTurn *t, int city, int scouts, int8_t reservations[100])
 {
-    int roster[8];
-    int n = collect_neutral_expeditions(t, city, scouts, roster);
+    int roster[8], reserves;
+    int n = collect_neutral_expeditions(t, city, scouts, roster, &reserves);
+    int scout_instead = n && rules(t)->hidden_map;
     for (int dispatched = 0; dispatched < n; ++dispatched) {
         int best = -1, speed = 0;
         for (int j = n; j-- > 0;) {
@@ -1698,15 +1704,18 @@ static int muster_neutral_expeditions(W2cTurn *t, int city, int scouts, int8_t r
         }
         if (best < 0)
             break;
+        if (!reserves && rules(t)->hidden_map &&
+            w2c_nearestArmyDistance(t, rules(t)->cities[city].position, -1) < 15)
+            break;
         if (scouts)
             w2c_scoutFromCity(t, roster[best], city);
         else
-            w2c_sendToPassiveNeutral(t, city, roster[best], reservations);
+            w2c_sendToPassiveNeutral(t, city, roster[best], reservations, &scout_instead);
         if (t->computer->encounter_result)
             break;
         roster[best] = -1;
     }
-    return n != 0;
+    return scout_instead;
 }
 
 /* Passive neutral expeditions can only march to discovered objectives. */
@@ -1738,10 +1747,10 @@ void w2c_dispatchNeutralExpeditions(W2cTurn *t)
                     continue;
             }
             ++considered;
-            int has_expeditions = muster_neutral_expeditions(t, city, 0, reservations);
+            int scout_instead = muster_neutral_expeditions(t, city, 0, reservations);
             if (t->computer->encounter_result)
                 return;
-            if (has_expeditions && map->hidden_map) {
+            if (scout_instead) {
                 muster_neutral_expeditions(t, city, 1, reservations);
                 p->role[city] = 2;
             } else {

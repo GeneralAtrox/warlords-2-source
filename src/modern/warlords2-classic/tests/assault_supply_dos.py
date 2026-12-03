@@ -78,6 +78,23 @@ class AssaultSupplyDOS(CombatDOS):
             equal(identity, "random state", rng, self.cpu.mem_read(self.rng_state, 4))
             print(self.version, label, tuple(strategy.settings[0x3A // 2:0x42 // 2]), "matched", flush=True)
 
+        # Isolate the strength floor of one city from the other production choices.
+        queue = r.queues[0]
+        for size, strength in ((4, 2), (5, 2), (8, 2), (8, 3), (9, 3), (11, 3), (12, 3)):
+            ct.memmove(ct.addressof(strategy), original_strategy, len(original_strategy))
+            strategy.plan_count = 0
+            strategy.settings[1] = size
+            strategy.role[:r.n] = [5] + [7] * (r.n - 1)
+            for slot in range(3):
+                queue.strength[slot] = strength - int(r.traits[6 * queue.units[slot] + 5] == 1)
+            self.cpu.mem_write(self.map_data + 0x157D + 30, bytes(queue.strength))
+            self.cpu.mem_write(ai, bytes(strategy))
+            self.run("supplierReview", instruction_limit=8000000)
+            lib.w2c_reviewAssaultSuppliers(ct.byref(r.turn))
+            identity = self.version, "strength floor", size, strength
+            equal(identity, "player strategy", strategy, self.cpu.mem_read(ai, ct.sizeof(Player)))
+            print(*identity, strategy.settings[0x3A // 2], "matched", flush=True)
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

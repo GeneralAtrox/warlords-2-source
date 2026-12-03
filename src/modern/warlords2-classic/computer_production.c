@@ -73,6 +73,8 @@ int w2c_armySlotForPlan(W2cTurn *turn, int city, int16_t *slot)
     *slot = w2c_citySlotOfType(q, (int16_t)unit);
     int strength = q->strength[*slot] + (turn->unit_traits[q->units[*slot] * 6 + 5] == 1 ? 2 : 0);
     int size = player_for(turn)->settings[1];
+    if (map_of(turn)->edition == W2C_CLASSIC_111)
+        return (size < 9 || strength > 3) && (size < 5 || strength > 2);
     return (size < 12 || strength > 2) && (size < 8 || strength > 1);
 }
 

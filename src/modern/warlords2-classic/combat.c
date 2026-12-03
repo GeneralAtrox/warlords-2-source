@@ -122,8 +122,7 @@ static int prepare_land_battle(W2cTurn *t, W2cBattle *b, int city)
     int terrain = s->movement->map.classes[(uint8_t)tile];
     if (city < 0 && (terrain == 2 || terrain == 3 || terrain == 10))
         return 0;
-    if (!s->leader || (city < 0 && s->movement->search->hidden_map) || defender == side ||
-        (defender >= 8 && (city < 0 || defender != 15)))
+    if (!s->leader || defender == side || (defender >= 8 && (city < 0 || defender != 15)))
         return 0;
     memset(b, 0, sizeof(*b));
     int multiple = s->multiple;
@@ -538,7 +537,9 @@ static void w2c_applyBattleOutcome(W2cTurn *t, const W2cBattle *battle, int city
         w->tiles[index] &= (uint16_t)~0x2000u;
     if (city >= 0 && combat->attacker_won)
         capture_city(t, city, side);
-    else if (!combat->attacker_won)
+    else if (combat->attacker_won)
+        w2c_revealComputerSearchStep(t, combat->contact);
+    else
         w2c_refreshMapOwners(w);
 }
 

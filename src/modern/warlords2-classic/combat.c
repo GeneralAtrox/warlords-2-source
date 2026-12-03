@@ -86,6 +86,9 @@ int w2c_prepareLandBattle(W2cTurn *t, W2cBattle *b, int city)
     int side = s->movement->search->current_side;
     uint16_t tile = world->tiles[(unsigned)world->encounter.y * W2C_MAP_WIDTH + world->encounter.x];
     int defender = city >= 0 ? combat->cities[city].owner : (tile >> 8) & 15;
+    int terrain = s->movement->map.classes[(uint8_t)tile];
+    if (city < 0 && (terrain == 2 || terrain == 3 || terrain == 10 || terrain == 11))
+        return 0;
     if (!s->leader || t->selected_hero || s->movement->search->hidden_map ||
         (city >= 0 ? defender != 15 : defender >= 8 || defender == side) || t->computer->quest_active[side] ||
         (tile & 0x2000))
@@ -372,9 +375,22 @@ static int fight_land(W2cTurn *t, int city, int human, int entry_cost)
     }
     if (combat->attacker_won)
         w2c_checkRegularMedals(t, &battle);
-    if (!human)
+    if (!human) {
         w2c_refreshMapOwners(w);
+        if (t->service)
+            t->service(t, W2C_SHOW_COMPUTER_BATTLE, 0);
+    }
     return 1;
+}
+
+int w2c_fightComputerFieldArmy(W2cTurn *t)
+{
+    if (!fight_land(t, -1, 0, 0))
+        return -1;
+    int survivors = t->world->group_count;
+    if (survivors)
+        w2c_stackMovementMode(t);
+    return survivors;
 }
 
 static int w2c_fightNeutralCity(W2cTurn *t, int city)

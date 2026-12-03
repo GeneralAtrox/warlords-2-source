@@ -114,6 +114,8 @@ warlords2-classic	1.02	w2c_enterOrAttackNeutralCity	1a8b:0254	1a8b:03ea	w2c_figh
 warlords2-classic	1.02	w2c_evaluateComputerCities	59bf:0000	59bf:0007	w2c_markFlyingCities	59bf:09cf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_evaluateComputerCities	59bf:0000	59bf:000c	w2c_clearSeenCityFlags	59bf:0b55	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_evaluateComputerCities	59bf:0000	59bf:0185	w2c_neutralNeighbours	57ea:01f6	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_fightComputerFieldArmy	1a8b:0476	1a8b:0496	w2c_fightNeutralCity	67cc:124a	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_fightComputerFieldArmy	1a8b:0476	1a8b:04be	w2c_stackMovementMode	1c8c:0529	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_fightNeutralCity	67cc:124a	67cc:1311	w2c_prepareLandBattle	6a89:008b	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_fightNeutralCity	67cc:124a	67cc:133a	w2c_resolveBattle	67cc:08a6	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_fightNeutralCity	67cc:124a	67cc:1466	w2c_enterLandBattle	67cc:0522	UNCONDITIONAL_CALL
@@ -143,6 +145,7 @@ warlords2-classic	1.02	w2c_marchComputerArmies	5ad0:0000	5ad0:026c	w2c_nextCompu
 warlords2-classic	1.02	w2c_marchComputerStack	1a8b:0001	1a8b:0076	w2c_moveStack	1a8b:0c4f	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_marchComputerStack	1a8b:0001	1a8b:0129	w2c_enterOrAttackNeutralCity	1a8b:0254	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_marchComputerStack	1a8b:0001	1a8b:01b5	w2c_siteAt	828e:04b5	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_marchComputerStack	1a8b:0001	1a8b:0210	w2c_fightComputerFieldArmy	1a8b:0476	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_markRichSites	66d4:091e	66d4:0984	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_moveStack	1a8b:0c4f	1a8b:0c79	w2c_setMoveData	1555:1868	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_moveStack	1a8b:0c4f	1a8b:0c87	w2c_testMovement	1555:000a	UNCONDITIONAL_CALL
@@ -425,6 +428,8 @@ warlords2-classic	1.02a	w2c_enterOrAttackNeutralCity	1a96:0260	1a96:03f6	w2c_fig
 warlords2-classic	1.02a	w2c_evaluateComputerCities	597f:0000	597f:0007	w2c_markFlyingCities	597f:09cf	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_evaluateComputerCities	597f:0000	597f:000c	w2c_clearSeenCityFlags	597f:0b55	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_evaluateComputerCities	597f:0000	597f:0185	w2c_neutralNeighbours	57aa:01f6	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_fightComputerFieldArmy	1a96:0482	1a96:04a2	w2c_fightNeutralCity	678f:124a	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_fightComputerFieldArmy	1a96:0482	1a96:04ca	w2c_stackMovementMode	1c98:0525	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_fightNeutralCity	678f:124a	678f:1311	w2c_prepareLandBattle	6a4c:008b	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_fightNeutralCity	678f:124a	678f:133a	w2c_resolveBattle	678f:08a6	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_fightNeutralCity	678f:124a	678f:1466	w2c_enterLandBattle	678f:0522	UNCONDITIONAL_CALL
@@ -454,6 +459,7 @@ warlords2-classic	1.02a	w2c_marchComputerArmies	5a90:0000	5a90:0276	w2c_nextComp
 warlords2-classic	1.02a	w2c_marchComputerStack	1a96:000d	1a96:0082	w2c_moveStack	1a96:0c5b	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_marchComputerStack	1a96:000d	1a96:0135	w2c_enterOrAttackNeutralCity	1a96:0260	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_marchComputerStack	1a96:000d	1a96:01c1	w2c_siteAt	8287:04b5	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_marchComputerStack	1a96:000d	1a96:021c	w2c_fightComputerFieldArmy	1a96:0482	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_markRichSites	6697:091e	6697:0984	w2c_dice	7ec3:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_moveStack	1a96:0c5b	1a96:0c85	w2c_setMoveData	1555:1868	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_moveStack	1a96:0c5b	1a96:0c93	w2c_testMovement	1555:000a	UNCONDITIONAL_CALL
@@ -741,6 +747,8 @@ warlords2-classic	1.11	w2c_enterLandBattle	6a39:0522	6a39:05e9	w2c_heroFlightIte
 warlords2-classic	1.11	w2c_evaluateComputerCities	5b61:0000	5b61:0007	w2c_markFlyingCities	5b61:09cf	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_evaluateComputerCities	5b61:0000	5b61:000c	w2c_clearSeenCityFlags	5b61:0b55	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_evaluateComputerCities	5b61:0000	5b61:0185	w2c_neutralNeighbours	598c:01f6	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_fightComputerFieldArmy	1b54:04ea	1b54:050a	w2c_fightNeutralCity	6a39:12a7	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_fightComputerFieldArmy	1b54:04ea	1b54:0532	w2c_stackMovementMode	1d78:0531	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_fightNeutralCity	6a39:12a7	6a39:136e	w2c_prepareLandBattle	6cfb:008b	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_fightNeutralCity	6a39:12a7	6a39:1397	w2c_resolveBattle	6a39:08a6	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_fightNeutralCity	6a39:12a7	6a39:14c3	w2c_enterLandBattle	6a39:0522	UNCONDITIONAL_CALL
@@ -770,6 +778,7 @@ warlords2-classic	1.11	w2c_marchComputerArmies	5c85:0000	5c85:026c	w2c_nextCompu
 warlords2-classic	1.11	w2c_marchComputerStack	1b54:000d	1b54:0082	w2c_moveStack	1b54:0e87	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_marchComputerStack	1b54:000d	1b54:0107	w2c_getCityAt	8637:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_marchComputerStack	1b54:000d	1b54:0229	w2c_siteAt	8637:04b5	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_marchComputerStack	1b54:000d	1b54:0284	w2c_fightComputerFieldArmy	1b54:04ea	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_markRichSites	6920:0972	6920:09d8	w2c_dice	8217:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_moveStack	1b54:0e87	1b54:0eb1	w2c_setMoveData	1592:189d	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_moveStack	1b54:0e87	1b54:0ebf	w2c_testMovement	1592:0004	UNCONDITIONAL_CALL

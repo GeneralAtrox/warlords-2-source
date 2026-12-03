@@ -17,7 +17,7 @@ $game = 'C:/Games/Warlords II Classic'
 & build/native/src/modern/warlords2-classic/Release/W2START.exe "$game/TUTORIA/TUTORIA" "$game/TERRAIN0/ARMYTYPE.DAT" 1.02a 1 --play
 ```
 
-To play through the tutorial battle for Dragonwood, add `--seed 22` or `--seed 23` to the command above. Enter `end` twice in 1.02 or 1.02a, or three times in 1.11. With seed 22, the neutral garrison holds. With seed 23, the army from Skullcrag captures the city. The human player gets control back in round 3 for 1.02 and 1.02a, or round 4 for 1.11.
+To play through the tutorial battle for Dragonwood, add `--seed 22` or `--seed 23` to the command above. Enter `end` twice in 1.02 or 1.02a, or three times in 1.11. With seed 22, the neutral garrison holds. With seed 23, the army from Skullcrag captures the city. The human player gets control back in round 3 for 1.02 and 1.02a, or round 4 for 1.11. In Classic, infantry sent to intercept the approaching computer army can trigger a field battle. If the computer wins, it can resume the same order and attack Dragonwood. [Replay of the Classic Tutorial expedition](src/modern/warlords2-classic/README.md)
 
 To attack Zekond yourself, start the tutorial with `--play --seed 22` and enter `move 3 50 69`. On victory, choose `occupy`, `pillage`, `sack` or `raze`. With seed 1 the defending city wins.
 

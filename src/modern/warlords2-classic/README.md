@@ -349,7 +349,7 @@ A field battle gathers defenders from the contested square in descending army-sl
 
 The comparison executes the actual DOS save-reader, attack, combat and handoff instructions in each release. It compares all 1,000 army slots, city records, map tiles, exploration and road overlays, treasuries, casualty counters, eight strategy records, diplomacy, viewport and RNG. Each release also matched 75 controlled formations spanning open ground, forest and hills with every pairing of the five stack effects. The later releases recognize fortification ability 4 on open land. The 1.02 executable ignores it. Warlords III's fight source provides a comparison for rosters and wounds. The Classic executable establishes the statistics layout and terrain rules. [Original field comparisons](tests/field_combat_dos.py) Â· [Portable combat checks](tests/combat_test.c) Â· [Warlords III fight source](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/Fight.cpp#L272)
 
-The connected path covers visible, unfortified land, human attackers and player-owned regular or specialty units. Hero and item effects, active quests, ships, fortified squares, hostile city conquests and computer-initiated field combat remain outside the verified path. The comparison supplies file reads from the local save and skips presentation calls. Original combat and turn decisions run from the executable.
+The connected path covers visible, unfortified land, human attackers and player-owned regular or specialty units. Hero and item effects, active quests, ships, fortified squares and hostile city conquests remain outside the verified path. The comparison supplies file reads from the local save and skips presentation calls. Original combat and turn decisions run from the executable.
 
 ```powershell
 $research = "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
@@ -362,4 +362,19 @@ python src/modern/warlords2-classic/tests/field_combat_dos.py `
 "end","end","end","move 8 101 78","end","quit" | `
   & build/classic-native/src/modern/warlords2-classic/Release/W2START.exe `
     $save "$game/TERRAIN0/ARMYTYPE.DAT" 1.02 --resume --seed 42
+```
+
+## Computer field battles
+
+In the shipped Tutorial, order human infantry 3 toward (41,54) and end the turn. Repeat the move and end-turn commands. This places the unit in the path of army 5, the computer's expedition from Skullcrag to Dragonwood. On seed 1, the computer wins the field battle and enters its original destination at (40,55) in the same order. Its second victory captures Dragonwood. On seed 22, the human defenders hold and the expedition ends. Versions 1.02 and 1.02a hand control back to the player in round 4. Version 1.11 sends the expedition one round later and hands back round 5.
+
+The resident movement wrapper dispatches field contact to `1a8b:0476`, `1a96:0482` or `1b54:04ea`, respectively. The handler calls the same computer battle controller used for the siege, counts surviving selections, and recalculates the group's movement mode if anyone survived. Its caller continues to the original destination on a positive count. The console reports each battle as it happens, including both contacts during a single turn. Warlords III has a corresponding check for surviving attackers before continuing movement. [Classic computer orders](computer_armies.c) · [Classic combat](combat.c) · [Warlords III computer combat](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/Aimove.cpp#L172)
+
+The six comparisons run the original startup, human movement, computer orders and combat. They check the army pool, map, casualties, all eight strategy records and random state immediately after each field or city battle. They also compare economy, cities, diplomacy, viewport and next player at each turn boundary. The tests intercept presentation and DOS services. Regular armies on visible, unfortified land are covered. [Original expedition comparisons](tests/computer_field_dos.py) · [Windows and DOS sessions](tests/scenario_start.py) · [Per-edition names](name-map.tsv)
+
+```powershell
+python src/modern/warlords2-classic/tests/computer_field_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
+  "C:/Games/Warlords II Classic"
 ```

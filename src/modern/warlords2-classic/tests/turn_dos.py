@@ -393,6 +393,33 @@ def compare_turn(dos, lib, case):
         assert (armies[0].position.x,armies[0].position.y,armies[0].points)==(14,10,4),name
 
 
+def compare_diplomacy_flags(dos, lib):
+    turn, world, selection, system, rules = Turn(), World(), Selection(), System(), Rules()
+    turn.world, world.selection = ct.pointer(world), ct.pointer(selection)
+    selection.system, system.search = ct.pointer(system), ct.addressof(rules)
+    matrix = (U8 * 64)()
+    turn.diplomacy = matrix
+    lib.w2c_flagPendingDiplomacy.argtypes = [PT]
+    address = dos.map_data + 0x153b
+    cases = 0
+    for index, proposals in enumerate(itertools.product((-1, 0, 1), repeat=7)):
+        side = index % 8
+        rules.current_side = side
+        dos.cpu.mem_write(dos.side, struct.pack("<H", side))
+        matrix[:] = [(index + i * 73) & 255 for i in range(64)]
+        rivals = (n for n in range(8) if n != side)
+        for rival, change in zip(rivals, proposals):
+            cell = rival * 8 + side
+            current = 1 + (index + rival) % 2
+            matrix[cell] = (matrix[cell] & 0xf0) | ((current + change) << 2) | current
+        dos.cpu.mem_write(address, bytes(matrix))
+        dos.run("flagPendingDiplomacy")
+        lib.w2c_flagPendingDiplomacy(ct.byref(turn))
+        assert bytes(matrix) == bytes(dos.cpu.mem_read(address, 64)), (dos.version, side, proposals)
+        cases += 1
+    return cases
+
+
 def compare_city_lookup(dos, lib):
     rows = [(20,22,2), (22,20,5), (20,22,3), (50,50,15)]
     cities = (City*len(rows))()
@@ -447,4 +474,5 @@ if __name__=="__main__":
         dos=TurnDOS(b,version,args.research/"decompilation"/("classic-"+version))
         for case in scenarios: compare_turn(dos,lib,case)
         lookups = compare_city_lookup(dos,lib)
-        print(f"Classic {version}: {len(scenarios)} original turn loops, {lookups} city lookups.")
+        flags = compare_diplomacy_flags(dos,lib)
+        print(f"Classic {version}: {len(scenarios)} original turn loops, {lookups} city lookups, {flags} diplomacy states.")

@@ -36,22 +36,20 @@ void w2c_flagPendingDiplomacy(W2cTurn *turn)
 {
     int side = turn->world->selection->movement->search->current_side;
     uint8_t *own = &turn->diplomacy[side * 9];
-    int lower = 0, higher = 0;
-    *own &= (uint8_t)~0x30;
+    uint8_t flags = 0;
     for (int other = 0; other < 8; ++other) {
         if (other == side)
             continue;
         int entry = turn->diplomacy[other * 8 + side];
         int current = entry & 3, proposed = (entry >> 2) & 3;
+        if (proposed > current) {
+            flags = 0x10;
+            break;
+        }
         if (proposed < current)
-            lower = 1;
-        if (proposed > current)
-            higher = 1;
+            flags = 0x30;
     }
-    if (lower || higher)
-        *own |= 0x10;
-    if (lower && !higher)
-        *own |= 0x20;
+    *own = (uint8_t)((*own & ~0x30u) | flags);
 }
 
 void w2c_setTurnOrder(W2cTurn *turn)

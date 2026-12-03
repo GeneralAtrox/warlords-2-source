@@ -8,8 +8,6 @@ warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	17be:0662	7bab:0cfe	w2c_configure
 warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	17be:08ae	63fa:035e	w2c_sackCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	17be:08b6	63fa:046b	w2c_pillageCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	17be:08be	63fa:029f	w2c_razeCity	UNCONDITIONAL_CALL
-warlords2-classic	1.02	1a8b:0476	FUN_1a8b_0476	1a8b:0496	67cc:124a	w2c_fightNeutralCity	UNCONDITIONAL_CALL
-warlords2-classic	1.02	1a8b:0476	FUN_1a8b_0476	1a8b:04be	1c8c:0529	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1b62:0405	auto_tutorial_hook	1b62:04c0	1b62:007d	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1b62:0405	auto_tutorial_hook	1b62:04e0	8c07:06eb	w2c_selectArmyGroup	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1b62:0405	auto_tutorial_hook	1b62:0578	828e:044a	w2c_getCityAt	UNCONDITIONAL_CALL
@@ -545,8 +543,6 @@ warlords2-classic	1.02a	17c0:04d8	FUN_17c0_04d8	17c0:0662	7ba0:0d03	w2c_configur
 warlords2-classic	1.02a	17c0:04d8	FUN_17c0_04d8	17c0:08ae	63bd:035e	w2c_sackCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	17c0:04d8	FUN_17c0_04d8	17c0:08b6	63bd:046b	w2c_pillageCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	17c0:04d8	FUN_17c0_04d8	17c0:08be	63bd:029f	w2c_razeCity	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	1a96:0482	FUN_1a96_0482	1a96:04a2	678f:124a	w2c_fightNeutralCity	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	1a96:0482	FUN_1a96_0482	1a96:04ca	1c98:0525	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1b6e:0401	FUN_1b6e_0401	1b6e:04bc	1b6e:0079	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1b6e:0401	FUN_1b6e_0401	1b6e:04dc	8c11:06eb	w2c_selectArmyGroup	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1b6e:0401	FUN_1b6e_0401	1b6e:0574	8287:044a	w2c_getCityAt	UNCONDITIONAL_CALL
@@ -1082,8 +1078,6 @@ warlords2-classic	1.11	1800:04e8	FUN_1800_04e8	1800:08ce	662e:036e	w2c_sackCity	
 warlords2-classic	1.11	1800:04e8	FUN_1800_04e8	1800:08d6	662e:04b8	w2c_pillageCity	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1800:04e8	FUN_1800_04e8	1800:08de	662e:02af	w2c_razeCity	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1b54:0444	FUN_1b54_0444	1b54:045e	6a39:12a7	w2c_fightNeutralCity	UNCONDITIONAL_CALL
-warlords2-classic	1.11	1b54:04ea	FUN_1b54_04ea	1b54:050a	6a39:12a7	w2c_fightNeutralCity	UNCONDITIONAL_CALL
-warlords2-classic	1.11	1b54:04ea	FUN_1b54_04ea	1b54:0532	1d78:0531	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1c4e:040d	FUN_1c4e_040d	1c4e:04c8	1c4e:0085	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1c4e:040d	FUN_1c4e_040d	1c4e:04e8	8fc5:06f6	w2c_selectArmyGroup	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1c4e:040d	FUN_1c4e_040d	1c4e:0580	8637:044a	w2c_getCityAt	UNCONDITIONAL_CALL

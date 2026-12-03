@@ -2,6 +2,8 @@
 
 The C99 library reconstructs 104 routines across Deluxe 2.2, 2.2.3, 2.2.4, the 2.2.4 fast-PC build, the 2.2.5 limited-play demo and 2.2.6. The [name map](name-map.tsv) records 624 edition-specific entries with the original file offset, length, SHA-256, segmented address, naming evidence and verification method. Segmented addresses use Ghidra load segment 1000h.
 
+New-game verification currently begins after the computer strategy records are initialized. The original setup rolls three dice for each of eight sides at that earlier step. Fixed-clock hero names and combat results below apply to the recorded comparison state. Reproducing those outcomes from the original opening dialog requires restoring that initialization and checking the initial random state. Tournament save comparisons begin from an existing game.
+
 ## Movement and gameplay
 
 The library implements all 29 indexed entries of the movement overlay. All six original release images use the same relative entry offsets. The DOS direction routine is reached from `setShortDist`, and the movement-step routine is reached from route lookup, costing, port-city detection and camera tracking. The entry points and control flow match the donated Warlords III movement module. Shared names are marked as source equivalents. Deluxe retains its own cost and map rules. [Movement implementation](movement.c) · [Types and interfaces](movement.h) · [Pinned Warlords III source](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/newmv.cpp)

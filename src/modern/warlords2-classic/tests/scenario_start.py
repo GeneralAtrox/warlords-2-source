@@ -47,6 +47,12 @@ def run(native, dos, dosbox, install, save=None):
                               f"City 3: {choice}. Treasury {gold}.", "Round 2, side 0, gold"]))
         sessions.append(("TUTORIA", install/"TUTORIA/TUTORIA", ["1","--play","--seed","1"],
                          ["move 3 50 69","end"], ["Army 3 was defeated at Zekond", "Round 2, side 0, gold"]))
+        for seed, outcome, losses in ((1,"won","0, defender losses 1"),(22,"lost","1, defender losses 0")):
+            checks = [f"Army 5 {outcome} the field battle at 41,54. Attacker losses {losses}."]
+            if seed == 1:
+                checks.append("Army 5 captured Dragonwood at 40,55.")
+            sessions.append(("TUTORIA",install/"TUTORIA/TUTORIA",["1","--play","--seed",str(seed)],
+                             ["move 3 41 54","end"]*3,checks))
         if save:
             shutil.copyfile(save, work / "ROUND.SAV")
             sessions.append(
@@ -68,6 +74,9 @@ def run(native, dos, dosbox, install, save=None):
                 inp = f"I{n}{v}.TXT"
                 computer_attack = commands[0] == "move 3 58 64"
                 remaining = ["end"] if computer_attack and version == "1.11" else []
+                field_attack = commands[0] == "move 3 41 54"
+                if field_attack and version == "1.11":
+                    remaining = ["move 3 41 54", "end"]
                 data = ("\r\n".join(commands + remaining + ["quit"]) + "\r\n").encode("ascii")
                 (work / inp).write_bytes(data)
                 output = subprocess.run(
@@ -75,6 +84,8 @@ def run(native, dos, dosbox, install, save=None):
                 )
                 words = output.stdout.decode("cp437")
                 required = checks + ([f"Round {4 if version == '1.11' else 3}, side 0, gold"] if computer_attack else [])
+                if field_attack:
+                    required.append(f"Round {5 if version == '1.11' else 4}, side 0, gold")
                 if any(line not in words for line in required):
                     raise ValueError((short, version, words))
                 out = f"O{len(expected):02}.TXT"

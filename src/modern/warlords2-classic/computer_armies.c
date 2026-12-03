@@ -358,28 +358,35 @@ int w2c_marchComputerStack(W2cTurn *t, W2cPoint to, int silent)
     W2cSelection *s = t->world->selection;
     if (!s->leader || to.x < 0 || to.y < 0 || to.x >= W2C_MAP_WIDTH || to.y >= W2C_MAP_HEIGHT)
         return 0;
-    int result = w2c_moveStack(t->world, to, (int16_t)silent);
-    W2cSelectedArmy *a = s->leader;
-    if (a->destination.x == a->position.x && a->destination.y == a->position.y) {
-        result = 4;
-        a->destination.x = a->destination.y = -1;
-    }
-    int city_battle = 0;
-    int city = -1;
-    if (result == 5) {
-        int later = rules(t)->edition == W2C_CLASSIC_111;
-        W2cPoint tile = later ? t->world->encounter : to;
-        city = later ? w2c_getCityAt(t, tile) : a->vector >> 1;
-        city_battle = map_class(t, tile) == 10 && city >= 0 && city < rules(t)->city_count &&
-                      rules(t)->cities[city].owner != rules(t)->current_side;
-    }
-    if ((city_battle && !w2c_enterOrAttackNeutralCity(t, city)) || result == 3) {
-        /* The combat controller takes over at the encountered tile. Preserve the
-         * army and pending city/field order until a combat outcome is available. */
-        t->computer->encounter_result = (int16_t)result;
-        t->computer->encounter_army = (int16_t)(a - t->world->armies);
-        t->computer->encounter_target = t->world->encounter;
-        return result;
+    int result;
+    for (;;) {
+        result = w2c_moveStack(t->world, to, (int16_t)silent);
+        W2cSelectedArmy *a = s->leader;
+        if (a->destination.x == a->position.x && a->destination.y == a->position.y) {
+            result = 4;
+            a->destination.x = a->destination.y = -1;
+        }
+        int city_battle = 0;
+        int city = -1;
+        if (result == 5) {
+            int later = rules(t)->edition == W2C_CLASSIC_111;
+            W2cPoint tile = later ? t->world->encounter : to;
+            city = later ? w2c_getCityAt(t, tile) : a->vector >> 1;
+            city_battle = map_class(t, tile) == 10 && city >= 0 && city < rules(t)->city_count &&
+                          rules(t)->cities[city].owner != rules(t)->current_side;
+        }
+        int survivors = result == 3 ? w2c_fightComputerFieldArmy(t) : 0;
+        if (survivors > 0)
+            continue;
+        if ((city_battle && !w2c_enterOrAttackNeutralCity(t, city)) || survivors < 0) {
+            /* The combat controller takes over at the encountered tile. Preserve the
+             * army and pending city/field order until a combat outcome is available. */
+            t->computer->encounter_result = (int16_t)result;
+            t->computer->encounter_army = (int16_t)(a - t->world->armies);
+            t->computer->encounter_target = t->world->encounter;
+            return result;
+        }
+        break;
     }
     if (!silent || result == 2)
         for (int i = 0; i < 8; ++i)

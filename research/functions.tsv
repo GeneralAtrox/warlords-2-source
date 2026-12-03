@@ -309,7 +309,7 @@ warlords2-classic	1.02	1a4c:0348	auto_str_conv_lu_maxblock_lu_2				64
 warlords2-classic	1.02	1a4c:0388	auto_str_out_of_memory_at				93
 warlords2-classic	1.02	1a8b:0001	move_stack_to			w2c_marchComputerStack	587
 warlords2-classic	1.02	1a8b:0254	enter_or_attack_city			w2c_enterOrAttackNeutralCity	546
-warlords2-classic	1.02	1a8b:0476	FUN_1a8b_0476				82
+warlords2-classic	1.02	1a8b:0476	FUN_1a8b_0476			w2c_fightComputerFieldArmy	82
 warlords2-classic	1.02	1a8b:04c8	place_stack_at_step			w2c_placeStackAtStep	817
 warlords2-classic	1.02	1a8b:07f9	walk_path			w2c_walkPath	723
 warlords2-classic	1.02	1a8b:0acc	map_distance				24
@@ -1901,7 +1901,7 @@ warlords2-classic	1.02a	1a58:0344	FUN_1a58_0344				64
 warlords2-classic	1.02a	1a58:0384	FUN_1a58_0384				93
 warlords2-classic	1.02a	1a96:000d	FUN_1a96_000d			w2c_marchComputerStack	587
 warlords2-classic	1.02a	1a96:0260	FUN_1a96_0260			w2c_enterOrAttackNeutralCity	546
-warlords2-classic	1.02a	1a96:0482	FUN_1a96_0482				82
+warlords2-classic	1.02a	1a96:0482	FUN_1a96_0482			w2c_fightComputerFieldArmy	82
 warlords2-classic	1.02a	1a96:04d4	FUN_1a96_04d4			w2c_placeStackAtStep	817
 warlords2-classic	1.02a	1a96:0805	FUN_1a96_0805			w2c_walkPath	723
 warlords2-classic	1.02a	1a96:0ad8	FUN_1a96_0ad8				24
@@ -3511,7 +3511,7 @@ warlords2-classic	1.11	1b16:0384	FUN_1b16_0384				93
 warlords2-classic	1.11	1b54:000d	FUN_1b54_000d			w2c_marchComputerStack	691
 warlords2-classic	1.11	1b54:0413	FUN_1b54_0413				49
 warlords2-classic	1.11	1b54:0444	FUN_1b54_0444				166
-warlords2-classic	1.11	1b54:04ea	FUN_1b54_04ea				82
+warlords2-classic	1.11	1b54:04ea	FUN_1b54_04ea			w2c_fightComputerFieldArmy	82
 warlords2-classic	1.11	1b54:053c	FUN_1b54_053c			w2c_placeStackAtStep	817
 warlords2-classic	1.11	1b54:086d	FUN_1b54_086d			w2c_walkPath	741
 warlords2-classic	1.11	1b54:0b52	FUN_1b54_0b52			w2c_canUseLastMovePoint	434

@@ -110,8 +110,12 @@ static void order_notice(W2cSelection *unused, W2cOrderEvent notice)
         puts("No route.");
 }
 
+static void show_battle(void);
+
 static int16_t service(W2cTurn *t, W2cTurnEvent event, int16_t arg)
 {
+    if (event == W2C_SHOW_COMPUTER_BATTLE)
+        show_battle();
     if (event == W2C_ROLL_DIPLOMACY)
         return roll(NULL, arg, 0);
     if (event == W2C_ROLL_SIDE)
@@ -532,10 +536,7 @@ static void command_loop(void)
             continue;
         }
         if (!strcmp(line, "end")) {
-            unsigned previous = combat.battle_number;
             w2c_endTurn(&turn);
-            if (combat.battle_number != previous)
-                show_battle();
             continue;
         }
         int index, x, y;

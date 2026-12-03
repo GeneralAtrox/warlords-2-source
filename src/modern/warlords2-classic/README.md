@@ -656,6 +656,14 @@ The original comparisons validate 96 eligibility checks, 12 candidate scans, 48 
 
 The hidden-map search phase resumes existing orders on later turns. Heroes move first, regular scouts follow in descending army order, and the phase refreshes the number of flying and ground scouts. City-defense priorities can interrupt a hero's scouting order.
 
-Heroes rank enemy cities by distance, existing orders and simulated combat odds. Scouts can suspend exploration to march on a nearby city if diplomacy and the combat estimate allow it. The march uses the existing encounter handoff. Occupied and hidden-city battles and subsequent capture are only partially covered. [Original callers and editions](name-map.tsv)
+Heroes rank enemy cities by distance, existing orders and simulated combat odds. Scouts can suspend exploration to march on a nearby city if diplomacy and the combat estimate allow it. The original march either redirects the army or resolves the siege at the encountered city. [Original callers and editions](name-map.tsv)
 
 Across Classic 1.02, 1.02a and 1.11, the original scouting phase matches the army records, map visibility, scout counts and random state in six cases per edition. Two fixtures each advance through consecutive moving turns. The comparison also checks eight combat estimates, eight hero city choices and eight scout assault decisions per edition. [Original scouting and assault comparison](tests/scout_turn_dos.py)
+
+### Computer sieges and conquest
+
+The computer resolves occupied-city battles during its march on both visible and hidden maps. At contact it considers the defender's diplomatic stance and simulates combat before deciding whether to commit. An alternative destination changes the surviving party's city order and the same march continues. Victory transfers the city, part of the defender's treasury and all four map squares, cancels incoming production and reveals the city footprint under fog.
+
+An early capture from a human can lead to occupation, sacking or razing according to the computer's campaign settings, nearby allies and the value of the city's production. The 1.11 rules also account for whether razing is enabled. If a siege starts a war, the port records the original event priority and factions and leaves the event name empty. The original reads an unspecified string for that event.
+
+The original executable comparison replays eight orders per edition. It covers victory and defeat with and without fog, a rerouted assault, a truce broken at contact, sacking and razing. It compares the complete army pool and map, visibility, city records, treasuries, casualty totals, diplomacy, history and random state through the end of the march. [Original computer siege comparison](tests/computer_siege_dos.py) · [Function and caller evidence](name-map.tsv)

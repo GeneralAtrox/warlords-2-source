@@ -1,5 +1,6 @@
 #include "computer.h"
 #include "combat.h"
+#include "city_conquest.h"
 #include "sites.h"
 #include <stdlib.h>
 #include <string.h>
@@ -354,6 +355,61 @@ int w2c_issueSoloExpeditionOrder(W2cTurn *t, int army, int city)
     w2c_stackMovementMode(t);
     return 1;
 }
+static int chooseAlternateCity(W2cTurn *t, int war)
+{
+    W2cSelection *s = t->world->selection;
+    W2cMovement *movement = s->movement;
+    const W2cSearch *map = movement->search;
+    const W2cAIPlayer *strategy = player(t);
+    int side = map->current_side;
+    int preferred = strategy->settings[0x46 / 2];
+    w2c_scanThisArmyLoc(movement, s->group_movement_points, s->leader->position, s->status, s->bonus);
+    int best = -1, destination = -1;
+    for (int i = map->city_count; i-- > 0;) {
+        W2cPoint point = map->cities[i].position;
+        int owner = map->cities[i].owner;
+        if ((war && owner == side) || map_class(t, point) != 10 || i == preferred ||
+            (strategy->flags[i] & 1) ||
+            (owner != 15 && owner != side && (t->diplomacy[owner * 8 + side] & 3) != 2))
+            continue;
+        W2cPoint approach;
+        int cost = w2c_cityApproachCost(movement, (int16_t)i, &approach, 0);
+        if (approach.x < 0)
+            continue;
+        int chance = 15;
+        if (owner == side)
+            cost += 20;
+        else
+            chance = w2c_estimateComputerCityAttackAt(t, i, approach);
+        int score = -2;
+        if (chance >= 51 && cost < s->group_movement_points)
+            score = 400 + 10 * chance - cost;
+        else if (chance > 10)
+            score = 100 + 5 * chance - cost;
+        if (score > best) {
+            best = score;
+            destination = i;
+        }
+    }
+    return destination;
+}
+
+static int rerouteCityAssault(W2cTurn *t, int city, W2cPoint target)
+{
+    const W2cSearch *map = rules(t);
+    int side = map->current_side, defender = map->cities[city].owner;
+    if (defender >= 8 || (city == player(t)->settings[0x46 / 2] && t->selected_hero))
+        return city;
+    int estimate = w2c_estimateComputerCityAttackAt(t, city, target);
+    int war = (t->diplomacy[defender * 8 + side] & 3) == 2;
+    if (!t->levels[defender] && w2c_dice(t->computer->random, 1, 4, -1) == 0)
+        war = 1;
+    if (war && estimate >= 51)
+        return city;
+    int alternate = chooseAlternateCity(t, war);
+    return alternate < 0 ? city : alternate;
+}
+
 int w2c_marchComputerStack(W2cTurn *t, W2cPoint to, int silent)
 {
     W2cSelection *s = t->world->selection;
@@ -380,7 +436,22 @@ int w2c_marchComputerStack(W2cTurn *t, W2cPoint to, int silent)
         int survivors = result == 3 ? w2c_fightComputerFieldArmy(t) : 0;
         if (survivors > 0)
             continue;
-        if ((city_battle && !w2c_enterOrAttackNeutralCity(t, city)) || survivors < 0) {
+        if (city_battle) {
+            int destination = rerouteCityAssault(t, city, t->world->encounter);
+            if (destination != city) {
+                for (int i = 0; i < 8; ++i) {
+                    W2cSelectedArmy *unit = s->armies[i];
+                    if (unit) {
+                        unit->orders = (unit->orders & 0xf0) | 1;
+                        unit->vector = (uint8_t)((unit->vector & 1) | (destination << 1));
+                    }
+                }
+                to = rules(t)->cities[destination].position;
+                continue;
+            }
+        }
+        int former = city_battle ? rules(t)->cities[city].owner : -1;
+        if ((city_battle && !w2c_fightComputerCity(t, city)) || survivors < 0) {
             /* The combat controller takes over at the encountered tile. Preserve the
              * army and pending city/field order until a combat outcome is available. */
             t->computer->encounter_result = (int16_t)result;
@@ -388,6 +459,9 @@ int w2c_marchComputerStack(W2cTurn *t, W2cPoint to, int silent)
             t->computer->encounter_target = t->world->encounter;
             return result;
         }
+        if (city_battle && rules(t)->cities[city].owner == rules(t)->current_side &&
+            w2c_computerConquest(t, city, former))
+            chooseAlternateCity(t, 1);
         break;
     }
     if (result == 4 && order == 3 && t->selected_hero) {

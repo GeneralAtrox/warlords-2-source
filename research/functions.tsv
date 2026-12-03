@@ -308,7 +308,7 @@ warlords2-classic	1.02	1a4c:030c	auto_str_conv_lu_maxblock_lu				60
 warlords2-classic	1.02	1a4c:0348	auto_str_conv_lu_maxblock_lu_2				64
 warlords2-classic	1.02	1a4c:0388	auto_str_out_of_memory_at				93
 warlords2-classic	1.02	1a8b:0001	move_stack_to			w2c_marchComputerStack	587
-warlords2-classic	1.02	1a8b:0254	enter_or_attack_city			w2c_enterOrAttackNeutralCity	546
+warlords2-classic	1.02	1a8b:0254	enter_or_attack_city			w2c_fightComputerCity	546
 warlords2-classic	1.02	1a8b:0476	FUN_1a8b_0476			w2c_fightComputerFieldArmy	82
 warlords2-classic	1.02	1a8b:04c8	place_stack_at_step			w2c_placeStackAtStep	817
 warlords2-classic	1.02	1a8b:07f9	walk_path			w2c_walkPath	723
@@ -891,7 +891,7 @@ warlords2-classic	1.02	5db9:0af2	ai_rebuilding				223
 warlords2-classic	1.02	5db9:0bd1	ai_buy_production_type				178
 warlords2-classic	1.02	5db9:0c83	ai_city_for_type				298
 warlords2-classic	1.02	5db9:0dc9	ai_debug_log				5
-warlords2-classic	1.02	5e97:0000	FUN_5e97_0000				128
+warlords2-classic	1.02	5e97:0000	FUN_5e97_0000			w2c_computerConquest	128
 warlords2-classic	1.02	5e97:0080	ai_sage_visit				781
 warlords2-classic	1.02	5e97:038d	FUN_5e97_038d				301
 warlords2-classic	1.02	5e97:04ba	ai_phase_quick_attack				133
@@ -950,9 +950,9 @@ warlords2-classic	1.02	623c:15c5	FUN_623c_15c5			w2c_estimateComputerCityAttack	
 warlords2-classic	1.02	623c:1626	FUN_623c_1626				136
 warlords2-classic	1.02	623c:16ae	FUN_623c_16ae			w2c_visibleNearArmy	94
 warlords2-classic	1.02	623c:170c	FUN_623c_170c				101
-warlords2-classic	1.02	623c:1771	FUN_623c_1771				224
+warlords2-classic	1.02	623c:1771	FUN_623c_1771			rerouteCityAssault	224
 warlords2-classic	1.02	623c:1851	FUN_623c_1851				52
-warlords2-classic	1.02	623c:1885	FUN_623c_1885				456
+warlords2-classic	1.02	623c:1885	FUN_623c_1885			chooseAlternateCity	456
 warlords2-classic	1.02	623c:1a4d	FUN_623c_1a4d			w2c_armySlotForPlan	156
 warlords2-classic	1.02	623c:1ae9	FUN_623c_1ae9			w2c_replacementProductionSlot	136
 warlords2-classic	1.02	63f5:0000	FUN_63f5_0000			w2c_startAI	52
@@ -1022,7 +1022,7 @@ warlords2-classic	1.02	67cc:0522	FUN_67cc_0522			w2c_enterLandBattle	900
 warlords2-classic	1.02	67cc:08a6	combat_resolve			w2c_resolveBattle	453
 warlords2-classic	1.02	67cc:0a6b	after_battle			w2c_applyBattleOutcome	1644
 warlords2-classic	1.02	67cc:10d7	FUN_67cc_10d7			w2c_repositionCapitol	371
-warlords2-classic	1.02	67cc:124a	auto_ui_being_attacked			w2c_fightNeutralCity	1129
+warlords2-classic	1.02	67cc:124a	auto_ui_being_attacked			fight_land	1129
 warlords2-classic	1.02	67cc:16b3	FUN_67cc_16b3				26
 warlords2-classic	1.02	67cc:16cd	hero_drop_items			w2c_dropDeadHeroItems	361
 warlords2-classic	1.02	67cc:1836	FUN_67cc_1836				523
@@ -1031,7 +1031,7 @@ warlords2-classic	1.02	67cc:1aff	FUN_67cc_1aff			w2c_recordBattleLosses	1050
 warlords2-classic	1.02	67cc:1f19	military_advisor				311
 warlords2-classic	1.02	67cc:2050	FUN_67cc_2050				21
 warlords2-classic	1.02	67cc:2065	advisor_simulate_wins				67
-warlords2-classic	1.02	67cc:20a8	auto_ui_diplomacy_events				442
+warlords2-classic	1.02	67cc:20a8	auto_ui_diplomacy_events			declare_city_war	442
 warlords2-classic	1.02	67cc:2262	FUN_67cc_2262				18
 warlords2-classic	1.02	67cc:2274	auto_ui_medal_effect			w2c_checkRegularMedals	1024
 warlords2-classic	1.02	6a35:0000	FUN_6a35_0000				148
@@ -1900,7 +1900,7 @@ warlords2-classic	1.02a	1a58:0308	FUN_1a58_0308				60
 warlords2-classic	1.02a	1a58:0344	FUN_1a58_0344				64
 warlords2-classic	1.02a	1a58:0384	FUN_1a58_0384				93
 warlords2-classic	1.02a	1a96:000d	FUN_1a96_000d			w2c_marchComputerStack	587
-warlords2-classic	1.02a	1a96:0260	FUN_1a96_0260			w2c_enterOrAttackNeutralCity	546
+warlords2-classic	1.02a	1a96:0260	FUN_1a96_0260			w2c_fightComputerCity	546
 warlords2-classic	1.02a	1a96:0482	FUN_1a96_0482			w2c_fightComputerFieldArmy	82
 warlords2-classic	1.02a	1a96:04d4	FUN_1a96_04d4			w2c_placeStackAtStep	817
 warlords2-classic	1.02a	1a96:0805	FUN_1a96_0805			w2c_walkPath	723
@@ -2486,7 +2486,7 @@ warlords2-classic	1.02a	5d7b:0af2	FUN_5d7b_0af2				223
 warlords2-classic	1.02a	5d7b:0bd1	FUN_5d7b_0bd1				185
 warlords2-classic	1.02a	5d7b:0c8a	FUN_5d7b_0c8a				298
 warlords2-classic	1.02a	5d7b:0dd0	FUN_5d7b_0dd0				5
-warlords2-classic	1.02a	5e5a:0000	FUN_5e5a_0000				128
+warlords2-classic	1.02a	5e5a:0000	FUN_5e5a_0000			w2c_computerConquest	128
 warlords2-classic	1.02a	5e5a:0080	FUN_5e5a_0080				781
 warlords2-classic	1.02a	5e5a:038d	FUN_5e5a_038d				301
 warlords2-classic	1.02a	5e5a:04ba	FUN_5e5a_04ba				133
@@ -2549,9 +2549,9 @@ warlords2-classic	1.02a	61ff:15cc	FUN_61ff_15cc			w2c_estimateComputerCityAttack
 warlords2-classic	1.02a	61ff:162d	FUN_61ff_162d				136
 warlords2-classic	1.02a	61ff:16b5	FUN_61ff_16b5			w2c_visibleNearArmy	94
 warlords2-classic	1.02a	61ff:1713	FUN_61ff_1713				101
-warlords2-classic	1.02a	61ff:1778	FUN_61ff_1778				224
+warlords2-classic	1.02a	61ff:1778	FUN_61ff_1778			rerouteCityAssault	224
 warlords2-classic	1.02a	61ff:1858	FUN_61ff_1858				52
-warlords2-classic	1.02a	61ff:188c	FUN_61ff_188c				456
+warlords2-classic	1.02a	61ff:188c	FUN_61ff_188c			chooseAlternateCity	456
 warlords2-classic	1.02a	61ff:1a54	FUN_61ff_1a54			w2c_armySlotForPlan	156
 warlords2-classic	1.02a	61ff:1af0	FUN_61ff_1af0			w2c_replacementProductionSlot	136
 warlords2-classic	1.02a	63b8:0000	FUN_63b8_0000			w2c_startAI	52
@@ -2621,7 +2621,7 @@ warlords2-classic	1.02a	678f:0522	FUN_678f_0522			w2c_enterLandBattle	900
 warlords2-classic	1.02a	678f:08a6	FUN_678f_08a6			w2c_resolveBattle	453
 warlords2-classic	1.02a	678f:0a6b	FUN_678f_0a6b			w2c_applyBattleOutcome	1644
 warlords2-classic	1.02a	678f:10d7	FUN_678f_10d7			w2c_repositionCapitol	371
-warlords2-classic	1.02a	678f:124a	FUN_678f_124a			w2c_fightNeutralCity	1129
+warlords2-classic	1.02a	678f:124a	FUN_678f_124a			fight_land	1129
 warlords2-classic	1.02a	678f:16b3	FUN_678f_16b3				26
 warlords2-classic	1.02a	678f:16cd	FUN_678f_16cd			w2c_dropDeadHeroItems	361
 warlords2-classic	1.02a	678f:1836	FUN_678f_1836				523
@@ -2630,7 +2630,7 @@ warlords2-classic	1.02a	678f:1aff	FUN_678f_1aff			w2c_recordBattleLosses	1050
 warlords2-classic	1.02a	678f:1f19	FUN_678f_1f19				311
 warlords2-classic	1.02a	678f:2050	FUN_678f_2050				21
 warlords2-classic	1.02a	678f:2065	advisor_simulate_wins	advisor_simulate_wins	upstream label		67
-warlords2-classic	1.02a	678f:20a8	FUN_678f_20a8				442
+warlords2-classic	1.02a	678f:20a8	FUN_678f_20a8			declare_city_war	442
 warlords2-classic	1.02a	678f:2262	FUN_678f_2262				18
 warlords2-classic	1.02a	678f:2274	FUN_678f_2274			w2c_checkRegularMedals	1024
 warlords2-classic	1.02a	69f8:0000	FUN_69f8_0000				148
@@ -3510,7 +3510,7 @@ warlords2-classic	1.11	1b16:0344	FUN_1b16_0344				64
 warlords2-classic	1.11	1b16:0384	FUN_1b16_0384				93
 warlords2-classic	1.11	1b54:000d	FUN_1b54_000d			w2c_marchComputerStack	691
 warlords2-classic	1.11	1b54:0413	FUN_1b54_0413				49
-warlords2-classic	1.11	1b54:0444	FUN_1b54_0444				166
+warlords2-classic	1.11	1b54:0444	FUN_1b54_0444			w2c_fightComputerCity	166
 warlords2-classic	1.11	1b54:04ea	FUN_1b54_04ea			w2c_fightComputerFieldArmy	82
 warlords2-classic	1.11	1b54:053c	FUN_1b54_053c			w2c_placeStackAtStep	817
 warlords2-classic	1.11	1b54:086d	FUN_1b54_086d			w2c_walkPath	741
@@ -4113,7 +4113,7 @@ warlords2-classic	1.11	5fa1:0af2	FUN_5fa1_0af2				201
 warlords2-classic	1.11	5fa1:0bbc	FUN_5fa1_0bbc				152
 warlords2-classic	1.11	5fa1:0c54	FUN_5fa1_0c54				183
 warlords2-classic	1.11	5fa1:0d0b	FUN_5fa1_0d0b				5
-warlords2-classic	1.11	6073:0000	FUN_6073_0000				127
+warlords2-classic	1.11	6073:0000	FUN_6073_0000			w2c_computerConquest	127
 warlords2-classic	1.11	6073:0080	FUN_6073_0080				852
 warlords2-classic	1.11	6073:03d4	FUN_6073_03d4				301
 warlords2-classic	1.11	6073:0501	FUN_6073_0501				133
@@ -4174,9 +4174,9 @@ warlords2-classic	1.11	6470:15cc	FUN_6470_15cc			w2c_estimateComputerCityAttack	
 warlords2-classic	1.11	6470:162d	FUN_6470_162d				136
 warlords2-classic	1.11	6470:16b5	FUN_6470_16b5			w2c_visibleNearArmy	94
 warlords2-classic	1.11	6470:1713	FUN_6470_1713				101
-warlords2-classic	1.11	6470:1778	FUN_6470_1778				224
+warlords2-classic	1.11	6470:1778	FUN_6470_1778			rerouteCityAssault	224
 warlords2-classic	1.11	6470:1858	FUN_6470_1858				47
-warlords2-classic	1.11	6470:1887	FUN_6470_1887				456
+warlords2-classic	1.11	6470:1887	FUN_6470_1887			chooseAlternateCity	456
 warlords2-classic	1.11	6470:1a4f	FUN_6470_1a4f			w2c_armySlotForPlan	156
 warlords2-classic	1.11	6470:1aeb	FUN_6470_1aeb			w2c_replacementProductionSlot	136
 warlords2-classic	1.11	6629:0000	FUN_6629_0000			w2c_startAI	52
@@ -4249,7 +4249,7 @@ warlords2-classic	1.11	6a39:0a6b	FUN_6a39_0a6b			w2c_applyBattleOutcome	1737
 warlords2-classic	1.11	6a39:1134	FUN_6a39_1134			w2c_repositionCapitol	173
 warlords2-classic	1.11	6a39:11e1	FUN_6a39_11e1				194
 warlords2-classic	1.11	6a39:12a3	FUN_6a39_12a3				4
-warlords2-classic	1.11	6a39:12a7	FUN_6a39_12a7			w2c_fightNeutralCity	1127
+warlords2-classic	1.11	6a39:12a7	FUN_6a39_12a7			fight_land	1127
 warlords2-classic	1.11	6a39:170e	FUN_6a39_170e				26
 warlords2-classic	1.11	6a39:1728	FUN_6a39_1728			w2c_dropDeadHeroItems	361
 warlords2-classic	1.11	6a39:1891	FUN_6a39_1891				523
@@ -4258,7 +4258,7 @@ warlords2-classic	1.11	6a39:1b5a	FUN_6a39_1b5a			w2c_recordBattleLosses	1050
 warlords2-classic	1.11	6a39:1f74	FUN_6a39_1f74				311
 warlords2-classic	1.11	6a39:20ab	FUN_6a39_20ab				21
 warlords2-classic	1.11	6a39:20c0	FUN_6a39_20c0				67
-warlords2-classic	1.11	6a39:2103	FUN_6a39_2103				442
+warlords2-classic	1.11	6a39:2103	FUN_6a39_2103			declare_city_war	442
 warlords2-classic	1.11	6a39:22bd	FUN_6a39_22bd				18
 warlords2-classic	1.11	6a39:22cf	FUN_6a39_22cf			w2c_checkRegularMedals	1024
 warlords2-classic	1.11	6ca7:0000	FUN_6ca7_0000				148

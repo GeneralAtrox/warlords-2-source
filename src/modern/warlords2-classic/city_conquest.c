@@ -47,10 +47,10 @@ static void w2c_makeCityRuins(W2cTurn *t, int city)
     }
 }
 
-static void pay_loot(W2cTurn *t, int side, int16_t gold)
+static void pay_loot(W2cTurn *t, int side, int16_t gold, int computer)
 {
     int32_t total = (int32_t)t->gold[side] + gold;
-    if (t->world->selection->movement->search->edition == W2C_CLASSIC_111 && total > 30000)
+    if (!computer && t->world->selection->movement->search->edition == W2C_CLASSIC_111 && total > 30000)
         total = 30000;
     t->gold[side] = (int16_t)(uint16_t)total;
 }
@@ -61,11 +61,11 @@ static void change_diplomacy(W2cTurn *t, int side, int faces, int extra)
     t->diplomacy_score[side] = (int16_t)((uint16_t)t->diplomacy_score[side] + (uint16_t)penalty);
 }
 
-static int w2c_pillageCity(W2cTurn *t, int city, int side, int16_t gold)
+static int w2c_pillageCity(W2cTurn *t, int city, int side, int16_t gold, int computer)
 {
     if (!gold)
         return 0;
-    pay_loot(t, side, gold);
+    pay_loot(t, side, gold, computer);
     W2cCityProduction *q = &t->production[city];
     q->units[w2c_cityProductionCount(q) - 1] = -1;
     t->computer->city_defence[city] = (uint8_t)w2c_cityComputeDefence(q);
@@ -73,7 +73,7 @@ static int w2c_pillageCity(W2cTurn *t, int city, int side, int16_t gold)
     return 1;
 }
 
-static int w2c_sackCity(W2cTurn *t, int city, int side, int16_t gold)
+static int w2c_sackCity(W2cTurn *t, int city, int side, int16_t gold, int computer)
 {
     if (!gold)
         return 0;
@@ -82,7 +82,7 @@ static int w2c_sackCity(W2cTurn *t, int city, int side, int16_t gold)
     for (int i = 1; i < count; ++i)
         q->units[i] = -1;
     t->computer->city_defence[city] = (uint8_t)w2c_cityComputeDefence(q);
-    pay_loot(t, side, gold);
+    pay_loot(t, side, gold, computer);
     change_diplomacy(t, side, 10, 5);
     return 1;
 }
@@ -107,8 +107,8 @@ int w2c_finishConquest(W2cTurn *t, int city, W2cConquest decision)
         gold = w2c_cityPillageValue(t, city);
     else if (decision == W2C_SACK)
         gold = w2c_citySackValue(t, city);
-    if ((decision == W2C_PILLAGE && !w2c_pillageCity(t, city, side, gold)) ||
-        (decision == W2C_SACK && !w2c_sackCity(t, city, side, gold)) ||
+    if ((decision == W2C_PILLAGE && !w2c_pillageCity(t, city, side, gold, 0)) ||
+        (decision == W2C_SACK && !w2c_sackCity(t, city, side, gold, 0)) ||
         (decision == W2C_RAZE && !w2c_razeCity(t, city, side)) || decision < W2C_OCCUPY ||
         decision > W2C_RAZE)
         return 0;
@@ -119,4 +119,44 @@ int w2c_finishConquest(W2cTurn *t, int city, W2cConquest decision)
     else
         w2c_checkQuest(t, decision == W2C_RAZE ? W2C_QUEST_RAZED : W2C_QUEST_OCCUPIED, city, 0);
     return 1;
+}
+
+int w2c_computerConquest(W2cTurn *t, int city, int previous_owner)
+{
+    const W2cSearch *map = t->world->selection->movement->search;
+    int side = map->current_side;
+    const W2cAIPlayer *strategy = &t->computer->player[side];
+    if (previous_owner >= 8 || t->levels[previous_owner] || !t->levels[side] ||
+        !strategy->settings[0x42 / 2] || w2c_gameTurn(t) >= 10 || strategy->settings[0x46 / 2] == city)
+        return 0;
+
+    int late = map->edition == W2C_CLASSIC_111;
+    int16_t value = w2c_citySackValue(t, city);
+    if (value < 200) {
+        int allies = 0;
+        for (int i = 0; i < 6; ++i) {
+            int neighbour = t->world_map->neighbour[city][i];
+            if (neighbour < map->city_count && map->cities[neighbour].owner == side &&
+                t->world_map->cost[city][i] < 45)
+                ++allies;
+        }
+        if (allies > 2)
+            return 0;
+        if (!late || t->computer->combat->allow_raze)
+            return w2c_razeCity(t, city, side);
+    }
+    int region = t->world_map->region[city];
+    int free_to_loot = t->computer->personality[side] != 2 || (region < 8 && !t->levels[region]);
+    int sack = !late || (w2c_dice(t->computer->random, 1, 2, -1) && value >= 900) || free_to_loot;
+    if (sack) {
+        if (value) {
+            w2c_sackCity(t, city, side, value, 1);
+        } else {
+            int16_t pillage = w2c_cityPillageValue(t, city);
+            int pillage_allowed = !late || (w2c_dice(t->computer->random, 1, 2, -1) && pillage > 299) || free_to_loot;
+            if (pillage_allowed)
+                w2c_pillageCity(t, city, side, pillage, 1);
+        }
+    }
+    return 0;
 }

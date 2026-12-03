@@ -1,6 +1,6 @@
 # Warlords II source reconstruction
 
-Build Classic or Deluxe for Windows or 16-bit DOS. Both editions can start a scenario and play the tutorial battle for Zekond, including all four city capture decisions. Both currently use a text interface. Full matches are still under reconstruction.
+Build Classic or Deluxe for Windows or 16-bit DOS. Both editions can start a scenario and play the tutorial battle for Zekond, including all four city capture decisions. Classic uses text controls. On Windows, Deluxe also has a graphical map for selecting and moving armies. Full matches are still under reconstruction.
 
 - [Build and run the tests](BUILD.md)
 - [Warlords II Classic source](src/modern/warlords2-classic/README.md) · [Function naming evidence](src/modern/warlords2-classic/name-map.tsv)

@@ -52,7 +52,7 @@ def native_library(path):
 
 
 class Original:
-    def __init__(self, research, version):
+    def __init__(self, research, version, *, checksum_and_fade_services=True):
         work = research / "decompilation" / ("deluxe-" + version)
         info = json.loads((work / "input.json").read_text())
         builds = research / "references/local-builds"
@@ -100,6 +100,20 @@ class Original:
                         deltas.add((target - source) & 0xffff)
                         struct.pack_into("<H", rebased, field, target)
                     assert len(deltas) == 1 and rebased == body
+                elif name == "xSetPal":
+                    # The Borland map identifies both callees of _xSetPal.
+                    assert hashlib.sha256(donor).hexdigest() == "3dec316283604768825e9a502b90d8a8f830bf4ea2f53b75c72999ce39d2c27e"
+                    assert donor_body[0x13] == body[0x13] == 0x9a
+                    assert donor_body[0x2b] == body[0x2b] == 0xe8
+                    symbols = {r["symbol"]: r for r in records}
+                    off, seg = struct.unpack_from("<HH", donor_body, 0x14)
+                    assert int(symbols["_xGetResource"]["static_image_file_offset"], 16) == donor_offset + (seg - 0x1349)*16 + off - 0xb75
+                    rel, = struct.unpack_from("<h", donor_body, 0x2c)
+                    assert donor_offset + 0x2e + rel == int(symbols["_xSetPalette"]["static_image_file_offset"], 16)
+                    rebased = bytearray(donor_body)
+                    rebased[0x14:0x18] = body[0x14:0x18]
+                    rebased[0x3b:0x3d] = body[0x3b:0x3d]
+                    assert rebased == body
                 else:
                     assert donor_body == body
                 assert raw.count(body) == donor.count(donor_body) == 1
@@ -107,6 +121,8 @@ class Original:
         # Replace only external input/output boundaries. All movement code, CRC code
         # and palette arithmetic, as well as the real sqrt/conversion helpers, run.
         self.callbacks = {}
+        if not checksum_and_fade_services:
+            return
         for name, delta, service in [("xHandleCRC32", 0x37, "read"),
                                      ("xFadePortionToColor", 0x17, "get_palette"),
                                      ("xFadePortionToColor", 0xc0, "submit_palette")]:

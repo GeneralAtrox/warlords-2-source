@@ -5520,7 +5520,7 @@ warlords2-deluxe	2.2	2523:0afc	FUN_2523_0afc				67
 warlords2-deluxe	2.2	2523:0b3f	FUN_2523_0b3f				30
 warlords2-deluxe	2.2	2523:0b5d	FUN_2523_0b5d				10
 warlords2-deluxe	2.2	2523:0b67	FUN_2523_0b67				10
-warlords2-deluxe	2.2	2523:0b71	FUN_2523_0b71				73
+warlords2-deluxe	2.2	2523:0b71	FUN_2523_0b71			w2d_xSetPal	73
 warlords2-deluxe	2.2	2523:0bba	FUN_2523_0bba				89
 warlords2-deluxe	2.2	2523:0c13	FUN_2523_0c13				73
 warlords2-deluxe	2.2	2523:0c5c	FUN_2523_0c5c				89
@@ -6734,7 +6734,7 @@ warlords2-deluxe	2.2	9b2a:04f5	FUN_9b2a_04f5				23
 warlords2-deluxe	2.2	9b2a:0543	FUN_9b2a_0543				10
 warlords2-deluxe	2.2	9b80:0000	FUN_9b80_0000				156
 warlords2-deluxe	2.2	9b80:009c	FUN_9b80_009c				1413
-warlords2-deluxe	2.2	9b80:0621	FUN_9b80_0621				900
+warlords2-deluxe	2.2	9b80:0621	FUN_9b80_0621			w2d_rebuildCityPictures	900
 warlords2-deluxe	2.2	9b80:09a5	FUN_9b80_09a5				147
 warlords2-deluxe	2.2	9b80:0a38	FUN_9b80_0a38				147
 warlords2-deluxe	2.2	9c2e:0000	FUN_9c2e_0000				577
@@ -7205,7 +7205,7 @@ warlords2-deluxe	2.2	baf2:0014	FUN_baf2_0014			w2d_redrawMapDisplay	25
 warlords2-deluxe	2.2	baf2:002d	FUN_baf2_002d				609
 warlords2-deluxe	2.2	baf2:028e	FUN_baf2_028e				245
 warlords2-deluxe	2.2	baf2:0383	FUN_baf2_0383				473
-warlords2-deluxe	2.2	baf2:055c	FUN_baf2_055c				732
+warlords2-deluxe	2.2	baf2:055c	FUN_baf2_055c			w2d_drawMapArmyStack	732
 warlords2-deluxe	2.2	baf2:0838	FUN_baf2_0838				108
 warlords2-deluxe	2.2	baf2:08a4	FUN_baf2_08a4				130
 warlords2-deluxe	2.2	baf2:0926	FUN_baf2_0926				262
@@ -7955,7 +7955,7 @@ warlords2-deluxe	2.2.3	253f:0afb	FUN_253f_0afb				67
 warlords2-deluxe	2.2.3	253f:0b3e	FUN_253f_0b3e				30
 warlords2-deluxe	2.2.3	253f:0b5c	FUN_253f_0b5c				10
 warlords2-deluxe	2.2.3	253f:0b66	FUN_253f_0b66				10
-warlords2-deluxe	2.2.3	253f:0b70	FUN_253f_0b70				73
+warlords2-deluxe	2.2.3	253f:0b70	FUN_253f_0b70			w2d_xSetPal	73
 warlords2-deluxe	2.2.3	253f:0bb9	FUN_253f_0bb9				89
 warlords2-deluxe	2.2.3	253f:0c12	FUN_253f_0c12				73
 warlords2-deluxe	2.2.3	253f:0c5b	FUN_253f_0c5b				89
@@ -9178,7 +9178,7 @@ warlords2-deluxe	2.2.3	9b72:04f5	FUN_9b72_04f5				23
 warlords2-deluxe	2.2.3	9b72:0543	FUN_9b72_0543				10
 warlords2-deluxe	2.2.3	9bc8:0000	FUN_9bc8_0000				156
 warlords2-deluxe	2.2.3	9bc8:009c	FUN_9bc8_009c				1413
-warlords2-deluxe	2.2.3	9bc8:0621	FUN_9bc8_0621				900
+warlords2-deluxe	2.2.3	9bc8:0621	FUN_9bc8_0621			w2d_rebuildCityPictures	900
 warlords2-deluxe	2.2.3	9bc8:09a5	FUN_9bc8_09a5				147
 warlords2-deluxe	2.2.3	9bc8:0a38	FUN_9bc8_0a38				147
 warlords2-deluxe	2.2.3	9c76:0000	FUN_9c76_0000				577
@@ -9650,7 +9650,7 @@ warlords2-deluxe	2.2.3	bb3c:0014	FUN_bb3c_0014			w2d_redrawMapDisplay	25
 warlords2-deluxe	2.2.3	bb3c:002d	FUN_bb3c_002d				609
 warlords2-deluxe	2.2.3	bb3c:028e	FUN_bb3c_028e				245
 warlords2-deluxe	2.2.3	bb3c:0383	FUN_bb3c_0383				473
-warlords2-deluxe	2.2.3	bb3c:055c	FUN_bb3c_055c				732
+warlords2-deluxe	2.2.3	bb3c:055c	FUN_bb3c_055c			w2d_drawMapArmyStack	732
 warlords2-deluxe	2.2.3	bb3c:0838	FUN_bb3c_0838				108
 warlords2-deluxe	2.2.3	bb3c:08a4	FUN_bb3c_08a4				130
 warlords2-deluxe	2.2.3	bb3c:0926	FUN_bb3c_0926				262
@@ -10411,7 +10411,7 @@ warlords2-deluxe	2.2.4	253f:0afb	FUN_253f_0afb				67
 warlords2-deluxe	2.2.4	253f:0b3e	FUN_253f_0b3e				30
 warlords2-deluxe	2.2.4	253f:0b5c	FUN_253f_0b5c				10
 warlords2-deluxe	2.2.4	253f:0b66	FUN_253f_0b66				10
-warlords2-deluxe	2.2.4	253f:0b70	FUN_253f_0b70				73
+warlords2-deluxe	2.2.4	253f:0b70	FUN_253f_0b70			w2d_xSetPal	73
 warlords2-deluxe	2.2.4	253f:0bb9	FUN_253f_0bb9				89
 warlords2-deluxe	2.2.4	253f:0c12	FUN_253f_0c12				73
 warlords2-deluxe	2.2.4	253f:0c5b	FUN_253f_0c5b				89
@@ -11650,7 +11650,7 @@ warlords2-deluxe	2.2.4	9b74:04f5	FUN_9b74_04f5				33
 warlords2-deluxe	2.2.4	9b74:0543	FUN_9b74_0543				10
 warlords2-deluxe	2.2.4	9bca:0000	FUN_9bca_0000				156
 warlords2-deluxe	2.2.4	9bca:009c	FUN_9bca_009c				1413
-warlords2-deluxe	2.2.4	9bca:0621	FUN_9bca_0621				900
+warlords2-deluxe	2.2.4	9bca:0621	FUN_9bca_0621			w2d_rebuildCityPictures	900
 warlords2-deluxe	2.2.4	9bca:09a5	FUN_9bca_09a5				147
 warlords2-deluxe	2.2.4	9bca:0a38	FUN_9bca_0a38				147
 warlords2-deluxe	2.2.4	9c78:0000	FUN_9c78_0000				404
@@ -12142,7 +12142,7 @@ warlords2-deluxe	2.2.4	bb3d:0014	FUN_bb3d_0014			w2d_redrawMapDisplay	25
 warlords2-deluxe	2.2.4	bb3d:002d	FUN_bb3d_002d				609
 warlords2-deluxe	2.2.4	bb3d:028e	FUN_bb3d_028e				245
 warlords2-deluxe	2.2.4	bb3d:0383	FUN_bb3d_0383				473
-warlords2-deluxe	2.2.4	bb3d:055c	FUN_bb3d_055c				732
+warlords2-deluxe	2.2.4	bb3d:055c	FUN_bb3d_055c			w2d_drawMapArmyStack	732
 warlords2-deluxe	2.2.4	bb3d:0838	FUN_bb3d_0838				108
 warlords2-deluxe	2.2.4	bb3d:08a4	FUN_bb3d_08a4				130
 warlords2-deluxe	2.2.4	bb3d:0926	FUN_bb3d_0926				262
@@ -12895,7 +12895,7 @@ warlords2-deluxe	2.2.4-fast-pc	253f:0afb	FUN_253f_0afb				67
 warlords2-deluxe	2.2.4-fast-pc	253f:0b3e	FUN_253f_0b3e				30
 warlords2-deluxe	2.2.4-fast-pc	253f:0b5c	FUN_253f_0b5c				10
 warlords2-deluxe	2.2.4-fast-pc	253f:0b66	FUN_253f_0b66				10
-warlords2-deluxe	2.2.4-fast-pc	253f:0b70	FUN_253f_0b70				73
+warlords2-deluxe	2.2.4-fast-pc	253f:0b70	FUN_253f_0b70			w2d_xSetPal	73
 warlords2-deluxe	2.2.4-fast-pc	253f:0bb9	FUN_253f_0bb9				89
 warlords2-deluxe	2.2.4-fast-pc	253f:0c12	FUN_253f_0c12				73
 warlords2-deluxe	2.2.4-fast-pc	253f:0c5b	FUN_253f_0c5b				89
@@ -14116,7 +14116,7 @@ warlords2-deluxe	2.2.4-fast-pc	9b74:04f5	FUN_9b74_04f5				23
 warlords2-deluxe	2.2.4-fast-pc	9b74:0543	FUN_9b74_0543				10
 warlords2-deluxe	2.2.4-fast-pc	9bca:0000	FUN_9bca_0000				156
 warlords2-deluxe	2.2.4-fast-pc	9bca:009c	FUN_9bca_009c				1413
-warlords2-deluxe	2.2.4-fast-pc	9bca:0621	FUN_9bca_0621				900
+warlords2-deluxe	2.2.4-fast-pc	9bca:0621	FUN_9bca_0621			w2d_rebuildCityPictures	900
 warlords2-deluxe	2.2.4-fast-pc	9bca:09a5	FUN_9bca_09a5				147
 warlords2-deluxe	2.2.4-fast-pc	9bca:0a38	FUN_9bca_0a38				147
 warlords2-deluxe	2.2.4-fast-pc	9c78:0000	FUN_9c78_0000				577
@@ -14588,7 +14588,7 @@ warlords2-deluxe	2.2.4-fast-pc	bb3d:0014	FUN_bb3d_0014			w2d_redrawMapDisplay	25
 warlords2-deluxe	2.2.4-fast-pc	bb3d:002d	FUN_bb3d_002d				609
 warlords2-deluxe	2.2.4-fast-pc	bb3d:028e	FUN_bb3d_028e				245
 warlords2-deluxe	2.2.4-fast-pc	bb3d:0383	FUN_bb3d_0383				473
-warlords2-deluxe	2.2.4-fast-pc	bb3d:055c	FUN_bb3d_055c				732
+warlords2-deluxe	2.2.4-fast-pc	bb3d:055c	FUN_bb3d_055c			w2d_drawMapArmyStack	732
 warlords2-deluxe	2.2.4-fast-pc	bb3d:0838	FUN_bb3d_0838				108
 warlords2-deluxe	2.2.4-fast-pc	bb3d:08a4	FUN_bb3d_08a4				130
 warlords2-deluxe	2.2.4-fast-pc	bb3d:0926	FUN_bb3d_0926				262
@@ -15312,7 +15312,7 @@ warlords2-deluxe	2.2.5-demo	23dc:0af8	FUN_23dc_0af8				67
 warlords2-deluxe	2.2.5-demo	23dc:0b3b	FUN_23dc_0b3b				30
 warlords2-deluxe	2.2.5-demo	23dc:0b59	FUN_23dc_0b59				10
 warlords2-deluxe	2.2.5-demo	23dc:0b63	FUN_23dc_0b63				10
-warlords2-deluxe	2.2.5-demo	23dc:0b6d	FUN_23dc_0b6d				73
+warlords2-deluxe	2.2.5-demo	23dc:0b6d	FUN_23dc_0b6d			w2d_xSetPal	73
 warlords2-deluxe	2.2.5-demo	23dc:0bb6	FUN_23dc_0bb6				89
 warlords2-deluxe	2.2.5-demo	23dc:0c0f	FUN_23dc_0c0f				73
 warlords2-deluxe	2.2.5-demo	23dc:0c58	FUN_23dc_0c58				89
@@ -16553,7 +16553,7 @@ warlords2-deluxe	2.2.5-demo	9a4c:04f5	FUN_9a4c_04f5				23
 warlords2-deluxe	2.2.5-demo	9a4c:0543	FUN_9a4c_0543				10
 warlords2-deluxe	2.2.5-demo	9aa2:0000	FUN_9aa2_0000				156
 warlords2-deluxe	2.2.5-demo	9aa2:009c	FUN_9aa2_009c				1413
-warlords2-deluxe	2.2.5-demo	9aa2:0621	FUN_9aa2_0621				900
+warlords2-deluxe	2.2.5-demo	9aa2:0621	FUN_9aa2_0621			w2d_rebuildCityPictures	900
 warlords2-deluxe	2.2.5-demo	9aa2:09a5	FUN_9aa2_09a5				147
 warlords2-deluxe	2.2.5-demo	9aa2:0a38	FUN_9aa2_0a38				147
 warlords2-deluxe	2.2.5-demo	9b50:0000	FUN_9b50_0000				577
@@ -17020,7 +17020,7 @@ warlords2-deluxe	2.2.5-demo	b94a:0014	FUN_b94a_0014			w2d_redrawMapDisplay	25
 warlords2-deluxe	2.2.5-demo	b94a:002d	FUN_b94a_002d				609
 warlords2-deluxe	2.2.5-demo	b94a:028e	FUN_b94a_028e				245
 warlords2-deluxe	2.2.5-demo	b94a:0383	FUN_b94a_0383				473
-warlords2-deluxe	2.2.5-demo	b94a:055c	FUN_b94a_055c				732
+warlords2-deluxe	2.2.5-demo	b94a:055c	FUN_b94a_055c			w2d_drawMapArmyStack	732
 warlords2-deluxe	2.2.5-demo	b94a:0838	FUN_b94a_0838				108
 warlords2-deluxe	2.2.5-demo	b94a:08a4	FUN_b94a_08a4				130
 warlords2-deluxe	2.2.5-demo	b94a:0926	FUN_b94a_0926				262
@@ -17746,7 +17746,7 @@ warlords2-deluxe	2.2.6	23e2:0af9	FUN_23e2_0af9				67
 warlords2-deluxe	2.2.6	23e2:0b3c	FUN_23e2_0b3c				30
 warlords2-deluxe	2.2.6	23e2:0b5a	FUN_23e2_0b5a				10
 warlords2-deluxe	2.2.6	23e2:0b64	FUN_23e2_0b64				10
-warlords2-deluxe	2.2.6	23e2:0b6e	FUN_23e2_0b6e				73
+warlords2-deluxe	2.2.6	23e2:0b6e	FUN_23e2_0b6e			w2d_xSetPal	73
 warlords2-deluxe	2.2.6	23e2:0bb7	FUN_23e2_0bb7				89
 warlords2-deluxe	2.2.6	23e2:0c10	FUN_23e2_0c10				73
 warlords2-deluxe	2.2.6	23e2:0c59	FUN_23e2_0c59				89
@@ -18990,7 +18990,7 @@ warlords2-deluxe	2.2.6	9b9f:04f5	FUN_9b9f_04f5				23
 warlords2-deluxe	2.2.6	9b9f:0543	FUN_9b9f_0543				10
 warlords2-deluxe	2.2.6	9bf5:0000	FUN_9bf5_0000				156
 warlords2-deluxe	2.2.6	9bf5:009c	FUN_9bf5_009c				1413
-warlords2-deluxe	2.2.6	9bf5:0621	FUN_9bf5_0621				900
+warlords2-deluxe	2.2.6	9bf5:0621	FUN_9bf5_0621			w2d_rebuildCityPictures	900
 warlords2-deluxe	2.2.6	9bf5:09a5	FUN_9bf5_09a5				147
 warlords2-deluxe	2.2.6	9bf5:0a38	FUN_9bf5_0a38				147
 warlords2-deluxe	2.2.6	9ca3:0000	FUN_9ca3_0000				577
@@ -19465,7 +19465,7 @@ warlords2-deluxe	2.2.6	bb69:0014	FUN_bb69_0014			w2d_redrawMapDisplay	25
 warlords2-deluxe	2.2.6	bb69:002d	FUN_bb69_002d				609
 warlords2-deluxe	2.2.6	bb69:028e	FUN_bb69_028e				245
 warlords2-deluxe	2.2.6	bb69:0383	FUN_bb69_0383				473
-warlords2-deluxe	2.2.6	bb69:055c	FUN_bb69_055c				732
+warlords2-deluxe	2.2.6	bb69:055c	FUN_bb69_055c			w2d_drawMapArmyStack	732
 warlords2-deluxe	2.2.6	bb69:0838	FUN_bb69_0838				108
 warlords2-deluxe	2.2.6	bb69:08a4	FUN_bb69_08a4				130
 warlords2-deluxe	2.2.6	bb69:0926	FUN_bb69_0926				262

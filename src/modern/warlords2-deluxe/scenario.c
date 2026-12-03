@@ -12,7 +12,7 @@ static void put_word(uint8_t *p, unsigned value)
     p[1] = (uint8_t)(value >> 8);
 }
 
-static int directory_name(char dst[9], const char *input, size_t length)
+int w2d_assetDirectoryName(char dst[9], const char *input, size_t length)
 {
     size_t i = 0;
     while (i < length && input[i] && input[i] != ' ' && input[i] != '\t' && input[i] != '\r') {
@@ -36,7 +36,7 @@ static FILE *open_local(char *path, size_t root_length)
     return fopen(path, "rb");
 }
 
-static FILE *resource(const char *install, const char *group, const char *dir,
+FILE *w2d_openGameAsset(const char *install, const char *group, const char *dir,
                       const char *name, const char *ext)
 {
     char path[512];
@@ -64,7 +64,7 @@ static int resource_word(FILE *f, long at, unsigned *result)
 
 static FILE *tutorial_script(const char *install, int page)
 {
-    FILE *index = resource(install,"TEXT","","FILE",".TEX");
+    FILE *index = w2d_openGameAsset(install,"TEXT","","FILE",".TEX");
     if (!index) return NULL;
     unsigned group, count, where;
     char path[24], dir[9], name[9];
@@ -75,11 +75,11 @@ static FILE *tutorial_script(const char *install, int page)
     fclose(index);
     if (!n || !memchr(path,0,n)) return NULL;
     char *slash = strchr(path,'\\');
-    if (!slash || !directory_name(dir,path,(size_t)(slash-path))) return NULL;
+    if (!slash || !w2d_assetDirectoryName(dir,path,(size_t)(slash-path))) return NULL;
     while (*slash == '\\') ++slash;
     char *dot = strchr(slash,'.');
-    if (!dot || strcmp(dot,".GFX") || !directory_name(name,slash,(size_t)(dot-slash))) return NULL;
-    return resource(install,"SCENARIO",dir,name,".GFX");
+    if (!dot || strcmp(dot,".GFX") || !w2d_assetDirectoryName(name,slash,(size_t)(dot-slash))) return NULL;
+    return w2d_openGameAsset(install,"SCENARIO",dir,name,".GFX");
 }
 
 int w2d_writeTutorialPage(const char *install, int page, FILE *out)
@@ -104,7 +104,7 @@ int w2d_writeTutorialPage(const char *install, int page, FILE *out)
 
 FILE *w2d_openScenarioItemPool(const char *install, const W2DScenario *s)
 {
-    return resource(install, "SCENARIO", s->prefix, s->item_prefix, ".ITM");
+    return w2d_openGameAsset(install, "SCENARIO", s->prefix, s->item_prefix, ".ITM");
 }
 
 FILE *w2d_openScenarioHeroNames(const char *install, const char *prefix, int side)
@@ -112,16 +112,16 @@ FILE *w2d_openScenarioHeroNames(const char *install, const char *prefix, int sid
     char name[9] = "HERONAM0";
     if (side < 0 || side >= 8) return NULL;
     name[7] = (char)('0' + side);
-    FILE *fp = resource(install,"SCENARIO",prefix,name,".DAT");
+    FILE *fp = w2d_openGameAsset(install,"SCENARIO",prefix,name,".DAT");
     if (fp) return fp;
     memcpy(name,"DEFNAME",7);
-    return resource(install,"DATA","",name,".DAT");
+    return w2d_openGameAsset(install,"DATA","",name,".DAT");
 }
 
 int w2d_readScenarioRoutes(const char *install, const W2DScenario *s, uint8_t routes[1200])
 {
     if (!strcmp(s->item_prefix, "RANDOM") || !strcmp(s->item_prefix, "NETRAND")) return 0;
-    return read_bytes(resource(install, "SCENARIO", s->item_prefix, "AI", ".DAT"), routes, 1200);
+    return read_bytes(w2d_openGameAsset(install, "SCENARIO", s->item_prefix, "AI", ".DAT"), routes, 1200);
 }
 
 FILE *w2d_openScenarioCatalog(const char *install)
@@ -143,35 +143,38 @@ int w2d_readScenarioDescriptor(FILE *catalog, int index, uint8_t descriptor[84])
            fread(descriptor, 1, 84, catalog) == 84;
 }
 
-static int set_name(FILE *f, char *name, size_t limit)
+int w2d_readAssetSetName(FILE *f, char *name, size_t limit)
 {
     char raw[8];
     if (!f) return 0;
     size_t n = fread(raw, 1, sizeof(raw), f);
     fclose(f);
-    return directory_name(name, raw, n < limit ? n : limit);
+    return w2d_assetDirectoryName(name, raw, n < limit ? n : limit);
 }
 
-static int load_units(const char *install, W2DScenario *s)
+FILE *w2d_openMapArmySet(const char *install, const char *scenario, const uint8_t *state,
+                         char terrain[9], char army_set[9])
 {
     static const char *const terrains[] = {"GRASS", "ICEWORLD", "MUDFLATS"};
     FILE *lookup, *army;
-    if (!set_name(resource(install, "SCENARIO", s->prefix, "TERRNAME", ".DAT"), s->terrain, 8)) {
-        int type = w2d_savedWord(s->state + 0x161);
-        strcpy(s->terrain, terrains[type == 1 || type == 2 ? type : 0]);
+    char prefix[9];
+    if (!w2d_assetDirectoryName(prefix, scenario, 8)) return NULL;
+    if (!w2d_readAssetSetName(w2d_openGameAsset(install, "SCENARIO", prefix, "TERRNAME", ".DAT"), terrain, 8)) {
+        int type = w2d_savedWord(state + 0x161);
+        strcpy(terrain, terrains[type == 1 || type == 2 ? type : 0]);
     }
-    FILE *preview = resource(install, "TERRAIN", s->terrain, "SCEN00", ".PCX");
+    FILE *preview = w2d_openGameAsset(install, "TERRAIN", terrain, "SCEN00", ".PCX");
     if (preview) fclose(preview);
-    else strcpy(s->terrain, "GRASS");
-    lookup = resource(install, "SCENARIO", s->prefix, "ARMYNAME", ".DAT");
-    if (!lookup) lookup = resource(install, "TERRAIN", s->terrain, "ARMYNAME", ".DAT");
-    army = set_name(lookup, s->army_set, 7)
-        ? resource(install, "ARMY", s->army_set, s->army_set, ".DAT") : NULL;
+    else strcpy(terrain, "GRASS");
+    lookup = w2d_openGameAsset(install, "SCENARIO", prefix, "ARMYNAME", ".DAT");
+    if (!lookup) lookup = w2d_openGameAsset(install, "TERRAIN", terrain, "ARMYNAME", ".DAT");
+    army = w2d_readAssetSetName(lookup, army_set, 7)
+        ? w2d_openGameAsset(install, "ARMY", army_set, army_set, ".DAT") : NULL;
     if (!army) {
-        strcpy(s->army_set, "ERYTHEA");
-        army = resource(install, "ARMY", s->army_set, s->army_set, ".DAT");
+        strcpy(army_set, "ERYTHEA");
+        army = w2d_openGameAsset(install, "ARMY", army_set, army_set, ".DAT");
     }
-    return read_bytes(army, s->units, sizeof(s->units));
+    return army;
 }
 
 void w2d_resetScenarioCities(uint8_t *state)
@@ -208,29 +211,29 @@ int w2d_openScenario(const char *install, const char *folder, W2DScenario *s)
     unsigned long seen = 0;
     int rank = 0;
     memset(s, 0, sizeof(*s));
-    if (strlen(folder) > 8 || !directory_name(chosen, folder, strlen(folder)) ||
+    if (strlen(folder) > 8 || !w2d_assetDirectoryName(chosen, folder, strlen(folder)) ||
         strlen(chosen) != strlen(folder))
         return 0;
     FILE *catalog = w2d_openScenarioCatalog(install);
     if (!catalog) return 0;
     int found = 0;
     while (fread(descriptor, 1, sizeof(descriptor), catalog) == sizeof(descriptor)) {
-        if (directory_name(s->prefix, (char *)descriptor + 60, 8) && !strcmp(chosen, s->prefix)) {
+        if (w2d_assetDirectoryName(s->prefix, (char *)descriptor + 60, 8) && !strcmp(chosen, s->prefix)) {
             found = 1;
             break;
         }
     }
     fclose(catalog);
-    if (!found || !directory_name(s->item_prefix, (char *)descriptor + 20, 8)) return 0;
+    if (!found || !w2d_assetDirectoryName(s->item_prefix, (char *)descriptor + 20, 8)) return 0;
     memcpy(s->title, descriptor, 20);
     s->state = (uint8_t *)calloc(12003, 1);
     s->tiles = (uint8_t *)malloc(34944u);
     s->roads = (uint8_t *)malloc(17472u);
     if (!s->state || !s->tiles || !s->roads ||
-        !read_bytes(resource(install, "SCENARIO", s->prefix, s->prefix, ".SCN"), s->state, 12001) ||
-        !load_units(install, s) ||
-        !read_bytes(resource(install, "SCENARIO", s->prefix, s->prefix, ".MAP"), s->tiles, 34944u) ||
-        !read_bytes(resource(install, "SCENARIO", s->prefix, s->prefix, ".RD"), s->roads, 17472u))
+        !read_bytes(w2d_openGameAsset(install, "SCENARIO", s->prefix, s->prefix, ".SCN"), s->state, 12001) ||
+        !read_bytes(w2d_openMapArmySet(install, s->prefix, s->state, s->terrain, s->army_set), s->units, sizeof(s->units)) ||
+        !read_bytes(w2d_openGameAsset(install, "SCENARIO", s->prefix, s->prefix, ".MAP"), s->tiles, 34944u) ||
+        !read_bytes(w2d_openGameAsset(install, "SCENARIO", s->prefix, s->prefix, ".RD"), s->roads, 17472u))
         goto invalid;
     if (w2d_savedWord(s->state + 0x157b) < 1 || w2d_savedWord(s->state + 0x157b) > 100 ||
         w2d_savedWord(s->state + 0x80f) < 0 || w2d_savedWord(s->state + 0x80f) > 40)

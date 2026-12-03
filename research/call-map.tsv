@@ -1073,6 +1073,7 @@ warlords2-deluxe	2.2	w2d_doScan	988c:048c	988c:0801	w2d_trySweep1	988c:0883	Orig
 warlords2-deluxe	2.2	w2d_doScan	988c:048c	988c:0816	w2d_trySweep2	988c:0b30	Original DOS relative CALL
 warlords2-deluxe	2.2	w2d_doScan	988c:048c	988c:082b	w2d_trySweep3	988c:0de1	Original DOS relative CALL
 warlords2-deluxe	2.2	w2d_doScan	988c:048c	988c:0832	w2d_trySweep4	988c:1090	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_drawMapDisplay	baf2:239a	baf2:2a22	w2d_drawMapArmyStack	baf2:055c	Original DOS relative CALL
 warlords2-deluxe	2.2	w2d_executeArmyRoute	6e3f:0a31	6e3f:0a9b	w2d_generateCosting	988c:23b3	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	w2d_executeArmyRoute	6e3f:0a31	6e3f:0ae0	w2d_lordsCurmv0	6e3f:113e	Original DOS relative CALL
 warlords2-deluxe	2.2	w2d_executeArmyRoute	6e3f:0a31	6e3f:0bce	w2d_getRuinAt	8197:04f1	Original DOS far CALL with overlay fixup
@@ -1223,6 +1224,7 @@ warlords2-deluxe	2.2.3	w2d_doScan	98d4:048c	98d4:0801	w2d_trySweep1	98d4:0883	Or
 warlords2-deluxe	2.2.3	w2d_doScan	98d4:048c	98d4:0816	w2d_trySweep2	98d4:0b30	Original DOS relative CALL
 warlords2-deluxe	2.2.3	w2d_doScan	98d4:048c	98d4:082b	w2d_trySweep3	98d4:0de1	Original DOS relative CALL
 warlords2-deluxe	2.2.3	w2d_doScan	98d4:048c	98d4:0832	w2d_trySweep4	98d4:1090	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_drawMapDisplay	bb3c:239a	bb3c:2a22	w2d_drawMapArmyStack	bb3c:055c	Original DOS relative CALL
 warlords2-deluxe	2.2.3	w2d_executeArmyRoute	6e87:0a31	6e87:0a9b	w2d_generateCosting	98d4:23b3	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	w2d_executeArmyRoute	6e87:0a31	6e87:0ae0	w2d_lordsCurmv0	6e87:113e	Original DOS relative CALL
 warlords2-deluxe	2.2.3	w2d_executeArmyRoute	6e87:0a31	6e87:0bce	w2d_getRuinAt	81df:04f1	Original DOS far CALL with overlay fixup
@@ -1373,6 +1375,7 @@ warlords2-deluxe	2.2.4	w2d_doScan	98d6:048c	98d6:0801	w2d_trySweep1	98d6:0883	Or
 warlords2-deluxe	2.2.4	w2d_doScan	98d6:048c	98d6:0816	w2d_trySweep2	98d6:0b30	Original DOS relative CALL
 warlords2-deluxe	2.2.4	w2d_doScan	98d6:048c	98d6:082b	w2d_trySweep3	98d6:0de1	Original DOS relative CALL
 warlords2-deluxe	2.2.4	w2d_doScan	98d6:048c	98d6:0832	w2d_trySweep4	98d6:1090	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_drawMapDisplay	bb3d:239a	bb3d:2a22	w2d_drawMapArmyStack	bb3d:055c	Original DOS relative CALL
 warlords2-deluxe	2.2.4	w2d_executeArmyRoute	6e89:0a31	6e89:0a9b	w2d_generateCosting	98d6:23b3	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	w2d_executeArmyRoute	6e89:0a31	6e89:0ae0	w2d_lordsCurmv0	6e89:113e	Original DOS relative CALL
 warlords2-deluxe	2.2.4	w2d_executeArmyRoute	6e89:0a31	6e89:0bce	w2d_getRuinAt	81e1:04f1	Original DOS far CALL with overlay fixup
@@ -1523,6 +1526,7 @@ warlords2-deluxe	2.2.4-fast-pc	w2d_doScan	98d6:048c	98d6:0801	w2d_trySweep1	98d6
 warlords2-deluxe	2.2.4-fast-pc	w2d_doScan	98d6:048c	98d6:0816	w2d_trySweep2	98d6:0b30	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_doScan	98d6:048c	98d6:082b	w2d_trySweep3	98d6:0de1	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_doScan	98d6:048c	98d6:0832	w2d_trySweep4	98d6:1090	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_drawMapDisplay	bb3d:239a	bb3d:2a22	w2d_drawMapArmyStack	bb3d:055c	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_executeArmyRoute	6e89:0a31	6e89:0a9b	w2d_generateCosting	98d6:23b3	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	w2d_executeArmyRoute	6e89:0a31	6e89:0ae0	w2d_lordsCurmv0	6e89:113e	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_executeArmyRoute	6e89:0a31	6e89:0bce	w2d_getRuinAt	81e1:04f1	Original DOS far CALL with overlay fixup
@@ -1673,6 +1677,7 @@ warlords2-deluxe	2.2.5-demo	w2d_doScan	97ae:048c	97ae:0801	w2d_trySweep1	97ae:08
 warlords2-deluxe	2.2.5-demo	w2d_doScan	97ae:048c	97ae:0816	w2d_trySweep2	97ae:0b30	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	w2d_doScan	97ae:048c	97ae:082b	w2d_trySweep3	97ae:0de1	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	w2d_doScan	97ae:048c	97ae:0832	w2d_trySweep4	97ae:1090	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_drawMapDisplay	b94a:239a	b94a:2a22	w2d_drawMapArmyStack	b94a:055c	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	w2d_executeArmyRoute	6e73:0a31	6e73:0a9b	w2d_generateCosting	97ae:23b3	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	w2d_executeArmyRoute	6e73:0a31	6e73:0ae0	w2d_lordsCurmv0	6e73:113e	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	w2d_executeArmyRoute	6e73:0a31	6e73:0bce	w2d_getRuinAt	80dc:04ed	Original DOS far CALL with overlay fixup
@@ -1823,6 +1828,7 @@ warlords2-deluxe	2.2.6	w2d_doScan	9901:048c	9901:0801	w2d_trySweep1	9901:0883	Or
 warlords2-deluxe	2.2.6	w2d_doScan	9901:048c	9901:0816	w2d_trySweep2	9901:0b30	Original DOS relative CALL
 warlords2-deluxe	2.2.6	w2d_doScan	9901:048c	9901:082b	w2d_trySweep3	9901:0de1	Original DOS relative CALL
 warlords2-deluxe	2.2.6	w2d_doScan	9901:048c	9901:0832	w2d_trySweep4	9901:1090	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_drawMapDisplay	bb69:239a	bb69:2a22	w2d_drawMapArmyStack	bb69:055c	Original DOS relative CALL
 warlords2-deluxe	2.2.6	w2d_executeArmyRoute	6eb2:0a31	6eb2:0a9b	w2d_generateCosting	9901:23b3	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	w2d_executeArmyRoute	6eb2:0a31	6eb2:0ae0	w2d_lordsCurmv0	6eb2:113e	Original DOS relative CALL
 warlords2-deluxe	2.2.6	w2d_executeArmyRoute	6eb2:0a31	6eb2:0bce	w2d_getRuinAt	820d:04ed	Original DOS far CALL with overlay fixup

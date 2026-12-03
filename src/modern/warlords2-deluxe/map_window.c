@@ -1,0 +1,252 @@
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <windowsx.h>
+#include "map_window.h"
+#include "map_pictures.h"
+#include "saved_player.h"
+#include "scenario.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+enum { BOARD_SIZE = W2D_VIEW_TILES * W2D_TILE_PIXELS };
+
+typedef struct {
+    BITMAPINFOHEADER header;
+    RGBQUAD colors[256];
+} BoardBitmap;
+
+typedef struct {
+    W2DSavedCitySession *session;
+    W2DMapPictures pictures;
+    W2DMapViewport view;
+    W2DPoint center;
+    W2DMapDisplay current, previous;
+    BoardBitmap bitmap;
+    uint8_t frame[BOARD_SIZE * BOARD_SIZE];
+} BoardWindow;
+
+static int valid_map(const W2DSavedCitySession *s)
+{
+    if (!s->player || !s->player->roads || !s->map.tiles || !s->map.armies ||
+        s->map.army_count < 0 || s->map.army_count > 1000 ||
+        s->map.route.index < 0 || s->map.route.length > W2D_PATH_LENGTH) return 0;
+    for (int i = 0; i < s->map.army_count; ++i) {
+        const W2DArmy *a = &s->map.armies[i];
+        if (a->owner == -1 || a->position.x < 0) continue;
+        if ((a->owner != 15 && (unsigned)a->owner >= 8) || (unsigned)a->type >= 29 ||
+            a->position.x >= W2D_MAP_WIDTH || (unsigned)a->position.y >= W2D_MAP_HEIGHT) return 0;
+    }
+    return 1;
+}
+
+static W2DPoint initial_center(const W2DSavedCitySession *s)
+{
+    if (s->map.selected) return s->map.selected->position;
+    W2DPoint p = {w2d_savedWord(s->player->state + 0x17d), w2d_savedWord(s->player->state + 0x17f)};
+    if (p.x >= 4 && p.x <= 108 && p.y >= 4 && p.y <= 152) return p;
+    for (int i = 0; i < s->game.city_count; ++i)
+        if (s->game.cities[i].bytes[21] == s->world.side)
+            return s->game.movement_cities[i].position;
+    return p;
+}
+
+static void redraw(BoardWindow *b, W2DPoint target)
+{
+    W2DSavedCitySession *s = b->session;
+    b->center.x = target.x < 4 ? 4 : target.x > 108 ? 108 : target.x;
+    b->center.y = target.y < 4 ? 4 : target.y > 152 ? 152 : target.y;
+    b->view.bounds.low.x = b->center.x - 4;
+    b->view.bounds.low.y = b->center.y - 4;
+    b->view.bounds.high.x = b->center.x == 108 ? 111 : b->center.x + 4;
+    b->view.bounds.high.y = b->center.y == 152 ? 155 : b->center.y + 4;
+    W2DMapContents contents = {s->player->state, &s->map, s->player->orders.affordable, 1};
+    W2DMapPainter p = w2d_mapPicturePainter(&b->pictures);
+    w2d_redrawMapDisplay(&b->view, &contents, b->center, &b->current, &b->previous, &p);
+    for (int row = 0; row < W2D_VIEW_TILES; ++row)
+        memcpy(b->frame + row * BOARD_SIZE * W2D_TILE_PIXELS, b->pictures.pictures[146 + row].pixels,
+               BOARD_SIZE * W2D_TILE_PIXELS);
+}
+
+static RECT board_rect(HWND window)
+{
+    RECT area, board;
+    GetClientRect(window, &area);
+    int size = area.right < area.bottom ? area.right : area.bottom;
+    if (size >= BOARD_SIZE) size = size / BOARD_SIZE * BOARD_SIZE;
+    board.left = (area.right - size) / 2;
+    board.top = (area.bottom - size) / 2;
+    board.right = board.left + size;
+    board.bottom = board.top + size;
+    return board;
+}
+
+static void paint(HWND window, BoardWindow *b, HDC dc)
+{
+    RECT client, r = board_rect(window);
+    GetClientRect(window, &client);
+    FillRect(dc, &client, (HBRUSH)GetStockObject(BLACK_BRUSH));
+    int size = r.right - r.left;
+    if (!size) return;
+    SetStretchBltMode(dc, COLORONCOLOR);
+    StretchDIBits(dc, r.left, r.top, size, size, 0, 0, BOARD_SIZE, BOARD_SIZE, b->frame,
+                  (const BITMAPINFO *)&b->bitmap, DIB_RGB_COLORS, SRCCOPY);
+}
+
+static void set_caption(HWND window, BoardWindow *b, const char *action)
+{
+    char title[180];
+    W2DArmy *a = b->session->map.selected;
+    if (a)
+        snprintf(title, sizeof(title), "Warlords II Deluxe | %s | Army %d at (%d,%d), movement %d",
+                 action, (int)(a - b->session->map.armies), a->position.x, a->position.y, a->movement);
+    else
+        snprintf(title, sizeof(title), "Warlords II Deluxe | %s | Side %d", action, b->session->world.side);
+    SetWindowTextA(window, title);
+}
+
+static void click_square(HWND window, BoardWindow *b, POINT cursor, int move)
+{
+    RECT r = board_rect(window);
+    int size = r.right - r.left;
+    if (!size || !PtInRect(&r, cursor)) return;
+    W2DPoint pos = {(int16_t)(b->view.bounds.low.x + (cursor.x - r.left) * 9 / size),
+                    (int16_t)(b->view.bounds.low.y + (cursor.y - r.top) * 9 / size)};
+    if (pos.x > b->view.bounds.high.x || pos.y > b->view.bounds.high.y) return;
+    W2DSavedCitySession *s = b->session;
+    if (move) {
+        int result = w2d_moveSavedArmy(s, pos.x, pos.y);
+        const char *status = result < 0 ? "Select an army first" : result == 2 ? "Movement exhausted" :
+            result == 3 || result == 5 ? "Enemy encountered" : result == 1 ? "No route" : "Order processed";
+        set_caption(window, b, status);
+        if (result == 3 || result == 5)
+            printf("Enemy encountered. Use attack %d %d to engage.\n", s->player->orders.encounter.x, s->player->orders.encounter.y);
+    } else {
+        for (int i = s->map.army_count; i-- > 0;) {
+            const W2DArmy *a = &s->map.armies[i];
+            if (a->owner == s->world.side && a->position.x == pos.x && a->position.y == pos.y &&
+                w2d_selectSavedArmy(s, (int16_t)i)) {
+                set_caption(window, b, "Selected");
+                break;
+            }
+        }
+    }
+    redraw(b, b->center);
+    InvalidateRect(window, NULL, FALSE);
+}
+
+static LRESULT CALLBACK map_proc(HWND window, UINT msg, WPARAM key, LPARAM arg)
+{
+    BoardWindow *b = (BoardWindow *)GetWindowLongPtr(window, GWLP_USERDATA);
+    if (msg == WM_NCCREATE) {
+        b = ((CREATESTRUCT *)arg)->lpCreateParams;
+        SetWindowLongPtr(window, GWLP_USERDATA, (LONG_PTR)b);
+    }
+    if (!b) return DefWindowProc(window, msg, key, arg);
+    switch (msg) {
+    case WM_DESTROY:
+        PostThreadMessage(GetCurrentThreadId(), WM_NULL, 0, 0);
+        return 0;
+    case WM_PAINT: {
+        PAINTSTRUCT ps;
+        HDC dc = BeginPaint(window, &ps);
+        paint(window, b, dc);
+        EndPaint(window, &ps);
+        return 0;
+    }
+    case WM_PRINT:
+    case WM_PRINTCLIENT:
+        paint(window, b, (HDC)key);
+        return 0;
+    case WM_ERASEBKGND: return 1;
+    case WM_KEYDOWN: {
+        W2DPoint p = b->center;
+        switch (key) {
+        case VK_ESCAPE: DestroyWindow(window); return 0;
+        case VK_LEFT: --p.x; break;
+        case VK_RIGHT: ++p.x; break;
+        case VK_UP: --p.y; break;
+        case VK_DOWN: ++p.y; break;
+        default: return DefWindowProc(window, msg, key, arg);
+        }
+        redraw(b, p);
+        InvalidateRect(window, NULL, FALSE);
+        return 0;
+    }
+    case WM_LBUTTONDOWN:
+    case WM_RBUTTONDOWN: {
+        POINT pt = {GET_X_LPARAM(arg), GET_Y_LPARAM(arg)};
+        click_square(window, b, pt, msg == WM_RBUTTONDOWN);
+        return 0;
+    }
+    }
+    return DefWindowProc(window, msg, key, arg);
+}
+
+int w2d_showMapWindow(W2DSavedCitySession *session, const char *install, const char *army_file)
+{
+    if (!valid_map(session)) return 0;
+    char terrain[9], army[9], prefix[9];
+    if (!w2d_assetDirectoryName(prefix, session->scenario, 8)) return 0;
+    FILE *set = w2d_openMapArmySet(install, prefix, session->player->state, terrain, army);
+    if (!set) return 0;
+    fclose(set);
+    if (army_file) {
+        const char *base = army_file;
+        for (const char *c = base; *c; ++c) if (*c == '/' || *c == '\\') base = c + 1;
+        const char *dot = strrchr(base, '.');
+        if (!dot || !w2d_assetDirectoryName(army, base, (size_t)(dot - base))) return 0;
+    }
+    BoardWindow *b = (BoardWindow *)calloc(1, sizeof(*b));
+    if (!b) return 0;
+    int shown = 0;
+    if (!w2d_loadMapPictures(&b->pictures, install, prefix, terrain, army)) goto done;
+    b->session = session;
+    b->view.tiles = session->map.tiles;
+    b->view.roads = session->player->roads;
+    b->view.visibility_bit = 32;
+    b->view.hidden_map = w2d_savedWord(session->player->state + 0x124) != 0;
+    w2d_clearFogTiles(&b->view);
+    b->bitmap.header.biSize = sizeof(BITMAPINFOHEADER);
+    b->bitmap.header.biWidth = BOARD_SIZE;
+    b->bitmap.header.biHeight = -BOARD_SIZE;
+    b->bitmap.header.biPlanes = 1;
+    b->bitmap.header.biBitCount = 8;
+    for (int i = 0; i < 256; ++i) {
+        const uint8_t *rgb = b->pictures.palette.colors[i];
+        b->bitmap.colors[i].rgbRed = (uint8_t)((rgb[0] << 2) | (rgb[0] >> 4));
+        b->bitmap.colors[i].rgbGreen = (uint8_t)((rgb[1] << 2) | (rgb[1] >> 4));
+        b->bitmap.colors[i].rgbBlue = (uint8_t)((rgb[2] << 2) | (rgb[2] >> 4));
+    }
+    redraw(b, initial_center(session));
+    HINSTANCE instance = GetModuleHandle(NULL);
+    WNDCLASSA cls = {0};
+    cls.lpfnWndProc = map_proc;
+    cls.hInstance = instance;
+    cls.hCursor = LoadCursor(NULL, IDC_ARROW);
+    cls.lpszClassName = "Warlords2DeluxeMap";
+    if (!RegisterClassA(&cls) && GetLastError() != ERROR_CLASS_ALREADY_EXISTS) goto done;
+    RECT rect = {0, 0, BOARD_SIZE, BOARD_SIZE};
+    AdjustWindowRect(&rect, WS_OVERLAPPEDWINDOW, FALSE);
+    HWND window = CreateWindowA(cls.lpszClassName, "Warlords II Deluxe", WS_OVERLAPPEDWINDOW,
+                                CW_USEDEFAULT, CW_USEDEFAULT, rect.right - rect.left, rect.bottom - rect.top,
+                                NULL, NULL, instance, b);
+    if (!window) goto done;
+    set_caption(window, b, "Map");
+    STARTUPINFOA startup = {0};
+    startup.cb = sizeof(startup);
+    GetStartupInfoA(&startup);
+    ShowWindow(window, (startup.dwFlags & STARTF_USESHOWWINDOW) ? startup.wShowWindow : SW_SHOWNORMAL);
+    UpdateWindow(window);
+    MSG message;
+    while (IsWindow(window) && GetMessage(&message, NULL, 0, 0) > 0) {
+        TranslateMessage(&message);
+        DispatchMessage(&message);
+    }
+    if (IsWindow(window)) DestroyWindow(window);
+    shown = 1;
+done:
+    w2d_freeMapPictures(&b->pictures);
+    free(b);
+    return shown;
+}

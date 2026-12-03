@@ -6,6 +6,9 @@
 #include "scenario_garrison.h"
 #include "first_turn.h"
 #include "tutorial.h"
+#ifdef _WIN32
+#include "map_window.h"
+#endif
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -282,6 +285,9 @@ int main(int argc, char **argv)
         return 1;
     }
     puts("Commands: cities, city ID, build SLOT, stop, armies, army ID, move X Y, attack X Y, phase, end, begin, quit.");
+#ifdef _WIN32
+    puts("Use map to open the graphical board. For a saved game use map followed by the installation folder.");
+#endif
     if (!at_turn_dialog) list_cities(&s);
     while (fputs("> ", stdout), fflush(stdout), fgets(line, sizeof(line), stdin)) {
         char command[12], tail[2];
@@ -357,6 +363,23 @@ int main(int argc, char **argv)
             } else puts("Use begin to enter this player's turn, or quit.");
             continue;
         }
+#ifdef _WIN32
+        if (!strcmp(command, "map")) {
+            char *path = line + strspn(line, " \t");
+            path += strcspn(path, " \t\r\n");
+            path += strspn(path, " \t");
+            path[strcspn(path, "\r\n")] = 0;
+            const char *root = *path ? path : install;
+            if (!root) puts("Enter map followed by the Deluxe installation folder.");
+            else {
+                puts("Left-click an army to select it, right-click to move, use arrows to pan and Esc to return.");
+                fflush(stdout);
+                if (!w2d_showMapWindow(&s, root, !install && argc == 3 ? argv[2] : NULL))
+                    puts("Unable to open the map with this position and the installed Deluxe graphics.");
+            }
+            continue;
+        }
+#endif
         if (!strcmp(command, "cities"))
             list_cities(&s);
         else if (!strcmp(command, "armies"))

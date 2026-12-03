@@ -35,6 +35,10 @@ For a computer opponent in Erythea, enter `computer 1` during setup. After the S
 
 To try two human sides in Erythea, enter `human 0` and `human 1`, then `start`. The scenario starts with 80 armies and the Sirians go first. Enter `begin` for the opening hero offer. You can enter `name NAME` before choosing `accept` or `decline`. In the capital, use `build SLOT` to choose production and `done` to return to army orders. Use `armies`, `army ID` and `move X Y` to select and move an army. Enter `end` and then `begin` for the next human side. To play the tutorial opening, choose `TUTORIA` in place of `ERYTHEA`. Enter `begin`, answer the hero offer and close the capital with `done`. Enter `army 6`, `move 50 70` and `attack 50 69` after accepting the hero offer to fight for Zekond. The tutorial displays its original guidance and the available city decisions. [Deluxe scenario setup](src/modern/warlords2-deluxe/README.md)
 
+### Open the Deluxe map on Windows
+
+Once the human side is ready for orders, enter `map`. Left-click one of your armies to select it, right-click a destination to move, and use the arrow keys to pan. Press Esc or close the window to return to the same turn in the console. Battles, city decisions and turn changes still use the console. The map reads the scenarioâ€™s installed graphics and palette. [Map reconstruction and verification](src/modern/warlords2-deluxe/README.md#native-windows-map)
+
 ## Open a Deluxe save
 
 Pass a local Deluxe DOS save to the Deluxe executable. To move armies and play consecutive human turns, also pass the army set named by that scenario. For example, the Round A tournament scenario uses the installed `TOURNAM` set.
@@ -43,6 +47,8 @@ Pass a local Deluxe DOS save to the Deluxe executable. To move armies and play c
 $game = 'C:/Games/Warlords II Deluxe'
 & build/native/src/modern/warlords2-deluxe/Release/w2dplay.exe "$game/SAVE/A19T21S1.SAV" "$game/ARMY/TOURNAM/TOURNAM.DAT"
 ```
+
+With a saved game, enter `map C:/Games/Warlords II Deluxe` using your own installation path. Supply its matching army set when starting the save to enable movement.
 
 Use `armies` to list your armies, `army ID` to select one and `move X Y` to give it a destination. Use `end` and then `begin` to hand off to the next human player in a supported position. With just the save path, you can still use `cities`, `city ID`, `build SLOT` and `phase` to manage city production. The session keeps its changes in memory. [Deluxe commands and supported gameplay](src/modern/warlords2-deluxe/README.md)
 

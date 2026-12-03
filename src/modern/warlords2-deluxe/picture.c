@@ -40,11 +40,10 @@ incomplete:
     return 0;
 }
 
-int16_t w2d_fg_loadpcx(const char *path, uint8_t *output, size_t capacity,
+int16_t w2d_fg_readpcx(FILE *file, uint8_t *output, size_t capacity,
                        uint16_t copy_width, uint16_t rows)
 {
     uint8_t header[128];
-    FILE *file = fopen(path, "rb");
     if (!file) return 1;
     int16_t result = 2;
     if (fread(header, 1, sizeof header, file) == sizeof header && header[0] == 10) {
@@ -55,6 +54,15 @@ int16_t w2d_fg_loadpcx(const char *path, uint8_t *output, size_t capacity,
             read_rows(file, output, (unsigned)row_bytes, copy_width, rows))
             result = 0;
     }
+    return result;
+}
+
+int16_t w2d_fg_loadpcx(const char *path, uint8_t *output, size_t capacity,
+                       uint16_t copy_width, uint16_t rows)
+{
+    FILE *file = fopen(path, "rb");
+    if (!file) return 1;
+    int16_t result = w2d_fg_readpcx(file, output, capacity, copy_width, rows);
     fclose(file);
     return result;
 }

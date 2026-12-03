@@ -1793,6 +1793,7 @@ warlords2-classic	1.11	9085:0259	FUN_9085_0259	9085:0365	8fc5:0113	w2c_resetArmy
 warlords2-classic	1.11	9085:0259	FUN_9085_0259	9085:03eb	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.11	9085:0259	FUN_9085_0259	9085:04b5	9085:04bd	w2c_humanProductionPhase	UNCONDITIONAL_CALL
 warlords2-classic	1.11	9085:09a4	FUN_9085_09a4	9085:0b3a	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-deluxe	2.2	1605:0006	FUN_1605_0006	1605:0406	2523:0b71	w2d_xSetPal	Original DOS far CALL
 warlords2-deluxe	2.2	1605:07f7	FUN_1605_07f7	1605:083c	1eea:0f89	w2d_xFileCRC32	Original DOS far CALL
 warlords2-deluxe	2.2	1605:0edf	FUN_1605_0edf	1605:0f98	6e3f:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	1748:1b6f	FUN_1748_1b6f	1748:1b87	1b9c:067b	w2d_xDice	Original DOS far CALL
@@ -2100,6 +2101,7 @@ warlords2-deluxe	2.2	973f:061f	FUN_973f_061f	973f:0a0b	988c:0139	w2d_testMovemen
 warlords2-deluxe	2.2	973f:061f	FUN_973f_061f	973f:0a22	988c:23b3	w2d_generateCosting	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	973f:061f	FUN_973f_061f	973f:0a4a	973f:0bd2	w2d_buildArmyRoutePreview	Original DOS relative CALL
 warlords2-deluxe	2.2	973f:0a63	FUN_973f_0a63	973f:0aef	8ed0:0999	w2d_countHeroFlightItems	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	9b80:009c	FUN_9b80_009c	9b80:061a	9b80:0621	w2d_rebuildCityPictures	Original DOS relative CALL
 warlords2-deluxe	2.2	9c2e:0000	FUN_9c2e_0000	9c2e:013c	9c2e:03d9	w2d_findSackAmount	Original DOS relative CALL
 warlords2-deluxe	2.2	9c2e:0000	FUN_9c2e_0000	9c2e:014e	9c2e:0442	w2d_findPillageAmount	Original DOS relative CALL
 warlords2-deluxe	2.2	9cde:0e96	FUN_9cde_0e96	9cde:0fae	9cde:0779	w2d_cityProductionLevel	Original DOS relative CALL
@@ -2294,6 +2296,7 @@ warlords2-deluxe	2.2	baf2:028e	FUN_baf2_028e	baf2:0323	baf2:0014	w2d_redrawMapDi
 warlords2-deluxe	2.2	baf2:0383	FUN_baf2_0383	baf2:04db	baf2:0014	w2d_redrawMapDisplay	Original DOS relative CALL
 warlords2-deluxe	2.2	baf2:1e02	FUN_baf2_1e02	baf2:1e4d	baf2:1614	w2d_hiddenNeighborMask	Original DOS relative CALL
 warlords2-deluxe	2.2	baf2:207f	FUN_baf2_207f	baf2:21e7	baf2:1e94	w2d_clearFogTiles	Original DOS relative CALL
+warlords2-deluxe	2.2.3	1605:0006	FUN_1605_0006	1605:05a3	253f:0b70	w2d_xSetPal	Original DOS far CALL
 warlords2-deluxe	2.2.3	1605:0994	FUN_1605_0994	1605:09d9	1f05:0f84	w2d_xFileCRC32	Original DOS far CALL
 warlords2-deluxe	2.2.3	1605:107c	FUN_1605_107c	1605:1135	6e87:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	1762:1b6c	FUN_1762_1b6c	1762:1b84	1bb7:0676	w2d_xDice	Original DOS far CALL
@@ -2600,6 +2603,7 @@ warlords2-deluxe	2.2.3	9787:061f	FUN_9787_061f	9787:0a0b	98d4:0139	w2d_testMovem
 warlords2-deluxe	2.2.3	9787:061f	FUN_9787_061f	9787:0a22	98d4:23b3	w2d_generateCosting	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	9787:061f	FUN_9787_061f	9787:0a4a	9787:0bd2	w2d_buildArmyRoutePreview	Original DOS relative CALL
 warlords2-deluxe	2.2.3	9787:0a63	FUN_9787_0a63	9787:0aef	8f18:0999	w2d_countHeroFlightItems	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	9bc8:009c	FUN_9bc8_009c	9bc8:061a	9bc8:0621	w2d_rebuildCityPictures	Original DOS relative CALL
 warlords2-deluxe	2.2.3	9c76:0000	FUN_9c76_0000	9c76:013c	9c76:03d9	w2d_findSackAmount	Original DOS relative CALL
 warlords2-deluxe	2.2.3	9c76:0000	FUN_9c76_0000	9c76:014e	9c76:0442	w2d_findPillageAmount	Original DOS relative CALL
 warlords2-deluxe	2.2.3	9d26:0e96	FUN_9d26_0e96	9d26:0fae	9d26:0779	w2d_cityProductionLevel	Original DOS relative CALL
@@ -2794,6 +2798,7 @@ warlords2-deluxe	2.2.3	bb3c:028e	FUN_bb3c_028e	bb3c:0323	bb3c:0014	w2d_redrawMap
 warlords2-deluxe	2.2.3	bb3c:0383	FUN_bb3c_0383	bb3c:04db	bb3c:0014	w2d_redrawMapDisplay	Original DOS relative CALL
 warlords2-deluxe	2.2.3	bb3c:1e02	FUN_bb3c_1e02	bb3c:1e4d	bb3c:1614	w2d_hiddenNeighborMask	Original DOS relative CALL
 warlords2-deluxe	2.2.3	bb3c:207f	FUN_bb3c_207f	bb3c:21e7	bb3c:1e94	w2d_clearFogTiles	Original DOS relative CALL
+warlords2-deluxe	2.2.4	1605:0006	FUN_1605_0006	1605:05a3	253f:0b70	w2d_xSetPal	Original DOS far CALL
 warlords2-deluxe	2.2.4	1605:0994	FUN_1605_0994	1605:09d9	1f05:0f84	w2d_xFileCRC32	Original DOS far CALL
 warlords2-deluxe	2.2.4	1605:107c	FUN_1605_107c	1605:1135	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	1762:1b6c	FUN_1762_1b6c	1762:1b84	1bb7:0676	w2d_xDice	Original DOS far CALL
@@ -3099,6 +3104,7 @@ warlords2-deluxe	2.2.4	9789:061f	FUN_9789_061f	9789:0a0b	98d6:0139	w2d_testMovem
 warlords2-deluxe	2.2.4	9789:061f	FUN_9789_061f	9789:0a22	98d6:23b3	w2d_generateCosting	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	9789:061f	FUN_9789_061f	9789:0a4a	9789:0bd2	w2d_buildArmyRoutePreview	Original DOS relative CALL
 warlords2-deluxe	2.2.4	9789:0a63	FUN_9789_0a63	9789:0aef	8f1a:0999	w2d_countHeroFlightItems	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	9bca:009c	FUN_9bca_009c	9bca:061a	9bca:0621	w2d_rebuildCityPictures	Original DOS relative CALL
 warlords2-deluxe	2.2.4	9c78:0000	FUN_9c78_0000	9c78:013c	9c78:03d9	w2d_findSackAmount	Original DOS relative CALL
 warlords2-deluxe	2.2.4	9c78:0000	FUN_9c78_0000	9c78:014e	9c78:0442	w2d_findPillageAmount	Original DOS relative CALL
 warlords2-deluxe	2.2.4	9d28:0e96	FUN_9d28_0e96	9d28:0fae	9d28:0779	w2d_cityProductionLevel	Original DOS relative CALL
@@ -3291,6 +3297,7 @@ warlords2-deluxe	2.2.4	bb3d:028e	FUN_bb3d_028e	bb3d:0323	bb3d:0014	w2d_redrawMap
 warlords2-deluxe	2.2.4	bb3d:0383	FUN_bb3d_0383	bb3d:04db	bb3d:0014	w2d_redrawMapDisplay	Original DOS relative CALL
 warlords2-deluxe	2.2.4	bb3d:1e02	FUN_bb3d_1e02	bb3d:1e4d	bb3d:1614	w2d_hiddenNeighborMask	Original DOS relative CALL
 warlords2-deluxe	2.2.4	bb3d:207f	FUN_bb3d_207f	bb3d:21e7	bb3d:1e94	w2d_clearFogTiles	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	1605:0006	FUN_1605_0006	1605:05a3	253f:0b70	w2d_xSetPal	Original DOS far CALL
 warlords2-deluxe	2.2.4-fast-pc	1605:0994	FUN_1605_0994	1605:09d9	1f05:0f84	w2d_xFileCRC32	Original DOS far CALL
 warlords2-deluxe	2.2.4-fast-pc	1605:107c	FUN_1605_107c	1605:1135	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	1762:1b6c	FUN_1762_1b6c	1762:1b84	1bb7:0676	w2d_xDice	Original DOS far CALL
@@ -3597,6 +3604,7 @@ warlords2-deluxe	2.2.4-fast-pc	9789:061f	FUN_9789_061f	9789:0a0b	98d6:0139	w2d_t
 warlords2-deluxe	2.2.4-fast-pc	9789:061f	FUN_9789_061f	9789:0a22	98d6:23b3	w2d_generateCosting	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	9789:061f	FUN_9789_061f	9789:0a4a	9789:0bd2	w2d_buildArmyRoutePreview	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	9789:0a63	FUN_9789_0a63	9789:0aef	8f1a:0999	w2d_countHeroFlightItems	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	9bca:009c	FUN_9bca_009c	9bca:061a	9bca:0621	w2d_rebuildCityPictures	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	9c78:0000	FUN_9c78_0000	9c78:013c	9c78:03d9	w2d_findSackAmount	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	9c78:0000	FUN_9c78_0000	9c78:014e	9c78:0442	w2d_findPillageAmount	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	9d28:0e96	FUN_9d28_0e96	9d28:0fae	9d28:0779	w2d_cityProductionLevel	Original DOS relative CALL
@@ -3801,6 +3809,7 @@ warlords2-deluxe	2.2.5-demo	23dc:0736	FUN_23dc_0736	23dc:079c	23dc:02b9	w2d_clea
 warlords2-deluxe	2.2.5-demo	24a8:02da	FUN_24a8_02da	24a8:03b4	2be2:0001	w2d_fg_loadpcx	Original DOS far CALL
 warlords2-deluxe	2.2.5-demo	313f:013f	FUN_313f_013f	313f:01ee	1a53:0683	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2.5-demo	313f:013f	FUN_313f_013f	313f:02e4	1a53:0683	w2d_xDice	Original DOS far CALL
+warlords2-deluxe	2.2.5-demo	6281:0000	FUN_6281_0000	6281:06fb	23dc:0b6d	w2d_xSetPal	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6281:0a1b	FUN_6281_0a1b	6281:0a60	1da2:0f81	w2d_xFileCRC32	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6281:1103	FUN_6281_1103	6281:11bc	6e73:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6428:0034	FUN_6428_0034	6428:0290	80dc:047a	w2d_getCityAt	Original DOS far CALL with overlay fixup
@@ -4092,6 +4101,7 @@ warlords2-deluxe	2.2.5-demo	9661:061f	FUN_9661_061f	9661:0a0b	97ae:0139	w2d_test
 warlords2-deluxe	2.2.5-demo	9661:061f	FUN_9661_061f	9661:0a22	97ae:23b3	w2d_generateCosting	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	9661:061f	FUN_9661_061f	9661:0a4a	9661:0bd2	w2d_buildArmyRoutePreview	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	9661:0a63	FUN_9661_0a63	9661:0aef	8e14:0999	w2d_countHeroFlightItems	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	9aa2:009c	FUN_9aa2_009c	9aa2:061a	9aa2:0621	w2d_rebuildCityPictures	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	9b50:0000	FUN_9b50_0000	9b50:013c	9b50:03d9	w2d_findSackAmount	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	9b50:0000	FUN_9b50_0000	9b50:014e	9b50:0442	w2d_findPillageAmount	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	9c00:0e96	FUN_9c00_0e96	9c00:0fae	9c00:0779	w2d_cityProductionLevel	Original DOS relative CALL
@@ -4285,6 +4295,7 @@ warlords2-deluxe	2.2.6	23e2:0737	FUN_23e2_0737	23e2:079d	23e2:02ba	w2d_clearPale
 warlords2-deluxe	2.2.6	24ae:02db	FUN_24ae_02db	24ae:03b5	2be8:0001	w2d_fg_loadpcx	Original DOS far CALL
 warlords2-deluxe	2.2.6	3145:013f	FUN_3145_013f	3145:01ee	1a59:0684	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2.6	3145:013f	FUN_3145_013f	3145:02e4	1a59:0684	w2d_xDice	Original DOS far CALL
+warlords2-deluxe	2.2.6	62b1:0000	FUN_62b1_0000	62b1:0700	23e2:0b6e	w2d_xSetPal	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	62b1:0aff	FUN_62b1_0aff	62b1:0b44	1da8:0f82	w2d_xFileCRC32	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	62b1:11e7	FUN_62b1_11e7	62b1:12a0	6eb2:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	6467:0034	FUN_6467_0034	6467:0290	820d:047a	w2d_getCityAt	Original DOS far CALL with overlay fixup
@@ -4583,6 +4594,7 @@ warlords2-deluxe	2.2.6	97b4:061f	FUN_97b4_061f	97b4:0a0b	9901:0139	w2d_testMovem
 warlords2-deluxe	2.2.6	97b4:061f	FUN_97b4_061f	97b4:0a22	9901:23b3	w2d_generateCosting	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	97b4:061f	FUN_97b4_061f	97b4:0a4a	97b4:0bd2	w2d_buildArmyRoutePreview	Original DOS relative CALL
 warlords2-deluxe	2.2.6	97b4:0a63	FUN_97b4_0a63	97b4:0aef	8f45:0999	w2d_countHeroFlightItems	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	9bf5:009c	FUN_9bf5_009c	9bf5:061a	9bf5:0621	w2d_rebuildCityPictures	Original DOS relative CALL
 warlords2-deluxe	2.2.6	9ca3:0000	FUN_9ca3_0000	9ca3:013c	9ca3:03d9	w2d_findSackAmount	Original DOS relative CALL
 warlords2-deluxe	2.2.6	9ca3:0000	FUN_9ca3_0000	9ca3:014e	9ca3:0442	w2d_findPillageAmount	Original DOS relative CALL
 warlords2-deluxe	2.2.6	9d53:0e96	FUN_9d53_0e96	9d53:0fae	9d53:0779	w2d_cityProductionLevel	Original DOS relative CALL

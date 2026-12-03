@@ -17,7 +17,9 @@ $game = 'C:/Games/Warlords II Classic'
 & build/native/src/modern/warlords2-classic/Release/W2START.exe "$game/TUTORIA/TUTORIA" "$game/TERRAIN0/ARMYTYPE.DAT" 1.02a 1 --play
 ```
 
-To play through the tutorial battle for Dragonwood, add `--seed 22` or `--seed 23` to the command above. Enter `end` twice in 1.02 or 1.02a, or three times in 1.11. With seed 22, the neutral garrison holds. With seed 23, the army from Skullcrag captures the city. The human player gets control back in round 3 for 1.02 and 1.02a, or round 4 for 1.11. In Classic, infantry sent to intercept the approaching computer army can trigger a field battle. If the computer wins, it can resume the same order and attack Dragonwood. [Replay of the Classic Tutorial expedition](src/modern/warlords2-classic/README.md)
+On Windows, interactive `--play` opens a 9-by-9 map using the pictures and palette alongside your Classic installation. Left-click a friendly army, right-click a visible destination, and press **M** to follow the route. The arrow keys scroll, **N** selects the next army, and **E** ends the turn. The **Orders** menu also offers group orders and captured-city decisions. `--resume` opens the same board for a supported Classic save. Select `--console` for typed commands, or `--board` to explicitly request the window when running from another program. Redirected input continues to read commands from the console. The DOS build uses the console for play.
+
+To play through the tutorial battle for Dragonwood, add `--seed 22` or `--seed 23` to the command above. In the console, enter `end` twice in 1.02 or 1.02a, or three times in 1.11. With seed 22, the neutral garrison holds. With seed 23, the army from Skullcrag captures the city. The human player gets control back in round 3 for 1.02 and 1.02a, or round 4 for 1.11. In Classic, infantry sent to intercept the approaching computer army can trigger a field battle. If the computer wins, it can resume the same order and attack Dragonwood. [Replay of the Classic Tutorial expedition](src/modern/warlords2-classic/README.md)
 
 To attack Zekond yourself, start the tutorial with `--play --seed 22` and enter `move 3 50 69`. On victory, choose `occupy`, `pillage`, `sack` or `raze`. With seed 1 the defending city wins.
 
@@ -39,7 +41,7 @@ To try two human sides in Erythea, enter `human 0` and `human 1`, then `start`. 
 
 ### Open the Deluxe map on Windows
 
-Once the human side is ready for orders, enter `map`. Left-click one of your armies to select it, right-click a destination to move, and use the arrow keys to pan. Press Esc or close the window to return to the same turn in the console. Battles, city decisions and turn changes still use the console. The map reads the scenarioâ€™s installed graphics and palette. [Map reconstruction and verification](src/modern/warlords2-deluxe/README.md#native-windows-map)
+Once the human side is ready for orders, enter `map`. Left-click one of your armies to select it, right-click a destination to move, and use the arrow keys to pan. Press Esc or close the window to return to the same turn in the console. Battles, city decisions and turn changes still use the console. The map reads the scenarioÃ¢â‚¬â„¢s installed graphics and palette. [Map reconstruction and verification](src/modern/warlords2-deluxe/README.md#native-windows-map)
 
 ## Open a Deluxe save
 

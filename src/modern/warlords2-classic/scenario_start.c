@@ -8,6 +8,10 @@
 #include "city_conquest.h"
 #include "hero_inventory.h"
 #include "groups.h"
+#ifdef _WIN32
+#include "board_window.h"
+#include <io.h>
+#endif
 #include <ctype.h>
 #include <errno.h>
 #include <stdio.h>
@@ -750,15 +754,30 @@ int main(int argc, char **argv)
 {
     if (argc < 4 || (strcmp(argv[3], "1.02") && strcmp(argv[3], "1.02a") && strcmp(argv[3], "1.11"))) {
         fputs("Usage: W2START scenario-prefix|save-file armytype.dat 1.02|1.02a|1.11 [slot 1-4] [--seed N] "
-              "[--play] [--resume]\n",
+              "[--play] [--resume]"
+#ifdef _WIN32
+              " [--board|--console]"
+#endif
+              "\n",
               stderr);
         return 2;
     }
     int play = 0, saved = 0;
     uint16_t seed = 1;
+#ifdef _WIN32
+    int board_mode = 0;
+#endif
     for (int i = 4; i < argc; ++i) {
         if (!strcmp(argv[i], "--play"))
             play = 1;
+#ifdef _WIN32
+        else if (!strcmp(argv[i], "--board"))
+            board_mode = play = 1;
+        else if (!strcmp(argv[i], "--console")) {
+            board_mode = -1;
+            play = 1;
+        }
+#endif
         else if (!strcmp(argv[i], "--resume"))
             saved = play = 1;
         else if (!strcmp(argv[i], "--seed") && i + 1 < argc) {
@@ -816,7 +835,12 @@ int main(int argc, char **argv)
         fputs("That production slot is unavailable.\n", stderr);
         return 1;
     }
-    if (play)
+    if (play) {
+#ifdef _WIN32
+        if (board_mode == 1 || (board_mode == 0 && _isatty(_fileno(stdin))))
+            return w2c_playBoardWindow(&turn, argv[2]) ? 0 : 1;
+#endif
         command_loop();
+    }
     return 0;
 }

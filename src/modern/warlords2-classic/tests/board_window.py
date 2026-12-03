@@ -1,0 +1,177 @@
+"""Drive Windows Classic board input and inspect its client drawing while the window is hidden."""
+
+import argparse
+import ctypes
+from contextlib import contextmanager
+from pathlib import Path
+import sys
+import tempfile
+import uuid
+from ctypes import wintypes as wt
+import re
+import subprocess
+import time
+
+import win32con
+import win32gui
+import win32process
+import win32ui
+import win32service
+
+
+@contextmanager
+def board_process(args):
+    startup = subprocess.STARTUPINFO()
+    startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+    startup.wShowWindow = win32con.SW_SHOWNOACTIVATE
+    with subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, startupinfo=startup,
+                          creationflags=subprocess.CREATE_NO_WINDOW) as proc:
+        window = None
+        try:
+            deadline = time.monotonic() + 20
+            while time.monotonic() < deadline:
+                if proc.poll() is not None:
+                    raise RuntimeError(proc.stdout.read().decode(errors="replace"))
+                matches = []
+                def visit(hwnd, _):
+                    if (win32process.GetWindowThreadProcessId(hwnd)[1] == proc.pid and
+                        win32gui.GetClassName(hwnd) == "W2ClassicBoard" and
+                        "Map " in win32gui.GetWindowText(hwnd)):
+                        matches.append(hwnd)
+                    return True
+                win32gui.EnumWindows(visit, None)
+                if matches:
+                    window = matches[0]
+                    break
+                time.sleep(0.05)
+            assert window and win32gui.IsWindowVisible(window), "Expected a ready board on the private desktop"
+            yield window
+        finally:
+            if window:
+                win32gui.PostMessage(window, win32con.WM_CLOSE, 0, 0)
+            else:
+                proc.kill()
+            try:
+                proc.wait(10)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                raise
+            if window and proc.returncode:
+                raise RuntimeError((proc.returncode, proc.stdout.read()))
+
+
+def frame(window):
+    src_handle = win32gui.GetDC(window)
+    src = win32ui.CreateDCFromHandle(src_handle)
+    dc = src.CreateCompatibleDC()
+    bitmap = win32ui.CreateBitmap()
+    bitmap.CreateCompatibleBitmap(src, 360, 360)
+    previous = dc.SelectObject(bitmap)
+    try:
+        assert ctypes.windll.user32.PrintWindow(window, dc.GetSafeHdc(), 1)
+        return bitmap.GetBitmapBits(True)
+    finally:
+        dc.SelectObject(previous)
+        win32gui.DeleteObject(bitmap.GetHandle())
+        dc.DeleteDC()
+        win32gui.ReleaseDC(window, src_handle)
+
+
+def check(args, saved):
+    with board_process(args) as window:
+        def key(k):
+            win32gui.SendMessage(window, win32con.WM_KEYDOWN, k, 0)
+            return win32gui.GetWindowText(window)
+
+        def click(msg, col, row):
+            pos = ((row * 40 + 20) << 16) | (col * 40 + 20)
+            win32gui.SendMessage(window, msg, 0, pos)
+            return win32gui.GetWindowText(window)
+
+        def coords(text, prefix):
+            match = re.search(prefix + r"(-?\d+),(-?\d+)", text)
+            assert match, (prefix, text)
+            return tuple(map(int, match.groups()))
+
+        initial = frame(window)
+        assert len(set(initial)) > 3
+        title = win32gui.GetWindowText(window)
+        if saved:
+            assert "Round 20 | Side 4" in title, title
+        else:
+            assert "Round 1 | Side 0" in title, title
+        shifted = key(win32con.VK_RIGHT)
+        assert coords(shifted, "Map ")[0] == coords(title, "Map ")[0] + 1
+        assert frame(window) != initial
+        title = key(ord("N"))
+        position = coords(title, " at ")
+        center = coords(title, "Map ")
+        col, row = (p - c + 4 for p, c in zip(position, center))
+        position = coords(click(win32con.WM_LBUTTONDOWN, col, row), " at ")
+        for dx, dy in ((-1, 0), (1, 0), (0, 1), (0, -1)):
+            if not (0 <= col + dx < 9 and 0 <= row + dy < 9):
+                continue
+            dest = position[0] + dx, position[1] + dy
+            routed = click(win32con.WM_RBUTTONDOWN, col + dx, row + dy)
+            if coords(routed, "Route ") == dest:
+                moved = key(ord("M"))
+                if "finished at " in moved and coords(moved, "finished at ") == dest:
+                    break
+        else:
+            raise AssertionError(("No completed adjacent order", title))
+        end = key(ord("E"))
+        assert ("Round 20 | Side 6" if saved else "Round 1 | Side 1") in end, end
+        print(title, "=>", moved, "=>", end, flush=True)
+
+
+def on_private_desktop():
+    # Run the driver and its children on a separate desktop. Never switch the
+    # user's input desktop. Ordinary window painting and input remain available.
+    class Startup(ctypes.Structure):
+        _fields_ = [("cb", wt.DWORD), ("reserved", wt.LPWSTR), ("desktop", wt.LPWSTR),
+                    ("title", wt.LPWSTR), ("dimensions", wt.DWORD * 7),
+                    ("show", wt.WORD), ("reserved_size", wt.WORD), ("reserved_ptr", wt.LPVOID),
+                    ("stdin", wt.HANDLE), ("stdout", wt.HANDLE), ("stderr", wt.HANDLE)]
+    class Process(ctypes.Structure):
+        _fields_ = [("process", wt.HANDLE), ("thread", wt.HANDLE), ("pid", wt.DWORD), ("tid", wt.DWORD)]
+    name = "W2ClassicTest" + uuid.uuid4().hex
+    desk = win32service.CreateDesktop(name, 0, win32con.GENERIC_ALL, None)
+    startup = Startup(cb=ctypes.sizeof(Startup), desktop=name)
+    proc = Process()
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    with tempfile.TemporaryDirectory() as directory:
+        log = Path(directory) / "result.txt"
+        cmd = subprocess.list2cmdline([sys.executable, __file__, *sys.argv[1:], "--worker-log", str(log)])
+        try:
+            if not kernel.CreateProcessW(None, ctypes.create_unicode_buffer(cmd), None, None, False,
+                                         subprocess.CREATE_NO_WINDOW, None, None,
+                                         ctypes.byref(startup), ctypes.byref(proc)):
+                raise ctypes.WinError(ctypes.get_last_error())
+            if kernel.WaitForSingleObject(wt.HANDLE(proc.process), 180000) != 0:
+                raise RuntimeError("Private desktop test timed out")
+            code = wt.DWORD()
+            kernel.GetExitCodeProcess(wt.HANDLE(proc.process), ctypes.byref(code))
+            print(log.read_text() if log.exists() else "No private desktop output", end="")
+            return code.value
+        finally:
+            if proc.thread: kernel.CloseHandle(wt.HANDLE(proc.thread))
+            if proc.process: kernel.CloseHandle(wt.HANDLE(proc.process))
+            desk.CloseDesktop()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("executable", "install", "save"):
+        parser.add_argument(name, type=Path)
+    parser.add_argument("--worker-log", type=Path, help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if not args.worker_log:
+        sys.exit(on_private_desktop())
+    sys.stdout = sys.stderr = args.worker_log.open("w", buffering=1)
+    for version in ("1.02", "1.02a", "1.11"):
+        for saved in (False, True):
+            source = args.save if saved else args.install / "ERYTHEA/ERYTHEA"
+            flags = ["--resume"] if saved else ["1", "--play"]
+            check([args.executable, source, args.install / "TERRAIN0/ARMYTYPE.DAT",
+                   version, *flags, "--board"], saved)

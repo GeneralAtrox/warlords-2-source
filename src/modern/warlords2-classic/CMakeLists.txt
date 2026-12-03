@@ -6,6 +6,10 @@ endif()
 
 add_executable(warlords2_classic_start scenario_start.c)
 target_link_libraries(warlords2_classic_start PRIVATE warlords2_classic_core)
+if(WIN32)
+    target_sources(warlords2_classic_start PRIVATE board_window.c)
+    target_link_libraries(warlords2_classic_start PRIVATE user32 gdi32)
+endif()
 set_target_properties(warlords2_classic_start PROPERTIES OUTPUT_NAME W2START)
 
 if(BUILD_TESTING)

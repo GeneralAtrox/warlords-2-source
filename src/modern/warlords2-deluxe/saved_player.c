@@ -162,7 +162,7 @@ int16_t w2d_countHeroFlightItems(const uint8_t *g, int16_t army)
     return count;
 }
 
-static void group_movement(W2DSavedCitySession *s, int n)
+void w2d_prepareGroupMovement(W2DSavedCitySession *s, int n)
 {
     W2DSavedPlayer *p = s->player;
     W2DArmyOrders *o = &p->orders;
@@ -242,7 +242,7 @@ int w2d_selectSavedArmy(W2DSavedCitySession *s, int16_t index)
     m->selected = leader;
     memset(m->group, 0, sizeof(m->group));
     memcpy(m->group, group, n * sizeof(*group));
-    group_movement(s, n);
+    w2d_prepareGroupMovement(s, n);
     for (int i = 0; i < n; ++i) {
         group[i]->order = leader->order;
         group[i]->flags |= 0x201;

@@ -43,10 +43,10 @@ def computer_opening(o):
         o.same()
         visited.append('computer')
     d.cpu.hook_add(UC_HOOK_CODE,entered,begin=d.location('computerMain'),end=d.location('computerMain'))
-    # Stop before the strategic planner's first instruction and preserve every game bank.
+    from verify_computer_hero import trace_computer_hero
     at=d.location('armyAI')
     assert d.cpu.mem_read(at,3)==b'\x55\x8b\xec'
-    d.cpu.mem_write(at,b'\xbc\x04\xfe\xea'+struct.pack('<HH',0,END>>4))
+    trace_computer_hero(o,visited)
     def reached(*_):
         assert d.args(2)==b'\x01\x00'
         assert o.lib.w2d_beginComputerOpening(ct.byref(s),os.fsencode(o.install))
@@ -56,7 +56,7 @@ def computer_opening(o):
     d.cpu.hook_add(UC_HOOK_CODE,reached,begin=at,end=at)
     d.cpu.ctl_flush_tb()
     d.run('endTurn',instruction_limit=35000000)
-    assert visited==['computer','planner'] and progress==[5]
+    assert visited==['computer','planner','hero','ordered'] and progress==[5,10,15]
     count_cities(o)
 
 

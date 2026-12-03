@@ -273,8 +273,9 @@ def main():
         assert sum('verify_tutorial.py' in r['comparison'] for r in coverage)==8
         assert sum('verify_local_battle.py' in r['comparison'] for r in coverage)==5
         assert sum('verify_computer_turn.py' in r['comparison'] for r in coverage)==4
+        assert sum('verify_computer_hero.py' in r['comparison'] for r in coverage)==10
         ranges=[r for r in coverage if any(name in r['comparison'] for name in
-                ('verify_first_turn.py','verify_tutorial.py','verify_local_battle.py','verify_computer_turn.py','verify_strategic.py'))]
+                ('verify_first_turn.py','verify_tutorial.py','verify_local_battle.py','verify_computer_turn.py','verify_strategic.py','verify_computer_hero.py'))]
         for r in ranges:
             addr=int(r['original_file_offset'],16)
             assert addr==int(index[r['full_routine_entry']]['input_file_offset'],16)
@@ -329,7 +330,10 @@ def main():
                             o.answer(True)
                             o.play_order()
                             computer_opening(o)
-                            if clock==1: o.strategy.compare_reset_inputs()
+                            if clock==1:
+                                from verify_computer_hero import direct_hero_checks
+                                direct_hero_checks(o)
+                                o.strategy.compare_reset_inputs()
                         finally: lib.w2d_freeSavedCitySession(ct.byref(o.session))
                     print(version,'both Erythea computer handoffs matched',flush=True)
         assert checked,(version,guarded)

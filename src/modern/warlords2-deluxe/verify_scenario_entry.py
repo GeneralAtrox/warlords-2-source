@@ -66,9 +66,10 @@ def main():
     print('Erythea catalog, opening hero, capital production, army movement and second local side passed.')
     result=play(args,[str(index),'computer 1','sides','start','begin','accept','done','army 80','move 85 8','end','armies','quit'])
     check_text(result,['Stone Giants         computer','Sir Accolon offers to join you at Mirea.',
-                       'Army 80 at (85,8), movement 0.','Turn 1, computer side 1, 101 gold. Army planning reached.',
-                       '13  unit 22  (48,121)  movement 14','81  unit 28  (48,121)  movement 18'])
-    print('A human Erythea turn passed to the Stone Giants, who recruited their hero and readied their armies.')
+                       'Army 80 at (85,8), movement 0.','Turn 1, computer side 1, 101 gold.',
+                       'Computer hero 81 ordered to Ussyrus Stone. Now at (47,110), movement 0.',
+                       '13  unit 22  (48,121)  movement 14','81  unit 28  (47,110)  movement 0'])
+    print('A human Erythea turn passed to the Stone Giants, whose hero reached Ussyrus Stone at (47,110).')
     def lesson(name):
         lines=(install/'SCENARIO/TUTORIA'/(name+'.GFX')).read_bytes().splitlines()
         return '\n'.join(line.split(b'|')[1].decode('cp437') for line in lines if line.startswith((b'#C',b'#L')))

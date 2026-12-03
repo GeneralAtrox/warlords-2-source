@@ -3,8 +3,10 @@
 #include "saved_city.h"
 #include "orders.h"
 #include "strategy.h"
+#include "computer_hero.h"
 
-enum { W2D_COMPUTER_OPENING = 4, W2D_COMPUTER_PLANNING = 5 };
+enum { W2D_COMPUTER_OPENING = 4, W2D_COMPUTER_PLANNING = 5, W2D_COMPUTER_HERO_TARGET = 6, W2D_COMPUTER_HERO_ORDERED = 7,
+       W2D_COMPUTER_SITE_ARRIVAL = 8, W2D_COMPUTER_MOVE_RESULT = 9 };
 
 typedef struct W2DSavedPlayer {
     uint8_t *state, *roads, *visibility;
@@ -25,9 +27,12 @@ typedef struct W2DSavedPlayer {
     W2DBattle last_battle;
     int tutorial_city_victory_seen;
     W2DComputerPlan *plans;
+    int16_t computer_posture[8];
+    W2DComputerHeroes computer_heroes;
 } W2DSavedPlayer;
 
 int16_t w2d_savedWord(const uint8_t *data);
+void w2d_prepareGroupMovement(W2DSavedCitySession *session, int count);
 void w2d_freeSavedPlayer(W2DSavedPlayer *player);
 int w2d_bindLocalPosition(W2DSavedCitySession *session, const char prefix[8]);
 int w2d_bindArmySet(W2DSavedCitySession *session, const uint8_t records[29][62]);

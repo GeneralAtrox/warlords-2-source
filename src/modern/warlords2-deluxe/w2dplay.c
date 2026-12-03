@@ -51,6 +51,27 @@ static void list_armies(const W2DSavedCitySession *s)
     }
 }
 
+static void run_computer_opening(W2DSavedCitySession *s, const char *install)
+{
+    if (!w2d_beginComputerOpening(s,install)) {
+        puts("Computer turn is waiting for its starting hero data.");
+        return;
+    }
+    printf("Turn %d, computer side %d, %d gold.\n",s->turn,s->world.side,s->game.gold[s->world.side]);
+    if (!w2d_prepareComputerHeroOrder(s)) puts("Computer turn reached strategic army planning.");
+    else if (!w2d_orderComputerHeroToSite(s)) puts("Computer turn reached hero target selection.");
+    else {
+        W2DSavedPlayer *p=s->player;
+        int hero=p->computer_heroes.army[0], site=p->computer_heroes.site;
+        W2DArmy *a=s->map.armies+hero;
+        printf("Computer hero %d ordered to %.20s. Now at (%d,%d), movement %d.\n",
+               hero,(const char *)p->state+0x815+31*site,a->position.x,a->position.y,a->movement);
+        if (p->turn_dialog==W2D_COMPUTER_SITE_ARRIVAL) puts("Computer turn reached the site search.");
+        if (p->turn_dialog==W2D_COMPUTER_MOVE_RESULT) puts("Computer turn reached an unresolved movement result.");
+    }
+    list_armies(s);
+}
+
 static const char *const conquest_choices[] = {"occupy","pillage","sack","raze"};
 
 static void show_conquest_choices(W2DVictory *victory)
@@ -267,9 +288,7 @@ int main(int argc, char **argv)
             if (!strcmp(command,"armies")) list_armies(&s);
             else if (!strcmp(command,"cities")) list_cities(&s);
             else if (s.player->turn_dialog == W2D_COMPUTER_OPENING && !strcmp(command,"begin")) {
-                if (w2d_beginComputerOpening(&s,install))
-                    printf("Turn %d, computer side %d, %d gold. Army planning reached.\n",s.turn,s.world.side,s.game.gold[s.world.side]);
-                else puts("Computer turn is waiting for its starting hero data.");
+                run_computer_opening(&s,install);
             } else puts("Computer-controlled side. Use armies, cities or quit.");
             continue;
         }
@@ -386,11 +405,7 @@ int main(int argc, char **argv)
         } else if (!strcmp(command, "end")) {
             if (install ? w2d_endScenarioTurn(&s) : w2d_endSavedTurn(&s)) {
                 if (s.player->turn_dialog == W2D_COMPUTER_OPENING) {
-                    if (w2d_beginComputerOpening(&s,install)) {
-                        printf("Turn %d, computer side %d, %d gold. Army planning reached.\n",
-                               s.turn,s.world.side,s.game.gold[s.world.side]);
-                        list_armies(&s);
-                    } else puts("Computer turn is waiting for its starting hero data.");
+                    run_computer_opening(&s,install);
                     continue;
                 }
                 printf("Turn %d, side %d, %d gold. Reached the next player's start-of-turn dialog.\n",

@@ -246,6 +246,29 @@ void w2c_clearSeenCityFlags(W2cTurn *turn)
             w2c_checkCitySeen(turn, i);
 }
 
+void w2c_updateHiddenCityPlans(W2cTurn *turn)
+{
+    const W2cSearch *map = map_of(turn);
+    if (!map->hidden_map)
+        return;
+
+    W2cAIPlayer *strategy = &turn->computer->player[map->current_side];
+    w2c_clearSeenCityFlags(turn);
+    for (int city = map->city_count; city-- > 0;) {
+        if (strategy->role[city] != 2)
+            continue;
+        uint8_t neighbours[6];
+        w2c_neutralNeighbours(turn, city, neighbours, NULL);
+        for (int i = 6; i-- > 0;) {
+            int neighbour = neighbours[i];
+            if (neighbour != 255 && !(strategy->flags[neighbour] & 1)) {
+                strategy->role[city] = 3;
+                break;
+            }
+        }
+    }
+}
+
 void w2c_evaluateComputerCities(W2cTurn *turn, int side)
 {
     const W2cSearch *map = map_of(turn);

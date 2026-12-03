@@ -552,6 +552,8 @@ warlords2-classic	1.02	w2c_turnLoop	8065:2123	8065:2203	w2c_nextSide	8065:17f6	U
 warlords2-classic	1.02	w2c_unreservedNeutral	57ea:0935	57ea:094a	w2c_neutralNeighbours	57ea:01f6	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_updateFogTiles	8611:13c8	8611:1493	w2c_hiddenNeighbourMask	8611:0f6f	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_updateFogTiles	8611:13c8	8611:151a	w2c_hiddenNeighbourMask	8611:0f6f	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_updateHiddenCityPlans	59bf:0c1c	59bf:0c25	w2c_clearSeenCityFlags	59bf:0b55	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_updateHiddenCityPlans	59bf:0c1c	59bf:0c4a	w2c_neutralNeighbours	57ea:01f6	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_vectorCityTo	623c:0f10	623c:0f1e	w2c_cityIsBuilding	623c:0fd5	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_vectorPlanProduction	5db9:085f	5db9:08f9	w2c_vectorCityTo	623c:0f10	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_visitRuinAfterMarch	5ad0:15c3	5ad0:16b0	w2c_selectedTemple	6536:0000	UNCONDITIONAL_CALL
@@ -1118,6 +1120,8 @@ warlords2-classic	1.02a	w2c_turnLoop	805e:2123	805e:2203	w2c_nextSide	805e:17f6	
 warlords2-classic	1.02a	w2c_unreservedNeutral	57aa:0935	57aa:094a	w2c_neutralNeighbours	57aa:01f6	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_updateFogTiles	860e:13c8	860e:1493	w2c_hiddenNeighbourMask	860e:0f6f	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_updateFogTiles	860e:13c8	860e:151a	w2c_hiddenNeighbourMask	860e:0f6f	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_updateHiddenCityPlans	597f:0c1c	597f:0c25	w2c_clearSeenCityFlags	597f:0b55	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_updateHiddenCityPlans	597f:0c1c	597f:0c4a	w2c_neutralNeighbours	57aa:01f6	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_vectorCityTo	61ff:0f10	61ff:0f1e	w2c_cityIsBuilding	61ff:0fd5	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_vectorPlanProduction	5d7b:085f	5d7b:08f9	w2c_vectorCityTo	61ff:0f10	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_visitRuinAfterMarch	5a90:15e7	5a90:16d7	w2c_selectedTemple	64f9:0000	UNCONDITIONAL_CALL
@@ -1692,6 +1696,8 @@ warlords2-classic	1.11	w2c_turnLoop	840c:213e	840c:221e	w2c_nextSide	840c:1811	U
 warlords2-classic	1.11	w2c_unreservedNeutral	598c:0937	598c:094c	w2c_neutralNeighbours	598c:01f6	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_updateFogTiles	89bc:13e0	89bc:14ab	w2c_hiddenNeighbourMask	89bc:0f87	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_updateFogTiles	89bc:13e0	89bc:1532	w2c_hiddenNeighbourMask	89bc:0f87	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_updateHiddenCityPlans	5b61:0c1c	5b61:0c25	w2c_clearSeenCityFlags	5b61:0b55	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_updateHiddenCityPlans	5b61:0c1c	5b61:0c4a	w2c_neutralNeighbours	598c:01f6	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_vectorCityTo	6470:0f10	6470:0f1e	w2c_cityIsBuilding	6470:0fd5	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_vectorPlanProduction	5fa1:085f	5fa1:08f9	w2c_vectorCityTo	6470:0f10	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_visitRuinAfterMarch	5c85:154f	5c85:163c	w2c_selectedTemple	6773:0000	UNCONDITIONAL_CALL

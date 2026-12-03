@@ -233,8 +233,6 @@ warlords2-classic	1.02	57ea:1581	FUN_57ea_1581	57ea:15bb	8c07:06eb	w2c_selectArm
 warlords2-classic	1.02	57ea:1581	FUN_57ea_1581	57ea:15d1	1a8b:0001	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.02	57ea:164e	FUN_57ea_164e	57ea:1721	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	57ea:1bab	FUN_57ea_1bab	57ea:1c31	1555:109d	w2c_inPortCity	UNCONDITIONAL_CALL
-warlords2-classic	1.02	59bf:0c1c	ai_phase_update_hide	59bf:0c25	59bf:0b55	w2c_clearSeenCityFlags	UNCONDITIONAL_CALL
-warlords2-classic	1.02	59bf:0c1c	ai_phase_update_hide	59bf:0c4a	57ea:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5ad0:10e3	ai_phase_specials	5ad0:1184	623c:0fd5	w2c_cityIsBuilding	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5ad0:11a6	ai_send_hero_party	5ad0:13a4	623c:16ae	w2c_visibleNearArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5ad0:11a6	ai_send_hero_party	5ad0:152d	623c:0ae7	issue_city_order	UNCONDITIONAL_CALL
@@ -256,6 +254,7 @@ warlords2-classic	1.02	5db9:0000	ai_turn	5db9:0221	5ca7:01f1	w2c_reviewGarrisons
 warlords2-classic	1.02	5db9:0000	ai_turn	5db9:023c	57ea:0000	w2c_dispatchNeutralExpeditions	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5db9:0000	ai_turn	5db9:0257	5ad0:0000	w2c_marchComputerArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5db9:0000	ai_turn	5db9:0272	5e97:04ba	w2c_quickCityAttacks	UNCONDITIONAL_CALL
+warlords2-classic	1.02	5db9:0000	ai_turn	5db9:0292	59bf:0c1c	w2c_updateHiddenCityPlans	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5db9:0000	ai_turn	5db9:02f6	5ad0:0b4d	w2c_reviewStrandedArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5db9:0000	ai_turn	5db9:0313	5db9:06d4	w2c_computerProduction	UNCONDITIONAL_CALL
 warlords2-classic	1.02	5db9:0000	ai_turn	5db9:032e	5db9:085f	w2c_vectorPlanProduction	UNCONDITIONAL_CALL
@@ -787,8 +786,6 @@ warlords2-classic	1.02a	57aa:1581	FUN_57aa_1581	57aa:15bb	8c11:06eb	w2c_selectAr
 warlords2-classic	1.02a	57aa:1581	FUN_57aa_1581	57aa:15d1	1a96:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	57aa:164e	FUN_57aa_164e	57aa:1721	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	57aa:1bab	FUN_57aa_1bab	57aa:1c31	1555:109d	w2c_inPortCity	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	597f:0c1c	FUN_597f_0c1c	597f:0c25	597f:0b55	w2c_clearSeenCityFlags	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	597f:0c1c	FUN_597f_0c1c	597f:0c4a	57aa:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5a90:10c1	FUN_5a90_10c1	5a90:116f	61ff:0fd5	w2c_cityIsBuilding	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5a90:1197	FUN_5a90_1197	5a90:13bb	61ff:16b5	w2c_visibleNearArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5a90:1197	FUN_5a90_1197	5a90:1547	61ff:0ae7	issue_city_order	UNCONDITIONAL_CALL
@@ -810,6 +807,7 @@ warlords2-classic	1.02a	5d7b:0000	FUN_5d7b_0000	5d7b:0221	5c69:01f1	w2c_reviewGa
 warlords2-classic	1.02a	5d7b:0000	FUN_5d7b_0000	5d7b:023c	57aa:0000	w2c_dispatchNeutralExpeditions	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5d7b:0000	FUN_5d7b_0000	5d7b:0257	5a90:0000	w2c_marchComputerArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5d7b:0000	FUN_5d7b_0000	5d7b:0272	5e5a:04ba	w2c_quickCityAttacks	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	5d7b:0000	FUN_5d7b_0000	5d7b:0292	597f:0c1c	w2c_updateHiddenCityPlans	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5d7b:0000	FUN_5d7b_0000	5d7b:02f6	5a90:0b06	w2c_reviewStrandedArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5d7b:0000	FUN_5d7b_0000	5d7b:0313	5d7b:06d4	w2c_computerProduction	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5d7b:0000	FUN_5d7b_0000	5d7b:032e	5d7b:085f	w2c_vectorPlanProduction	UNCONDITIONAL_CALL
@@ -1352,8 +1350,6 @@ warlords2-classic	1.11	598c:1585	FUN_598c_1585	598c:15bf	8fc5:06f6	w2c_selectArm
 warlords2-classic	1.11	598c:1585	FUN_598c_1585	598c:15d5	1b54:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.11	598c:1652	FUN_598c_1652	598c:1725	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	598c:1baf	FUN_598c_1baf	598c:1c35	1592:10ce	w2c_inPortCity	UNCONDITIONAL_CALL
-warlords2-classic	1.11	5b61:0c1c	FUN_5b61_0c1c	5b61:0c25	5b61:0b55	w2c_clearSeenCityFlags	UNCONDITIONAL_CALL
-warlords2-classic	1.11	5b61:0c1c	FUN_5b61_0c1c	5b61:0c4a	598c:01f6	w2c_neutralNeighbours	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5b61:10cc	FUN_5b61_10cc	5b61:110f	7312:15b4	w2c_armytypeLookup	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5b61:10cc	FUN_5b61_10cc	5b61:11c4	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5b61:10cc	FUN_5b61_10cc	5b61:11e0	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
@@ -1384,6 +1380,7 @@ warlords2-classic	1.11	5fa1:0000	FUN_5fa1_0000	5fa1:0221	5e54:01f1	w2c_reviewGar
 warlords2-classic	1.11	5fa1:0000	FUN_5fa1_0000	5fa1:023c	598c:0000	w2c_dispatchNeutralExpeditions	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5fa1:0000	FUN_5fa1_0000	5fa1:0257	5c85:0000	w2c_marchComputerArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5fa1:0000	FUN_5fa1_0000	5fa1:0272	6073:0501	w2c_quickCityAttacks	UNCONDITIONAL_CALL
+warlords2-classic	1.11	5fa1:0000	FUN_5fa1_0000	5fa1:0292	5b61:0c1c	w2c_updateHiddenCityPlans	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5fa1:0000	FUN_5fa1_0000	5fa1:02f6	5c85:0ad9	w2c_reviewStrandedArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5fa1:0000	FUN_5fa1_0000	5fa1:0379	49aa:1063	w2c_scoreDiplomacy	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5fa1:04c5	FUN_5fa1_04c5	5fa1:0513	5fa1:0519	w2c_initComputerPlayers	UNCONDITIONAL_CALL

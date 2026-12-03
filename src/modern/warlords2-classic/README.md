@@ -687,3 +687,9 @@ Seven original cases per edition compare disbanding a weak unit, returning a gro
 After the second movement pass, eligible garrisons assess nearby neutral cities and cities held by an enemy at war. The computer compares estimated travel turns and uses combat odds to break a tie. A small party stays home if it has zero estimated odds against a close threat. If the treasury holds fewer than 40 gold and upkeep exceeds income, the attack threshold falls from 85 to 65 percent.
 
 Nine original cases per edition cover undersized parties, defense orders, rallying garrisons, travel time, an undiscovered destination, a threat veto, the treasury threshold, and a march that captures Dragonwood. The comparison checks army records, the map, casualties, computer strategy and random state. The capture also compares ownership, production and treasuries. [Original garrison attack comparisons](tests/quick_attack_dos.py) · [Function and caller evidence](name-map.tsv)
+
+### City planning under fog
+
+After movement and opportunistic attacks, the computer refreshes the cities it has discovered. A visible tile one square outside a city's footprint is enough to mark the city seen. A city waiting for a neutral destination can then start planning an expedition as soon as an eligible neighbouring neutral city is known. The subsequent production review can return a city to waiting if its eligible neighbours are all still hidden.
+
+The original comparison runs 11 cases per edition through the discovery pass and production review. It checks visibility at and beyond the boundary, terrain markers, known alternatives, enemy and reserved cities, the distance cutoff and the visible-map gate. Strategy records, visibility, armies and random state are compared. [Original hidden-city comparison](tests/hidden_city_dos.py) · [Function and caller evidence](name-map.tsv)

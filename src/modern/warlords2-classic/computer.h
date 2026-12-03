@@ -52,6 +52,7 @@ void w2c_resumeComputerScouts(W2cTurn *turn);
 void w2c_markFlyingCities(W2cTurn *turn);
 void w2c_checkCitySeen(W2cTurn *turn, int city);
 void w2c_clearSeenCityFlags(W2cTurn *turn);
+void w2c_updateHiddenCityPlans(W2cTurn *turn);
 void w2c_evaluateComputerCities(W2cTurn *turn, int side);
 int w2c_wantedGarrison(const W2cTurn *turn, int city);
 void w2c_reviewUnplannedArmies(W2cTurn *turn);

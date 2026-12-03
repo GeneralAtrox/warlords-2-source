@@ -836,7 +836,7 @@ warlords2-classic	1.02	59bf:09cf	ai_mark_flier_cities			w2c_markFlyingCities	182
 warlords2-classic	1.02	59bf:0a85	FUN_59bf_0a85			w2c_cityApproachCost	208
 warlords2-classic	1.02	59bf:0b55	ai_clear_seen_flags			w2c_clearSeenCityFlags	64
 warlords2-classic	1.02	59bf:0b95	ai_city_seen_check			w2c_checkCitySeen	135
-warlords2-classic	1.02	59bf:0c1c	ai_phase_update_hide				118
+warlords2-classic	1.02	59bf:0c1c	ai_phase_update_hide			w2c_updateHiddenCityPlans	118
 warlords2-classic	1.02	59bf:0c92	FUN_59bf_0c92				49
 warlords2-classic	1.02	59bf:0cc3	FUN_59bf_0cc3				5
 warlords2-classic	1.02	59bf:0cc8	FUN_59bf_0cc8				5
@@ -2431,7 +2431,7 @@ warlords2-classic	1.02a	597f:09cf	FUN_597f_09cf			w2c_markFlyingCities	182
 warlords2-classic	1.02a	597f:0a85	FUN_597f_0a85			w2c_cityApproachCost	208
 warlords2-classic	1.02a	597f:0b55	FUN_597f_0b55			w2c_clearSeenCityFlags	64
 warlords2-classic	1.02a	597f:0b95	FUN_597f_0b95			w2c_checkCitySeen	135
-warlords2-classic	1.02a	597f:0c1c	FUN_597f_0c1c				118
+warlords2-classic	1.02a	597f:0c1c	FUN_597f_0c1c			w2c_updateHiddenCityPlans	118
 warlords2-classic	1.02a	597f:0c92	FUN_597f_0c92				49
 warlords2-classic	1.02a	597f:0cc3	FUN_597f_0cc3				5
 warlords2-classic	1.02a	597f:0cc8	FUN_597f_0cc8				5
@@ -4055,7 +4055,7 @@ warlords2-classic	1.11	5b61:09cf	FUN_5b61_09cf			w2c_markFlyingCities	182
 warlords2-classic	1.11	5b61:0a85	FUN_5b61_0a85			w2c_cityApproachCost	208
 warlords2-classic	1.11	5b61:0b55	FUN_5b61_0b55			w2c_clearSeenCityFlags	64
 warlords2-classic	1.11	5b61:0b95	FUN_5b61_0b95			w2c_checkCitySeen	135
-warlords2-classic	1.11	5b61:0c1c	FUN_5b61_0c1c				118
+warlords2-classic	1.11	5b61:0c1c	FUN_5b61_0c1c			w2c_updateHiddenCityPlans	118
 warlords2-classic	1.11	5b61:0c92	FUN_5b61_0c92				49
 warlords2-classic	1.11	5b61:0cc3	FUN_5b61_0cc3				5
 warlords2-classic	1.11	5b61:0cc8	FUN_5b61_0cc8				5

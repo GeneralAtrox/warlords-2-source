@@ -1213,12 +1213,6 @@ warlords2-classic	1.11	5e54:0000	FUN_5e54_0000	5e54:007f	5e54:015e	w2c_disbandCo
 warlords2-classic	1.11	5e54:0000	FUN_5e54_0000	5e54:00c1	8637:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5e54:00ca	FUN_5e54_00ca	5e54:0131	5e54:015e	w2c_disbandComputerArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5e54:00ca	FUN_5e54_00ca	5e54:0155	8637:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
-warlords2-classic	1.11	5e54:103b	FUN_5e54_103b	5e54:1048	5e54:09d7	w2c_wantedGarrison	UNCONDITIONAL_CALL
-warlords2-classic	1.11	5e54:103b	FUN_5e54_103b	5e54:1086	598c:0a40	w2c_nearestArmyDistance	UNCONDITIONAL_CALL
-warlords2-classic	1.11	5e54:103b	FUN_5e54_103b	5e54:11b1	598c:0a40	w2c_nearestArmyDistance	UNCONDITIONAL_CALL
-warlords2-classic	1.11	5e54:103b	FUN_5e54_103b	5e54:12ee	7312:15b4	w2c_armytypeLookup	UNCONDITIONAL_CALL
-warlords2-classic	1.11	5e54:103b	FUN_5e54_103b	5e54:137f	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
-warlords2-classic	1.11	5e54:103b	FUN_5e54_103b	5e54:13cb	5e54:015e	w2c_disbandComputerArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5fa1:0000	FUN_5fa1_0000	5fa1:00c2	5fa1:0386	w2c_prepareComputerCities	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5fa1:0000	FUN_5fa1_0000	5fa1:00ee	628c:0000	w2c_prepareComputerHeroes	UNCONDITIONAL_CALL
 warlords2-classic	1.11	5fa1:0000	FUN_5fa1_0000	5fa1:0158	5c85:0284	w2c_resumeComputerScouts	UNCONDITIONAL_CALL

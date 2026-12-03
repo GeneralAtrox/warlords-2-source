@@ -1774,6 +1774,7 @@ warlords2-classic	1.11	w2c_positionCityGarrison	5e54:023f	5e54:0491	w2c_disbandC
 warlords2-classic	1.11	w2c_positionCityGarrison	5e54:023f	5e54:05ae	w2c_dice	8217:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_positionCityGarrison	5e54:023f	5e54:060d	w2c_wantedGarrison	5e54:09d7	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_positionCityGarrison	5e54:023f	5e54:065d	w2c_rankGarrison	5e54:0af6	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_positionCityGarrison	5e54:023f	5e54:06be	w2c_reduceCityGarrison	5e54:103b	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_positionCityGarrison	5e54:023f	5e54:06f6	w2c_disbandComputerArmy	5e54:015e	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_positionCityGarrison	5e54:023f	5e54:070f	w2c_gameTurn	840c:2276	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_positionCityGarrison	5e54:023f	5e54:07b6	w2c_gameTurn	840c:2276	UNCONDITIONAL_CALL
@@ -1819,6 +1820,12 @@ warlords2-classic	1.11	w2c_redrawMapDisplay	89bc:0053	89bc:0058	w2c_buildMapDisp
 warlords2-classic	1.11	w2c_redrawMapDisplay	89bc:0053	89bc:005d	w2c_skipUnchangedMapSquares	89bc:198a	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_redrawMapDisplay	89bc:0053	89bc:0062	w2c_drawMapDisplay	89bc:1a91	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_redrawMapDisplay	89bc:0053	89bc:0067	w2c_rememberMapDisplay	89bc:1900	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_reduceCityGarrison	5e54:103b	5e54:1048	w2c_wantedGarrison	5e54:09d7	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_reduceCityGarrison	5e54:103b	5e54:1086	w2c_nearestArmyDistance	598c:0a40	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_reduceCityGarrison	5e54:103b	5e54:11b1	w2c_nearestArmyDistance	598c:0a40	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_reduceCityGarrison	5e54:103b	5e54:12ee	w2c_armytypeLookup	7312:15b4	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_reduceCityGarrison	5e54:103b	5e54:137f	w2c_dice	8217:02bf	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_reduceCityGarrison	5e54:103b	5e54:13cb	w2c_disbandComputerArmy	5e54:015e	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_refreshPlanSuppliers	611e:0aed	611e:0b64	w2c_selectPlanSuppliers	611e:0b72	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_repositionCapitol	6a39:1134	6a39:11a6	w2c_countCitiesOwned	8637:03f9	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_repositionCapitol	6a39:1134	6a39:11c9	w2c_getCityAt	8637:044a	UNCONDITIONAL_CALL

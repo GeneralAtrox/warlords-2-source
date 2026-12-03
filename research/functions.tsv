@@ -4089,7 +4089,7 @@ warlords2-classic	1.11	5e54:01f1	FUN_5e54_01f1			w2c_reviewGarrisons	78
 warlords2-classic	1.11	5e54:023f	FUN_5e54_023f			w2c_positionCityGarrison	1944
 warlords2-classic	1.11	5e54:09d7	ai_wanted_garrison	ai_wanted_garrison	upstream label	w2c_wantedGarrison	287
 warlords2-classic	1.11	5e54:0af6	FUN_5e54_0af6			w2c_rankGarrison	1349
-warlords2-classic	1.11	5e54:103b	FUN_5e54_103b				1045
+warlords2-classic	1.11	5e54:103b	FUN_5e54_103b			w2c_reduceCityGarrison	1045
 warlords2-classic	1.11	5e54:1450	FUN_5e54_1450				105
 warlords2-classic	1.11	5fa1:0000	FUN_5fa1_0000				902
 warlords2-classic	1.11	5fa1:0386	FUN_5fa1_0386			w2c_prepareComputerCities	175

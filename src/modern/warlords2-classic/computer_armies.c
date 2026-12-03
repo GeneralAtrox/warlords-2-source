@@ -3,6 +3,7 @@
 #include "city_conquest.h"
 #include "groups.h"
 #include "sites.h"
+#include "startup.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -467,8 +468,68 @@ int w2c_rankGarrison(W2cTurn *t, int city, int count, int16_t *input, int16_t *s
     return eligible < front ? eligible : front;
 }
 
-/* The early-turn ordinary garrison path. Hero inventory, removing hostile units,
- * late disbanding and hidden-map search detachments require their separate subsystems. */
+static void w2c_disbandComputerArmy(W2cTurn *t, int index);
+
+static int garrison_unit_word(const uint8_t *unit, unsigned offset)
+{
+    return (int16_t)((uint16_t)unit[offset] | (uint16_t)unit[offset + 1] << 8);
+}
+
+static int garrison_disband_score(W2cTurn *t, const W2cSelectedArmy *army)
+{
+    uint8_t unit[W2C_TYPE_BYTES] = {0};
+    w2c_armytypeLookup(t->computer->unit_records, army->type, unit);
+    int price = garrison_unit_word(unit, 30), move = garrison_unit_word(unit, 28);
+    int upkeep = garrison_unit_word(unit, 26);
+    int score = army->strength + (price >= 400) + (price >= 800) + (move >= 12) + (move >= 16);
+    score -= (upkeep > 5) + (upkeep > 10) + (upkeep > 15);
+    score += garrison_unit_word(unit, 54) != 0;
+    score += garrison_unit_word(unit, 56) != 0 || garrison_unit_word(unit, 58) != 0;
+    score += garrison_unit_word(unit, 42) != 0 || garrison_unit_word(unit, 44) != 0 || garrison_unit_word(unit, 46) != 0;
+    score += (garrison_unit_word(unit, 40) != 0) + (garrison_unit_word(unit, 32) != 0);
+    score += 2 * (garrison_unit_word(unit, 50) != 0);
+    return score + w2c_dice(t->computer->random, 1, 2, 0);
+}
+
+static void w2c_reduceCityGarrison(W2cTurn *t, int city, int16_t *sorted, int count, int specialists)
+{
+    const W2cSearch *map = rules(t);
+    int side = map->current_side;
+    int wanted = w2c_wantedGarrison(t, city);
+    if (w2c_nearestArmyDistance(t, map->cities[city].position, -1) < 10)
+        wanted += 4;
+    int deficit = t->economy.income[side] < t->economy.upkeep[side];
+    if (deficit)
+        wanted = wanted < 6 ? 2 : wanted - 4;
+    if (specialists && wanted < 4)
+        wanted = 4;
+    if (count <= wanted)
+        return;
+    int remaining = count;
+    for (;;) {
+        int weakest = -1, score = 10000;
+        for (int j = count; j-- > 0;) {
+            if (sorted[j] < 0)
+                continue;
+            const W2cSelectedArmy *army = &t->world->armies[sorted[j]];
+            if (army->type == 28 || t->unit_traits[6 * army->type + 4] || (!deficit && army->strength >= 4))
+                continue;
+            int rank = garrison_disband_score(t, army);
+            if (rank < score) {
+                weakest = j;
+                score = rank;
+            }
+        }
+        /* DOS scores the remaining roster once more after reaching the reserve. */
+        if (weakest < 0 || remaining <= wanted)
+            break;
+        w2c_disbandComputerArmy(t, sorted[weakest]);
+        sorted[weakest] = -1;
+        --remaining;
+    }
+}
+
+/* Hero inventory, hostile units and hidden-map search detachments use separate paths. */
 int w2c_positionCityGarrison(W2cTurn *t, int city, int force)
 {
     static const int8_t dx[4] = {1, 0, 0, 1}, dy[4] = {0, 0, 1, 1};
@@ -489,8 +550,7 @@ int w2c_positionCityGarrison(W2cTurn *t, int city, int force)
         specials += t->unit_traits[6 * a->type + 4] != 0;
     }
     int later = map->edition == W2C_CLASSIC_111;
-    if (count > 24 || (map->hidden_map && p->role[city] == 11) ||
-        (p->turns_held[city] > (later ? 8 : 10) && !force && count > 4))
+    if (map->hidden_map && p->role[city] == 11)
         return 0;
     int old = p->garrison[city];
     p->flags[city] = (p->flags[city] & ~0x30) | 4 | (specials ? 16 : 0);
@@ -517,6 +577,20 @@ int w2c_positionCityGarrison(W2cTurn *t, int city, int force)
     if (role == 4 || role == 5 || role == 8)
         p->role[city] = count < 2 ? 4 : count < w2c_wantedGarrison(t, city) ? 5 : 8;
     int front = w2c_rankGarrison(t, city, count, input, sorted);
+    role = p->role[city];
+    if (later && !force && p->turns_held[city] > 8 && (role == 4 || role == 5 || role == 6 || role == 8))
+        w2c_reduceCityGarrison(t, city, sorted, count, specials);
+    int limit = 24, side = map->current_side;
+    if (!later && !force && role != 7 && p->turns_held[city] > 10 &&
+        t->gold[side] < 300 && t->economy.income[side] < 2 * t->economy.upkeep[side] &&
+        count > specials + 4 && w2c_nearestArmyDistance(t, pos, -1) > 10)
+        limit = specials + 4 < limit ? specials + 4 : limit;
+    for (int i = limit; i < count; ++i) {
+        if (sorted[i] < 0)
+            continue;
+        w2c_disbandComputerArmy(t, sorted[i]);
+        sorted[i] = -1;
+    }
     if ((!t->computer->distribute_cities || w2c_gameTurn(t) > 2) && count < 2)
         p->role[city] = 4;
     for (int k = 0; k < 4; ++k)

@@ -277,7 +277,68 @@ class ComputerDOS(NewWorldDOS):
         assert (a.position.x, a.position.y, a.points) == (41, 54, 3)
         print(f"{self.version}: Skullcrag recruited unit {unit}. In round {attack_round}, army 5 marched to 41,54 with three points and attacked the city at 40,55.", flush=True)
         self.controlled_orders(lib, r, s, w, city)
+        self.compare_late_garrisons(lib, r, rng, city)
         self.compare_garrison_rosters(lib, r, city)
+
+    def compare_late_garrisons(self, lib, r, rng, city):
+        side = r.rules.current_side
+        p = self.ai.player[side]
+        player_address = self.AI_SEG * 16 + side * ct.sizeof(Player)
+        city_position = r.cities[city].position
+        army_address = self.pool_seg * 16 + self.pool_off
+        lib.w2c_positionCityGarrison.argtypes = [ct.POINTER(type(r.turn)), ct.c_int, ct.c_int]
+        lib.w2c_positionCityGarrison.restype = ct.c_int
+        initial_armies = bytes(r.armies)
+        initial_tiles = bytes(r.tiles)
+        initial_player = bytes(p)
+        initial_count = r.world.army_count
+        r.rules.hidden_map = 0
+        r.write_word(0x124, 0)
+        self.cpu.hook_del(self.battle_hook)
+        if self.version == "1.11":
+            self.alias("reduceGarrison", "positionGarrison", 7)
+            self.alias("garrisonMessage", "reduceGarrison", 4)
+            self.load("garrisonMessage")
+        for force, weak, deficit in ((0, 1, 1), (0, 0, 0), (1, 1, 1)):
+            ct.memmove(ct.addressof(p), initial_player, len(initial_player))
+            ct.memmove(ct.addressof(r.tiles), initial_tiles, len(initial_tiles))
+            r.world.army_count = 9
+            r.write_word(0x181, 9)
+            r.turn.gold[side] = 40 if deficit else 300
+            r.write_word(0x185 + 20 * side, r.turn.gold[side])
+            r.turn.economy.income[side], r.turn.economy.upkeep[side] = (10 if deficit else 30), 12
+            for value, address in ((r.turn.economy.income[side], self.income), (12, self.upkeep)):
+                self.cpu.mem_write(address + 2 * side, struct.pack("<h", value))
+            p.role[city], p.distance[city], p.garrison[city] = 5, 14, 7
+            for index in range(9):
+                army = r.armies[index]
+                army.position = city_position
+                army.owner, army.type, army.upkeep = side, 2 + index % 3, 2
+                army.base_movement, army.strength = 14, (2 if weak else 4)
+                army.flags = 0x0201
+                army.orders = 0
+                army.vector = 0
+                army.arrival = 255
+            lib.w2c_refreshMapOwners(ct.byref(r.world))
+            self.cpu.mem_write(self.tile_base, bytes(r.tiles))
+            self.cpu.mem_write(army_address, b"".join(map(army_bytes, r.armies[:9])))
+            self.cpu.mem_write(player_address, bytes(p))
+            self.cpu.mem_write(self.rng_state, bytes(rng))
+            label = self.version, "late garrison", force, weak, deficit
+            result = self.run("positionGarrison", city, force, instruction_limit=1200000)
+            assert result == lib.w2c_positionCityGarrison(ct.byref(r.turn), city, force)
+            equal(label, "army pool", b"".join(map(army_bytes, r.armies[:9])), self.cpu.mem_read(army_address, 9 * 22))
+            equal(label, "map", r.tiles, self.cpu.mem_read(self.tile_base, len(initial_tiles)))
+            equal(label, "strategy", p, self.cpu.mem_read(player_address, ct.sizeof(Player)))
+            equal(label, "random state", rng, self.cpu.mem_read(self.rng_state, 4))
+            count = sum(army.owner == side for army in r.armies[:9])
+            if weak and not force:
+                assert count < 9
+            print(*label, count, "remaining", flush=True)
+        ct.memmove(ct.addressof(r.armies), initial_armies, len(initial_armies))
+        r.world.army_count = initial_count
+        r.write_word(0x181, initial_count)
+        self.cpu.mem_write(army_address, b"".join(map(army_bytes, r.armies)))
 
     def compare_garrison_rosters(self, lib, r, city):
         # Vary hero, flight, movement and specialty thresholds as well as the small-garrison table.

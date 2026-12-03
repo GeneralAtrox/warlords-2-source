@@ -145,8 +145,9 @@ static int16_t service(W2cTurn *t, W2cTurnEvent event, int16_t arg)
                    production[city].time[j], production[city].time[j] == 1 ? "" : "s",
                    production[city].strength[j], production[city].movement[j]);
         }
-        if (choice >= 0 && production[city].units[choice] >= 0 &&
-            w2c_setCityProduction(t, city, production[city].units[choice], 0, -1)) {
+        if (choice >= 0 && production[city].units[choice] >= 0) {
+            int16_t selected = production[city].current;
+            w2c_selectCityProductionSlot(&production[city], (int16_t)choice, &selected);
             chosen_city = city;
             printf("Queued unit %d in slot %d; %d turn%s remaining.\n", production[city].current, choice + 1,
                    production[city].remaining, production[city].remaining == 1 ? "" : "s");
@@ -729,11 +730,12 @@ static void command_loop(void)
         }
         if (sscanf(line, "build %d %d %c", &index, &x, &tail) == 2) {
             if (index < 0 || index >= rules.city_count || cities[index].owner != rules.current_side ||
-                x < 1 || x > 4 || production[index].units[x - 1] < 0 ||
-                !w2c_setCityProduction(&turn, index, production[index].units[x - 1], 0, -1)) {
+                x < 1 || x > 4 || production[index].units[x - 1] < 0) {
                 puts("That production order is unavailable.");
                 continue;
             }
+            int16_t selected = production[index].current;
+            w2c_selectCityProductionSlot(&production[index], (int16_t)(x - 1), &selected);
             printf("City %d queued unit %d.\n", index, production[index].current);
             continue;
         }
@@ -837,8 +839,17 @@ int main(int argc, char **argv)
     }
     if (play) {
 #ifdef _WIN32
-        if (board_mode == 1 || (board_mode == 0 && _isatty(_fileno(stdin))))
-            return w2c_playBoardWindow(&turn, argv[2]) ? 0 : 1;
+        if (board_mode == 1 || (board_mode == 0 && _isatty(_fileno(stdin)))) {
+            W2cBoardNames labels = {0};
+            for (int i = 0; i < rules.city_count; ++i)
+                memcpy(labels.city[i], scenario + 0x157d + 65 * i + 4, 16);
+            for (int i = 0; i < W2C_UNIT_TYPES; ++i) {
+                uint8_t row[W2C_TYPE_BYTES];
+                w2c_armytypeLookup(types, (int16_t)i, row);
+                memcpy(labels.unit[i], row + 2, 20);
+            }
+            return w2c_playBoardWindow(&turn, argv[2], &labels) ? 0 : 1;
+        }
 #endif
         command_loop();
     }

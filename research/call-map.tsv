@@ -30,6 +30,7 @@ warlords2-classic	1.02	w2c_applyBattleOutcome	67cc:0a6b	67cc:1002	w2c_releaseArm
 warlords2-classic	1.02	w2c_applyBattleOutcome	67cc:0a6b	67cc:10c1	w2c_countCitiesOwned	828e:03f9	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_applyBattleOutcome	67cc:0a6b	67cc:10c6	w2c_computeUpkeep	828e:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_applyBattleOutcome	67cc:0a6b	67cc:10cb	w2c_recalcIncome	828e:0372	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_applyCityProductionChoice	7087:00ff	7087:010f	w2c_citySlotOfType	7087:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_applyComputerCard	59bf:0d7b	59bf:0db5	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_applyComputerCard	59bf:0d7b	59bf:0dca	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_applyComputerCard	59bf:0d7b	59bf:0ddf	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
@@ -267,6 +268,7 @@ warlords2-classic	1.02	w2c_scoreDiplomacy	484e:1063	484e:1199	w2c_dice	7ecb:02bf
 warlords2-classic	1.02	w2c_selectArmyGroup	8c07:06eb	8c07:0728	w2c_sinkUnsupportedArmies	1b62:0ea0	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_selectArmyGroup	8c07:06eb	8c07:0888	w2c_stackMovementMode	1c8c:0529	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_selectCityNeighbours	623c:0749	623c:07b3	w2c_cityApproachCost	59bf:0a85	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_selectCityProductionSlot	7087:00c8	7087:00fa	w2c_applyCityProductionChoice	7087:00ff	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_selectGroupPortrait	89e0:0910	89e0:094d	w2c_arrangeGroupPortraits	89e0:17e7	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_selectGroupPortrait	89e0:0910	89e0:0954	w2c_applyGroupPortraits	89e0:000a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_selectNextArmy	8c07:019b	8c07:01af	w2c_findNextAvailableArmy	8c07:040e	UNCONDITIONAL_CALL
@@ -424,6 +426,7 @@ warlords2-classic	1.02a	w2c_applyBattleOutcome	678f:0a6b	678f:1002	w2c_releaseAr
 warlords2-classic	1.02a	w2c_applyBattleOutcome	678f:0a6b	678f:10c1	w2c_countCitiesOwned	8287:03f9	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_applyBattleOutcome	678f:0a6b	678f:10c6	w2c_computeUpkeep	8287:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_applyBattleOutcome	678f:0a6b	678f:10cb	w2c_recalcIncome	8287:0372	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_applyCityProductionChoice	7054:00ff	7054:010f	w2c_citySlotOfType	7054:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_applyComputerCard	597f:0d7b	597f:0db5	w2c_dice	7ec3:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_applyComputerCard	597f:0d7b	597f:0dca	w2c_dice	7ec3:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_applyComputerCard	597f:0d7b	597f:0ddf	w2c_dice	7ec3:02bf	UNCONDITIONAL_CALL
@@ -664,6 +667,7 @@ warlords2-classic	1.02a	w2c_scoreDiplomacy	480c:1063	480c:1199	w2c_dice	7ec3:02b
 warlords2-classic	1.02a	w2c_selectArmyGroup	8c11:06eb	8c11:0728	w2c_sinkUnsupportedArmies	1b6e:0e9c	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_selectArmyGroup	8c11:06eb	8c11:0888	w2c_stackMovementMode	1c98:0525	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_selectCityNeighbours	61ff:0749	61ff:07b3	w2c_cityApproachCost	597f:0a85	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_selectCityProductionSlot	7054:00c8	7054:00fa	w2c_applyCityProductionChoice	7054:00ff	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_selectGroupPortrait	89e7:0910	89e7:094d	w2c_arrangeGroupPortraits	89e7:17e7	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_selectGroupPortrait	89e7:0910	89e7:0954	w2c_applyGroupPortraits	89e7:000a	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_selectNextArmy	8c11:019b	8c11:01af	w2c_findNextAvailableArmy	8c11:040e	UNCONDITIONAL_CALL
@@ -822,6 +826,7 @@ warlords2-classic	1.11	w2c_applyBattleOutcome	6a39:0a6b	6a39:105f	w2c_releaseArm
 warlords2-classic	1.11	w2c_applyBattleOutcome	6a39:0a6b	6a39:111e	w2c_countCitiesOwned	8637:03f9	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_applyBattleOutcome	6a39:0a6b	6a39:1123	w2c_computeUpkeep	8637:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_applyBattleOutcome	6a39:0a6b	6a39:1128	w2c_recalcIncome	8637:0372	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_applyCityProductionChoice	7312:00ff	7312:010f	w2c_citySlotOfType	7312:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_applyComputerCard	5b61:0d7b	5b61:0db4	w2c_dice	8217:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_applyComputerCard	5b61:0d7b	5b61:0dc9	w2c_dice	8217:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_applyComputerCard	5b61:0d7b	5b61:0dde	w2c_dice	8217:02bf	UNCONDITIONAL_CALL
@@ -1067,6 +1072,7 @@ warlords2-classic	1.11	w2c_scoreDiplomacy	49aa:1063	49aa:1199	w2c_dice	8217:02bf
 warlords2-classic	1.11	w2c_selectArmyGroup	8fc5:06f6	8fc5:0733	w2c_sinkUnsupportedArmies	1c4e:0ea8	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_selectArmyGroup	8fc5:06f6	8fc5:0893	w2c_stackMovementMode	1d78:0531	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_selectCityNeighbours	6470:0749	6470:07b3	w2c_cityApproachCost	5b61:0a85	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_selectCityProductionSlot	7312:00c8	7312:00fa	w2c_applyCityProductionChoice	7312:00ff	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_selectGroupPortrait	8d9b:0910	8d9b:094d	w2c_arrangeGroupPortraits	8d9b:17e7	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_selectGroupPortrait	8d9b:0910	8d9b:0954	w2c_applyGroupPortraits	8d9b:000a	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_selectNextArmy	8fc5:019b	8fc5:01af	w2c_findNextAvailableArmy	8fc5:0419	Original PUSH CS; CALL rel16, executed by tests/fortified_site_dos.py

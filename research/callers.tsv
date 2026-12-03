@@ -11,6 +11,8 @@ warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	17be:0568	89e0:0a99	w2c_splitTile
 warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	17be:0576	89e0:0963	w2c_toggleGroupArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	17be:0584	89e0:0910	w2c_selectGroupPortrait	UNCONDITIONAL_CALL
 warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	17be:0662	7bab:0cfe	w2c_configureSetupSides	UNCONDITIONAL_CALL
+warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	17be:076e	7087:0185	w2c_stopCityProduction	UNCONDITIONAL_CALL
+warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	17be:077c	7087:00c8	w2c_selectCityProductionSlot	UNCONDITIONAL_CALL
 warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	17be:08ae	63fa:035e	w2c_sackCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	17be:08b6	63fa:046b	w2c_pillageCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	17be:08be	63fa:029f	w2c_razeCity	UNCONDITIONAL_CALL
@@ -433,7 +435,6 @@ warlords2-classic	1.02	6f8c:086e	FUN_6f8c_086e	6f8c:0988	7563:0b47	w2c_standardP
 warlords2-classic	1.02	6f8c:0cbf	FUN_6f8c_0cbf	6f8c:0cc7	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	6f8c:0cbf	FUN_6f8c_0cbf	6f8c:0cee	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7087:0064	FUN_7087_0064	7087:007e	7087:0410	w2c_citiesVectoringTo	UNCONDITIONAL_CALL
-warlords2-classic	1.02	7087:00ff	city_start_chosen_production	7087:010f	7087:0000	w2c_citySlotOfType	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7087:028b	ui_vector_set_destination	7087:02c2	828e:04fa	w2c_getNearestCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7087:028b	ui_vector_set_destination	7087:0315	7087:0410	w2c_citiesVectoringTo	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7087:050e	ui_vector_button	7087:05d8	7087:0410	w2c_citiesVectoringTo	UNCONDITIONAL_CALL
@@ -639,6 +640,8 @@ warlords2-classic	1.02a	17c0:04d8	FUN_17c0_04d8	17c0:0568	89e7:0a99	w2c_splitTil
 warlords2-classic	1.02a	17c0:04d8	FUN_17c0_04d8	17c0:0576	89e7:0963	w2c_toggleGroupArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	17c0:04d8	FUN_17c0_04d8	17c0:0584	89e7:0910	w2c_selectGroupPortrait	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	17c0:04d8	FUN_17c0_04d8	17c0:0662	7ba0:0d03	w2c_configureSetupSides	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	17c0:04d8	FUN_17c0_04d8	17c0:076e	7054:0185	w2c_stopCityProduction	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	17c0:04d8	FUN_17c0_04d8	17c0:077c	7054:00c8	w2c_selectCityProductionSlot	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	17c0:04d8	FUN_17c0_04d8	17c0:08ae	63bd:035e	w2c_sackCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	17c0:04d8	FUN_17c0_04d8	17c0:08b6	63bd:046b	w2c_pillageCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	17c0:04d8	FUN_17c0_04d8	17c0:08be	63bd:029f	w2c_razeCity	UNCONDITIONAL_CALL
@@ -1061,7 +1064,6 @@ warlords2-classic	1.02a	6f59:06bd	FUN_6f59_06bd	6f59:0703	7054:0000	w2c_citySlot
 warlords2-classic	1.02a	6f59:06bd	FUN_6f59_06bd	6f59:0760	8287:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	6f59:086e	FUN_6f59_086e	6f59:0988	7539:0b47	w2c_standardPlantedAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	7054:0064	FUN_7054_0064	7054:007e	7054:0410	w2c_citiesVectoringTo	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	7054:00ff	FUN_7054_00ff	7054:010f	7054:0000	w2c_citySlotOfType	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	7054:028b	FUN_7054_028b	7054:02c2	8287:04fa	w2c_getNearestCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	7054:028b	FUN_7054_028b	7054:0315	7054:0410	w2c_citiesVectoringTo	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	7054:050e	ui_vector_button	7054:05d8	7054:0410	w2c_citiesVectoringTo	UNCONDITIONAL_CALL
@@ -1266,6 +1268,8 @@ warlords2-classic	1.11	1800:04e8	FUN_1800_04e8	1800:0578	8d9b:0a99	w2c_splitTile
 warlords2-classic	1.11	1800:04e8	FUN_1800_04e8	1800:0586	8d9b:0963	w2c_toggleGroupArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1800:04e8	FUN_1800_04e8	1800:0594	8d9b:0910	w2c_selectGroupPortrait	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1800:04e8	FUN_1800_04e8	1800:0682	7ee0:0d81	w2c_configureSetupSides	UNCONDITIONAL_CALL
+warlords2-classic	1.11	1800:04e8	FUN_1800_04e8	1800:078e	7312:0185	w2c_stopCityProduction	UNCONDITIONAL_CALL
+warlords2-classic	1.11	1800:04e8	FUN_1800_04e8	1800:079c	7312:00c8	w2c_selectCityProductionSlot	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1800:04e8	FUN_1800_04e8	1800:08ce	662e:036e	w2c_sackCity	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1800:04e8	FUN_1800_04e8	1800:08d6	662e:04b8	w2c_pillageCity	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1800:04e8	FUN_1800_04e8	1800:08de	662e:02af	w2c_razeCity	UNCONDITIONAL_CALL
@@ -1704,7 +1708,6 @@ warlords2-classic	1.11	7217:06bd	FUN_7217_06bd	7217:0703	7312:0000	w2c_citySlotO
 warlords2-classic	1.11	7217:06bd	FUN_7217_06bd	7217:0760	8637:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7217:086e	FUN_7217_086e	7217:0988	7803:0b5c	w2c_standardPlantedAt	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7312:0064	FUN_7312_0064	7312:007e	7312:0410	w2c_citiesVectoringTo	UNCONDITIONAL_CALL
-warlords2-classic	1.11	7312:00ff	FUN_7312_00ff	7312:010f	7312:0000	w2c_citySlotOfType	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7312:028b	FUN_7312_028b	7312:02c2	8637:04fa	w2c_getNearestCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7312:028b	FUN_7312_028b	7312:0315	7312:0410	w2c_citiesVectoringTo	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7312:050e	FUN_7312_050e	7312:05d8	7312:0410	w2c_citiesVectoringTo	UNCONDITIONAL_CALL

@@ -7,6 +7,7 @@
 #include <string.h>
 #include "board_window.h"
 #include "board_graphics.h"
+#include "production.h"
 #include "city_conquest.h"
 #include "new_world.h"
 
@@ -17,6 +18,10 @@ typedef struct {
     W2cPoint center;
     char last_move[64];
     HWND status;
+    HMENU city_menu;
+    const W2cBoardNames *names;
+    int city;
+    int16_t city_choice;
     BITMAPINFO bitmap;
     uint32_t pixels[SIZE_PX * SIZE_PX], colors[16];
 } Board;
@@ -24,6 +29,36 @@ typedef struct {
 static int clamp(int position, int low, int high)
 {
     return position < low ? low : position > high ? high : position;
+}
+
+enum { NEXT = 1, MOVE, ALL, DEFEND, END_TURN, OCCUPY, PILLAGE, SACK, RAZE, SLOT1, SLOT4 = SLOT1 + 3, STOP };
+
+static void refresh_city_menu(Board *b)
+{
+    while (GetMenuItemCount(b->city_menu) > 0)
+        DeleteMenu(b->city_menu, 0, MF_BYPOSITION);
+    if (b->city < 0) {
+        AppendMenuA(b->city_menu, MF_GRAYED, 0, "Double-click an owned city");
+        return;
+    }
+    const W2cCityProduction *q = &b->turn->production[b->city];
+    char label[144];
+    if (q->remaining > 0 && q->current >= 0 && q->current < 29)
+        snprintf(label, sizeof(label), "%s: %s, %d turns remaining", b->names->city[b->city],
+                 b->names->unit[q->current], q->remaining);
+    else
+        snprintf(label, sizeof(label), "%s: no production", b->names->city[b->city]);
+    AppendMenuA(b->city_menu, MF_GRAYED, 0, label);
+    AppendMenuA(b->city_menu, MF_SEPARATOR, 0, NULL);
+    for (int i = 0; i < 4; ++i) {
+        int unit = q->units[i];
+        if (unit < 0 || unit >= 29)
+            continue;
+        snprintf(label, sizeof(label), "%s (%d turns, strength %d, movement %d, cost %d)",
+                 b->names->unit[unit], q->time[i], q->strength[i], q->movement[i], q->cost[i]);
+        AppendMenuA(b->city_menu, MF_STRING, SLOT1 + i, label);
+    }
+    AppendMenuA(b->city_menu, MF_STRING, STOP, "Stop production");
 }
 
 static void redraw(HWND window, Board *board)
@@ -72,13 +107,17 @@ static void redraw(HWND window, Board *board)
     snprintf(status, sizeof(status), "Warlords II Classic | Round %u | Side %d | Map %d,%d%s%s%s",
              (unsigned)t->round, rules->current_side, board->center.x, board->center.y, selected,
              board->last_move, prompt);
+    if (board->city >= 0) {
+        size_t used = strlen(status);
+        snprintf(status + used, sizeof(status) - used, " | City: %s", board->names->city[board->city]);
+    }
+    refresh_city_menu(board);
     SetWindowTextA(window, status);
     SetWindowTextA(board->status, status + strlen("Warlords II Classic | "));
 
     InvalidateRect(window, NULL, FALSE);
 }
 
-enum { NEXT = 1, MOVE, ALL, DEFEND, END_TURN, OCCUPY, PILLAGE, SACK, RAZE };
 static void order(Board *board, unsigned command)
 {
     W2cTurn *t = board->turn;
@@ -92,6 +131,17 @@ static void order(Board *board, unsigned command)
         return;
     }
     board->last_move[0] = 0;
+    if (command >= SLOT1 && command <= STOP) {
+        if (board->city >= 0 &&
+            s->movement->search->cities[board->city].owner == s->movement->search->current_side) {
+            W2cCityProduction *q = &t->production[board->city];
+            if (command == STOP)
+                w2c_stopCityProduction(q, &board->city_choice);
+            else if (q->units[command - SLOT1] >= 0)
+                w2c_selectCityProductionSlot(q, (int16_t)(command - SLOT1), &board->city_choice);
+        }
+        return;
+    }
     switch (command) {
     case NEXT:
         w2c_selectNextArmy(t);
@@ -122,6 +172,7 @@ static void order(Board *board, unsigned command)
             w2c_defendSelectedArmies(t);
         break;
     case END_TURN:
+        board->city = -1;
         w2c_endTurn(t);
         board->center = t->world_map->viewport;
         break;
@@ -157,6 +208,7 @@ static LRESULT CALLBACK board_proc(HWND window, UINT message, WPARAM key, LPARAM
         return 0;
     }
     case WM_LBUTTONDOWN:
+    case WM_LBUTTONDBLCLK:
     case WM_RBUTTONDOWN: {
         int x = GET_X_LPARAM(param), y = GET_Y_LPARAM(param);
         if (x < 0 || y < 0 || x >= SIZE_PX || y >= SIZE_PX ||
@@ -166,7 +218,17 @@ static LRESULT CALLBACK board_proc(HWND window, UINT message, WPARAM key, LPARAM
         W2cPoint tile = {(int16_t)(s->viewport.x + x / 40), (int16_t)(s->viewport.y + y / 40)};
         if (!w2c_humanRouteTileVisible(t, tile))
             return 0;
-        if (message == WM_LBUTTONDOWN) {
+        if (message == WM_LBUTTONDBLCLK) {
+            int city = w2c_getCityAt(t, tile);
+            b->city =
+                city >= 0 && s->movement->search->cities[city].owner == s->movement->search->current_side
+                    ? city
+                    : -1;
+            if (b->city >= 0) {
+                const W2cCityProduction *q = &t->production[city];
+                b->city_choice = q->remaining > 0 ? q->current : -1;
+            }
+        } else if (message == WM_LBUTTONDOWN) {
             int16_t count;
             W2cSelectedArmy *army = w2c_armiesAtTile(t->world, tile, &count);
             if (army && army->owner == s->movement->search->current_side)
@@ -216,7 +278,7 @@ static LRESULT CALLBACK board_proc(HWND window, UINT message, WPARAM key, LPARAM
     return 0;
 }
 
-int w2c_playBoardWindow(W2cTurn *turn, const char *army_file)
+int w2c_playBoardWindow(W2cTurn *turn, const char *army_file, const W2cBoardNames *labels)
 {
     char install[MAX_PATH], *filename;
     DWORD len = GetFullPathNameA(army_file, MAX_PATH, install, &filename);
@@ -238,6 +300,8 @@ int w2c_playBoardWindow(W2cTurn *turn, const char *army_file)
         return 0;
     int ok = 0;
     b->turn = turn;
+    b->city = -1;
+    b->names = labels;
     b->center = turn->world_map->viewport;
     if (!w2c_loadBoardGraphics(&b->graphics, install, terrain,
                                turn->world->selection->movement->search->edition)) {
@@ -259,6 +323,7 @@ int w2c_playBoardWindow(W2cTurn *turn, const char *army_file)
     wc.hInstance = GetModuleHandle(NULL);
     wc.lpszClassName = "W2ClassicBoard";
     wc.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
+    wc.style = CS_DBLCLKS;
     wc.lpfnWndProc = board_proc;
     wc.hCursor = LoadCursor(NULL, IDC_ARROW);
     if (!RegisterClassA(&wc))
@@ -270,6 +335,8 @@ int w2c_playBoardWindow(W2cTurn *turn, const char *army_file)
                                   "Pillage city",  "Sack city",        "Raze city"};
     for (unsigned i = 0; i < sizeof(names) / sizeof(names[0]); ++i)
         AppendMenuA(menu, MF_STRING, i + 1, names[i]);
+    b->city_menu = CreatePopupMenu();
+    AppendMenuA(bar, MF_POPUP, (UINT_PTR)b->city_menu, "&City");
     DWORD style = WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX;
     RECT r = {0, 0, SIZE_PX, SIZE_PX + 84};
     AdjustWindowRect(&r, style, TRUE);
@@ -278,10 +345,10 @@ int w2c_playBoardWindow(W2cTurn *turn, const char *army_file)
     if (w) {
         b->status = CreateWindowA("STATIC", "", WS_CHILD | WS_VISIBLE, 4, SIZE_PX + 3, SIZE_PX - 8, 42, w,
                                   NULL, wc.hInstance, NULL);
-        CreateWindowA(
-            "STATIC",
-            "Left click to select. Right click to set a route.\r\nM moves the army. Arrow keys scroll.",
-            WS_CHILD | WS_VISIBLE, 4, SIZE_PX + 45, SIZE_PX - 8, 38, w, NULL, wc.hInstance, NULL);
+        CreateWindowA("STATIC",
+                      "Left click to select. Right click to set a route.\r\nM moves. Arrows scroll. "
+                      "Double-click a city for City orders.",
+                      WS_CHILD | WS_VISIBLE, 4, SIZE_PX + 45, SIZE_PX - 8, 38, w, NULL, wc.hInstance, NULL);
         redraw(w, b);
         ShowWindow(w, SW_SHOWDEFAULT);
         MSG msg;

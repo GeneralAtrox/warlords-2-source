@@ -12,6 +12,9 @@ typedef struct W2cCityProduction {
 } W2cCityProduction;
 
 int16_t w2c_citySlotOfType(const W2cCityProduction *city, int16_t unit);
+void w2c_applyCityProductionChoice(W2cCityProduction *city, int16_t selected_unit);
+void w2c_selectCityProductionSlot(W2cCityProduction *city, int16_t slot, int16_t *selected_unit);
+void w2c_stopCityProduction(W2cCityProduction *city, int16_t *selected_unit);
 int16_t w2c_cityIsBuilding(const W2cCityProduction *city);
 int16_t w2c_gameTurn(const W2cTurn *turn);
 void w2c_vectorCityTo(W2cTurn *turn, int16_t city, int16_t destination);

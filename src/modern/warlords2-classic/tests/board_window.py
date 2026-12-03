@@ -94,6 +94,16 @@ def check(args, saved):
             assert match, (prefix, text)
             return tuple(map(int, match.groups()))
 
+        def city_commands():
+            bar = win32gui.GetMenu(window)
+            menu = win32gui.GetSubMenu(bar, 1)
+            entries = []
+            for i in range(win32gui.GetMenuItemCount(menu)):
+                label = ctypes.create_unicode_buffer(200)
+                ctypes.windll.user32.GetMenuStringW(wt.HANDLE(menu), i, label, len(label), win32con.MF_BYPOSITION)
+                entries.append((win32gui.GetMenuItemID(menu, i), label.value))
+            return entries
+
         initial = frame(window)
         assert len(set(initial)) > 3
         title = win32gui.GetWindowText(window)
@@ -104,6 +114,28 @@ def check(args, saved):
         shifted = key(win32con.VK_RIGHT)
         assert coords(shifted, "Map ")[0] == coords(title, "Map ")[0] + 1
         assert frame(window) != initial
+        # Check the southeast footprint tile, including a live resumed city.
+        city, cx, cy = ("Sapporo", 91, 101) if saved else ("Mirea", 86, 8)
+        vx, vy = coords(shifted, "Map ")
+        for _ in range(abs(cx - vx)):
+            key(win32con.VK_RIGHT if cx > vx else win32con.VK_LEFT)
+        for _ in range(abs(cy - vy)):
+            key(win32con.VK_DOWN if cy > vy else win32con.VK_UP)
+        inspected = click(win32con.WM_LBUTTONDBLCLK, 5, 5)
+        assert "City: " + city in inspected, inspected
+        choices = city_commands()
+        assert choices[0][1].startswith(city + ":")
+        builds = [(cmd, label) for cmd, label in choices if "strength " in label]
+        assert len(builds) == 3, choices
+        for cmd, label in builds:
+            win32gui.SendMessage(window, win32con.WM_COMMAND, cmd, 0)
+            unit, turns = re.match(r"(.+) \((\d+) turns,", label).groups()
+            assert city_commands()[0][1] == f"{city}: {unit}, {turns} turns remaining"
+        stop = next(cmd for cmd, label in choices if label == "Stop production")
+        win32gui.SendMessage(window, win32con.WM_COMMAND, stop, 0)
+        assert city_commands()[0][1] == city + ": no production"
+        print(city, len(builds), "slots and stop verified")
+
         title = key(ord("N"))
         position = coords(title, " at ")
         center = coords(title, "Map ")
@@ -121,6 +153,7 @@ def check(args, saved):
         else:
             raise AssertionError(("No completed adjacent order", title))
         end = key(ord("E"))
+        assert city_commands()[0][1] == "Double-click an owned city"
         assert ("Round 20 | Side 6" if saved else "Round 1 | Side 1") in end, end
         print(title, "=>", moved, "=>", end, flush=True)
 

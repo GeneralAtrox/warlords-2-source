@@ -599,3 +599,11 @@ $dll = "build/classic-native/src/modern/warlords2-classic/Release/warlords2_clas
 python src/modern/warlords2-classic/tests/board_graphics_dos.py $dll $research "C:/Games/Warlords II Classic"
 python src/modern/warlords2-classic/tests/board_frame_dos.py $dll $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV"
 ```
+
+## Human city production
+
+Double-click any corner of an owned city on the Windows board and open **City**. The menu shows the current unit, remaining turns, and the available slots with their scenario-defined unit names, production time, strength, movement and cost. Selecting a slot restarts its production time. Stopping production clears the queue and its vector destination.
+
+The DOS city panel stores its highlighted city and unit separately from the game record. In 1.11 its slot handler at `7312:00c8` calls `7312:00ff`, which uses the original four-slot lookup and writes the unit and countdown. With duplicate unit types it uses the first matching slot's time. The human action preserves outgoing vector orders and has no treasury threshold. The stop callback at `7312:0185` also clears vectoring and both destination coordinates. The ordinary computer production selector has its own gold check. The Windows menu supplies the user interface for these recovered commands.
+
+All three DOS editions ran 72 comparisons each across three slot layouts and four prior selections. The tests compare the highlighted unit, the full 65-byte city record and both adjacent records. Six Windows runs exercised all three available choices and cancellation in Mirea and in the saved city of Sapporo before ending the turn. [Edition names and original addresses](name-map.tsv) · [Original callbacks](tests/city_menu_dos.py) · [Windows city interaction](tests/board_window.py)

@@ -14,6 +14,30 @@ int16_t w2c_citySlotOfType(const W2cCityProduction *city, int16_t unit)
     return 0;
 }
 
+void w2c_applyCityProductionChoice(W2cCityProduction *city, int16_t selected_unit)
+{
+    int slot = w2c_citySlotOfType(city, selected_unit);
+    city->current = (int8_t)selected_unit;
+    city->remaining = city->time[slot];
+}
+
+void w2c_selectCityProductionSlot(W2cCityProduction *city, int16_t slot, int16_t *selected_unit)
+{
+    if (slot < 0 || slot >= 4)
+        return;
+    if (city->units[slot] >= 0)
+        *selected_unit = city->units[slot];
+    w2c_applyCityProductionChoice(city, *selected_unit);
+}
+
+void w2c_stopCityProduction(W2cCityProduction *city, int16_t *selected_unit)
+{
+    city->remaining = 0;
+    city->vectoring = 0;
+    city->vector_target.x = city->vector_target.y = -1;
+    *selected_unit = city->current = -1;
+}
+
 int16_t w2c_cityIsBuilding(const W2cCityProduction *city)
 {
     return city->remaining && city->remaining != city->time[w2c_citySlotOfType(city, city->current)];

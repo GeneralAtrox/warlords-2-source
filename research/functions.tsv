@@ -1134,9 +1134,9 @@ warlords2-classic	1.02	6f8c:0dd7	city_produce_army			w2c_cityProduceArmy	448
 warlords2-classic	1.02	7087:0000	city_slot_of_type	city_slot_of_type	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_citySlotOfType	51
 warlords2-classic	1.02	7087:0033	FUN_7087_0033				49
 warlords2-classic	1.02	7087:0064	FUN_7087_0064				100
-warlords2-classic	1.02	7087:00c8	ui_choose_production				55
-warlords2-classic	1.02	7087:00ff	city_start_chosen_production				134
-warlords2-classic	1.02	7087:0185	ui_stop_production				152
+warlords2-classic	1.02	7087:00c8	ui_choose_production			w2c_selectCityProductionSlot	55
+warlords2-classic	1.02	7087:00ff	city_start_chosen_production			w2c_applyCityProductionChoice	134
+warlords2-classic	1.02	7087:0185	ui_stop_production			w2c_stopCityProduction	152
 warlords2-classic	1.02	7087:021d	FUN_7087_021d				110
 warlords2-classic	1.02	7087:028b	ui_vector_set_destination				389
 warlords2-classic	1.02	7087:0410	cities_vectoring_to	cities_vectoring_to	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_citiesVectoringTo	254
@@ -2730,9 +2730,9 @@ warlords2-classic	1.02a	7054:0000	FUN_7054_0000	city_slot_of_type	Community hand
 warlords2-classic	1.02a	7054:000d	FUN_7054_000d				38
 warlords2-classic	1.02a	7054:0033	FUN_7054_0033				49
 warlords2-classic	1.02a	7054:0064	FUN_7054_0064				100
-warlords2-classic	1.02a	7054:00c8	ui_choose_production	ui_choose_production	upstream label		55
-warlords2-classic	1.02a	7054:00ff	FUN_7054_00ff				134
-warlords2-classic	1.02a	7054:0185	FUN_7054_0185				152
+warlords2-classic	1.02a	7054:00c8	ui_choose_production	ui_choose_production	upstream label	w2c_selectCityProductionSlot	55
+warlords2-classic	1.02a	7054:00ff	FUN_7054_00ff			w2c_applyCityProductionChoice	134
+warlords2-classic	1.02a	7054:0185	FUN_7054_0185			w2c_stopCityProduction	152
 warlords2-classic	1.02a	7054:021d	FUN_7054_021d				110
 warlords2-classic	1.02a	7054:028b	FUN_7054_028b				389
 warlords2-classic	1.02a	7054:0410	cities_vectoring_to	cities_vectoring_to	upstream label	w2c_citiesVectoringTo	254
@@ -4361,9 +4361,9 @@ warlords2-classic	1.11	7217:0dd7	FUN_7217_0dd7			w2c_cityProduceArmy	448
 warlords2-classic	1.11	7312:0000	city_slot_of_type	city_slot_of_type	upstream label	w2c_citySlotOfType	51
 warlords2-classic	1.11	7312:0033	FUN_7312_0033				49
 warlords2-classic	1.11	7312:0064	FUN_7312_0064				100
-warlords2-classic	1.11	7312:00c8	FUN_7312_00c8				55
-warlords2-classic	1.11	7312:00ff	FUN_7312_00ff				134
-warlords2-classic	1.11	7312:0185	FUN_7312_0185				152
+warlords2-classic	1.11	7312:00c8	FUN_7312_00c8			w2c_selectCityProductionSlot	55
+warlords2-classic	1.11	7312:00ff	FUN_7312_00ff			w2c_applyCityProductionChoice	134
+warlords2-classic	1.11	7312:0185	FUN_7312_0185			w2c_stopCityProduction	152
 warlords2-classic	1.11	7312:021d	FUN_7312_021d				110
 warlords2-classic	1.11	7312:028b	FUN_7312_028b				389
 warlords2-classic	1.11	7312:0410	cities_vectoring_to	cities_vectoring_to	upstream label	w2c_citiesVectoringTo	254

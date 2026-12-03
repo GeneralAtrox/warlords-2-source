@@ -20,7 +20,7 @@ typedef struct {
     HWND status;
     HMENU city_menu;
     const W2cBoardNames *names;
-    int city;
+    int city, choosing_delivery;
     int16_t city_choice;
     BITMAPINFO bitmap;
     uint32_t pixels[SIZE_PX * SIZE_PX], colors[16];
@@ -31,7 +31,7 @@ static int clamp(int position, int low, int high)
     return position < low ? low : position > high ? high : position;
 }
 
-enum { NEXT = 1, MOVE, ALL, DEFEND, END_TURN, OCCUPY, PILLAGE, SACK, RAZE, SLOT1, SLOT4 = SLOT1 + 3, STOP };
+enum { NEXT = 1, MOVE, ALL, DEFEND, END_TURN, OCCUPY, PILLAGE, SACK, RAZE, SLOT1, SLOT4 = SLOT1 + 3, STOP, DELIVERY, LOCAL };
 
 static void refresh_city_menu(Board *b)
 {
@@ -59,6 +59,21 @@ static void refresh_city_menu(Board *b)
         AppendMenuA(b->city_menu, MF_STRING, SLOT1 + i, label);
     }
     AppendMenuA(b->city_menu, MF_STRING, STOP, "Stop production");
+    AppendMenuA(b->city_menu, MF_SEPARATOR, 0, NULL);
+    const char *delivery = "Local recruitment";
+    if (q->vectoring) {
+        if (q->vector_target.x == -2)
+            delivery = "Planted standard";
+        else {
+            int target = w2c_getCityAt(b->turn, q->vector_target);
+            delivery = target >= 0 ? b->names->city[target] : "Unavailable";
+        }
+    }
+    snprintf(label, sizeof(label), "Delivery: %s", delivery);
+    AppendMenuA(b->city_menu, MF_GRAYED, 0, label);
+    UINT state = q->remaining > 0 ? MF_STRING : MF_GRAYED;
+    AppendMenuA(b->city_menu, state, DELIVERY, "Choose delivery destination on map");
+    AppendMenuA(b->city_menu, state, LOCAL, "Recruit locally");
 }
 
 static void redraw(HWND window, Board *board)
@@ -99,7 +114,7 @@ static void redraw(HWND window, Board *board)
                  (int)(s->leader - world->armies), s->leader->position.x, s->leader->position.y,
                  s->leader->destination.x, s->leader->destination.y);
     }
-    const char *prompt = "";
+    const char *prompt = board->choosing_delivery ? " | Click near an owned city or standard (Esc cancels)" : "";
     if (t->computer && t->computer->encounter_result)
         prompt = " | Computer battle awaits resolution";
     else if (t->computer && t->computer->combat && t->computer->combat->capture_pending)
@@ -131,6 +146,18 @@ static void order(Board *board, unsigned command)
         return;
     }
     board->last_move[0] = 0;
+    board->choosing_delivery = 0;
+    if (command == DELIVERY || command == LOCAL) {
+        const W2cSearch *map = s->movement->search;
+        if (board->city < 0 || map->cities[board->city].owner != map->current_side ||
+            t->production[board->city].remaining <= 0)
+            return;
+        if (command == DELIVERY)
+            board->choosing_delivery = 1;
+        else
+            w2c_handleCityDeliveryClick(t, (int16_t)board->city, map->cities[board->city].position);
+        return;
+    }
     if (command >= SLOT1 && command <= STOP) {
         if (board->city >= 0 &&
             s->movement->search->cities[board->city].owner == s->movement->search->current_side) {
@@ -215,7 +242,13 @@ static LRESULT CALLBACK board_proc(HWND window, UINT message, WPARAM key, LPARAM
             (t->computer && (t->computer->encounter_result ||
                              (t->computer->combat && t->computer->combat->capture_pending))))
             return 0;
-        W2cPoint tile = {(int16_t)(s->viewport.x + x / 40), (int16_t)(s->viewport.y + y / 40)};
+        W2cPoint tile = {(int16_t)(s->viewport.x + x / W2C_TILE_PIXELS), (int16_t)(s->viewport.y + y / W2C_TILE_PIXELS)};
+        if (b->choosing_delivery) {
+            if (message == WM_LBUTTONDOWN)
+                w2c_handleCityDeliveryClick(t, (int16_t)b->city, tile);
+            b->choosing_delivery = 0;
+            break;
+        }
         if (!w2c_humanRouteTileVisible(t, tile))
             return 0;
         if (message == WM_LBUTTONDBLCLK) {
@@ -243,6 +276,9 @@ static LRESULT CALLBACK board_proc(HWND window, UINT message, WPARAM key, LPARAM
         break;
     case WM_KEYDOWN:
         switch (key) {
+        case VK_ESCAPE:
+            b->choosing_delivery = 0;
+            break;
         case VK_LEFT:
             --b->center.x;
             break;

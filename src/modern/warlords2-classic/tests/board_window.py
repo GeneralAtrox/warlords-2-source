@@ -104,6 +104,21 @@ def check(args, saved):
                 entries.append((win32gui.GetMenuItemID(menu, i), label.value))
             return entries
 
+        def city_command(label):
+            command = next(cmd for cmd, text in city_commands() if text == label)
+            win32gui.SendMessage(window, win32con.WM_COMMAND, command, 0)
+            return win32gui.GetWindowText(window)
+
+        def pan(cx, cy):
+            vx, vy = coords(win32gui.GetWindowText(window), "Map ")
+            for _ in range(abs(cx - vx)):
+                key(win32con.VK_RIGHT if cx > vx else win32con.VK_LEFT)
+            for _ in range(abs(cy - vy)):
+                key(win32con.VK_DOWN if cy > vy else win32con.VK_UP)
+
+        def delivery():
+            return next(text for _, text in city_commands() if text.startswith("Delivery: "))
+
         initial = frame(window)
         assert len(set(initial)) > 3
         title = win32gui.GetWindowText(window)
@@ -116,11 +131,7 @@ def check(args, saved):
         assert frame(window) != initial
         # Check the southeast footprint tile, including a live resumed city.
         city, cx, cy = ("Sapporo", 91, 101) if saved else ("Mirea", 86, 8)
-        vx, vy = coords(shifted, "Map ")
-        for _ in range(abs(cx - vx)):
-            key(win32con.VK_RIGHT if cx > vx else win32con.VK_LEFT)
-        for _ in range(abs(cy - vy)):
-            key(win32con.VK_DOWN if cy > vy else win32con.VK_UP)
+        pan(cx, cy)
         inspected = click(win32con.WM_LBUTTONDBLCLK, 5, 5)
         assert "City: " + city in inspected, inspected
         choices = city_commands()
@@ -131,10 +142,27 @@ def check(args, saved):
             win32gui.SendMessage(window, win32con.WM_COMMAND, cmd, 0)
             unit, turns = re.match(r"(.+) \((\d+) turns,", label).groups()
             assert city_commands()[0][1] == f"{city}: {unit}, {turns} turns remaining"
-        stop = next(cmd for cmd, label in choices if label == "Stop production")
-        win32gui.SendMessage(window, win32con.WM_COMMAND, stop, 0)
+        choose = "Choose delivery destination on map"
+        assert "Click near an owned city or standard" in city_command(choose)
+        assert "Click near an owned city or standard" not in key(win32con.VK_ESCAPE)
+        assert delivery() == "Delivery: Local recruitment"
+        assert "Click near an owned city or standard" in city_command(choose)
+        if saved:
+            pan(99, 108)
+        title = click(win32con.WM_LBUTTONDOWN, 4, 4)
+        assert "City: " + city in title and "Click near an owned city or standard" not in title, title
+        assert delivery() == ("Delivery: The Couch" if saved else "Delivery: Local recruitment")
+        if saved:
+            city_command("Recruit locally")
+            assert delivery() == "Delivery: Local recruitment"
+            city_command(choose)
+            click(win32con.WM_LBUTTONDOWN, 4, 4)
+            assert delivery() == "Delivery: The Couch"
+        city_command("Stop production")
         assert city_commands()[0][1] == city + ": no production"
-        print(city, len(builds), "slots and stop verified")
+        assert delivery() == "Delivery: Local recruitment"
+        assert "Click near an owned city or standard" not in city_command(choose)
+        print(city, len(builds), "slots, delivery and stop verified")
 
         title = key(ord("N"))
         position = coords(title, " at ")

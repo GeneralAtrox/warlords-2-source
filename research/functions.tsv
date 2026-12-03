@@ -1138,7 +1138,7 @@ warlords2-classic	1.02	7087:00c8	ui_choose_production			w2c_selectCityProduction
 warlords2-classic	1.02	7087:00ff	city_start_chosen_production			w2c_applyCityProductionChoice	134
 warlords2-classic	1.02	7087:0185	ui_stop_production			w2c_stopCityProduction	152
 warlords2-classic	1.02	7087:021d	FUN_7087_021d				110
-warlords2-classic	1.02	7087:028b	ui_vector_set_destination				389
+warlords2-classic	1.02	7087:028b	ui_vector_set_destination			w2c_handleCityDeliveryClick	389
 warlords2-classic	1.02	7087:0410	cities_vectoring_to	cities_vectoring_to	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_citiesVectoringTo	254
 warlords2-classic	1.02	7087:050e	ui_vector_button				298
 warlords2-classic	1.02	7087:0638	ui_vector_help				246
@@ -1461,7 +1461,7 @@ warlords2-classic	1.02	828e:03f9	FUN_828e_03f9			w2c_countCitiesOwned	81
 warlords2-classic	1.02	828e:044a	city_at	city_at	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_getCityAt	107
 warlords2-classic	1.02	828e:04b5	site_at	site_at	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_siteAt	69
 warlords2-classic	1.02	828e:04fa	nearest_city			w2c_getNearestCityAt	343
-warlords2-classic	1.02	828e:0651	nearest_vector_target				172
+warlords2-classic	1.02	828e:0651	nearest_vector_target			w2c_deliveryDestinationAt	172
 warlords2-classic	1.02	828e:06fd	FUN_828e_06fd				194
 warlords2-classic	1.02	828e:07bf	FUN_828e_07bf				49
 warlords2-classic	1.02	828e:07f0	FUN_828e_07f0				22
@@ -2734,7 +2734,7 @@ warlords2-classic	1.02a	7054:00c8	ui_choose_production	ui_choose_production	upst
 warlords2-classic	1.02a	7054:00ff	FUN_7054_00ff			w2c_applyCityProductionChoice	134
 warlords2-classic	1.02a	7054:0185	FUN_7054_0185			w2c_stopCityProduction	152
 warlords2-classic	1.02a	7054:021d	FUN_7054_021d				110
-warlords2-classic	1.02a	7054:028b	FUN_7054_028b				389
+warlords2-classic	1.02a	7054:028b	FUN_7054_028b			w2c_handleCityDeliveryClick	389
 warlords2-classic	1.02a	7054:0410	cities_vectoring_to	cities_vectoring_to	upstream label	w2c_citiesVectoringTo	254
 warlords2-classic	1.02a	7054:050e	ui_vector_button	ui_vector_button	upstream label		298
 warlords2-classic	1.02a	7054:0638	ui_vector_help	ui_vector_help	upstream label		246
@@ -3061,7 +3061,7 @@ warlords2-classic	1.02a	8287:03f9	FUN_8287_03f9			w2c_countCitiesOwned	81
 warlords2-classic	1.02a	8287:044a	city_at	city_at	upstream label	w2c_getCityAt	107
 warlords2-classic	1.02a	8287:04b5	site_at	site_at	upstream label	w2c_siteAt	69
 warlords2-classic	1.02a	8287:04fa	FUN_8287_04fa			w2c_getNearestCityAt	343
-warlords2-classic	1.02a	8287:0651	FUN_8287_0651				172
+warlords2-classic	1.02a	8287:0651	FUN_8287_0651			w2c_deliveryDestinationAt	172
 warlords2-classic	1.02a	8287:06fd	FUN_8287_06fd				194
 warlords2-classic	1.02a	8287:07bf	FUN_8287_07bf				49
 warlords2-classic	1.02a	8287:07f0	FUN_8287_07f0				22
@@ -4365,7 +4365,7 @@ warlords2-classic	1.11	7312:00c8	FUN_7312_00c8			w2c_selectCityProductionSlot	55
 warlords2-classic	1.11	7312:00ff	FUN_7312_00ff			w2c_applyCityProductionChoice	134
 warlords2-classic	1.11	7312:0185	FUN_7312_0185			w2c_stopCityProduction	152
 warlords2-classic	1.11	7312:021d	FUN_7312_021d				110
-warlords2-classic	1.11	7312:028b	FUN_7312_028b				389
+warlords2-classic	1.11	7312:028b	FUN_7312_028b			w2c_handleCityDeliveryClick	389
 warlords2-classic	1.11	7312:0410	cities_vectoring_to	cities_vectoring_to	upstream label	w2c_citiesVectoringTo	254
 warlords2-classic	1.11	7312:050e	FUN_7312_050e				298
 warlords2-classic	1.11	7312:0638	FUN_7312_0638				246
@@ -4698,7 +4698,7 @@ warlords2-classic	1.11	8637:03f9	FUN_8637_03f9			w2c_countCitiesOwned	81
 warlords2-classic	1.11	8637:044a	city_at	city_at	upstream label	w2c_getCityAt	107
 warlords2-classic	1.11	8637:04b5	site_at	site_at	upstream label	w2c_siteAt	69
 warlords2-classic	1.11	8637:04fa	FUN_8637_04fa			w2c_getNearestCityAt	343
-warlords2-classic	1.11	8637:0651	FUN_8637_0651				172
+warlords2-classic	1.11	8637:0651	FUN_8637_0651			w2c_deliveryDestinationAt	172
 warlords2-classic	1.11	8637:06fd	FUN_8637_06fd				194
 warlords2-classic	1.11	8637:07bf	FUN_8637_07bf				49
 warlords2-classic	1.11	8637:07f0	FUN_8637_07f0				22

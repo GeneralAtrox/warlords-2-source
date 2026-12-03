@@ -1,5 +1,6 @@
 #include "production.h"
 #include "search.h"
+#include "recruitment.h"
 
 static const W2cSearch *map_state(const W2cTurn *turn)
 {
@@ -86,6 +87,48 @@ int16_t w2c_citiesVectoringTo(const W2cTurn *turn, int16_t destination, int16_t 
         sources[count++] = i;
     }
     return count;
+}
+
+int16_t w2c_deliveryDestinationAt(const W2cTurn *turn, W2cPoint tile)
+{
+    const W2cSearch *map = map_state(turn);
+    int16_t city = w2c_getNearestCityAt(turn, tile, map->current_side, 0);
+    W2cPoint standard;
+    if (city < 0 || !w2c_standardPlantedAt(turn, map->current_side, &standard))
+        return city;
+    W2cPoint pos = map->cities[city].position;
+    W2cMapDistance metric = turn->world->selection->movement->distance;
+    if (!metric)
+        metric = w2c_lordsDistance;
+    if (metric(tile.x, tile.y, standard.x, standard.y) < metric(tile.x, tile.y, pos.x, pos.y))
+        return 100 + map->current_side;
+    return city;
+}
+
+void w2c_handleCityDeliveryClick(W2cTurn *turn, int16_t source, W2cPoint tile)
+{
+    const W2cSearch *map = map_state(turn);
+    if (source < 0 || source >= map->city_count || map->cities[source].owner != map->current_side)
+        return;
+    W2cCityProduction *queue = &turn->production[source];
+    if (queue->remaining <= 0)
+        return;
+    int16_t destination = w2c_deliveryDestinationAt(turn, tile);
+    if (destination < 0)
+        return;
+    if (destination == source) {
+        queue->vectoring = 0;
+        queue->vector_target.x = queue->vector_target.y = -1;
+        return;
+    }
+    int16_t sources[100];
+    if (w2c_citiesVectoringTo(turn, destination, sources) < 4) {
+        queue->vectoring = 1;
+        if (destination < 100)
+            queue->vector_target = map->cities[destination].position;
+        else
+            queue->vector_target.x = queue->vector_target.y = -2;
+    }
 }
 
 int16_t w2c_setCityProduction(W2cTurn *turn, int16_t index, int16_t unit, int16_t vectoring, int16_t target)

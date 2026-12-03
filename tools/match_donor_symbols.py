@@ -10,6 +10,8 @@ import struct
 from capstone import Cs, CS_ARCH_X86, CS_MODE_16, CS_GRP_CALL, CS_GRP_JUMP, CS_GRP_RET
 from capstone.x86_const import X86_OP_IMM
 
+from borland_symbols import original_symbol_records
+
 
 ROOT = Path(__file__).resolve().parents[1]
 DECODER = Cs(CS_ARCH_X86, CS_MODE_16)
@@ -21,7 +23,7 @@ def table(path):
         return list(csv.DictReader(stream, delimiter="\t"))
 
 
-def routine(image, start, limit, *, reject_indirect_calls=False):
+def routine(image, start, limit, *, reject_indirect_calls=False, min_bytes=16, min_instructions=5):
     """Follow every reachable branch; exclude bodies with gaps, tail jumps or undecoded bytes."""
     pending = [0]
     visited = {}
@@ -48,7 +50,11 @@ def routine(image, start, limit, *, reject_indirect_calls=False):
                 continue
         if ins.group(CS_GRP_CALL):
             if ins.bytes[0] == 0xe8 and ins.size == 3:
-                calls.append((i, "near", ins.operands[0].imm))
+                # Decode the signed displacement before adding the file base.
+                # Capstone displays backward targets before the local origin
+                # as unsigned 32-bit addresses (e.g. -1 becomes 0xffffffff).
+                displacement, = struct.unpack_from("<h", ins.bytes, 1)
+                calls.append((i, "near", i + 3 + displacement))
             elif ins.bytes[0] == 0x9a and ins.size == 5:
                 offset, segment = struct.unpack_from("<HH", ins.bytes, 1)
                 calls.append((i, "far", segment * 16 + offset))
@@ -60,7 +66,7 @@ def routine(image, start, limit, *, reject_indirect_calls=False):
         if start_ip != end:
             return
         end += length
-    if returns and end >= 16 and len(visited) >= 5:
+    if returns and end >= min_bytes and len(visited) >= min_instructions:
         return image[start:start + end], calls
 
 
@@ -70,28 +76,6 @@ def normalized(body, calls):
         width = 2 if mode == "near" else 4
         result[position + 1:position + 1 + width] = bytes(width)
     return bytes(result)
-
-
-def original_symbol_records(image):
-    """Resolve static names directly from the TDINFO block attached to this executable."""
-    page_bytes, pages = struct.unpack_from("<HH", image, 2)
-    debug = ((pages - 1) * 512 + (page_bytes or 512) + 15) & ~15
-    td = image[debug:]
-    if td[:4] != bytes.fromhex("fb521003"):
-        raise ValueError("Missing Borland TDINFO header")
-    name_bytes = struct.unpack_from("<I", td, 4)[0]
-    names = [b""] + td[-name_bytes:].split(b"\0")[:-1]
-    if len(names) != struct.unpack_from("<H", td, 8)[0] + 1:
-        raise ValueError("Invalid TDINFO name count")
-    count = struct.unpack_from("<H", td, 14)[0]
-    table_start = 48 + struct.unpack_from("<H", td, 46)[0]
-    header = 16 * struct.unpack_from("<H", image, 8)[0]
-    grouped = defaultdict(set)
-    for index, _, offset, segment, flags in struct.iter_unpack("<4HB", td[table_start:table_start + 9 * count]):
-        pos = header + 16 * segment + offset
-        if flags == 0 and pos < debug:
-            grouped[pos].add(names[index].decode("cp437"))
-    return grouped
 
 
 def get_donors(collection):

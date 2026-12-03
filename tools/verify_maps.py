@@ -9,6 +9,7 @@ import struct
 import sys
 
 from classic_labels import hand_labels
+from verify_linked_symbols import linked_names
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -216,6 +217,9 @@ def main():
         if key in donor_names:
             raise ValueError(f"Duplicate donor assignment for {key}")
         donor_names[key] = record
+    recovered = linked_names(args.research, editions, donor_names,
+                             read_table(RESEARCH / "linked-donor-symbols.tsv"),
+                             read_table(args.research / "Warlords 2/decompilation/symbols/index.tsv"))
     maps = {}
     for family in {r["family"] for r in editions}:
         source = ROOT / "src/modern" / family
@@ -269,7 +273,8 @@ def main():
                 if hand_name and not label:
                     label = hand_name
                     basis = "Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)"
-            donor = donor_names.get((family, version, address))
+            key = family, version, address
+            donor = donor_names.get(key) or recovered.get(key)
             if donor:
                 start = int(donor["file_offset"], 16)
                 if start != int(item.get("input_file_offset") or item["original_file_offset"], 16):
@@ -277,7 +282,8 @@ def main():
                 if hashlib.sha256(image[start:start + int(donor["bytes"])]).hexdigest() != donor["sha256"]:
                     raise ValueError(f"Unexpected instructions for {donor['symbol']}")
                 label = donor["symbol"]
-                basis = "Original compiler symbol: " + donor["verification"] + " (donor-symbols.tsv)"
+                basis = ("Original compiler symbol: " + donor["verification"] + " (donor-symbols.tsv)"
+                         if key in donor_names else "Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)")
             inventory.append((family, version, address, item["name"], label, basis,
                               names.get(address, ""), item["body_bytes"]))
         if family.endswith("deluxe"):

@@ -3,6 +3,7 @@ import argparse
 import ctypes as ct
 from pathlib import Path
 import struct
+from unicorn.x86_const import UC_X86_REG_DS
 
 from verify_armies import Army
 from verify_originals import EDITIONS, Original, STACK
@@ -17,6 +18,33 @@ CASES = (
 )
 
 
+def check_stack_writers(original, edition, read):
+    # These instructions wrote into a stack address later reused by the allocator.
+    # Their overlap depends on the active call chain and the edition.
+    for name, offset, encoding in (
+        ("resetLegal", 8, "c746fe0000"),                  # local word = 0
+        ("executeArmyRoute", 0x3ec, "ff4ee8"),          # decrement party index
+        ("disband_surplus_garrison", 0x3e9, "9a06550000"),
+        ("lose_hero_to_guardian", 0x5f9, "9a06550000"),
+    ):
+        expected = bytes.fromhex(encoding)
+        assert read(original.entries[name], offset, len(expected)) == expected, (edition, name)
+    disband = original.entries["disband_surplus_garrison"]
+    opcode, offset = struct.unpack("<BH", read(disband, 0x3e2, 3))
+    assert opcode == 0x68
+    ds = original.cpu.reg_read(UC_X86_REG_DS)
+    diagnostic = bytes(original.cpu.mem_read(16 * ds + offset, 72)).split(b"\0", 1)[0]
+    assert diagnostic == b"Disband %d:%s tot %d idl %d del %d Value %d upk %d", edition
+    # Follow the combat packet sender to the local receiver's register saves.
+    fight = original.entries["runFight"]
+    opcode, _, segment = struct.unpack("<BHH", read(fight, 472 + 0x1d2, 5))
+    assert opcode == 0x9a
+    overlay = read((segment, 0), 0, 32)
+    start = overlay.index(bytes.fromhex("558bec"))
+    locals_size = 0x1a if edition == "2.2.5-demo" else 0x26
+    assert overlay[start:start + 8] == bytes.fromhex("558bec83ec") + bytes([locals_size, 0x56, 0x57])
+
+
 def check_original(research, edition):
     original = Original(research, edition, checksum_and_fade_services=False)
     hero, order, allocator = (original.entries[name] for name in (
@@ -25,6 +53,7 @@ def check_original(research, edition):
     def read(entry, offset, count):
         return original.cpu.mem_read(16 * entry[0] + entry[1] + offset, count)
 
+    check_stack_writers(original, edition, read)
     for caller, offset, callee in ((hero, 0x3b3, order), (order, 0x61, allocator)):
         assert read(caller, offset, 5) == struct.pack("<BHH", 0x9a, callee[1], callee[0])
     # The hero planner starts at offset zero in the mission assignment overlay.
@@ -53,7 +82,7 @@ def check_original(research, edition):
         original.cpu.mem_write(STACK + 0xfcff, bytes([initial]))
         result, _ = original.run("nextArmyMissionGroup")
         assert result == expected, (edition, initial, occupied, result, expected)
-    print(f"{edition}: both caller targets, group write and five allocations verified")
+    print(f"{edition}: stack writers, receiver frame, caller targets, group write and five allocations verified")
 
 
 def check_compiled(library):

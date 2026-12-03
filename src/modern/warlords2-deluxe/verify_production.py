@@ -10,7 +10,7 @@ from unicorn.x86_const import UC_X86_REG_AX, UC_X86_REG_BP, UC_X86_REG_DI, UC_X8
 from verify_assaults import Assault, Cities, CityRecord, far
 from verify_armies import Army, ArmyMap
 from verify_combat import Combat, Controller, EDITIONS, Gameplay, I16, STACK, U8, native_library
-from verify_gameplay import Point
+from verify_gameplay import City, Finder, Point
 from verify_originals import HERE, read_rows
 from verify_victory import Panel, Victory
 
@@ -150,8 +150,12 @@ class ProductionOracle(Cities):
         self.v=Victory();self.v.game=ct.pointer(self.game);self.v.map=ct.pointer(self.map);self.v.levels=(I16*8)()
         self.v.display=1;self.v.side=side
         self.prod=Production();self.prod.world=ct.pointer(self.v);self.prod.capacity=1000;self.prod.bonus=bonus
+        self.events=[];self.native_army_events=[];c.dos_commands=[]
         self.native=[];self.commands=[];self.redraws=0;self.native_redraws=0
         def send(_,cmd,idx):
+            if cmd in (0x12,0x13):
+                self.native_army_events.append((2 if cmd==0x12 else 3,0,idx))
+                return
             self.native.append((cmd,idx,bytes(self.cities[idx]) if cmd==0x14 else None))
             if cmd==0x11 and len(self.scratch)>1:
                 self.scratch.pop(0)
@@ -179,6 +183,7 @@ class ProductionOracle(Cities):
         tile_bytes=bytes(d.cpu.mem_read(d.map_base,34944))
         assert bytes(self.tiles)==tile_bytes,[(i,self.tiles[i],tile_bytes[i]) for i in range(34944) if self.tiles[i]!=tile_bytes[i]][:8]
         assert self.drawn==self.native_drawn
+        assert self.native_army_events==[e for e in self.events if e[0] in (2,3)]
         assert len(self.native)==len(self.commands),(self.native,self.commands)
         for (c1,i1,p1),(c2,i2,p2) in zip(self.native,self.commands):
             assert (c1,i1)==(c2,i2)
@@ -220,8 +225,13 @@ class ProductionOracle(Cities):
             report_base=self.c.ds+d.word(d.location('renewProduction',0xd2))
             assert d.cpu.mem_read(report_base+800,1)[0]==self.prod.report_count==count
             indices=[index for msg,index,_ in self.commands if msg==0x11]
-            for i,index in enumerate(indices):
+            for i in range(count):
                 r=self.prod.reports[i]
+                if r.kind==0:
+                    pointer=struct.unpack('<HH',d.cpu.mem_read(report_base+400+4*i,4))
+                    index=(pointer[1]*16+pointer[0]-self.c.armies)//22
+                else:
+                    index=indices.pop(0)
                 fields=[d.cpu.mem_read(report_base+off+i,1)[0] for off in (0,100,200,300)]
                 # Retail stores a pointer to temporary returned production data. The
                 # portable report retains the slot actually synchronized in command 0x11.
@@ -395,6 +405,34 @@ def synthetic_cases(o):
                 runs+=1
     return runs
 
+def city_vector_case(o):
+    cities=bytearray(130)
+    for i in range(2):
+        struct.pack_into('<hh',cities,65*i,14+8*i,10)
+        cities[65*i+21]=3
+    cities[22]=4
+    cities[26]=4
+    cities[44:46]=bytes((4,1))
+    struct.pack_into('<hhh',cities,49,1,22,10)
+    o.fixture(bytes(cities),bytes(34944)+initial_armies(),0,3,100,0)
+    o.game.movement_cities=(City*2)(City(Point(14,10),3),City(Point(22,10),3))
+    o.map.finder=ct.pointer(Finder())
+    o.map.types=(U8*29)()
+    o.map.types[4]=1
+    # Recover the per-type transport table operand from the landing check.
+    o.dos.cpu.mem_write(o.sync_start,b'\x55')
+    o.dos.cpu.ctl_remove_cache(o.sync_start,o.sync_start+8)
+    seg=o.dos.entries['turnProduction'][0]
+    code=bytes(o.dos.cpu.mem_read(seg*16+0xc56,140))
+    offset=code.index(bytes.fromhex('80bf'))+2
+    transport=struct.unpack_from('<H',code,offset)[0]
+    o.dos.cpu.mem_write(o.c.ds+transport+6*4,bytes([1]))
+    assert o.turn(2)==1 and o.prod.reports[0].kind==1
+    assert o.turn(3)==0 and o.armies[0].bytes14[2]==102
+    assert o.turn(4)==1 and o.prod.reports[0].kind==0
+    assert (o.armies[0].position.x,o.armies[0].position.y)==(22,10)
+
+
 def scenario_case(oracle,path):
     data=path.read_bytes()
     n=struct.unpack_from('<H',data,0x157b)[0]
@@ -460,6 +498,7 @@ def main():
     lib=setup_library(a.library)
     for edition in ((a.edition,) if a.edition else EDITIONS):
         o=ProductionOracle(lib,a.research,edition);compare_open_city_squares(o);compare_hero_arrivals(o);first_case(o)
+        city_vector_case(o)
         synthetic=synthetic_cases(o)
         direct=direct_recruits(o)
         read_saved_banks(lib,a.research,edition,a.research/'references/tournament/A19T21S1.SAV')

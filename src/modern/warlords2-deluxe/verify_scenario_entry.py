@@ -1,5 +1,7 @@
 """Play Erythea and the installed tutorial through the native or DOS executable."""
 import argparse
+import hashlib
+import re
 import os
 from pathlib import Path
 import shutil
@@ -73,7 +75,7 @@ def main():
                                'begin','decline','end','begin','end','begin','end','begin','army 15','end',
                                'begin','end','begin','end','begin','army 15','end',
                                'begin','end','begin','army 15','end','begin','end','begin','army 15','end'] +
-                     ['begin','end']*10 + ['armies','quit'])
+                     ['begin','end']*10 + ['begin','end','armies','quit'])
     check_text(result,['Stone Giants         computer','Sir Accolon offers to join you at Mirea.',
                        'Army 80 at (85,8), movement 0.','Turn 1, computer side 1, 101 gold.',
                        'Computer hero 81 ordered to Ussyrus Stone. Now at (47,110), movement 0.',
@@ -141,12 +143,26 @@ def main():
                        'Turn 21, computer side 1, 9264 gold.',
                        'Computer hero 81 ordered to Old Port. Now at (101,91), movement 0.',
                        'Turn 21, side 2, 238 gold.', 'Turn 22, computer side 1, 12435 gold.',
+                       'Computer city counts: 80 friendly, 0 enemy, 0 neutral.',
                        '2  unit 28  (99,63)  movement 7  strength 6',
-                       '19  unit 28  (87,10)  movement 0  strength 6'])
+                       '19  unit 28  (87,10)  movement 0  strength 6',
+                       '97  unit 9  (43,86)  movement 14  strength 6',
+                       '126  unit 9  (42,86)  movement 14  strength 6',
+                       'Side 1 has won the game.', 'Turn 23, side 1, 14137 gold.',
+                       'Side 1 is ready for orders.', 'The game has ended.'])
+    assert 'offers to join' not in result.split('Side 1 has won the game.',1)[1]
+    # The 2.2.4 original's post-victory roster has 219 deployed units and four in transit.
+    winner=result.split('The game has ended.')[-1]
+    rows=re.findall(r'(\d+)  unit (\d+)  \((-?\d+),(-?\d+)\)  movement (-?\d+)  strength (-?\d+)',winner)
+    roster='\n'.join(' '.join(row) for row in rows).encode('ascii')
+    digest=hashlib.sha256(roster).hexdigest()
+    assert len(rows)==223, len(rows)
+    assert digest=='e52db7200223b92abeae3a115f81d94acc2d524410228d46aab531c7fc5efa68', digest
+    assert 'Turn 24,' not in result
     accepted=play(args,campaign+['accept','armies','quit'])
     check_text(accepted,["Janus Ebon offers to join you at Doom's Keep for 341 gold.",
                          'Side 7 is ready for orders.', '43  unit 28  (18,20)', '60  unit 25  (18,20)'])
-    print('Erythea reached the round 21 Dwarven handoff and the round 22 temple and item expeditions.')
+    print('Erythea reached the Stone Giants victory in round 23 and stayed there after End Turn.')
     def lesson(name):
         lines=(install/'SCENARIO/TUTORIA'/(name+'.GFX')).read_bytes().splitlines()
         return '\n'.join(line.split(b'|')[1].decode('cp437') for line in lines if line.startswith((b'#C',b'#L')))

@@ -262,7 +262,8 @@ static void arrive_city_vector(W2DProduction *p, int16_t index)
         army->bytes14to17[0]&=0xf0;
         army->bytes14to17[1]&=1;
         army->bytes14to17[2]=255;
-        w2d_installNewArmy(p,index,army);
+        if (world->player_levels[world->side])
+            w2d_installNewArmy(p,index,army);
     } else if (origin>=0 && origin<world->game->city_count && destination!=origin) {
         army->bytes14to17[1]=(army->bytes14to17[1]&1)|(uint8_t)(origin<<1);
         army->bytes14to17[2]=101;
@@ -316,48 +317,78 @@ int16_t w2d_runLocalCityProduction(W2DProduction *p, int16_t game_turn)
     if (!v->show_ui || game_turn <= 1)
         return 0;
     int free_records = 0, due = 0;
+    int arrivals = 0;
     for (int j = 0; j < p->capacity; ++j) {
         W2DArmy *a = &m->armies[j];
         if (a->owner == -1)
             ++free_records;
         if (j < m->army_count && a->owner == v->side && a->position.x < 0 && a->position.y == -1 &&
-            (a->bytes14to17[2] == 101 || a->bytes14to17[2] == 102))
-            return -1;
+            (a->bytes14to17[2] == 101 || a->bytes14to17[2] == 102)) {
+            if (!w2d_isCityVector(a)) return -1;
+            if (a->bytes14to17[2] == 102 && (!m->finder || !m->type_transport)) return -1;
+            arrivals += a->bytes14to17[2] == 102;
+        }
     }
     for (int i = 0; i < g->city_count; ++i) {
         uint8_t *city = g->cities[i].bytes;
         if (city[OWNER] != v->side)
             continue;
-        if (read16(city + VECTOR))
+        int vector=read16(city + VECTOR);
+        if (vector && (!g->movement_cities ||
+            w2d_getCityAt(g->movement_cities,g->city_count,read16(city+VECTOR+2),read16(city+VECTOR+4))<0))
             return -1;
         if (city[LEFT] == 1 && g->gold[v->side] > 0) {
             W2DPoint at;
-            if (w2d_findOpenCitySquare(m, city, &at))
+            if (vector || w2d_findOpenCitySquare(m, city, &at))
                 ++due;
         }
     }
     /* A full DOS roster makes the original report dereference a failed allocation. */
-    if (due > free_records)
+    if (due > free_records || arrivals+due>100)
         return -1;
+    for (int16_t i=m->army_count; i-- > 0;) {
+        W2DArmy *army=m->armies+i;
+        if (army->owner!=v->side || !w2d_isCityVector(army)) continue;
+        if (army->bytes14to17[2]==101) {
+            army->bytes14to17[2]=102;
+            send(p,0x13,i);
+            continue;
+        }
+        int destination=army->bytes14to17[1]>>1;
+        arrive_city_vector(p,i);
+        if (army->position.x>=0) {
+            W2DProductionReport *report=&p->reports[total++];
+            report->kind=0;
+            report->army=i;
+            report->city=(int8_t)army->bytes8to11[1];
+            report->unit_type=army->type;
+            report->destination=(int16_t)destination;
+        }
+    }
     for (int16_t i = 0; i < g->city_count; ++i) {
         W2DCityRecord *city = &g->cities[i];
         if (city->bytes[OWNER] != v->side || (int8_t)city->bytes[LEFT] <= 0)
             continue;
         advance_city_timer(p, i);
         if (city->bytes[LEFT] == 0 && g->gold[v->side] > 0) {
-            W2DPoint at;
-            if (w2d_findOpenCitySquare(m, city->bytes, &at)) {
+            W2DPoint at={0,0};
+            int16_t destination=-1;
+            if (read16(city->bytes+VECTOR))
+                destination=w2d_getCityAt(g->movement_cities,g->city_count,
+                    read16(city->bytes+VECTOR+2),read16(city->bytes+VECTOR+4));
+            if (destination>=0 || w2d_findOpenCitySquare(m, city->bytes, &at)) {
                 W2DProductionReport *report = &p->reports[total++];
-                report->kind = 2;
+                report->kind = destination>=0 ? 1 : 2;
                 report->city = i;
-                report->destination = -1;
-                report->army = w2d_recruitCityArmy(p, i, at, -1);
+                report->destination = destination;
+                report->army = w2d_recruitCityArmy(p, i, at, destination);
                 report->unit_type = m->armies[report->army].type;
             }
         }
     }
     p->report_count = total;
     for (int i = 0; i < total; ++i) {
+        if (p->reports[i].kind==0) continue;
         int16_t index = p->reports[i].city;
         W2DCityRecord *city = &g->cities[index];
         int slot = w2d_findCityProductionSlot(city, (int8_t)city->bytes[BUILD]);

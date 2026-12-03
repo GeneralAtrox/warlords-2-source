@@ -277,7 +277,8 @@ static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
             computers += s->levels[i] != 0;
         }
     }
-    if (players < 2)
+    int sole_computer=players==1 && computers==1 && computer_finished;
+    if (players<2 && !sole_computer)
         return 0;
     for (int n = 0; n < 8; ++n) {
         if (wrap) {
@@ -295,8 +296,11 @@ static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
             break;
         next = -1;
     }
-    if (next < 0 || !counts[next] || (new_round && computers && !allow_computer) || (computer_finished && s->levels[next]) ||
-        (s->levels[next] && (!allow_computer || s->levels[next] != 1)))
+    if (next < 0 || !counts[next]) return 0;
+    int transfer_control=new_round && sole_computer && s->levels[next]==1;
+    int next_computer=s->levels[next] && !transfer_control;
+    if ((new_round && computers && !allow_computer) || (computer_finished && next_computer) ||
+        (next_computer && (!allow_computer || s->levels[next] != 1)))
         return 0;
     if (new_round && w2d_savedWord(g + 0x11a) > 1) {
         for (int i = 0; i < s->game.city_count; ++i) {
@@ -315,7 +319,7 @@ static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
         if (at.x < 0 || at.x >= 112 || at.y < 0 || at.y >= 156)
             return 0;
     }
-    if (s->levels[next]) {
+    if (next_computer) {
         int due = 0;
         for (int i = 0; i < s->game.city_count; ++i) {
             const uint8_t *city = s->game.cities[i].bytes;
@@ -353,6 +357,12 @@ static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
                 s->levels[i] = 1;
                 put_word(g + 0xd0 + 2 * i, 1);
             }
+        }
+        if (transfer_control) {
+            put_word(g+0x15b,1);
+            s->levels[next]=0;
+            put_word(g+0xd0+2*next,0);
+            w2d_recordSideNews(g,(int16_t)next,7,(int16_t)next,0,NULL);
         }
     }
     /* The visible-map computer close skips the outgoing human visibility update. */
@@ -446,8 +456,19 @@ int w2d_beginComputerOpening(W2DSavedCitySession *s, const char *install)
 int w2d_beginInstalledSavedTurn(W2DSavedCitySession *s, const char *install)
 {
     W2DSavedPlayer *p = s->player;
-    if (!p || p->turn_dialog!=1 || s->turn<=1 || w2d_savedWord(p->state+0x15d))
+    if (!p || p->turn_dialog!=1 || s->turn<=1)
         return 0;
+    if (w2d_savedWord(p->state+0x15b)) {
+        if (w2d_runLocalCityProduction(&s->production,s->turn)<0) return 0;
+        p->hero_offer_price=0;
+        put_word(p->state+0x157,1);
+        put_word(p->state+0x15d,1);
+        put_word(p->state+0x15f,1);
+        put_word(p->state+0x124,0);
+        p->turn_dialog=0;
+        return 1;
+    }
+    if (w2d_savedWord(p->state+0x15d)) return 0;
     uint32_t seed = p->seed;
     if (!check_hero_promotions(s,0)) return 0;
     int cities;

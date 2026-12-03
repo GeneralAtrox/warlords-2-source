@@ -508,6 +508,10 @@ int main(int argc, char **argv)
             w2d_cityProductionInput(&s.production, 9, 9, 0);
             city_info(&s);
         } else if (!strcmp(command, "end")) {
+            if (s.player && w2d_savedWord(s.player->state+0x15b)) {
+                puts("The game has ended.");
+                continue;
+            }
             if (install ? w2d_endScenarioTurn(&s) : w2d_endSavedTurn(&s)) {
                 if (s.player->turn_dialog == W2D_COMPUTER_OPENING) {
                     run_computer_opening(&s,install);
@@ -517,6 +521,8 @@ int main(int argc, char **argv)
                         continue;
                     }
                 }
+                if (w2d_savedWord(s.player->state+0x15b))
+                    printf("Side %d has won the game.\n",s.world.side);
                 printf("Turn %d, side %d, %d gold. Reached the next player's start-of-turn dialog.\n",
                        s.turn, s.world.side, s.game.gold[s.world.side]);
                 at_turn_dialog = 1;

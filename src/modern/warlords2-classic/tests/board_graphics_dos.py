@@ -49,13 +49,16 @@ def check(lib, research, install, version):
     d.cpu.mem_write(d.ds*16+mode,b"\x01\x00")
     graphics = Graphics()
     assert lib.w2c_loadBoardGraphics(ct.byref(graphics),str(install).encode(),0,d.edition)
+    fog = Picture()
     rng = random.Random(1989)
     try:
         # In the early releases all nine army pictures share the last mask loaded.
         cases = [(3,4,1),(5,6,1),(7,8,15)]
         cases += [(16+i,32+i,11 if i==4 else 10) for i in range(9)] if version=="1.11" else [(24,32,10)]
+        assert lib.w2c_loadPackedPicture(ct.byref(fog),str(install/"PICS/HIDDEN.PCK").encode())
+        cases.append((None,9,1))
         for pic_id,mask_id,color in cases:
-            pic = graphics.pictures[pic_id]
+            pic = fog if pic_id is None else graphics.pictures[pic_id]
             size = pic.stride*pic.height
             d.descriptor(HEAP*16,pic.width,pic.height)
             d.descriptor(HEAP*16+64,pic.width,pic.height,0x8000)
@@ -78,6 +81,7 @@ def check(lib, research, install, version):
                 for i,b in enumerate(buffers): assert bytes(b)==bytes(d.cpu.mem_read((SRC+i*0x1000)*16,len(b)))
         print(version,len(cases),"installed sprite masks and 28 masked drawing cases matched")
     finally:
+        lib.w2c_releasePicture(ct.byref(fog))
         lib.w2c_freeBoardGraphics(ct.byref(graphics))
 
 if __name__=="__main__":

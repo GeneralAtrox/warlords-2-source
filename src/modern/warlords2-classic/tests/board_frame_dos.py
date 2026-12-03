@@ -3,6 +3,7 @@ from collections import Counter
 import argparse
 import ctypes as ct
 import struct
+import random
 from pathlib import Path
 from board_graphics_dos import Graphics
 from map_display_dos import Board, Display, Painter, I16, check_save
@@ -20,6 +21,8 @@ class Raster(Machine):
     def __init__(self, research, version, graphics):
         super().__init__(research, version)
         self.graphics = graphics
+        segment = DRIVERS[version][0][0] - 0x1000
+        self.entries["scroll"] = segment, {"1.02": 0x3a1, "1.02a": 0x38c, "1.11": 0x3aa}[version]
         for name,(seg,off) in zip(("overlay","fog","line"), DRIVERS[version]):
             self.entries[name] = seg-0x1000,off
         seg,off = self.entries["copyMapTile"]
@@ -27,6 +30,13 @@ class Raster(Machine):
         self.run("installTileCopier")
         shift = self.word(self.at("copyMapTile")+0x64)
         self.cpu.mem_write(self.ds*16+shift,struct.pack("<HH",3,4))
+        # Install the three forward-copy variants from the original EGA
+        # mode initializer. Each pair stores a segment then an offset.
+        setup = {"1.02":0x1026a, "1.02a":0x1025d, "1.11":0x110ff}[version]
+        for n in range(6):
+            addr = setup + 6*n
+            assert self.cpu.mem_read(addr,2) == bytes.fromhex("c706")
+            self.cpu.mem_write(self.ds*16+self.word(addr+2),bytes(self.cpu.mem_read(addr+4,2)))
         line = self.at("line")
         code = bytes(self.cpu.mem_read(line,32))
         mode = code.index(bytes.fromhex("833e"))+2
@@ -44,6 +54,10 @@ class Raster(Machine):
     def render(self, events):
         for name,*args in events:
             if name == "prepare":
+                continue
+            if name == "scroll":
+                sx,sy,width,height,x,y = args
+                self.run("scroll",64,HEAP,sx,sy,width,height,64,HEAP,x,y)
                 continue
             if name == "line":
                 self.run(name,64,HEAP,*args)
@@ -109,7 +123,26 @@ def compare(lib, research, install, save, version):
         board.cpu.mem_write(board.game+0x124,struct.pack("<H",1))
         check_frame(board,display,1)
         assert all(calls[name] for name in ("copy","overlay","line","fog")), calls
-        print(version,dict(calls),boards,"saved-game boards matched all four original planes")
+        rng = random.Random(1993)
+        for direction in range(8):
+            for plane in range(4):
+                data = rng.randbytes(g.view.stride*g.view.height)
+                ct.memmove(g.view.planes[plane],data,len(data))
+                raster.cpu.mem_write((raster.dest+plane*0x500)*16,data)
+            previous = Display.from_buffer_copy(display)
+            previous[670] |= 1
+            d = board
+            d.cpu.mem_write(d.previous,bytes(previous))
+            d.events.clear()
+            d.run("scrollMapDisplay",direction)
+            assert d.events and all(e[0] == "scroll" for e in d.events)
+            raster.render(d.events)
+            lib.w2c_scrollMapDisplay(previous,direction,ct.byref(painter))
+            for i in range(4):
+                actual = ct.string_at(g.view.planes[i],g.view.stride*g.view.height)
+                expected = bytes(raster.cpu.mem_read((raster.dest+i*0x500)*16,len(actual)))
+                assert actual == expected,(version,direction,i,next(j for j in range(len(actual)) if actual[j]!=expected[j]))
+        print(version,dict(calls),boards,"saved-game boards, one fog board and eight scroll directions matched all four original planes")
     finally:
         lib.w2c_freeBoardGraphics(ct.byref(g))
 

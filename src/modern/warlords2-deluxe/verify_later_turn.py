@@ -408,6 +408,121 @@ def sixth_computer_opening(o):
             o.watch_computer(d.location(name,offset),callback)
         d.run('endTurn',instruction_limit=80000000)
     assert visited==['computer','planner','continued','order','standing','cities','neutral','production','banner']
+    seventh_computer_opening(o)
+
+
+
+def seventh_computer_opening(o):
+    d,s=o.d,o.session
+    advance_quiet_human_round(o)
+    cursor=o.ds+d.word(d.location('nextStanding',0x87))
+
+    visited=[]
+    def computer(*_):
+        assert o.lib.w2d_endScenarioTurn(ct.byref(s))
+        assert s.world.side==1 and s.turn==7 and s.game.gold[1]==2458
+        o.same()
+        visited.append('computer')
+
+    scratch=[]
+    def gather_recruit_scratch(*_):
+        if o.player.dialog==4:
+            off,seg=struct.unpack('<HH',d.args(4))
+            scratch.append(bytes(d.cpu.mem_read(16*seg+off,22)))
+
+    def planner(*_):
+        # The DOS builder preserves two bit fields from a local uninitialized
+        # record. Feed that same per-unit input to the portable builder.
+        from verify_production import Army,SEND
+        records=iter(scratch)
+        old_scratch=bytes(s.p.scratch)
+        old_send=SEND(ct.cast(s.p.send,ct.c_void_p).value or 0)
+        created=[]
+        part=next(records)
+        def replay_scratch(context,command,army):
+            if old_send:
+                old_send(context,command,army)
+            if command==0x11:
+                created.append(army)
+                following=next(records,None)
+                if following is not None:
+                    s.p.scratch=Army.from_buffer_copy(following)
+        send=SEND(replay_scratch)
+        s.p.scratch=Army.from_buffer_copy(part)
+        s.p.send=send
+        try:
+            assert o.lib.w2d_beginComputerOpening(ct.byref(s),os.fsencode(o.install))
+        finally:
+            s.p.send=old_send
+            s.p.scratch=Army.from_buffer_copy(old_scratch)
+        assert len(created)==len(scratch) and 90 in created
+        assert s.game.gold[1]==2906
+        assert tuple(o.player.cursor)==struct.unpack('<2h',d.cpu.mem_read(cursor,4))==(48,121)
+        o.same()
+        visited.append('planner')
+
+    def treasure(*_):
+        assert o.lib.w2d_prepareComputerHeroOrder(ct.byref(s))
+        a=s.map.armies[81]
+        assert (a.position.x,a.position.y,a.points)==(68,121,14)
+        assert s.game.gold[1]==4431
+        o.same()
+        visited.append('treasure')
+
+    def order(*_):
+        assert o.lib.w2d_orderComputerHeroToSite(ct.byref(s))
+        a=s.map.armies[81]
+        assert (a.position.x,a.position.y,a.points,a.order.x,a.order.y)==(68,125,6,56,140)
+        o.same()
+        visited.append('order')
+
+    def standing(*_):
+        assert o.lib.w2d_processStandingArmyOrders(ct.byref(s))
+        assert [s.game.cities[i].data[21] for i in (46,50,59,72)]==[1]*4
+        o.same()
+        visited.append('standing')
+
+    def cities(*_):
+        assert o.lib.w2d_evaluateComputerCities(ct.byref(s))
+        plan=ct.string_at(o.player.plans+1068,1068)
+        assert [plan[0x182+i] for i in (34,44,65,75)]==[2]*4
+        assert [plan[0x56+i] for i in (34,44,65,75)]==[3,3,8,3]
+        o.same()
+        visited.append('cities')
+
+    def neutral(*_):
+        order=NeutralOrder()
+        assert o.lib.w2d_beginNeutralCityOrder(ct.byref(s),ct.byref(order))
+        assert (order.army,order.origin,order.target)==(96,76,79) and o.player.dialog==13
+        assert o.lib.w2d_finishNeutralCityOrders(ct.byref(s),ct.byref(order))
+        assert s.game.cities[27].data[21]==1
+        assert s.map.armies[14].points==2 and s.map.armies[14].flags&0x200
+        o.same()
+        visited.append('neutral')
+
+    def production(*_):
+        assert o.lib.w2d_processComputerProduction(ct.byref(s)),o.player.dialog
+        assert s.game.gold[1]==3831
+        assert not s.map.armies[14].flags&0x200
+        assert bytes(s.game.cities[53].data[22:26])==bytes((11,2,1,4))
+        o.same()
+        visited.append('production')
+
+    def banner(*_):
+        assert o.lib.w2d_endScenarioTurn(ct.byref(s))
+        assert s.world.side==2 and s.turn==7 and s.game.gold[2]==294
+        o.same()
+        visited.append('banner')
+
+    with ExitStack() as o.computer_checks:
+        for name,offset,callback in (
+            ('computerMain',0,computer),('armyAI',0,planner),('rankSites',0,treasure),('prepareNewArmy',0,gather_recruit_scratch),
+            ('armyAI',0x121,order),('armyAI',0x258,standing),('armyAI',0x2b5,cities),
+            ('armyAI',0x2e7,neutral),('armyAI',0x424,production),('humanStart',0x2d7,banner),
+        ):
+            o.watch_computer(d.location(name,offset),callback)
+        d.run('endTurn',instruction_limit=80000000)
+    assert visited==['computer','planner','treasure','order','standing','cities','neutral','production','banner']
 
 
 

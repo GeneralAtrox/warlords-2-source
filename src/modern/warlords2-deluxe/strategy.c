@@ -59,6 +59,15 @@ void w2d_resetComputerPlans(W2DComputerPlan plans[8], const uint8_t *state, uint
     for (int i=8; i-- > 0;) w2d_resetComputerPlan(&plans[i],state,i,seed);
 }
 
+void w2d_resetAssaultPlanSlot(W2DComputerPlan *plan, int slot)
+{
+    uint8_t *record=plan->bytes+0x24c+0x5c*slot;
+    set_word(record,0);
+    memset(record+2,255,24);
+    memset(record+0x26,255,44);
+    memset(record+0x58,0,4);
+}
+
 void w2d_recordStrategicBattle(W2DComputerPlan plans[8], const W2DBattle *battle,
                                const W2DFieldRoster *r,
                                void (*notify)(void *, int16_t, const uint8_t *), void *context)

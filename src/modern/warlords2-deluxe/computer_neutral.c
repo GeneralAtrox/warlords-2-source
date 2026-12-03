@@ -98,9 +98,10 @@ static int next_neutral_dispatch(W2DSavedCitySession *s, W2DNeutralOrder *order,
         if (posture==1) {
             if (!w2d_arrangeNewComputerGarrison(s,(int16_t)i)) return -1;
             plan->bytes[0x56+i]=3;
-        } else if (posture!=3 && posture!=4) return -1;
+        } else if (posture!=3 && posture!=4 && posture!=5 && posture!=8) return -1;
         if (!w2d_findNearbyNeutralCities(s,(int16_t)i,NULL,NULL)) {
-            plan->bytes[0x56+i]=4;
+            if (posture==3 || posture==1) plan->bytes[0x56+i]=4;
+            if (posture==5 && s->turn<6) return -1;
             continue;
         }
         W2DPoint at=s->game.movement_cities[i].position;
@@ -119,7 +120,7 @@ static int next_neutral_dispatch(W2DSavedCitySession *s, W2DNeutralOrder *order,
         if (army>=0) {
             order->army=(int16_t)army;
             order->origin=(int16_t)i;
-            return move_to_neutral(s,order,(int16_t)i) ? 1 : -1;
+            if (move_to_neutral(s,order,(int16_t)i)) return 1;
         }
         update_neutral_posture(s,order,i);
     }
@@ -324,6 +325,42 @@ static void buy_computer_production(W2DSavedCitySession *s, int advantage)
     if (s->production.send) s->production.send(s->production.context,0x14,(int16_t)id);
 }
 
+static int consider_early_assault(W2DSavedCitySession *s)
+{
+    W2DSavedPlayer *p=s->player;
+    int side=s->world.side;
+    W2DComputerPlan *plan=&p->plans[side];
+    int limit=w2d_savedWord(plan->bytes+0x24a);
+    if (!w2d_savedWord(plan->bytes) || limit==0) return 1;
+    if (limit<0 || limit>4) return 0;
+    int has_rally_city=0;
+    for (int i=0; i<s->game.city_count; ++i) {
+        int posture=plan->bytes[0x56+i];
+        if (s->game.cities[i].bytes[21]==side && (posture==5 || posture==8)) {
+            has_rally_city=1;
+            break;
+        }
+    }
+    if (!has_rally_city) return 1;
+
+    /* The original scores eight rivals before eliminating sides that have
+       never attacked, during the early-round restriction on assaults. */
+    int early_limit=!w2d_savedWord(p->state+0x128) && s->game.city_count>39 ? 8 : 4;
+    if (s->turn>=early_limit) return 0;
+    for (int i=0; i<8; ++i) {
+        if (i==side) continue;
+        if (w2d_savedWord(plan->bytes+0x3dc+2*i) || w2d_savedWord(plan->bytes+0x3fc+2*i)) return 0;
+    }
+    const uint8_t *capital=p->state+0x193+20*side;
+    int city=w2d_getCityAt(s->game.movement_cities,s->game.city_count,
+        w2d_savedWord(capital),w2d_savedWord(capital+2));
+    if (city<0 || (s->game.cities[city].bytes[21]!=side && s->game.cities[city].bytes[21]!=15)) return 0;
+
+    w2d_resetAssaultPlanSlot(plan,0);
+    for (int i=0; i<8; ++i) w2d_xDice(&p->seed,1,10,0);
+    return 1;
+}
+
 int w2d_processComputerProduction(W2DSavedCitySession *s)
 {
     W2DSavedPlayer *player=s->player;
@@ -338,11 +375,13 @@ int w2d_processComputerProduction(W2DSavedCitySession *s)
         if (a->owner!=side || a->position.x<0) continue;
         unsigned cell=112u*a->position.y+a->position.x;
         int city=player->finder.table.tile_classes[s->map.tiles[2u*cell]]==10;
-        if ((a->movement>=2 && !(a->flags&0x40) && !city) || (int8_t)a->byte6<0) return 0;
+        if ((a->movement>=2 && !(a->flags&0x40) && (!city || a->order.x>=0)) ||
+            (int8_t)a->byte6<0) return 0;
     }
     for (int i=0; i<s->game.city_count; ++i) {
         if (s->game.cities[i].bytes[21]!=side) continue;
-        if ((plan[0x56+i]!=3 && plan[0x56+i]!=4) || plan[0x182+i]>=4) return 0;
+        int posture=plan[0x56+i];
+        if ((posture!=3 && posture!=4 && posture!=5 && posture!=8) || plan[0x182+i]>=4) return 0;
         if (plan[0x11e+i]&0x20) {
             W2DPoint at=s->game.movement_cities[i].position;
             for (int j=0; j<s->map.army_count; ++j) {
@@ -351,9 +390,14 @@ int w2d_processComputerProduction(W2DSavedCitySession *s)
             }
         }
     }
+    if (!consider_early_assault(s)) return 0;
+    /* The original revisits standing orders after city dispatch. On this
+       path there are no further moves, but it resets the processed flags. */
     for (int i=s->map.army_count; i-- > 0;) {
         W2DArmy *a=s->map.armies+i;
-        if (a->owner==side && a->position.x!=-1 && a->movement<2) a->flags|=0x200;
+        if (a->owner!=side || a->position.x<0) continue;
+        a->flags&=0xfdff;
+        if (a->movement<2 || (a->flags&0x41)==1) a->flags|=0x200;
     }
     int advantage=w2d_savedWord(player->state+0xf0+2*side);
     int mode=w2d_savedWord(player->state+0x11a) ? 2 : 1;
@@ -363,10 +407,13 @@ int w2d_processComputerProduction(W2DSavedCitySession *s)
         if (city->bytes[21]!=side) continue;
         memset(city->bytes+49,0,2);
         memset(city->bytes+51,255,4);
-        int city_mode=plan[0x56+i]==5 ? 3 : plan[0x56+i]==4 ? 2 : mode;
-        if (!w2d_cityProductionUnderway(city) &&
-            w2d_chooseGarrisonProduction(city,city_mode,player->attributes,advantage) && s->production.send)
-            s->production.send(s->production.context,0x14,(int16_t)i);
+        if (!w2d_cityProductionUnderway(city)) {
+            int posture=plan[0x56+i];
+            int city_mode=posture==5 ? 3 : posture==4 ? 2 : mode;
+            if (posture==8) city->bytes[45]=0;
+            else if (w2d_chooseGarrisonProduction(city,city_mode,player->attributes,advantage) && s->production.send)
+                s->production.send(s->production.context,0x14,(int16_t)i);
+        }
         if (s->production.send) s->production.send(s->production.context,0x14,(int16_t)i);
     }
     player->turn_dialog=W2D_COMPUTER_POST_PRODUCTION;

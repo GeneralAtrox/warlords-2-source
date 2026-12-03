@@ -270,43 +270,76 @@ static void write_word(uint8_t *p, unsigned n)
     p[1]=(uint8_t)(n>>8);
 }
 
-/* A newly taken or empty friendly city has at most one ordinary defender on
-   this path. Larger formations and veteran city reserves have other handlers. */
-static int small_garrison(const W2DSavedCitySession *s, int city, int *unit, int accept_city_order)
+/* The formation table keeps zero defenders on the first corner when a city
+   has up to two ordinary units. Larger rosters use separate placement rules. */
+typedef struct {
+    int count;
+    int16_t units[2];
+} W2DSmallGarrison;
+
+static int collect_small_garrison(const W2DSavedCitySession *s, int city, W2DSmallGarrison *garrison)
 {
     W2DPoint at=s->game.movement_cities[city].position;
-    *unit=-1;
-    for (int j=s->map.army_count; j-- > 0;) {
-        const W2DArmy *army=s->map.armies+j;
+    garrison->count=0;
+    for (int i=s->map.army_count; i-- > 0;) {
+        const W2DArmy *army=s->map.armies+i;
         if (army->position.x<at.x || army->position.x>at.x+1 ||
             army->position.y<at.y || army->position.y>at.y+1) continue;
         int task=army->bytes14to17[0]&15;
-        if (*unit>=0 || army->owner!=s->world.side || army->type<0 || army->type>=28 ||
-            (task && !(task==1 && accept_city_order))) return 0;
-        *unit=j;
+        if (garrison->count==2 || army->owner!=s->world.side ||
+            army->type<0 || army->type>=28 || task>1) return 0;
+        garrison->units[garrison->count++]=(int16_t)i;
     }
     return 1;
 }
 
-static void arrange_small_garrison(W2DSavedCitySession *s, int city, int unit, int force)
+static int desired_garrison_size(const W2DSavedCitySession *s, int city)
+{
+    const W2DSavedPlayer *p=s->player;
+    const uint8_t *plan=p->plans[s->world.side].bytes;
+    const uint8_t *routes=p->city_routes+6*city;
+    int nearby_rivals=0;
+    for (int i=0; i<6; ++i) {
+        int target=routes[i];
+        if (target>=s->game.city_count) continue;
+        int owner=s->game.cities[target].bytes[21];
+        if (owner>=8 || owner==s->world.side ||
+            terrain_at(s,s->game.movement_cities[target].position)!=10) continue;
+        int relation=p->orders.relations[8*s->world.side+owner]&3;
+        if (relation==2) return 8;
+        if (!w2d_savedWord(p->state+0xd0+2*owner) || relation) ++nearby_rivals;
+    }
+    if (nearby_rivals) return nearby_rivals==1 ? 3 : 4;
+    W2DPoint at=s->game.movement_cities[city].position;
+    if (w2d_savedWord(plan+2)>20 && w2d_nearestPlayerArmyDistance(s,at,-1)>=20) return 1;
+    return 2;
+}
+
+static void arrange_small_garrison(W2DSavedCitySession *s, int city,
+                                   const W2DSmallGarrison *garrison, int force)
 {
     uint8_t *p=s->player->plans[s->world.side].bytes;
     W2DPoint at=s->game.movement_cities[city].position;
-    W2DArmy *army=unit>=0 ? s->map.armies+unit : NULL;
-    int count=army!=NULL;
+    int count=garrison->count;
     int old_count=p[0x182+city];
     p[0x182+city]=(uint8_t)count;
     p[0x11e+city]=(p[0x11e+city]&0xcf)|4;
-    if (army && s->player->attributes[army->type][4]) p[0x11e+city]|=0x10;
+    for (int i=0; i<count; ++i) {
+        int type=s->map.armies[garrison->units[i]].type;
+        if (s->player->attributes[type][4]) p[0x11e+city]|=0x10;
+    }
     unsigned last_tile=2u*((at.y+1)*112u+at.x+1)+1;
     if (!force && count==old_count && s->player->income_exceeds_upkeep &&
         w2d_xDice(&s->player->seed,1,6,-1) && !(s->map.tiles[last_tile]&0x10)) return;
     p[0x1e6+city]=0;
-    p[0x56+city]=4;
+    if (count<2) p[0x56+city]=4;
+    else if (p[0x56+city]==4 || p[0x56+city]==5 || p[0x56+city]==8)
+        p[0x56+city]=count<desired_garrison_size(s,city) ? 5 : 8;
     for (int y=at.y; y<=at.y+1; ++y)
         for (int x=at.x; x<=at.x+1; ++x) s->map.tiles[2u*(112u*y+x)+1]&=0xef;
-    if (army) {
-        if ((army->bytes14to17[0]&15)==1 && army->bytes14to17[1]>>1==city) {
+    for (int i=0; i<count; ++i) {
+        W2DArmy *army=s->map.armies+garrison->units[i];
+        if ((army->bytes14to17[0]&15)==1 && (army->bytes14to17[1]>>1)==city) {
             army->bytes14to17[0]&=0xf0;
             army->bytes14to17[1]&=1;
         }
@@ -322,9 +355,9 @@ static void arrange_small_garrison(W2DSavedCitySession *s, int city, int unit, i
 
 int w2d_arrangeNewComputerGarrison(W2DSavedCitySession *s, int16_t city)
 {
-    int unit;
-    if (!small_garrison(s,city,&unit,1)) return 0;
-    arrange_small_garrison(s,city,unit,1);
+    W2DSmallGarrison garrison;
+    if (!collect_small_garrison(s,city,&garrison)) return 0;
+    arrange_small_garrison(s,city,&garrison,1);
     return 1;
 }
 
@@ -335,13 +368,11 @@ int w2d_evaluateComputerCities(W2DSavedCitySession *s)
     int side=s->world.side;
     W2DComputerPlan *plan=player->plans+side;
     uint8_t *p=plan->bytes;
-    int16_t units[100];
+    W2DSmallGarrison garrisons[100];
     for (int i=0; i<s->game.city_count; ++i) {
         if (s->game.cities[i].bytes[21]==side && !(p[0x11e+i]&4)) {
-            int unit;
             if (p[0xba+i]>=8 || p[0x56+i]>5 || w2d_savedWord(player->state+0x128) ||
-                !small_garrison(s,i,&unit,0)) return 0;
-            units[i]=(int16_t)unit;
+                !collect_small_garrison(s,i,&garrisons[i])) return 0;
         }
         for (int j=0; j<4; ++j) {
             int type=(int8_t)s->game.cities[i].bytes[22+j];
@@ -379,7 +410,7 @@ int w2d_evaluateComputerCities(W2DSavedCitySession *s)
     }
     for (int i=s->game.city_count; i-- > 0;)
         if (s->game.cities[i].bytes[21]==side && !(p[0x11e+i]&4))
-            arrange_small_garrison(s,i,units[i],0);
+            arrange_small_garrison(s,i,&garrisons[i],0);
     player->turn_dialog=W2D_COMPUTER_NEUTRAL_ORDERS;
     return 1;
 }

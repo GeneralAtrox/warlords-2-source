@@ -202,7 +202,7 @@ int w2d_assignHeroSiteMission(W2DSavedCitySession *s, W2DArmy *hero, int site, i
     if (in_city) {
         map->group[n++] = hero;
         if (in_city==2) {
-            for (int i=0; i<map->army_count; ++i) {
+            for (int i=map->army_count; i-- > 0;) {
                 W2DArmy *army=map->armies+i;
                 if (army==hero || army->owner!=s->world.side || army->type<0 || army->type>=28 ||
                     army->position.x!=hero->position.x || army->position.y!=hero->position.y ||

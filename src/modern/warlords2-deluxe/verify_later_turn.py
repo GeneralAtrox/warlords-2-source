@@ -168,7 +168,7 @@ def third_computer_opening(o):
 
 
 
-def advance_quiet_human_round(o, offer=None):
+def advance_quiet_human_round(o, offered_side=None, offer=None):
     d,s=o.d,o.session
     turn=s.turn
     for side in (2,3,4,5,6,7,0):
@@ -179,7 +179,7 @@ def advance_quiet_human_round(o, offer=None):
             assert s.world.side==side and s.turn==turn+(side==0)
             o.same()
         d.run('dismiss',0,instruction_limit=40000000)
-        if offer and (side,turn)==(7,13):
+        if side==offered_side:
             offer(o)
         else:
             assert o.lib.w2d_beginSavedTurn(ct.byref(s))
@@ -1228,7 +1228,7 @@ def compare_paid_hero_acceptance(o):
         del o.local_packets[packets:]
 
 
-def decline_paid_hero(o):
+def compare_paid_hero_offer(o, expected):
     d,s,p=o.d,o.session,o.player
     o.lib.w2d_beginInstalledSavedTurn.argtypes=[ct.POINTER(SavedSession),ct.c_char_p]
     o.lib.w2d_answerLaterHero.argtypes=[ct.POINTER(SavedSession),ct.c_int]
@@ -1239,18 +1239,27 @@ def decline_paid_hero(o):
     assert d.cpu.mem_read(gate+0x12,2)==b'\xc7\x06'
     price=d.word(o.ds+d.word(gate+0x14))
     name=bytes(d.cpu.mem_read(o.name_addr,20)).split(b'\0')[0]
-    assert (city,price,name)==(p.city,p.hero_offer_price,p.name)==(9,341,b'Janus Ebon')
+    assert (city,price,name)==(p.city,p.hero_offer_price,p.name)==expected
     assert d.cpu.mem_read(o.sex_addr,1)[0]==p.female
     o.same()
-    compare_paid_hero_acceptance(o)
-    d.run('declineHero',instruction_limit=40000000)
-    assert o.lib.w2d_answerLaterHero(ct.byref(s),0)
-    assert not p.hero_offer_price and s.game.gold[7]==457
+
+
+def decline_paid_hero(o):
+    o.d.run('declineHero',instruction_limit=40000000)
+    assert o.lib.w2d_answerLaterHero(ct.byref(o.session),0)
+    assert not o.player.hero_offer_price
 
 
 def fourteenth_computer_opening(o):
     d,s=o.d,o.session
-    advance_quiet_human_round(o,decline_paid_hero)
+
+    def offer(o):
+        compare_paid_hero_offer(o,(9,341,b'Janus Ebon'))
+        compare_paid_hero_acceptance(o)
+        decline_paid_hero(o)
+        assert s.game.gold[7]==457
+
+    advance_quiet_human_round(o,7,offer)
     visited=[]
     scratch=[]
     defeats=[]
@@ -1306,6 +1315,98 @@ def fourteenth_computer_opening(o):
         assert o.lib.w2d_endScenarioTurn(ct.byref(s))
         assert defeats==[6] and s.game.gold[6]==0
         assert (s.world.side,s.turn,s.game.gold[2])==(2,14,322)
+        same('banner')
+
+    o.battle_prompt=True
+    with ExitStack() as o.computer_checks:
+        watch_local_defeat(o,defeats)
+        if o.edition=='2.2.5-demo':
+            o.watch_computer(d.location('allocateMission',7),remember_group)
+        for name,offset,callback in (
+            ('computerMain',0,computer),('armyAI',0,planner),
+            ('prepareNewArmy',0,lambda *_:gather_recruitment_scratch(o,scratch)),
+            ('armyAI',0x121,order),('armyAI',0x258,standing),('armyAI',0x2b5,cities),
+            ('armyAI',0x2e7,neutral),('armyAI',0x424,production),('humanStart',0x2d7,banner),
+        ):
+            o.watch_computer(d.location(name,offset),callback)
+        d.run('endTurn',instruction_limit=120000000)
+    o.battle_prompt=False
+    assert visited==['computer','planner','order','standing','cities','neutral','production','banner']
+
+
+    fifteenth_computer_opening(o)
+
+
+def fifteenth_computer_opening(o):
+    d,s=o.d,o.session
+
+    def offer(o):
+        compare_paid_hero_offer(o,(22,338,b'Brandegoris'))
+        decline_paid_hero(o)
+        assert s.game.gold[5]==459
+
+    advance_quiet_human_round(o,5,offer)
+    visited=[]
+    scratch=[]
+    defeats=[]
+    slots=[]
+    from unicorn.x86_const import UC_X86_REG_BP,UC_X86_REG_SS
+
+    def remember_group(cpu,*_):
+        at=16*cpu.reg_read(UC_X86_REG_SS)+((cpu.reg_read(UC_X86_REG_BP)-0xff)&0xffff)
+        slots.append(bytes(cpu.mem_read(at,1))[0])
+
+    def same(phase):
+        o.same()
+        visited.append(phase)
+
+    def computer(*_):
+        assert o.lib.w2d_endScenarioTurn(ct.byref(s))
+        assert (s.world.side,s.turn,s.game.gold[1])==(1,15,5709)
+        same('computer')
+
+    def planner(*_):
+        assert compare_recruitment_scratch(o,scratch)
+        assert s.game.gold[1]==5525
+        same('planner')
+
+    def order(*_):
+        assert replay_late_orders(o,slots,o.lib.w2d_prepareComputerHeroOrder,o.lib.w2d_orderComputerHeroToSite)
+        assert s.game.gold[1]==6821
+        a=s.map.armies[213]
+        assert (a.position.x,a.position.y)==(89,27)
+        same('order')
+
+    def standing(*_):
+        assert replay_late_orders(o,slots,o.lib.w2d_processStandingArmyOrders)
+        plan=o.player.plans+1068
+        assert struct.unpack('<3h',ct.string_at(plan+0x24c,6))==(0,-1,-1)
+        assert struct.unpack('<h',ct.string_at(plan+0x3a4,2))==(-1,)
+        assert s.map.armies[186].owner==-1
+        same('standing')
+
+    def cities(*_):
+        assert o.lib.w2d_evaluateComputerCities(ct.byref(s))
+        assert s.map.armies[197].owner==-1 and s.map.armies[238].owner==1
+        same('cities')
+
+    def neutral(*_):
+        pending=NeutralOrder()
+        assert o.lib.w2d_beginNeutralCityOrder(ct.byref(s),ct.byref(pending))
+        assert (pending.army,pending.target)==(0,7)
+        assert o.lib.w2d_finishNeutralCityOrders(ct.byref(s),ct.byref(pending))
+        same('neutral')
+
+    def production(*_):
+        assert replay_late_orders(o,slots,o.lib.w2d_processComputerProduction)
+        assert s.game.gold[1]==5918 and s.game.cities[1].data[21]==1
+        same('production')
+
+    def banner(*_):
+        assert o.lib.w2d_endScenarioTurn(ct.byref(s))
+        assert defeats==[0] and s.game.gold[0]==0 and s.map.armies[80].owner==-1
+        assert struct.unpack('<B3h',ct.string_at(o.player.state+0xce9+22,7))==(1,0,85,8)
+        assert (s.world.side,s.turn,s.game.gold[2])==(2,15,317)
         same('banner')
 
     o.battle_prompt=True

@@ -6036,7 +6036,7 @@ warlords2-deluxe	2.2	6c24:07d9	FUN_6c24_07d9				159
 warlords2-deluxe	2.2	6c24:0878	FUN_6c24_0878				62
 warlords2-deluxe	2.2	6c24:08b6	FUN_6c24_08b6				37
 warlords2-deluxe	2.2	6c24:08db	FUN_6c24_08db			w2d_collectComputerHeroes	420
-warlords2-deluxe	2.2	6c24:0a7f	FUN_6c24_0a7f				1020
+warlords2-deluxe	2.2	6c24:0a7f	FUN_6c24_0a7f			w2d_assignHeroSiteMission	1020
 warlords2-deluxe	2.2	6c24:0e7b	FUN_6c24_0e7b				321
 warlords2-deluxe	2.2	6c24:0fbc	FUN_6c24_0fbc				530
 warlords2-deluxe	2.2	6c24:11ce	FUN_6c24_11ce			w2d_chooseComputerHeroObjective	330
@@ -6084,9 +6084,9 @@ warlords2-deluxe	2.2	6f7b:1fc9	FUN_6f7b_1fc9				163
 warlords2-deluxe	2.2	7183:0000	FUN_7183_0000			w2d_advanceExistingAssault	216
 warlords2-deluxe	2.2	7183:00d8	FUN_7183_00d8			quiet_assault_rally	613
 warlords2-deluxe	2.2	7183:033d	FUN_7183_033d				322
-warlords2-deluxe	2.2	7183:047f	FUN_7183_047f			quiet_assault_rally	531
+warlords2-deluxe	2.2	7183:047f	FUN_7183_047f			assault_has_target	531
 warlords2-deluxe	2.2	7183:0694	FUN_7183_0694				117
-warlords2-deluxe	2.2	7183:0709	FUN_7183_0709				128
+warlords2-deluxe	2.2	7183:0709	FUN_7183_0709			cancel_assault_plan	128
 warlords2-deluxe	2.2	7183:0789	FUN_7183_0789			launch_rally_assault	474
 warlords2-deluxe	2.2	7183:0963	FUN_7183_0963			track_rally_assault_commander	243
 warlords2-deluxe	2.2	7183:0a56	FUN_7183_0a56			advance_assault_company	359
@@ -8474,7 +8474,7 @@ warlords2-deluxe	2.2.3	6c6c:07d9	FUN_6c6c_07d9				159
 warlords2-deluxe	2.2.3	6c6c:0878	FUN_6c6c_0878				62
 warlords2-deluxe	2.2.3	6c6c:08b6	FUN_6c6c_08b6				37
 warlords2-deluxe	2.2.3	6c6c:08db	FUN_6c6c_08db			w2d_collectComputerHeroes	420
-warlords2-deluxe	2.2.3	6c6c:0a7f	FUN_6c6c_0a7f				1020
+warlords2-deluxe	2.2.3	6c6c:0a7f	FUN_6c6c_0a7f			w2d_assignHeroSiteMission	1020
 warlords2-deluxe	2.2.3	6c6c:0e7b	FUN_6c6c_0e7b				321
 warlords2-deluxe	2.2.3	6c6c:0fbc	FUN_6c6c_0fbc				530
 warlords2-deluxe	2.2.3	6c6c:11ce	FUN_6c6c_11ce			w2d_chooseComputerHeroObjective	330
@@ -8522,9 +8522,9 @@ warlords2-deluxe	2.2.3	6fc3:1fc9	FUN_6fc3_1fc9				163
 warlords2-deluxe	2.2.3	71cb:0000	FUN_71cb_0000			w2d_advanceExistingAssault	216
 warlords2-deluxe	2.2.3	71cb:00d8	FUN_71cb_00d8			quiet_assault_rally	613
 warlords2-deluxe	2.2.3	71cb:033d	FUN_71cb_033d				322
-warlords2-deluxe	2.2.3	71cb:047f	FUN_71cb_047f			quiet_assault_rally	531
+warlords2-deluxe	2.2.3	71cb:047f	FUN_71cb_047f			assault_has_target	531
 warlords2-deluxe	2.2.3	71cb:0694	FUN_71cb_0694				117
-warlords2-deluxe	2.2.3	71cb:0709	FUN_71cb_0709				128
+warlords2-deluxe	2.2.3	71cb:0709	FUN_71cb_0709			cancel_assault_plan	128
 warlords2-deluxe	2.2.3	71cb:0789	FUN_71cb_0789			launch_rally_assault	474
 warlords2-deluxe	2.2.3	71cb:0963	FUN_71cb_0963			track_rally_assault_commander	243
 warlords2-deluxe	2.2.3	71cb:0a56	FUN_71cb_0a56			advance_assault_company	24
@@ -10930,7 +10930,7 @@ warlords2-deluxe	2.2.4	6c6e:07d9	FUN_6c6e_07d9				159
 warlords2-deluxe	2.2.4	6c6e:0878	FUN_6c6e_0878				62
 warlords2-deluxe	2.2.4	6c6e:08b6	FUN_6c6e_08b6				37
 warlords2-deluxe	2.2.4	6c6e:08db	FUN_6c6e_08db			w2d_collectComputerHeroes	420
-warlords2-deluxe	2.2.4	6c6e:0a7f	FUN_6c6e_0a7f				1020
+warlords2-deluxe	2.2.4	6c6e:0a7f	FUN_6c6e_0a7f			w2d_assignHeroSiteMission	1020
 warlords2-deluxe	2.2.4	6c6e:0e7b	FUN_6c6e_0e7b				321
 warlords2-deluxe	2.2.4	6c6e:0fbc	FUN_6c6e_0fbc				530
 warlords2-deluxe	2.2.4	6c6e:11ce	FUN_6c6e_11ce			w2d_chooseComputerHeroObjective	330
@@ -10979,9 +10979,9 @@ warlords2-deluxe	2.2.4	6fc5:1fc9	FUN_6fc5_1fc9				163
 warlords2-deluxe	2.2.4	71cd:0000	FUN_71cd_0000			w2d_advanceExistingAssault	216
 warlords2-deluxe	2.2.4	71cd:00d8	FUN_71cd_00d8			quiet_assault_rally	613
 warlords2-deluxe	2.2.4	71cd:033d	FUN_71cd_033d				322
-warlords2-deluxe	2.2.4	71cd:047f	FUN_71cd_047f			quiet_assault_rally	531
+warlords2-deluxe	2.2.4	71cd:047f	FUN_71cd_047f			assault_has_target	531
 warlords2-deluxe	2.2.4	71cd:0694	FUN_71cd_0694				117
-warlords2-deluxe	2.2.4	71cd:0709	FUN_71cd_0709				128
+warlords2-deluxe	2.2.4	71cd:0709	FUN_71cd_0709			cancel_assault_plan	128
 warlords2-deluxe	2.2.4	71cd:0789	FUN_71cd_0789			launch_rally_assault	474
 warlords2-deluxe	2.2.4	71cd:0963	FUN_71cd_0963			track_rally_assault_commander	243
 warlords2-deluxe	2.2.4	71cd:0a56	FUN_71cd_0a56			advance_assault_company	24
@@ -13413,7 +13413,7 @@ warlords2-deluxe	2.2.4-fast-pc	6c6e:07d9	FUN_6c6e_07d9				159
 warlords2-deluxe	2.2.4-fast-pc	6c6e:0878	FUN_6c6e_0878				62
 warlords2-deluxe	2.2.4-fast-pc	6c6e:08b6	FUN_6c6e_08b6				37
 warlords2-deluxe	2.2.4-fast-pc	6c6e:08db	FUN_6c6e_08db			w2d_collectComputerHeroes	420
-warlords2-deluxe	2.2.4-fast-pc	6c6e:0a7f	FUN_6c6e_0a7f				1020
+warlords2-deluxe	2.2.4-fast-pc	6c6e:0a7f	FUN_6c6e_0a7f			w2d_assignHeroSiteMission	1020
 warlords2-deluxe	2.2.4-fast-pc	6c6e:0e7b	FUN_6c6e_0e7b				321
 warlords2-deluxe	2.2.4-fast-pc	6c6e:0fbc	FUN_6c6e_0fbc				530
 warlords2-deluxe	2.2.4-fast-pc	6c6e:11ce	FUN_6c6e_11ce			w2d_chooseComputerHeroObjective	330
@@ -13461,9 +13461,9 @@ warlords2-deluxe	2.2.4-fast-pc	6fc5:1fc9	FUN_6fc5_1fc9				163
 warlords2-deluxe	2.2.4-fast-pc	71cd:0000	FUN_71cd_0000			w2d_advanceExistingAssault	216
 warlords2-deluxe	2.2.4-fast-pc	71cd:00d8	FUN_71cd_00d8			quiet_assault_rally	613
 warlords2-deluxe	2.2.4-fast-pc	71cd:033d	FUN_71cd_033d				322
-warlords2-deluxe	2.2.4-fast-pc	71cd:047f	FUN_71cd_047f			quiet_assault_rally	531
+warlords2-deluxe	2.2.4-fast-pc	71cd:047f	FUN_71cd_047f			assault_has_target	531
 warlords2-deluxe	2.2.4-fast-pc	71cd:0694	FUN_71cd_0694				117
-warlords2-deluxe	2.2.4-fast-pc	71cd:0709	FUN_71cd_0709				128
+warlords2-deluxe	2.2.4-fast-pc	71cd:0709	FUN_71cd_0709			cancel_assault_plan	128
 warlords2-deluxe	2.2.4-fast-pc	71cd:0789	FUN_71cd_0789			launch_rally_assault	474
 warlords2-deluxe	2.2.4-fast-pc	71cd:0963	FUN_71cd_0963			track_rally_assault_commander	243
 warlords2-deluxe	2.2.4-fast-pc	71cd:0a56	FUN_71cd_0a56			advance_assault_company	24
@@ -15862,7 +15862,7 @@ warlords2-deluxe	2.2.5-demo	6c58:07d9	FUN_6c58_07d9				159
 warlords2-deluxe	2.2.5-demo	6c58:0878	FUN_6c58_0878				62
 warlords2-deluxe	2.2.5-demo	6c58:08b6	FUN_6c58_08b6				37
 warlords2-deluxe	2.2.5-demo	6c58:08db	FUN_6c58_08db			w2d_collectComputerHeroes	420
-warlords2-deluxe	2.2.5-demo	6c58:0a7f	FUN_6c58_0a7f				1020
+warlords2-deluxe	2.2.5-demo	6c58:0a7f	FUN_6c58_0a7f			w2d_assignHeroSiteMission	1020
 warlords2-deluxe	2.2.5-demo	6c58:0e7b	FUN_6c58_0e7b				321
 warlords2-deluxe	2.2.5-demo	6c58:0fbc	FUN_6c58_0fbc				530
 warlords2-deluxe	2.2.5-demo	6c58:11ce	FUN_6c58_11ce			w2d_chooseComputerHeroObjective	330
@@ -15910,9 +15910,9 @@ warlords2-deluxe	2.2.5-demo	6faf:1fc9	FUN_6faf_1fc9				163
 warlords2-deluxe	2.2.5-demo	71b7:0000	FUN_71b7_0000			w2d_advanceExistingAssault	216
 warlords2-deluxe	2.2.5-demo	71b7:00d8	FUN_71b7_00d8			quiet_assault_rally	613
 warlords2-deluxe	2.2.5-demo	71b7:033d	FUN_71b7_033d				322
-warlords2-deluxe	2.2.5-demo	71b7:047f	FUN_71b7_047f			quiet_assault_rally	531
+warlords2-deluxe	2.2.5-demo	71b7:047f	FUN_71b7_047f			assault_has_target	531
 warlords2-deluxe	2.2.5-demo	71b7:0694	FUN_71b7_0694				117
-warlords2-deluxe	2.2.5-demo	71b7:0709	FUN_71b7_0709				128
+warlords2-deluxe	2.2.5-demo	71b7:0709	FUN_71b7_0709			cancel_assault_plan	128
 warlords2-deluxe	2.2.5-demo	71b7:0789	FUN_71b7_0789			launch_rally_assault	474
 warlords2-deluxe	2.2.5-demo	71b7:0963	FUN_71b7_0963			track_rally_assault_commander	243
 warlords2-deluxe	2.2.5-demo	71b7:0a56	FUN_71b7_0a56			advance_assault_company	359
@@ -18291,7 +18291,7 @@ warlords2-deluxe	2.2.6	6c97:07d9	FUN_6c97_07d9				159
 warlords2-deluxe	2.2.6	6c97:0878	FUN_6c97_0878				62
 warlords2-deluxe	2.2.6	6c97:08b6	FUN_6c97_08b6				37
 warlords2-deluxe	2.2.6	6c97:08db	FUN_6c97_08db			w2d_collectComputerHeroes	420
-warlords2-deluxe	2.2.6	6c97:0a7f	FUN_6c97_0a7f				1020
+warlords2-deluxe	2.2.6	6c97:0a7f	FUN_6c97_0a7f			w2d_assignHeroSiteMission	1020
 warlords2-deluxe	2.2.6	6c97:0e7b	FUN_6c97_0e7b				321
 warlords2-deluxe	2.2.6	6c97:0fbc	FUN_6c97_0fbc				530
 warlords2-deluxe	2.2.6	6c97:11ce	FUN_6c97_11ce			w2d_chooseComputerHeroObjective	330
@@ -18339,9 +18339,9 @@ warlords2-deluxe	2.2.6	6fee:1fc9	FUN_6fee_1fc9				163
 warlords2-deluxe	2.2.6	71f6:0000	FUN_71f6_0000			w2d_advanceExistingAssault	216
 warlords2-deluxe	2.2.6	71f6:00d8	FUN_71f6_00d8			quiet_assault_rally	613
 warlords2-deluxe	2.2.6	71f6:033d	FUN_71f6_033d				322
-warlords2-deluxe	2.2.6	71f6:047f	FUN_71f6_047f			quiet_assault_rally	531
+warlords2-deluxe	2.2.6	71f6:047f	FUN_71f6_047f			assault_has_target	531
 warlords2-deluxe	2.2.6	71f6:0694	FUN_71f6_0694				117
-warlords2-deluxe	2.2.6	71f6:0709	FUN_71f6_0709				128
+warlords2-deluxe	2.2.6	71f6:0709	FUN_71f6_0709			cancel_assault_plan	128
 warlords2-deluxe	2.2.6	71f6:0789	FUN_71f6_0789			launch_rally_assault	474
 warlords2-deluxe	2.2.6	71f6:0963	FUN_71f6_0963			track_rally_assault_commander	243
 warlords2-deluxe	2.2.6	71f6:0a56	FUN_71f6_0a56			advance_assault_company	359

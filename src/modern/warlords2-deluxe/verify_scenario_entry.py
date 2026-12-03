@@ -69,7 +69,8 @@ def main():
                      ['begin','decline','done','end']*5 +
                      ['begin','end','begin','army 15','move 40 86','city 47','end'] +
                      ['begin','end']*75 + ['begin','army 15','end'] + ['begin','end']*2 + ['begin'])
-    result=play(args,campaign+['decline','end','begin','end','begin','army 15','quit'])
+    result=play(args,campaign+['decline','end','begin','end','begin','army 15','end',
+                               'begin','decline','end','begin','end','begin','end','begin','army 15','quit'])
     check_text(result,['Stone Giants         computer','Sir Accolon offers to join you at Mirea.',
                        'Army 80 at (85,8), movement 0.','Turn 1, computer side 1, 101 gold.',
                        'Computer hero 81 ordered to Ussyrus Stone. Now at (47,110), movement 0.',
@@ -124,11 +125,15 @@ def main():
                        'Side 2 is ready for orders.', 'Army 15 selected at (40,86).',
                        "Janus Ebon offers to join you at Doom's Keep for 341 gold.",
                        'Turn 14, computer side 1, 6129 gold.', 'continued toward Ferarth. Now at (76,141)',
-                       'Turn 14, side 2, 322 gold.'])
+                       'Turn 14, side 2, 322 gold.',
+                       'Brandegoris offers to join you at Calmirie for 338 gold.',
+                       'Turn 15, computer side 1, 5525 gold.',
+                       'Army 0 ordered to Skullport. At (5,38) with 0 movement.',
+                       'Turn 15, side 2, 317 gold.'])
     accepted=play(args,campaign+['accept','armies','quit'])
     check_text(accepted,["Janus Ebon offers to join you at Doom's Keep for 341 gold.",
                          'Side 7 is ready for orders.', '43  unit 28  (18,20)', '60  unit 25  (18,20)'])
-    print('Erythea completed fourteen Stone Giants turns, including both answers to the paid hero offer.')
+    print('Erythea completed fifteen Stone Giants turns, including the paid offers and Sirian defeat.')
     def lesson(name):
         lines=(install/'SCENARIO/TUTORIA'/(name+'.GFX')).read_bytes().splitlines()
         return '\n'.join(line.split(b'|')[1].decode('cp437') for line in lines if line.startswith((b'#C',b'#L')))

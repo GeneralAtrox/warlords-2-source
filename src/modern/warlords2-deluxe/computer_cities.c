@@ -516,24 +516,25 @@ static unsigned formation_traits(const W2DSavedPlayer *player, const W2DArmy *ar
     return hull|(unit[0] ? 0x10 : 0)|(unit[1] ? 0x20 : 0)|(unit[2] ? 0x40 : 0)|(unit[4] ? 0x80 : 0);
 }
 
-static uint32_t find_assault_corner(const W2DSavedCitySession *s, int city, const W2DCityGarrison *garrison)
+static int find_assault_corner(const W2DSavedCitySession *s, int city, const W2DCityGarrison *garrison,
+                               int16_t ranked[W2D_GARRISON_LIMIT])
 {
     static const uint8_t first_limit[]={0,0,0,0,3,3,4,5,5,6,7,7,7};
     const W2DSavedPlayer *player=s->player;
     const uint8_t *plan=player->plans[s->world.side].bytes;
     int posture=plan[0x56+city], count=garrison->count;
-    if (posture==2 || posture==3) return 0;
     int limit=count<13 ? first_limit[count] : 8;
     int reserve=3-plan[0xba+city]/3;
     if (reserve>0 && reserve<count && count-limit<reserve) limit=count-reserve;
     int speed=0, flyers=0, flyer_only=0;
     if (posture==7) {
-        for (int i=0; i<count; ++i) {
+        for (int i=count; i-- > 0;) {
             const W2DArmy *army=s->map.armies+garrison->units[i];
             if (army->type!=28 && player->attributes[army->type][0] && (army->bytes8to11[0]>3 || !flyers)) ++flyers;
         }
-        flyer_only=flyers && flyers+garrison->heroes>2;
-        for (int i=0; i<4; ++i) {
+        int flying_group=flyers ? flyers+garrison->heroes : 0;
+        flyer_only=(flying_group>3 && count<17) || (flying_group>2 && count<9);
+        for (int i=4; i-- > 0;) {
             const uint8_t *record=plan+0x24c+0x5c*i;
             if (!w2d_savedWord(record) || w2d_savedWord(record+4)!=city) continue;
             int flags=w2d_savedWord(record+0x5a);
@@ -543,36 +544,46 @@ static uint32_t find_assault_corner(const W2DSavedCitySession *s, int city, cons
     }
     uint32_t chosen=0;
     unsigned present_traits=0;
-    for (int n=0; n<limit; ++n) {
-        int best=-1, highest=-1;
+    int eligible_count=0;
+    for (int n=0; n<count; ++n) {
+        int best[2]={-1,-1}, highest[2]={-32767,-32767};
+        if (n>=limit) present_traits=0xfff;
         for (int i=count; i-- > 0;) {
             if (chosen&(UINT32_C(1)<<i)) continue;
             const W2DArmy *army=s->map.armies+garrison->units[i];
             unsigned traits=formation_traits(player,army);
-            if ((int8_t)army->byte6<speed || (flyer_only && !(traits&0x11))) continue;
+            int fast=(int8_t)army->byte6>=speed;
+            int eligible=fast && (!flyer_only || (traits&0x11));
             unsigned new_traits=traits&~present_traits;
             int value=(int8_t)army->bytes8to11[0];
             if (new_traits&1) value+=1000;
-            else if (new_traits&0x10) value+=900;
-            else if (!flyer_only) {
-                if (new_traits&2) value+=800;
-                else if (new_traits&4) value+=700;
-                else if (new_traits&0x80) value+=600;
-                else if (new_traits&8) value+=500;
-                else if (new_traits&0x20) value+=400;
-                else if (new_traits&0x40) value+=300;
+            else if (fast) {
+                if (new_traits&0x10) value+=900;
+                else if (!flyer_only) {
+                    if (new_traits&2) value+=800;
+                    else if (new_traits&4) value+=700;
+                    else if (new_traits&0x80) value+=600;
+                    else if (new_traits&8) value+=500;
+                    else if (new_traits&0x20) value+=400;
+                    else if (new_traits&0x40) value+=300;
+                }
             }
+            if (present_traits&traits&1) value=1;
             if (present_traits&traits&0x80) value=2;
-            if (value>highest) {
-                best=i;
-                highest=value;
+            if (value>highest[eligible]) {
+                best[eligible]=i;
+                highest[eligible]=value;
             }
         }
-        if (best<0) break;
-        chosen|=UINT32_C(1)<<best;
-        present_traits|=formation_traits(player,s->map.armies+garrison->units[best]);
+        int eligible=best[1]>=0;
+        int selected=best[eligible];
+        eligible_count+=eligible;
+        chosen|=UINT32_C(1)<<selected;
+        ranked[n]=garrison->units[selected];
+        present_traits|=formation_traits(player,s->map.armies+ranked[n]);
     }
-    return chosen;
+    if (posture==2 || posture==3) return 0;
+    return eligible_count<limit ? eligible_count : limit;
 }
 
 static int rank_garrison_disband(const W2DSavedPlayer *p, const W2DArmy *army)
@@ -588,9 +599,10 @@ static int rank_garrison_disband(const W2DSavedPlayer *p, const W2DArmy *army)
            (upkeep>5)-(upkeep>10)-(upkeep>15);
 }
 
-static uint32_t disband_surplus_garrison(W2DSavedCitySession *s, int city, const W2DCityGarrison *garrison)
+static void disband_surplus_garrison(W2DSavedCitySession *s, int city, const W2DCityGarrison *garrison,
+                                     int16_t ranked[W2D_GARRISON_LIMIT])
 {
-    if (garrison->heroes) return 0;
+    if (garrison->heroes) return;
     W2DSavedPlayer *p=s->player;
     W2DPoint at=s->game.movement_cities[city].position;
     int distance=w2d_nearestPlayerArmyDistance(s,at,-1);
@@ -600,14 +612,14 @@ static uint32_t disband_surplus_garrison(W2DSavedCitySession *s, int city, const
         for (int i=0; i<garrison->count; ++i)
             if (p->attributes[s->map.armies[garrison->units[i]].type][4]) reserve=4;
     }
-    if (garrison->count<=reserve) return 0;
-    uint32_t removed=0;
+    if (garrison->count<=reserve) return;
     int remaining=garrison->count;
     for (;;) {
         int weakest=-1, score=32767;
-        for (int i=0; i<garrison->count; ++i) {
-            W2DArmy *army=s->map.armies+garrison->units[i];
-            if ((removed&(UINT32_C(1)<<i)) || p->attributes[army->type][4] ||
+        for (int i=garrison->count; i-- > 0;) {
+            if (ranked[i]<0) continue;
+            W2DArmy *army=s->map.armies+ranked[i];
+            if (p->attributes[army->type][4] ||
                 (p->income_balance>=0 && army->bytes8to11[0]>=4 && distance<=19)) continue;
             int value=rank_garrison_disband(p,army)+w2d_xDice(&p->seed,1,2,0);
             if (value<score) {
@@ -616,13 +628,12 @@ static uint32_t disband_surplus_garrison(W2DSavedCitySession *s, int city, const
             }
         }
         if (remaining<=reserve || weakest<0) break;
-        int16_t id=garrison->units[weakest];
+        int16_t id=ranked[weakest];
         if (s->production.send) s->production.send(s->production.context,0x12,id);
         w2d_clearArmyRecord(s->map.armies+id);
-        removed|=UINT32_C(1)<<weakest;
+        ranked[weakest]=-1;
         --remaining;
     }
-    return removed;
 }
 
 static void arrange_city_garrison(W2DSavedCitySession *s, int city,
@@ -651,22 +662,22 @@ static void arrange_city_garrison(W2DSavedCitySession *s, int city,
     if (count<2) p[0x56+city]=4;
     else if (p[0x56+city]==4 || p[0x56+city]==5 || p[0x56+city]==8)
         p[0x56+city]=count<desired_garrison_size(s,city) ? 5 : 8;
-    uint32_t first_corner=find_assault_corner(s,city,garrison);
+    int16_t ranked[W2D_GARRISON_LIMIT];
+    int first_corner=find_assault_corner(s,city,garrison,ranked);
     int posture=p[0x56+city];
-    uint32_t removed=0;
     if (!force && p[0xba+city]>8 && (posture==4 || posture==5 || posture==6 || posture==8))
-        removed=disband_surplus_garrison(s,city,garrison);
+        disband_surplus_garrison(s,city,garrison,ranked);
     for (int y=at.y; y<=at.y+1; ++y)
         for (int x=at.x; x<=at.x+1; ++x) s->map.tiles[2u*(112u*y+x)+1]&=0xef;
-    int reserves=0;
+    static const uint8_t dx[]={1,0,0,1}, dy[]={0,0,1,1};
+    int corner=first_corner ? 0 : 1, room=first_corner ? first_corner : 8;
     for (int i=0; i<count; ++i) {
-        if (removed&(UINT32_C(1)<<i)) continue;
-        W2DArmy *army=s->map.armies+garrison->units[i];
-        army->position=at;
-        if (first_corner&(UINT32_C(1)<<i)) {
-            ++army->position.x;
-            ++p[0x1e6+city];
-        } else if (++reserves>8) ++army->position.y;
+        if (ranked[i]<0) continue;
+        W2DArmy *army=s->map.armies+ranked[i];
+        army->position.x=at.x+dx[corner];
+        army->position.y=at.y+dy[corner];
+        if (!corner) ++p[0x1e6+city];
+        if (!--room) { ++corner; room=8; }
         army->order.x=army->order.y=-1;
         army->bytes14to17[0]&=0x8f;
         army->bytes14to17[2]=(uint8_t)city;

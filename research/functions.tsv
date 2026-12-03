@@ -5984,7 +5984,7 @@ warlords2-deluxe	2.2	6503:0cd9	FUN_6503_0cd9				164
 warlords2-deluxe	2.2	6503:0d7d	FUN_6503_0d7d				204
 warlords2-deluxe	2.2	6503:0e49	FUN_6503_0e49				5
 warlords2-deluxe	2.2	6503:0e4e	FUN_6503_0e4e				5
-warlords2-deluxe	2.2	65ea:0000	FUN_65ea_0000				518
+warlords2-deluxe	2.2	65ea:0000	FUN_65ea_0000			consider_early_assault	518
 warlords2-deluxe	2.2	65ea:0206	FUN_65ea_0206				612
 warlords2-deluxe	2.2	65ea:046a	FUN_65ea_046a				244
 warlords2-deluxe	2.2	65ea:055e	FUN_65ea_055e				196
@@ -5992,19 +5992,19 @@ warlords2-deluxe	2.2	65ea:0622	FUN_65ea_0622				369
 warlords2-deluxe	2.2	65ea:0793	FUN_65ea_0793				367
 warlords2-deluxe	2.2	65ea:0902	FUN_65ea_0902				72
 warlords2-deluxe	2.2	65ea:094a	FUN_65ea_094a				165
-warlords2-deluxe	2.2	65ea:09ef	FUN_65ea_09ef				272
+warlords2-deluxe	2.2	65ea:09ef	FUN_65ea_09ef			w2d_resetAssaultPlanSlot	272
 warlords2-deluxe	2.2	65ea:0aff	FUN_65ea_0aff				188
 warlords2-deluxe	2.2	65ea:0bbb	FUN_65ea_0bbb				121
 warlords2-deluxe	2.2	65ea:0c34	FUN_65ea_0c34				164
 warlords2-deluxe	2.2	65ea:0cd8	FUN_65ea_0cd8				692
-warlords2-deluxe	2.2	65ea:0f8e	FUN_65ea_0f8e				2418
+warlords2-deluxe	2.2	65ea:0f8e	FUN_65ea_0f8e			consider_early_assault	2418
 warlords2-deluxe	2.2	677b:0000	FUN_677b_0000				229
 warlords2-deluxe	2.2	677b:00e5	FUN_677b_00e5				150
 warlords2-deluxe	2.2	677b:017b	FUN_677b_017b				145
 warlords2-deluxe	2.2	677b:020c	FUN_677b_020c				91
 warlords2-deluxe	2.2	677b:0267	FUN_677b_0267				2095
-warlords2-deluxe	2.2	677b:0a96	FUN_677b_0a96				466
-warlords2-deluxe	2.2	677b:0c68	FUN_677b_0c68				1399
+warlords2-deluxe	2.2	677b:0a96	FUN_677b_0a96			desired_garrison_size	466
+warlords2-deluxe	2.2	677b:0c68	FUN_677b_0c68			arrange_small_garrison	1399
 warlords2-deluxe	2.2	677b:11df	FUN_677b_11df				1060
 warlords2-deluxe	2.2	677b:1603	FUN_677b_1603				120
 warlords2-deluxe	2.2	68e4:0000	FUN_68e4_0000				1971
@@ -8422,7 +8422,7 @@ warlords2-deluxe	2.2.3	654b:0cd9	FUN_654b_0cd9				164
 warlords2-deluxe	2.2.3	654b:0d7d	FUN_654b_0d7d				204
 warlords2-deluxe	2.2.3	654b:0e49	FUN_654b_0e49				5
 warlords2-deluxe	2.2.3	654b:0e4e	FUN_654b_0e4e				5
-warlords2-deluxe	2.2.3	6632:0000	FUN_6632_0000				518
+warlords2-deluxe	2.2.3	6632:0000	FUN_6632_0000			consider_early_assault	518
 warlords2-deluxe	2.2.3	6632:0206	FUN_6632_0206				612
 warlords2-deluxe	2.2.3	6632:046a	FUN_6632_046a				244
 warlords2-deluxe	2.2.3	6632:055e	FUN_6632_055e				196
@@ -8430,19 +8430,19 @@ warlords2-deluxe	2.2.3	6632:0622	FUN_6632_0622				369
 warlords2-deluxe	2.2.3	6632:0793	FUN_6632_0793				367
 warlords2-deluxe	2.2.3	6632:0902	FUN_6632_0902				72
 warlords2-deluxe	2.2.3	6632:094a	FUN_6632_094a				165
-warlords2-deluxe	2.2.3	6632:09ef	FUN_6632_09ef				272
+warlords2-deluxe	2.2.3	6632:09ef	FUN_6632_09ef			w2d_resetAssaultPlanSlot	272
 warlords2-deluxe	2.2.3	6632:0aff	FUN_6632_0aff				188
 warlords2-deluxe	2.2.3	6632:0bbb	FUN_6632_0bbb				121
 warlords2-deluxe	2.2.3	6632:0c34	FUN_6632_0c34				164
 warlords2-deluxe	2.2.3	6632:0cd8	FUN_6632_0cd8				692
-warlords2-deluxe	2.2.3	6632:0f8e	FUN_6632_0f8e				2418
+warlords2-deluxe	2.2.3	6632:0f8e	FUN_6632_0f8e			consider_early_assault	2418
 warlords2-deluxe	2.2.3	67c3:0000	FUN_67c3_0000				229
 warlords2-deluxe	2.2.3	67c3:00e5	FUN_67c3_00e5				150
 warlords2-deluxe	2.2.3	67c3:017b	FUN_67c3_017b				145
 warlords2-deluxe	2.2.3	67c3:020c	FUN_67c3_020c				91
 warlords2-deluxe	2.2.3	67c3:0267	FUN_67c3_0267				2095
-warlords2-deluxe	2.2.3	67c3:0a96	FUN_67c3_0a96				466
-warlords2-deluxe	2.2.3	67c3:0c68	FUN_67c3_0c68				1399
+warlords2-deluxe	2.2.3	67c3:0a96	FUN_67c3_0a96			desired_garrison_size	466
+warlords2-deluxe	2.2.3	67c3:0c68	FUN_67c3_0c68			arrange_small_garrison	1399
 warlords2-deluxe	2.2.3	67c3:11df	FUN_67c3_11df				1060
 warlords2-deluxe	2.2.3	67c3:1603	FUN_67c3_1603				120
 warlords2-deluxe	2.2.3	692c:0000	FUN_692c_0000				1971
@@ -10878,7 +10878,7 @@ warlords2-deluxe	2.2.4	654d:0cd9	FUN_654d_0cd9				164
 warlords2-deluxe	2.2.4	654d:0d7d	FUN_654d_0d7d				204
 warlords2-deluxe	2.2.4	654d:0e49	FUN_654d_0e49				5
 warlords2-deluxe	2.2.4	654d:0e4e	FUN_654d_0e4e				5
-warlords2-deluxe	2.2.4	6634:0000	FUN_6634_0000				518
+warlords2-deluxe	2.2.4	6634:0000	FUN_6634_0000			consider_early_assault	518
 warlords2-deluxe	2.2.4	6634:0206	FUN_6634_0206				612
 warlords2-deluxe	2.2.4	6634:046a	FUN_6634_046a				244
 warlords2-deluxe	2.2.4	6634:055e	FUN_6634_055e				196
@@ -10886,19 +10886,19 @@ warlords2-deluxe	2.2.4	6634:0622	FUN_6634_0622				369
 warlords2-deluxe	2.2.4	6634:0793	FUN_6634_0793				367
 warlords2-deluxe	2.2.4	6634:0902	FUN_6634_0902				72
 warlords2-deluxe	2.2.4	6634:094a	FUN_6634_094a				165
-warlords2-deluxe	2.2.4	6634:09ef	FUN_6634_09ef				272
+warlords2-deluxe	2.2.4	6634:09ef	FUN_6634_09ef			w2d_resetAssaultPlanSlot	272
 warlords2-deluxe	2.2.4	6634:0aff	FUN_6634_0aff				188
 warlords2-deluxe	2.2.4	6634:0bbb	FUN_6634_0bbb				121
 warlords2-deluxe	2.2.4	6634:0c34	FUN_6634_0c34				164
 warlords2-deluxe	2.2.4	6634:0cd8	FUN_6634_0cd8				692
-warlords2-deluxe	2.2.4	6634:0f8e	FUN_6634_0f8e				2418
+warlords2-deluxe	2.2.4	6634:0f8e	FUN_6634_0f8e			consider_early_assault	2418
 warlords2-deluxe	2.2.4	67c5:0000	FUN_67c5_0000				229
 warlords2-deluxe	2.2.4	67c5:00e5	FUN_67c5_00e5				150
 warlords2-deluxe	2.2.4	67c5:017b	FUN_67c5_017b				145
 warlords2-deluxe	2.2.4	67c5:020c	FUN_67c5_020c				91
 warlords2-deluxe	2.2.4	67c5:0267	FUN_67c5_0267				2095
-warlords2-deluxe	2.2.4	67c5:0a96	FUN_67c5_0a96				466
-warlords2-deluxe	2.2.4	67c5:0c68	FUN_67c5_0c68				1399
+warlords2-deluxe	2.2.4	67c5:0a96	FUN_67c5_0a96			desired_garrison_size	466
+warlords2-deluxe	2.2.4	67c5:0c68	FUN_67c5_0c68			arrange_small_garrison	1399
 warlords2-deluxe	2.2.4	67c5:11df	FUN_67c5_11df				1060
 warlords2-deluxe	2.2.4	67c5:1603	FUN_67c5_1603				120
 warlords2-deluxe	2.2.4	692e:0000	FUN_692e_0000				1971
@@ -13361,7 +13361,7 @@ warlords2-deluxe	2.2.4-fast-pc	654d:0cd9	FUN_654d_0cd9				164
 warlords2-deluxe	2.2.4-fast-pc	654d:0d7d	FUN_654d_0d7d				204
 warlords2-deluxe	2.2.4-fast-pc	654d:0e49	FUN_654d_0e49				5
 warlords2-deluxe	2.2.4-fast-pc	654d:0e4e	FUN_654d_0e4e				5
-warlords2-deluxe	2.2.4-fast-pc	6634:0000	FUN_6634_0000				518
+warlords2-deluxe	2.2.4-fast-pc	6634:0000	FUN_6634_0000			consider_early_assault	518
 warlords2-deluxe	2.2.4-fast-pc	6634:0206	FUN_6634_0206				612
 warlords2-deluxe	2.2.4-fast-pc	6634:046a	FUN_6634_046a				244
 warlords2-deluxe	2.2.4-fast-pc	6634:055e	FUN_6634_055e				196
@@ -13369,19 +13369,19 @@ warlords2-deluxe	2.2.4-fast-pc	6634:0622	FUN_6634_0622				369
 warlords2-deluxe	2.2.4-fast-pc	6634:0793	FUN_6634_0793				367
 warlords2-deluxe	2.2.4-fast-pc	6634:0902	FUN_6634_0902				72
 warlords2-deluxe	2.2.4-fast-pc	6634:094a	FUN_6634_094a				165
-warlords2-deluxe	2.2.4-fast-pc	6634:09ef	FUN_6634_09ef				272
+warlords2-deluxe	2.2.4-fast-pc	6634:09ef	FUN_6634_09ef			w2d_resetAssaultPlanSlot	272
 warlords2-deluxe	2.2.4-fast-pc	6634:0aff	FUN_6634_0aff				188
 warlords2-deluxe	2.2.4-fast-pc	6634:0bbb	FUN_6634_0bbb				121
 warlords2-deluxe	2.2.4-fast-pc	6634:0c34	FUN_6634_0c34				164
 warlords2-deluxe	2.2.4-fast-pc	6634:0cd8	FUN_6634_0cd8				692
-warlords2-deluxe	2.2.4-fast-pc	6634:0f8e	FUN_6634_0f8e				2418
+warlords2-deluxe	2.2.4-fast-pc	6634:0f8e	FUN_6634_0f8e			consider_early_assault	2418
 warlords2-deluxe	2.2.4-fast-pc	67c5:0000	FUN_67c5_0000				229
 warlords2-deluxe	2.2.4-fast-pc	67c5:00e5	FUN_67c5_00e5				150
 warlords2-deluxe	2.2.4-fast-pc	67c5:017b	FUN_67c5_017b				145
 warlords2-deluxe	2.2.4-fast-pc	67c5:020c	FUN_67c5_020c				91
 warlords2-deluxe	2.2.4-fast-pc	67c5:0267	FUN_67c5_0267				2095
-warlords2-deluxe	2.2.4-fast-pc	67c5:0a96	FUN_67c5_0a96				466
-warlords2-deluxe	2.2.4-fast-pc	67c5:0c68	FUN_67c5_0c68				1399
+warlords2-deluxe	2.2.4-fast-pc	67c5:0a96	FUN_67c5_0a96			desired_garrison_size	466
+warlords2-deluxe	2.2.4-fast-pc	67c5:0c68	FUN_67c5_0c68			arrange_small_garrison	1399
 warlords2-deluxe	2.2.4-fast-pc	67c5:11df	FUN_67c5_11df				1060
 warlords2-deluxe	2.2.4-fast-pc	67c5:1603	FUN_67c5_1603				120
 warlords2-deluxe	2.2.4-fast-pc	692e:0000	FUN_692e_0000				1971
@@ -15810,7 +15810,7 @@ warlords2-deluxe	2.2.5-demo	6537:0cd9	FUN_6537_0cd9				164
 warlords2-deluxe	2.2.5-demo	6537:0d7d	FUN_6537_0d7d				204
 warlords2-deluxe	2.2.5-demo	6537:0e49	FUN_6537_0e49				5
 warlords2-deluxe	2.2.5-demo	6537:0e4e	FUN_6537_0e4e				5
-warlords2-deluxe	2.2.5-demo	661e:0000	FUN_661e_0000				518
+warlords2-deluxe	2.2.5-demo	661e:0000	FUN_661e_0000			consider_early_assault	518
 warlords2-deluxe	2.2.5-demo	661e:0206	FUN_661e_0206				612
 warlords2-deluxe	2.2.5-demo	661e:046a	FUN_661e_046a				244
 warlords2-deluxe	2.2.5-demo	661e:055e	FUN_661e_055e				196
@@ -15818,19 +15818,19 @@ warlords2-deluxe	2.2.5-demo	661e:0622	FUN_661e_0622				369
 warlords2-deluxe	2.2.5-demo	661e:0793	FUN_661e_0793				367
 warlords2-deluxe	2.2.5-demo	661e:0902	FUN_661e_0902				72
 warlords2-deluxe	2.2.5-demo	661e:094a	FUN_661e_094a				165
-warlords2-deluxe	2.2.5-demo	661e:09ef	FUN_661e_09ef				272
+warlords2-deluxe	2.2.5-demo	661e:09ef	FUN_661e_09ef			w2d_resetAssaultPlanSlot	272
 warlords2-deluxe	2.2.5-demo	661e:0aff	FUN_661e_0aff				188
 warlords2-deluxe	2.2.5-demo	661e:0bbb	FUN_661e_0bbb				121
 warlords2-deluxe	2.2.5-demo	661e:0c34	FUN_661e_0c34				164
 warlords2-deluxe	2.2.5-demo	661e:0cd8	FUN_661e_0cd8				692
-warlords2-deluxe	2.2.5-demo	661e:0f8e	FUN_661e_0f8e				2418
+warlords2-deluxe	2.2.5-demo	661e:0f8e	FUN_661e_0f8e			consider_early_assault	2418
 warlords2-deluxe	2.2.5-demo	67af:0000	FUN_67af_0000				229
 warlords2-deluxe	2.2.5-demo	67af:00e5	FUN_67af_00e5				150
 warlords2-deluxe	2.2.5-demo	67af:017b	FUN_67af_017b				145
 warlords2-deluxe	2.2.5-demo	67af:020c	FUN_67af_020c				91
 warlords2-deluxe	2.2.5-demo	67af:0267	FUN_67af_0267				2095
-warlords2-deluxe	2.2.5-demo	67af:0a96	FUN_67af_0a96				466
-warlords2-deluxe	2.2.5-demo	67af:0c68	FUN_67af_0c68				1399
+warlords2-deluxe	2.2.5-demo	67af:0a96	FUN_67af_0a96			desired_garrison_size	466
+warlords2-deluxe	2.2.5-demo	67af:0c68	FUN_67af_0c68			arrange_small_garrison	1399
 warlords2-deluxe	2.2.5-demo	67af:11df	FUN_67af_11df				1060
 warlords2-deluxe	2.2.5-demo	67af:1603	FUN_67af_1603				120
 warlords2-deluxe	2.2.5-demo	6918:0000	FUN_6918_0000				1971
@@ -18239,7 +18239,7 @@ warlords2-deluxe	2.2.6	6576:0cd9	FUN_6576_0cd9				164
 warlords2-deluxe	2.2.6	6576:0d7d	FUN_6576_0d7d				204
 warlords2-deluxe	2.2.6	6576:0e49	FUN_6576_0e49				5
 warlords2-deluxe	2.2.6	6576:0e4e	FUN_6576_0e4e				5
-warlords2-deluxe	2.2.6	665d:0000	FUN_665d_0000				518
+warlords2-deluxe	2.2.6	665d:0000	FUN_665d_0000			consider_early_assault	518
 warlords2-deluxe	2.2.6	665d:0206	FUN_665d_0206				612
 warlords2-deluxe	2.2.6	665d:046a	FUN_665d_046a				244
 warlords2-deluxe	2.2.6	665d:055e	FUN_665d_055e				196
@@ -18247,19 +18247,19 @@ warlords2-deluxe	2.2.6	665d:0622	FUN_665d_0622				369
 warlords2-deluxe	2.2.6	665d:0793	FUN_665d_0793				367
 warlords2-deluxe	2.2.6	665d:0902	FUN_665d_0902				72
 warlords2-deluxe	2.2.6	665d:094a	FUN_665d_094a				165
-warlords2-deluxe	2.2.6	665d:09ef	FUN_665d_09ef				272
+warlords2-deluxe	2.2.6	665d:09ef	FUN_665d_09ef			w2d_resetAssaultPlanSlot	272
 warlords2-deluxe	2.2.6	665d:0aff	FUN_665d_0aff				188
 warlords2-deluxe	2.2.6	665d:0bbb	FUN_665d_0bbb				121
 warlords2-deluxe	2.2.6	665d:0c34	FUN_665d_0c34				164
 warlords2-deluxe	2.2.6	665d:0cd8	FUN_665d_0cd8				692
-warlords2-deluxe	2.2.6	665d:0f8e	FUN_665d_0f8e				2418
+warlords2-deluxe	2.2.6	665d:0f8e	FUN_665d_0f8e			consider_early_assault	2418
 warlords2-deluxe	2.2.6	67ee:0000	FUN_67ee_0000				229
 warlords2-deluxe	2.2.6	67ee:00e5	FUN_67ee_00e5				150
 warlords2-deluxe	2.2.6	67ee:017b	FUN_67ee_017b				145
 warlords2-deluxe	2.2.6	67ee:020c	FUN_67ee_020c				91
 warlords2-deluxe	2.2.6	67ee:0267	FUN_67ee_0267				2095
-warlords2-deluxe	2.2.6	67ee:0a96	FUN_67ee_0a96				466
-warlords2-deluxe	2.2.6	67ee:0c68	FUN_67ee_0c68				1399
+warlords2-deluxe	2.2.6	67ee:0a96	FUN_67ee_0a96			desired_garrison_size	466
+warlords2-deluxe	2.2.6	67ee:0c68	FUN_67ee_0c68			arrange_small_garrison	1399
 warlords2-deluxe	2.2.6	67ee:11df	FUN_67ee_11df				1060
 warlords2-deluxe	2.2.6	67ee:1603	FUN_67ee_1603				120
 warlords2-deluxe	2.2.6	6957:0000	FUN_6957_0000				1971

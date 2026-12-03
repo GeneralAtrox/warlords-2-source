@@ -324,6 +324,41 @@ def compare_open_city_squares(o):
         assert (native, at.x, at.y) == (result & 255, *original), (counts, native, at.x, at.y, original)
     print("City space: seven original results and coordinate pairs matched", flush=True)
 
+def compare_hero_arrivals(o):
+    # Recruitment pushes fallback=1. After the call it discards the arguments
+    # and immediately calls the allocator, which replaces the return registers.
+    entry = o.dos.location("recruit_hero", 0xa9)
+    target_seg, target_ip = o.dos.entries["findCitySpace"]
+    assert o.dos.cpu.mem_read(entry-5, 5) == bytes.fromhex("6a 01 ff 76 fe")
+    assert o.dos.cpu.mem_read(entry, 5) == struct.pack("<BHH", 0x9a, target_ip, target_seg)
+    assert o.dos.cpu.mem_read(entry+5, 4) == bytes.fromhex("83 c4 0c 9a")
+    city = bytearray(65)
+    struct.pack_into("<hh", city, 0, 7, 13)
+    choose = o.lib.w2d_chooseHeroArrival
+    choose.argtypes = [ct.POINTER(ArmyMap), ct.POINTER(CityRecord), ct.POINTER(ct.c_uint32), ct.POINTER(Point)]
+    rng = o.c.ds + o.dos.word(o.dos.location("rand", 6))
+    failures = 0
+    for count, available in ((0, set()), (32, {(6,12)}), (32, {(7,12),(6,14)}), (32, set())):
+        bank = bytearray(initial_armies())
+        for i in range(count):
+            struct.pack_into("<hh", bank, i*22, 7+(i%2), 13+((i//2)%2))
+        tiles = bytearray(34944)
+        for y in range(12,15):
+            for x in range(6,9):
+                tiles[2*(112*y+x)+1] = 0 if (x,y) in available else 0x10
+        for start in (1, 77, 0xff00ff00):
+            o.fixture(bytes(city), bytes(tiles+bank), count, 3, 100, 1)
+            seed, at = ct.c_uint32(start), Point(-1,-1)
+            o.dos.cpu.mem_write(rng, struct.pack("<I", start))
+            result, _ = o.dos.run("findCitySpace", 0, 1, 0x300, STACK >> 4, 0x302, STACK >> 4)
+            original = struct.unpack("<hh", o.dos.cpu.mem_read(STACK+0x300, 4))
+            assert choose(ct.byref(o.map), o.cities, ct.byref(seed), ct.byref(at))
+            assert (at.x, at.y) == original
+            assert seed.value == struct.unpack("<I", o.dos.cpu.mem_read(rng, 4))[0]
+            failures += not (result & 255)
+    assert failures >= 3  # The recruitment caller still uses the final coordinates.
+    print("Hero arrivals: 12 original coordinate and RNG comparisons passed", flush=True)
+
 def first_case(oracle):
     city=bytearray(65);struct.pack_into('<2h',city,0,7,13);city[21:42]=bytes((3,4,8,18,255,1,2,3,0,5,10,2,0,12,14,16,0,9,14,1,0))
     oracle.fixture(bytes(city),bytes(34944)+initial_armies(),0,3,100,1)
@@ -424,7 +459,7 @@ def main():
     if not __debug__:raise SystemExit('Enable Python assertions.')
     lib=setup_library(a.library)
     for edition in ((a.edition,) if a.edition else EDITIONS):
-        o=ProductionOracle(lib,a.research,edition);compare_open_city_squares(o);first_case(o)
+        o=ProductionOracle(lib,a.research,edition);compare_open_city_squares(o);compare_hero_arrivals(o);first_case(o)
         synthetic=synthetic_cases(o)
         direct=direct_recruits(o)
         read_saved_banks(lib,a.research,edition,a.research/'references/tournament/A19T21S1.SAV')

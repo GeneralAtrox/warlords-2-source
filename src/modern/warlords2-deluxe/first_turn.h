@@ -3,6 +3,7 @@
 #include "scenario_garrison.h"
 #include "saved_city.h"
 
+int w2d_chooseHeroArrival(const W2DArmyMap *map, const uint8_t *city, uint32_t *seed, W2DPoint *at);
 void w2d_xInitDice(uint32_t *state, uint32_t clock_seconds);
 int w2d_openScenarioSession(const W2DScenario *scenario, const W2DArmy *armies,
                             const W2DScenarioPosition *position, W2DSavedCitySession *session);

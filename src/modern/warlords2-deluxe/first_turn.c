@@ -128,6 +128,23 @@ void w2d_recordSideNews(uint8_t *state, int16_t side, int8_t priority, int16_t d
     memcpy(news + 11 + 16*item,name,strlen(name)+1);
 }
 
+int w2d_chooseHeroArrival(const W2DArmyMap *map, const uint8_t *city, uint32_t *seed, W2DPoint *at)
+{
+    if (w2d_findOpenCitySquare(map, city, at)) return 1;
+    int valid = 0;
+    for (int attempt = 0; attempt < 20; ++attempt) {
+        at->x = w2d_savedWord(city) + w2d_xDice(seed, 1, 3, -2);
+        at->y = w2d_savedWord(city + 2) + w2d_xDice(seed, 1, 3, -2);
+        valid = (unsigned)at->x < W2D_MAP_WIDTH && (unsigned)at->y < W2D_MAP_HEIGHT;
+        if (valid) {
+            unsigned tile = (unsigned)at->y * W2D_MAP_WIDTH + at->x;
+            if (!(map->tiles[2u * tile + 1] & 0x10)) return 1;
+        }
+    }
+    /* The DOS recruitment caller uses the last coordinates even if occupied. */
+    return valid;
+}
+
 static int recruit_hero(W2DSavedCitySession *s, W2DPoint *arrival)
 {
     W2DSavedPlayer *p = s->player;
@@ -138,7 +155,7 @@ static int recruit_hero(W2DSavedCitySession *s, W2DPoint *arrival)
     while (id < s->production.capacity && s->map.armies[id].owner != -1) ++id;
     W2DPoint at;
     if (slot == 40 || id == s->production.capacity ||
-        !w2d_findOpenCitySquare(&s->map,s->game.cities[city].bytes,&at)) return 0;
+        !w2d_chooseHeroArrival(&s->map,s->game.cities[city].bytes,&p->seed,&at)) return 0;
     W2DArmy *army = s->map.armies + id;
     if (!w2d_prepareNewArmy(&s->production,army,&id)) return 0;
     size_t length = strlen(p->hero_name) + 1;

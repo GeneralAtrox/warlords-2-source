@@ -6931,7 +6931,7 @@ warlords2-deluxe	2.2	a910:01d3	FUN_a910_01d3				5
 warlords2-deluxe	2.2	a92f:0000	FUN_a92f_0000				430
 warlords2-deluxe	2.2	a92f:01ae	FUN_a92f_01ae			lose_hero_to_guardian	1758
 warlords2-deluxe	2.2	a92f:088e	FUN_a92f_088e				262
-warlords2-deluxe	2.2	a92f:0994	FUN_a92f_0994				629
+warlords2-deluxe	2.2	a92f:0994	FUN_a92f_0994			w2d_blessArmiesAtTemple	629
 warlords2-deluxe	2.2	a92f:0c09	FUN_a92f_0c09				114
 warlords2-deluxe	2.2	a92f:0c7b	FUN_a92f_0c7b				255
 warlords2-deluxe	2.2	a92f:0d7a	FUN_a92f_0d7a				31
@@ -9377,7 +9377,7 @@ warlords2-deluxe	2.2.3	a958:01d3	FUN_a958_01d3				5
 warlords2-deluxe	2.2.3	a977:0000	FUN_a977_0000				430
 warlords2-deluxe	2.2.3	a977:01ae	FUN_a977_01ae			lose_hero_to_guardian	1758
 warlords2-deluxe	2.2.3	a977:088e	FUN_a977_088e				262
-warlords2-deluxe	2.2.3	a977:0994	FUN_a977_0994				629
+warlords2-deluxe	2.2.3	a977:0994	FUN_a977_0994			w2d_blessArmiesAtTemple	629
 warlords2-deluxe	2.2.3	a977:0c09	FUN_a977_0c09				114
 warlords2-deluxe	2.2.3	a977:0c7b	FUN_a977_0c7b				255
 warlords2-deluxe	2.2.3	a977:0d7a	FUN_a977_0d7a				31
@@ -11863,7 +11863,7 @@ warlords2-deluxe	2.2.4	a95a:01d3	FUN_a95a_01d3				5
 warlords2-deluxe	2.2.4	a979:0000	FUN_a979_0000				430
 warlords2-deluxe	2.2.4	a979:01ae	FUN_a979_01ae			lose_hero_to_guardian	1758
 warlords2-deluxe	2.2.4	a979:088e	FUN_a979_088e				262
-warlords2-deluxe	2.2.4	a979:0994	FUN_a979_0994				629
+warlords2-deluxe	2.2.4	a979:0994	FUN_a979_0994			w2d_blessArmiesAtTemple	629
 warlords2-deluxe	2.2.4	a979:0c09	FUN_a979_0c09				114
 warlords2-deluxe	2.2.4	a979:0c7b	FUN_a979_0c7b				255
 warlords2-deluxe	2.2.4	a979:0d7a	FUN_a979_0d7a				31
@@ -14315,7 +14315,7 @@ warlords2-deluxe	2.2.4-fast-pc	a95a:01d3	FUN_a95a_01d3				5
 warlords2-deluxe	2.2.4-fast-pc	a979:0000	FUN_a979_0000				430
 warlords2-deluxe	2.2.4-fast-pc	a979:01ae	FUN_a979_01ae			lose_hero_to_guardian	1758
 warlords2-deluxe	2.2.4-fast-pc	a979:088e	FUN_a979_088e				262
-warlords2-deluxe	2.2.4-fast-pc	a979:0994	FUN_a979_0994				629
+warlords2-deluxe	2.2.4-fast-pc	a979:0994	FUN_a979_0994			w2d_blessArmiesAtTemple	629
 warlords2-deluxe	2.2.4-fast-pc	a979:0c09	FUN_a979_0c09				114
 warlords2-deluxe	2.2.4-fast-pc	a979:0c7b	FUN_a979_0c7b				255
 warlords2-deluxe	2.2.4-fast-pc	a979:0d7a	FUN_a979_0d7a				31
@@ -16747,7 +16747,7 @@ warlords2-deluxe	2.2.5-demo	a832:01d3	FUN_a832_01d3				5
 warlords2-deluxe	2.2.5-demo	a851:0000	FUN_a851_0000				430
 warlords2-deluxe	2.2.5-demo	a851:01ae	FUN_a851_01ae			lose_hero_to_guardian	1758
 warlords2-deluxe	2.2.5-demo	a851:088e	FUN_a851_088e				262
-warlords2-deluxe	2.2.5-demo	a851:0994	FUN_a851_0994				629
+warlords2-deluxe	2.2.5-demo	a851:0994	FUN_a851_0994			w2d_blessArmiesAtTemple	629
 warlords2-deluxe	2.2.5-demo	a851:0c09	FUN_a851_0c09				114
 warlords2-deluxe	2.2.5-demo	a851:0c7b	FUN_a851_0c7b				255
 warlords2-deluxe	2.2.5-demo	a851:0d7a	FUN_a851_0d7a				31
@@ -19188,7 +19188,7 @@ warlords2-deluxe	2.2.6	a985:01d3	FUN_a985_01d3				5
 warlords2-deluxe	2.2.6	a9a4:0000	FUN_a9a4_0000				430
 warlords2-deluxe	2.2.6	a9a4:01ae	FUN_a9a4_01ae			lose_hero_to_guardian	1758
 warlords2-deluxe	2.2.6	a9a4:088e	FUN_a9a4_088e				262
-warlords2-deluxe	2.2.6	a9a4:0994	FUN_a9a4_0994				629
+warlords2-deluxe	2.2.6	a9a4:0994	FUN_a9a4_0994			w2d_blessArmiesAtTemple	629
 warlords2-deluxe	2.2.6	a9a4:0c09	FUN_a9a4_0c09				114
 warlords2-deluxe	2.2.6	a9a4:0c7b	FUN_a9a4_0c7b				255
 warlords2-deluxe	2.2.6	a9a4:0d7a	FUN_a9a4_0d7a				31

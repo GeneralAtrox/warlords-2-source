@@ -407,6 +407,7 @@ static int order_multiple_computer_heroes(W2DSavedCitySession *s, W2DComputerHer
             /* A carried order runs once before the planner ranks fresh objectives. */
             int continuing=attempt==0 && (hero->bytes14to17[0]&15)==3;
             int site=hero->bytes14to17[1]>>1;
+            int item=-1;
             if (continuing && (site>=s->map.ruin_count ||
                                !w2d_isComputerHeroSiteEligible(s,(int16_t)site,(int16_t)id))) {
                 for (int i=s->map.army_count; i-- > 0;) {
@@ -427,19 +428,33 @@ static int order_multiple_computer_heroes(W2DSavedCitySession *s, W2DComputerHer
                 int choice=w2d_chooseComputerHeroObjective(h,slot,count,&seed);
                 p->seed=seed;
                 if (!choice) break;
-                if (choice!=3) return 0;
-                site=h->site;
+                if (choice==2) item=h->item;
+                else if (choice==3) site=h->site;
+                else return 0;
             }
-            if (site<0 || site>=s->map.ruin_count) return 0;
-            W2DPoint at=hero->position, target=s->map.ruins[site].position;
-            w2d_assignHeroSiteMission(s,hero,site,home>=0 ? 2 : 0,allied_site ? 1 : 2);
+            W2DPoint at=hero->position, target;
+            if (item>=0) {
+                const uint8_t *record=p->state+0xce9+29*item;
+                target.x=w2d_savedWord(record+25);
+                target.y=w2d_savedWord(record+27);
+                w2d_assignHeroItemMission(s,hero,item,home>=0 ? 2 : 0,allied_site ? 1 : 2,target);
+            } else {
+                if (site<0 || site>=s->map.ruin_count) return 0;
+                target=s->map.ruins[site].position;
+                w2d_assignHeroSiteMission(s,hero,site,home>=0 ? 2 : 0,allied_site ? 1 : 2);
+            }
             w2d_collectDroppedHeroItems(s,(int16_t)id,at);
             int result=w2d_orderSelectedArmy(&p->orders,target.x,target.y,1);
             if (hero->position.x==target.x && hero->position.y==target.y) {
                 hero->order.x=hero->order.y=-1;
-                if (hero->movement) {
+                if (item>=0) {
+                    w2d_collectDroppedHeroItems(s,(int16_t)id,target);
+                } else if (hero->movement) {
                     int kind=p->state[0x811+31*site+24];
-                    if (kind==5) {
+                    if (kind==1) {
+                        if (!(s->map.tiles[2u*cell(target)+1]&0x40))
+                            w2d_blessArmiesAtTemple(s,(int16_t)site);
+                    } else if (kind==5) {
                         uint32_t seed;
                         int allies=w2d_checkAlliedSite(s,(int16_t)id,(int16_t)site,&seed);
                         if (!allies) return 0;

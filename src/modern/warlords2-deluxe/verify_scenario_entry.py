@@ -73,7 +73,7 @@ def main():
                                'begin','decline','end','begin','end','begin','end','begin','army 15','end',
                                'begin','end','begin','end','begin','army 15','end',
                                'begin','end','begin','army 15','end','begin','end','begin','army 15','end'] +
-                     ['begin','end']*8 + ['quit'])
+                     ['begin','end']*10 + ['armies','quit'])
     check_text(result,['Stone Giants         computer','Sir Accolon offers to join you at Mirea.',
                        'Army 80 at (85,8), movement 0.','Turn 1, computer side 1, 101 gold.',
                        'Computer hero 81 ordered to Ussyrus Stone. Now at (47,110), movement 0.',
@@ -140,11 +140,13 @@ def main():
                        'Turn 20, computer side 1, 9398 gold.', 'Turn 20, side 2, 257 gold.',
                        'Turn 21, computer side 1, 9264 gold.',
                        'Computer hero 81 ordered to Old Port. Now at (101,91), movement 0.',
-                       'Turn 21, side 2, 238 gold.'])
+                       'Turn 21, side 2, 238 gold.', 'Turn 22, computer side 1, 12435 gold.',
+                       '2  unit 28  (99,63)  movement 7  strength 6',
+                       '19  unit 28  (87,10)  movement 0  strength 6'])
     accepted=play(args,campaign+['accept','armies','quit'])
     check_text(accepted,["Janus Ebon offers to join you at Doom's Keep for 341 gold.",
                          'Side 7 is ready for orders.', '43  unit 28  (18,20)', '60  unit 25  (18,20)'])
-    print('Erythea reached the Dwarves in round 21 after the Stone Giants searched Unlight Tower.')
+    print('Erythea reached the round 21 Dwarven handoff and the round 22 temple and item expeditions.')
     def lesson(name):
         lines=(install/'SCENARIO/TUTORIA'/(name+'.GFX')).read_bytes().splitlines()
         return '\n'.join(line.split(b'|')[1].decode('cp437') for line in lines if line.startswith((b'#C',b'#L')))

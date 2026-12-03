@@ -205,6 +205,29 @@ int w2d_searchItemSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site)
     return 1;
 }
 
+void w2d_blessArmiesAtTemple(W2DSavedCitySession *s, int16_t site)
+{
+    W2DArmyMap *map = &s->map;
+    if (site < 0 || site >= map->ruin_count || map->ruins[site].kind != 1) return;
+    int temple = 0;
+    for (int i = 0; i < site; ++i)
+        temple += map->ruins[i].kind == 1;
+    uint16_t flag = temple < 4 ? (uint16_t)(2u << temple) : 0;
+    int count = map->group_mode ? 8 : 1;
+    for (int i = 0; i < count; ++i) {
+        W2DArmy *army = map->group_mode ? map->group[i] : map->selected;
+        if (!army) continue;
+        if (flag && !(army->flags & flag)) {
+            uint8_t strength = (uint8_t)(army->bytes8to11[0] + 1);
+            army->bytes8to11[0] = (int8_t)strength > 9 ? 9 : strength;
+            army->flags |= flag;
+            w2d_awardHeroExperience(s->player->state, army, 1);
+        }
+        if (s->production.send)
+            s->production.send(s->production.context, 0x13, (int16_t)(army - map->armies));
+    }
+}
+
 void w2d_bindArmyMissionScratch(W2DSavedCitySession *s, int (*slot_one)(void *context), void *context)
 {
     if (!s->player) return;
@@ -229,7 +252,8 @@ int w2d_nextArmyMissionGroup(const W2DSavedCitySession *s, int first_group)
     return 0;
 }
 
-int w2d_assignHeroSiteMission(W2DSavedCitySession *s, W2DArmy *hero, int site, int in_city, int first_group)
+static int assign_hero_party(W2DSavedCitySession *s, W2DArmy *hero, int task, int objective,
+                             int in_city, int first_group)
 {
     W2DArmyMap *map = &s->map;
     int n = 0;
@@ -248,11 +272,11 @@ int w2d_assignHeroSiteMission(W2DSavedCitySession *s, W2DArmy *hero, int site, i
             }
         }
     } else {
-        unsigned task = hero->bytes14to17[0] & 0x7f;
+        unsigned current_task = hero->bytes14to17[0] & 0x7f;
         for (int i = map->army_count; i-- > 0 && n < 8;) {
             W2DArmy *a = map->armies + i;
             if (a->position.x == hero->position.x && a->position.y == hero->position.y &&
-                a->owner == s->world.side && (a->bytes14to17[0] & 0x7f) == task)
+                a->owner == s->world.side && (a->bytes14to17[0] & 0x7f) == current_task)
                 map->group[n++] = a;
         }
     }
@@ -266,13 +290,28 @@ int w2d_assignHeroSiteMission(W2DSavedCitySession *s, W2DArmy *hero, int site, i
             best = priority[a->type];
             map->selected = a;
         }
-        a->bytes14to17[0] = (a->bytes14to17[0] & 0xf0) | 3;
-        a->bytes14to17[1] = (a->bytes14to17[1] & 1) | (uint8_t)(site << 1);
+        a->bytes14to17[0] = (a->bytes14to17[0] & 0xf0) | (uint8_t)task;
+        a->bytes14to17[1] = (a->bytes14to17[1] & 1) | (uint8_t)(objective << 1);
         a->bytes14to17[3] = (uint8_t)group;
-        a->order = map->ruins[site].position;
+        if (task==3) a->order = map->ruins[objective].position;
         a->flags &= 0xff5f;
     }
     if (in_city==2) map->selected=hero;
     w2d_prepareGroupMovement(s,n);
     return n;
+}
+
+int w2d_assignHeroSiteMission(W2DSavedCitySession *s, W2DArmy *hero, int site, int in_city, int first_group)
+{
+    return assign_hero_party(s,hero,3,site,in_city,first_group);
+}
+
+void w2d_assignHeroItemMission(W2DSavedCitySession *s, W2DArmy *hero, int item, int in_city,
+                               int first_group, W2DPoint destination)
+{
+    assign_hero_party(s,hero,4,item,in_city,first_group);
+    W2DArmy *leader = s->map.selected;
+    leader->order = destination;
+    if (s->production.send)
+        s->production.send(s->production.context,0x13,(int16_t)(leader-s->map.armies));
 }

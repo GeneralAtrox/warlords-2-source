@@ -1952,7 +1952,9 @@ warlords2-deluxe	2.2	a7cd:0f75	FUN_a7cd_0f75	a7cd:103b	6e3f:104f	w2d_lordsDistan
 warlords2-deluxe	2.2	a7cd:0f75	FUN_a7cd_0f75	a7cd:105b	1dd4:02bf	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	a7cd:10ac	FUN_a7cd_10ac	a7cd:10e0	6e3f:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	a92f:0000	FUN_a92f_0000	a92f:0077	8197:04f1	w2d_getRuinAt	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	a92f:0000	FUN_a92f_0000	a92f:00d3	a92f:0994	w2d_blessArmiesAtTemple	Original DOS relative CALL
 warlords2-deluxe	2.2	a92f:0000	FUN_a92f_0000	a92f:0161	69c5:0087	w2d_consultComputerSage	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	a92f:0000	FUN_a92f_0000	a92f:0192	a92f:0994	w2d_blessArmiesAtTemple	Original DOS relative CALL
 warlords2-deluxe	2.2	a92f:0000	FUN_a92f_0000	a92f:01a2	a92f:01ae	lose_hero_to_guardian	Original DOS relative CALL
 warlords2-deluxe	2.2	a92f:088e	FUN_a92f_088e	a92f:093f	1b9c:067b	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	a92f:0c7b	FUN_a92f_0c7b	a92f:0c8a	1b9c:067b	w2d_xDice	Original DOS far CALL with overlay fixup
@@ -2001,6 +2003,7 @@ warlords2-deluxe	2.2	b1d3:1b3b	FUN_b1d3_1b3b	b1d3:1d45	8197:047e	w2d_getCityAt	O
 warlords2-deluxe	2.2	b1d3:1b3b	FUN_b1d3_1b3b	b1d3:2090	8197:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b4c9:0000	FUN_b4c9_0000	b4c9:001d	8197:04f1	w2d_getRuinAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b4c9:00e1	FUN_b4c9_00e1	b4c9:00f6	8197:04f1	w2d_getRuinAt	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	b4c9:00e1	FUN_b4c9_00e1	b4c9:0104	a92f:0994	w2d_blessArmiesAtTemple	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b4ed:068b	FUN_b4ed_068b	b4ed:082e	1b9c:067b	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b4ed:1a4e	FUN_b4ed_1a4e	b4ed:1a69	1b9c:067b	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b730:0000	FUN_b730_0000	b730:0017	2523:0afc	w2d_xStopColorCycle	Original DOS far CALL with overlay fixup
@@ -2468,7 +2471,9 @@ warlords2-deluxe	2.2.3	a815:0f75	FUN_a815_0f75	a815:103b	6e87:104f	w2d_lordsDist
 warlords2-deluxe	2.2.3	a815:0f75	FUN_a815_0f75	a815:105b	1def:02ba	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	a815:10ac	FUN_a815_10ac	a815:10e0	6e87:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	a977:0000	FUN_a977_0000	a977:0077	81df:04f1	w2d_getRuinAt	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	a977:0000	FUN_a977_0000	a977:00d3	a977:0994	w2d_blessArmiesAtTemple	Original DOS relative CALL
 warlords2-deluxe	2.2.3	a977:0000	FUN_a977_0000	a977:0161	6a0d:0087	w2d_consultComputerSage	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	a977:0000	FUN_a977_0000	a977:0192	a977:0994	w2d_blessArmiesAtTemple	Original DOS relative CALL
 warlords2-deluxe	2.2.3	a977:0000	FUN_a977_0000	a977:01a2	a977:01ae	lose_hero_to_guardian	Original DOS relative CALL
 warlords2-deluxe	2.2.3	a977:088e	FUN_a977_088e	a977:093f	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	a977:0c7b	FUN_a977_0c7b	a977:0c8a	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
@@ -2517,6 +2522,7 @@ warlords2-deluxe	2.2.3	b21d:1b3b	FUN_b21d_1b3b	b21d:1d45	81df:047e	w2d_getCityAt
 warlords2-deluxe	2.2.3	b21d:1b3b	FUN_b21d_1b3b	b21d:2090	81df:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b513:0000	FUN_b513_0000	b513:001d	81df:04f1	w2d_getRuinAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b513:00e1	FUN_b513_00e1	b513:00f6	81df:04f1	w2d_getRuinAt	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	b513:00e1	FUN_b513_00e1	b513:0104	a977:0994	w2d_blessArmiesAtTemple	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b537:068b	FUN_b537_068b	b537:082e	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b537:1a4e	FUN_b537_1a4e	b537:1a69	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b77a:0000	FUN_b77a_0000	b77a:0017	253f:0afb	w2d_xStopColorCycle	Original DOS far CALL with overlay fixup
@@ -2984,7 +2990,9 @@ warlords2-deluxe	2.2.4	a817:0f75	FUN_a817_0f75	a817:103b	6e89:104f	w2d_lordsDist
 warlords2-deluxe	2.2.4	a817:0f75	FUN_a817_0f75	a817:105b	1def:02ba	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	a817:10ac	FUN_a817_10ac	a817:10e0	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	a979:0000	FUN_a979_0000	a979:0077	81e1:04f1	w2d_getRuinAt	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	a979:0000	FUN_a979_0000	a979:00d3	a979:0994	w2d_blessArmiesAtTemple	Original DOS relative CALL
 warlords2-deluxe	2.2.4	a979:0000	FUN_a979_0000	a979:0161	6a0f:0087	w2d_consultComputerSage	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	a979:0000	FUN_a979_0000	a979:0192	a979:0994	w2d_blessArmiesAtTemple	Original DOS relative CALL
 warlords2-deluxe	2.2.4	a979:0000	FUN_a979_0000	a979:01a2	a979:01ae	lose_hero_to_guardian	Original DOS relative CALL
 warlords2-deluxe	2.2.4	a979:088e	FUN_a979_088e	a979:093f	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	a979:0c7b	FUN_a979_0c7b	a979:0c8a	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
@@ -3031,6 +3039,7 @@ warlords2-deluxe	2.2.4	b21f:1b3b	FUN_b21f_1b3b	b21f:1d45	81e1:047e	w2d_getCityAt
 warlords2-deluxe	2.2.4	b21f:1b3b	FUN_b21f_1b3b	b21f:2090	81e1:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b514:0000	FUN_b514_0000	b514:001d	81e1:04f1	w2d_getRuinAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b514:00e1	FUN_b514_00e1	b514:00f6	81e1:04f1	w2d_getRuinAt	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	b514:00e1	FUN_b514_00e1	b514:0104	a979:0994	w2d_blessArmiesAtTemple	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b538:068b	FUN_b538_068b	b538:082e	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b538:1a4e	FUN_b538_1a4e	b538:1a69	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b77b:0000	FUN_b77b_0000	b77b:0017	253f:0afb	w2d_xStopColorCycle	Original DOS far CALL with overlay fixup
@@ -3498,7 +3507,9 @@ warlords2-deluxe	2.2.4-fast-pc	a817:0f75	FUN_a817_0f75	a817:103b	6e89:104f	w2d_l
 warlords2-deluxe	2.2.4-fast-pc	a817:0f75	FUN_a817_0f75	a817:105b	1def:02ba	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	a817:10ac	FUN_a817_10ac	a817:10e0	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	a979:0000	FUN_a979_0000	a979:0077	81e1:04f1	w2d_getRuinAt	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	a979:0000	FUN_a979_0000	a979:00d3	a979:0994	w2d_blessArmiesAtTemple	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	a979:0000	FUN_a979_0000	a979:0161	6a0f:0087	w2d_consultComputerSage	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	a979:0000	FUN_a979_0000	a979:0192	a979:0994	w2d_blessArmiesAtTemple	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	a979:0000	FUN_a979_0000	a979:01a2	a979:01ae	lose_hero_to_guardian	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	a979:088e	FUN_a979_088e	a979:093f	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	a979:0c7b	FUN_a979_0c7b	a979:0c8a	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
@@ -3547,6 +3558,7 @@ warlords2-deluxe	2.2.4-fast-pc	b21f:1b3b	FUN_b21f_1b3b	b21f:1d45	81e1:047e	w2d_g
 warlords2-deluxe	2.2.4-fast-pc	b21f:1b3b	FUN_b21f_1b3b	b21f:2090	81e1:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b514:0000	FUN_b514_0000	b514:001d	81e1:04f1	w2d_getRuinAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b514:00e1	FUN_b514_00e1	b514:00f6	81e1:04f1	w2d_getRuinAt	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	b514:00e1	FUN_b514_00e1	b514:0104	a979:0994	w2d_blessArmiesAtTemple	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b538:068b	FUN_b538_068b	b538:082e	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b538:1a4e	FUN_b538_1a4e	b538:1a69	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b77b:0000	FUN_b77b_0000	b77b:0017	253f:0afb	w2d_xStopColorCycle	Original DOS far CALL with overlay fixup
@@ -4007,7 +4019,9 @@ warlords2-deluxe	2.2.5-demo	a6ef:0f75	FUN_a6ef_0f75	a6ef:103b	6e73:104f	w2d_lord
 warlords2-deluxe	2.2.5-demo	a6ef:0f75	FUN_a6ef_0f75	a6ef:105b	1c8c:02b7	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	a6ef:10ac	FUN_a6ef_10ac	a6ef:10e0	6e73:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	a851:0000	FUN_a851_0000	a851:0077	80dc:04ed	w2d_getRuinAt	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	a851:0000	FUN_a851_0000	a851:00d3	a851:0994	w2d_blessArmiesAtTemple	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	a851:0000	FUN_a851_0000	a851:0161	69f9:0087	w2d_consultComputerSage	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	a851:0000	FUN_a851_0000	a851:0192	a851:0994	w2d_blessArmiesAtTemple	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	a851:0000	FUN_a851_0000	a851:01a2	a851:01ae	lose_hero_to_guardian	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	a851:088e	FUN_a851_088e	a851:093f	1a53:0683	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	a851:0c7b	FUN_a851_0c7b	a851:0c8a	1a53:0683	w2d_xDice	Original DOS far CALL with overlay fixup
@@ -4047,6 +4061,7 @@ warlords2-deluxe	2.2.5-demo	b067:1b3b	FUN_b067_1b3b	b067:1d45	80dc:047a	w2d_getC
 warlords2-deluxe	2.2.5-demo	b067:1b3b	FUN_b067_1b3b	b067:2090	80dc:047a	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b35d:0000	FUN_b35d_0000	b35d:001d	80dc:04ed	w2d_getRuinAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b35d:00e1	FUN_b35d_00e1	b35d:00f6	80dc:04ed	w2d_getRuinAt	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	b35d:00e1	FUN_b35d_00e1	b35d:0104	a851:0994	w2d_blessArmiesAtTemple	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b381:068b	FUN_b381_068b	b381:082e	1a53:0683	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b381:1a4e	FUN_b381_1a4e	b381:1a69	1a53:0683	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b5c4:0000	FUN_b5c4_0000	b5c4:0017	23dc:0af8	w2d_xStopColorCycle	Original DOS far CALL with overlay fixup
@@ -4509,7 +4524,9 @@ warlords2-deluxe	2.2.6	a842:0f75	FUN_a842_0f75	a842:103b	6eb2:104f	w2d_lordsDist
 warlords2-deluxe	2.2.6	a842:0f75	FUN_a842_0f75	a842:105b	1c92:02b8	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	a842:10ac	FUN_a842_10ac	a842:10e0	6eb2:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	a9a4:0000	FUN_a9a4_0000	a9a4:0077	820d:04ed	w2d_getRuinAt	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	a9a4:0000	FUN_a9a4_0000	a9a4:00d3	a9a4:0994	w2d_blessArmiesAtTemple	Original DOS relative CALL
 warlords2-deluxe	2.2.6	a9a4:0000	FUN_a9a4_0000	a9a4:0161	6a38:0087	w2d_consultComputerSage	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	a9a4:0000	FUN_a9a4_0000	a9a4:0192	a9a4:0994	w2d_blessArmiesAtTemple	Original DOS relative CALL
 warlords2-deluxe	2.2.6	a9a4:0000	FUN_a9a4_0000	a9a4:01a2	a9a4:01ae	lose_hero_to_guardian	Original DOS relative CALL
 warlords2-deluxe	2.2.6	a9a4:088e	FUN_a9a4_088e	a9a4:093f	1a59:0684	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	a9a4:0c7b	FUN_a9a4_0c7b	a9a4:0c8a	1a59:0684	w2d_xDice	Original DOS far CALL with overlay fixup
@@ -4558,6 +4575,7 @@ warlords2-deluxe	2.2.6	b24a:1b3b	FUN_b24a_1b3b	b24a:1d45	820d:047a	w2d_getCityAt
 warlords2-deluxe	2.2.6	b24a:1b3b	FUN_b24a_1b3b	b24a:2090	820d:047a	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b540:0000	FUN_b540_0000	b540:001d	820d:04ed	w2d_getRuinAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b540:00e1	FUN_b540_00e1	b540:00f6	820d:04ed	w2d_getRuinAt	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	b540:00e1	FUN_b540_00e1	b540:0104	a9a4:0994	w2d_blessArmiesAtTemple	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b564:068b	FUN_b564_068b	b564:082e	1a59:0684	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b564:1a4e	FUN_b564_1a4e	b564:1a69	1a59:0684	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b7a7:0000	FUN_b7a7_0000	b7a7:0017	23e2:0af9	w2d_xStopColorCycle	Original DOS far CALL with overlay fixup

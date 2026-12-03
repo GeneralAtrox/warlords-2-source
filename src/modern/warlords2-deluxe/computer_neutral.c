@@ -120,7 +120,7 @@ static int next_neutral_dispatch(W2DSavedCitySession *s, W2DNeutralOrder *order,
         if (posture==1) {
             if (!w2d_arrangeNewComputerGarrison(s,(int16_t)i)) return -1;
             plan->bytes[0x56+i]=3;
-        } else if (posture!=3 && posture!=4 && posture!=5 && posture!=6 && posture!=8) return -1;
+        } else if (posture<3 || posture>8) return -1;
         if (!w2d_findNearbyNeutralCities(s,(int16_t)i,NULL,NULL)) {
             if (posture==3 || posture==1) plan->bytes[0x56+i]=4;
             if (posture==5 && s->turn<6) return -1;
@@ -348,6 +348,54 @@ static void buy_computer_production(W2DSavedCitySession *s, int advantage)
     if (s->production.send) s->production.send(s->production.context,0x14,(int16_t)id);
 }
 
+static int forecast_surplus_garrisons(W2DSavedCitySession *s)
+{
+    W2DSavedPlayer *p=s->player;
+    int side=s->world.side;
+    const uint8_t *plan=p->plans[side].bytes;
+    if (w2d_savedWord(plan+0x48)) return 1;
+    uint32_t seed=p->seed;
+    for (int city=s->game.city_count; city-- > 0;) {
+        if (s->game.cities[city].bytes[21]!=side || plan[0x182+city]<4) continue;
+        int posture=plan[0x56+city];
+        if (posture!=4 && posture!=5 && posture!=6 && posture!=8 && posture!=14) continue;
+        W2DPoint at=s->game.movement_cities[city].position;
+        ++at.x;
+        int count=0;
+        W2DArmy *troops[8];
+        for (int i=s->map.army_count; i-- > 0 && count<8;) {
+            W2DArmy *army=s->map.armies+i;
+            if (army->owner==side && army->movement>=8 && army->position.x==at.x && army->position.y==at.y)
+                troops[count++]=army;
+        }
+        if (!count || (posture==6 && count<4)) continue;
+        memset(s->map.group,0,sizeof(s->map.group));
+        memcpy(s->map.group,troops,(size_t)count*sizeof(*troops));
+        s->map.selected=troops[0];
+        w2d_prepareGroupMovement(s,count);
+        int close_threat=0, worthwhile=0;
+        const uint8_t *neighbors=p->city_routes+6*city;
+        for (int n=6; n-- > 0;) {
+            int target=neighbors[n];
+            if (target>=s->game.city_count || target==w2d_savedWord(plan+0x46) || (plan[0x11e+target]&1)) continue;
+            int owner=s->game.cities[target].bytes[21];
+            if (owner==side || (owner!=15 && (owner>=8 || (p->orders.relations[side*8+owner]&3)!=2))) continue;
+            W2DPoint goal=s->game.movement_cities[target].position;
+            unsigned tile=2u*(112u*goal.y+goal.x);
+            if (p->finder.table.tile_classes[s->map.tiles[tile]]!=10) continue;
+            int odds=w2d_predictCityVictory(&p->orders,&s->game,goal,w2d_savedWord(plan+0x20),
+                                           w2d_savedWord(p->state+0x126),p->state,&seed);
+            if (odds<0) return 0;
+            int range=neighbors[600+n];
+            if (!odds && ((count<4 && range<25) || (count<6 && range<15))) close_threat=1;
+            if (odds>=85) worthwhile=1;
+        }
+        if (worthwhile && !close_threat) return 0;
+    }
+    p->seed=seed;
+    return 1;
+}
+
 int w2d_processComputerProduction(W2DSavedCitySession *s)
 {
     W2DSavedPlayer *player=s->player;
@@ -359,7 +407,7 @@ int w2d_processComputerProduction(W2DSavedCitySession *s)
     if (groups<0 || groups>4) return 0;
     for (int group=0; group<groups; ++group)
         if (w2d_savedWord(plan+0x24c+0x5c*group)) ++active;
-    if (active>1) return 0;
+    if (active>2) return 0;
     for (int i=0; i<s->map.army_count; ++i) {
         const W2DArmy *a=s->map.armies+i;
         if (a->owner!=side || a->position.x<0) continue;
@@ -371,7 +419,7 @@ int w2d_processComputerProduction(W2DSavedCitySession *s)
     for (int i=0; i<s->game.city_count; ++i) {
         if (s->game.cities[i].bytes[21]!=side) continue;
         int posture=plan[0x56+i];
-        if (posture<3 || posture>8 || (plan[0x182+i]>=4 && !(plan[0x11e+i]&0x20))) return 0;
+        if (posture<3 || posture>8 || plan[0x182+i]>8) return 0;
         if (plan[0x11e+i]&0x20) {
             W2DPoint at=s->game.movement_cities[i].position;
             for (int j=0; j<s->map.army_count; ++j) {
@@ -388,6 +436,7 @@ int w2d_processComputerProduction(W2DSavedCitySession *s)
         a->flags&=0xfdff;
         if (a->movement<2 || (a->flags&0x41)==1) a->flags|=0x200;
     }
+    if (!forecast_surplus_garrisons(s)) return 0;
     if (!w2d_considerNewAssault(s)) return 0;
     int advantage=w2d_savedWord(player->state+0xf0+2*side);
     int mode=w2d_savedWord(player->state+0x11a) ? 2 : 1;

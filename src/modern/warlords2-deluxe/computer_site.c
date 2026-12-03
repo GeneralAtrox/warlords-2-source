@@ -56,19 +56,8 @@ void w2d_searchAlliedSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site,
     w2d_prepareGroupMovement(s,1);
     w2d_awardHeroExperience(p->state,hero,3);
     s->map.tiles[tile] |= 0x40;
-    for (int i = 0; i < allies; ++i) {
-        int16_t id = 0;
-        while (s->map.armies[id].owner != -1) ++id;
-        W2DArmy *army = s->map.armies + id;
-        w2d_prepareNewArmy(&s->production,army,&id);
-        army->position = at;
-        army->type = (int8_t)ruin[26];
-        army->byte6 = p->unit_movement[ruin[26]];
-        army->movement = (int8_t)army->byte6;
-        army->bytes8to11[0] = p->unit_strength[ruin[26]];
-        memset(army->bytes8to11 + 1,0,3);
-        w2d_installNewArmy(&s->production,id,army);
-    }
+    for (int i = 0; i < allies; ++i)
+        w2d_installAllyArmy(&s->production,at,ruin[26],p->unit_strength[ruin[26]],p->unit_movement[ruin[26]]);
     p->state[0x181] = (uint8_t)s->map.army_count;
     p->state[0x182] = (uint8_t)(s->map.army_count >> 8);
     const char *name = (const char *)p->state + 0x223 + 20*hero->bytes8to11[2];
@@ -111,6 +100,37 @@ int w2d_searchGoldSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site)
     return 1;
 }
 
+int w2d_searchItemSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site)
+{
+    W2DSavedPlayer *p=s->player;
+    W2DArmy *hero=s->map.armies+hero_id;
+    uint8_t *ruin=p->state+0x811+31*site;
+    W2DPoint at=hero->position;
+    unsigned tile=2u*(112u*at.y+at.x)+1;
+    int name=hero->bytes8to11[2], guardian=ruin[26], item=ruin[25];
+    if (ruin[24]!=2 || (s->map.tiles[tile]&64) || hero->movement<=0 ||
+        guardian>=10 || name>=40 || item>=22) return 0;
+    uint32_t seed=p->seed;
+    if (guardian) {
+        int strength=(int8_t)hero->bytes8to11[0]+w2d_heroItemStrength(p->state,hero_id);
+        int chance=90+3*army_count_at(&s->map,at)+
+            5*(strength-w2d_savedWord(p->state+0x1007+2*guardian));
+        if (w2d_xDice(&seed,1,100,0)>chance) return 0;
+    }
+    p->seed=seed;
+    uint8_t *reward=p->state+0xce9+29*item;
+    reward[22]=3;
+    reward[23]=(uint8_t)hero_id;
+    reward[24]=(uint8_t)((uint16_t)hero_id>>8);
+    memset(reward+25,0,4);
+    ruin[24]=ruin[26]=0;
+    p->ruins[site].kind=0;
+    s->map.tiles[tile]|=0x40;
+    w2d_awardHeroExperience(p->state,hero,3);
+    w2d_recordSideNews(p->state,s->world.side,6,(int16_t)item,site,(const char *)p->state+0x223+20*name);
+    return 1;
+}
+
 static int field_group_number(const W2DSavedCitySession *s, int first_group)
 {
     uint8_t taken[256] = {0};
@@ -131,6 +151,17 @@ int w2d_assignHeroSiteMission(W2DSavedCitySession *s, W2DArmy *hero, int site, i
     memset(map->group,0,sizeof(map->group));
     if (in_city) {
         map->group[n++] = hero;
+        if (in_city==2) {
+            for (int i=0; i<map->army_count; ++i) {
+                W2DArmy *army=map->armies+i;
+                if (army==hero || army->owner!=s->world.side || army->type<0 || army->type>=28 ||
+                    army->position.x!=hero->position.x || army->position.y!=hero->position.y ||
+                    (army->bytes14to17[0]&0x7f)!=(hero->bytes14to17[0]&0x7f) ||
+                    !s->player->attributes[army->type][0]) continue;
+                map->group[n++]=army;
+                break;
+            }
+        }
     } else {
         unsigned task = hero->bytes14to17[0] & 0x7f;
         for (int i = map->army_count; i-- > 0 && n < 8;) {
@@ -156,6 +187,7 @@ int w2d_assignHeroSiteMission(W2DSavedCitySession *s, W2DArmy *hero, int site, i
         a->order = map->ruins[site].position;
         a->flags &= 0xff5f;
     }
+    if (in_city==2) map->selected=hero;
     w2d_prepareGroupMovement(s,n);
     return n;
 }

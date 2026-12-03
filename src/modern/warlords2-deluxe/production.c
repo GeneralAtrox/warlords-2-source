@@ -121,6 +121,24 @@ void w2d_installNewArmy(W2DProduction *p, int16_t index, const W2DArmy *record)
     }
 }
 
+int w2d_installAllyArmy(W2DProduction *p, W2DPoint at, int type, uint8_t strength, uint8_t movement)
+{
+    W2DArmyMap *map=p->world->map;
+    int16_t id=0;
+    while (id<p->capacity && map->armies[id].owner!=-1) ++id;
+    if (id==p->capacity) return 0;
+    W2DArmy *army=map->armies+id;
+    if (!w2d_prepareNewArmy(p,army,&id)) return 0;
+    army->position=at;
+    army->type=(int8_t)type;
+    army->byte6=movement;
+    army->movement=(int8_t)movement;
+    army->bytes8to11[0]=strength;
+    memset(army->bytes8to11+1,0,3);
+    w2d_installNewArmy(p,id,army);
+    return 1;
+}
+
 int16_t w2d_recruitCityArmy(W2DProduction *p, int16_t index, W2DPoint at, int16_t dest)
 {
     W2DCityRecord *city = &p->world->game->cities[index];
@@ -217,9 +235,13 @@ void w2d_advanceComputerProductionTimers(W2DProduction *p)
             continue;
         advance_city_timer(p, i);
         if (!city[LEFT] && world->game->gold[world->side] > 0) {
-            W2DPoint at;
-            if (w2d_findOpenCitySquare(world->map, city, &at))
-                w2d_recruitCityArmy(p, i, at, -1);
+            W2DPoint at={0,0};
+            int destination=-1;
+            if (read16(city+VECTOR))
+                destination=w2d_getCityAt(world->game->movement_cities,world->game->city_count,
+                    read16(city+VECTOR+2),read16(city+VECTOR+4));
+            if (destination>=0 || w2d_findOpenCitySquare(world->map,city,&at))
+                w2d_recruitCityArmy(p,i,at,(int16_t)destination);
         }
     }
 }

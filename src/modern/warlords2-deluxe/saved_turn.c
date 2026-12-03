@@ -285,7 +285,12 @@ static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
         for (int i = 0; i < s->game.city_count; ++i) {
             const uint8_t *city = s->game.cities[i].bytes;
             if (city[21] != next) continue;
-            if (w2d_savedWord(city + 49) || (s->turn == 1 && (int8_t)city[45] > 0))
+            if (w2d_savedWord(city + 49)) {
+                int destination=w2d_getCityAt(s->game.movement_cities,s->game.city_count,
+                    w2d_savedWord(city+51),w2d_savedWord(city+53));
+                if (destination<0 || s->game.cities[destination].bytes[21]!=next) return 0;
+            }
+            if (s->turn == 1 && (int8_t)city[45] > 0)
                 return 0;
             if (city[45] == 1) ++due;
         }
@@ -343,32 +348,22 @@ int w2d_endScenarioTurn(W2DSavedCitySession *s)
     return end_local_turn(s,1);
 }
 
-static int no_later_hero_event(W2DSavedCitySession *s, uint32_t *seed)
+static int no_hero_promotion(W2DSavedCitySession *s)
 {
     W2DSavedPlayer *p = s->player;
-    int side = s->world.side, heroes = 0, owned_heroes = 0, cities = 0;
-    for (int i = 0; i < s->game.city_count; ++i)
-        if (s->game.cities[i].bytes[21] == side)
-            ++cities;
+    int side = s->world.side;
     for (int i = 0; i < s->map.army_count; ++i) {
         W2DArmy *a = &s->map.armies[i];
         if (a->type != 28)
             continue;
-        ++heroes;
         if (a->owner != side)
             continue;
-        ++owned_heroes;
         int slot = (int8_t)a->bytes8to11[2];
         if (slot < 0 || slot > 39)
             return 0;
         unsigned skill = p->state[0x5e3 + slot], level = skill & 3, experience = skill >> 2;
         if ((level == 0 && experience > 14) || (level == 1 && experience > 29) ||
             (level == 2 && experience > 59))
-            return 0;
-    }
-    if (heroes < 40 && owned_heroes < (cities > 39 ? 6 : 5)) {
-        int price=w2d_xDice(seed,1,owned_heroes ? 600 : 400,owned_heroes ? 1000 : 300);
-        if (s->game.gold[side]>=price && w2d_xDice(seed,1,30,0)<7)
             return 0;
     }
     return 1;
@@ -381,9 +376,8 @@ int w2d_beginComputerOpening(W2DSavedCitySession *s, const char *install)
     if (s->turn == 1) {
         if (!w2d_recruitComputerOpeningHero(s,install)) return 0;
     } else {
-        uint32_t seed = p->seed;
-        if (w2d_savedWord(p->state + 0x15d) || !no_later_hero_event(s,&seed)) return 0;
-        p->seed = seed;
+        if (w2d_savedWord(p->state+0x15d) || !no_hero_promotion(s) ||
+            !w2d_recruitLaterComputerHero(s,install)) return 0;
     }
     int side = s->world.side;
     apply_treasury(s,side);
@@ -405,7 +399,7 @@ int w2d_beginSavedTurn(W2DSavedCitySession *s)
     if (!p || !p->turn_dialog || s->turn <= 1 || w2d_savedWord(p->state + 0x15d))
         return 0;
     uint32_t seed = p->seed;
-    if (!no_later_hero_event(s,&seed)) return 0;
+    if (!no_hero_promotion(s) || w2d_laterHeroOfferPrice(s,&seed,NULL)) return 0;
     if (w2d_runLocalCityProduction(&s->production, s->turn) < 0)
         return 0;
     p->seed = seed;

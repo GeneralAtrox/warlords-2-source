@@ -357,10 +357,13 @@ static int16_t resolve_battle(W2DArmyOrders *orders, int16_t result, W2DBattle *
         if (map->group[i]) att[na++] = map->group[i];
     int opening_hero = game_state && city_battle && read_word(game_state+0x12e) && other == 15 && orders->player_levels[side] == 0 &&
                        na <= 1 && map->selected->type == 28 && map->selected->bytes8to11[2] < 40;
+    int predict_hero=computer_order==COMPUTER_PREDICTION && game_state;
     if (na <= 1) {
-        if (map->selected->type < 0 || (map->selected->type >= 28 && !opening_hero)) return -1;
+        if (map->selected->type < 0 || map->selected->type>28 ||
+            (map->selected->type==28 && !opening_hero && !predict_hero)) return -1;
     } else {
-        for (int i = 0; i < na; ++i) if (att[i]->type < 0 || att[i]->type >= 28) return -1;
+        for (int i = 0; i < na; ++i)
+            if (att[i]->type<0 || att[i]->type>28 || (att[i]->type==28 && !predict_hero)) return -1;
     }
     for (int i = map->army_count - 1; i >= 0; --i) {
         W2DArmy *unit = &map->armies[i];
@@ -398,22 +401,27 @@ static int16_t resolve_battle(W2DArmyOrders *orders, int16_t result, W2DBattle *
     }
     int ab = (!d.ability[3] ? a.area : 0) + (a.ability[4] && !d.ability[1]);
     int db = (!a.ability[3] ? d.area : 0) + defend;
-    int personal = 0;
-    if (opening_hero) {
+    int personal[8]={0};
+    if (opening_hero || predict_hero) {
         static const uint8_t command_by_strength[10] = {0,0,0,0,1,1,1,2,2,3};
-        int16_t id = (int16_t)(map->selected - map->armies);
-        personal = w2d_heroItemStrength(game_state,id);
-        int strength = (int8_t)map->selected->bytes8to11[0] + personal;
-        if (!d.ability[2])
-            ab += command_by_strength[strength < 0 ? 0 : strength > 9 ? 9 : strength] +
-                  w2d_heroItemCommand(game_state,id);
+        int leadership=0;
+        for (int i=0; i<na; ++i) {
+            if (att[i]->type!=28) continue;
+            int16_t id=(int16_t)(att[i]-map->armies);
+            personal[i]=w2d_heroItemStrength(game_state,id);
+            int strength=(int8_t)att[i]->bytes8to11[0]+personal[i];
+            int command=command_by_strength[strength<0 ? 0 : strength>9 ? 9 : strength]+w2d_heroItemCommand(game_state,id);
+            if (command>leadership) leadership=command;
+        }
+        if (!d.ability[2]) ab+=leadership;
     }
     prepare_side(&battle->attackers,att,s->units,na,ground,(int16_t)((ab < s->bonus_cap ? ab : s->bonus_cap) + d.enemy));
-    if (personal) {
-        int8_t strength = (int8_t)(att[0]->bytes8to11[0] + (ab < s->bonus_cap ? ab : s->bonus_cap) +
-                                   d.enemy + s->units[28].personal[ground] + personal);
-        battle->attackers.strength[0] = strength < 15 ? strength : 15;
-    }
+    for (int i=0; i<na; ++i)
+        if (personal[i]) {
+            int8_t strength=(int8_t)(att[i]->bytes8to11[0]+(ab<s->bonus_cap ? ab : s->bonus_cap)+
+                                     d.enemy+s->units[28].personal[ground]+personal[i]);
+            battle->attackers.strength[i]=strength<15 ? strength : 15;
+        }
     prepare_side(&battle->defenders,def,s->units,nd,ground,(int16_t)((db < s->bonus_cap ? db : s->bonus_cap) + a.enemy));
     if (computer_order==COMPUTER_PREDICTION) return w2d_runFight(battle);
     if (city_battle) s->cities[index].bytes[CITY_VISITED] |= (uint8_t)(1u << side);
@@ -464,7 +472,7 @@ int16_t w2d_resolveNeutralArmyBattle(W2DArmyOrders *orders, W2DBattle *battle, W
 }
 
 int w2d_predictCityVictory(W2DArmyOrders *orders, W2DAssaultState *state, W2DPoint city,
-                           int repetitions, int large_dice, uint32_t *seed)
+                           int repetitions, int large_dice, uint8_t *game_state, uint32_t *seed)
 {
     W2DBattle battle={0};
     W2DFieldRoster roster={0};
@@ -473,7 +481,7 @@ int w2d_predictCityVictory(W2DArmyOrders *orders, W2DAssaultState *state, W2DPoi
     battle.seed=*seed;
     battle.large_dice=(int16_t)large_dice;
     for (int i=0; i<repetitions; ++i) {
-        int result=resolve_battle(orders,5,&battle,&roster,state,NULL,NULL,city,0,COMPUTER_PREDICTION);
+        int result=resolve_battle(orders,5,&battle,&roster,state,game_state,NULL,city,0,COMPUTER_PREDICTION);
         if (result<0) return -1;
         wins+=result;
     }

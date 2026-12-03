@@ -1,4 +1,5 @@
 #include "computer_hero.h"
+#include "computer_cities.h"
 #include "computer_site.h"
 #include "saved_player.h"
 #include "deluxe.h"
@@ -93,6 +94,16 @@ static int in_city(W2DPoint at, W2DPoint corner)
     return at.x>=corner.x && at.x<=corner.x+1 && at.y>=corner.y && at.y<=corner.y+1;
 }
 
+static void initialize_hero_planning(W2DSavedCitySession *s, W2DComputerPlan *plan, int home)
+{
+    W2DSavedPlayer *p=s->player;
+    p->state[0x153b+9*s->world.side]&=0xf0;
+    w2d_updateComputerCityPostures(s,plan);
+    w2d_claimUnassignedCityRegion(s,(int16_t)home);
+    put_word(plan->bytes+0x46,-1);
+    w2d_collectComputerHeroes(s,plan,&p->computer_heroes);
+}
+
 int w2d_prepareComputerHeroOrder(W2DSavedCitySession *s)
 {
     W2DSavedPlayer *p=s->player;
@@ -104,13 +115,20 @@ int w2d_prepareComputerHeroOrder(W2DSavedCitySession *s)
     int home=w2d_getCityAt(s->game.movement_cities,s->game.city_count,w2d_savedWord(capital),w2d_savedWord(capital+2));
     W2DComputerPlan *plan=&p->plans[side];
     if (s->turn > 1) {
-        int hero = -1;
+        int hero = -1, count=0;
         for (int i = 0; i < s->map.army_count; ++i) {
             if (s->map.armies[i].owner != side || s->map.armies[i].type != 28) continue;
-            if (hero >= 0) return 0;
+            if (s->map.armies[i].position.x<0) return 0;
             hero = i;
+            ++count;
         }
         if (hero < 0 || home < 0 || s->game.cities[home].bytes[21] != side) return 0;
+        if (count>1) {
+            if (count>6) return 0;
+            initialize_hero_planning(s,plan,home);
+            p->turn_dialog=W2D_COMPUTER_HERO_TARGET;
+            return 1;
+        }
         W2DPoint at = s->map.armies[hero].position;
         int16_t here=terrain(s,at)==11 ? w2d_getRuinAt(s->map.ruins,s->map.ruin_count,at.x,at.y) : -1;
         int visiting=here>=0 && w2d_isComputerHeroSiteEligible(s,here,(int16_t)hero);
@@ -126,11 +144,7 @@ int w2d_prepareComputerHeroOrder(W2DSavedCitySession *s)
             if ((a->bytes14to17[0]&15)!=3 || site>=s->map.ruin_count || terrain(s,at)==10 ||
                 !w2d_isComputerHeroSiteEligible(s,site,(int16_t)hero)) return 0;
         }
-        g[0x153b+9*side] &= 0xf0;
-        w2d_updateComputerCityPostures(s,plan);
-        w2d_claimUnassignedCityRegion(s,(int16_t)home);
-        put_word(plan->bytes+0x46,-1);
-        w2d_collectComputerHeroes(s,plan,&p->computer_heroes);
+        initialize_hero_planning(s,plan,home);
         if (visiting) w2d_searchAlliedSite(s,(int16_t)hero,site,allies,seed);
         else {
             W2DArmy *a=s->map.armies+hero;
@@ -178,11 +192,7 @@ int w2d_prepareComputerHeroOrder(W2DSavedCitySession *s)
         int owner=s->game.cities[i].bytes[47];
         if (owner>7 && owner!=15) return 0;
     }
-    g[0x153b+9*side]&=0xf0;
-    w2d_updateComputerCityPostures(s,plan);
-    w2d_claimUnassignedCityRegion(s,(int16_t)home);
-    put_word(plan->bytes+0x46,-1);
-    w2d_collectComputerHeroes(s,plan,&p->computer_heroes);
+    initialize_hero_planning(s,plan,home);
     w2d_collectDroppedHeroItems(s,(int16_t)hero,s->map.armies[hero].position);
     plan->bytes[0x11e+home]=(plan->bytes[0x11e+home]&0xcf)|0x24|(transport ? 0x10 : 0);
     plan->bytes[0x182+home]=(uint8_t)n;
@@ -268,34 +278,55 @@ void w2d_finishComputerArmyOrder(W2DArmyMap *map)
     w2d_finishLocalArmyOrder(map);
 }
 
-int w2d_orderComputerHeroToSite(W2DSavedCitySession *s)
+static int rank_hero_cities(W2DSavedCitySession *s, int id, W2DComputerHeroes *h, uint32_t *seed)
 {
     W2DSavedPlayer *p=s->player;
-    if (!p || p->turn_dialog!=W2D_COMPUTER_HERO_TARGET) return 0;
     int side=s->world.side;
-    W2DComputerHeroes h=p->computer_heroes;
-    int id=h.army[0], home=h.city[0];
-    if (id<0 || h.army[1]!=-1) return 0;
     W2DArmy *hero=s->map.armies+id;
-    W2DComputerPlan *plan=&p->plans[side];
+    const uint8_t *plan=p->plans[side].bytes;
+    int count=0;
+    memset(s->map.group,0,sizeof(s->map.group));
+    for (int i=s->map.army_count; i-- > 0 && count<8;) {
+        W2DArmy *army=s->map.armies+i;
+        if (army->owner==side && army->position.x==hero->position.x && army->position.y==hero->position.y &&
+            !(army->bytes14to17[0]&0x7f)) s->map.group[count++]=army;
+    }
+    if (!count) return 1;
+    s->map.selected=s->map.group[0];
+    w2d_prepareGroupMovement(s,count);
+    int target=(hero->bytes14to17[0]&15)==1 ? hero->bytes14to17[1]>>1 : -1;
+    int highest=0, needed=count<3 ? 95 : 75;
+    for (int city=s->game.city_count; city-- > 0;) {
+        W2DPoint pos=s->game.movement_cities[city].position;
+        int owner=s->game.cities[city].bytes[21];
+        if (owner>=8 || owner==side || (p->orders.relations[8*side+owner]&3)!=2 ||
+            terrain(s,pos)!=10 || (plan[0x11e+city]&1)) continue;
+        int range=distance(hero->position,pos);
+        if (range>h->enemy_distance && city!=target) continue;
+        int odds=w2d_predictCityVictory(&p->orders,&s->game,pos,w2d_savedWord(plan+0x20),
+                                       w2d_savedWord(p->state+0x126),p->state,seed);
+        if (odds<0) return 0;
+        if (city==target) odds+=20;
+        if (odds>=needed && (odds>highest || (odds==highest && range<h->enemy_distance))) {
+            h->enemy_city=(int16_t)city;
+            h->enemy_distance=(int16_t)range;
+            highest=odds;
+        }
+    }
+    return 1;
+}
+
+static int rank_hero_targets(W2DSavedCitySession *s, W2DComputerHeroes *h, int slot)
+{
+    W2DSavedPlayer *p=s->player;
+    int side=s->world.side;
+    int id=h->army[slot];
+    const W2DArmy *hero=s->map.armies+id;
+    const W2DComputerPlan *plan=&p->plans[side];
     W2DPoint at=hero->position;
-    /* Enemy-city battle simulations and mixed hero escorts require another
-       planner branch. Check those inputs before committing a mission or dice. */
-    for (int i=0; i<s->game.city_count; ++i) {
-        W2DPoint pos=s->game.movement_cities[i].position;
-        int owner=s->game.cities[i].bytes[21];
-        if (terrain(s,pos)==10 && !(plan->bytes[0x11e+i]&1) && owner<8 &&
-            (p->orders.relations[8*side+owner]&3)==2 && distance(at,pos)<=20) return 0;
-    }
-    for (int i=0; i<s->map.army_count; ++i) {
-        W2DArmy *a=s->map.armies+i;
-        if (a->owner!=side && a->owner!=15 && distance(a->position,at)<=14) return 0;
-        if (a!=hero && a->owner==side && a->position.x==at.x && a->position.y==at.y &&
-            p->attributes[a->type][0]) return 0;
-    }
-    h.quest=h.site=h.item=h.enemy_city=-1;
-    h.quest_distance=h.site_distance=h.item_distance=100;
-    h.enemy_distance=20;
+    h->quest=h->site=h->item=h->enemy_city=-1;
+    h->quest_distance=h->site_distance=h->item_distance=100;
+    h->enemy_distance=20;
     int range=(hero->bytes14to17[0]&15) ? 5 : 25;
     int site_range=range;
     if (w2d_savedWord(plan->bytes+0x48) && site_range>2*s->turn) site_range=2*s->turn;
@@ -307,9 +338,9 @@ int w2d_orderComputerHeroToSite(W2DSavedCitySession *s)
         if (w2d_isComputerHeroSiteEligible(s,(int16_t)i,(int16_t)id) &&
             (!is_temple || !(hero->flags&(2u<<temple)))) {
             int d=distance(r->position,at);
-            if (d<=site_range && d<h.site_distance) {
-                h.site=(int16_t)i;
-                h.site_distance=(int16_t)d;
+            if (d<=site_range && d<h->site_distance) {
+                h->site=(int16_t)i;
+                h->site_distance=(int16_t)d;
             }
         }
         temple+=is_temple;
@@ -328,9 +359,84 @@ int w2d_orderComputerHeroToSite(W2DSavedCitySession *s)
             W2DPoint pos;
             pos.x=w2d_savedWord(r+25); pos.y=w2d_savedWord(r+27);
             int d=distance(pos,at);
-            if (d<=range && d<h.item_distance) { h.item=(int16_t)i; h.item_distance=(int16_t)d; }
+            if (d<=range && d<h->item_distance) { h->item=(int16_t)i; h->item_distance=(int16_t)d; }
         }
-    } else h.item_distance=p->computer_heroes.item_distance;
+    } else h->item_distance=p->computer_heroes.item_distance;
+    return 1;
+}
+
+static int order_multiple_computer_heroes(W2DSavedCitySession *s, W2DComputerHeroes *h)
+{
+    W2DSavedPlayer *p=s->player;
+    const uint8_t *plan=p->plans[s->world.side].bytes;
+    for (int slot=6; slot-- > 0;) {
+        int id=h->army[slot], home=h->city[slot];
+        if (id<0) continue;
+        W2DArmy *hero=s->map.armies+id;
+        if (home>=0 && !w2d_arrangeNewComputerGarrison(s,(int16_t)home)) return 0;
+        for (int attempt=0; attempt<10 && hero->movement>=2; ++attempt) {
+            int continuing=(hero->bytes14to17[0]&15)==3;
+            int site=hero->bytes14to17[1]>>1;
+            if (continuing) h->site=-1;
+            else {
+                uint32_t seed=p->seed;
+                if (!rank_hero_targets(s,h,slot) || !rank_hero_cities(s,id,h,&seed)) return 0;
+                int count=home<0 ? 0 : plan[0x182+home];
+                int choice=w2d_chooseComputerHeroObjective(h,slot,count,&seed);
+                p->seed=seed;
+                if (!choice) break;
+                if (choice!=3) return 0;
+                site=h->site;
+            }
+            if (site<0 || site>=s->map.ruin_count) return 0;
+            W2DPoint at=hero->position, target=s->map.ruins[site].position;
+            w2d_assignHeroSiteMission(s,hero,site,home>=0 ? 2 : 0,2);
+            w2d_collectDroppedHeroItems(s,(int16_t)id,at);
+            int result=w2d_orderSelectedArmy(&p->orders,target.x,target.y,1);
+            if (hero->position.x==target.x && hero->position.y==target.y) {
+                hero->order.x=hero->order.y=-1;
+                if (hero->movement) {
+                    int kind=p->state[0x811+31*site+24];
+                    if ((kind==2 && !w2d_searchItemSite(s,(int16_t)id,(int16_t)site)) ||
+                        (kind==4 && !w2d_searchGoldSite(s,(int16_t)id,(int16_t)site)) ||
+                        (kind!=2 && kind!=4)) return 0;
+                }
+                for (int i=0; i<p->orders.group_count; ++i)
+                    s->map.group[i]->bytes14to17[0]&=0x80;
+            } else if (result!=2 || s->map.water_change) return 0;
+            w2d_finishComputerArmyOrder(&s->map);
+        }
+    }
+    p->computer_heroes=*h;
+    p->turn_dialog=W2D_COMPUTER_HERO_ORDERED;
+    return 1;
+}
+
+int w2d_orderComputerHeroToSite(W2DSavedCitySession *s)
+{
+    W2DSavedPlayer *p=s->player;
+    if (!p || p->turn_dialog!=W2D_COMPUTER_HERO_TARGET) return 0;
+    int side=s->world.side;
+    W2DComputerHeroes h=p->computer_heroes;
+    int id=h.army[0], home=h.city[0];
+    if (id<0) return 0;
+    if (h.army[1]!=-1) return order_multiple_computer_heroes(s,&h);
+    W2DArmy *hero=s->map.armies+id;
+    W2DComputerPlan *plan=&p->plans[side];
+    W2DPoint at=hero->position;
+    for (int i=0; i<s->game.city_count; ++i) {
+        W2DPoint pos=s->game.movement_cities[i].position;
+        int owner=s->game.cities[i].bytes[21];
+        if (terrain(s,pos)==10 && !(plan->bytes[0x11e+i]&1) && owner<8 &&
+            (p->orders.relations[8*side+owner]&3)==2 && distance(at,pos)<=20) return 0;
+    }
+    for (int i=0; i<s->map.army_count; ++i) {
+        W2DArmy *a=s->map.armies+i;
+        if (a->owner!=side && a->owner!=15 && distance(a->position,at)<=14) return 0;
+        if (a!=hero && a->owner==side && a->position.x==at.x && a->position.y==at.y &&
+            p->attributes[a->type][0]) return 0;
+    }
+    if (!rank_hero_targets(s,&h,0)) return 0;
     uint32_t seed=p->seed;
     int garrison = home < 0 ? 0 : plan->bytes[0x182+home];
     int objective=w2d_chooseComputerHeroObjective(&h,0,garrison,&seed);

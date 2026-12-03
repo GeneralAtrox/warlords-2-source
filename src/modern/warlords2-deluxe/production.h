@@ -30,6 +30,7 @@ int16_t w2d_prepareNewArmy(W2DProduction *p, W2DArmy *army, int16_t *index);
 void w2d_rebuildOccupancy(W2DProduction *p);
 void w2d_installNewArmy(W2DProduction *p, int16_t index, const W2DArmy *record);
 int16_t w2d_recruitCityArmy(W2DProduction *p, int16_t city, W2DPoint position, int16_t destination);
+int w2d_installAllyArmy(W2DProduction *p, W2DPoint at, int type, uint8_t strength, uint8_t movement);
 /* Computer recruits leave their timer at zero until the strategic production pass. */
 void w2d_advanceComputerProductionTimers(W2DProduction *p);
 /* Production phase for a displayed human player without vectors or armies in transit.

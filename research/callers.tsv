@@ -9,6 +9,9 @@ warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	17be:0662	7bab:0cfe	w2c_configure
 warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	17be:08ae	63fa:035e	w2c_sackCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	17be:08b6	63fa:046b	w2c_pillageCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	17be:08be	63fa:029f	w2c_razeCity	UNCONDITIONAL_CALL
+warlords2-classic	1.02	1997:03a9	auto_file_files_any_pck	1997:047d	197b:0005	w2c_loadPackedPicture	UNCONDITIONAL_CALL
+warlords2-classic	1.02	1a4c:000b	main	1a4c:023a	7b20:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
+warlords2-classic	1.02	1a4c:000b	main	1a4c:024a	7b20:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1b62:0405	auto_tutorial_hook	1b62:04c0	1b62:007d	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1b62:0405	auto_tutorial_hook	1b62:04e0	8c07:06eb	w2c_selectArmyGroup	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1b62:0405	auto_tutorial_hook	1b62:0578	828e:044a	w2c_getCityAt	UNCONDITIONAL_CALL
@@ -480,6 +483,7 @@ warlords2-classic	1.02	7721:02d3	auto_ui_load_game_2	7721:0380	828e:0000	w2c_ref
 warlords2-classic	1.02	7721:02d3	auto_ui_load_game_2	7721:0391	1555:0d9e	w2c_setTerrain	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7721:0414	auto_file_save_any_dat	7721:05d4	8611:113b	w2c_initSeen	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7721:0414	auto_file_save_any_dat	7721:08a4	623c:0dff	w2c_readSavedOpponents	UNCONDITIONAL_CALL
+warlords2-classic	1.02	7721:0414	auto_file_save_any_dat	7721:0929	7b20:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7721:12f2	auto_file_rmaptemp_dat_2	7721:136f	828e:03f9	w2c_countCitiesOwned	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7721:12f2	auto_file_rmaptemp_dat_2	7721:1374	828e:02bf	w2c_computeUpkeep	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7721:12f2	auto_file_rmaptemp_dat_2	7721:1379	828e:0372	w2c_recalcIncome	UNCONDITIONAL_CALL
@@ -488,7 +492,10 @@ warlords2-classic	1.02	7721:1608	auto_ui_resign_2	7721:16d4	649c:016b	w2c_makeCi
 warlords2-classic	1.02	7721:1608	auto_ui_resign_2	7721:1751	67cc:16cd	w2c_dropDeadHeroItems	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7721:1608	auto_ui_resign_2	7721:176b	1b62:03be	w2c_releaseArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7721:1608	auto_ui_resign_2	7721:17e7	828e:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
+warlords2-classic	1.02	78a8:0059	auto_file_x_fnt	78a8:009f	197b:0005	w2c_loadPackedPicture	UNCONDITIONAL_CALL
+warlords2-classic	1.02	79de:0054	auto_file_stand_pck	79de:006d	197b:0005	w2c_loadPackedPicture	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7bab:0000	auto_ui_options_menu	7bab:007b	7bab:0194	w2c_prepareScenarioData	UNCONDITIONAL_CALL
+warlords2-classic	1.02	7bab:0000	auto_ui_options_menu	7bab:0099	7b20:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7bab:0000	auto_ui_options_menu	7bab:00eb	7bab:0cfe	w2c_configureSetupSides	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7bab:0f88	auto_file_quotes_dat	7bab:0fe8	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7bab:10e8	random_map_setup	7bab:10f8	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
@@ -504,11 +511,14 @@ warlords2-classic	1.02	7dda:026f	advisor_speak	7dda:070e	8065:225b	w2c_gameTurn	
 warlords2-classic	1.02	7dda:026f	advisor_speak	7dda:094c	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7ecb:0356	dice_seed	7ecb:036d	1000:1ff9	w2c_srand	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7ecb:052f	string_lookup	7ecb:0595	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
+warlords2-classic	1.02	7f77:0000	FUN_7f77_0000	7f77:0046	7b20:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
+warlords2-classic	1.02	7f77:05e3	FUN_7f77_05e3	7f77:05ed	7b20:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
 warlords2-classic	1.02	8065:0000	game_screen_start	8065:0026	8065:1732	w2c_setTurnOrder	UNCONDITIONAL_CALL
 warlords2-classic	1.02	8065:0000	game_screen_start	8065:002b	8065:17f6	w2c_nextSide	UNCONDITIONAL_CALL
 warlords2-classic	1.02	8065:0000	game_screen_start	8065:003c	79fa:0000	w2c_startNewWorld	UNCONDITIONAL_CALL
 warlords2-classic	1.02	8065:0000	game_screen_start	8065:0118	8065:2123	w2c_turnLoop	UNCONDITIONAL_CALL
 warlords2-classic	1.02	8065:0519	FUN_8065_0519	8065:08cb	8065:225b	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.02	8065:092a	auto_err_error_cannot_open_file	8065:0965	197b:0005	w2c_loadPackedPicture	UNCONDITIONAL_CALL
 warlords2-classic	1.02	8065:0b3b	FUN_8065_0b3b	8065:0bd3	1c8c:01fd	w2c_moveHumanSelection	UNCONDITIONAL_CALL
 warlords2-classic	1.02	8065:0b3b	FUN_8065_0b3b	8065:0df9	1c8c:0007	w2c_setSelectedArmyDestination	UNCONDITIONAL_CALL
 warlords2-classic	1.02	8065:0ec9	FUN_8065_0ec9	8065:0ecc	8c07:019b	w2c_selectNextArmy	UNCONDITIONAL_CALL
@@ -545,6 +555,9 @@ warlords2-classic	1.02	8611:0dc7	FUN_8611_0dc7	8611:0dd0	8611:0e68	w2c_saveSideE
 warlords2-classic	1.02	8611:0e59	FUN_8611_0e59	8611:0e5d	8611:0d39	w2c_loadSideExploration	UNCONDITIONAL_CALL
 warlords2-classic	1.02	8611:13c8	FUN_8611_13c8	8611:1493	8611:0f6f	w2c_hiddenNeighbourMask	UNCONDITIONAL_CALL
 warlords2-classic	1.02	8611:13c8	FUN_8611_13c8	8611:151a	8611:0f6f	w2c_hiddenNeighbourMask	UNCONDITIONAL_CALL
+warlords2-classic	1.02	8611:1a79	FUN_8611_1a79	8611:1b8f	152a:0009	w2c_copyMapTile	UNCONDITIONAL_CALL
+warlords2-classic	1.02	8611:1a79	FUN_8611_1a79	8611:1ce1	152a:0009	w2c_copyMapTile	UNCONDITIONAL_CALL
+warlords2-classic	1.02	8611:1a79	FUN_8611_1a79	8611:1e08	152a:0009	w2c_copyMapTile	UNCONDITIONAL_CALL
 warlords2-classic	1.02	89e0:000a	FUN_89e0_000a	89e0:02e3	1c8c:0529	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.02	89e0:0356	FUN_89e0_0356	89e0:0375	1b62:007d	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.02	89e0:0d30	FUN_89e0_0d30	89e0:0d65	1b62:007d	w2c_armiesAtTile	UNCONDITIONAL_CALL
@@ -604,6 +617,9 @@ warlords2-classic	1.02a	17c0:04d8	FUN_17c0_04d8	17c0:0662	7ba0:0d03	w2c_configur
 warlords2-classic	1.02a	17c0:04d8	FUN_17c0_04d8	17c0:08ae	63bd:035e	w2c_sackCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	17c0:04d8	FUN_17c0_04d8	17c0:08b6	63bd:046b	w2c_pillageCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	17c0:04d8	FUN_17c0_04d8	17c0:08be	63bd:029f	w2c_razeCity	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	199b:0425	FUN_199b_0425	199b:04f9	197e:0006	w2c_loadPackedPicture	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	1a58:0007	FUN_1a58_0007	1a58:0236	7b15:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	1a58:0007	FUN_1a58_0007	1a58:0246	7b15:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1b6e:0401	FUN_1b6e_0401	1b6e:04bc	1b6e:0079	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1b6e:0401	FUN_1b6e_0401	1b6e:04dc	8c11:06eb	w2c_selectArmyGroup	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1b6e:0401	FUN_1b6e_0401	1b6e:0574	8287:044a	w2c_getCityAt	UNCONDITIONAL_CALL
@@ -1076,6 +1092,7 @@ warlords2-classic	1.02a	76fd:02e7	FUN_76fd_02e7	76fd:03a0	8287:0000	w2c_refreshM
 warlords2-classic	1.02a	76fd:02e7	FUN_76fd_02e7	76fd:03b1	1555:0d9e	w2c_setTerrain	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	76fd:0434	FUN_76fd_0434	76fd:05f4	860e:113b	w2c_initSeen	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	76fd:0434	FUN_76fd_0434	76fd:08c4	61ff:0dff	w2c_readSavedOpponents	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	76fd:0434	FUN_76fd_0434	76fd:094e	7b15:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	76fd:13da	FUN_76fd_13da	76fd:1465	8287:03f9	w2c_countCitiesOwned	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	76fd:13da	FUN_76fd_13da	76fd:146a	8287:02bf	w2c_computeUpkeep	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	76fd:13da	FUN_76fd_13da	76fd:146f	8287:0372	w2c_recalcIncome	UNCONDITIONAL_CALL
@@ -1084,7 +1101,10 @@ warlords2-classic	1.02a	76fd:16fe	FUN_76fd_16fe	76fd:17ca	645f:016b	w2c_makeCity
 warlords2-classic	1.02a	76fd:16fe	FUN_76fd_16fe	76fd:1847	678f:16cd	w2c_dropDeadHeroItems	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	76fd:16fe	FUN_76fd_16fe	76fd:1861	1b6e:03ba	w2c_releaseArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	76fd:16fe	FUN_76fd_16fe	76fd:18dd	8287:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	7893:0059	FUN_7893_0059	7893:009f	197e:0006	w2c_loadPackedPicture	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	79cc:0054	FUN_79cc_0054	79cc:006d	197e:0006	w2c_loadPackedPicture	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	7ba0:0000	FUN_7ba0_0000	7ba0:0080	7ba0:0199	w2c_prepareScenarioData	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	7ba0:0000	FUN_7ba0_0000	7ba0:009e	7b15:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	7ba0:0000	FUN_7ba0_0000	7ba0:00f0	7ba0:0d03	w2c_configureSetupSides	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	7ba0:0f8d	FUN_7ba0_0f8d	7ba0:0fed	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	7ba0:10ed	FUN_7ba0_10ed	7ba0:10fd	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
@@ -1100,11 +1120,14 @@ warlords2-classic	1.02a	7dcf:026f	FUN_7dcf_026f	7dcf:070e	805e:225b	w2c_gameTurn
 warlords2-classic	1.02a	7dcf:026f	FUN_7dcf_026f	7dcf:095c	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	7ec3:0356	dice_seed	7ec3:036d	1000:1ff9	w2c_srand	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	7ec3:052f	FUN_7ec3_052f	7ec3:0595	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	7f6f:0000	FUN_7f6f_0000	7f6f:0046	7b15:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	7f6f:05e3	FUN_7f6f_05e3	7f6f:05ed	7b15:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	805e:0000	FUN_805e_0000	805e:0026	805e:1732	w2c_setTurnOrder	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	805e:0000	FUN_805e_0000	805e:002b	805e:17f6	w2c_nextSide	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	805e:0000	FUN_805e_0000	805e:003c	79e9:0000	w2c_startNewWorld	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	805e:0000	FUN_805e_0000	805e:0118	805e:2123	w2c_turnLoop	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	805e:0519	FUN_805e_0519	805e:08cb	805e:225b	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	805e:092a	FUN_805e_092a	805e:0965	197e:0006	w2c_loadPackedPicture	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	805e:0b3b	FUN_805e_0b3b	805e:0bd3	1c98:01f9	w2c_moveHumanSelection	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	805e:0b3b	FUN_805e_0b3b	805e:0df9	1c98:0003	w2c_setSelectedArmyDestination	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	805e:0ec9	FUN_805e_0ec9	805e:0ecc	8c11:019b	w2c_selectNextArmy	UNCONDITIONAL_CALL
@@ -1141,6 +1164,9 @@ warlords2-classic	1.02a	860e:0dc7	FUN_860e_0dc7	860e:0dd0	860e:0e68	w2c_saveSide
 warlords2-classic	1.02a	860e:0e59	FUN_860e_0e59	860e:0e5d	860e:0d39	w2c_loadSideExploration	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	860e:13c8	FUN_860e_13c8	860e:1493	860e:0f6f	w2c_hiddenNeighbourMask	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	860e:13c8	FUN_860e_13c8	860e:151a	860e:0f6f	w2c_hiddenNeighbourMask	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	860e:1a79	FUN_860e_1a79	860e:1b97	152a:0009	w2c_copyMapTile	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	860e:1a79	FUN_860e_1a79	860e:1cf9	152a:0009	w2c_copyMapTile	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	860e:1a79	FUN_860e_1a79	860e:1e30	152a:0009	w2c_copyMapTile	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	89e7:000a	FUN_89e7_000a	89e7:02e3	1c98:0525	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	89e7:0356	FUN_89e7_0356	89e7:0375	1b6e:0079	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	89e7:0d30	FUN_89e7_0d30	89e7:0d65	1b6e:0079	w2c_armiesAtTile	UNCONDITIONAL_CALL
@@ -1198,6 +1224,10 @@ warlords2-classic	1.11	1800:04e8	FUN_1800_04e8	1800:0682	7ee0:0d81	w2c_configure
 warlords2-classic	1.11	1800:04e8	FUN_1800_04e8	1800:08ce	662e:036e	w2c_sackCity	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1800:04e8	FUN_1800_04e8	1800:08d6	662e:04b8	w2c_pillageCity	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1800:04e8	FUN_1800_04e8	1800:08de	662e:02af	w2c_razeCity	UNCONDITIONAL_CALL
+warlords2-classic	1.11	19de:05dd	FUN_19de_05dd	19de:0797	19c0:000c	w2c_loadPackedPicture	UNCONDITIONAL_CALL
+warlords2-classic	1.11	19de:0a46	FUN_19de_0a46	19de:0b51	19c0:000c	w2c_loadPackedPicture	UNCONDITIONAL_CALL
+warlords2-classic	1.11	1b16:0007	FUN_1b16_0007	1b16:0236	7e55:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
+warlords2-classic	1.11	1b16:0007	FUN_1b16_0007	1b16:0246	7e55:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1b54:0444	FUN_1b54_0444	1b54:045e	6a39:12a7	w2c_fightNeutralCity	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1c4e:040d	FUN_1c4e_040d	1c4e:04c8	1c4e:0085	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1c4e:040d	FUN_1c4e_040d	1c4e:04e8	8fc5:06f6	w2c_selectArmyGroup	UNCONDITIONAL_CALL
@@ -1683,6 +1713,7 @@ warlords2-classic	1.11	79cd:03f7	FUN_79cd_03f7	79cd:04b0	8637:0000	w2c_refreshMa
 warlords2-classic	1.11	79cd:03f7	FUN_79cd_03f7	79cd:04c1	1592:0dcf	w2c_setTerrain	UNCONDITIONAL_CALL
 warlords2-classic	1.11	79cd:0544	FUN_79cd_0544	79cd:0704	89bc:1153	w2c_initSeen	UNCONDITIONAL_CALL
 warlords2-classic	1.11	79cd:0544	FUN_79cd_0544	79cd:0a14	6470:0dff	w2c_readSavedOpponents	UNCONDITIONAL_CALL
+warlords2-classic	1.11	79cd:0544	FUN_79cd_0544	79cd:0b9b	7e55:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
 warlords2-classic	1.11	79cd:1754	FUN_79cd_1754	79cd:17df	8637:03f9	w2c_countCitiesOwned	UNCONDITIONAL_CALL
 warlords2-classic	1.11	79cd:1754	FUN_79cd_1754	79cd:17e4	8637:02bf	w2c_computeUpkeep	UNCONDITIONAL_CALL
 warlords2-classic	1.11	79cd:1754	FUN_79cd_1754	79cd:17e9	8637:0372	w2c_recalcIncome	UNCONDITIONAL_CALL
@@ -1691,7 +1722,10 @@ warlords2-classic	1.11	79cd:1a78	FUN_79cd_1a78	79cd:1b44	66d9:016b	w2c_makeCityR
 warlords2-classic	1.11	79cd:1a78	FUN_79cd_1a78	79cd:1bc1	6a39:1728	w2c_dropDeadHeroItems	UNCONDITIONAL_CALL
 warlords2-classic	1.11	79cd:1a78	FUN_79cd_1a78	79cd:1bdb	1c4e:03c6	w2c_releaseArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.11	79cd:1a78	FUN_79cd_1a78	79cd:1c57	8637:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
+warlords2-classic	1.11	7baf:0059	FUN_7baf_0059	7baf:009f	19c0:000c	w2c_loadPackedPicture	UNCONDITIONAL_CALL
+warlords2-classic	1.11	7d0c:0054	FUN_7d0c_0054	7d0c:006d	19c0:000c	w2c_loadPackedPicture	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:0000	FUN_7ee0_0000	7ee0:0080	7ee0:0199	w2c_prepareScenarioData	UNCONDITIONAL_CALL
+warlords2-classic	1.11	7ee0:0000	FUN_7ee0_0000	7ee0:009e	7e55:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:0000	FUN_7ee0_0000	7ee0:00f0	7ee0:0d81	w2c_configureSetupSides	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:1016	FUN_7ee0_1016	7ee0:1076	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:1176	FUN_7ee0_1176	7ee0:1186	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
@@ -1706,6 +1740,8 @@ warlords2-classic	1.11	8123:026f	FUN_8123_026f	8123:070e	840c:2276	w2c_gameTurn	
 warlords2-classic	1.11	8123:026f	FUN_8123_026f	8123:095c	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8217:0356	dice_seed	8217:036d	1000:1ff9	w2c_srand	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8217:052f	FUN_8217_052f	8217:0595	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
+warlords2-classic	1.11	82c3:0000	FUN_82c3_0000	82c3:0046	7e55:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
+warlords2-classic	1.11	82c3:0800	FUN_82c3_0800	82c3:080a	7e55:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
 warlords2-classic	1.11	82c3:087e	FUN_82c3_087e	82c3:088e	7c76:03d9	w2c_listHeroInventory	UNCONDITIONAL_CALL
 warlords2-classic	1.11	82c3:0999	FUN_82c3_0999	82c3:09a9	7c76:03d9	w2c_listHeroInventory	UNCONDITIONAL_CALL
 warlords2-classic	1.11	82c3:0ab4	FUN_82c3_0ab4	82c3:0adf	7c76:03d9	w2c_listHeroInventory	UNCONDITIONAL_CALL
@@ -1714,6 +1750,7 @@ warlords2-classic	1.11	840c:0000	FUN_840c_0000	840c:002b	840c:1811	w2c_nextSide	
 warlords2-classic	1.11	840c:0000	FUN_840c_0000	840c:003c	7d29:0000	w2c_startNewWorld	UNCONDITIONAL_CALL
 warlords2-classic	1.11	840c:0000	FUN_840c_0000	840c:0118	840c:213e	w2c_turnLoop	UNCONDITIONAL_CALL
 warlords2-classic	1.11	840c:0519	FUN_840c_0519	840c:08e6	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.11	840c:0945	FUN_840c_0945	840c:0980	19c0:000c	w2c_loadPackedPicture	UNCONDITIONAL_CALL
 warlords2-classic	1.11	840c:0b56	FUN_840c_0b56	840c:0bee	1d78:0205	w2c_moveHumanSelection	UNCONDITIONAL_CALL
 warlords2-classic	1.11	840c:0b56	FUN_840c_0b56	840c:0e14	1d78:000f	w2c_setSelectedArmyDestination	UNCONDITIONAL_CALL
 warlords2-classic	1.11	840c:0ee4	FUN_840c_0ee4	840c:0ee7	8fc5:019b	w2c_selectNextArmy	UNCONDITIONAL_CALL
@@ -1750,6 +1787,9 @@ warlords2-classic	1.11	89bc:0ddf	FUN_89bc_0ddf	89bc:0de8	89bc:0e80	w2c_saveSideE
 warlords2-classic	1.11	89bc:0e71	FUN_89bc_0e71	89bc:0e75	89bc:0d51	w2c_loadSideExploration	UNCONDITIONAL_CALL
 warlords2-classic	1.11	89bc:13e0	FUN_89bc_13e0	89bc:14ab	89bc:0f87	w2c_hiddenNeighbourMask	UNCONDITIONAL_CALL
 warlords2-classic	1.11	89bc:13e0	FUN_89bc_13e0	89bc:1532	89bc:0f87	w2c_hiddenNeighbourMask	UNCONDITIONAL_CALL
+warlords2-classic	1.11	89bc:1a91	FUN_89bc_1a91	89bc:1baf	1567:0002	w2c_copyMapTile	UNCONDITIONAL_CALL
+warlords2-classic	1.11	89bc:1a91	FUN_89bc_1a91	89bc:1d11	1567:0002	w2c_copyMapTile	UNCONDITIONAL_CALL
+warlords2-classic	1.11	89bc:1a91	FUN_89bc_1a91	89bc:1e48	1567:0002	w2c_copyMapTile	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8d9b:000a	FUN_8d9b_000a	8d9b:02e3	1d78:0531	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8d9b:0356	FUN_8d9b_0356	8d9b:0375	1c4e:0085	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8d9b:0d30	FUN_8d9b_0d30	8d9b:0d65	1c4e:0085	w2c_armiesAtTile	UNCONDITIONAL_CALL

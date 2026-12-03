@@ -11,7 +11,22 @@ The C library reconstructs the resident pathfinder, AI area scan, terrain costin
 
 The caller owns the cache and move buffers. The original used DOS memory handles and far pointers. The API takes the move’s 200 path bytes inline and preserves the DOS cache record layout. Caller-provided coordinates and slot numbers should describe a valid Classic game state. The movement-step API rejects direction indices outside 0–8. The original indexed adjacent memory for invalid inputs. Its upper-edge checks use equality with 112 and 156. The native code retains those exact comparisons.
 
-Classic calls the map-distance service indirectly. Its initializer registers `lordsDistance`, the default implementation for both the movement dispatcher and cache. When measuring an occupied slot, the cache passes the stored destination first, followed by the stored origin. The renderer and the `andTrackIt` debug display are outside this library.
+Classic calls the map-distance service indirectly. Its initializer registers `lordsDistance`, the default implementation for both the movement dispatcher and cache. When measuring an occupied slot, the cache passes the stored destination first, followed by the stored origin. The movement library omits the `andTrackIt` debug display.
+
+## Terrain pictures and colours
+
+Classic stores four EGA bit planes in each packed picture. The decoder is shared with retail Warlords I down to the original instructions, apart from two relative calls to refill its input. With a local Classic installation the comparison loads every `.PCK`, compares all four planes, and draws the 192 tiles from both scenery sheets. It also compares the terrain layer for a nine-by-nine area in each of the six shipped scenarios. Classic's interactive board still uses text controls. [Picture and tile source](map_picture.c) · [Original executable comparisons](tests/map_picture_dos.py)
+
+One difference between releases is visible when a tile overlaps itself. Classic 1.02 copies the first four bytes of each row in one operation. Classic 1.02a and 1.11 copy two words in sequence, so the second read can see data just overwritten by the first. The original tile copier and its EGA output ports are exercised for all three releases. The palette comparison checks the three original palette selections and every valid component percentage against the colours sent to the BIOS.
+
+To rerun the comparison, supply the native comparison library, the directory containing the archived Classic research executables and analyses, and a local Classic installation. An optional fourth argument runs the 16-bit build's picture decoder and compares every plane digest as well.
+
+```powershell
+python src/modern/warlords2-classic/tests/map_picture_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" "C:/Games/Warlords II Classic" `
+  --dos-probe build/dos16/src/modern/warlords2-classic/warlords2_classic_picture_test.exe
+```
 
 ## Evidence
 

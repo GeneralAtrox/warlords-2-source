@@ -203,7 +203,7 @@ warlords2-classic	1.02	1000:5005	__isDST				223
 warlords2-classic	1.02	1000:50e4	write	___write	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		337
 warlords2-classic	1.02	1000:5235	_write	__write	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		60
 warlords2-classic	1.02	1000:5271	__xfflush				56
-warlords2-classic	1.02	152a:0009	FUN_152a_0009				374
+warlords2-classic	1.02	152a:0009	FUN_152a_0009			w2c_copyMapTile	374
 warlords2-classic	1.02	152a:017f	FUN_152a_017f				210
 warlords2-classic	1.02	152a:0251	FUN_152a_0251				17
 warlords2-classic	1.02	1550:002e	FUN_1550_002e				44
@@ -237,7 +237,7 @@ warlords2-classic	1.02	170b:006d	read	read	Community hand label in 1.02; verifie
 warlords2-classic	1.02	170b:008c	FUN_170b_008c				29
 warlords2-classic	1.02	170b:00a9	filelength	filelength	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		65
 warlords2-classic	1.02	1719:000a	FUN_1719_000a				77
-warlords2-classic	1.02	1719:0059	FUN_1719_0059				128
+warlords2-classic	1.02	1719:0059	FUN_1719_0059			w2c_decodePicturePlanes	128
 warlords2-classic	1.02	1726:0009	FUN_1726_0009				1145
 warlords2-classic	1.02	1771:0001	FUN_1771_0001				169
 warlords2-classic	1.02	177b:0015	FUN_177b_0015				11
@@ -286,7 +286,7 @@ warlords2-classic	1.02	18a9:07ed	FUN_18a9_07ed				76
 warlords2-classic	1.02	18a9:0839	FUN_18a9_0839				76
 warlords2-classic	1.02	18a9:0885	FUN_18a9_0885				17
 warlords2-classic	1.02	18a9:0896	FUN_18a9_0896				1155
-warlords2-classic	1.02	197b:0005	auto_str_cannot_allocate_this_newbm				457
+warlords2-classic	1.02	197b:0005	auto_str_cannot_allocate_this_newbm			w2c_loadPackedPicture	457
 warlords2-classic	1.02	1997:003a	FUN_1997_003a				44
 warlords2-classic	1.02	1997:0066	FUN_1997_0066				60
 warlords2-classic	1.02	1997:00a2	FUN_1997_00a2				135
@@ -1283,9 +1283,9 @@ warlords2-classic	1.02	7ae8:01af	FUN_7ae8_01af				237
 warlords2-classic	1.02	7ae8:029c	FUN_7ae8_029c				60
 warlords2-classic	1.02	7ae8:02d8	FUN_7ae8_02d8				105
 warlords2-classic	1.02	7ae8:0341	FUN_7ae8_0341				36
-warlords2-classic	1.02	7b20:0000	auto_file_standard_pal				499
+warlords2-classic	1.02	7b20:0000	auto_file_standard_pal			w2c_setGamePalette	499
 warlords2-classic	1.02	7b20:01f3	FUN_7b20_01f3				54
-warlords2-classic	1.02	7b20:0229	FUN_7b20_0229				125
+warlords2-classic	1.02	7b20:0229	FUN_7b20_0229			w2c_readPaletteFile	125
 warlords2-classic	1.02	7b4c:0000	FUN_7b4c_0000				136
 warlords2-classic	1.02	7b4c:0088	FUN_7b4c_0088				90
 warlords2-classic	1.02	7b4c:00e2	FUN_7b4c_00e2				203
@@ -1795,7 +1795,7 @@ warlords2-classic	1.02a	1000:5005	FUN_1000_5005				223
 warlords2-classic	1.02a	1000:50e4	FUN_1000_50e4	___write	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		337
 warlords2-classic	1.02a	1000:5235	FUN_1000_5235	__write	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		60
 warlords2-classic	1.02a	1000:5271	FUN_1000_5271				56
-warlords2-classic	1.02a	152a:0009	FUN_152a_0009				374
+warlords2-classic	1.02a	152a:0009	FUN_152a_0009			w2c_copyMapTile	374
 warlords2-classic	1.02a	152a:017f	FUN_152a_017f				210
 warlords2-classic	1.02a	152a:0251	FUN_152a_0251				17
 warlords2-classic	1.02a	1550:002e	FUN_1550_002e				44
@@ -1829,7 +1829,7 @@ warlords2-classic	1.02a	170b:006d	read	read	upstream label		31
 warlords2-classic	1.02a	170b:008c	FUN_170b_008c				29
 warlords2-classic	1.02a	170b:00a9	filelength	filelength	upstream label		65
 warlords2-classic	1.02a	1719:000a	FUN_1719_000a				77
-warlords2-classic	1.02a	1719:0059	FUN_1719_0059				128
+warlords2-classic	1.02a	1719:0059	FUN_1719_0059			w2c_decodePicturePlanes	128
 warlords2-classic	1.02a	1726:0009	FUN_1726_0009				1145
 warlords2-classic	1.02a	1771:0001	FUN_1771_0001				169
 warlords2-classic	1.02a	177b:0015	FUN_177b_0015				11
@@ -1877,7 +1877,7 @@ warlords2-classic	1.02a	18ac:07ee	FUN_18ac_07ee				76
 warlords2-classic	1.02a	18ac:083a	FUN_18ac_083a				76
 warlords2-classic	1.02a	18ac:0886	FUN_18ac_0886				17
 warlords2-classic	1.02a	18ac:0897	FUN_18ac_0897				1155
-warlords2-classic	1.02a	197e:0006	FUN_197e_0006				473
+warlords2-classic	1.02a	197e:0006	FUN_197e_0006			w2c_loadPackedPicture	473
 warlords2-classic	1.02a	199b:003b	FUN_199b_003b				44
 warlords2-classic	1.02a	199b:0067	FUN_199b_0067				65
 warlords2-classic	1.02a	199b:00a8	FUN_199b_00a8				118
@@ -2881,9 +2881,9 @@ warlords2-classic	1.02a	7add:01af	FUN_7add_01af				237
 warlords2-classic	1.02a	7add:029c	FUN_7add_029c				60
 warlords2-classic	1.02a	7add:02d8	FUN_7add_02d8				105
 warlords2-classic	1.02a	7add:0341	FUN_7add_0341				36
-warlords2-classic	1.02a	7b15:0000	FUN_7b15_0000				499
+warlords2-classic	1.02a	7b15:0000	FUN_7b15_0000			w2c_setGamePalette	499
 warlords2-classic	1.02a	7b15:01f3	FUN_7b15_01f3				54
-warlords2-classic	1.02a	7b15:0229	FUN_7b15_0229				125
+warlords2-classic	1.02a	7b15:0229	FUN_7b15_0229			w2c_readPaletteFile	125
 warlords2-classic	1.02a	7b41:0000	FUN_7b41_0000				136
 warlords2-classic	1.02a	7b41:0088	FUN_7b41_0088				90
 warlords2-classic	1.02a	7b41:00e2	FUN_7b41_00e2				203
@@ -3401,7 +3401,7 @@ warlords2-classic	1.11	1000:53ce	FUN_1000_53ce				223
 warlords2-classic	1.11	1000:54ad	FUN_1000_54ad	___write	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		337
 warlords2-classic	1.11	1000:55fe	FUN_1000_55fe	__write	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		60
 warlords2-classic	1.11	1000:563a	FUN_1000_563a				56
-warlords2-classic	1.11	1567:0002	FUN_1567_0002				374
+warlords2-classic	1.11	1567:0002	FUN_1567_0002			w2c_copyMapTile	374
 warlords2-classic	1.11	1567:0178	FUN_1567_0178				210
 warlords2-classic	1.11	1567:024a	FUN_1567_024a				17
 warlords2-classic	1.11	158c:0038	FUN_158c_0038				44
@@ -3436,7 +3436,7 @@ warlords2-classic	1.11	174b:0071	read	read	upstream label		31
 warlords2-classic	1.11	174b:0090	FUN_174b_0090				29
 warlords2-classic	1.11	174b:00ad	filelength	filelength	upstream label		65
 warlords2-classic	1.11	1759:000e	FUN_1759_000e				77
-warlords2-classic	1.11	1759:005d	FUN_1759_005d				128
+warlords2-classic	1.11	1759:005d	FUN_1759_005d			w2c_decodePicturePlanes	128
 warlords2-classic	1.11	17b1:0005	FUN_17b1_0005				169
 warlords2-classic	1.11	17bb:0019	FUN_17bb_0019				11
 warlords2-classic	1.11	17bb:0024	FUN_17bb_0024				29
@@ -3485,7 +3485,7 @@ warlords2-classic	1.11	18ef:07e4	FUN_18ef_07e4				76
 warlords2-classic	1.11	18ef:0830	FUN_18ef_0830				76
 warlords2-classic	1.11	18ef:087c	FUN_18ef_087c				17
 warlords2-classic	1.11	18ef:088d	FUN_18ef_088d				1155
-warlords2-classic	1.11	19c0:000c	FUN_19c0_000c				473
+warlords2-classic	1.11	19c0:000c	FUN_19c0_000c			w2c_loadPackedPicture	473
 warlords2-classic	1.11	19de:0031	FUN_19de_0031				44
 warlords2-classic	1.11	19de:005d	FUN_19de_005d				65
 warlords2-classic	1.11	19de:009e	FUN_19de_009e				568
@@ -4516,9 +4516,9 @@ warlords2-classic	1.11	7e1d:01af	FUN_7e1d_01af				237
 warlords2-classic	1.11	7e1d:029c	FUN_7e1d_029c				60
 warlords2-classic	1.11	7e1d:02d8	FUN_7e1d_02d8				105
 warlords2-classic	1.11	7e1d:0341	FUN_7e1d_0341				36
-warlords2-classic	1.11	7e55:0000	FUN_7e55_0000				499
+warlords2-classic	1.11	7e55:0000	FUN_7e55_0000			w2c_setGamePalette	499
 warlords2-classic	1.11	7e55:01f3	FUN_7e55_01f3				54
-warlords2-classic	1.11	7e55:0229	FUN_7e55_0229				125
+warlords2-classic	1.11	7e55:0229	FUN_7e55_0229			w2c_readPaletteFile	125
 warlords2-classic	1.11	7e81:0000	FUN_7e81_0000				136
 warlords2-classic	1.11	7e81:0088	FUN_7e81_0088				90
 warlords2-classic	1.11	7e81:00e2	FUN_7e81_00e2				203

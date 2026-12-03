@@ -153,6 +153,7 @@ warlords2-classic	1.02	w2c_issueSoloExpeditionOrder	623c:0ae7	623c:0c72	w2c_stac
 warlords2-classic	1.02	w2c_loadItemPool	66d4:04ef	66d4:06b1	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_loadItemPool	66d4:04ef	66d4:06ff	w2c_itemReserved	66d4:08f4	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_loadItemPool	66d4:04ef	66d4:0738	w2c_itemReserved	66d4:08f4	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_loadPackedPicture	197b:0005	197b:016d	w2c_decodePicturePlanes	1719:0059	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_makeCityRuins	649c:016b	649c:0179	w2c_getCityAt	828e:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_marchComputerArmies	5ad0:0000	5ad0:009f	w2c_selectArmyGroup	8c07:06eb	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_marchComputerArmies	5ad0:0000	5ad0:0264	w2c_marchComputerStack	1a8b:0001	UNCONDITIONAL_CALL
@@ -256,6 +257,7 @@ warlords2-classic	1.02	w2c_sendToPassiveNeutral	57ea:06c7	57ea:0923	w2c_nearestA
 warlords2-classic	1.02	w2c_setCityProduction	623c:0e5a	623c:0e69	w2c_citySlotOfType	7087:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_setCityProduction	623c:0e5a	623c:0ea3	w2c_gameTurn	8065:225b	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_setCityProduction	623c:0e5a	623c:0ef0	w2c_vectorCityTo	623c:0f10	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_setGamePalette	7b20:0000	7b20:0079	w2c_readPaletteFile	7b20:0229	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_setLegal	1555:08bf	1555:0928	w2c_resetLegal	1555:0bde	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_setMoveMemory	1555:02f2	1555:034b	w2c_clearStorePaths	1555:0350	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_setSelectedArmyDestination	1c8c:0007	1c8c:0117	w2c_setMoveData	1555:1868	UNCONDITIONAL_CALL
@@ -509,6 +511,7 @@ warlords2-classic	1.02a	w2c_issueSoloExpeditionOrder	61ff:0ae7	61ff:0c72	w2c_sta
 warlords2-classic	1.02a	w2c_loadItemPool	6697:04ef	6697:06b1	w2c_dice	7ec3:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_loadItemPool	6697:04ef	6697:06ff	w2c_itemReserved	6697:08f4	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_loadItemPool	6697:04ef	6697:0738	w2c_itemReserved	6697:08f4	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_loadPackedPicture	197e:0006	197e:0176	w2c_decodePicturePlanes	1719:0059	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_makeCityRuins	645f:016b	645f:0179	w2c_getCityAt	8287:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_marchComputerArmies	5a90:0000	5a90:00a9	w2c_selectArmyGroup	8c11:06eb	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_marchComputerArmies	5a90:0000	5a90:026e	w2c_marchComputerStack	1a96:000d	UNCONDITIONAL_CALL
@@ -612,6 +615,7 @@ warlords2-classic	1.02a	w2c_sendToPassiveNeutral	57aa:06c7	57aa:0923	w2c_nearest
 warlords2-classic	1.02a	w2c_setCityProduction	61ff:0e5a	61ff:0e69	w2c_citySlotOfType	7054:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_setCityProduction	61ff:0e5a	61ff:0ea3	w2c_gameTurn	805e:225b	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_setCityProduction	61ff:0e5a	61ff:0ef0	w2c_vectorCityTo	61ff:0f10	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_setGamePalette	7b15:0000	7b15:0079	w2c_readPaletteFile	7b15:0229	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_setLegal	1555:08bf	1555:0928	w2c_resetLegal	1555:0bde	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_setMoveMemory	1555:02f2	1555:034b	w2c_clearStorePaths	1555:0350	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_setSelectedArmyDestination	1c98:0003	1c98:0113	w2c_setMoveData	1555:1868	UNCONDITIONAL_CALL
@@ -870,6 +874,7 @@ warlords2-classic	1.11	w2c_issueSoloExpeditionOrder	6470:0ae7	6470:0c72	w2c_stac
 warlords2-classic	1.11	w2c_loadItemPool	6920:0543	6920:0705	w2c_dice	8217:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_loadItemPool	6920:0543	6920:0753	w2c_itemReserved	6920:0948	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_loadItemPool	6920:0543	6920:078c	w2c_itemReserved	6920:0948	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_loadPackedPicture	19c0:000c	19c0:017c	w2c_decodePicturePlanes	1759:005d	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_makeCityRuins	66d9:016b	66d9:0179	w2c_getCityAt	8637:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_marchComputerArmies	5c85:0000	5c85:009f	w2c_selectArmyGroup	8fc5:06f6	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_marchComputerArmies	5c85:0000	5c85:0264	w2c_marchComputerStack	1b54:000d	UNCONDITIONAL_CALL
@@ -974,6 +979,7 @@ warlords2-classic	1.11	w2c_sendToPassiveNeutral	598c:06c9	598c:0925	w2c_nearestA
 warlords2-classic	1.11	w2c_setCityProduction	6470:0e5a	6470:0e69	w2c_citySlotOfType	7312:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_setCityProduction	6470:0e5a	6470:0ea3	w2c_gameTurn	840c:2276	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_setCityProduction	6470:0e5a	6470:0ef0	w2c_vectorCityTo	6470:0f10	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_setGamePalette	7e55:0000	7e55:0079	w2c_readPaletteFile	7e55:0229	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_setLegal	1592:08d6	1592:090c	w2c_resetLegal	1592:0bd0	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_setMoveMemory	1592:02ef	1592:0348	w2c_clearStorePaths	1592:034d	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_setSelectedArmyDestination	1d78:000f	1d78:011f	w2c_setMoveData	1592:189d	UNCONDITIONAL_CALL

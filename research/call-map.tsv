@@ -47,6 +47,7 @@ warlords2-classic	1.02	w2c_applyComputerCard	59bf:0d7b	59bf:10bb	w2c_dice	7ecb:0
 warlords2-classic	1.02	w2c_applyIncome	8cc6:0827	8cc6:082a	w2c_recalcIncome	828e:0372	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_applyIncome	8cc6:0827	8cc6:082f	w2c_computeUpkeep	828e:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_armyCanArrive	6f8c:0d4f	6f8c:0d5c	w2c_getCityAt	828e:044a	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_armyGroupCanFly	1c8c:07fa	1c8c:0886	w2c_heroFlightItems	66d4:08b4	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_armySlotForPlan	623c:1a4d	623c:1a61	w2c_bestProductionFor	623c:103d	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_armySlotForPlan	623c:1a4d	623c:1a77	w2c_citySlotOfType	7087:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_attackHumanLand	67cc:0000	67cc:0087	w2c_getCityAt	828e:044a	UNCONDITIONAL_CALL
@@ -241,6 +242,7 @@ warlords2-classic	1.02	w2c_sackCity	63fa:035e	63fa:03cb	w2c_dice	7ecb:02bf	UNCON
 warlords2-classic	1.02	w2c_scanThisArmyLoc	1555:1ab9	1555:1b02	w2c_testMovement	1555:000a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_scoreDiplomacy	484e:1063	484e:1152	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_scoreDiplomacy	484e:1063	484e:1199	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_selectArmyGroup	8c07:06eb	8c07:0728	w2c_sinkUnsupportedArmies	1b62:0ea0	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_selectArmyGroup	8c07:06eb	8c07:0888	w2c_stackMovementMode	1c8c:0529	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_selectCityNeighbours	623c:0749	623c:07b3	w2c_cityApproachCost	59bf:0a85	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_selectNextArmy	8c07:019b	8c07:01af	w2c_findNextAvailableArmy	8c07:040e	UNCONDITIONAL_CALL
@@ -308,6 +310,11 @@ warlords2-classic	1.02	w2c_setupRandomSites	66d4:0000	66d4:0493	w2c_dice	7ecb:02
 warlords2-classic	1.02	w2c_setupRandomSites	66d4:0000	66d4:04aa	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_setupRandomSites	66d4:0000	66d4:04bf	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_sideGoldPerCity	66d4:07cf	66d4:0821	w2c_listHeroInventory	796c:03d9	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_sinkUnsupportedArmies	1b62:0ea0	1b62:0fbe	w2c_armyGroupCanFly	1c8c:07fa	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_sinkUnsupportedArmies	1b62:0ea0	1b62:1026	w2c_releaseArmy	1b62:03be	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_sinkUnsupportedArmies	1b62:0ea0	1b62:1177	w2c_armyGroupCanFly	1c8c:07fa	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_sinkUnsupportedArmies	1b62:0ea0	1b62:11dc	w2c_releaseArmy	1b62:03be	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_sinkUnsupportedArmies	1b62:0ea0	1b62:122b	w2c_refreshMapOwners	828e:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_skipArmyGroup	8c07:0393	8c07:039d	w2c_markSelectedArmiesDone	8c07:08fb	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_skipArmyGroup	8c07:0393	8c07:03a1	w2c_selectNextArmy	8c07:019b	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_sortCityProduction	7087:1544	7087:15a7	w2c_armytypeLookup	7087:14ac	UNCONDITIONAL_CALL
@@ -402,6 +409,7 @@ warlords2-classic	1.02a	w2c_applyComputerCard	597f:0d7b	597f:10bb	w2c_dice	7ec3:
 warlords2-classic	1.02a	w2c_applyIncome	8cd0:088a	8cd0:088d	w2c_recalcIncome	8287:0372	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_applyIncome	8cd0:088a	8cd0:0892	w2c_computeUpkeep	8287:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_armyCanArrive	6f59:0d4f	6f59:0d5c	w2c_getCityAt	8287:044a	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_armyGroupCanFly	1c98:07f6	1c98:0882	w2c_heroFlightItems	6697:08b4	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_armySlotForPlan	61ff:1a54	61ff:1a68	w2c_bestProductionFor	61ff:103d	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_armySlotForPlan	61ff:1a54	61ff:1a7e	w2c_citySlotOfType	7054:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_attackHumanLand	678f:0000	678f:0087	w2c_getCityAt	8287:044a	UNCONDITIONAL_CALL
@@ -599,6 +607,7 @@ warlords2-classic	1.02a	w2c_sackCity	63bd:035e	63bd:03cb	w2c_dice	7ec3:02bf	UNCO
 warlords2-classic	1.02a	w2c_scanThisArmyLoc	1555:1ab9	1555:1b02	w2c_testMovement	1555:000a	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_scoreDiplomacy	480c:1063	480c:1152	w2c_dice	7ec3:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_scoreDiplomacy	480c:1063	480c:1199	w2c_dice	7ec3:02bf	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_selectArmyGroup	8c11:06eb	8c11:0728	w2c_sinkUnsupportedArmies	1b6e:0e9c	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_selectArmyGroup	8c11:06eb	8c11:0888	w2c_stackMovementMode	1c98:0525	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_selectCityNeighbours	61ff:0749	61ff:07b3	w2c_cityApproachCost	597f:0a85	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_selectNextArmy	8c11:019b	8c11:01af	w2c_findNextAvailableArmy	8c11:040e	UNCONDITIONAL_CALL
@@ -666,6 +675,11 @@ warlords2-classic	1.02a	w2c_setupRandomSites	6697:0000	6697:0493	w2c_dice	7ec3:0
 warlords2-classic	1.02a	w2c_setupRandomSites	6697:0000	6697:04aa	w2c_dice	7ec3:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_setupRandomSites	6697:0000	6697:04bf	w2c_dice	7ec3:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_sideGoldPerCity	6697:07cf	6697:0821	w2c_listHeroInventory	795a:03d9	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_sinkUnsupportedArmies	1b6e:0e9c	1b6e:0fba	w2c_armyGroupCanFly	1c98:07f6	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_sinkUnsupportedArmies	1b6e:0e9c	1b6e:1022	w2c_releaseArmy	1b6e:03ba	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_sinkUnsupportedArmies	1b6e:0e9c	1b6e:1173	w2c_armyGroupCanFly	1c98:07f6	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_sinkUnsupportedArmies	1b6e:0e9c	1b6e:11d8	w2c_releaseArmy	1b6e:03ba	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_sinkUnsupportedArmies	1b6e:0e9c	1b6e:1227	w2c_refreshMapOwners	8287:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_skipArmyGroup	8c11:0393	8c11:039d	w2c_markSelectedArmiesDone	8c11:08fb	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_skipArmyGroup	8c11:0393	8c11:03a1	w2c_selectNextArmy	8c11:019b	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_sortCityProduction	7054:159a	7054:15fd	w2c_armytypeLookup	7054:1502	UNCONDITIONAL_CALL
@@ -761,6 +775,7 @@ warlords2-classic	1.11	w2c_applyComputerCard	5b61:0d7b	5b61:10b1	w2c_dice	8217:0
 warlords2-classic	1.11	w2c_applyIncome	9085:085d	9085:0863	w2c_recalcIncome	8637:0372	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_applyIncome	9085:085d	9085:0868	w2c_computeUpkeep	8637:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_armyCanArrive	7217:0d4f	7217:0d5c	w2c_getCityAt	8637:044a	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_armyGroupCanFly	1d78:0822	1d78:08ae	w2c_heroFlightItems	6920:0908	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_armySlotForPlan	6470:1a4f	6470:1a63	w2c_bestProductionFor	6470:103d	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_armySlotForPlan	6470:1a4f	6470:1a79	w2c_citySlotOfType	7312:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_attackHumanLand	6a39:0000	6a39:0087	w2c_getCityAt	8637:044a	UNCONDITIONAL_CALL
@@ -963,6 +978,7 @@ warlords2-classic	1.11	w2c_sackCity	662e:036e	662e:0418	w2c_dice	8217:02bf	UNCON
 warlords2-classic	1.11	w2c_scanThisArmyLoc	1592:1aee	1592:1b37	w2c_testMovement	1592:0004	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_scoreDiplomacy	49aa:1063	49aa:1152	w2c_dice	8217:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_scoreDiplomacy	49aa:1063	49aa:1199	w2c_dice	8217:02bf	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_selectArmyGroup	8fc5:06f6	8fc5:0733	w2c_sinkUnsupportedArmies	1c4e:0ea8	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_selectArmyGroup	8fc5:06f6	8fc5:0893	w2c_stackMovementMode	1d78:0531	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_selectCityNeighbours	6470:0749	6470:07b3	w2c_cityApproachCost	5b61:0a85	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_selectNextArmy	8fc5:019b	8fc5:01af	w2c_findNextAvailableArmy	8fc5:0419	Original PUSH CS; CALL rel16, executed by tests/fortified_site_dos.py
@@ -1032,6 +1048,11 @@ warlords2-classic	1.11	w2c_setupRandomSites	6920:0000	6920:04e7	w2c_dice	8217:02
 warlords2-classic	1.11	w2c_setupRandomSites	6920:0000	6920:04fe	w2c_dice	8217:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_setupRandomSites	6920:0000	6920:0513	w2c_dice	8217:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_sideGoldPerCity	6920:0823	6920:0875	w2c_listHeroInventory	7c76:03d9	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_sinkUnsupportedArmies	1c4e:0ea8	1c4e:0fc6	w2c_armyGroupCanFly	1d78:0822	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_sinkUnsupportedArmies	1c4e:0ea8	1c4e:102e	w2c_releaseArmy	1c4e:03c6	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_sinkUnsupportedArmies	1c4e:0ea8	1c4e:117f	w2c_armyGroupCanFly	1d78:0822	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_sinkUnsupportedArmies	1c4e:0ea8	1c4e:11e4	w2c_releaseArmy	1c4e:03c6	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_sinkUnsupportedArmies	1c4e:0ea8	1c4e:1233	w2c_refreshMapOwners	8637:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_skipArmyGroup	8fc5:039e	8fc5:03a8	w2c_markSelectedArmiesDone	8fc5:0906	Original PUSH CS; CALL rel16, executed by tests/assigned_orders_dos.py
 warlords2-classic	1.11	w2c_skipArmyGroup	8fc5:039e	8fc5:03ac	w2c_selectNextArmy	8fc5:019b	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_sortCityProduction	7312:164c	7312:16af	w2c_armytypeLookup	7312:15b4	UNCONDITIONAL_CALL

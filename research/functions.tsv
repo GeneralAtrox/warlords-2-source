@@ -341,14 +341,14 @@ warlords2-classic	1.02	1b62:0a03	FUN_1b62_0a03				731
 warlords2-classic	1.02	1b62:0cde	FUN_1b62_0cde				167
 warlords2-classic	1.02	1b62:0d85	FUN_1b62_0d85			w2c_clearSingleArmyGroups	278
 warlords2-classic	1.02	1b62:0e9b	FUN_1b62_0e9b				5
-warlords2-classic	1.02	1b62:0ea0	auto_ui_armies_sunk				1031
+warlords2-classic	1.02	1b62:0ea0	auto_ui_armies_sunk			w2c_sinkUnsupportedArmies	1031
 warlords2-classic	1.02	1c8c:0007	FUN_1c8c_0007			w2c_setSelectedArmyDestination	400
 warlords2-classic	1.02	1c8c:0197	auto_str_move_mouse_to_drag				84
 warlords2-classic	1.02	1c8c:01fd	auto_tutorial_hook_2			w2c_moveHumanSelection	546
 warlords2-classic	1.02	1c8c:041f	FUN_1c8c_041f			w2c_stepSelectedGroup	165
 warlords2-classic	1.02	1c8c:04c4	FUN_1c8c_04c4			w2c_moveAssignedGroups	101
 warlords2-classic	1.02	1c8c:0529	stack_movement_mode			w2c_stackMovementMode	721
-warlords2-classic	1.02	1c8c:07fa	FUN_1c8c_07fa				280
+warlords2-classic	1.02	1c8c:07fa	FUN_1c8c_07fa			w2c_armyGroupCanFly	280
 warlords2-classic	1.02	1c8c:0912	FUN_1c8c_0912				81
 warlords2-classic	1.02	1c8c:0963	FUN_1c8c_0963			w2c_projectRoute	107
 warlords2-classic	1.02	1d28:000e	FUN_1d28_000e				229
@@ -1933,14 +1933,14 @@ warlords2-classic	1.02a	1b6e:09ff	FUN_1b6e_09ff				731
 warlords2-classic	1.02a	1b6e:0cda	FUN_1b6e_0cda				167
 warlords2-classic	1.02a	1b6e:0d81	FUN_1b6e_0d81			w2c_clearSingleArmyGroups	278
 warlords2-classic	1.02a	1b6e:0e97	FUN_1b6e_0e97				5
-warlords2-classic	1.02a	1b6e:0e9c	FUN_1b6e_0e9c				1031
+warlords2-classic	1.02a	1b6e:0e9c	FUN_1b6e_0e9c			w2c_sinkUnsupportedArmies	1031
 warlords2-classic	1.02a	1c98:0003	FUN_1c98_0003			w2c_setSelectedArmyDestination	400
 warlords2-classic	1.02a	1c98:0193	FUN_1c98_0193				84
 warlords2-classic	1.02a	1c98:01f9	FUN_1c98_01f9			w2c_moveHumanSelection	546
 warlords2-classic	1.02a	1c98:041b	FUN_1c98_041b			w2c_stepSelectedGroup	165
 warlords2-classic	1.02a	1c98:04c0	FUN_1c98_04c0			w2c_moveAssignedGroups	101
 warlords2-classic	1.02a	1c98:0525	FUN_1c98_0525			w2c_stackMovementMode	721
-warlords2-classic	1.02a	1c98:07f6	FUN_1c98_07f6				280
+warlords2-classic	1.02a	1c98:07f6	FUN_1c98_07f6			w2c_armyGroupCanFly	280
 warlords2-classic	1.02a	1c98:090e	FUN_1c98_090e				81
 warlords2-classic	1.02a	1c98:095f	FUN_1c98_095f			w2c_projectRoute	107
 warlords2-classic	1.02a	1d34:000a	FUN_1d34_000a				229
@@ -3545,14 +3545,14 @@ warlords2-classic	1.11	1c4e:0a0b	FUN_1c4e_0a0b				731
 warlords2-classic	1.11	1c4e:0ce6	FUN_1c4e_0ce6				167
 warlords2-classic	1.11	1c4e:0d8d	FUN_1c4e_0d8d			w2c_clearSingleArmyGroups	278
 warlords2-classic	1.11	1c4e:0ea3	FUN_1c4e_0ea3				5
-warlords2-classic	1.11	1c4e:0ea8	FUN_1c4e_0ea8				1031
+warlords2-classic	1.11	1c4e:0ea8	FUN_1c4e_0ea8			w2c_sinkUnsupportedArmies	1031
 warlords2-classic	1.11	1d78:000f	FUN_1d78_000f			w2c_setSelectedArmyDestination	400
 warlords2-classic	1.11	1d78:019f	FUN_1d78_019f				84
 warlords2-classic	1.11	1d78:0205	FUN_1d78_0205			w2c_moveHumanSelection	546
 warlords2-classic	1.11	1d78:0427	FUN_1d78_0427			w2c_stepSelectedGroup	165
 warlords2-classic	1.11	1d78:04cc	FUN_1d78_04cc			w2c_moveAssignedGroups	101
 warlords2-classic	1.11	1d78:0531	FUN_1d78_0531			w2c_stackMovementMode	753
-warlords2-classic	1.11	1d78:0822	FUN_1d78_0822				280
+warlords2-classic	1.11	1d78:0822	FUN_1d78_0822			w2c_armyGroupCanFly	280
 warlords2-classic	1.11	1d78:093a	FUN_1d78_093a				81
 warlords2-classic	1.11	1d78:098b	FUN_1d78_098b			w2c_projectRoute	107
 warlords2-classic	1.11	1e17:0006	FUN_1e17_0006				229

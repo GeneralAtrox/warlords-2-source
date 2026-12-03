@@ -117,6 +117,8 @@ static void show_battle(void);
 
 static int16_t service(W2cTurn *t, W2cTurnEvent event, int16_t arg)
 {
+    if (event == W2C_SHOW_ARMIES_SUNK)
+        printf("%d %s sank.\n", arg, arg == 1 ? "army" : "armies");
     if (event == W2C_SHOW_COMPUTER_BATTLE)
         show_battle();
     if (event == W2C_ROLL_DIPLOMACY)
@@ -635,7 +637,8 @@ static void command_loop(void)
                 puts("Choose an active army.");
                 continue;
             }
-            w2c_selectArmyGroup(&turn, &armies[index]);
+            if (!w2c_selectArmyGroup(&turn, &armies[index]))
+                continue;
             int count = world.group_count;
             w2c_defendSelectedArmies(&turn);
             printf("Ordered %d to defend at %d,%d.\n", count, armies[index].position.x, armies[index].position.y);
@@ -654,13 +657,8 @@ static void command_loop(void)
                 puts("Use step ARMY N|NE|E|SE|S|SW|W|NW with an active army.");
                 continue;
             }
-            W2cPoint point = armies[index].position;
-            int ground = movement.map.classes[(uint8_t)tiles[(unsigned)point.y * W2C_MAP_WIDTH + point.x]];
-            if (ground == 2 || ground == 3) {
-                puts("Group selection at sea is unavailable.");
+            if (!w2c_selectArmyGroup(&turn, &armies[index]))
                 continue;
-            }
-            w2c_selectArmyGroup(&turn, &armies[index]);
             int members = world.group_count;
             unsigned previous = combat.battle_number;
             int result = w2c_stepSelectedGroup(&turn, (uint8_t)dir);

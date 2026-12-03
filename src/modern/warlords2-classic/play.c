@@ -130,10 +130,89 @@ void w2c_moveAssignedGroups(W2cTurn *turn)
     while ((a = w2c_nextComputerArmy(turn)) != NULL) {
         a->flags |= 0x200;
         if (a->destination.x >= 0) {
-            w2c_selectArmyGroup(turn, a);
-            w2c_moveHumanSelection(turn, selection->leader->destination);
+            if (w2c_selectArmyGroup(turn, a))
+                w2c_moveHumanSelection(turn, selection->leader->destination);
         }
     }
+}
+
+int w2c_armyGroupCanFly(W2cTurn *turn, W2cSelectedArmy *const *armies, const int16_t *included,
+                        int16_t count)
+{
+    int all_fly = 1, all_nonheroes_fly = 1, has_flyer = 0, hero_flight = 0;
+    for (int i = 0; i < count; ++i) {
+        W2cSelectedArmy *army = armies[i];
+        if (!army || !included[i])
+            continue;
+        int flyer = turn->unit_traits[6 * army->type];
+        if (army->type == 28 && w2c_heroFlightItems(turn, (int16_t)(army - turn->world->armies)))
+            hero_flight = 1;
+        if (flyer && !(army->flags & 0x1000))
+            has_flyer = 1;
+        else
+            all_fly = 0;
+        if (army->type != 28 && !flyer)
+            all_nonheroes_fly = 0;
+    }
+    return hero_flight || all_fly || (all_nonheroes_fly && has_flyer);
+}
+
+static int can_sink_at(const W2cArmyWorld *world, W2cPoint tile)
+{
+    uint16_t value = world->tiles[(unsigned)tile.y * W2C_MAP_WIDTH + tile.x];
+    return world->selection->movement->map.classes[(uint8_t)value] == 2 || (value & 0x8000);
+}
+
+static int sink_at(W2cTurn *turn, W2cPoint tile, int first)
+{
+    const int16_t included[8] = {1,1,1,1,1,1,1,1};
+    W2cSelectedArmy *armies[8];
+    W2cArmyWorld *world = turn->world;
+    int count = 0, sunk = 0;
+    for (int i = world->army_count; i-- > first;) {
+        W2cSelectedArmy *army = &world->armies[i];
+        if (army->owner == world->selection->movement->search->current_side &&
+            army->position.x == tile.x && army->position.y == tile.y && count < 8)
+            armies[count++] = army;
+    }
+    if (!w2c_armyGroupCanFly(turn, armies, included, (int16_t)count)) {
+        for (int i = 0; i < count; ++i) {
+            W2cSelectedArmy *army = armies[i];
+            if (!(army->flags & 0x1000) && army->type != 28 && !turn->unit_traits[6 * army->type]) {
+                w2c_releaseArmy(army);
+                ++sunk;
+            }
+        }
+    }
+    return sunk;
+}
+
+int w2c_sinkUnsupportedArmies(W2cTurn *turn, W2cPoint tile)
+{
+    W2cArmyWorld *world = turn->world;
+    int sunk = 0;
+    if (tile.x < 0 || tile.y < 0) {
+        /* The original whole-map loops both stop before pool slot zero. */
+        for (int i = world->army_count; i-- > 1;) {
+            W2cSelectedArmy *army = &world->armies[i];
+            if (army->owner == world->selection->movement->search->current_side &&
+                army->position.x >= 0 && army->position.y >= 0 && can_sink_at(world, army->position))
+                sunk += sink_at(turn, army->position, 1);
+        }
+    } else if (can_sink_at(world, tile))
+        sunk = sink_at(turn, tile, 0);
+    if (sunk) {
+        W2cSelection *selection = world->selection;
+        turn->selected_hero = selection->leader = NULL;
+        memset(selection->armies, 0, sizeof(selection->armies));
+        selection->multiple = world->group_count = 0;
+        w2c_refreshMapOwners(world);
+        if (selection->notify)
+            selection->notify(selection, W2C_REDRAW_ORDERS);
+        if (turn->service)
+            turn->service(turn, W2C_SHOW_ARMIES_SUNK, (int16_t)sunk);
+    }
+    return sunk != 0;
 }
 
 void w2c_fortifyStationaryArmies(W2cTurn *turn)

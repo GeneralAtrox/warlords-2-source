@@ -44,7 +44,8 @@ typedef enum {
     W2C_END_TURN_DISPLAY,
     W2C_END_TURN_REDRAW,
     W2C_END_HOTSEAT_DISPLAY,
-    W2C_SHOW_COMPUTER_BATTLE
+    W2C_SHOW_COMPUTER_BATTLE,
+    W2C_SHOW_ARMIES_SUNK
 } W2cTurnEvent;
 
 typedef struct W2cTurn {
@@ -78,6 +79,8 @@ void w2c_setTurnOrder(W2cTurn *turn);
 void w2c_nextSide(W2cTurn *turn);
 int16_t w2c_heroFlightItems(W2cTurn *turn, int16_t hero);
 void w2c_stackMovementMode(W2cTurn *turn);
+int w2c_armyGroupCanFly(W2cTurn *turn, W2cSelectedArmy *const *armies, const int16_t *included, int16_t count);
+int w2c_sinkUnsupportedArmies(W2cTurn *turn, W2cPoint tile);
 void w2c_clearSingleArmyGroups(W2cTurn *turn);
 int16_t w2c_heroDoubleMoveItems(W2cTurn *turn, int16_t army_index);
 void w2c_resetMovement(W2cTurn *turn);

@@ -145,6 +145,8 @@ void w2c_turnLoop(W2cTurn *turn)
             w2c_applyIncome(turn);
             w2c_resetArmyOrderFlags(turn);
             turn->service(turn, W2C_HUMAN_TURN, rules->current_side);
+            W2cPoint whole_map = {-1, -1};
+            w2c_sinkUnsupportedArmies(turn, whole_map);
             w2c_humanProductionPhase(turn,0);
             turn->displayed_side = rules->current_side;
             return;

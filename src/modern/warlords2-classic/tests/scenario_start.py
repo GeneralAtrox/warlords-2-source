@@ -79,6 +79,17 @@ def run(native, dos, dosbox, install, save=None):
                 sessions.append(("ROUND.SAV",save,["--resume","--seed",str(seed)],
                                  orders+["end"],required+["Round 21, side 4, gold"]))
             hero_turn = ["end", "end", "end"]
+            sea = hero_turn + ["select 5","route 92 93","moveall","armies"]
+            for selection_check in (True,False):
+                orders = ["drop 5 9"] + (["select 5"] if selection_check else [])
+                orders += ["end"]*4 + ["select 5","armies","end"]
+                sessions.append(("ROUND.SAV",save,["--resume","--seed","42"],sea+orders,
+                                 ["Army 5: Hero at 92,93 with 17 movement points.",
+                                  "Hero 5 dropped item 9.","7 armies sank.","Round 22, side 4, gold"]))
+            sessions.append(("ROUND.SAV",save,["--resume","--seed","42"],
+                             sea+["step 5 N","end","end","end","end","select 5","armies","end"],
+                             ["Group of 8 stepped N (result 0).","Selected army 5 at 92,92.",
+                              "Army 11: Spiders at 92,92", "Round 22, side 4, gold"]))
             sessions.append(("ROUND.SAV",save,["--resume"],["moveall","moveall","armies","end"],
                              ["Finished assigned moves.","Army 115: Dwarves at 36,39 with 2 movement points.",
                               "Army 47: Dwarves at 47,49", "Round 20, side 6, gold"]))

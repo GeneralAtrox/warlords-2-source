@@ -92,7 +92,7 @@ class TurnDOS(MoveDOS):
         self.turn_hooks = {}
         human_jobs=[-1]*len(calls_from("originalHuman"))
         assert len(human_jobs)==41
-        for i in (2,3,4,9,10,11,12,22,40):human_jobs[i]=None
+        for i in (2,3,4,9,10,11,12,22,37,40):human_jobs[i]=None
         for i,action in ((0,19),(8,20),(13,9),(39,-3)):human_jobs[i]=action
         computer_jobs=[-1]*30
         for i in (9,19,20,21,22,23,24):computer_jobs[i]=None

@@ -157,6 +157,21 @@ static int play_fixture(W2cSearchEdition edition)
     printf("Round %u, side %d: army moved from (10,10) to (%d,%d), %d movement points remain.\n",
            (unsigned)turn.round, turn.displayed_side, armies[0].position.x, armies[0].position.y,
            armies[0].movement_points);
+    static uint8_t move_traits[29 * 6];
+    turn.unit_traits = move_traits;
+    world.army_count = 2;
+    armies[0].flags = 0;
+    armies[1].flags = 0x1000;
+    armies[1].position = armies[0].position;
+    armies[1].owner = rules.current_side;
+    classes[2] = 2;
+    tiles[square] = 2;
+    W2cPoint all_tiles = {-1,-1};
+    if (w2c_sinkUnsupportedArmies(&turn, all_tiles) || armies[0].owner == 255)
+        return 1;
+    if (!w2c_sinkUnsupportedArmies(&turn, armies[0].position) || armies[0].owner != 255 ||
+        armies[1].owner != rules.current_side || selection.leader || world.group_count)
+        return 1;
     return 0;
 }
 

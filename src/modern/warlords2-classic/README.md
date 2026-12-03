@@ -536,3 +536,24 @@ python src/modern/warlords2-classic/tests/fortified_site_dos.py `
   build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
   $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV"
 ```
+
+## Army selection at sea
+
+In the WC97 round-20 save, end three turns to reach Roger's side. Enter `select 5`, `route 92 93`, then `moveall`. Roger's flight item carries his seven ground armies over deep water. The party reaches 92,93 with 17 movement points left for Roger in Classic 1.02, 1.02a and 1.11.
+
+* Keep the item and enter `step 5 N`. All eight reach 92,92. They survive the start of their next turn.
+* Enter `drop 5 9` while over deep water. The item sinks. Selecting Roger's group again sinks the seven ground armies and clears the selection. Roger survives and can be selected again.
+* Drop the item and end four turns without reselecting. The next human turn automatically checks the whole map. The same seven ground armies sink before production and player input.
+
+A separate route exposes an edition difference. From the same starting square, order 91,94 instead. The two 1.02 editions reach it immediately. The 1.11 executable stops before the first step. The terminal and original-executable comparison reproduce both outcomes.
+
+Controlled checks replace two ground armies with a boat and a natural flyer. Both survive the loss of the flight item. The original also protects the hero, skips sinking on shallow water (terrain class 3) and checks an ordinary land square if its map word carries flag `0x8000`. Its whole-map scan visits pool slots from the end down to slot 1. Its single-square scan includes slot 0. These boundaries are tested separately on copies of the tournament state.
+
+The names `w2c_sinkUnsupportedArmies` and `w2c_armyGroupCanFly` describe the original DOS behavior. The same sinking routine is called by group selection and human turn startup in each edition. The comparison exercises both real DOS callers, verifies army releases and map ownership, and checks 32 combinations of group membership, boats and flight items per edition. It supplies mouse coordinates and omits sound, drawing and the message dialog. Warlords III uses similar terms for flyers, heroes who can ride and embarked armies. [Versioned function names and hashes](name-map.tsv) · [Original sea-selection comparisons](tests/sea_selection_dos.py) · [Warlords III group flight code](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/select.cpp#L836)
+
+```powershell
+$research = "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
+python src/modern/warlords2-classic/tests/sea_selection_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV"
+```

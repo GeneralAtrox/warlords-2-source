@@ -419,9 +419,11 @@ W2cSelectedArmy *w2c_nextComputerArmy(W2cTurn *t)
     return found;
 }
 
-void w2c_selectArmyGroup(W2cTurn *t, W2cSelectedArmy *leader)
+int w2c_selectArmyGroup(W2cTurn *t, W2cSelectedArmy *leader)
 {
     W2cSelection *s = t->world->selection;
+    if (!rules(t)->computer_turn && w2c_sinkUnsupportedArmies(t, leader->position))
+        return 0;
     memset(s->armies, 0, sizeof(s->armies));
     s->leader = &t->world->armies[0];
     int n = 0, highest = -1;
@@ -461,6 +463,7 @@ void w2c_selectArmyGroup(W2cTurn *t, W2cSelectedArmy *leader)
                 t->selected_hero = a;
         }
     }
+    return 1;
 }
 
 static int may_attack_city(const W2cTurn *t, int city)

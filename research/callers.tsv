@@ -21,11 +21,7 @@ warlords2-classic	1.02	1b62:076a	FUN_1b62_076a	1b62:07f1	67cc:16cd	w2c_dropDeadH
 warlords2-classic	1.02	1b62:076a	FUN_1b62_076a	1b62:086e	1b62:03be	w2c_releaseArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1b62:076a	FUN_1b62_076a	1b62:0895	828e:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1b62:076a	FUN_1b62_076a	1b62:089a	828e:02bf	w2c_computeUpkeep	UNCONDITIONAL_CALL
-warlords2-classic	1.02	1b62:0ea0	auto_ui_armies_sunk	1b62:1026	1b62:03be	w2c_releaseArmy	UNCONDITIONAL_CALL
-warlords2-classic	1.02	1b62:0ea0	auto_ui_armies_sunk	1b62:11dc	1b62:03be	w2c_releaseArmy	UNCONDITIONAL_CALL
-warlords2-classic	1.02	1b62:0ea0	auto_ui_armies_sunk	1b62:122b	828e:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1c8c:0197	auto_str_move_mouse_to_drag	1c8c:01e5	1c8c:041f	w2c_stepSelectedGroup	UNCONDITIONAL_CALL
-warlords2-classic	1.02	1c8c:07fa	FUN_1c8c_07fa	1c8c:0886	66d4:08b4	w2c_heroFlightItems	UNCONDITIONAL_CALL
 warlords2-classic	1.02	484e:0db3	diplomacy_apply	484e:0f15	6d51:1244	w2c_recordBattleHistory	UNCONDITIONAL_CALL
 warlords2-classic	1.02	484e:0db3	diplomacy_apply	484e:1027	6d51:1244	w2c_recordBattleHistory	UNCONDITIONAL_CALL
 warlords2-classic	1.02	4976:0000	auto_ui_temple	4976:0019	828e:04b5	w2c_siteAt	UNCONDITIONAL_CALL
@@ -560,6 +556,7 @@ warlords2-classic	1.02	8611:1a79	FUN_8611_1a79	8611:1ce1	152a:0009	w2c_copyMapTi
 warlords2-classic	1.02	8611:1a79	FUN_8611_1a79	8611:1e08	152a:0009	w2c_copyMapTile	UNCONDITIONAL_CALL
 warlords2-classic	1.02	89e0:000a	FUN_89e0_000a	89e0:02e3	1c8c:0529	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.02	89e0:0356	FUN_89e0_0356	89e0:0375	1b62:007d	w2c_armiesAtTile	UNCONDITIONAL_CALL
+warlords2-classic	1.02	89e0:070d	FUN_89e0_070d	89e0:0872	1c8c:07fa	w2c_armyGroupCanFly	UNCONDITIONAL_CALL
 warlords2-classic	1.02	89e0:0d30	FUN_89e0_0d30	89e0:0d65	1b62:007d	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.02	89e0:0e85	FUN_89e0_0e85	89e0:1192	6a89:0d1a	w2c_heroBattleItems	UNCONDITIONAL_CALL
 warlords2-classic	1.02	89e0:0e85	FUN_89e0_0e85	89e0:12ce	66d4:08b4	w2c_heroFlightItems	UNCONDITIONAL_CALL
@@ -605,6 +602,7 @@ warlords2-classic	1.02	8cc6:0259	FUN_8cc6_0259	8cc6:035b	8c07:0000	w2c_fortifySt
 warlords2-classic	1.02	8cc6:0259	FUN_8cc6_0259	8cc6:0362	8cc6:0827	w2c_applyIncome	UNCONDITIONAL_CALL
 warlords2-classic	1.02	8cc6:0259	FUN_8cc6_0259	8cc6:0365	8c07:0113	w2c_resetArmyOrderFlags	UNCONDITIONAL_CALL
 warlords2-classic	1.02	8cc6:0259	FUN_8cc6_0259	8cc6:03eb	8065:225b	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.02	8cc6:0259	FUN_8cc6_0259	8cc6:0491	1b62:0ea0	w2c_sinkUnsupportedArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.02	8cc6:0259	FUN_8cc6_0259	8cc6:04b5	8cc6:04bd	w2c_humanProductionPhase	UNCONDITIONAL_CALL
 warlords2-classic	1.02	8cc6:0952	draw_turn_strip	8cc6:0ae8	8065:225b	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1555:13e4	andTrackIt	1555:145d	1a96:0b59	w2c_lordsCurmv0	UNCONDITIONAL_CALL
@@ -629,11 +627,7 @@ warlords2-classic	1.02a	1b6e:0766	FUN_1b6e_0766	1b6e:07ed	678f:16cd	w2c_dropDead
 warlords2-classic	1.02a	1b6e:0766	FUN_1b6e_0766	1b6e:086a	1b6e:03ba	w2c_releaseArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1b6e:0766	FUN_1b6e_0766	1b6e:0891	8287:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1b6e:0766	FUN_1b6e_0766	1b6e:0896	8287:02bf	w2c_computeUpkeep	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	1b6e:0e9c	FUN_1b6e_0e9c	1b6e:1022	1b6e:03ba	w2c_releaseArmy	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	1b6e:0e9c	FUN_1b6e_0e9c	1b6e:11d8	1b6e:03ba	w2c_releaseArmy	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	1b6e:0e9c	FUN_1b6e_0e9c	1b6e:1227	8287:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1c98:0193	FUN_1c98_0193	1c98:01e1	1c98:041b	w2c_stepSelectedGroup	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	1c98:07f6	FUN_1c98_07f6	1c98:0882	6697:08b4	w2c_heroFlightItems	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	480c:0db3	FUN_480c_0db3	480c:0f15	6d1c:1244	w2c_recordBattleHistory	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	480c:0db3	FUN_480c_0db3	480c:1027	6d1c:1244	w2c_recordBattleHistory	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	4934:0000	FUN_4934_0000	4934:0019	8287:04b5	w2c_siteAt	UNCONDITIONAL_CALL
@@ -1169,6 +1163,7 @@ warlords2-classic	1.02a	860e:1a79	FUN_860e_1a79	860e:1cf9	152a:0009	w2c_copyMapT
 warlords2-classic	1.02a	860e:1a79	FUN_860e_1a79	860e:1e30	152a:0009	w2c_copyMapTile	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	89e7:000a	FUN_89e7_000a	89e7:02e3	1c98:0525	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	89e7:0356	FUN_89e7_0356	89e7:0375	1b6e:0079	w2c_armiesAtTile	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	89e7:070d	FUN_89e7_070d	89e7:0872	1c98:07f6	w2c_armyGroupCanFly	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	89e7:0d30	FUN_89e7_0d30	89e7:0d65	1b6e:0079	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	89e7:0e85	FUN_89e7_0e85	89e7:1192	6a4c:0d99	w2c_heroBattleItems	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	89e7:0e85	FUN_89e7_0e85	89e7:12ce	6697:08b4	w2c_heroFlightItems	UNCONDITIONAL_CALL
@@ -1214,6 +1209,7 @@ warlords2-classic	1.02a	8cd0:026f	FUN_8cd0_026f	8cd0:037e	8c11:0000	w2c_fortifyS
 warlords2-classic	1.02a	8cd0:026f	FUN_8cd0_026f	8cd0:0385	8cd0:088a	w2c_applyIncome	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	8cd0:026f	FUN_8cd0_026f	8cd0:0388	8c11:0113	w2c_resetArmyOrderFlags	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	8cd0:026f	FUN_8cd0_026f	8cd0:0410	805e:225b	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	8cd0:026f	FUN_8cd0_026f	8cd0:04b8	1b6e:0e9c	w2c_sinkUnsupportedArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	8cd0:026f	FUN_8cd0_026f	8cd0:04dc	8cd0:04e6	w2c_humanProductionPhase	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	8cd0:09bd	FUN_8cd0_09bd	8cd0:0b65	805e:225b	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1592:1419	andTrackIt	1592:1492	1b54:0d85	w2c_lordsCurmv0	UNCONDITIONAL_CALL
@@ -1238,11 +1234,7 @@ warlords2-classic	1.11	1c4e:0772	FUN_1c4e_0772	1c4e:07f9	6a39:1728	w2c_dropDeadH
 warlords2-classic	1.11	1c4e:0824	caseD_1	1c4e:0876	1c4e:03c6	w2c_releaseArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1c4e:0824	caseD_1	1c4e:089d	8637:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1c4e:0824	caseD_1	1c4e:08a2	8637:02bf	w2c_computeUpkeep	UNCONDITIONAL_CALL
-warlords2-classic	1.11	1c4e:0ea8	FUN_1c4e_0ea8	1c4e:102e	1c4e:03c6	w2c_releaseArmy	UNCONDITIONAL_CALL
-warlords2-classic	1.11	1c4e:0ea8	FUN_1c4e_0ea8	1c4e:11e4	1c4e:03c6	w2c_releaseArmy	UNCONDITIONAL_CALL
-warlords2-classic	1.11	1c4e:0ea8	FUN_1c4e_0ea8	1c4e:1233	8637:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1d78:019f	FUN_1d78_019f	1d78:01ed	1d78:0427	w2c_stepSelectedGroup	UNCONDITIONAL_CALL
-warlords2-classic	1.11	1d78:0822	FUN_1d78_0822	1d78:08ae	6920:0908	w2c_heroFlightItems	UNCONDITIONAL_CALL
 warlords2-classic	1.11	49aa:0db3	FUN_49aa_0db3	49aa:0f15	6fd7:125c	w2c_recordBattleHistory	UNCONDITIONAL_CALL
 warlords2-classic	1.11	49aa:0db3	FUN_49aa_0db3	49aa:1027	6fd7:125c	w2c_recordBattleHistory	UNCONDITIONAL_CALL
 warlords2-classic	1.11	4ad2:0000	FUN_4ad2_0000	4ad2:0019	8637:04b5	w2c_siteAt	UNCONDITIONAL_CALL
@@ -1792,6 +1784,7 @@ warlords2-classic	1.11	89bc:1a91	FUN_89bc_1a91	89bc:1d11	1567:0002	w2c_copyMapTi
 warlords2-classic	1.11	89bc:1a91	FUN_89bc_1a91	89bc:1e48	1567:0002	w2c_copyMapTile	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8d9b:000a	FUN_8d9b_000a	8d9b:02e3	1d78:0531	w2c_stackMovementMode	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8d9b:0356	FUN_8d9b_0356	8d9b:0375	1c4e:0085	w2c_armiesAtTile	UNCONDITIONAL_CALL
+warlords2-classic	1.11	8d9b:070d	FUN_8d9b_070d	8d9b:0872	1d78:0822	w2c_armyGroupCanFly	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8d9b:0d30	FUN_8d9b_0d30	8d9b:0d65	1c4e:0085	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8d9b:0e85	FUN_8d9b_0e85	8d9b:1192	6cfb:0e2d	w2c_heroBattleItems	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8d9b:0e85	FUN_8d9b_0e85	8d9b:12ce	6920:0908	w2c_heroFlightItems	UNCONDITIONAL_CALL
@@ -1835,6 +1828,7 @@ warlords2-classic	1.11	9085:0259	FUN_9085_0259	9085:035b	8fc5:0000	w2c_fortifySt
 warlords2-classic	1.11	9085:0259	FUN_9085_0259	9085:0362	9085:085d	w2c_applyIncome	UNCONDITIONAL_CALL
 warlords2-classic	1.11	9085:0259	FUN_9085_0259	9085:0365	8fc5:0113	w2c_resetArmyOrderFlags	UNCONDITIONAL_CALL
 warlords2-classic	1.11	9085:0259	FUN_9085_0259	9085:03eb	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
+warlords2-classic	1.11	9085:0259	FUN_9085_0259	9085:0491	1c4e:0ea8	w2c_sinkUnsupportedArmies	UNCONDITIONAL_CALL
 warlords2-classic	1.11	9085:0259	FUN_9085_0259	9085:04b5	9085:04bd	w2c_humanProductionPhase	UNCONDITIONAL_CALL
 warlords2-classic	1.11	9085:09a4	FUN_9085_09a4	9085:0b3a	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-deluxe	2.2	1605:0006	FUN_1605_0006	1605:0406	2523:0b71	w2d_xSetPal	Original DOS far CALL

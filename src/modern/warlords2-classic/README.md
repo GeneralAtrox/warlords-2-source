@@ -28,6 +28,19 @@ python src/modern/warlords2-classic/tests/map_picture_dos.py `
   --dos-probe build/dos16/src/modern/warlords2-classic/warlords2_classic_picture_test.exe
 ```
 
+## Building and redrawing the Classic map
+
+The Classic display library now reconstructs the game's nine-by-nine board from terrain, visibility, army and item records, the selected stack and its projected route. The main redraw routine scrolls the saved picture, decides which squares changed, issues the original ordered drawing requests, and remembers the result for the next redraw. The Warlords III source identifies the equivalent terrain, army, item and movement-path stages. The Classic function names are descriptive. The Classic player executable still uses text controls. [Classic display source](map_display.c) · [Classic function evidence](name-map.tsv) · [Warlords III display source](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/mapdisp.cpp)
+
+For each of the three original DOS executables, the comparison checks 108 views across six shipped scenarios, 48 combinations of drawing layers, 98 cache and scrolling cases, and every occupied location in a WC97 tournament save. The 62 saved-game views include selected and unselected stacks, projected routes and repeated redraws. It compares both 678-byte board records and the order, picture identifiers, source rectangles and destination positions submitted to graphics services. Those services are captured at their call boundaries. The separate picture test executes the original terrain blitter and compares pixels. [Original board comparison](tests/map_display_dos.py) · [Windows and DOS board test](tests/map_display_test.c) · [Terrain pixel comparison](tests/map_picture_dos.py)
+
+```powershell
+$research = "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
+python src/modern/warlords2-classic/tests/map_display_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  $research "C:/Games/Warlords II Classic" --save "$research/references/tournament/A14T20S4.SAV"
+```
+
 ## Evidence
 
 The seven original cache and step function names are inferred from matching Warlords III source. The name map records the segmented Ghidra address at load segment 0x1000, original file offset, SHA-256 of the function body, Warlords III source location and behavior checked for each edition. The lookup label is from the published 1.02 export or the local 1.02a/1.11 function index. Some local labels already carry the donated source spelling. [Movement cache source](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/newmv.cpp) · [Movement structures](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/newmv.h) · [Movement step source](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/Aiutil.cpp)

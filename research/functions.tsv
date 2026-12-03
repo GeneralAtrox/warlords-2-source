@@ -1476,7 +1476,7 @@ warlords2-classic	1.02	828e:0a3f	FUN_828e_0a3f				180
 warlords2-classic	1.02	828e:0af3	FUN_828e_0af3				10
 warlords2-classic	1.02	828e:0afd	FUN_828e_0afd				42
 warlords2-classic	1.02	828e:0b27	FUN_828e_0b27				42
-warlords2-classic	1.02	828e:0b51	FUN_828e_0b51				108
+warlords2-classic	1.02	828e:0b51	FUN_828e_0b51			w2c_mapScrollDirection	108
 warlords2-classic	1.02	834b:0000	FUN_834b_0000				1235
 warlords2-classic	1.02	834b:04d3	FUN_834b_04d3				273
 warlords2-classic	1.02	834b:05e4	FUN_834b_05e4				763
@@ -1494,7 +1494,7 @@ warlords2-classic	1.02	834b:2a11	auto_file_mapcolor_dat				421
 warlords2-classic	1.02	834b:2bb6	FUN_834b_2bb6				148
 warlords2-classic	1.02	8611:0000	auto_str_can_t_allocate_os				66
 warlords2-classic	1.02	8611:0042	FUN_8611_0042				17
-warlords2-classic	1.02	8611:0053	FUN_8611_0053				25
+warlords2-classic	1.02	8611:0053	FUN_8611_0053			w2c_redrawMapDisplay	25
 warlords2-classic	1.02	8611:006c	FUN_8611_006c				458
 warlords2-classic	1.02	8611:0238	FUN_8611_0238				253
 warlords2-classic	1.02	8611:0335	FUN_8611_0335				560
@@ -1515,23 +1515,23 @@ warlords2-classic	1.02	8611:0f6f	FUN_8611_0f6f			w2c_hiddenNeighbourMask	230
 warlords2-classic	1.02	8611:1055	FUN_8611_1055				230
 warlords2-classic	1.02	8611:113b	FUN_8611_113b			w2c_initSeen	349
 warlords2-classic	1.02	8611:1298	FUN_8611_1298				304
-warlords2-classic	1.02	8611:13c8	FUN_8611_13c8				400
+warlords2-classic	1.02	8611:13c8	FUN_8611_13c8			w2c_updateFogTiles	400
 warlords2-classic	1.02	8611:1558	FUN_8611_1558			w2c_fillVisibilityGaps	130
-warlords2-classic	1.02	8611:15da	FUN_8611_15da				37
+warlords2-classic	1.02	8611:15da	FUN_8611_15da			w2c_clearFogTiles	37
 warlords2-classic	1.02	8611:15ff	FUN_8611_15ff				330
 warlords2-classic	1.02	8611:175c	auto_ui_all_cities_seen			w2c_revealWorldWhenCitiesSeen	396
-warlords2-classic	1.02	8611:18e8	FUN_8611_18e8				63
-warlords2-classic	1.02	8611:1927	FUN_8611_1927				10
+warlords2-classic	1.02	8611:18e8	FUN_8611_18e8			w2c_rememberMapDisplay	63
+warlords2-classic	1.02	8611:1927	FUN_8611_1927			w2c_invalidateMapDisplay	10
 warlords2-classic	1.02	8611:1931	FUN_8611_1931				65
-warlords2-classic	1.02	8611:1972	FUN_8611_1972				263
-warlords2-classic	1.02	8611:1a79	FUN_8611_1a79				2842
-warlords2-classic	1.02	8611:2593	FUN_8611_2593				89
-warlords2-classic	1.02	8611:25ec	FUN_8611_25ec				362
-warlords2-classic	1.02	8611:2756	FUN_8611_2756				559
-warlords2-classic	1.02	8611:2985	FUN_8611_2985				1015
-warlords2-classic	1.02	8611:2d7c	FUN_8611_2d7c				377
-warlords2-classic	1.02	8611:2ef5	FUN_8611_2ef5				395
-warlords2-classic	1.02	8611:3080	FUN_8611_3080				1101
+warlords2-classic	1.02	8611:1972	FUN_8611_1972			w2c_skipUnchangedMapSquares	263
+warlords2-classic	1.02	8611:1a79	FUN_8611_1a79			w2c_drawMapDisplay	2842
+warlords2-classic	1.02	8611:2593	FUN_8611_2593			w2c_buildMapDisplay	89
+warlords2-classic	1.02	8611:25ec	FUN_8611_25ec			w2c_initializeMapSquares	362
+warlords2-classic	1.02	8611:2756	FUN_8611_2756			w2c_constructTerrainData	559
+warlords2-classic	1.02	8611:2985	FUN_8611_2985			w2c_constructArmyData	1015
+warlords2-classic	1.02	8611:2d7c	FUN_8611_2d7c			w2c_constructItemData	377
+warlords2-classic	1.02	8611:2ef5	FUN_8611_2ef5			w2c_constructMovePathData	395
+warlords2-classic	1.02	8611:3080	FUN_8611_3080			w2c_scrollMapDisplay	1101
 warlords2-classic	1.02	8961:0000	auto_str_cannot_allocate_vbox_savebm				511
 warlords2-classic	1.02	8961:01ff	FUN_8961_01ff				40
 warlords2-classic	1.02	8961:0227	FUN_8961_0227				965
@@ -3076,7 +3076,7 @@ warlords2-classic	1.02a	8287:0a3f	FUN_8287_0a3f				180
 warlords2-classic	1.02a	8287:0af3	FUN_8287_0af3				10
 warlords2-classic	1.02a	8287:0afd	FUN_8287_0afd				42
 warlords2-classic	1.02a	8287:0b27	FUN_8287_0b27				42
-warlords2-classic	1.02a	8287:0b51	FUN_8287_0b51				108
+warlords2-classic	1.02a	8287:0b51	FUN_8287_0b51			w2c_mapScrollDirection	108
 warlords2-classic	1.02a	8344:0000	FUN_8344_0000				1235
 warlords2-classic	1.02a	8344:04d3	FUN_8344_04d3				273
 warlords2-classic	1.02a	8344:05e4	FUN_8344_05e4				763
@@ -3094,7 +3094,7 @@ warlords2-classic	1.02a	8344:2a49	FUN_8344_2a49				421
 warlords2-classic	1.02a	8344:2bee	FUN_8344_2bee				148
 warlords2-classic	1.02a	860e:0000	FUN_860e_0000				66
 warlords2-classic	1.02a	860e:0042	FUN_860e_0042				17
-warlords2-classic	1.02a	860e:0053	FUN_860e_0053				25
+warlords2-classic	1.02a	860e:0053	FUN_860e_0053			w2c_redrawMapDisplay	25
 warlords2-classic	1.02a	860e:006c	FUN_860e_006c				458
 warlords2-classic	1.02a	860e:0238	FUN_860e_0238				253
 warlords2-classic	1.02a	860e:0335	FUN_860e_0335				560
@@ -3115,23 +3115,23 @@ warlords2-classic	1.02a	860e:0f6f	FUN_860e_0f6f			w2c_hiddenNeighbourMask	230
 warlords2-classic	1.02a	860e:1055	FUN_860e_1055				230
 warlords2-classic	1.02a	860e:113b	FUN_860e_113b			w2c_initSeen	349
 warlords2-classic	1.02a	860e:1298	FUN_860e_1298				304
-warlords2-classic	1.02a	860e:13c8	FUN_860e_13c8				400
+warlords2-classic	1.02a	860e:13c8	FUN_860e_13c8			w2c_updateFogTiles	400
 warlords2-classic	1.02a	860e:1558	FUN_860e_1558			w2c_fillVisibilityGaps	130
-warlords2-classic	1.02a	860e:15da	FUN_860e_15da				37
+warlords2-classic	1.02a	860e:15da	FUN_860e_15da			w2c_clearFogTiles	37
 warlords2-classic	1.02a	860e:15ff	FUN_860e_15ff				330
 warlords2-classic	1.02a	860e:175c	FUN_860e_175c			w2c_revealWorldWhenCitiesSeen	396
-warlords2-classic	1.02a	860e:18e8	FUN_860e_18e8				63
-warlords2-classic	1.02a	860e:1927	FUN_860e_1927				10
+warlords2-classic	1.02a	860e:18e8	FUN_860e_18e8			w2c_rememberMapDisplay	63
+warlords2-classic	1.02a	860e:1927	FUN_860e_1927			w2c_invalidateMapDisplay	10
 warlords2-classic	1.02a	860e:1931	FUN_860e_1931				65
-warlords2-classic	1.02a	860e:1972	FUN_860e_1972				263
-warlords2-classic	1.02a	860e:1a79	FUN_860e_1a79				2922
-warlords2-classic	1.02a	860e:25e3	FUN_860e_25e3				89
-warlords2-classic	1.02a	860e:263c	FUN_860e_263c				362
-warlords2-classic	1.02a	860e:27a6	FUN_860e_27a6				559
-warlords2-classic	1.02a	860e:29d5	FUN_860e_29d5				1015
-warlords2-classic	1.02a	860e:2dcc	FUN_860e_2dcc				377
-warlords2-classic	1.02a	860e:2f45	FUN_860e_2f45				395
-warlords2-classic	1.02a	860e:30d0	FUN_860e_30d0				1101
+warlords2-classic	1.02a	860e:1972	FUN_860e_1972			w2c_skipUnchangedMapSquares	263
+warlords2-classic	1.02a	860e:1a79	FUN_860e_1a79			w2c_drawMapDisplay	2922
+warlords2-classic	1.02a	860e:25e3	FUN_860e_25e3			w2c_buildMapDisplay	89
+warlords2-classic	1.02a	860e:263c	FUN_860e_263c			w2c_initializeMapSquares	362
+warlords2-classic	1.02a	860e:27a6	FUN_860e_27a6			w2c_constructTerrainData	559
+warlords2-classic	1.02a	860e:29d5	FUN_860e_29d5			w2c_constructArmyData	1015
+warlords2-classic	1.02a	860e:2dcc	FUN_860e_2dcc			w2c_constructItemData	377
+warlords2-classic	1.02a	860e:2f45	FUN_860e_2f45			w2c_constructMovePathData	395
+warlords2-classic	1.02a	860e:30d0	FUN_860e_30d0			w2c_scrollMapDisplay	1101
 warlords2-classic	1.02a	8963:0000	FUN_8963_0000				527
 warlords2-classic	1.02a	8963:020f	FUN_8963_020f				40
 warlords2-classic	1.02a	8963:0237	FUN_8963_0237				997
@@ -4713,7 +4713,7 @@ warlords2-classic	1.11	8637:0a3f	FUN_8637_0a3f				180
 warlords2-classic	1.11	8637:0af3	FUN_8637_0af3				10
 warlords2-classic	1.11	8637:0afd	FUN_8637_0afd				42
 warlords2-classic	1.11	8637:0b27	FUN_8637_0b27				42
-warlords2-classic	1.11	8637:0b51	FUN_8637_0b51				108
+warlords2-classic	1.11	8637:0b51	FUN_8637_0b51			w2c_mapScrollDirection	108
 warlords2-classic	1.11	86f4:0000	FUN_86f4_0000				1235
 warlords2-classic	1.11	86f4:04d3	FUN_86f4_04d3				273
 warlords2-classic	1.11	86f4:05e4	FUN_86f4_05e4				763
@@ -4731,7 +4731,7 @@ warlords2-classic	1.11	86f4:2a2b	FUN_86f4_2a2b				421
 warlords2-classic	1.11	86f4:2bd0	FUN_86f4_2bd0				148
 warlords2-classic	1.11	89bc:0000	FUN_89bc_0000				66
 warlords2-classic	1.11	89bc:0042	FUN_89bc_0042				17
-warlords2-classic	1.11	89bc:0053	FUN_89bc_0053				25
+warlords2-classic	1.11	89bc:0053	FUN_89bc_0053			w2c_redrawMapDisplay	25
 warlords2-classic	1.11	89bc:006c	FUN_89bc_006c				458
 warlords2-classic	1.11	89bc:0238	FUN_89bc_0238				253
 warlords2-classic	1.11	89bc:0335	FUN_89bc_0335				578
@@ -4752,23 +4752,23 @@ warlords2-classic	1.11	89bc:0f87	FUN_89bc_0f87			w2c_hiddenNeighbourMask	230
 warlords2-classic	1.11	89bc:106d	FUN_89bc_106d				230
 warlords2-classic	1.11	89bc:1153	FUN_89bc_1153			w2c_initSeen	349
 warlords2-classic	1.11	89bc:12b0	FUN_89bc_12b0				304
-warlords2-classic	1.11	89bc:13e0	FUN_89bc_13e0				400
+warlords2-classic	1.11	89bc:13e0	FUN_89bc_13e0			w2c_updateFogTiles	400
 warlords2-classic	1.11	89bc:1570	FUN_89bc_1570			w2c_fillVisibilityGaps	130
-warlords2-classic	1.11	89bc:15f2	FUN_89bc_15f2				37
+warlords2-classic	1.11	89bc:15f2	FUN_89bc_15f2			w2c_clearFogTiles	37
 warlords2-classic	1.11	89bc:1617	FUN_89bc_1617				330
 warlords2-classic	1.11	89bc:1774	FUN_89bc_1774			w2c_revealWorldWhenCitiesSeen	396
-warlords2-classic	1.11	89bc:1900	FUN_89bc_1900				63
-warlords2-classic	1.11	89bc:193f	FUN_89bc_193f				10
+warlords2-classic	1.11	89bc:1900	FUN_89bc_1900			w2c_rememberMapDisplay	63
+warlords2-classic	1.11	89bc:193f	FUN_89bc_193f			w2c_invalidateMapDisplay	10
 warlords2-classic	1.11	89bc:1949	FUN_89bc_1949				65
-warlords2-classic	1.11	89bc:198a	FUN_89bc_198a				263
-warlords2-classic	1.11	89bc:1a91	FUN_89bc_1a91				2953
-warlords2-classic	1.11	89bc:261a	FUN_89bc_261a				89
-warlords2-classic	1.11	89bc:2673	FUN_89bc_2673				362
-warlords2-classic	1.11	89bc:27dd	FUN_89bc_27dd				559
-warlords2-classic	1.11	89bc:2a0c	FUN_89bc_2a0c				1015
-warlords2-classic	1.11	89bc:2e03	FUN_89bc_2e03				377
-warlords2-classic	1.11	89bc:2f7c	FUN_89bc_2f7c				395
-warlords2-classic	1.11	89bc:3107	FUN_89bc_3107				1101
+warlords2-classic	1.11	89bc:198a	FUN_89bc_198a			w2c_skipUnchangedMapSquares	263
+warlords2-classic	1.11	89bc:1a91	FUN_89bc_1a91			w2c_drawMapDisplay	2953
+warlords2-classic	1.11	89bc:261a	FUN_89bc_261a			w2c_buildMapDisplay	89
+warlords2-classic	1.11	89bc:2673	FUN_89bc_2673			w2c_initializeMapSquares	362
+warlords2-classic	1.11	89bc:27dd	FUN_89bc_27dd			w2c_constructTerrainData	559
+warlords2-classic	1.11	89bc:2a0c	FUN_89bc_2a0c			w2c_constructArmyData	1015
+warlords2-classic	1.11	89bc:2e03	FUN_89bc_2e03			w2c_constructItemData	377
+warlords2-classic	1.11	89bc:2f7c	FUN_89bc_2f7c			w2c_constructMovePathData	395
+warlords2-classic	1.11	89bc:3107	FUN_89bc_3107			w2c_scrollMapDisplay	1101
 warlords2-classic	1.11	8d15:0000	FUN_8d15_0000				539
 warlords2-classic	1.11	8d15:021b	FUN_8d15_021b				28
 warlords2-classic	1.11	8d15:0237	FUN_8d15_0237				997

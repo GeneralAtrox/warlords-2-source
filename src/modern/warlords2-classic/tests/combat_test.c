@@ -129,7 +129,13 @@ static int field_formation(void)
         return 0;
     heroes.advancement[0] = (59u << 2) | 1u;
     w2c_addHeroExperience(&heroes, &units[0], 2);
-    return heroes.advancement[0] == ((60u << 2) | 1u);
+    if (heroes.advancement[0] != ((60u << 2) | 1u))
+        return 0;
+    units[0].type = 0;
+    units[1].type = 28;
+    items[2].carrier = items[8].carrier = items[18].carrier = 1;
+    return w2c_prepareLandBattle(&turn, &battle, -1) && battle.defenders[0].type == 28 &&
+           battle.defenders[0].strength == 13 && battle.defenders[1].strength == 11;
 }
 
 int main(void)

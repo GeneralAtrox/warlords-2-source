@@ -29,7 +29,8 @@ class Combat(ct.Structure):
     _fields_ = [("cities", ct.POINTER(City)), ("limit", WORD), ("alternate", WORD), ("cost", WORD),
                 ("losses", WORD * 320), ("count", ct.c_uint), ("army", WORD), ("city", WORD),
                 ("won", WORD), ("attacker_losses", WORD), ("defender_losses", WORD), ("contact", Point),
-                ("capture_pending", WORD), ("allow_raze", WORD), ("heroes", ct.POINTER(HeroBattleRecords))]
+                ("capture_pending", WORD), ("allow_raze", WORD), ("heroes", ct.POINTER(HeroBattleRecords)),
+                ("roster_types", ct.c_uint8 * 40)]
 
 
 class Fighter(ct.Structure):

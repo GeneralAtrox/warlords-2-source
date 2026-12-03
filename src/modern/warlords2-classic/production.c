@@ -40,6 +40,30 @@ void w2c_vectorCityTo(W2cTurn *turn, int16_t index, int16_t destination)
         city->vector_target.x = city->vector_target.y = -2;
 }
 
+int16_t w2c_citiesVectoringTo(const W2cTurn *turn, int16_t destination, int16_t sources[100])
+{
+    const W2cSearch *map = map_state(turn);
+    int standard = destination == -2 || destination >= 100;
+    if (!standard && (destination < 0 || destination >= map->city_count))
+        return 0;
+    int16_t count = 0;
+    for (int16_t i = 0; i < map->city_count; ++i) {
+        const W2cCityProduction *q = &turn->production[i];
+        if (!q->vectoring)
+            continue;
+        if (standard) {
+            if (map->cities[i].owner != map->current_side || q->vector_target.x != -2)
+                continue;
+        } else {
+            W2cPoint p = map->cities[destination].position;
+            if (q->vector_target.x != p.x || q->vector_target.y != p.y)
+                continue;
+        }
+        sources[count++] = i;
+    }
+    return count;
+}
+
 int16_t w2c_setCityProduction(W2cTurn *turn, int16_t index, int16_t unit, int16_t vectoring, int16_t target)
 {
     W2cCityProduction *city = &turn->production[index];

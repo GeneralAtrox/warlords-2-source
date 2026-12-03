@@ -417,11 +417,32 @@ In the WC97 save, end three turns to reach side 2, then enter `step 5 S`. The he
 
 The same square can be attacked with the hero alone by entering `move 5 91 87`. With seed 1 the equipped hero defeats all seven defenders. Drop items 2, 4, 6, 8, 18 and 19 at Garmisch-P before giving that same order, and the hero falls after defeating two. With seed 2, a fully equipped hero falls after defeating four. The death clears the hero's active slot, puts all nine possessions on the battle square, updates hero and standard loss counters for both sides, and records the hero's name in the side's two-event history. [Command sessions](tests/scenario_start.py)
 
-The comparison runs these five orders against each of the three original executables. At the resolver entry it checks the army index, type, order and final strength of every fighter. After each battle and again at the next human turn it checks the army pool, character experience and active flags, item records, losses, side history, map, economy, opponents and random state. The DOS presentation calls for the medal dialog are skipped while the original medal chance, recipient roll, rank and strength changes run. This part covers an attacking hero on visible, unfortified land. Defending heroes, hero sieges and the mountain escort order still require separate comparisons. The Warlords III source uses related terms for group item powers and medals. [Classic function evidence](name-map.tsv) · [Warlords III combat](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/Fight.cpp#L942)
+The comparison runs these five orders against each of the three original executables. At the resolver entry it checks the army index, type, order and final strength of every fighter. After each battle and again at the next human turn it checks the army pool, character experience and active flags, item records, losses, side history, map, economy, opponents and random state. The DOS presentation calls for the medal dialog are skipped while the original medal chance, recipient roll, rank and strength changes run. This part covers an attacking hero on visible, unfortified land. Hero sieges and the mountain escort order still require separate comparisons. The Warlords III source uses related terms for group item powers and medals. [Classic function evidence](name-map.tsv) · [Warlords III combat](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/Fight.cpp#L942)
 
 ```powershell
 $research = "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
 python src/modern/warlords2-classic/tests/hero_combat_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV"
+```
+
+## Side 4's counterattack
+
+From side 2's round-21 turn in the WC97 save, move hero 5 one square west of Garmisch-P and enter `end`. On side 4's turn, `step 25 NW` gathers the seven units at (91,87). Army 125 leads them into the hero's square at (90,86).
+
+| Side 2's order | Seed | Result |
+| --- | --- | --- |
+| `step 5 W` | 1 | The defending party loses three companions and defeats all seven attackers. |
+| `move 5 90 86` | 1 | The hero defends alone and defeats all seven. |
+| `move 5 90 86` | 2 | Three attackers fall before the hero dies. The nine carried items drop on the contested square. |
+
+Each sequence runs through side 6's turn boundary. The defender's opponent record tracks the hero death separately from total losses. The fallen hero was carrying the attacker's standard as well as their own. All three programs cancel the attacking side's city orders directed to that standard. In a controlled variant, the test supplies two such orders and a third order directed to a city. Only the two standard orders are cancelled. It checks the donor list against the original routine for every city in the tournament scenario. [Counterattack replay](tests/defending_hero_dos.py) · [City vector lookup](production.c) · [Warlords III vectoring terminology](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/Aivector.cpp#L51)
+
+All three DOS editions consult the attacking roster at the surviving defender's ordinal when deciding whether to call the hero experience routine. They also preserve roster entries past the current attacking count. The eight-unit defending party puts its hero in the eighth slot, while the seven attackers overwrite only slots one through seven. The stock save gives the surviving hero no experience for this defense. Replaying with a previous hero type in the eighth attacking slot awards one point. The test sets this one byte explicitly and compares everything through the next side, independently of the three unmodified save sequences. [Battle aftermath](combat.c) · [Original function evidence](name-map.tsv)
+
+```powershell
+$research = "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
+python src/modern/warlords2-classic/tests/defending_hero_dos.py `
   build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
   $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV"
 ```

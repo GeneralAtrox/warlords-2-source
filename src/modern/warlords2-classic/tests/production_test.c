@@ -63,6 +63,21 @@ int main(void)
     w2c_doNeutralProduction(&turn);
     if (world.army_count != 2 || armies[1].type != 2 || starter.current != -1 || starter.remaining != 0)
         return 1;
+    W2cCity cities[4] = {{{2, 4}, 2}, {{3, 5}, 2}, {{4, 6}, 4}, {{5, 7}, 2}};
+    W2cCityProduction queues[4] = {0};
+    int16_t donors[100] = {-1, -1, -1};
+    rules.cities = cities;
+    rules.city_count = 4;
+    turn.production = queues;
+    for (int i = 0; i < 4; ++i) {
+        queues[i].vectoring = 1;
+        queues[i].vector_target.x = -2;
+    }
+    queues[3].vector_target = cities[0].position;
+    if (w2c_citiesVectoringTo(&turn, -2, donors) != 2 || donors[0] != 0 || donors[1] != 1 ||
+        donors[2] != -1 || w2c_citiesVectoringTo(&turn, 100, donors) != 2 ||
+        w2c_citiesVectoringTo(&turn, 0, donors) != 1 || donors[0] != 3)
+        return 1;
     puts("Two neutral garrisons produced. Low treasury prevented the next order.");
     return 0;
 }

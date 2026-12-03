@@ -15,8 +15,7 @@ from human_combat_dos import HumanDOS
 from play_dos import load_parts
 
 
-def replay(d, lib, r, world, combat, snapshot, end_turn):
-    del world
+def prepare_battle(d):
     for name, caller, index in (("exp", "aftermath", 9), ("history", "aftermath", 6),
                                 ("heroDrops", "aftermath", 7), ("vectors", "heroDrops", 2)):
         d.alias(name, caller, index)
@@ -32,6 +31,20 @@ def replay(d, lib, r, world, combat, snapshot, end_turn):
     d.alias("issueMove", "keyboardStep", 1)
     for i in (2,6,7,8,10,11,12,13):
         d.omit("issueMove", i)
+
+
+def compare_hero_records(d, r, combat, label):
+    heroes = combat.heroes.contents
+    for offset, block in ((0x543,heroes.active),(0x5e3,heroes.advancement),(0x13e3,heroes.history)):
+        assert bytes(block) == d.cpu.mem_read(d.map_data + offset, ct.sizeof(block)), (d.version,label,offset)
+    for i, item in enumerate(r.items):
+        record = struct.pack("<bbbhhh", item.power, item.amount, item.location, item.carrier, item.x, item.y)
+        assert record == d.cpu.mem_read(d.map_data + 0xce9 + 29*i + 20,9), (d.version,label,i)
+
+
+def replay(d, lib, r, world, combat, snapshot, end_turn):
+    del world
+    prepare_battle(d)
     hero = r.armies[5]
     enemy = [i for i, a in enumerate(r.armies) if (a.position.x,a.position.y,a.owner) == (91,87,4)]
     assert enemy == [25,45,74,114,125,159,175]
@@ -69,12 +82,7 @@ def replay(d, lib, r, world, combat, snapshot, end_turn):
     assert d.word(d.groups) == r.world.group_count == 8
     def compare(label):
         snapshot(label)
-        heroes = combat.heroes.contents
-        for offset, block in ((0x543,heroes.active),(0x5e3,heroes.advancement),(0x13e3,heroes.history)):
-            assert bytes(block) == d.cpu.mem_read(d.map_data + offset, ct.sizeof(block)), (d.version,label,offset)
-        for i, item in enumerate(r.items):
-            record = struct.pack("<bbbhhh", item.power, item.amount, item.location, item.carrier, item.x, item.y)
-            assert record == d.cpu.mem_read(d.map_data + 0xce9 + 29*i + 20,9), (d.version,label,i)
+        compare_hero_records(d, r, combat, label)
     compare("hero at Garmisch-P")
     if d.disarm:
         seg, _, ip, _ = ITEM_SEG[d.version]

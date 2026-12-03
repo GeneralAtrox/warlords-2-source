@@ -26,6 +26,7 @@ typedef struct W2cCombat {
     int16_t capture_pending, allow_raze;
     /* The save stores 40 named hero slots, separately from the mobile army pool. */
     struct W2cHeroBattleRecords *heroes;
+    uint8_t roster_types[W2C_ATTACKERS + W2C_DEFENDERS];
 } W2cCombat;
 
 typedef struct W2cHeroBattleRecords {

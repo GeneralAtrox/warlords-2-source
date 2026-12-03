@@ -97,6 +97,15 @@ static void set_strength(W2cTurn *t, W2cFighter *roster, int n, int ground, int 
     }
 }
 
+static int supported_fighter(const W2cCombat *combat, const W2cSelectedArmy *a, int city, int terrain)
+{
+    if (city < 0 && (a->flags & 0x1000))
+        return 0;
+    if (a->type != 28)
+        return a->type < 28;
+    return city < 0 && terrain != 6 && combat->heroes && a->experience >= 0 && a->experience < 40;
+}
+
 /* A negative city selects the single contested square instead of a city footprint. */
 int w2c_prepareLandBattle(W2cTurn *t, W2cBattle *b, int city)
 {
@@ -127,9 +136,7 @@ int w2c_prepareLandBattle(W2cTurn *t, W2cBattle *b, int city)
         const W2cSelectedArmy *a = multiple ? s->armies[i] : s->leader;
         if (!a)
             continue;
-        if (a->type > 28 || (a->type == 28 && (city >= 0 || terrain == 6 || !combat->heroes ||
-                                                a->experience < 0 || a->experience >= 40)) ||
-            (city < 0 && (a->flags & 0x1000)))
+        if (!supported_fighter(combat, a, city, terrain))
             return 0;
         add_fighter(t, b->attackers, b->attacker_count++, (int)(a - world->armies), side);
     }
@@ -140,8 +147,8 @@ int w2c_prepareLandBattle(W2cTurn *t, W2cBattle *b, int city)
         if (a->owner == side || a->position.x < p.x || a->position.x > p.x + extent || a->position.y < p.y ||
             a->position.y > p.y + extent)
             continue;
-        if (a->type >= 28 || a->owner != defender || b->defender_count >= W2C_DEFENDERS ||
-            (city < 0 && (a->flags & 0x1000)))
+        if (!supported_fighter(combat, a, city, terrain) || a->owner != defender ||
+            b->defender_count >= W2C_DEFENDERS)
             return 0;
         add_fighter(t, b->defenders, b->defender_count++, i, defender);
     }
@@ -380,13 +387,12 @@ static void w2c_dropDeadHeroItems(W2cTurn *t, int army, W2cPoint contact)
         item->x = contact.x;
         item->y = contact.y;
         if (slot == side) {
-            for (int c = 0; c < w->selection->movement->search->city_count; ++c) {
-                W2cCityProduction *q = &t->production[c];
-                if (w->selection->movement->search->cities[c].owner == side && q->vectoring &&
-                    q->vector_target.x == -2) {
-                    q->vectoring = 0;
-                    q->vector_target.x = q->vector_target.y = -1;
-                }
+            int16_t sources[100];
+            int count = w2c_citiesVectoringTo(t, -2, sources);
+            for (int j = 0; j < count; ++j) {
+                W2cCityProduction *q = &t->production[sources[j]];
+                q->vectoring = 0;
+                q->vector_target.x = q->vector_target.y = -1;
             }
         }
     }
@@ -398,8 +404,11 @@ static void w2c_recordDefenderBattle(W2cTurn *t, const W2cBattle *battle, int si
         return;
     W2cAIPlayer *player = &t->computer->player[defender];
     int lost = 0;
-    for (int i = 0; i < battle->defender_count; ++i)
+    for (int i = 0; i < battle->defender_count; ++i) {
         lost += !battle->defenders[i].alive;
+        if (battle->defenders[i].type == 28 && !battle->defenders[i].alive)
+            add_counter(&player->opponent[0][side], 1);
+    }
     add_counter(&player->opponent[1][side], lost);
     add_counter(&player->opponent[2][side], 1);
     add_counter(&player->opponent[3][side], lost == battle->defender_count);
@@ -432,9 +441,19 @@ static void w2c_applyBattleOutcome(W2cTurn *t, const W2cBattle *battle, int city
     }
     s->leader = s->armies[0];
     for (int i = 0; i < battle->defender_count; ++i) {
+        const W2cFighter *fighter = &battle->defenders[i];
+        W2cSelectedArmy *a = &w->armies[fighter->index];
         if (!battle->defenders[i].alive) {
-            w2c_releaseArmy(&w->armies[battle->defenders[i].index]);
+            if (a->type == 28) {
+                w2c_recordHeroDeath(t, a, city);
+                w2c_dropDeadHeroItems(t, fighter->index, combat->contact);
+            }
+            w2c_releaseArmy(a);
             ++combat->defender_losses;
+        } else if (a->type == 28 && combat->roster_types[i] == 28) {
+            /* Each edition tests the attacker-type array at the same index
+             * before passing the surviving defender to the experience routine. */
+            w2c_addHeroExperience(combat->heroes, a, 1);
         }
     }
     w2c_countCitiesOwned(t);
@@ -511,6 +530,11 @@ static int fight_land(W2cTurn *t, int city, int human, int entry_cost)
         t->production[city].active |= (uint8_t)(1u << side);
     if (s->movement->search->edition == W2C_CLASSIC_111)
         s->multiple = battle.attacker_count > 1;
+    /* Unoccupied roster entries retain the last battle's type bytes in DOS. */
+    for (int i = 0; i < battle.attacker_count; ++i)
+        combat->roster_types[i] = (uint8_t)battle.attackers[i].type;
+    for (int i = 0; i < battle.defender_count; ++i)
+        combat->roster_types[W2C_ATTACKERS+i] = (uint8_t)battle.defenders[i].type;
     w2c_enterLandBattle(t, &battle);
     combat->attacker_won =
         (int16_t)w2c_resolveBattle(&battle, t->computer->random, combat->alternate_dice, 0);

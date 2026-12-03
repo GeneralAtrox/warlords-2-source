@@ -1512,7 +1512,7 @@ warlords2-classic	1.02	8611:0dc7	FUN_8611_0dc7				146
 warlords2-classic	1.02	8611:0e59	FUN_8611_0e59				15
 warlords2-classic	1.02	8611:0e68	FUN_8611_0e68			w2c_saveSideExploration	263
 warlords2-classic	1.02	8611:0f6f	FUN_8611_0f6f			w2c_hiddenNeighbourMask	230
-warlords2-classic	1.02	8611:1055	FUN_8611_1055				230
+warlords2-classic	1.02	8611:1055	FUN_8611_1055			w2c_hiddenNeighbourMask	230
 warlords2-classic	1.02	8611:113b	FUN_8611_113b			w2c_initSeen	349
 warlords2-classic	1.02	8611:1298	FUN_8611_1298			w2c_revealComputerSearchStep	304
 warlords2-classic	1.02	8611:13c8	FUN_8611_13c8			w2c_updateFogTiles	400
@@ -1580,10 +1580,10 @@ warlords2-classic	1.02	8c07:040e	FUN_8c07_040e			w2c_findNextAvailableArmy	438
 warlords2-classic	1.02	8c07:05c4	FUN_8c07_05c4			w2c_nextComputerArmy	295
 warlords2-classic	1.02	8c07:06eb	FUN_8c07_06eb			w2c_selectArmyGroup	528
 warlords2-classic	1.02	8c07:08fb	FUN_8c07_08fb			w2c_markSelectedArmiesDone	90
-warlords2-classic	1.02	8c07:0955	FUN_8c07_0955				144
+warlords2-classic	1.02	8c07:0955	FUN_8c07_0955			w2c_selectArmyGroup	144
 warlords2-classic	1.02	8c07:09e7	FUN_8c07_09e7				265
 warlords2-classic	1.02	8c07:0af0	FUN_8c07_0af0				236
-warlords2-classic	1.02	8cc6:0000	start_of_turn				556
+warlords2-classic	1.02	8cc6:0000	start_of_turn			w2c_turnLoop	556
 warlords2-classic	1.02	8cc6:022c	FUN_8cc6_022c				45
 warlords2-classic	1.02	8cc6:0259	FUN_8cc6_0259				612
 warlords2-classic	1.02	8cc6:04bd	auto_tutorial_hook_6			w2c_humanProductionPhase	318
@@ -3112,7 +3112,7 @@ warlords2-classic	1.02a	860e:0dc7	FUN_860e_0dc7				146
 warlords2-classic	1.02a	860e:0e59	FUN_860e_0e59				15
 warlords2-classic	1.02a	860e:0e68	FUN_860e_0e68			w2c_saveSideExploration	263
 warlords2-classic	1.02a	860e:0f6f	FUN_860e_0f6f			w2c_hiddenNeighbourMask	230
-warlords2-classic	1.02a	860e:1055	FUN_860e_1055				230
+warlords2-classic	1.02a	860e:1055	FUN_860e_1055			w2c_hiddenNeighbourMask	230
 warlords2-classic	1.02a	860e:113b	FUN_860e_113b			w2c_initSeen	349
 warlords2-classic	1.02a	860e:1298	FUN_860e_1298			w2c_revealComputerSearchStep	304
 warlords2-classic	1.02a	860e:13c8	FUN_860e_13c8			w2c_updateFogTiles	400
@@ -3180,10 +3180,10 @@ warlords2-classic	1.02a	8c11:040e	FUN_8c11_040e			w2c_findNextAvailableArmy	438
 warlords2-classic	1.02a	8c11:05c4	FUN_8c11_05c4			w2c_nextComputerArmy	295
 warlords2-classic	1.02a	8c11:06eb	FUN_8c11_06eb			w2c_selectArmyGroup	528
 warlords2-classic	1.02a	8c11:08fb	FUN_8c11_08fb			w2c_markSelectedArmiesDone	90
-warlords2-classic	1.02a	8c11:0955	FUN_8c11_0955				144
+warlords2-classic	1.02a	8c11:0955	FUN_8c11_0955			w2c_selectArmyGroup	144
 warlords2-classic	1.02a	8c11:09e7	FUN_8c11_09e7				265
 warlords2-classic	1.02a	8c11:0af0	FUN_8c11_0af0				236
-warlords2-classic	1.02a	8cd0:0000	FUN_8cd0_0000				578
+warlords2-classic	1.02a	8cd0:0000	FUN_8cd0_0000			w2c_turnLoop	578
 warlords2-classic	1.02a	8cd0:0242	FUN_8cd0_0242				45
 warlords2-classic	1.02a	8cd0:026f	FUN_8cd0_026f				631
 warlords2-classic	1.02a	8cd0:04e6	FUN_8cd0_04e6			w2c_humanProductionPhase	320
@@ -4749,7 +4749,7 @@ warlords2-classic	1.11	89bc:0ddf	FUN_89bc_0ddf				146
 warlords2-classic	1.11	89bc:0e71	FUN_89bc_0e71				15
 warlords2-classic	1.11	89bc:0e80	FUN_89bc_0e80			w2c_saveSideExploration	263
 warlords2-classic	1.11	89bc:0f87	FUN_89bc_0f87			w2c_hiddenNeighbourMask	230
-warlords2-classic	1.11	89bc:106d	FUN_89bc_106d				230
+warlords2-classic	1.11	89bc:106d	FUN_89bc_106d			w2c_hiddenNeighbourMask	230
 warlords2-classic	1.11	89bc:1153	FUN_89bc_1153			w2c_initSeen	349
 warlords2-classic	1.11	89bc:12b0	FUN_89bc_12b0			w2c_revealComputerSearchStep	304
 warlords2-classic	1.11	89bc:13e0	FUN_89bc_13e0			w2c_updateFogTiles	400
@@ -4821,10 +4821,10 @@ warlords2-classic	1.11	8fc5:0419	FUN_8fc5_0419			w2c_findNextAvailableArmy	438
 warlords2-classic	1.11	8fc5:05cf	FUN_8fc5_05cf			w2c_nextComputerArmy	295
 warlords2-classic	1.11	8fc5:06f6	FUN_8fc5_06f6			w2c_selectArmyGroup	528
 warlords2-classic	1.11	8fc5:0906	FUN_8fc5_0906			w2c_markSelectedArmiesDone	90
-warlords2-classic	1.11	8fc5:0960	FUN_8fc5_0960				144
+warlords2-classic	1.11	8fc5:0960	FUN_8fc5_0960			w2c_selectArmyGroup	144
 warlords2-classic	1.11	8fc5:09f2	FUN_8fc5_09f2				265
 warlords2-classic	1.11	8fc5:0afb	FUN_8fc5_0afb				236
-warlords2-classic	1.11	9085:0000	FUN_9085_0000				556
+warlords2-classic	1.11	9085:0000	FUN_9085_0000			w2c_turnLoop	556
 warlords2-classic	1.11	9085:022c	FUN_9085_022c				45
 warlords2-classic	1.11	9085:0259	FUN_9085_0259				612
 warlords2-classic	1.11	9085:04bd	auto_tutorial_hook_6	auto_tutorial_hook_6	upstream heuristic	w2c_humanProductionPhase	318

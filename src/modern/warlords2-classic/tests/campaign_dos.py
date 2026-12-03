@@ -9,11 +9,14 @@ from pathlib import Path
 from unicorn import UC_HOOK_CODE
 from unicorn.x86_const import UC_X86_REG_CS, UC_X86_REG_IP
 
+from army_movement_dos import Event
 from assault_plan_dos import AssaultPlanDOS
-from compare_dos import VERSIONS
+from compare_dos import Point, VERSIONS, WORD
 from computer_dos import Player, equal
+from gameplay_dos import CELLS, U8
 from new_world_dos import check
 from production_dos import army_bytes
+from turn_dos import PT
 
 
 class CampaignDOS(AssaultPlanDOS):
@@ -30,8 +33,26 @@ class CampaignDOS(AssaultPlanDOS):
             self.cpu.mem_write(pc, b"\xcb")
             self.cpu.ctl_remove_cache(pc, pc + 1)
         self.omit("selectGroup", len(self.edges_from("selectGroup")) - 1)
-        if self.version == "1.11":
-            self.load("refreshHero", 0x9F2)
+        # The movement comparison normally substitutes this call along with redraws.
+        # Campaign scouts and city captures need the actual explored tiles.
+        self.alias("revealStep", "placeStackAtStep", 8)
+        self.load("revealStep")
+        lib.w2c_revealComputerSearchStep.argtypes = [PT, Point]
+        lib.w2c_revealComputerSearchStep.restype = WORD
+
+        def reveal(_, event, position):
+            if event == 5 and r.rules.computer_turn:
+                return lib.w2c_revealComputerSearchStep(ct.byref(r.turn), position)
+            return 0xFFFFFFFF if event == 8 else 0
+
+        r.world.event = Event(reveal)
+        r.world.flight = (U8 * 29)(*r.traits[::6])
+        # The original selection helper shares an epilogue after a gap.
+        # Load it through the far return so selection cannot run into the next overlay.
+        self.load("refreshHero", 0x9F2 if self.version == "1.11" else 0x9E7)
+        # The scout selector also consults the display fog mask.
+        self.alias("displayFogMask", "selectGroup", 8)
+        self.load("displayFogMask")
         reached = []
         def on_computer(cpu, *_):
             side = self.word(self.side)
@@ -85,6 +106,8 @@ class CampaignDOS(AssaultPlanDOS):
                 (r.overlay, self.visible, "visibility"),
             ):
                 equal(identity, label, value, self.cpu.mem_read(address, ct.sizeof(value)))
+            equal(identity, "all sides' exploration", ct.string_at(world.explored, CELLS),
+                  self.cpu.mem_read(16 * self.FOG + 512, CELLS))
             assert r.turn.round == self.word(self.map_data + 0x135) == identity[2] + 1
             print(*identity, reached, "matched", flush=True)
 

@@ -157,8 +157,10 @@ void w2c_turnLoop(W2cTurn *turn)
         turn->displayed_side = rules->current_side;
         turn->service(turn, W2C_BEGIN_COMPUTER_DISPLAY, 0);
         turn->service(turn, W2C_COMPUTER_PRESENTATION_AND_DIPLOMACY, rules->current_side);
-        if (turn->world_map && rules->hidden_map)
+        if (turn->world_map && rules->hidden_map) {
             w2c_loadSideExploration(turn);
+            w2c_fillVisibilityGaps(turn->world_map->overlay);
+        }
         w2c_countCitiesOwned(turn);
         if (turn->cities_owned[rules->current_side] < 1) {
             turn->service(turn, W2C_COMPUTER_WITHOUT_CITY, rules->current_side);

@@ -6,6 +6,7 @@ Build Classic or Deluxe for Windows or 16-bit DOS. Both editions can start a sce
 - [Warlords II Classic source](src/modern/warlords2-classic/README.md) · [Function naming evidence](src/modern/warlords2-classic/name-map.tsv)
 - [Warlords II Deluxe source](src/modern/warlords2-deluxe/README.md) · [Function naming evidence](src/modern/warlords2-deluxe/name-map.tsv)
 - [Original executables, functions and call maps](research/README.md)
+- [Reconstruction checklist and remaining work](https://github.com/GeneralAtrox/warlords-1-source/blob/main/research/reconstruction-checklist.md)
 - [Verified optimizations](research/optimizations.md)
 
 [Warlords I](https://github.com/GeneralAtrox/warlords-1-source) · [Warlords III](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source)

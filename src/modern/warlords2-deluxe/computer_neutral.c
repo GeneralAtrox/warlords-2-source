@@ -2,6 +2,7 @@
 #include "computer_cities.h"
 #include "deluxe.h"
 #include "scenario_garrison.h"
+#include <stdlib.h>
 #include <string.h>
 
 int16_t w2d_nearestPlayerArmyDistance(const W2DSavedCitySession *s, W2DPoint from, int16_t owner)
@@ -152,8 +153,8 @@ int w2d_fightNeutralCity(W2DSavedCitySession *s, const W2DNeutralOrder *order)
     int won=w2d_resolveNeutralArmyBattle(&p->orders,battle,&roster,&s->game,p->state,p->plans);
     if (won<0) return -1;
     p->seed=battle->seed;
+    w2d_rebuildOccupancy(&s->production);
     if (won) {
-        w2d_rebuildOccupancy(&s->production);
         w2d_setTerrain(s->map.finder,s->world.side,1);
         p->plans[s->world.side].bytes[0x56+order->target]=1;
     }
@@ -226,14 +227,119 @@ int w2d_cityProductionUnderway(const W2DCityRecord *city)
     return city->bytes[45]!=city->bytes[26+slot];
 }
 
+static int choose_production_purchase(W2DSavedPlayer *p)
+{
+    int expensive=w2d_xDice(&p->seed,1,10,0)>7;
+    int budget=expensive ? 1500 : 800;
+    int strength=expensive ? 5 : 4;
+    int best=-1, best_score=0;
+    for (int attempt=0; attempt<5 && best<0; ++attempt) {
+        for (int type=0; type<28; ++type) {
+            int cost=p->production_costs[type];
+            if (type==5 || p->attributes[type][4] || cost<=0 || cost>budget) continue;
+            const W2DUnitBonuses *unit=p->battle_units+type;
+            const uint8_t *traits=p->attributes[type];
+            int score=p->unit_strength[type]-p->unit_training_turns[type];
+            if (p->unit_strength[type]>=strength) {
+                int move=p->unit_movement[type];
+                score+=(cost<=budget-200)+(cost<=budget-400)+(move>11)+(move>15);
+                score+=(traits[0]!=0)+(traits[1] || traits[2]);
+                score+=(unit->army[1] || unit->army[2] || unit->army[3])+(unit->army[0]!=0);
+                score+=(unit->personal[0]!=0)+2*(unit->enemy_penalty!=0);
+            }
+            if (score>1) score+=w2d_xDice(&p->seed,1,(int16_t)(2*score),0);
+            if (score>best_score || (score==best_score && w2d_xDice(&p->seed,1,2,-1))) {
+                best_score=score;
+                best=type;
+            }
+        }
+        budget+=500;
+        if (strength>1) --strength;
+    }
+    return best;
+}
+
+static int choose_production_city(const W2DSavedCitySession *s, int type, int advantage)
+{
+    const W2DSavedPlayer *p=s->player;
+    const uint8_t *plan=p->plans[s->world.side].bytes;
+    int best=-1, best_weight=-1;
+    for (int i=s->game.city_count; i-- > 0;) {
+        const W2DCityRecord *city=s->game.cities+i;
+        if (city->bytes[21]!=s->world.side || plan[0x56+i]==2 || plan[0xba+i]<=best_weight) continue;
+        if (memchr(city->bytes+22,type,4)) continue;
+        int best_type=w2d_bestCityProductionType(city,3,p->attributes,advantage);
+        if (best_type>=0) {
+            int slot=w2d_findCityProductionSlot(city,(int16_t)best_type);
+            int strength=(int8_t)city->bytes[30+slot]+2*(p->attributes[best_type][5]==1);
+            int cities=w2d_savedWord(plan+2);
+            if ((cities<9 || strength>3) && (cities<5 || strength>2)) continue;
+        }
+        best=i;
+        best_weight=plan[0xba+i];
+    }
+    return best;
+}
+
+static void buy_computer_production(W2DSavedCitySession *s, int advantage)
+{
+    W2DSavedPlayer *p=s->player;
+    int side=s->world.side;
+    uint8_t *plan=p->plans[side].bytes;
+    if (!w2d_savedWord(plan+0xe) || s->game.gold[side]<400) return;
+    int type=choose_production_purchase(p);
+    plan[0x10]=(uint8_t)type;
+    plan[0x11]=type<0 ? 255 : 0;
+    if (type<0 || p->unit_strength[type]<3 || s->game.gold[side]<p->production_costs[type]+100) return;
+    int id=choose_production_city(s,type,advantage);
+    if (id<0) return;
+
+    uint8_t *city=s->game.cities[id].bytes;
+    int slot=0, worst=-1, worst_strength=10;
+    for (; slot<4 && (int8_t)city[22+slot]>=0; ++slot) {
+        int current=city[22+slot];
+        int strength=(int8_t)city[30+slot]+2*(p->attributes[current][5]==1);
+        if (strength<worst_strength) { worst=slot; worst_strength=strength; }
+    }
+    if (slot==4) slot=worst;
+    if (slot<0) return;
+    city[22+slot]=(uint8_t)type;
+    city[26+slot]=(uint8_t)p->unit_training_turns[type];
+    city[30+slot]=p->unit_strength[type];
+    city[34+slot]=p->unit_movement[type];
+    city[38+slot]=(uint8_t)p->unit_production_upkeep[type];
+
+    int count=0;
+    while (count<4 && (int8_t)city[22+count]>=0) ++count;
+    for (int i=1; i<count; ++i) {
+        for (int j=i; j>0 && abs(p->production_costs[city[22+j]])<abs(p->production_costs[city[21+j]]); --j) {
+            for (int field=22; field<=38; field+=4) {
+                uint8_t previous=city[field+j-1];
+                city[field+j-1]=city[field+j];
+                city[field+j]=previous;
+            }
+        }
+    }
+    city[20]=count<3 ? 1 : 2;
+    s->game.gold[side]-=p->production_costs[type];
+    uint8_t *gold=p->state+0x185+20*side;
+    gold[0]=(uint8_t)s->game.gold[side];
+    gold[1]=(uint8_t)((uint16_t)s->game.gold[side]>>8);
+    unsigned purchases=(uint16_t)w2d_savedWord(plan+0x16)+1u;
+    plan[0x16]=(uint8_t)purchases;
+    plan[0x17]=(uint8_t)(purchases>>8);
+    plan[0x56+id]=5;
+    city[45]=city[49]=city[50]=0;
+    if (s->production.send) s->production.send(s->production.context,0x14,(int16_t)id);
+}
+
 int w2d_processComputerProduction(W2DSavedCitySession *s)
 {
     W2DSavedPlayer *player=s->player;
     if (!player || player->turn_dialog!=W2D_COMPUTER_POST_NEUTRAL) return 0;
     int side=s->world.side;
     const uint8_t *plan=player->plans[side].bytes;
-    if (w2d_savedWord(player->state+0x124) || s->game.gold[side]<40 ||
-        (w2d_savedWord(plan+0xe) && s->game.gold[side]>=400)) return 0;
+    if (w2d_savedWord(player->state+0x124) || s->game.gold[side]<40) return 0;
     for (int group=0; group<4; ++group)
         if (w2d_savedWord(plan+0x24c+0x5c*group)) return 0;
     for (int i=0; i<s->map.army_count; ++i) {
@@ -258,13 +364,14 @@ int w2d_processComputerProduction(W2DSavedCitySession *s)
     }
     int advantage=w2d_savedWord(player->state+0xf0+2*side);
     int mode=w2d_savedWord(player->state+0x11a) ? 2 : 1;
+    buy_computer_production(s,advantage);
     for (int i=s->game.city_count; i-- > 0;) {
         W2DCityRecord *city=s->game.cities+i;
         if (city->bytes[21]!=side) continue;
         memset(city->bytes+49,0,2);
         memset(city->bytes+51,255,4);
         if (!w2d_cityProductionUnderway(city) &&
-            w2d_chooseGarrisonProduction(city,mode,player->attributes,advantage) && s->production.send)
+            w2d_chooseGarrisonProduction(city,plan[0x56+i]==5 ? 3 : mode,player->attributes,advantage) && s->production.send)
             s->production.send(s->production.context,0x14,(int16_t)i);
         if (s->production.send) s->production.send(s->production.context,0x14,(int16_t)i);
     }

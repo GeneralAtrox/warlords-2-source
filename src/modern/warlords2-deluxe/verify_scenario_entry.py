@@ -68,7 +68,7 @@ def main():
                       'begin','accept','build 2','done','army 15','move 41 86','armies','end'] +
                      ['begin','decline','done','end']*5 +
                      ['begin','end','begin','army 15','move 40 86','city 47','end'] +
-                     ['begin','end']*6 + ['begin','army 15','quit'])
+                     ['begin','end']*13 + ['begin','army 15','quit'])
     check_text(result,['Stone Giants         computer','Sir Accolon offers to join you at Mirea.',
                        'Army 80 at (85,8), movement 0.','Turn 1, computer side 1, 101 gold.',
                        'Computer hero 81 ordered to Ussyrus Stone. Now at (47,110), movement 0.',
@@ -87,8 +87,12 @@ def main():
                        '83  unit 20  (54,115)', 'Turn 2, side 2, 200 gold.', 'Side 2 is ready for orders.',
                        'Army 15 selected at (41,86).','Army 15 at (40,86), movement 18.','47  Khazraine',
                        'Turn 3, computer side 1, 222 gold.', 'continued toward Guresh Ruins. Now at (66,109), movement 6.',
-                       'Turn 3, side 2,', 'Side 2 is ready for orders.', 'Army 15 selected at (40,86).'])
-    print('Erythea completed three Stone Giants turns and accepted Dwarven orders after each.')
+                       'Turn 3, side 2,', 'Side 2 is ready for orders.',
+                       'Turn 4, computer side 1, 356 gold.',
+                       "ordered to Nereid's Home. Now at (72,114), movement 6.",
+                       'Moraj is training unit 4 (2 turns remaining).',
+                       'Turn 4, side 2, 246 gold.', 'Side 2 is ready for orders.', 'Army 15 selected at (40,86).'])
+    print('Erythea completed four Stone Giants turns and returned control to the Dwarves after each.')
     def lesson(name):
         lines=(install/'SCENARIO/TUTORIA'/(name+'.GFX')).read_bytes().splitlines()
         return '\n'.join(line.split(b'|')[1].decode('cp437') for line in lines if line.startswith((b'#C',b'#L')))

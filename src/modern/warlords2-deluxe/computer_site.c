@@ -75,7 +75,43 @@ void w2d_searchAlliedSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site,
     w2d_recordSideNews(p->state,s->world.side,6,100,site,name);
 }
 
-static int field_group_number(const W2DSavedCitySession *s)
+int w2d_searchGoldSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site)
+{
+    W2DSavedPlayer *p=s->player;
+    W2DArmy *hero=s->map.armies+hero_id;
+    uint8_t *ruin=p->state+0x811+31*site;
+    W2DPoint at=hero->position;
+    unsigned tile=2u*(112u*at.y+at.x)+1;
+    int name_id=(int8_t)hero->bytes8to11[2];
+    int guardian=(int8_t)ruin[26];
+    if (ruin[24]!=4 || (s->map.tiles[tile]&64) || hero->movement<=0 ||
+        guardian<0 || guardian>=10 || name_id<0 || name_id>=40) return 0;
+
+    uint32_t seed=p->seed;
+    if (guardian) {
+        int strength=(int8_t)hero->bytes8to11[0]+w2d_heroItemStrength(p->state,hero_id);
+        int chance=90+3*army_count_at(&s->map,at)+
+            5*(strength-w2d_savedWord(p->state+0x1007+2*guardian));
+        if (w2d_xDice(&seed,1,100,0)>chance) return 0;
+        ruin[26]=0;
+    }
+    int grade=w2d_savedWord(ruin+27) ? 1000 : 500;
+    int amount=w2d_xDice(&seed,3,grade,grade);
+    p->seed=seed;
+    int side=s->world.side;
+    int32_t gold=(int32_t)s->game.gold[side]+amount;
+    s->game.gold[side]=(int16_t)(gold>30000 ? 30000 : gold);
+    uint8_t *treasury=p->state+0x185+20*side;
+    treasury[0]=(uint8_t)s->game.gold[side];
+    treasury[1]=(uint8_t)((uint16_t)s->game.gold[side]>>8);
+    s->map.tiles[tile]|=64;
+    w2d_awardHeroExperience(p->state,hero,3);
+    const char *name=(const char *)p->state+0x223+20*name_id;
+    w2d_recordSideNews(p->state,side,6,102,site,name);
+    return 1;
+}
+
+static int field_group_number(const W2DSavedCitySession *s, int first_group)
 {
     uint8_t taken[256] = {0};
     for (int i = 0; i < s->map.army_count; ++i) {
@@ -83,12 +119,12 @@ static int field_group_number(const W2DSavedCitySession *s)
         if (army->owner == s->world.side && army->position.x >= 0)
             taken[army->bytes14to17[3]] = 1;
     }
-    for (int i = 1; i < 255; ++i)
+    for (int i = first_group; i < 255; ++i)
         if (!taken[i]) return i;
     return 0;
 }
 
-int w2d_assignHeroSiteMission(W2DSavedCitySession *s, W2DArmy *hero, int site, int in_city)
+int w2d_assignHeroSiteMission(W2DSavedCitySession *s, W2DArmy *hero, int site, int in_city, int first_group)
 {
     W2DArmyMap *map = &s->map;
     int n = 0;
@@ -105,7 +141,7 @@ int w2d_assignHeroSiteMission(W2DSavedCitySession *s, W2DArmy *hero, int site, i
         }
     }
     const int8_t *priority = s->player->orders.army_priorities + 29*s->world.side;
-    int group = n > 1 ? field_group_number(s) : 0;
+    int group = n > 1 ? field_group_number(s,first_group) : 0;
     int best = -1;
     map->selected = NULL;
     for (int i = 0; i < n; ++i) {

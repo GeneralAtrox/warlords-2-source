@@ -92,6 +92,8 @@ int w2d_bindArmySet(W2DSavedCitySession *s, const uint8_t records[29][62])
         unit->enemy_penalty = w2d_savedWord(record + 50);
         unit->ability = w2d_savedWord(record + 52);
         p->production_costs[id] = w2d_savedWord(record + 30);
+        p->unit_training_turns[id] = w2d_savedWord(record + 24);
+        p->unit_production_upkeep[id] = w2d_savedWord(record + 26);
         s->game.medal_excluded[id] = submitted[id][4];
         p->unit_movement[id] = record[28];
         p->unit_strength[id] = record[22];

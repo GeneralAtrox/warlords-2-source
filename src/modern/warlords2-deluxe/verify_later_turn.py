@@ -156,6 +156,92 @@ def third_computer_opening(o):
         d.run('endTurn',instruction_limit=65000000)
     assert visited==['computer','planner','prepareComputerHeroOrder','orderComputerHeroToSite',
                      'processStandingArmyOrders','evaluateComputerCities','neutral','processComputerProduction','banner']
+    fourth_computer_opening(o)
+
+
+
+def fourth_computer_opening(o):
+    d,s=o.d,o.session
+    for side in (2,3,4,5,6,7,0):
+        if side!=2:
+            d.run('endTurn',instruction_limit=40000000)
+            assert o.lib.w2d_endScenarioTurn(ct.byref(s))
+            assert s.world.side==side and s.turn==(3 if side else 4)
+            o.same()
+        d.run('dismiss',0,instruction_limit=40000000)
+        assert o.lib.w2d_beginSavedTurn(ct.byref(s))
+        o.same()
+
+    visited=[]
+    def computer(*_):
+        assert o.lib.w2d_endScenarioTurn(ct.byref(s))
+        assert s.world.side==1 and s.turn==4 and s.game.gold[1]==222
+        o.same()
+        visited.append('computer')
+
+    def planner(*_):
+        assert o.lib.w2d_beginComputerOpening(ct.byref(s),os.fsencode(o.install))
+        assert s.game.gold[1]==356
+        o.same()
+        visited.append('planner')
+
+    def treasure(*_):
+        assert o.lib.w2d_prepareComputerHeroOrder(ct.byref(s))
+        a=s.map.armies[81]
+        assert (a.position.x,a.position.y,a.points)==(72,114,6)
+        assert s.game.gold[1]==4011
+        assert d.cpu.mem_read(o.gs+0x811+31*31+26,1)==b'\0'
+        o.same()
+        visited.append('treasure')
+
+    def order(*_):
+        assert o.lib.w2d_orderComputerHeroToSite(ct.byref(s))
+        a=s.map.armies[81]
+        assert (a.order.x,a.order.y,a.bytes14[1]>>1)==(68,121,33)
+        o.same()
+        visited.append('order')
+
+    def standing(*_):
+        assert o.lib.w2d_processStandingArmyOrders(ct.byref(s))
+        o.same()
+        visited.append('standing')
+
+    def cities(*_):
+        assert o.lib.w2d_evaluateComputerCities(ct.byref(s))
+        o.same()
+        visited.append('cities')
+
+    def neutral(*_):
+        order=NeutralOrder()
+        assert o.lib.w2d_beginNeutralCityOrder(ct.byref(s),ct.byref(order))
+        assert (order.army,order.origin,order.target)==(21,67,71) and o.player.dialog==13
+        assert o.lib.w2d_finishNeutralCityOrders(ct.byref(s),ct.byref(order))
+        assert s.map.armies[14].owner==-1
+        o.same()
+        visited.append('neutral')
+
+    def production(*_):
+        assert o.lib.w2d_processComputerProduction(ct.byref(s)),o.player.dialog
+        assert s.game.gold[1]==3411
+        assert bytes(s.game.cities[67].data[22:26])==bytes((11,2,4,255))
+        o.same()
+        visited.append('production')
+
+    def banner(*_):
+        assert o.lib.w2d_endScenarioTurn(ct.byref(s)) and s.world.side==2 and s.turn==4
+        o.same()
+        visited.append('banner')
+
+    with ExitStack() as o.computer_checks:
+        for name,offset,callback in (
+            ('computerMain',0,computer),('armyAI',0,planner),('rankSites',0,treasure),
+            ('armyAI',0x121,order),('armyAI',0x258,standing),('armyAI',0x2b5,cities),
+            ('armyAI',0x2e7,neutral),('armyAI',0x424,production),('humanStart',0x2d7,banner),
+        ):
+            o.watch_computer(d.location(name,offset),callback)
+        d.run('endTurn',instruction_limit=65000000)
+    assert visited==['computer','planner','treasure','order','standing','cities','neutral','production','banner']
+
 
 
 def verify_second_strategy(o,cleared):

@@ -133,11 +133,20 @@ int w2d_prepareComputerHeroOrder(W2DSavedCitySession *s)
         if (visiting) w2d_searchAlliedSite(s,(int16_t)hero,site,allies,seed);
         else {
             W2DArmy *a=s->map.armies+hero;
-            w2d_assignHeroSiteMission(s,a,site,0);
+            /* The continuation caller leaves the allocator's first candidate occupied. */
+            w2d_assignHeroSiteMission(s,a,site,0,2);
             w2d_collectDroppedHeroItems(s,(int16_t)hero,at);
             W2DPoint target=s->map.ruins[site].position;
             int result=w2d_orderSelectedArmy(&p->orders,target.x,target.y,1);
-            if (result!=2 || s->map.water_change || (a->position.x==target.x && a->position.y==target.y)) {
+            if (a->position.x==target.x && a->position.y==target.y) {
+                s->map.selected->order.x=s->map.selected->order.y=-1;
+                if (a->movement && !w2d_searchGoldSite(s,(int16_t)hero,site)) {
+                    p->turn_dialog=W2D_COMPUTER_SITE_ARRIVAL;
+                    return 0;
+                }
+                for (int i=0; i<p->orders.group_count; ++i)
+                    s->map.group[i]->bytes14to17[0]&=0x80;
+            } else if (result!=2 || s->map.water_change) {
                 p->turn_dialog=W2D_COMPUTER_MOVE_RESULT;
                 return 0;
             }
@@ -334,7 +343,9 @@ int w2d_orderComputerHeroToSite(W2DSavedCitySession *s)
     W2DPoint target=s->map.ruins[h.site].position;
     if (target.x==at.x && target.y==at.y) return 0;
 
-    w2d_assignHeroSiteMission(s,hero,h.site,home >= 0);
+    /* A ruin arrival leaves the first group-number byte set on this caller's stack. */
+    int first_group=terrain(s,at)==11 && h.ruin[0]<0 ? 2 : 1;
+    w2d_assignHeroSiteMission(s,hero,h.site,home >= 0,first_group);
     p->computer_heroes=h;
     p->seed=seed;
     w2d_collectDroppedHeroItems(s,(int16_t)id,at);

@@ -1,0 +1,4 @@
+edition	caller	site	listed_target	runtime_target	original_bytes	comparison
+1.11	8fc5:019b	8fc5:01af	7ee0:1269	8fc5:0419	0ee86702	tests/fortified_site_dos.py
+1.11	8fc5:019b	8fc5:01d5	7ee0:1546	8fc5:06f6	0ee81e05	tests/fortified_site_dos.py
+1.11	8fc5:03b1	8fc5:0414	9000:fdeb	8fc5:019b	0ee884fd	tests/fortified_site_dos.py

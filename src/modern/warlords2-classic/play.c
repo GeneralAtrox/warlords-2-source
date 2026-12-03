@@ -2,6 +2,7 @@
 #include "combat.h"
 #include "turn.h"
 #include "search.h"
+#include <stdlib.h>
 #include <string.h>
 
 void w2c_clearSingleArmyGroups(W2cTurn *t)
@@ -19,6 +20,100 @@ void w2c_clearSingleArmyGroups(W2cTurn *t)
         if (a->owner == side && a->position.x >= 0 && a->reserved > 1 && a->reserved < 255 &&
             members[a->reserved] == 1)
             a->reserved = 0;
+    }
+}
+
+static W2cSelectedArmy *w2c_findNextAvailableArmy(W2cTurn *turn)
+{
+    W2cArmyWorld *world = turn->world;
+    int side = world->selection->movement->search->current_side;
+    W2cPoint origin = turn->computer->last_army;
+    W2cSelectedArmy *nearest[2] = {NULL, NULL};
+    int best[2] = {10000, 10000};
+    for (int i = world->army_count; i-- > 0;) {
+        W2cSelectedArmy *a = &world->armies[i];
+        if (a->owner != side || a->position.x < 0 || !(a->flags & 1) || (a->flags & 0x40))
+            continue;
+        int visited = !!(a->flags & 0x200);
+        int distance = abs(a->position.x - origin.x) + abs(a->position.y - origin.y);
+        if (!distance)
+            distance = 9000;
+        if (distance < best[visited]) {
+            best[visited] = distance;
+            nearest[visited] = a;
+        }
+    }
+    W2cSelectedArmy *next = nearest[0] ? nearest[0] : nearest[1];
+    if (next) {
+        turn->computer->last_army = next->position;
+        if (!nearest[0])
+            for (int i = world->army_count; i-- > 0;)
+                if (world->armies[i].owner == side)
+                    world->armies[i].flags &= (uint16_t)~0x200u;
+    }
+    return next;
+}
+
+int w2c_selectNextArmy(W2cTurn *turn)
+{
+    W2cSelection *selection = turn->world->selection;
+    W2cSelectedArmy *next = w2c_findNextAvailableArmy(turn);
+    if (next)
+        w2c_selectArmyGroup(turn,next);
+    else
+        selection->leader = NULL;
+    if (turn->tutorial && (selection->leader || selection->movement->search->edition != W2C_CLASSIC_111)) {
+        turn->tutorial_flags |= 8;
+        if (selection->leader) {
+            W2cPoint origin = selection->leader->position;
+            for (uint8_t i = 0; !(turn->tutorial_flags & 0x10) && i < 8; ++i) {
+                W2cPoint p = origin;
+                if (!w2c_lordsCurmv0(&p,i))
+                    continue;
+                int city = w2c_getCityAt(turn,p);
+                if (city >= 0 && selection->movement->search->cities[city].owner !=
+                                 selection->movement->search->current_side)
+                    turn->tutorial_flags |= 0x10;
+            }
+            uint16_t tile = turn->world->tiles[(unsigned)origin.y * W2C_MAP_WIDTH + origin.x];
+            if (selection->leader->type == 28 && selection->movement->map.classes[(uint8_t)tile] == 11)
+                turn->tutorial_flags |= 0x80;
+        }
+    }
+    return 1;
+}
+
+int w2c_defendSelectedArmies(W2cTurn *turn)
+{
+    W2cSelection *selection = turn->world->selection;
+    if (!selection->leader)
+        return 0;
+    for (int i = 0; i < (selection->multiple ? 8 : 1); ++i) {
+        W2cSelectedArmy *a = selection->multiple ? selection->armies[i] : selection->leader;
+        if (a) {
+            a->flags &= (uint16_t)~1u;
+            a->reserved = 1;
+        }
+    }
+    return w2c_selectNextArmy(turn);
+}
+
+void w2c_fortifyStationaryArmies(W2cTurn *turn)
+{
+    W2cArmyWorld *world = turn->world;
+    const W2cMovement *movement = world->selection->movement;
+    const W2cSearch *rules = movement->search;
+    for (int i = world->army_count; i-- > 0;) {
+        const W2cSelectedArmy *army = &world->armies[i];
+        if (army->owner != rules->current_side || (army->flags & 1) ||
+            army->movement_points < army->base_movement ||
+            (unsigned)army->position.x >= W2C_MAP_WIDTH || (unsigned)army->position.y >= W2C_MAP_HEIGHT)
+            continue;
+        unsigned index = (unsigned)army->position.y * W2C_MAP_WIDTH + army->position.x;
+        unsigned terrain = movement->map.classes[(uint8_t)world->tiles[index]];
+        if (terrain == 1 || terrain == 4 || terrain == 5 || terrain == 7 || terrain == 8 || terrain == 9 ||
+            (rules->visibility[index] & 31))
+            world->tiles[index] |= 0x2000;
     }
 }
 

@@ -46,6 +46,33 @@ def normalize_calls(folder, family):
             yield r["caller"], r["call_site"], r["callee"], r["resolution"]
 
 
+def classic_calls(folder, version, image, index, records):
+    overrides = {(r["caller"], r["site"]): r for r in records if r["edition"] == version}
+    if len(overrides) != sum(r["edition"] == version for r in records):
+        raise ValueError(f"Duplicate Classic near call for {version}")
+    for caller, site, target, proof in normalize_calls(folder, "warlords2-classic"):
+        row = overrides.pop((caller, site), None)
+        if row:
+            segment, start = (int(v, 16) for v in caller.split(":"))
+            cs, ip = (int(v, 16) for v in site.split(":"))
+            within = ip - start
+            function = index[caller]
+            length = int(function["body_bytes"])
+            pos = int(function["original_file_offset"], 16) + within
+            raw = image[pos-1:pos+3]
+            if (cs != segment or not 1 <= within <= length-3 or target != row["listed_target"] or
+                    raw != bytes.fromhex(row["original_bytes"]) or raw[:2] != b"\x0e\xe8"):
+                raise ValueError(f"Incorrect Classic near-call instructions or original listing at {version} {site}")
+            offset = (ip + 3 + struct.unpack("<h", raw[2:])[0]) & 0xffff
+            target = f"{segment:04x}:{offset:04x}"
+            if target != row["runtime_target"] or target not in index:
+                raise ValueError(f"Incorrect Classic near-call target at {version} {site}")
+            proof = "Original PUSH CS; CALL rel16, executed by " + row["comparison"]
+        yield caller, site, target, proof
+    if overrides:
+        raise ValueError(f"Classic near-call site absent from the export for {version}: {sorted(overrides)}")
+
+
 def evidence_labels(folder, family):
     if family.endswith("deluxe"):
         return {r["analysis_address"]: (r["name"], r["evidence"]) for r in read_table(folder / "anchors.tsv")}
@@ -243,6 +270,7 @@ def main():
         if "verify_neutral_orders.py" in row["comparison"]:
             scope = (int(row["original_file_offset"], 16), int(row["full_routine_bytes"]), row["full_routine_sha256"])
             strategy_ranges.setdefault(row["edition"], {})[row["full_routine_entry"]] = scope
+    classic_near_calls = read_table(ROOT / "src/modern/warlords2-classic/near-calls.tsv")
     inventory, graph, ported, callers, coverage = [], [], [], [], []
     for edition in editions:
         family, version = edition["family"], edition["edition"]
@@ -289,6 +317,8 @@ def main():
         if family.endswith("deluxe"):
             calls = deluxe_calls(folder, image, index, deluxe_sites[version],
                                  deluxe_checksum_calls(image, names, index, mapped), strategy_ranges[version])
+        elif family.endswith("classic"):
+            calls = classic_calls(folder, version, image, index, classic_near_calls)
         else:
             calls = normalize_calls(folder, family)
         incoming = set()

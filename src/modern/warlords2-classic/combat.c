@@ -118,11 +118,10 @@ int w2c_prepareLandBattle(W2cTurn *t, W2cBattle *b, int city)
     uint16_t tile = world->tiles[(unsigned)world->encounter.y * W2C_MAP_WIDTH + world->encounter.x];
     int defender = city >= 0 ? combat->cities[city].owner : (tile >> 8) & 15;
     int terrain = s->movement->map.classes[(uint8_t)tile];
-    if (city < 0 && (terrain == 2 || terrain == 3 || terrain == 10 || terrain == 11))
+    if (city < 0 && (terrain == 2 || terrain == 3 || terrain == 10))
         return 0;
     if (!s->leader || s->movement->search->hidden_map || defender == side ||
-        (defender >= 8 && (city < 0 || defender != 15)) || t->computer->quest_active[side] ||
-        (tile & 0x2000))
+        (defender >= 8 && (city < 0 || defender != 15)) || t->computer->quest_active[side])
         return 0;
     memset(b, 0, sizeof(*b));
     int multiple = s->multiple;
@@ -168,10 +167,19 @@ int w2c_prepareLandBattle(W2cTurn *t, W2cBattle *b, int city)
         defending += defence.leadership;
     if (s->movement->search->edition != W2C_CLASSIC_102 && offence.fort_bonus && !defence.ignore_fort)
         ++attacking;
-    if (city < 0 && s->movement->search->edition != W2C_CLASSIC_102 && defence.fort_bonus && !offence.ignore_fort)
-        ++defending;
-    if (city >= 0 && ground == 0 && !offence.ignore_fort)
-        defending += t->computer->city_defence[city] / (defender == 15 ? 2 : 1);
+    if (!offence.ignore_fort) {
+        uint16_t defensive_tile = world->tiles[(unsigned)p.y * W2C_MAP_WIDTH + p.x];
+        int fort = s->movement->search->edition != W2C_CLASSIC_102 && defence.fort_bonus;
+        if (ground == 0 || fort) {
+            if (defensive_tile & 0x2000)
+                fort = 1;
+            else if (terrain == 11)
+                fort = 2;
+            else if (city >= 0)
+                fort = t->computer->city_defence[city];
+            defending += defender == 15 ? fort / 2 : fort;
+        }
+    }
     if (attacking > combat->strength_bonus_limit)
         attacking = combat->strength_bonus_limit;
     if (defending > combat->strength_bonus_limit)
@@ -432,7 +440,7 @@ static void w2c_recordDefenderBattle(W2cTurn *t, const W2cBattle *battle, int si
     }
 }
 
-static void w2c_applyBattleOutcome(W2cTurn *t, const W2cBattle *battle, int city, int defender)
+static void w2c_applyBattleOutcome(W2cTurn *t, const W2cBattle *battle, int city, int defender, int fortified)
 {
     W2cArmyWorld *w = t->world;
     W2cSelection *s = w->selection;
@@ -485,6 +493,8 @@ static void w2c_applyBattleOutcome(W2cTurn *t, const W2cBattle *battle, int city
     w2c_recalcIncome(t);
     unsigned index = (unsigned)combat->contact.y * W2C_MAP_WIDTH + combat->contact.x;
     w->tiles[index] = (w->tiles[index] & 0xf0ffu) | ((combat->attacker_won ? side : defender) << 8);
+    if (fortified && combat->attacker_won)
+        w->tiles[index] &= (uint16_t)~0x2000u;
     if (city >= 0 && combat->attacker_won)
         capture_city(t, city, side);
     else if (!combat->attacker_won)
@@ -559,13 +569,15 @@ static int fight_land(W2cTurn *t, int city, int human, int entry_cost)
         combat->roster_types[i] = (uint8_t)battle.attackers[i].type;
     for (int i = 0; i < battle.defender_count; ++i)
         combat->roster_types[W2C_ATTACKERS+i] = (uint8_t)battle.defenders[i].type;
+    W2cPoint site = city >= 0 ? combat->cities[city].position : combat->contact;
+    int fortified = w->tiles[(unsigned)site.y * W2C_MAP_WIDTH + site.x] & 0x2000;
     w2c_enterLandBattle(t, &battle);
     combat->attacker_won =
         (int16_t)w2c_resolveBattle(&battle, t->computer->random, combat->alternate_dice, 0);
     w2c_recordDefenderBattle(t, &battle, side, defender, city);
     if (human)
         w2c_refreshMapOwners(w);
-    w2c_applyBattleOutcome(t, &battle, city, defender);
+    w2c_applyBattleOutcome(t, &battle, city, defender, fortified);
     if (human && combat->attacker_won) {
         int16_t count;
         w->tiles[(unsigned)w->encounter.y * W2C_MAP_WIDTH + w->encounter.x] |= 0x1000;
@@ -650,7 +662,7 @@ static int w2c_attackHumanLand(W2cTurn *t, int field)
     }
     if (field) {
         if (owner >= 8 || !(t->world->tiles[index] & 0x1000) ||
-            ground == 2 || ground == 3 || ground == 10 || ground == 11)
+            ground == 2 || ground == 3 || ground == 10)
             return 0;
     }
     if ((!field && ground != 10) || points < 1 ||

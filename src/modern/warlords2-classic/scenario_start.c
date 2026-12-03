@@ -490,7 +490,7 @@ static void show_battle(void)
 static void command_loop(void)
 {
     char line[128];
-    puts("Commands: armies, cities, move ARMY X Y, step ARMY DIRECTION, inventory HERO, "
+    puts("Commands: armies, cities, move ARMY X Y, step ARMY DIRECTION, defend ARMY, next, inventory HERO, "
          "drop HERO ITEM, take HERO ITEM, plant HERO, build CITY SLOT, end, quit.");
     for (;;) {
         if (computer.encounter_result) {
@@ -584,6 +584,27 @@ static void command_loop(void)
                 puts("The hero cannot plant their standard here.");
             continue;
         }
+        if (!strcmp(line, "next")) {
+            w2c_selectNextArmy(&turn);
+            if (selection.leader)
+                printf("Selected army %d at %d,%d.\n", (int)(selection.leader - armies),
+                       selection.leader->position.x, selection.leader->position.y);
+            else
+                puts("No available army.");
+            continue;
+        }
+        if (sscanf(line, "defend %d %c", &index, &tail) == 1) {
+            if (index < 0 || index >= world.army_count || armies[index].owner != rules.current_side ||
+                !in_map(armies[index].position, 0)) {
+                puts("Choose an active army.");
+                continue;
+            }
+            w2c_selectArmyGroup(&turn, &armies[index]);
+            int count = world.group_count;
+            w2c_defendSelectedArmies(&turn);
+            printf("Ordered %d to defend at %d,%d.\n", count, armies[index].position.x, armies[index].position.y);
+            continue;
+        }
         char direction[4];
         if (sscanf(line, "step %d %3s %c", &index, direction, &tail) == 2) {
             static const char *const directions[8] = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
@@ -651,7 +672,7 @@ static void command_loop(void)
                            cities[i].position.y, production[i].current, production[i].remaining);
             continue;
         }
-        puts("Use armies, cities, move ARMY X Y, step ARMY DIRECTION, inventory HERO, "
+        puts("Use armies, cities, move ARMY X Y, step ARMY DIRECTION, defend ARMY, next, inventory HERO, "
              "drop HERO ITEM, take HERO ITEM, plant HERO, build CITY SLOT, end or quit.");
     }
 }

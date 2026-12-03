@@ -83,14 +83,19 @@ class TurnDOS(MoveDOS):
         self.cpu.mem_write(report_pointer,struct.pack("<HH",0,0xd200))
         for name in ("resetMovement","heroDoubleMoveItems"):
             load_overlay(self,binary,folder,name)
+        fortification = calls_from("originalHuman")[11]["callee"]
+        assert calls_from("originalComputer")[23]["callee"] == fortification
+        seg, ip = (int(x,16) for x in fortification.split(":"))
+        self.entries["fortifyStationaryArmies"] = seg-0x1000, ip
+        load_overlay(self,binary,folder,"fortifyStationaryArmies")
         self.hero_offer=0
         self.turn_hooks = {}
         human_jobs=[-1]*len(calls_from("originalHuman"))
         assert len(human_jobs)==41
-        for i in (2,3,4,9,10,12,22,40):human_jobs[i]=None
+        for i in (2,3,4,9,10,11,12,22,40):human_jobs[i]=None
         for i,action in ((0,19),(8,20),(13,9),(39,-3)):human_jobs[i]=action
         computer_jobs=[-1]*30
-        for i in (9,19,20,21,22,24):computer_jobs[i]=None
+        for i in (9,19,20,21,22,23,24):computer_jobs[i]=None
         for i,action in ((10,23),(16,22),(21,-4),(25,6)):computer_jobs[i]=action
         for name, jobs in (
             ("turnLoop", (0,1,2,None,None,None,None,None,None,3,4,5,21,7,None,8,None)),

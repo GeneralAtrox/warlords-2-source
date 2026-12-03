@@ -1570,13 +1570,13 @@ warlords2-classic	1.02	89e0:1eff	FUN_89e0_1eff				39
 warlords2-classic	1.02	89e0:1f26	FUN_89e0_1f26				43
 warlords2-classic	1.02	89e0:1f51	FUN_89e0_1f51				129
 warlords2-classic	1.02	89e0:1fd2	auto_ui_army_bonus				644
-warlords2-classic	1.02	8c07:0000	FUN_8c07_0000				275
+warlords2-classic	1.02	8c07:0000	FUN_8c07_0000			w2c_fortifyStationaryArmies	275
 warlords2-classic	1.02	8c07:0113	FUN_8c07_0113			w2c_resetArmyOrderFlags	136
-warlords2-classic	1.02	8c07:019b	auto_tutorial_hook_5				422
+warlords2-classic	1.02	8c07:019b	auto_tutorial_hook_5			w2c_selectNextArmy	422
 warlords2-classic	1.02	8c07:0341	FUN_8c07_0341				82
 warlords2-classic	1.02	8c07:0393	FUN_8c07_0393				19
-warlords2-classic	1.02	8c07:03a6	FUN_8c07_03a6				104
-warlords2-classic	1.02	8c07:040e	FUN_8c07_040e				438
+warlords2-classic	1.02	8c07:03a6	FUN_8c07_03a6			w2c_defendSelectedArmies	104
+warlords2-classic	1.02	8c07:040e	FUN_8c07_040e			w2c_findNextAvailableArmy	438
 warlords2-classic	1.02	8c07:05c4	FUN_8c07_05c4			w2c_nextComputerArmy	295
 warlords2-classic	1.02	8c07:06eb	FUN_8c07_06eb			w2c_selectArmyGroup	528
 warlords2-classic	1.02	8c07:08fb	FUN_8c07_08fb				90
@@ -3170,13 +3170,13 @@ warlords2-classic	1.02a	89e7:1f33	FUN_89e7_1f33				39
 warlords2-classic	1.02a	89e7:1f5a	FUN_89e7_1f5a				43
 warlords2-classic	1.02a	89e7:1f85	FUN_89e7_1f85				129
 warlords2-classic	1.02a	89e7:2006	FUN_89e7_2006				644
-warlords2-classic	1.02a	8c11:0000	FUN_8c11_0000				275
+warlords2-classic	1.02a	8c11:0000	FUN_8c11_0000			w2c_fortifyStationaryArmies	275
 warlords2-classic	1.02a	8c11:0113	FUN_8c11_0113			w2c_resetArmyOrderFlags	136
-warlords2-classic	1.02a	8c11:019b	FUN_8c11_019b				422
+warlords2-classic	1.02a	8c11:019b	FUN_8c11_019b			w2c_selectNextArmy	422
 warlords2-classic	1.02a	8c11:0341	FUN_8c11_0341				82
 warlords2-classic	1.02a	8c11:0393	FUN_8c11_0393				19
-warlords2-classic	1.02a	8c11:03a6	FUN_8c11_03a6				104
-warlords2-classic	1.02a	8c11:040e	FUN_8c11_040e				438
+warlords2-classic	1.02a	8c11:03a6	FUN_8c11_03a6			w2c_defendSelectedArmies	104
+warlords2-classic	1.02a	8c11:040e	FUN_8c11_040e			w2c_findNextAvailableArmy	438
 warlords2-classic	1.02a	8c11:05c4	FUN_8c11_05c4			w2c_nextComputerArmy	295
 warlords2-classic	1.02a	8c11:06eb	FUN_8c11_06eb			w2c_selectArmyGroup	528
 warlords2-classic	1.02a	8c11:08fb	FUN_8c11_08fb				90
@@ -4816,13 +4816,13 @@ warlords2-classic	1.11	8d9b:1f85	FUN_8d9b_1f85				129
 warlords2-classic	1.11	8d9b:2006	FUN_8d9b_2006				89
 warlords2-classic	1.11	8d9b:205f	FUN_8d9b_205f				127
 warlords2-classic	1.11	8d9b:20de	FUN_8d9b_20de				428
-warlords2-classic	1.11	8fc5:0000	FUN_8fc5_0000				275
+warlords2-classic	1.11	8fc5:0000	FUN_8fc5_0000			w2c_fortifyStationaryArmies	275
 warlords2-classic	1.11	8fc5:0113	FUN_8fc5_0113			w2c_resetArmyOrderFlags	136
-warlords2-classic	1.11	8fc5:019b	FUN_8fc5_019b				433
+warlords2-classic	1.11	8fc5:019b	FUN_8fc5_019b			w2c_selectNextArmy	433
 warlords2-classic	1.11	8fc5:034c	FUN_8fc5_034c				82
 warlords2-classic	1.11	8fc5:039e	FUN_8fc5_039e				19
-warlords2-classic	1.11	8fc5:03b1	FUN_8fc5_03b1				104
-warlords2-classic	1.11	8fc5:0419	FUN_8fc5_0419				438
+warlords2-classic	1.11	8fc5:03b1	FUN_8fc5_03b1			w2c_defendSelectedArmies	104
+warlords2-classic	1.11	8fc5:0419	FUN_8fc5_0419			w2c_findNextAvailableArmy	438
 warlords2-classic	1.11	8fc5:05cf	FUN_8fc5_05cf			w2c_nextComputerArmy	295
 warlords2-classic	1.11	8fc5:06f6	FUN_8fc5_06f6			w2c_selectArmyGroup	528
 warlords2-classic	1.11	8fc5:0906	FUN_8fc5_0906				90

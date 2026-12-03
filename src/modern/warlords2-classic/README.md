@@ -476,3 +476,25 @@ python src/modern/warlords2-classic/tests/hero_siege_dos.py `
   build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
   $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV"
 ```
+
+## Defend orders, fortified positions and occupied sites
+
+Use `defend ARMY` to give the existing group at that army's square the defend order. Defending clears the active flag, assigns the special defend group ID, and selects the next available army. The `next` command cycles active groups. It prefers unvisited groups closest to the previous selection, giving groups on the same square lowest priority. On the WC97 Round A save, side 2 has no active army at the start of round 21. On side 4, 116 consecutive selections complete the first pass and start the next one. All three original executables give the same candidates and update the same army flags. [Selection and defend implementation](play.c) · [Warlords III defend-group terminology](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/select.cpp#L126)
+
+At the start of the defending side's next turn, an army with at least its base movement points can fortify its square. The originals accept terrain classes 1, 4, 5, 7, 8 and 9, or a square with an active road connection in the low five overlay bits. Possession of a fortified square adds one point of defensive strength. An occupied ruin or temple normally adds two. Opposing abilities can cancel these bonuses, and each army's final strength remains capped.
+
+| Repeatable WC97 position | Result in Classic 1.02, 1.02a and 1.11 |
+| --- | --- |
+| Resume, end four turns, enter `defend 25`, then end seven turns. On side 2 in round 23, enter `move 5 91 87`. | Seven defenders fortify the hill south of Garmisch-P. With seed 1, Roger eliminates the seven and the fortification clears. With seed 2, he falls after killing four and the fortification remains. |
+| Resume, end three turns, move Roger with `move 5 88 81`, end, then enter `move 125 88 81`. | Roger holds Langer's Lair with seed 1. Seed 24 defeats him, and leaves his nine carried items at the ruin. |
+
+The executable checks follow both battles through handoff. They compare original roster order and strength, army records, map bits, items and history. Each edition also executes 432 combinations of terrain, road bits, order, movement and ownership. In 1.11, the disassembly lists three of the defend/next calls with addresses in other segments. The call map uses the targets decoded from the original signed relative operands and observed in the replay. [Verified near-call offsets](near-calls.tsv)
+
+Two controlled tutorial cases compare the first and repeated messages' flags for a selected hero on a ruin or next to an enemy city. When no army can be selected, 1.11 guards its tutorial logic. The earlier editions can inspect DOS low memory in that situation, and the portable version omits hints that depend on those reads. The command-line presentation prints the selection and combat outcomes. [Original executable comparisons](tests/fortified_site_dos.py) · [Function addresses, hashes and evidence](name-map.tsv)
+
+```powershell
+$research = "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
+python src/modern/warlords2-classic/tests/fortified_site_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV"
+```

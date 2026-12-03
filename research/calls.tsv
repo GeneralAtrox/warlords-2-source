@@ -25180,9 +25180,9 @@ warlords2-classic	1.11	8d9b:20de	8d9b:2261	8d9b:1a07	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8d9b:20de	8d9b:2275	8217:00bf	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8fc5:019b	8fc5:01a3	8637:0af3	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8fc5:019b	8fc5:01a8	17bb:0041	UNCONDITIONAL_CALL
-warlords2-classic	1.11	8fc5:019b	8fc5:01af	7ee0:1269	UNCONDITIONAL_CALL
+warlords2-classic	1.11	8fc5:019b	8fc5:01af	8fc5:0419	Original PUSH CS; CALL rel16, executed by tests/fortified_site_dos.py
 warlords2-classic	1.11	8fc5:019b	8fc5:01c8	8123:0b77	UNCONDITIONAL_CALL
-warlords2-classic	1.11	8fc5:019b	8fc5:01d5	7ee0:1546	UNCONDITIONAL_CALL
+warlords2-classic	1.11	8fc5:019b	8fc5:01d5	8fc5:06f6	Original PUSH CS; CALL rel16, executed by tests/fortified_site_dos.py
 warlords2-classic	1.11	8fc5:019b	8fc5:01db	8123:0b91	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8fc5:019b	8fc5:01e0	8d9b:0356	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8fc5:019b	8fc5:01e5	840c:0174	UNCONDITIONAL_CALL
@@ -25205,7 +25205,7 @@ warlords2-classic	1.11	8fc5:039e	8fc5:03a1	17bb:0041	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8fc5:039e	8fc5:03a8	7ee0:1756	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8fc5:039e	8fc5:03ac	8fc5:019b	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8fc5:03b1	8fc5:03c0	17bb:0041	UNCONDITIONAL_CALL
-warlords2-classic	1.11	8fc5:03b1	8fc5:0414	9000:fdeb	UNCONDITIONAL_CALL
+warlords2-classic	1.11	8fc5:03b1	8fc5:0414	8fc5:019b	Original PUSH CS; CALL rel16, executed by tests/fortified_site_dos.py
 warlords2-classic	1.11	8fc5:06f6	8fc5:0714	1c4e:002c	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8fc5:06f6	8fc5:0720	5fa1:09ab	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8fc5:06f6	8fc5:0733	1c4e:0ea8	UNCONDITIONAL_CALL

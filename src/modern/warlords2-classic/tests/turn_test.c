@@ -120,6 +120,24 @@ static int play_fixture(W2cSearchEdition edition)
     w2c_applyIncome(&turn);
     if (turn.gold[5] != (edition == W2C_CLASSIC_111 ? 30000 : 0))
         return 1;
+    world.army_count = 1;
+    armies[0].owner = rules.current_side;
+    armies[0].flags = 0;
+    armies[0].base_movement = armies[0].movement_points = 12;
+    unsigned square = (unsigned)armies[0].position.y * W2C_MAP_WIDTH + armies[0].position.x;
+    tiles[square] = 0x1507;
+    flags[square] = 0;
+    w2c_fortifyStationaryArmies(&turn);
+    if (tiles[square] != 0x3507)
+        return 1;
+    tiles[square] = 0x150a;
+    w2c_fortifyStationaryArmies(&turn);
+    if (tiles[square] != 0x150a)
+        return 1;
+    flags[square] = 8;
+    w2c_fortifyStationaryArmies(&turn);
+    if (tiles[square] != 0x350a)
+        return 1;
     printf("Round %u, side %d: army moved from (10,10) to (%d,%d), %d movement points remain.\n",
            (unsigned)turn.round, turn.displayed_side, armies[0].position.x, armies[0].position.y,
            armies[0].movement_points);

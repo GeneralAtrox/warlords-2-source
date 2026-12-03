@@ -139,6 +139,17 @@ def run(native, dos, dosbox, install, save=None):
                                        (2,[],"was defeated at Seoul at 84,70. Attacker losses 1, defender losses 4.")):
                 sessions.append(("ROUND.SAV", save, ["--resume","--seed",str(seed)], reinforce + tail + ["end"],
                                  ["Army 5 " + battle, "Round 22, side 4, gold"]))
+            for seed, outcome, counts in ((1,"lost",(1,0)),(24,"won",(0,1))):
+                orders = hero_turn + ["move 5 88 81", "end", "move 125 88 81", "end"]
+                sessions.append(("ROUND.SAV", save, ["--resume","--seed",str(seed)], orders,
+                                 [f"Army 125 {outcome} the field battle at 88,81. Attacker losses {counts[0]}, defender losses {counts[1]}.",
+                                  "Round 21, side 6, gold"]))
+            for seed, outcome, counts in ((1,"won",(0,7)),(2,"lost",(1,4))):
+                orders = hero_turn + ["next", "end", "defend 25"] + ["end"]*7 + ["move 5 91 87", "end"]
+                sessions.append(("ROUND.SAV", save, ["--resume","--seed",str(seed)], orders,
+                                 ["No available army.", "Ordered 7 to defend at 91,87.",
+                                  f"Army 5 {outcome} the field battle at 91,87. Attacker losses {counts[0]}, defender losses {counts[1]}.",
+                                  "Round 23, side 4, gold"]))
         for n, (short, base, args, commands, checks) in enumerate(sessions):
             for v, version in enumerate(("1.02", "1.02a", "1.11")):
                 inp = f"I{n}{v}.TXT"

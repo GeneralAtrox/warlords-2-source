@@ -101,6 +101,7 @@ warlords2-classic	1.02	w2c_computerProduction	5db9:06d4	5db9:07ca	w2c_buyFlyingP
 warlords2-classic	1.02	w2c_computerProduction	5db9:06d4	5db9:0832	w2c_bestProductionFor	623c:103d	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_configureSetupSides	7bab:0cfe	7bab:0ddc	w2c_getCityAt	828e:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_configureSetupSides	7bab:0cfe	7bab:0eae	w2c_initComputerPlayers	5db9:0519	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_defendSelectedArmies	8c07:03a6	8c07:0409	w2c_selectNextArmy	8c07:019b	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_dice	7ecb:02bf	7ecb:02f5	w2c_rand	1000:200a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_disembarkCityArmies	8cc6:089d	8cc6:0903	w2c_getCityAt	828e:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_doNeutralProduction	6bd8:025a	6bd8:0322	w2c_produceGarrison	6bd8:0381	UNCONDITIONAL_CALL
@@ -235,6 +236,9 @@ warlords2-classic	1.02	w2c_scoreDiplomacy	484e:1063	484e:1152	w2c_dice	7ecb:02bf
 warlords2-classic	1.02	w2c_scoreDiplomacy	484e:1063	484e:1199	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_selectArmyGroup	8c07:06eb	8c07:0888	w2c_stackMovementMode	1c8c:0529	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_selectCityNeighbours	623c:0749	623c:07b3	w2c_cityApproachCost	59bf:0a85	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_selectNextArmy	8c07:019b	8c07:01af	w2c_findNextAvailableArmy	8c07:040e	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_selectNextArmy	8c07:019b	8c07:01d5	w2c_selectArmyGroup	8c07:06eb	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_selectNextArmy	8c07:019b	8c07:0270	w2c_getCityAt	828e:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_selectPlanSuppliers	5f19:0b72	5f19:0c4e	w2c_canSupplyPlan	5f19:0a7a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_selectPlanSuppliers	5f19:0b72	5f19:0d01	w2c_armySlotForPlan	623c:1a4d	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_sendToPassiveNeutral	57ea:06c7	57ea:0758	w2c_neutralNeighbours	57ea:01f6	UNCONDITIONAL_CALL
@@ -445,6 +449,7 @@ warlords2-classic	1.02a	w2c_computerProduction	5d7b:06d4	5d7b:07ca	w2c_buyFlying
 warlords2-classic	1.02a	w2c_computerProduction	5d7b:06d4	5d7b:0832	w2c_bestProductionFor	61ff:103d	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_configureSetupSides	7ba0:0d03	7ba0:0de1	w2c_getCityAt	8287:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_configureSetupSides	7ba0:0d03	7ba0:0eb3	w2c_initComputerPlayers	5d7b:0519	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_defendSelectedArmies	8c11:03a6	8c11:0409	w2c_selectNextArmy	8c11:019b	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_dice	7ec3:02bf	7ec3:02f5	w2c_rand	1000:200a	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_disembarkCityArmies	8cd0:0904	8cd0:096a	w2c_getCityAt	8287:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_doNeutralProduction	6ba3:025a	6ba3:0322	w2c_produceGarrison	6ba3:0381	UNCONDITIONAL_CALL
@@ -579,6 +584,9 @@ warlords2-classic	1.02a	w2c_scoreDiplomacy	480c:1063	480c:1152	w2c_dice	7ec3:02b
 warlords2-classic	1.02a	w2c_scoreDiplomacy	480c:1063	480c:1199	w2c_dice	7ec3:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_selectArmyGroup	8c11:06eb	8c11:0888	w2c_stackMovementMode	1c98:0525	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_selectCityNeighbours	61ff:0749	61ff:07b3	w2c_cityApproachCost	597f:0a85	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_selectNextArmy	8c11:019b	8c11:01af	w2c_findNextAvailableArmy	8c11:040e	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_selectNextArmy	8c11:019b	8c11:01d5	w2c_selectArmyGroup	8c11:06eb	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_selectNextArmy	8c11:019b	8c11:0270	w2c_getCityAt	8287:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_selectPlanSuppliers	5edc:0b72	5edc:0c4e	w2c_canSupplyPlan	5edc:0a7a	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_selectPlanSuppliers	5edc:0b72	5edc:0d01	w2c_armySlotForPlan	61ff:1a54	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_sendToPassiveNeutral	57aa:06c7	57aa:0758	w2c_neutralNeighbours	57aa:01f6	UNCONDITIONAL_CALL
@@ -791,6 +799,7 @@ warlords2-classic	1.11	w2c_computerProduction	5fa1:06d4	5fa1:07ca	w2c_buyFlyingP
 warlords2-classic	1.11	w2c_computerProduction	5fa1:06d4	5fa1:0832	w2c_bestProductionFor	6470:103d	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_configureSetupSides	7ee0:0d81	7ee0:0e5f	w2c_getCityAt	8637:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_configureSetupSides	7ee0:0d81	7ee0:0f3c	w2c_initComputerPlayers	5fa1:0519	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_defendSelectedArmies	8fc5:03b1	8fc5:0414	w2c_selectNextArmy	8fc5:019b	Original PUSH CS; CALL rel16, executed by tests/fortified_site_dos.py
 warlords2-classic	1.11	w2c_dice	8217:02bf	8217:02f5	w2c_rand	1000:200a	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_disembarkCityArmies	9085:08ef	9085:0955	w2c_getCityAt	8637:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_doNeutralProduction	6e5b:028d	6e5b:0355	w2c_produceGarrison	6e5b:03b4	UNCONDITIONAL_CALL
@@ -929,6 +938,9 @@ warlords2-classic	1.11	w2c_scoreDiplomacy	49aa:1063	49aa:1152	w2c_dice	8217:02bf
 warlords2-classic	1.11	w2c_scoreDiplomacy	49aa:1063	49aa:1199	w2c_dice	8217:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_selectArmyGroup	8fc5:06f6	8fc5:0893	w2c_stackMovementMode	1d78:0531	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_selectCityNeighbours	6470:0749	6470:07b3	w2c_cityApproachCost	5b61:0a85	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_selectNextArmy	8fc5:019b	8fc5:01af	w2c_findNextAvailableArmy	8fc5:0419	Original PUSH CS; CALL rel16, executed by tests/fortified_site_dos.py
+warlords2-classic	1.11	w2c_selectNextArmy	8fc5:019b	8fc5:01d5	w2c_selectArmyGroup	8fc5:06f6	Original PUSH CS; CALL rel16, executed by tests/fortified_site_dos.py
+warlords2-classic	1.11	w2c_selectNextArmy	8fc5:019b	8fc5:027b	w2c_getCityAt	8637:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_selectPlanSuppliers	611e:0b72	611e:0c4e	w2c_canSupplyPlan	611e:0a7a	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_selectPlanSuppliers	611e:0b72	611e:0d01	w2c_armySlotForPlan	6470:1a4f	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_sendToPassiveNeutral	598c:06c9	598c:075a	w2c_neutralNeighbours	598c:01f6	UNCONDITIONAL_CALL

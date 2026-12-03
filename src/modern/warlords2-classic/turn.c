@@ -141,6 +141,7 @@ void w2c_turnLoop(W2cTurn *turn)
             turn->service(turn, W2C_HUMAN_ARMY_PREPARATION, rules->current_side);
             w2c_clearSingleArmyGroups(turn);
             w2c_resetMovement(turn);
+            w2c_fortifyStationaryArmies(turn);
             w2c_applyIncome(turn);
             w2c_resetArmyOrderFlags(turn);
             turn->service(turn, W2C_HUMAN_TURN, rules->current_side);
@@ -162,6 +163,7 @@ void w2c_turnLoop(W2cTurn *turn)
             turn->service(turn, W2C_COMPUTER_ARMY_PREPARATION, rules->current_side);
             w2c_clearSingleArmyGroups(turn);
             w2c_resetMovement(turn);
+            w2c_fortifyStationaryArmies(turn);
             w2c_resetArmyOrderFlags(turn);
             w2c_countCitiesOwned(turn);
             if (turn->computer) {

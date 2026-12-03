@@ -27,6 +27,15 @@ def check_original(research, edition):
 
     for caller, offset, callee in ((hero, 0x3b3, order), (order, 0x61, allocator)):
         assert read(caller, offset, 5) == struct.pack("<BHH", 0x9a, callee[1], callee[0])
+    # The hero planner starts at offset zero in the mission assignment overlay.
+    # Its carried-order call precedes the fresh-objective ranking and repeat gate.
+    planner = (hero[0], 0)
+    opcode, displacement = struct.unpack("<Bh", read(planner, 0x1da, 3))
+    assert opcode == 0xe8 and 0x1dd + displacement == hero[1]
+    for offset, expected in ((0x1dd, "83c40a"), (0x30b, "ff46f8"),
+                             (0x346, "8946fa"), (0x42c, "837efe00741b")):
+        instructions = bytes.fromhex(expected)
+        assert read(planner, offset, len(instructions)) == instructions
     # mov es:[bx + 8880h + 17], dl. The 22-byte army records start at 8880h.
     assert read(order, 0x15f, 5) == bytes.fromhex("26 88 97 91 88")
     code = read(allocator, 0, 152)

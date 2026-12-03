@@ -72,7 +72,8 @@ def main():
     result=play(args,campaign+['decline','end','begin','end','begin','army 15','end',
                                'begin','decline','end','begin','end','begin','end','begin','army 15','end',
                                'begin','end','begin','end','begin','army 15','end',
-                               'begin','end','begin','army 15','end','begin','end','begin','army 15','quit'])
+                               'begin','end','begin','army 15','end','begin','end','begin','army 15','end'] +
+                     ['begin','end']*6 + ['quit'])
     check_text(result,['Stone Giants         computer','Sir Accolon offers to join you at Mirea.',
                        'Army 80 at (85,8), movement 0.','Turn 1, computer side 1, 101 gold.',
                        'Computer hero 81 ordered to Ussyrus Stone. Now at (47,110), movement 0.',
@@ -135,11 +136,12 @@ def main():
                        'Computer city counts: 78 friendly, 2 enemy, 0 neutral.',
                        'Turn 16, side 2, 312 gold.', 'Turn 17, computer side 1, 7703 gold.',
                        'Turn 17, side 2, 300 gold.', 'Turn 18, computer side 1, 8177 gold.',
-                       'Turn 18, side 2, 288 gold.'])
+                       'Turn 18, side 2, 288 gold.', 'Turn 19, side 2, 276 gold.',
+                       'Turn 20, computer side 1, 9398 gold.', 'Turn 20, side 2, 257 gold.'])
     accepted=play(args,campaign+['accept','armies','quit'])
     check_text(accepted,["Janus Ebon offers to join you at Doom's Keep for 341 gold.",
                          'Side 7 is ready for orders.', '43  unit 28  (18,20)', '60  unit 25  (18,20)'])
-    print('Erythea completed eighteen Stone Giants turns, including the independent hero expeditions.')
+    print('Erythea completed twenty Stone Giants turns, including the independent hero expeditions.')
     def lesson(name):
         lines=(install/'SCENARIO/TUTORIA'/(name+'.GFX')).read_bytes().splitlines()
         return '\n'.join(line.split(b'|')[1].decode('cp437') for line in lines if line.startswith((b'#C',b'#L')))

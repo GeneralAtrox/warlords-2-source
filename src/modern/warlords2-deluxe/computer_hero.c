@@ -395,7 +395,8 @@ static int order_multiple_computer_heroes(W2DSavedCitySession *s, W2DComputerHer
         }
         if (home>=0 && !w2d_arrangeNewComputerGarrison(s,(int16_t)home)) return 0;
         for (int attempt=0; attempt<2 && hero->movement>=(attempt ? 4 : 2); ++attempt) {
-            int continuing=(hero->bytes14to17[0]&15)==3;
+            /* A carried order runs once before the planner ranks fresh objectives. */
+            int continuing=attempt==0 && (hero->bytes14to17[0]&15)==3;
             int site=hero->bytes14to17[1]>>1;
             if (continuing && (site>=s->map.ruin_count ||
                                !w2d_isComputerHeroSiteEligible(s,(int16_t)site,(int16_t)id))) {

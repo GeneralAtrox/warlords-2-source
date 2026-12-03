@@ -324,6 +324,8 @@ void w2d_recordBattleCasualties(uint8_t *game, const W2DArmy *army_base,
     }
 }
 
+enum { PLAYER_BATTLE, COMPUTER_BATTLE, COMPUTER_PREDICTION };
+
 static int16_t resolve_battle(W2DArmyOrders *orders, int16_t result, W2DBattle *battle,
                            W2DFieldRoster *r, W2DAssaultState *s, uint8_t *game_state,
                            W2DComputerPlan *plans, W2DPoint target, int check_only, int computer_order)
@@ -371,10 +373,12 @@ static int16_t resolve_battle(W2DArmyOrders *orders, int16_t result, W2DBattle *
     }
     if (check_only) return 1;
     if (!computer_order) approach_battle(orders,target,tile_class,s->camera);
-    memset(map->group,0,sizeof(map->group));
-    memcpy(map->group,att,(size_t)na*sizeof(*att));
-    orders->group_count = (int16_t)na;
-    map->group_mode = na > 1;
+    if (computer_order!=COMPUTER_PREDICTION) {
+        memset(map->group,0,sizeof(map->group));
+        memcpy(map->group,att,(size_t)na*sizeof(*att));
+        orders->group_count = (int16_t)na;
+        map->group_mode = na > 1;
+    }
     if (na <= 1) { na = 1; att[0] = map->selected; }
     sort_roster(att,na,orders->army_priorities + side*29);
     sort_roster(def,nd,orders->army_priorities + (other < 8 ? other : 8)*29);
@@ -411,6 +415,7 @@ static int16_t resolve_battle(W2DArmyOrders *orders, int16_t result, W2DBattle *
         battle->attackers.strength[0] = strength < 15 ? strength : 15;
     }
     prepare_side(&battle->defenders,def,s->units,nd,ground,(int16_t)((db < s->bonus_cap ? db : s->bonus_cap) + a.enemy));
+    if (computer_order==COMPUTER_PREDICTION) return w2d_runFight(battle);
     if (city_battle) s->cities[index].bytes[CITY_VISITED] |= (uint8_t)(1u << side);
     int16_t won = w2d_runFight(battle);
     if (plans) w2d_recordStrategicBattle(plans,battle,r,NULL,NULL);
@@ -442,18 +447,36 @@ int16_t w2d_resolveCityAssault(W2DArmyOrders *orders, int16_t result, W2DBattle 
                                W2DFieldRoster *roster, W2DAssaultState *state)
 {
     if (result != 5) return -1;
-    return resolve_battle(orders,result,battle,roster,state,NULL,NULL,orders->encounter,0,0);
+    return resolve_battle(orders,result,battle,roster,state,NULL,NULL,orders->encounter,0,PLAYER_BATTLE);
 }
 
 int16_t w2d_resolveLocalBattle(W2DArmyOrders *orders, int16_t result, W2DBattle *battle,
                                     W2DFieldRoster *roster, W2DAssaultState *state, uint8_t *game_state,
                                     W2DComputerPlan *plans, W2DPoint target, int check_only)
 {
-    return resolve_battle(orders,result,battle,roster,state,game_state,plans,target,check_only,0);
+    return resolve_battle(orders,result,battle,roster,state,game_state,plans,target,check_only,PLAYER_BATTLE);
 }
 
 int16_t w2d_resolveNeutralArmyBattle(W2DArmyOrders *orders, W2DBattle *battle, W2DFieldRoster *roster,
                                      W2DAssaultState *state, uint8_t *game_state, W2DComputerPlan *plans)
 {
-    return resolve_battle(orders,5,battle,roster,state,game_state,plans,orders->encounter,0,1);
+    return resolve_battle(orders,5,battle,roster,state,game_state,plans,orders->encounter,0,COMPUTER_BATTLE);
+}
+
+int w2d_predictCityVictory(W2DArmyOrders *orders, W2DAssaultState *state, W2DPoint city,
+                           int repetitions, int large_dice, uint32_t *seed)
+{
+    W2DBattle battle={0};
+    W2DFieldRoster roster={0};
+    int wins=0;
+    if (repetitions<1) repetitions=1;
+    battle.seed=*seed;
+    battle.large_dice=(int16_t)large_dice;
+    for (int i=0; i<repetitions; ++i) {
+        int result=resolve_battle(orders,5,&battle,&roster,state,NULL,NULL,city,0,COMPUTER_PREDICTION);
+        if (result<0) return -1;
+        wins+=result;
+    }
+    *seed=battle.seed;
+    return (int)(100L*wins/repetitions);
 }

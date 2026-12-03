@@ -35,6 +35,8 @@ int16_t w2d_resolveLocalBattle(W2DArmyOrders *orders, int16_t result, W2DBattle 
 int16_t w2d_resolveNeutralArmyBattle(W2DArmyOrders *orders, W2DBattle *battle, W2DFieldRoster *roster,
                                      W2DAssaultState *state, uint8_t *game_state, W2DComputerPlan *plans);
 int16_t w2d_heroItemStrength(const uint8_t *state, int16_t army);
+int w2d_predictCityVictory(W2DArmyOrders *orders, W2DAssaultState *state, W2DPoint city,
+                           int repetitions, int large_dice, uint32_t *seed);
 int16_t w2d_heroItemCommand(const uint8_t *state, int16_t army);
 void w2d_awardHeroExperience(uint8_t *state, const W2DArmy *army, int16_t amount);
 #endif

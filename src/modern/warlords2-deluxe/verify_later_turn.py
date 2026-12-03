@@ -24,6 +24,11 @@ def later_entries(d):
     d.entries['rateCity']=far(d,'assaultRatings',0xc6)
     d.entries['bestProduction']=near('rateCity',0x13)
     d.entries['standingTarget']=near('standing',0x21f)
+    d.entries['rescueArmy']=near('rescue',0xc2f-0x9d4)
+    d.entries['rescueCity']=near('rescueArmy',0x1038-0xd7a)
+    d.entries['rescueCost']=far(d,'rescueCity',0x112d-0x1085)
+    d.entries['rescueOdds']=far(d,'rescueCity',0x117b-0x1085)
+    assert far(d,'rescueOdds',0x1865-0x1833)==d.entries['computerBattle']
     assert near('cleanCities',0x42)==d.entries['garrisonAI']
 
 
@@ -181,28 +186,20 @@ def verify_second_strategy(o,cleared):
         o.same()
         visited.append('ordered')
     o.watch_computer(d.location('armyAI',0x121),ordered)
+    predictions=[]
     if not cleared:
-        # Different residual order-class bits leave one fresh ally behind.
-        # The original rescues it after its standing order. The portable
-        # planner guards that unported prediction before changing its army bank.
-        def guarded(*_):
-            assert o.lib.w2d_processStandingArmyOrders(ct.byref(s))==0
-            o.same()
-            visited.append('guarded')
-        o.watch_computer(d.location('armyAI',0x121),guarded)
-        def rescued(*_):
-            raw=d.cpu.mem_read(o.tile_ptr+34944+22*82,22)
-            assert tuple(raw[i] for i in (0,2,5,7))==(51,117,1,0)
-            visited.append('original-rescue')
-        o.watch_computer(d.location('armyAI',0x258),rescued)
-        d.run('endTurn',instruction_limit=45000000)
-        assert d.word(o.gs+0x110)==2 and d.word(o.gs+0x135)==2
-        assert visited==['computer','planner','site','ordered','guarded','original-rescue']
-        return
+        def predicted(*_):
+            predictions.append(struct.unpack('<2h',d.args(4)))
+        o.watch_computer(d.location('rescueOdds'),predicted)
     def standing(*_):
         assert o.lib.w2d_processStandingArmyOrders(ct.byref(s))
         o.same()
         assert s.game.cities[58].data[21]==1 and s.map.armies[13].points==2
+        if not cleared:
+            ally=s.map.armies[82]
+            assert (ally.position.x,ally.position.y,ally.points,ally.bytes14[1]>>1)==(51,117,0,65)
+            assert (ally.order.x,ally.order.y)==(45,121)
+            assert predictions==[(26,125),(44,121),(33,115),(31,109),(62,94),(40,93),(30,92)]
         visited.append('standing')
     o.watch_computer(d.location('armyAI',0x258),standing)
     def cities(*_):

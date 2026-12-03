@@ -94,14 +94,78 @@ static void rate_unassigned_cities(W2DSavedCitySession *s, uint8_t *plan)
     plan[0x3a]=(uint8_t)threshold;
 }
 
+static int city_approach_cost(const W2DMovementFrame *frame,W2DPoint at)
+{
+    static const uint8_t perimeter[]={0,2,2,4,4,4,6,6,6,0,0,0};
+    int best=100;
+    for (unsigned i=0;i<sizeof(perimeter);++i) {
+        if (!w2d_lordsCurmv0(&at.x,&at.y,perimeter[i])) break;
+        int32_t cost=frame->weights[at.x][at.y];
+        if (cost<0) cost= -cost;
+        if (cost<best) best=(int)cost;
+    }
+    return best;
+}
+
+static int rescue_field_army(W2DSavedCitySession *s,int id)
+{
+    W2DSavedPlayer *p=s->player;
+    W2DArmy *a=s->map.armies+id;
+    int side=s->world.side;
+    const uint8_t *plan=p->plans[side].bytes;
+    int radius=(a->bytes8to11[0]/2)*10;
+    for (int i=0;i<s->game.city_count;++i) {
+        W2DPoint pos=s->game.movement_cities[i].position;
+        if (s->game.cities[i].bytes[21]!=side || terrain_at(s,pos)!=10) continue;
+        int range=10+w2d_lordsDistance(a->position.x,a->position.y,pos.x,pos.y);
+        if (range<radius) radius=range;
+    }
+    memset(s->map.group,0,sizeof(s->map.group));
+    s->map.group[0]=s->map.selected=a;
+    w2d_prepareGroupMovement(s,1);
+    w2d_scanThisArmyLoc(s->map.finder,(int16_t)radius,a->position.x,a->position.y,p->orders.status,p->orders.bonus);
+    if (!s->map.finder->frame) return 0;
+    int best[2]={1000,1000}, city[2]={-1,-1};
+    uint32_t seed=p->seed;
+    for (int i=s->game.city_count;i-- >0;) {
+        W2DPoint at=s->game.movement_cities[i].position;
+        if ((plan[0x11e+i]&1) || i==w2d_savedWord(plan+0x46) || terrain_at(s,at)!=10) continue;
+        int cost=city_approach_cost(s->map.finder->frame,at);
+        if (cost>=100) continue;
+        int owner=s->game.cities[i].bytes[21], fallback=0;
+        if (owner==side) cost+=plan[0x56+i]==7 ? 10 : 30;
+        else {
+            int odds=w2d_predictCityVictory(&p->orders,&s->game,at,w2d_savedWord(plan+0x20),w2d_savedWord(p->state+0x126),&seed);
+            if (odds<0) return 0;
+            if (odds<=74) continue;
+            fallback=owner!=15 && (p->orders.relations[8*side+owner]&3)!=2;
+        }
+        if (cost<best[fallback]) { best[fallback]=cost; city[fallback]=i; }
+    }
+    int dest=city[0]>=0 ? city[0] : city[1];
+    if (dest<0) return 0;
+    p->seed=seed;
+    a->bytes14to17[0]=(a->bytes14to17[0]&0xf0)|1;
+    a->bytes14to17[1]=(a->bytes14to17[1]&1)|(uint8_t)(dest<<1);
+    a->bytes14to17[3]=0;
+    a->flags&=0xff5f;
+    a->order=s->game.movement_cities[dest].position;
+    if (s->game.cities[dest].bytes[21]==side) { ++a->order.x; ++a->order.y; }
+    else a->order=w2d_nearestCityCorner(a->position,a->order);
+    if (w2d_orderSelectedArmy(&p->orders,a->order.x,a->order.y,1)!=2) return 0;
+    w2d_finishLocalArmyOrder(&s->map);
+    return 1;
+}
+
 int w2d_processStandingArmyOrders(W2DSavedCitySession *s)
 {
     W2DSavedPlayer *player=s->player;
     if (!player || player->turn_dialog!=W2D_COMPUTER_HERO_ORDERED) return 0;
     int16_t side=s->world.side;
+    int rescue=-1;
     W2DComputerPlan *plan=player->plans+side;
-    /* Fog searches, marked explorers, pending assault groups, standing
-       destinations and an idle field unit each invoke additional handlers. */
+    /* Other standing missions, grouped field rescues and formation attacks
+       need their own planner paths. */
     if (w2d_savedWord(player->state+0x124)) return 0;
     for (int i=0; i<s->map.army_count; ++i) {
         const W2DArmy *army=s->map.armies+i;
@@ -118,7 +182,15 @@ int w2d_processStandingArmyOrders(W2DSavedCitySession *s)
         }
         if (army->movement>=(int8_t)army->byte6 && terrain_at(s,army->position)!=10) {
             int task=army->bytes14to17[0]&15;
-            if (task==1 || (!(army->flags&0x20) && task==0)) return 0;
+            if (task==1) return 0;
+            if (!(army->flags&0x20) && task==0) {
+                if (rescue>=0 || army->type<0 || army->type>=28 || army->bytes8to11[0]<3 ||
+                    (int8_t)army->byte6<8 || army->order.x>=0) return 0;
+                for (int j=0;j<s->map.army_count;++j)
+                    if (i!=j && s->map.armies[j].position.x==army->position.x &&
+                        s->map.armies[j].position.y==army->position.y) return 0;
+                rescue=i;
+            }
         }
     }
     if (w2d_savedWord(plan->bytes)) {
@@ -151,6 +223,7 @@ int w2d_processStandingArmyOrders(W2DSavedCitySession *s)
         }
         w2d_finishLocalArmyOrder(&s->map);
     }
+    if (rescue>=0 && !rescue_field_army(s,rescue)) return 0;
     player->turn_dialog=W2D_COMPUTER_STANDING_ORDERS;
     return 1;
 }

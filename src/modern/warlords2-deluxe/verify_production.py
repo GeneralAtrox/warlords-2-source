@@ -302,6 +302,28 @@ def read_saved_banks(lib,research,edition,path):
     assert d.cpu.mem_read(reads[-1][0],1200)==data[pos-1200:pos]
     assert d.cpu.mem_read(reads[2][0],12003)==gs and d.cpu.mem_read(reads[3][0],56944)==bank
 
+def compare_open_city_squares(o):
+    city = bytearray(65)
+    struct.pack_into("<hh", city, 0, 7, 13)
+    find = o.lib.w2d_findOpenCitySquare
+    find.argtypes = [ct.POINTER(ArmyMap), ct.POINTER(CityRecord), ct.POINTER(Point)]
+    for counts in ((0,0,0,0), (7,8,8,8), (8,7,8,8), (9,8,7,8),
+                   (9,9,8,7), (8,8,8,8), (9,9,9,9)):
+        bank = bytearray(initial_armies())
+        n = 0
+        for square, count in enumerate(counts):
+            for _ in range(count):
+                struct.pack_into("<hh", bank, n*22, 7+(square & 1), 13+(square >> 1))
+                n += 1
+        o.fixture(bytes(city), bytes(34944)+bank, n, 3, 100, 1)
+        at = Point(-11, -13)
+        native = find(ct.byref(o.map), o.cities, ct.byref(at))
+        o.dos.cpu.mem_write(STACK+0x300, struct.pack("<hh", -11, -13))
+        result, _ = o.dos.run("findCitySpace", 0, 0, 0x300, STACK >> 4, 0x302, STACK >> 4)
+        original = struct.unpack("<hh", o.dos.cpu.mem_read(STACK+0x300, 4))
+        assert (native, at.x, at.y) == (result & 255, *original), (counts, native, at.x, at.y, original)
+    print("City space: seven original results and coordinate pairs matched", flush=True)
+
 def first_case(oracle):
     city=bytearray(65);struct.pack_into('<2h',city,0,7,13);city[21:42]=bytes((3,4,8,18,255,1,2,3,0,5,10,2,0,12,14,16,0,9,14,1,0))
     oracle.fixture(bytes(city),bytes(34944)+initial_armies(),0,3,100,1)
@@ -402,7 +424,7 @@ def main():
     if not __debug__:raise SystemExit('Enable Python assertions.')
     lib=setup_library(a.library)
     for edition in ((a.edition,) if a.edition else EDITIONS):
-        o=ProductionOracle(lib,a.research,edition);first_case(o)
+        o=ProductionOracle(lib,a.research,edition);compare_open_city_squares(o);first_case(o)
         synthetic=synthetic_cases(o)
         direct=direct_recruits(o)
         read_saved_banks(lib,a.research,edition,a.research/'references/tournament/A19T21S1.SAV')

@@ -178,15 +178,20 @@ int16_t w2d_recruitCityArmy(W2DProduction *p, int16_t index, W2DPoint at, int16_
 int w2d_findOpenCitySquare(const W2DArmyMap *map, const uint8_t *city, W2DPoint *at)
 {
     for (int i = 0; i < 4; ++i) {
-        at->x = (int16_t)(read16(city) + (i & 1));
-        at->y = (int16_t)(read16(city + 2) + (i >> 1));
+        W2DPoint square;
+        square.x = (int16_t)(read16(city) + (i & 1));
+        square.y = (int16_t)(read16(city + 2) + (i >> 1));
         int count = 0;
         for (int j = 0; j < map->army_count; ++j) {
-            if (map->armies[j].position.x == at->x && map->armies[j].position.y == at->y)
-                ++count;
+            if (map->armies[j].position.x == square.x && map->armies[j].position.y == square.y) {
+                if (++count == 8)
+                    break;
+            }
         }
-        if (count < 8)
+        if (count < 8) {
+            *at = square;
             return 1;
+        }
     }
     return 0;
 }

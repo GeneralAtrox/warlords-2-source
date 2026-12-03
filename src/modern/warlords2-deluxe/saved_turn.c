@@ -221,23 +221,6 @@ static void finish_local_diplomacy(W2DSavedCitySession *s, int side)
     }
 }
 
-static void drop_defeated_hero_items(W2DSavedCitySession *s, int army_index)
-{
-    W2DSavedPlayer *p=s->player;
-    const W2DArmy *hero=s->map.armies+army_index;
-    unsigned cell=112u*hero->position.y+hero->position.x;
-    int terrain=p->finder.table.tile_classes[s->map.tiles[2u*cell]];
-    for (int i=0; i<22; ++i) {
-        uint8_t *item=p->state+0xce9+29*i;
-        if (item[22]!=3 || w2d_savedWord(item+23)!=army_index) continue;
-        item[22]=(uint8_t)(terrain!=2);
-        put_word(item+23,0);
-        put_word(item+25,hero->position.x);
-        put_word(item+27,hero->position.y);
-    }
-    put_word(p->state+0x543+2*hero->bytes8to11[2],0);
-}
-
 static void retire_defeated_side(W2DSavedCitySession *s, int side)
 {
     W2DSavedPlayer *p=s->player;
@@ -245,7 +228,7 @@ static void retire_defeated_side(W2DSavedCitySession *s, int side)
     for (int i=s->map.army_count; i-- > 0;) {
         W2DArmy *army=s->map.armies+i;
         if (army->owner!=side) continue;
-        if (army->type==28) drop_defeated_hero_items(s,i);
+        if (army->type==28) w2d_dropHeroItems(s,i);
         w2d_clearArmyRecord(army);
         removed=1;
     }
@@ -313,7 +296,7 @@ static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
         next = -1;
     }
     if (next < 0 || !counts[next] || (new_round && computers && !allow_computer) || (computer_finished && s->levels[next]) ||
-        (s->levels[next] && (!allow_computer || s->levels[next] != 1 || new_round)))
+        (s->levels[next] && (!allow_computer || s->levels[next] != 1)))
         return 0;
     if (new_round && w2d_savedWord(g + 0x11a) > 1) {
         for (int i = 0; i < s->game.city_count; ++i) {

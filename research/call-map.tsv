@@ -2075,6 +2075,7 @@ warlords2-deluxe	2.2	choose_assault_rally	65ea:0206	65ea:0426	w2d_lordsDistance	
 warlords2-deluxe	2.2	choose_hero_ally_type	899d:11f6	899d:1222	w2d_scenarioDice	1dd4:02bf	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	choose_hero_ally_type	899d:11f6	899d:1231	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	decide_computer_city_capture	69c5:0000	69c5:005b	w2d_findSackAmount	9c2e:03d9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	decide_computer_city_capture	69c5:0000	69c5:006c	w2d_sackComputerCity	7183:1ba2	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	desired_garrison_size	677b:0a96	677b:0c4d	w2d_nearestPlayerArmyDistance	6f7b:0b38	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	disband_surplus_garrison	677b:11df	677b:11eb	desired_garrison_size	677b:0a96	Original DOS relative CALL
 warlords2-deluxe	2.2	disband_surplus_garrison	677b:11df	677b:1227	w2d_nearestPlayerArmyDistance	6f7b:0b38	Original DOS far CALL with overlay fixup
@@ -2082,6 +2083,7 @@ warlords2-deluxe	2.2	disband_surplus_garrison	677b:11df	677b:1362	w2d_nearestPla
 warlords2-deluxe	2.2	disband_surplus_garrison	677b:11df	677b:1534	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	dispatch_neutral_candidate	6f7b:0417	6f7b:0443	w2d_nearestPlayerArmyDistance	6f7b:0b38	Original DOS relative CALL (executed neutral-order caller)
 warlords2-deluxe	2.2	dispatch_neutral_candidate	6f7b:0417	6f7b:075e	move_to_neutral	6f7b:077a	Original DOS relative CALL
+warlords2-deluxe	2.2	end_local_turn	9158:2628	9158:2663	w2d_setScenarioTurnOrder	9158:2565	Original DOS relative CALL
 warlords2-deluxe	2.2	find_rival_stronghold	65ea:055e	65ea:05fd	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	finish_computer_city_production	6503:075d	6503:0761	w2d_assignAssaultProduction	65ea:0c34	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	finish_computer_city_production	6503:075d	6503:07d7	w2d_cityProductionUnderway	7359:11cf	Original DOS far CALL with overlay fixup
@@ -2091,6 +2093,13 @@ warlords2-deluxe	2.2	forecast_surplus_garrisons	69c5:05e6	69c5:08ef	w2d_orderGar
 warlords2-deluxe	2.2	launch_rally_assault	7183:0789	7183:086c	w2d_predictCityVictory	7359:1833	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	launch_rally_assault	7183:0789	7183:087d	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	launch_rally_assault	7183:0789	7183:08ff	track_rally_assault_commander	7183:0963	Original DOS relative CALL
+warlords2-deluxe	2.2	lose_hero_to_guardian	a92f:01ae	a92f:01bd	w2d_getRuinAt	8197:04f1	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	lose_hero_to_guardian	a92f:01ae	a92f:0438	w2d_dropHeroItems	8316:197c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	lose_hero_to_guardian	a92f:01ae	a92f:0459	w2d_rebuildOccupancy	8197:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	lose_hero_to_guardian	a92f:01ae	a92f:06a5	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	lose_hero_to_guardian	a92f:01ae	a92f:06b7	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	lose_hero_to_guardian	a92f:01ae	a92f:075e	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	lose_hero_to_guardian	a92f:01ae	a92f:082d	place_recruited_ally	a92f:148d	Original DOS relative CALL
 warlords2-deluxe	2.2	move_to_neutral	6f7b:077a	6f7b:080f	w2d_findNearbyNeutralCities	6f7b:024a	Original DOS relative CALL
 warlords2-deluxe	2.2	move_to_neutral	6f7b:077a	6f7b:096c	w2d_orderGarrisonAssault	7359:0c3b	Original DOS far CALL with overlay fixup (executed neutral-order caller)
 warlords2-deluxe	2.2	move_to_neutral	6f7b:077a	6f7b:0a04	w2d_nearestPlayerArmyDistance	6f7b:0b38	Original DOS relative CALL (executed neutral-order caller)
@@ -2134,6 +2143,8 @@ warlords2-deluxe	2.2	retire_defeated_side	9158:2f2d	9158:309e	w2d_clearArmyRecor
 warlords2-deluxe	2.2	roll_assault_policy	65ea:0793	65ea:083e	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	roll_assault_policy	65ea:0793	65ea:089c	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	roll_assault_policy	65ea:0793	65ea:08d7	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	settle_assault_conquest	7183:1506	7183:154d	arrange_city_garrison	677b:0267	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	settle_assault_conquest	7183:1506	7183:172a	cancel_assault_plan	7183:0709	Original DOS relative CALL
 warlords2-deluxe	2.2	w2d_advanceComputerProductionTimers	9e6e:0014	9e6e:01da	w2d_findOpenCitySquare	9e6e:0b00	Original DOS relative CALL
 warlords2-deluxe	2.2	w2d_advanceComputerProductionTimers	9e6e:0014	9e6e:01ff	can_vector_army_land	9e6e:0c56	Original DOS relative CALL
 warlords2-deluxe	2.2	w2d_advanceComputerProductionTimers	9e6e:0014	9e6e:041f	w2d_collectArmiesAt	7661:0087	Original DOS far CALL with overlay fixup
@@ -2269,6 +2280,9 @@ warlords2-deluxe	2.2	w2d_resolveComputerCityEncounter	6e3f:0337	6e3f:0558	decide
 warlords2-deluxe	2.2	w2d_restoreAssaultRally	6503:0907	6503:09ab	restore_assault_rally	7359:1103	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	w2d_runFight	8316:0966	8316:09ef	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	w2d_runFight	8316:0966	8316:0a14	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_sackComputerCity	7183:1ba2	7183:1bae	w2d_findSackAmount	9c2e:03d9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_sackComputerCity	7183:1ba2	7183:1c12	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_sackComputerCity	7183:1ba2	7183:1c70	w2d_sendSackOrder	1748:2282	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	w2d_sackProduction	9c2e:0559	9c2e:0573	w2d_countCityProduction	9cde:079c	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	w2d_sackProduction	9c2e:0559	9c2e:0608	w2d_cityProductionLevel	9cde:0779	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	w2d_scanThisArmyLoc	988c:25e8	988c:2631	w2d_testMovement	988c:0139	Original DOS relative CALL
@@ -2365,6 +2379,7 @@ warlords2-deluxe	2.2.3	choose_assault_rally	6632:0206	6632:0426	w2d_lordsDistanc
 warlords2-deluxe	2.2.3	choose_hero_ally_type	89e5:11f6	89e5:1222	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	choose_hero_ally_type	89e5:11f6	89e5:1231	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	decide_computer_city_capture	6a0d:0000	6a0d:005b	w2d_findSackAmount	9c76:03d9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	decide_computer_city_capture	6a0d:0000	6a0d:006c	w2d_sackComputerCity	71cb:1ba2	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	desired_garrison_size	67c3:0a96	67c3:0c4d	w2d_nearestPlayerArmyDistance	6fc3:0b38	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	disband_surplus_garrison	67c3:11df	67c3:11eb	desired_garrison_size	67c3:0a96	Original DOS relative CALL
 warlords2-deluxe	2.2.3	disband_surplus_garrison	67c3:11df	67c3:1227	w2d_nearestPlayerArmyDistance	6fc3:0b38	Original DOS far CALL with overlay fixup
@@ -2373,6 +2388,7 @@ warlords2-deluxe	2.2.3	disband_surplus_garrison	67c3:11df	67c3:1534	w2d_xDice	1b
 warlords2-deluxe	2.2.3	dispatch_neutral_candidate	6fc3:0417	6fc3:0443	w2d_nearestPlayerArmyDistance	6fc3:0b38	Original DOS relative CALL
 warlords2-deluxe	2.2.3	dispatch_neutral_candidate	6fc3:0417	6fc3:073b	w2d_nearestPlayerArmyDistance	6fc3:0b38	Original DOS relative CALL
 warlords2-deluxe	2.2.3	dispatch_neutral_candidate	6fc3:0417	6fc3:075e	move_to_neutral	6fc3:077a	Original DOS relative CALL
+warlords2-deluxe	2.2.3	end_local_turn	91a0:2628	91a0:2663	w2d_setScenarioTurnOrder	91a0:2565	Original DOS relative CALL
 warlords2-deluxe	2.2.3	find_rival_stronghold	6632:055e	6632:05fd	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	finish_computer_city_production	654b:075d	654b:0761	w2d_assignAssaultProduction	6632:0c34	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	finish_computer_city_production	654b:075d	654b:07d7	w2d_cityProductionUnderway	73a1:11cf	Original DOS far CALL with overlay fixup
@@ -2382,6 +2398,13 @@ warlords2-deluxe	2.2.3	forecast_surplus_garrisons	6a0d:05e6	6a0d:08ef	w2d_orderG
 warlords2-deluxe	2.2.3	launch_rally_assault	71cb:0789	71cb:086c	w2d_predictCityVictory	73a1:1833	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	launch_rally_assault	71cb:0789	71cb:087d	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	launch_rally_assault	71cb:0789	71cb:08ff	track_rally_assault_commander	71cb:0963	Original DOS relative CALL
+warlords2-deluxe	2.2.3	lose_hero_to_guardian	a977:01ae	a977:01bd	w2d_getRuinAt	81df:04f1	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	lose_hero_to_guardian	a977:01ae	a977:0438	w2d_dropHeroItems	835e:197c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	lose_hero_to_guardian	a977:01ae	a977:0459	w2d_rebuildOccupancy	81df:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	lose_hero_to_guardian	a977:01ae	a977:06a5	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	lose_hero_to_guardian	a977:01ae	a977:06b7	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	lose_hero_to_guardian	a977:01ae	a977:075e	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	lose_hero_to_guardian	a977:01ae	a977:082d	place_recruited_ally	a977:148d	Original DOS relative CALL
 warlords2-deluxe	2.2.3	move_to_neutral	6fc3:077a	6fc3:0888	w2d_predictCityVictory	73a1:1833	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	move_to_neutral	6fc3:077a	6fc3:08a1	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	move_to_neutral	6fc3:077a	6fc3:0938	w2d_orderGarrisonAssault	73a1:0c3b	Original DOS far CALL with overlay fixup
@@ -2427,6 +2450,8 @@ warlords2-deluxe	2.2.3	retire_defeated_side	91a0:2f2d	91a0:309e	w2d_clearArmyRec
 warlords2-deluxe	2.2.3	roll_assault_policy	6632:0793	6632:083e	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	roll_assault_policy	6632:0793	6632:089c	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	roll_assault_policy	6632:0793	6632:08d7	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	settle_assault_conquest	71cb:1506	71cb:154d	arrange_city_garrison	67c3:0267	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	settle_assault_conquest	71cb:1506	71cb:172a	cancel_assault_plan	71cb:0709	Original DOS relative CALL
 warlords2-deluxe	2.2.3	w2d_advanceComputerProductionTimers	9eb6:0014	9eb6:01da	w2d_findOpenCitySquare	9eb6:0b00	Original DOS relative CALL
 warlords2-deluxe	2.2.3	w2d_advanceComputerProductionTimers	9eb6:0014	9eb6:01ff	can_vector_army_land	9eb6:0c56	Original DOS relative CALL
 warlords2-deluxe	2.2.3	w2d_advanceComputerProductionTimers	9eb6:0014	9eb6:041f	w2d_collectArmiesAt	76a9:0087	Original DOS far CALL with overlay fixup
@@ -2562,6 +2587,9 @@ warlords2-deluxe	2.2.3	w2d_resolveComputerCityEncounter	6e87:0337	6e87:0558	deci
 warlords2-deluxe	2.2.3	w2d_restoreAssaultRally	654b:0907	654b:09ab	restore_assault_rally	73a1:1103	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	w2d_runFight	835e:0966	835e:09ef	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	w2d_runFight	835e:0966	835e:0a14	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_sackComputerCity	71cb:1ba2	71cb:1bae	w2d_findSackAmount	9c76:03d9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_sackComputerCity	71cb:1ba2	71cb:1c12	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_sackComputerCity	71cb:1ba2	71cb:1c70	w2d_sendSackOrder	1762:227f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	w2d_sackProduction	9c76:0559	9c76:0573	w2d_countCityProduction	9d26:079c	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	w2d_sackProduction	9c76:0559	9c76:0608	w2d_cityProductionLevel	9d26:0779	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	w2d_scanThisArmyLoc	98d4:25e8	98d4:2631	w2d_testMovement	98d4:0139	Original DOS relative CALL
@@ -2658,6 +2686,7 @@ warlords2-deluxe	2.2.4	choose_assault_rally	6634:0206	6634:0426	w2d_lordsDistanc
 warlords2-deluxe	2.2.4	choose_hero_ally_type	89e7:11f6	89e7:1222	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	choose_hero_ally_type	89e7:11f6	89e7:1231	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	decide_computer_city_capture	6a0f:0000	6a0f:005b	w2d_findSackAmount	9c78:03d9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	decide_computer_city_capture	6a0f:0000	6a0f:006c	w2d_sackComputerCity	71cd:1ba2	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	desired_garrison_size	67c5:0a96	67c5:0c4d	w2d_nearestPlayerArmyDistance	6fc5:0b38	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	disband_surplus_garrison	67c5:11df	67c5:11eb	desired_garrison_size	67c5:0a96	Original DOS relative CALL
 warlords2-deluxe	2.2.4	disband_surplus_garrison	67c5:11df	67c5:1227	w2d_nearestPlayerArmyDistance	6fc5:0b38	Original DOS far CALL with overlay fixup
@@ -2666,6 +2695,7 @@ warlords2-deluxe	2.2.4	disband_surplus_garrison	67c5:11df	67c5:1534	w2d_xDice	1b
 warlords2-deluxe	2.2.4	dispatch_neutral_candidate	6fc5:0417	6fc5:0443	w2d_nearestPlayerArmyDistance	6fc5:0b38	Original DOS relative CALL
 warlords2-deluxe	2.2.4	dispatch_neutral_candidate	6fc5:0417	6fc5:073b	w2d_nearestPlayerArmyDistance	6fc5:0b38	Original DOS relative CALL
 warlords2-deluxe	2.2.4	dispatch_neutral_candidate	6fc5:0417	6fc5:075e	move_to_neutral	6fc5:077a	Original DOS relative CALL
+warlords2-deluxe	2.2.4	end_local_turn	91a2:2628	91a2:2663	w2d_setScenarioTurnOrder	91a2:2565	Original DOS relative CALL
 warlords2-deluxe	2.2.4	find_rival_stronghold	6634:055e	6634:05fd	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	finish_computer_city_production	654d:075d	654d:0761	w2d_assignAssaultProduction	6634:0c34	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	finish_computer_city_production	654d:075d	654d:07d7	w2d_cityProductionUnderway	73a3:11cf	Original DOS far CALL with overlay fixup
@@ -2675,6 +2705,13 @@ warlords2-deluxe	2.2.4	forecast_surplus_garrisons	6a0f:05e6	6a0f:08ef	w2d_orderG
 warlords2-deluxe	2.2.4	launch_rally_assault	71cd:0789	71cd:086c	w2d_predictCityVictory	73a3:1833	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	launch_rally_assault	71cd:0789	71cd:087d	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	launch_rally_assault	71cd:0789	71cd:08ff	track_rally_assault_commander	71cd:0963	Original DOS relative CALL
+warlords2-deluxe	2.2.4	lose_hero_to_guardian	a979:01ae	a979:01bd	w2d_getRuinAt	81e1:04f1	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	lose_hero_to_guardian	a979:01ae	a979:0438	w2d_dropHeroItems	8360:197c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	lose_hero_to_guardian	a979:01ae	a979:0459	w2d_rebuildOccupancy	81e1:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	lose_hero_to_guardian	a979:01ae	a979:06a5	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	lose_hero_to_guardian	a979:01ae	a979:06b7	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	lose_hero_to_guardian	a979:01ae	a979:075e	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	lose_hero_to_guardian	a979:01ae	a979:082d	place_recruited_ally	a979:148d	Original DOS relative CALL
 warlords2-deluxe	2.2.4	move_to_neutral	6fc5:077a	6fc5:0888	w2d_predictCityVictory	73a3:1833	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	move_to_neutral	6fc5:077a	6fc5:08a1	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	move_to_neutral	6fc5:077a	6fc5:0938	w2d_orderGarrisonAssault	73a3:0c3b	Original DOS far CALL with overlay fixup
@@ -2720,6 +2757,8 @@ warlords2-deluxe	2.2.4	retire_defeated_side	91a2:2f2d	91a2:309e	w2d_clearArmyRec
 warlords2-deluxe	2.2.4	roll_assault_policy	6634:0793	6634:083e	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	roll_assault_policy	6634:0793	6634:089c	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	roll_assault_policy	6634:0793	6634:08d7	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	settle_assault_conquest	71cd:1506	71cd:154d	arrange_city_garrison	67c5:0267	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	settle_assault_conquest	71cd:1506	71cd:172a	cancel_assault_plan	71cd:0709	Original DOS relative CALL
 warlords2-deluxe	2.2.4	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:01da	w2d_findOpenCitySquare	9eb8:0b00	Original DOS relative CALL
 warlords2-deluxe	2.2.4	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:01ff	can_vector_army_land	9eb8:0c56	Original DOS relative CALL
 warlords2-deluxe	2.2.4	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:041f	w2d_collectArmiesAt	76ab:0087	Original DOS far CALL with overlay fixup
@@ -2855,6 +2894,9 @@ warlords2-deluxe	2.2.4	w2d_resolveComputerCityEncounter	6e89:0337	6e89:0558	deci
 warlords2-deluxe	2.2.4	w2d_restoreAssaultRally	654d:0907	654d:09ab	restore_assault_rally	73a3:1103	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	w2d_runFight	8360:0966	8360:09ef	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	w2d_runFight	8360:0966	8360:0a14	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_sackComputerCity	71cd:1ba2	71cd:1bae	w2d_findSackAmount	9c78:03d9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_sackComputerCity	71cd:1ba2	71cd:1c12	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_sackComputerCity	71cd:1ba2	71cd:1c70	w2d_sendSackOrder	1762:227f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	w2d_sackProduction	9c78:0559	9c78:0573	w2d_countCityProduction	9d28:079c	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	w2d_sackProduction	9c78:0559	9c78:0608	w2d_cityProductionLevel	9d28:0779	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	w2d_scanThisArmyLoc	98d6:25e8	98d6:2631	w2d_testMovement	98d6:0139	Original DOS relative CALL
@@ -2951,6 +2993,7 @@ warlords2-deluxe	2.2.4-fast-pc	choose_assault_rally	6634:0206	6634:0426	w2d_lord
 warlords2-deluxe	2.2.4-fast-pc	choose_hero_ally_type	89e7:11f6	89e7:1222	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	choose_hero_ally_type	89e7:11f6	89e7:1231	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	decide_computer_city_capture	6a0f:0000	6a0f:005b	w2d_findSackAmount	9c78:03d9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	decide_computer_city_capture	6a0f:0000	6a0f:006c	w2d_sackComputerCity	71cd:1ba2	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	desired_garrison_size	67c5:0a96	67c5:0c4d	w2d_nearestPlayerArmyDistance	6fc5:0b38	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	disband_surplus_garrison	67c5:11df	67c5:11eb	desired_garrison_size	67c5:0a96	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	disband_surplus_garrison	67c5:11df	67c5:1227	w2d_nearestPlayerArmyDistance	6fc5:0b38	Original DOS far CALL with overlay fixup
@@ -2959,6 +3002,7 @@ warlords2-deluxe	2.2.4-fast-pc	disband_surplus_garrison	67c5:11df	67c5:1534	w2d_
 warlords2-deluxe	2.2.4-fast-pc	dispatch_neutral_candidate	6fc5:0417	6fc5:0443	w2d_nearestPlayerArmyDistance	6fc5:0b38	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	dispatch_neutral_candidate	6fc5:0417	6fc5:073b	w2d_nearestPlayerArmyDistance	6fc5:0b38	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	dispatch_neutral_candidate	6fc5:0417	6fc5:075e	move_to_neutral	6fc5:077a	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	end_local_turn	91a2:2628	91a2:2663	w2d_setScenarioTurnOrder	91a2:2565	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	find_rival_stronghold	6634:055e	6634:05fd	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	finish_computer_city_production	654d:075d	654d:0761	w2d_assignAssaultProduction	6634:0c34	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	finish_computer_city_production	654d:075d	654d:07d7	w2d_cityProductionUnderway	73a3:11cf	Original DOS far CALL with overlay fixup
@@ -2968,6 +3012,13 @@ warlords2-deluxe	2.2.4-fast-pc	forecast_surplus_garrisons	6a0f:05e6	6a0f:08ef	w2
 warlords2-deluxe	2.2.4-fast-pc	launch_rally_assault	71cd:0789	71cd:086c	w2d_predictCityVictory	73a3:1833	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	launch_rally_assault	71cd:0789	71cd:087d	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	launch_rally_assault	71cd:0789	71cd:08ff	track_rally_assault_commander	71cd:0963	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	lose_hero_to_guardian	a979:01ae	a979:01bd	w2d_getRuinAt	81e1:04f1	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	lose_hero_to_guardian	a979:01ae	a979:0438	w2d_dropHeroItems	8360:197c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	lose_hero_to_guardian	a979:01ae	a979:0459	w2d_rebuildOccupancy	81e1:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	lose_hero_to_guardian	a979:01ae	a979:06a5	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	lose_hero_to_guardian	a979:01ae	a979:06b7	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	lose_hero_to_guardian	a979:01ae	a979:075e	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	lose_hero_to_guardian	a979:01ae	a979:082d	place_recruited_ally	a979:148d	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	move_to_neutral	6fc5:077a	6fc5:0888	w2d_predictCityVictory	73a3:1833	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	move_to_neutral	6fc5:077a	6fc5:08a1	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	move_to_neutral	6fc5:077a	6fc5:0938	w2d_orderGarrisonAssault	73a3:0c3b	Original DOS far CALL with overlay fixup
@@ -3013,6 +3064,8 @@ warlords2-deluxe	2.2.4-fast-pc	retire_defeated_side	91a2:2f2d	91a2:309e	w2d_clea
 warlords2-deluxe	2.2.4-fast-pc	roll_assault_policy	6634:0793	6634:083e	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	roll_assault_policy	6634:0793	6634:089c	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	roll_assault_policy	6634:0793	6634:08d7	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	settle_assault_conquest	71cd:1506	71cd:154d	arrange_city_garrison	67c5:0267	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	settle_assault_conquest	71cd:1506	71cd:172a	cancel_assault_plan	71cd:0709	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:01da	w2d_findOpenCitySquare	9eb8:0b00	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:01ff	can_vector_army_land	9eb8:0c56	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:041f	w2d_collectArmiesAt	76ab:0087	Original DOS far CALL with overlay fixup
@@ -3148,6 +3201,9 @@ warlords2-deluxe	2.2.4-fast-pc	w2d_resolveComputerCityEncounter	6e89:0337	6e89:0
 warlords2-deluxe	2.2.4-fast-pc	w2d_restoreAssaultRally	654d:0907	654d:09ab	restore_assault_rally	73a3:1103	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	w2d_runFight	8360:0966	8360:09ef	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	w2d_runFight	8360:0966	8360:0a14	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_sackComputerCity	71cd:1ba2	71cd:1bae	w2d_findSackAmount	9c78:03d9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_sackComputerCity	71cd:1ba2	71cd:1c12	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_sackComputerCity	71cd:1ba2	71cd:1c70	w2d_sendSackOrder	1762:227f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	w2d_sackProduction	9c78:0559	9c78:0573	w2d_countCityProduction	9d28:079c	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	w2d_sackProduction	9c78:0559	9c78:0608	w2d_cityProductionLevel	9d28:0779	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	w2d_scanThisArmyLoc	98d6:25e8	98d6:2631	w2d_testMovement	98d6:0139	Original DOS relative CALL
@@ -3245,6 +3301,7 @@ warlords2-deluxe	2.2.5-demo	choose_assault_rally	661e:0206	661e:0426	w2d_lordsDi
 warlords2-deluxe	2.2.5-demo	choose_hero_ally_type	88e1:11f6	88e1:1222	w2d_scenarioDice	1c8c:02b7	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	choose_hero_ally_type	88e1:11f6	88e1:1231	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	decide_computer_city_capture	69f9:0000	69f9:005b	w2d_findSackAmount	9b50:03d9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	decide_computer_city_capture	69f9:0000	69f9:006c	w2d_sackComputerCity	71b7:1ba2	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	desired_garrison_size	67af:0a96	67af:0c4d	w2d_nearestPlayerArmyDistance	6faf:0b38	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	disband_surplus_garrison	67af:11df	67af:11eb	desired_garrison_size	67af:0a96	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	disband_surplus_garrison	67af:11df	67af:1227	w2d_nearestPlayerArmyDistance	6faf:0b38	Original DOS far CALL with overlay fixup
@@ -3253,6 +3310,7 @@ warlords2-deluxe	2.2.5-demo	disband_surplus_garrison	67af:11df	67af:1534	w2d_xDi
 warlords2-deluxe	2.2.5-demo	dispatch_neutral_candidate	6faf:0417	6faf:0443	w2d_nearestPlayerArmyDistance	6faf:0b38	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	dispatch_neutral_candidate	6faf:0417	6faf:073b	w2d_nearestPlayerArmyDistance	6faf:0b38	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	dispatch_neutral_candidate	6faf:0417	6faf:075e	move_to_neutral	6faf:077a	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	end_local_turn	909c:251b	909c:2559	w2d_setScenarioTurnOrder	909c:2458	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	find_rival_stronghold	661e:055e	661e:05fd	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	finish_computer_city_production	6537:075d	6537:0761	w2d_assignAssaultProduction	661e:0c34	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	finish_computer_city_production	6537:075d	6537:07d7	w2d_cityProductionUnderway	738d:11cf	Original DOS far CALL with overlay fixup
@@ -3262,6 +3320,13 @@ warlords2-deluxe	2.2.5-demo	forecast_surplus_garrisons	69f9:05e6	69f9:08ef	w2d_o
 warlords2-deluxe	2.2.5-demo	launch_rally_assault	71b7:0789	71b7:086c	w2d_predictCityVictory	738d:1833	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	launch_rally_assault	71b7:0789	71b7:087d	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	launch_rally_assault	71b7:0789	71b7:08ff	track_rally_assault_commander	71b7:0963	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	lose_hero_to_guardian	a851:01ae	a851:01bd	w2d_getRuinAt	80dc:04ed	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	lose_hero_to_guardian	a851:01ae	a851:0438	w2d_dropHeroItems	825a:197c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	lose_hero_to_guardian	a851:01ae	a851:0459	w2d_rebuildOccupancy	80dc:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	lose_hero_to_guardian	a851:01ae	a851:06a5	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	lose_hero_to_guardian	a851:01ae	a851:06b7	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	lose_hero_to_guardian	a851:01ae	a851:075e	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	lose_hero_to_guardian	a851:01ae	a851:082d	place_recruited_ally	a851:148d	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	move_to_neutral	6faf:077a	6faf:0888	w2d_predictCityVictory	738d:1833	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	move_to_neutral	6faf:077a	6faf:08a1	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	move_to_neutral	6faf:077a	6faf:0938	w2d_orderGarrisonAssault	738d:0c3b	Original DOS far CALL with overlay fixup
@@ -3307,6 +3372,8 @@ warlords2-deluxe	2.2.5-demo	retire_defeated_side	909c:2d03	909c:2e74	w2d_clearAr
 warlords2-deluxe	2.2.5-demo	roll_assault_policy	661e:0793	661e:083e	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	roll_assault_policy	661e:0793	661e:089c	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	roll_assault_policy	661e:0793	661e:08d7	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	settle_assault_conquest	71b7:1506	71b7:154d	arrange_city_garrison	67af:0267	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	settle_assault_conquest	71b7:1506	71b7:172a	cancel_assault_plan	71b7:0709	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	w2d_advanceComputerProductionTimers	9d90:0014	9d90:01da	w2d_findOpenCitySquare	9d90:0b00	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	w2d_advanceComputerProductionTimers	9d90:0014	9d90:01ff	can_vector_army_land	9d90:0c56	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	w2d_advanceComputerProductionTimers	9d90:0014	9d90:041f	w2d_collectArmiesAt	7695:0087	Original DOS far CALL with overlay fixup
@@ -3442,6 +3509,9 @@ warlords2-deluxe	2.2.5-demo	w2d_resolveComputerCityEncounter	6e73:0337	6e73:0558
 warlords2-deluxe	2.2.5-demo	w2d_restoreAssaultRally	6537:0907	6537:09ab	restore_assault_rally	738d:1103	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	w2d_runFight	825a:0966	825a:09ef	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	w2d_runFight	825a:0966	825a:0a14	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_sackComputerCity	71b7:1ba2	71b7:1bae	w2d_findSackAmount	9b50:03d9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_sackComputerCity	71b7:1ba2	71b7:1c12	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_sackComputerCity	71b7:1ba2	71b7:1c70	w2d_sendSackOrder	1605:221c	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	w2d_sackProduction	9b50:0559	9b50:0573	w2d_countCityProduction	9c00:079c	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	w2d_sackProduction	9b50:0559	9b50:0608	w2d_cityProductionLevel	9c00:0779	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	w2d_scanThisArmyLoc	97ae:25e8	97ae:2631	w2d_testMovement	97ae:0139	Original DOS relative CALL
@@ -3539,6 +3609,7 @@ warlords2-deluxe	2.2.6	choose_assault_rally	665d:0206	665d:0426	w2d_lordsDistanc
 warlords2-deluxe	2.2.6	choose_hero_ally_type	8a12:11f6	8a12:1222	w2d_scenarioDice	1c92:02b8	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	choose_hero_ally_type	8a12:11f6	8a12:1231	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	decide_computer_city_capture	6a38:0000	6a38:005b	w2d_findSackAmount	9ca3:03d9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	decide_computer_city_capture	6a38:0000	6a38:006c	w2d_sackComputerCity	71f6:1ba2	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	desired_garrison_size	67ee:0a96	67ee:0c4d	w2d_nearestPlayerArmyDistance	6fee:0b38	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	disband_surplus_garrison	67ee:11df	67ee:11eb	desired_garrison_size	67ee:0a96	Original DOS relative CALL
 warlords2-deluxe	2.2.6	disband_surplus_garrison	67ee:11df	67ee:1227	w2d_nearestPlayerArmyDistance	6fee:0b38	Original DOS far CALL with overlay fixup
@@ -3547,6 +3618,7 @@ warlords2-deluxe	2.2.6	disband_surplus_garrison	67ee:11df	67ee:1534	w2d_xDice	1a
 warlords2-deluxe	2.2.6	dispatch_neutral_candidate	6fee:0417	6fee:0443	w2d_nearestPlayerArmyDistance	6fee:0b38	Original DOS relative CALL
 warlords2-deluxe	2.2.6	dispatch_neutral_candidate	6fee:0417	6fee:073b	w2d_nearestPlayerArmyDistance	6fee:0b38	Original DOS relative CALL
 warlords2-deluxe	2.2.6	dispatch_neutral_candidate	6fee:0417	6fee:075e	move_to_neutral	6fee:077a	Original DOS relative CALL
+warlords2-deluxe	2.2.6	end_local_turn	91cd:2628	91cd:2663	w2d_setScenarioTurnOrder	91cd:2565	Original DOS relative CALL
 warlords2-deluxe	2.2.6	find_rival_stronghold	665d:055e	665d:05fd	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	finish_computer_city_production	6576:075d	6576:0761	w2d_assignAssaultProduction	665d:0c34	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	finish_computer_city_production	6576:075d	6576:07d7	w2d_cityProductionUnderway	73cc:11cf	Original DOS far CALL with overlay fixup
@@ -3556,6 +3628,13 @@ warlords2-deluxe	2.2.6	forecast_surplus_garrisons	6a38:05e6	6a38:08ef	w2d_orderG
 warlords2-deluxe	2.2.6	launch_rally_assault	71f6:0789	71f6:086c	w2d_predictCityVictory	73cc:1833	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	launch_rally_assault	71f6:0789	71f6:087d	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	launch_rally_assault	71f6:0789	71f6:08ff	track_rally_assault_commander	71f6:0963	Original DOS relative CALL
+warlords2-deluxe	2.2.6	lose_hero_to_guardian	a9a4:01ae	a9a4:01bd	w2d_getRuinAt	820d:04ed	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	lose_hero_to_guardian	a9a4:01ae	a9a4:0438	w2d_dropHeroItems	838b:197c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	lose_hero_to_guardian	a9a4:01ae	a9a4:0459	w2d_rebuildOccupancy	820d:0000	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	lose_hero_to_guardian	a9a4:01ae	a9a4:06a5	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	lose_hero_to_guardian	a9a4:01ae	a9a4:06b7	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	lose_hero_to_guardian	a9a4:01ae	a9a4:075e	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	lose_hero_to_guardian	a9a4:01ae	a9a4:082d	place_recruited_ally	a9a4:148d	Original DOS relative CALL
 warlords2-deluxe	2.2.6	move_to_neutral	6fee:077a	6fee:080f	w2d_findNearbyNeutralCities	6fee:024a	Original DOS relative CALL
 warlords2-deluxe	2.2.6	move_to_neutral	6fee:077a	6fee:0888	w2d_predictCityVictory	73cc:1833	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	move_to_neutral	6fee:077a	6fee:08a1	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
@@ -3602,6 +3681,8 @@ warlords2-deluxe	2.2.6	retire_defeated_side	91cd:2f2d	91cd:309e	w2d_clearArmyRec
 warlords2-deluxe	2.2.6	roll_assault_policy	665d:0793	665d:083e	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	roll_assault_policy	665d:0793	665d:089c	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	roll_assault_policy	665d:0793	665d:08d7	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	settle_assault_conquest	71f6:1506	71f6:154d	arrange_city_garrison	67ee:0267	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	settle_assault_conquest	71f6:1506	71f6:172a	cancel_assault_plan	71f6:0709	Original DOS relative CALL
 warlords2-deluxe	2.2.6	w2d_advanceComputerProductionTimers	9ee3:0014	9ee3:01da	w2d_findOpenCitySquare	9ee3:0b00	Original DOS relative CALL
 warlords2-deluxe	2.2.6	w2d_advanceComputerProductionTimers	9ee3:0014	9ee3:01ff	can_vector_army_land	9ee3:0c56	Original DOS relative CALL
 warlords2-deluxe	2.2.6	w2d_advanceComputerProductionTimers	9ee3:0014	9ee3:041f	w2d_collectArmiesAt	76d4:0087	Original DOS far CALL with overlay fixup
@@ -3738,6 +3819,9 @@ warlords2-deluxe	2.2.6	w2d_resolveComputerCityEncounter	6eb2:0337	6eb2:0558	deci
 warlords2-deluxe	2.2.6	w2d_restoreAssaultRally	6576:0907	6576:09ab	restore_assault_rally	73cc:1103	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	w2d_runFight	838b:0966	838b:09ef	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	w2d_runFight	838b:0966	838b:0a14	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_sackComputerCity	71f6:1ba2	71f6:1bae	w2d_findSackAmount	9ca3:03d9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_sackComputerCity	71f6:1ba2	71f6:1c12	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_sackComputerCity	71f6:1ba2	71f6:1c70	w2d_sendSackOrder	1605:227d	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	w2d_sackProduction	9ca3:0559	9ca3:0573	w2d_countCityProduction	9d53:079c	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	w2d_sackProduction	9ca3:0559	9ca3:0608	w2d_cityProductionLevel	9d53:0779	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	w2d_scanThisArmyLoc	9901:25e8	9901:2631	w2d_testMovement	9901:0139	Original DOS relative CALL

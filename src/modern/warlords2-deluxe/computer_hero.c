@@ -374,7 +374,8 @@ static int order_multiple_computer_heroes(W2DSavedCitySession *s, W2DComputerHer
         if (id<0) continue;
         W2DArmy *hero=s->map.armies+id;
         int at_site=h->ruin[slot];
-        if (at_site>=0 && p->state[0x811+31*at_site+24]==5) {
+        int allied_site=at_site>=0 && p->state[0x811+31*at_site+24]==5;
+        if (allied_site) {
             uint32_t seed;
             int allies=w2d_checkAlliedSite(s,(int16_t)id,(int16_t)at_site,&seed);
             if (!allies) return 0;
@@ -398,7 +399,7 @@ static int order_multiple_computer_heroes(W2DSavedCitySession *s, W2DComputerHer
             }
             if (site<0 || site>=s->map.ruin_count) return 0;
             W2DPoint at=hero->position, target=s->map.ruins[site].position;
-            w2d_assignHeroSiteMission(s,hero,site,home>=0 ? 2 : 0,at_site>=0 ? 1 : 2);
+            w2d_assignHeroSiteMission(s,hero,site,home>=0 ? 2 : 0,allied_site ? 1 : 2);
             w2d_collectDroppedHeroItems(s,(int16_t)id,at);
             int result=w2d_orderSelectedArmy(&p->orders,target.x,target.y,1);
             if (hero->position.x==target.x && hero->position.y==target.y) {

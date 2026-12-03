@@ -154,6 +154,29 @@ int w2d_loadArmySet(W2DSavedCitySession *s, const char *path)
     return ready;
 }
 
+int w2d_dropHeroItems(W2DSavedCitySession *s, int army_index)
+{
+    W2DSavedPlayer *p=s->player;
+    const W2DArmy *hero=s->map.armies+army_index;
+    unsigned cell=112u*hero->position.y+hero->position.x;
+    int terrain=p->finder.table.tile_classes[s->map.tiles[2u*cell]];
+    int tracked=0;
+    for (int i=0; i<22; ++i) {
+        uint8_t *item=p->state+0xce9+29*i;
+        if (item[22]!=3 || w2d_savedWord(item+23)!=army_index) continue;
+        tracked+=i<8;
+        item[22]=(uint8_t)(terrain!=2);
+        item[23]=item[24]=0;
+        item[25]=(uint8_t)hero->position.x;
+        item[26]=(uint8_t)((uint16_t)hero->position.x>>8);
+        item[27]=(uint8_t)hero->position.y;
+        item[28]=(uint8_t)((uint16_t)hero->position.y>>8);
+    }
+    uint8_t *used=p->state+0x543+2*hero->bytes8to11[2];
+    used[0]=used[1]=0;
+    return tracked;
+}
+
 int16_t w2d_countHeroFlightItems(const uint8_t *g, int16_t army)
 {
     /* Item-list operation 2 selects all 22 slots carried by this army. */

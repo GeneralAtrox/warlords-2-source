@@ -1426,6 +1426,89 @@ def fifteenth_computer_opening(o):
     assert visited==['computer','planner','order','standing','cities','neutral','production','banner']
 
 
+    sixteenth_computer_opening(o)
+
+
+def sixteenth_computer_opening(o):
+    d,s=o.d,o.session
+    advance_quiet_human_round(o)
+    visited=[]
+    scratch=[]
+    defeats=[]
+    slots=[]
+    from unicorn.x86_const import UC_X86_REG_BP,UC_X86_REG_SS
+
+    def remember_group(cpu,*_):
+        at=16*cpu.reg_read(UC_X86_REG_SS)+((cpu.reg_read(UC_X86_REG_BP)-0xff)&0xffff)
+        slots.append(bytes(cpu.mem_read(at,1))[0])
+
+    def same(phase):
+        o.same()
+        visited.append(phase)
+
+    def computer(*_):
+        assert o.lib.w2d_endScenarioTurn(ct.byref(s))
+        assert (s.world.side,s.turn,s.game.gold[1])==(1,16,5918)
+        same('computer')
+
+    def planner(*_):
+        assert compare_recruitment_scratch(o,scratch)
+        assert s.game.gold[1]==5776 and s.map.armies[20].kind==28
+        same('planner')
+
+    def order(*_):
+        assert replay_late_orders(o,slots,o.lib.w2d_prepareComputerHeroOrder,o.lib.w2d_orderComputerHeroToSite)
+        assert s.map.armies[20].owner==-1 and s.game.gold[1]==5776
+        assert ct.string_at(o.player.state+0x1167+0x5a,2)==b'\x01\0'
+        assert all(s.map.armies[i].owner==1 for i in (258,259))
+        same('order')
+
+    def standing(*_):
+        assert replay_late_orders(o,slots,o.lib.w2d_processStandingArmyOrders)
+        calm=s.game.cities[22].data
+        assert s.game.gold[1]==7068 and calm[21]==1
+        assert tuple(calm[22:26])==(1,255,255,255)
+        assert ct.string_at(o.player.plans+1068+0x304,2)==b'\0\0'
+        same('standing')
+
+    def cities(*_):
+        assert o.lib.w2d_evaluateComputerCities(ct.byref(s))
+        assert sum(city.data[21]==1 for city in s.game.cities[:s.game.n])==78
+        same('cities')
+
+    def neutral(*_):
+        pending=NeutralOrder()
+        assert o.lib.w2d_beginNeutralCityOrder(ct.byref(s),ct.byref(pending))==2
+        same('neutral')
+
+    def production(*_):
+        assert replay_late_orders(o,slots,o.lib.w2d_processComputerProduction)
+        assert s.game.gold[1]==6568
+        same('production')
+
+    def banner(*_):
+        assert o.lib.w2d_endScenarioTurn(ct.byref(s))
+        assert defeats==[5] and s.game.gold[5]==0
+        assert (s.world.side,s.turn,s.game.gold[2])==(2,16,312)
+        same('banner')
+
+    o.battle_prompt=True
+    with ExitStack() as o.computer_checks:
+        watch_local_defeat(o,defeats)
+        if o.edition=='2.2.5-demo':
+            o.watch_computer(d.location('allocateMission',7),remember_group)
+        for name,offset,callback in (
+            ('computerMain',0,computer),('armyAI',0,planner),
+            ('prepareNewArmy',0,lambda *_:gather_recruitment_scratch(o,scratch)),
+            ('armyAI',0x121,order),('armyAI',0x258,standing),('armyAI',0x2b5,cities),
+            ('armyAI',0x2e7,neutral),('armyAI',0x424,production),('humanStart',0x2d7,banner),
+        ):
+            o.watch_computer(d.location(name,offset),callback)
+        d.run('endTurn',instruction_limit=120000000)
+    o.battle_prompt=False
+    assert visited==['computer','planner','order','standing','cities','neutral','production','banner']
+
+
 def verify_second_strategy(o,cleared):
     d,s=o.d,o.session
     later_entries(d)

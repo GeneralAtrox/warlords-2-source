@@ -107,6 +107,30 @@ int w2d_consultComputerSage(W2DSavedCitySession *s, int16_t hero_id, int16_t sit
     return 1;
 }
 
+static void add_site_stat(uint8_t *field, int amount)
+{
+    unsigned value=(uint16_t)w2d_savedWord(field)+(unsigned)amount;
+    field[0]=(uint8_t)value;
+    field[1]=(uint8_t)(value>>8);
+}
+
+static void lose_hero_to_guardian(W2DSavedCitySession *s, int hero_id, uint32_t seed)
+{
+    W2DSavedPlayer *p=s->player;
+    W2DArmy *hero=s->map.armies+hero_id;
+    int side=s->world.side;
+    int16_t packed_location=(int16_t)((uint8_t)hero->position.x+(uint16_t)((uint16_t)hero->position.y<<8));
+    const char *name=(const char *)p->state+0x223+20*hero->bytes8to11[2];
+    w2d_awardHeroExperience(p->state,hero,3);
+    w2d_recordSideNews(p->state,side,1,-2,packed_location,name);
+    uint8_t *stats=p->state+0x1167+0x5a*side;
+    add_site_stat(stats,1);
+    add_site_stat(stats+4,w2d_dropHeroItems(s,hero_id));
+    p->seed=seed;
+    w2d_clearArmyRecord(hero);
+    w2d_rebuildOccupancy(&s->production);
+}
+
 int w2d_searchGoldSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site)
 {
     W2DSavedPlayer *p=s->player;
@@ -124,7 +148,10 @@ int w2d_searchGoldSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site)
         int strength=(int8_t)hero->bytes8to11[0]+w2d_heroItemStrength(p->state,hero_id);
         int chance=90+3*army_count_at(&s->map,at)+
             5*(strength-w2d_savedWord(p->state+0x1007+2*guardian));
-        if (w2d_xDice(&seed,1,100,0)>chance) return 0;
+        if (w2d_xDice(&seed,1,100,0)>chance) {
+            lose_hero_to_guardian(s,hero_id,seed);
+            return 1;
+        }
         ruin[26]=0;
     }
     int grade=w2d_savedWord(ruin+27) ? 1000 : 500;

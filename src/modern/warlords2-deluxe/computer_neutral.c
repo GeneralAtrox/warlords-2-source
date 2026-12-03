@@ -162,7 +162,11 @@ int w2d_beginNeutralCityOrder(W2DSavedCitySession *s, W2DNeutralOrder *order)
         if (a->owner==side && (a->bytes14to17[0]&15)==1 && destination<s->game.city_count)
             ++order->en_route[destination];
     }
-    return next_neutral_dispatch(s,order,s->game.city_count,0)>0;
+    int result=next_neutral_dispatch(s,order,s->game.city_count,0);
+    if (result<0) return 0;
+    if (result>0) return 1;
+    p->turn_dialog=W2D_COMPUTER_POST_NEUTRAL;
+    return 2;
 }
 
 static int resolve_computer_city_battle(W2DSavedCitySession *s, int target)
@@ -380,6 +384,14 @@ static int decide_computer_city_capture(W2DSavedCitySession *s, int target, int 
         if (nearby>2) return 1;
         if (w2d_savedWord(p->state+0x114)) return 0;
     }
+    return w2d_sackComputerCity(s,(int16_t)target);
+}
+
+int w2d_sackComputerCity(W2DSavedCitySession *s, int16_t target)
+{
+    W2DSavedPlayer *p=s->player;
+    int side=s->world.side;
+    int amount=w2d_findSackAmount(&s->world,target);
     int roll=w2d_xDice(&p->seed,1,2,-1);
     int former=s->game.cities[target].bytes[47];
     if (p->modes[side]==2 && (former>=8 || s->levels[former]) && (!roll || amount<900)) return 1;
@@ -389,6 +401,9 @@ static int decide_computer_city_capture(W2DSavedCitySession *s, int target, int 
     w2d_sendSackOrder(&s->world,(int16_t)side,(int16_t)target);
     p->state[reputation]=(uint8_t)s->world.penalties[side];
     p->state[reputation+1]=(uint8_t)((uint16_t)s->world.penalties[side]>>8);
+    uint16_t gold=(uint16_t)s->game.gold[side];
+    p->state[0x185+20*side]=(uint8_t)gold;
+    p->state[0x186+20*side]=(uint8_t)(gold>>8);
     return 1;
 }
 

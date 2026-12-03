@@ -50,5 +50,6 @@ int w2d_bindArmySet(W2DSavedCitySession *session, const uint8_t records[29][62])
 int w2d_recruitComputerOpeningHero(W2DSavedCitySession *s, const char *install);
 int w2d_enterFirstSide(W2DSavedCitySession *session);
 int w2d_buildArmyMovementAttributes(const uint8_t records[29][62], uint8_t attributes[29][6]);
+int w2d_dropHeroItems(W2DSavedCitySession *session, int army_index);
 int16_t w2d_countHeroFlightItems(const uint8_t *game_state, int16_t army_index);
 #endif

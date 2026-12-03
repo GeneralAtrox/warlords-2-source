@@ -59,33 +59,36 @@ static void list_armies(const W2DSavedCitySession *s)
 static void run_neutral_army_orders(W2DSavedCitySession *s)
 {
     W2DNeutralOrder order;
-    if (!w2d_beginNeutralCityOrder(s,&order)) {
+    int dispatch=w2d_beginNeutralCityOrder(s,&order);
+    if (!dispatch) {
         puts("Computer turn reached neutral-city garrison selection.");
         return;
     }
-    const W2DArmy *unit=s->map.armies+order.army;
-    printf("Army %d ordered to %.16s. At (%d,%d) with %d movement.\n",order.army,
-           (const char *)s->game.cities[order.target].bytes+4,unit->position.x,unit->position.y,unit->movement);
-    while (s->player->turn_dialog==W2D_COMPUTER_NEUTRAL_BATTLE) {
-        int target=order.target;
-        int result=w2d_fightNeutralCity(s,&order);
-        if (result<0) {
-            puts("Computer turn reached an unresolved city encounter.");
+    if (dispatch==1) {
+        const W2DArmy *unit=s->map.armies+order.army;
+        printf("Army %d ordered to %.16s. At (%d,%d) with %d movement.\n",order.army,
+               (const char *)s->game.cities[order.target].bytes+4,unit->position.x,unit->position.y,unit->movement);
+        while (s->player->turn_dialog==W2D_COMPUTER_NEUTRAL_BATTLE) {
+            int target=order.target;
+            int result=w2d_fightNeutralCity(s,&order);
+            if (result<0) {
+                puts("Computer turn reached an unresolved city encounter.");
+                return;
+            }
+            printf("Army %d %s %.16s.\n",order.army,result ? "captured" : "was defeated at",
+                   (const char *)s->game.cities[target].bytes+4);
+            if (!w2d_continueNeutralOrder(s,&order)) return;
+            if (order.target!=target)
+                printf("Army %d ordered onward to %.16s.\n",order.army,(const char *)s->game.cities[order.target].bytes+4);
+        }
+        if (!w2d_finishNeutralCityOrders(s,&order)) {
+            puts("Computer turn reached the next neutral-city order.");
             return;
         }
-        printf("Army %d %s %.16s.\n",order.army,result ? "captured" : "was defeated at",
-               (const char *)s->game.cities[target].bytes+4);
-        if (!w2d_continueNeutralOrder(s,&order)) return;
-        if (order.target!=target)
-            printf("Army %d ordered onward to %.16s.\n",order.army,(const char *)s->game.cities[order.target].bytes+4);
+        if (unit->owner==s->world.side)
+            printf("Army %d at (%d,%d) with %d movement after neutral-city orders.\n",
+                   order.army,unit->position.x,unit->position.y,unit->movement);
     }
-    if (!w2d_finishNeutralCityOrders(s,&order)) {
-        puts("Computer turn reached the next neutral-city order.");
-        return;
-    }
-    if (unit->owner==s->world.side)
-        printf("Army %d at (%d,%d) with %d movement after neutral-city orders.\n",
-               order.army,unit->position.x,unit->position.y,unit->movement);
     if (!w2d_processComputerProduction(s)) {
         puts("Computer turn reached its remaining army and production decisions.");
         return;

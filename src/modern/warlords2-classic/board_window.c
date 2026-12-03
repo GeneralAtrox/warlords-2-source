@@ -37,7 +37,7 @@ static int clamp(int position, int low, int high)
 
 enum { NEXT = 1, MOVE, ALL, DEFEND, END_TURN, OCCUPY, PILLAGE, SACK, RAZE, SLOT1, SLOT4 = SLOT1 + 3, STOP, DELIVERY, LOCAL };
 enum { BLESS = LOCAL + 1, REQUEST_QUEST, QUEST_REPORT, JOIN_GROUPS, SPLIT_GROUPS, SELECT_GROUP,
-       TOGGLE_ARMY = SELECT_GROUP + 8, GROUP_END = TOGGLE_ARMY + 8 };
+       TOGGLE_ARMY = SELECT_GROUP + 8, GROUP_END = TOGGLE_ARMY + 8, SEARCH_RUIN = GROUP_END + 1 };
 enum { HERO_COMMAND = 100, TAKE_ITEM = 22, PLANT_STANDARD = 2 * TAKE_ITEM, HERO_ACTIONS = PLANT_STANDARD + 1 };
 
 static void refresh_city_menu(Board *b)
@@ -214,6 +214,7 @@ static void redraw(HWND window, Board *board)
     refresh_hero_menu(board);
     HMENU orders = GetSubMenu(GetMenu(window), 0);
     EnableMenuItem(orders, BLESS, MF_BYCOMMAND | (w2c_selectedTemple(t) >= 0 ? MF_ENABLED : MF_GRAYED));
+    EnableMenuItem(orders, SEARCH_RUIN, MF_BYCOMMAND | (w2c_selectedRuin(t) >= 0 ? MF_ENABLED : MF_GRAYED));
     EnableMenuItem(orders, REQUEST_QUEST, MF_BYCOMMAND | (w2c_canRequestTempleQuest(t) ? MF_ENABLED : MF_GRAYED));
     int quest = w2c_hasActiveQuest(t) || quest_notice;
     EnableMenuItem(orders, QUEST_REPORT, MF_BYCOMMAND | (quest ? MF_ENABLED : MF_GRAYED));
@@ -419,6 +420,31 @@ static void order(Board *board, unsigned command)
         }
         break;
     }
+    case SEARCH_RUIN: {
+        int16_t reward = 0;
+        switch (w2c_searchRuin(t, &reward)) {
+        case W2C_RUIN_EMPTY:
+            snprintf(board->last_action, sizeof(board->last_action), " | The ruin is empty");
+            break;
+        case W2C_RUIN_ITEM:
+            snprintf(board->last_action, sizeof(board->last_action), " | Found %.20s on this tile",
+                     t->economy.items[reward].name);
+            break;
+        case W2C_RUIN_GOLD:
+            snprintf(board->last_action, sizeof(board->last_action), " | Found %d gold", reward);
+            break;
+        case W2C_RUIN_ALLIES:
+            snprintf(board->last_action, sizeof(board->last_action), " | Found %d allied %s", reward,
+                     reward == 1 ? "army" : "armies");
+            break;
+        case W2C_RUIN_HERO_LOST:
+            snprintf(board->last_action, sizeof(board->last_action), " | The guardian killed your hero");
+            break;
+        case W2C_RUIN_NONE:
+            break;
+        }
+        break;
+    }
     case REQUEST_QUEST:
         if (w2c_canRequestTempleQuest(t)) {
             if (w2c_assignTempleQuest(t, 0))
@@ -533,6 +559,9 @@ static LRESULT CALLBACK board_proc(HWND window, UINT message, WPARAM key, LPARAM
         case 'M':
             order(b, MOVE);
             break;
+        case 'Z':
+            order(b, SEARCH_RUIN);
+            break;
         case 'E':
             order(b, END_TURN);
             break;
@@ -608,6 +637,7 @@ int w2c_playBoardWindow(W2cTurn *turn, const char *army_file, const W2cBoardName
     for (unsigned i = 0; i < sizeof(names) / sizeof(names[0]); ++i)
         AppendMenuA(menu, MF_STRING, i + 1, names[i]);
     AppendMenuA(menu, MF_GRAYED, BLESS, "Bless at temple");
+    AppendMenuA(menu, MF_GRAYED, SEARCH_RUIN, "Search ruin");
     AppendMenuA(menu, MF_GRAYED, REQUEST_QUEST, "Request a temple quest");
     AppendMenuA(menu, MF_GRAYED, QUEST_REPORT, "Current quest");
     b->city_menu = CreatePopupMenu();

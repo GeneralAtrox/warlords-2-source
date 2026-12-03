@@ -340,13 +340,26 @@ def check_temple_quest(args):
             print("Temple quest eligibility, assignment, and report verified", flush=True)
         item = 84 + 0xCE9 + 29 * 11
         assert save[item:item + 13] == b"Starter's Gun"
-        struct.pack_into("<Bhhh", save, item + 22, 1, 0, 55, 70)
+        struct.pack_into("<Bhhh", save, item + 22, 2, 0, 0, 0)
+        site_count, = struct.unpack_from("<h", save, 84 + 0x80F)
+        site = next(84 + 0x811 + 31 * i for i in range(site_count)
+                    if struct.unpack_from("<hh", save, 84 + 0x811 + 31 * i) == (55, 70))
+        struct.pack_into("<BBB", save, site + 24, 2, 11, 0)
+        tile = 84 + 12001 + 2 * (70 * 112 + 55)
+        tile_data, = struct.unpack_from("<H", save, tile)
+        struct.pack_into("<H", save, tile, tile_data & ~0x4000)
         struct.pack_into("<6h", save, 84 + 0x1103 + 12 * 4, 1, 1, 4, 11, 0, 0)
         source.write_bytes(save)
         with board_process([args[0], source, *args[2:], "--quests"]) as window:
             orders = win32gui.GetSubMenu(win32gui.GetMenu(window), 0)
             commands = {label: command for command, label in menu_entries(orders)}
+            search = commands["Search ruin"]
+            assert win32gui.GetMenuState(orders, search, win32con.MF_BYCOMMAND) & win32con.MF_GRAYED
             assert "Army 4 at 55,70" in select_map_tile(window, 55, 70)
+            assert win32gui.GetMenuState(orders, search, win32con.MF_BYCOMMAND) == 0
+            win32gui.SendMessage(window, win32con.WM_KEYDOWN, ord("Z"), 0)
+            assert "Found Starter's Gun on this tile" in win32gui.GetWindowText(window)
+            assert win32gui.GetMenuState(orders, search, win32con.MF_BYCOMMAND) & win32con.MF_GRAYED
             heroes = win32gui.GetSubMenu(win32gui.GetMenu(window), 2)
             hero_menu = win32gui.GetSubMenu(heroes, 0)
             take = next(cmd for cmd, label in menu_entries(hero_menu) if label == "Take Starter's Gun")
@@ -355,8 +368,8 @@ def check_temple_quest(args):
             win32gui.SendMessage(window, win32con.WM_COMMAND, take, 0)
             win32gui.SendMessage(window, win32con.WM_COMMAND, commands["Current quest"], 0)
             assert "Quest completed." in win32gui.GetWindowText(window)
-            assert win32gui.GetMenuState(orders, commands["Request a temple quest"], win32con.MF_BYCOMMAND) == 0
-            print("Saved item quest completed and awarded through the Hero menu", flush=True)
+            assert win32gui.GetMenuState(orders, commands["Current quest"], win32con.MF_BYCOMMAND) == 0
+            print("Ruin search, item pickup, and saved quest reward verified", flush=True)
 
 
 def on_private_desktop():

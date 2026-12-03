@@ -301,36 +301,6 @@ W2cQuestReward w2c_chooseQuestReward(W2cTurn *turn, int16_t *amount)
     return W2C_QUEST_REWARD_GOLD;
 }
 
-static void create_reward_army(W2cTurn *turn, int side, int type, W2cPoint p)
-{
-    W2cArmyWorld *world = turn->world;
-    if (!turn->computer->unit_records)
-        return;
-    uint8_t record[W2C_TYPE_BYTES] = {0};
-    w2c_armytypeLookup(turn->computer->unit_records, type, record);
-    for (int attempt = 0; attempt < 10; ++attempt) {
-        if (p.x >= 0 && p.x < W2C_MAP_WIDTH && p.y >= 0 && p.y < W2C_MAP_HEIGHT) {
-            int16_t count;
-            w2c_armiesAtTile(world, p, &count);
-            uint16_t *tile = &world->tiles[(unsigned)p.y * W2C_MAP_WIDTH + p.x];
-            if (count < 8 && (count == 0 || ((*tile >> 8) & 15) == side)) {
-                W2cSelectedArmy *army = w2c_allocateArmy(turn);
-                if (!army)
-                    return;
-                army->position = p;
-                army->type = (uint8_t)type;
-                army->base_movement = army->movement_points = (int8_t)record[28];
-                army->strength = (int8_t)record[22];
-                army->home_city = army->experience = army->upkeep = 0;
-                *tile = (*tile & 0xf0ffU) | (uint16_t)(side << 8) | 0x1000U;
-                return;
-            }
-        }
-        p.x += w2c_dice(turn->computer->random, 1, 3, -2);
-        p.y += w2c_dice(turn->computer->random, 1, 3, -2);
-    }
-}
-
 void w2c_giveQuestReward(W2cTurn *turn, W2cQuestReward reward, int16_t amount)
 {
     W2cComputer *ai = turn->computer;
@@ -373,7 +343,7 @@ void w2c_giveQuestReward(W2cTurn *turn, W2cQuestReward reward, int16_t amount)
             type = roll >= 0 ? candidates[roll] : 25;
         }
         for (int i = 0; i < amount; ++i)
-            create_reward_army(turn, side, type, hero->position);
+            w2c_createAllyArmy(turn, type, hero->position);
         break;
     }
     }

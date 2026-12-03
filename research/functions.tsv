@@ -252,7 +252,7 @@ warlords2-classic	1.02	177b:01a1	FUN_177b_01a1				599
 warlords2-classic	1.02	177b:03f8	FUN_177b_03f8				57
 warlords2-classic	1.02	17be:0001	FUN_17be_0001				54
 warlords2-classic	1.02	17be:0037	FUN_17be_0037				45
-warlords2-classic	1.02	17be:0064	FUN_17be_0064				295
+warlords2-classic	1.02	17be:0064	FUN_17be_0064			board_proc	295
 warlords2-classic	1.02	17be:03ef	FUN_17be_03ef				65
 warlords2-classic	1.02	17be:0430	FUN_17be_0430				20
 warlords2-classic	1.02	17be:0444	FUN_17be_0444				66
@@ -854,7 +854,7 @@ warlords2-classic	1.02	5ad0:0c5b	ai_send_army_home				737
 warlords2-classic	1.02	5ad0:0f3c	FUN_5ad0_0f3c				423
 warlords2-classic	1.02	5ad0:10e3	ai_phase_specials				195
 warlords2-classic	1.02	5ad0:11a6	ai_send_hero_party				1053
-warlords2-classic	1.02	5ad0:15c3	FUN_5ad0_15c3				576
+warlords2-classic	1.02	5ad0:15c3	FUN_5ad0_15c3			w2c_visitRuinAfterMarch	576
 warlords2-classic	1.02	5c52:0000	FUN_5c52_0000				90
 warlords2-classic	1.02	5c52:005a	FUN_5c52_005a				63
 warlords2-classic	1.02	5c52:0099	FUN_5c52_0099				171
@@ -982,8 +982,8 @@ warlords2-classic	1.02	64d2:0508	toggle_side_enhanced				55
 warlords2-classic	1.02	64d2:053f	toggle_side_observe				55
 warlords2-classic	1.02	64d2:0576	auto_file_options_snd				185
 warlords2-classic	1.02	6536:0000	site_search			w2c_selectedTemple	424
-warlords2-classic	1.02	6536:01ab	ruin_search				1538
-warlords2-classic	1.02	6536:07ad	guardian_fight_hero_dies				244
+warlords2-classic	1.02	6536:01ab	ruin_search			w2c_searchRuin	1538
+warlords2-classic	1.02	6536:07ad	guardian_fight_hero_dies			w2c_guardianKillsHero	244
 warlords2-classic	1.02	6536:08a1	temple_bless			w2c_blessArmiesAtTemple	511
 warlords2-classic	1.02	6536:0aa0	sage_visit				122
 warlords2-classic	1.02	6536:0b1a	sage_gem				181
@@ -992,7 +992,7 @@ warlords2-classic	1.02	6536:0bf5	FUN_6536_0bf5				91
 warlords2-classic	1.02	6536:0c50	sage_offer_map				134
 warlords2-classic	1.02	6536:0cd6	reveal_map_area				431
 warlords2-classic	1.02	6536:0e85	sage_offer_knowledge				1121
-warlords2-classic	1.02	6536:12e6	create_ally_army				334
+warlords2-classic	1.02	6536:12e6	create_ally_army			w2c_createAllyArmy	334
 warlords2-classic	1.02	6536:1434	FUN_6536_1434				59
 warlords2-classic	1.02	6536:146f	auto_ui_sage_greeting				358
 warlords2-classic	1.02	6536:15d5	FUN_6536_15d5				59
@@ -1844,7 +1844,7 @@ warlords2-classic	1.02a	177b:01a1	FUN_177b_01a1				631
 warlords2-classic	1.02a	177b:0418	FUN_177b_0418				57
 warlords2-classic	1.02a	17c0:0001	FUN_17c0_0001				54
 warlords2-classic	1.02a	17c0:0037	FUN_17c0_0037				45
-warlords2-classic	1.02a	17c0:0064	FUN_17c0_0064				295
+warlords2-classic	1.02a	17c0:0064	FUN_17c0_0064			board_proc	295
 warlords2-classic	1.02a	17c0:03ef	FUN_17c0_03ef				55
 warlords2-classic	1.02a	17c0:0426	caseD_2				10
 warlords2-classic	1.02a	17c0:0430	FUN_17c0_0430				20
@@ -2449,7 +2449,7 @@ warlords2-classic	1.02a	5a90:0c10	FUN_5a90_0c10				765
 warlords2-classic	1.02a	5a90:0f0d	FUN_5a90_0f0d				436
 warlords2-classic	1.02a	5a90:10c1	FUN_5a90_10c1				214
 warlords2-classic	1.02a	5a90:1197	FUN_5a90_1197				1102
-warlords2-classic	1.02a	5a90:15e7	FUN_5a90_15e7				581
+warlords2-classic	1.02a	5a90:15e7	FUN_5a90_15e7			w2c_visitRuinAfterMarch	581
 warlords2-classic	1.02a	5c14:0000	FUN_5c14_0000				90
 warlords2-classic	1.02a	5c14:005a	FUN_5c14_005a				63
 warlords2-classic	1.02a	5c14:0099	FUN_5c14_0099				171
@@ -2581,8 +2581,8 @@ warlords2-classic	1.02a	6495:0508	toggle_side_enhanced	toggle_side_enhanced	upst
 warlords2-classic	1.02a	6495:053f	toggle_side_observe	toggle_side_observe	upstream label		55
 warlords2-classic	1.02a	6495:0576	FUN_6495_0576				185
 warlords2-classic	1.02a	64f9:0000	FUN_64f9_0000			w2c_selectedTemple	424
-warlords2-classic	1.02a	64f9:01ab	FUN_64f9_01ab				1538
-warlords2-classic	1.02a	64f9:07ad	FUN_64f9_07ad				244
+warlords2-classic	1.02a	64f9:01ab	FUN_64f9_01ab			w2c_searchRuin	1538
+warlords2-classic	1.02a	64f9:07ad	FUN_64f9_07ad			w2c_guardianKillsHero	244
 warlords2-classic	1.02a	64f9:08a1	FUN_64f9_08a1			w2c_blessArmiesAtTemple	511
 warlords2-classic	1.02a	64f9:0aa0	FUN_64f9_0aa0				122
 warlords2-classic	1.02a	64f9:0b1a	FUN_64f9_0b1a				181
@@ -2591,7 +2591,7 @@ warlords2-classic	1.02a	64f9:0bf5	FUN_64f9_0bf5				91
 warlords2-classic	1.02a	64f9:0c50	FUN_64f9_0c50				134
 warlords2-classic	1.02a	64f9:0cd6	FUN_64f9_0cd6				431
 warlords2-classic	1.02a	64f9:0e85	FUN_64f9_0e85				1121
-warlords2-classic	1.02a	64f9:12e6	FUN_64f9_12e6				334
+warlords2-classic	1.02a	64f9:12e6	FUN_64f9_12e6			w2c_createAllyArmy	334
 warlords2-classic	1.02a	64f9:1434	FUN_64f9_1434				59
 warlords2-classic	1.02a	64f9:146f	FUN_64f9_146f				358
 warlords2-classic	1.02a	64f9:15d5	FUN_64f9_15d5				59
@@ -3450,7 +3450,7 @@ warlords2-classic	1.11	17bb:01a5	FUN_17bb_01a5				631
 warlords2-classic	1.11	17bb:041c	FUN_17bb_041c				57
 warlords2-classic	1.11	1800:0005	FUN_1800_0005				54
 warlords2-classic	1.11	1800:003b	FUN_1800_003b				45
-warlords2-classic	1.11	1800:0068	FUN_1800_0068				295
+warlords2-classic	1.11	1800:0068	FUN_1800_0068			board_proc	295
 warlords2-classic	1.11	1800:03ff	FUN_1800_03ff				65
 warlords2-classic	1.11	1800:0440	FUN_1800_0440				20
 warlords2-classic	1.11	1800:0454	FUN_1800_0454				66
@@ -4074,7 +4074,7 @@ warlords2-classic	1.11	5c85:0be7	FUN_5c85_0be7				737
 warlords2-classic	1.11	5c85:0ec8	FUN_5c85_0ec8				423
 warlords2-classic	1.11	5c85:106f	FUN_5c85_106f				195
 warlords2-classic	1.11	5c85:1132	FUN_5c85_1132				1053
-warlords2-classic	1.11	5c85:154f	FUN_5c85_154f				576
+warlords2-classic	1.11	5c85:154f	FUN_5c85_154f			w2c_visitRuinAfterMarch	576
 warlords2-classic	1.11	5dff:0000	FUN_5dff_0000				90
 warlords2-classic	1.11	5dff:005a	FUN_5dff_005a				63
 warlords2-classic	1.11	5dff:0099	FUN_5dff_0099				171
@@ -4206,8 +4206,8 @@ warlords2-classic	1.11	670f:0508	toggle_side_enhanced	toggle_side_enhanced	upstr
 warlords2-classic	1.11	670f:053f	toggle_side_observe	toggle_side_observe	upstream label		55
 warlords2-classic	1.11	670f:0576	FUN_670f_0576				185
 warlords2-classic	1.11	6773:0000	FUN_6773_0000			w2c_selectedTemple	424
-warlords2-classic	1.11	6773:01ab	FUN_6773_01ab				1641
-warlords2-classic	1.11	6773:0814	FUN_6773_0814				244
+warlords2-classic	1.11	6773:01ab	FUN_6773_01ab			w2c_searchRuin	1641
+warlords2-classic	1.11	6773:0814	FUN_6773_0814			w2c_guardianKillsHero	244
 warlords2-classic	1.11	6773:0908	FUN_6773_0908			w2c_blessArmiesAtTemple	511
 warlords2-classic	1.11	6773:0b07	FUN_6773_0b07				122
 warlords2-classic	1.11	6773:0b81	FUN_6773_0b81				242
@@ -4216,7 +4216,7 @@ warlords2-classic	1.11	6773:0c99	FUN_6773_0c99				91
 warlords2-classic	1.11	6773:0cf4	FUN_6773_0cf4				134
 warlords2-classic	1.11	6773:0d7a	FUN_6773_0d7a				431
 warlords2-classic	1.11	6773:0f29	FUN_6773_0f29				1121
-warlords2-classic	1.11	6773:138a	FUN_6773_138a				334
+warlords2-classic	1.11	6773:138a	FUN_6773_138a			w2c_createAllyArmy	334
 warlords2-classic	1.11	6773:14d8	FUN_6773_14d8				59
 warlords2-classic	1.11	6773:1513	FUN_6773_1513				358
 warlords2-classic	1.11	6773:1679	FUN_6773_1679				59

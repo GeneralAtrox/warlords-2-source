@@ -39,6 +39,7 @@ void w2c_readHeroBattleRecords(W2cHeroBattleRecords *heroes, const uint8_t scena
 void w2c_addHeroExperience(W2cHeroBattleRecords *heroes, const W2cSelectedArmy *army, int16_t points);
 void w2c_addArmyStrength(W2cSelectedArmy *army, int8_t amount);
 void w2c_recordBattleHistory(W2cTurn *turn, int side, uint8_t priority, int detail, int city, const char *name);
+void w2c_dropDeadHeroItems(W2cTurn *turn, int army, W2cPoint contact);
 
 int w2c_combatTerrainClass(const W2cMovement *movement, W2cPoint tile);
 int w2c_prepareLandBattle(W2cTurn *turn, W2cBattle *battle, int city);

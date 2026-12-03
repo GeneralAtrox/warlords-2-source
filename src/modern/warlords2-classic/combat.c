@@ -394,7 +394,7 @@ void w2c_recordBattleHistory(W2cTurn *t, int side, uint8_t priority, int detail,
     }
 }
 
-static void w2c_dropDeadHeroItems(W2cTurn *t, int army, W2cPoint contact)
+void w2c_dropDeadHeroItems(W2cTurn *t, int army, W2cPoint contact)
 {
     W2cArmyWorld *w = t->world;
     t->computer->combat->heroes->active[w->armies[army].experience] = 0;

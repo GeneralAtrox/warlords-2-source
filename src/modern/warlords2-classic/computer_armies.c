@@ -1,5 +1,6 @@
 #include "computer.h"
 #include "combat.h"
+#include "sites.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -358,6 +359,7 @@ int w2c_marchComputerStack(W2cTurn *t, W2cPoint to, int silent)
     W2cSelection *s = t->world->selection;
     if (!s->leader || to.x < 0 || to.y < 0 || to.x >= W2C_MAP_WIDTH || to.y >= W2C_MAP_HEIGHT)
         return 0;
+    int order = s->leader->orders & 15;
     int result;
     for (;;) {
         result = w2c_moveStack(t->world, to, (int16_t)silent);
@@ -387,6 +389,16 @@ int w2c_marchComputerStack(W2cTurn *t, W2cPoint to, int silent)
             return result;
         }
         break;
+    }
+    if (result == 4 && order == 3 && t->selected_hero) {
+        int site = w2c_siteAt(t->world, t->selected_hero->position);
+        if (site >= 0 && t->world->sites[site].type != 1 && t->world->sites[site].type != 3) {
+            int16_t reward;
+            w2c_visitRuinAfterMarch(t, &reward);
+            for (int i = 0; i < 8; ++i)
+                if (s->armies[i])
+                    s->armies[i]->orders &= 0x80;
+        }
     }
     if (!silent || result == 2)
         for (int i = 0; i < 8; ++i)

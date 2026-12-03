@@ -25,6 +25,7 @@ static uint8_t defence[MAX_CITIES], traits[W2C_UNIT_TYPES * 6], diplomacy[80], f
 static W2cCity cities[MAX_CITIES];
 static W2cSite sites[MAX_SITES];
 static uint8_t site_contents[MAX_SITES], site_guards[MAX_SITES], item_pool[4 + 26 * 50];
+static W2cRuinState ruins = {site_contents, site_guards, {0}};
 static size_t item_pool_bytes;
 static W2cItem items[22];
 static W2cCityProduction production[MAX_CITIES];
@@ -307,6 +308,9 @@ static int connect_scenario(int later, int validate_homes, int saved, const char
     world.army_capacity = 1000;
     world.army_count = 10;
     world.sites = sites;
+    turn.ruins = &ruins;
+    for (int i = 0; i < 10; ++i)
+        ruins.guardian_strength[i] = word(scenario + 0x1007 + 2 * i);
     world.strength = (const int8_t *)(scenario + 0x60b);
     world.diplomacy = diplomacy;
     world.can_fly = fly;

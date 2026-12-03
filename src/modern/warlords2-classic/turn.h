@@ -71,6 +71,7 @@ typedef struct W2cTurn {
     W2cSelectedArmy *selected_hero;
     struct W2cNewWorld *world_map;
     struct W2cComputer *computer;
+    struct W2cRuinState *ruins;
 } W2cTurn;
 
 void w2c_refreshMapOwners(W2cArmyWorld *world);

@@ -40,6 +40,7 @@ Turn._fields_ = [
     ("economy",Economy), ("recruits",ct.c_void_p), ("recruit_capacity",WORD), ("recruit_count",WORD),
     ("surrender",WORD), ("surrender_shown",WORD), ("tutorial",WORD), ("tutorial_flags",U8), ("score",WORD*8), ("selected_hero",ct.c_void_p), ("world_map",ct.c_void_p),
     ("computer",ct.c_void_p),
+    ("ruins", ct.c_void_p),
 ]
 
 

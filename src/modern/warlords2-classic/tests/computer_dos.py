@@ -158,7 +158,7 @@ class ComputerDOS(NewWorldDOS):
                 return
         super().service(cpu, addr, size, data)
 
-    def before_order(self, d, lib, r, s, w, rng):
+    def before_order(self, d, lib, r, s, w, rng, expected_cards=("CARDS/K000.CRD",)):
         assert ct.sizeof(Player) == 1068 and ct.sizeof(Plan) == 92
         ai = Computer()
         self.ai = ai
@@ -191,8 +191,9 @@ class ComputerDOS(NewWorldDOS):
             r.source[off:off + ct.sizeof(value)] = bytes(value)
         for i, city in enumerate(r.cities):
             r.source[0x157d + 65*i + 21] = city.owner
-        assert self.card_reads == ["CARDS/K000.CRD"]
-        self.compare_cards(lib, r, rng)
+        if expected_cards is not None:
+            assert tuple(self.card_reads) == expected_cards
+            self.compare_cards(lib, r, rng)
 
     def compare_cards(self, lib, r, rng):
         side = 7

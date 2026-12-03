@@ -791,7 +791,7 @@ warlords2-classic	1.02	558d:0000	ai_phase_diplomacy				2129
 warlords2-classic	1.02	558d:0851	FUN_558d_0851			w2c_mayAttackCity	198
 warlords2-classic	1.02	558d:0917	FUN_558d_0917			w2c_claimNearbyRegion	343
 warlords2-classic	1.02	558d:0a6e	FUN_558d_0a6e				144
-warlords2-classic	1.02	563e:0000	ai_phase_assault				202
+warlords2-classic	1.02	563e:0000	ai_phase_assault			w2c_prepareComputerAssaults	202
 warlords2-classic	1.02	563e:00ca	ai_run_assault_group				547
 warlords2-classic	1.02	563e:02ed	FUN_563e_02ed				303
 warlords2-classic	1.02	563e:041c	ai_assault_revalidate				491
@@ -830,7 +830,7 @@ warlords2-classic	1.02	57ea:177f	FUN_57ea_177f			w2c_findRuinAllySearch	1068
 warlords2-classic	1.02	57ea:1bab	FUN_57ea_1bab				242
 warlords2-classic	1.02	57ea:1c9d	FUN_57ea_1c9d				155
 warlords2-classic	1.02	59bf:0000	ai_phase_evaluate			w2c_evaluateComputerCities	435
-warlords2-classic	1.02	59bf:01b3	FUN_59bf_01b3			w2c_reviewUnplannedArmies	1682
+warlords2-classic	1.02	59bf:01b3	FUN_59bf_01b3			w2c_reviewAssaultSuppliers	1682
 warlords2-classic	1.02	59bf:084d	ai_data_init			w2c_initComputerPlayer	386
 warlords2-classic	1.02	59bf:09cf	ai_mark_flier_cities			w2c_markFlyingCities	182
 warlords2-classic	1.02	59bf:0a85	FUN_59bf_0a85			w2c_cityApproachCost	208
@@ -2386,7 +2386,7 @@ warlords2-classic	1.02a	554d:0000	FUN_554d_0000				2129
 warlords2-classic	1.02a	554d:0851	FUN_554d_0851			w2c_mayAttackCity	198
 warlords2-classic	1.02a	554d:0917	FUN_554d_0917			w2c_claimNearbyRegion	343
 warlords2-classic	1.02a	554d:0a6e	FUN_554d_0a6e				144
-warlords2-classic	1.02a	55fe:0000	FUN_55fe_0000				202
+warlords2-classic	1.02a	55fe:0000	FUN_55fe_0000			w2c_prepareComputerAssaults	202
 warlords2-classic	1.02a	55fe:00ca	FUN_55fe_00ca				547
 warlords2-classic	1.02a	55fe:02ed	FUN_55fe_02ed				303
 warlords2-classic	1.02a	55fe:041c	FUN_55fe_041c				491
@@ -2425,7 +2425,7 @@ warlords2-classic	1.02a	57aa:177f	FUN_57aa_177f			w2c_findRuinAllySearch	1068
 warlords2-classic	1.02a	57aa:1bab	FUN_57aa_1bab				242
 warlords2-classic	1.02a	57aa:1c9d	FUN_57aa_1c9d				155
 warlords2-classic	1.02a	597f:0000	FUN_597f_0000			w2c_evaluateComputerCities	435
-warlords2-classic	1.02a	597f:01b3	FUN_597f_01b3			w2c_reviewUnplannedArmies	1682
+warlords2-classic	1.02a	597f:01b3	FUN_597f_01b3			w2c_reviewAssaultSuppliers	1682
 warlords2-classic	1.02a	597f:084d	FUN_597f_084d			w2c_initComputerPlayer	386
 warlords2-classic	1.02a	597f:09cf	FUN_597f_09cf			w2c_markFlyingCities	182
 warlords2-classic	1.02a	597f:0a85	FUN_597f_0a85			w2c_cityApproachCost	208
@@ -4010,7 +4010,7 @@ warlords2-classic	1.11	571a:0000	FUN_571a_0000				2129
 warlords2-classic	1.11	571a:0851	FUN_571a_0851			w2c_mayAttackCity	198
 warlords2-classic	1.11	571a:0917	FUN_571a_0917			w2c_claimNearbyRegion	343
 warlords2-classic	1.11	571a:0a6e	FUN_571a_0a6e				144
-warlords2-classic	1.11	57cb:0000	FUN_57cb_0000				202
+warlords2-classic	1.11	57cb:0000	FUN_57cb_0000			w2c_prepareComputerAssaults	202
 warlords2-classic	1.11	57cb:00ca	FUN_57cb_00ca				547
 warlords2-classic	1.11	57cb:02ed	FUN_57cb_02ed				303
 warlords2-classic	1.11	57cb:041c	FUN_57cb_041c				491
@@ -4049,7 +4049,7 @@ warlords2-classic	1.11	598c:1783	FUN_598c_1783			w2c_findRuinAllySearch	1068
 warlords2-classic	1.11	598c:1baf	FUN_598c_1baf				242
 warlords2-classic	1.11	598c:1ca1	FUN_598c_1ca1				155
 warlords2-classic	1.11	5b61:0000	FUN_5b61_0000			w2c_evaluateComputerCities	435
-warlords2-classic	1.11	5b61:01b3	FUN_5b61_01b3			w2c_reviewUnplannedArmies	1682
+warlords2-classic	1.11	5b61:01b3	FUN_5b61_01b3			w2c_reviewAssaultSuppliers	1682
 warlords2-classic	1.11	5b61:084d	FUN_5b61_084d			w2c_initComputerPlayer	386
 warlords2-classic	1.11	5b61:09cf	FUN_5b61_09cf			w2c_markFlyingCities	182
 warlords2-classic	1.11	5b61:0a85	FUN_5b61_0a85			w2c_cityApproachCost	208

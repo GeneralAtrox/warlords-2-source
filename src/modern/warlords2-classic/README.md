@@ -693,3 +693,9 @@ Nine original cases per edition cover undersized parties, defense orders, rallyi
 After movement and opportunistic attacks, the computer refreshes the cities it has discovered. A visible tile one square outside a city's footprint is enough to mark the city seen. A city waiting for a neutral destination can then start planning an expedition as soon as an eligible neighbouring neutral city is known. The subsequent production review can return a city to waiting if its eligible neighbours are all still hidden.
 
 The original comparison runs 11 cases per edition through the discovery pass and production review. It checks visibility at and beyond the boundary, terrain markers, known alternatives, enemy and reserved cities, the distance cutoff and the visible-map gate. Strategy records, visibility, armies and random state are compared. [Original hidden-city comparison](tests/hidden_city_dos.py) · [Function and caller evidence](name-map.tsv)
+
+### Assault suppliers and rally cities
+
+The early computer assault review sets a production strength floor and assigns eligible cities to supply ongoing plans. With more plans active it reserves sources of flying, fast and mobile units in that order. The remaining suppliers and their production slots determine each plan's minimum movement requirement. The review clears old rally roles and assigns them to the current plan targets before the assault-party controller would take over.
+
+Seven cases on each Classic edition compare the full strategy record and random state for zero to four active plans, alternate slots and an insufficient supply of flying units. The original dispatcher also confirms the order in which the prepared plans reach the assault-party controller. The controller's movement remains uncovered. [Original supplier comparisons](tests/assault_supply_dos.py) · [Function and caller evidence](name-map.tsv)

@@ -180,7 +180,7 @@ void w2c_turnLoop(W2cTurn *turn)
                 if (turn->computer->encounter_result) return;
                 w2c_resumeComputerScouts(turn);
                 if (turn->computer->encounter_result) return;
-                w2c_reviewUnplannedArmies(turn);
+                w2c_prepareComputerAssaults(turn);
                 w2c_marchComputerArmies(turn);
                 if (turn->computer->encounter_result) return;
                 w2c_rescueStrandedArmies(turn);

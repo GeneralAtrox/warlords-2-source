@@ -70,6 +70,43 @@ void w2d_searchAlliedSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site,
     w2d_rewardAlliedSite(s,hero_id,site,allies,seed);
 }
 
+static void add_site_gold(W2DSavedCitySession *s, int amount)
+{
+    int side=s->world.side;
+    int32_t gold=(int32_t)s->game.gold[side]+amount;
+    s->game.gold[side]=(int16_t)(gold>30000 ? 30000 : gold);
+    uint8_t *treasury=s->player->state+0x185+20*side;
+    treasury[0]=(uint8_t)s->game.gold[side];
+    treasury[1]=(uint8_t)((uint16_t)s->game.gold[side]>>8);
+}
+
+int w2d_consultComputerSage(W2DSavedCitySession *s, int16_t hero_id, int16_t site)
+{
+    W2DSavedPlayer *p=s->player;
+    W2DArmy *hero=s->map.armies+hero_id;
+    W2DPoint at=hero->position;
+    unsigned tile=2u*(112u*at.y+at.x)+1;
+    int side=s->world.side, name=hero->bytes8to11[2];
+    if (name>=40 || w2d_savedWord(p->state+0x124)) return 0;
+    for (int i=0; i<s->map.ruin_count; ++i) {
+        const uint8_t *ruin=p->state+0x811+31*i;
+        W2DPoint hidden=s->map.ruins[i].position;
+        if (!w2d_savedWord(ruin+27) || (w2d_savedWord(ruin+29)&(1u<<side)) ||
+            (s->map.tiles[2u*(112u*hidden.y+hidden.x)+1]&64)) continue;
+        int distance=w2d_lordsDistance(at.x,at.y,hidden.x,hidden.y);
+        if (ruin[24]==5 && distance<35) return 0;
+        if (ruin[24]!=2 || ruin[25]>=22) continue;
+        int item=p->state[0xce9+29*ruin[25]+20];
+        if ((item==5 && distance<11) || (item==6 && distance<16)) return 0;
+    }
+    w2d_awardHeroExperience(p->state,hero,3);
+    w2d_recordSideNews(p->state,side,6,101,site,(const char *)p->state+0x223+20*name);
+    add_site_gold(s,w2d_xDice(&p->seed,3,500,500));
+    if (s->production.send) s->production.send(s->production.context,0x1b,(int16_t)side);
+    s->map.tiles[tile]|=64;
+    return 1;
+}
+
 int w2d_searchGoldSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site)
 {
     W2DSavedPlayer *p=s->player;
@@ -94,11 +131,7 @@ int w2d_searchGoldSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site)
     int amount=w2d_xDice(&seed,3,grade,grade);
     p->seed=seed;
     int side=s->world.side;
-    int32_t gold=(int32_t)s->game.gold[side]+amount;
-    s->game.gold[side]=(int16_t)(gold>30000 ? 30000 : gold);
-    uint8_t *treasury=p->state+0x185+20*side;
-    treasury[0]=(uint8_t)s->game.gold[side];
-    treasury[1]=(uint8_t)((uint16_t)s->game.gold[side]>>8);
+    add_site_gold(s,amount);
     s->map.tiles[tile]|=64;
     w2d_awardHeroExperience(p->state,hero,3);
     const char *name=(const char *)p->state+0x223+20*name_id;

@@ -382,7 +382,7 @@ static int order_multiple_computer_heroes(W2DSavedCitySession *s, W2DComputerHer
             w2d_finishComputerArmyOrder(&s->map);
         }
         if (home>=0 && !w2d_arrangeNewComputerGarrison(s,(int16_t)home)) return 0;
-        for (int attempt=0; attempt<10 && hero->movement>=2; ++attempt) {
+        for (int attempt=0; attempt<2 && hero->movement>=(attempt ? 4 : 2); ++attempt) {
             int continuing=(hero->bytes14to17[0]&15)==3;
             int site=hero->bytes14to17[1]>>1;
             if (continuing) h->site=-1;
@@ -410,9 +410,10 @@ static int order_multiple_computer_heroes(W2DSavedCitySession *s, W2DComputerHer
                         int allies=w2d_checkAlliedSite(s,(int16_t)id,(int16_t)site,&seed);
                         if (!allies) return 0;
                         w2d_rewardAlliedSite(s,(int16_t)id,(int16_t)site,allies,seed);
-                    } else if ((kind==2 && !w2d_searchItemSite(s,(int16_t)id,(int16_t)site)) ||
+                    } else if ((kind==3 && !w2d_consultComputerSage(s,(int16_t)id,(int16_t)site)) ||
+                               (kind==2 && !w2d_searchItemSite(s,(int16_t)id,(int16_t)site)) ||
                                (kind==4 && !w2d_searchGoldSite(s,(int16_t)id,(int16_t)site)) ||
-                               (kind!=2 && kind!=4)) return 0;
+                               (kind!=3 && kind!=2 && kind!=4)) return 0;
                 }
                 for (int i=0; i<p->orders.group_count; ++i)
                     s->map.group[i]->bytes14to17[0]&=0x80;

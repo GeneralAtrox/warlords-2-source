@@ -180,6 +180,12 @@ The demo retains a different byte for the first mission group slot. The comparis
 
 The Kingdoms assault shifts its rally to Maethelburg. Thurg orders a three-army company toward an enemy city after a 90 percent battle forecast. Brillia disbands a surplus defender. The fourth assault targets the Elvallie and draws production from four cities with strong flyers. The Stone Giants finish with 2,725 gold, and the Dwarves regain control with 323. [City garrisons](computer_cities.c) · [Surplus orders](computer_neutral.c) · [Production plans](computer_assault.c) · [Routine ranges](combat-coverage.tsv)
 
+### Twelfth Erythea turn
+
+Armies 130 and 132 arrive at Eventoria and Ferarth. Nick reaches the Test of Sorcery, earns three experience and receives 1,565 gold from the sage. Ferarth commits three armies to its Starfire assault and tracks army 132 as the commander. Its reserve stays behind. [Vector arrivals](production.c) · [Sage](computer_site.c) · [Rally orders](computer_assault.c)
+
+A surplus company captures Ussyrus, which starts training unit type 10. The former Red Tower escort accepts a new city mission and ends the turn at (59,137). The Stone Giants finish with 4,687 gold. The Orcs lose their last city and are retired before the Dwarves regain control with 325 gold. [City orders](computer_neutral.c) · [Field rescue](computer_cities.c) · [Original replay](verify_later_turn.py) · [Routine ranges](combat-coverage.tsv)
+
 ## Playing a field battle from Round A
 
 Load the locally supplied Round A tournament save and its matching `TOURNAM.DAT`. Enter `end`, `begin`, `army 14`, `move 55 79` and `attack 55 79`. The game selects army 45 as the leader of the three-unit company. It advances from (55,77) to (55,78) and engages seven enemies on the square to its south. With the default resumed random state the attackers lose all three units and kill two defenders. The save does not store the original process's random state. A second controlled replay leaves army 14 holding the square after killing all seven defenders. The two replays matched all six original DOS executables, including terrain-dependent strengths, casualty order, 80-byte loss-table messages, surviving armies, selection and runtime random state. The ordinary resumed route also passed through the rebuilt DOS and Windows programs. [Playable session](local_battle.c) Â· [Original release comparison](verify_player.py) Â· [Executable checks](verify_saved_session.py)

@@ -226,9 +226,47 @@ static void advance_city_timer(W2DProduction *p, int16_t index)
     send(p, 0x14, index);
 }
 
-int w2d_isNewCityVector(const W2DArmy *army)
+int w2d_isCityVector(const W2DArmy *army)
 {
-    return army->position.x==-1 && army->position.y==-1 && army->bytes14to17[2]==101;
+    return army->position.x==-1 && army->position.y==-1 &&
+           (army->bytes14to17[2]==101 || army->bytes14to17[2]==102);
+}
+
+static int can_vector_army_land(const W2DArmyMap *map, const W2DArmy *army, W2DPoint at)
+{
+    if (army->type<0 || army->type>=29) return 0;
+    if (map->type_transport[army->type]) return 1;
+    unsigned tile=2u*((unsigned)at.y*W2D_MAP_WIDTH+at.x);
+    unsigned terrain=map->finder->table.tile_classes[map->tiles[tile]];
+    return map->finder->table.class_costs[terrain]>=1;
+}
+
+static void arrive_city_vector(W2DProduction *p, int16_t index)
+{
+    const W2DVictory *world=p->world;
+    W2DArmyMap *map=world->map;
+    W2DArmy *army=map->armies+index;
+    int destination=army->bytes14to17[1]>>1;
+    int origin=(int8_t)army->bytes8to11[1];
+    W2DPoint at;
+    if (destination<world->game->city_count &&
+        world->game->cities[destination].bytes[OWNER]==world->side &&
+        w2d_findOpenCitySquare(map,world->game->cities[destination].bytes,&at) &&
+        can_vector_army_land(map,army,at)) {
+        army->position=at;
+        army->bytes14to17[0]&=0xf0;
+        army->bytes14to17[1]&=1;
+        army->bytes14to17[2]=255;
+        w2d_installNewArmy(p,index,army);
+    } else if (origin>=0 && origin<world->game->city_count && destination!=origin) {
+        army->bytes14to17[1]=(army->bytes14to17[1]&1)|(uint8_t)(origin<<1);
+        army->bytes14to17[2]=101;
+    } else {
+        send(p,0x12,index);
+        w2d_clearArmyRecord(army);
+        return;
+    }
+    send(p,0x13,index);
 }
 
 void w2d_advanceComputerProductionTimers(W2DProduction *p)
@@ -236,9 +274,12 @@ void w2d_advanceComputerProductionTimers(W2DProduction *p)
     const W2DVictory *world = p->world;
     for (int16_t i=world->map->army_count; i-- > 0;) {
         W2DArmy *army=world->map->armies+i;
-        if (army->owner!=world->side || !w2d_isNewCityVector(army)) continue;
-        army->bytes14to17[2]=102;
-        send(p,0x13,i);
+        if (army->owner!=world->side || !w2d_isCityVector(army)) continue;
+        if (army->bytes14to17[2]==102) arrive_city_vector(p,i);
+        else {
+            army->bytes14to17[2]=102;
+            send(p,0x13,i);
+        }
     }
     for (int16_t i = 0; i < world->game->city_count; ++i) {
         const uint8_t *city = world->game->cities[i].bytes;

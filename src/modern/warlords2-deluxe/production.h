@@ -32,7 +32,7 @@ void w2d_installNewArmy(W2DProduction *p, int16_t index, const W2DArmy *record);
 int16_t w2d_recruitCityArmy(W2DProduction *p, int16_t city, W2DPoint position, int16_t destination);
 int w2d_installAllyArmy(W2DProduction *p, W2DPoint at, int type, uint8_t strength, uint8_t movement);
 /* Computer recruits leave their timer at zero until the strategic production pass. */
-int w2d_isNewCityVector(const W2DArmy *army);
+int w2d_isCityVector(const W2DArmy *army);
 void w2d_advanceComputerProductionTimers(W2DProduction *p);
 /* Production phase for a displayed human player without vectors or armies in transit.
  * A negative result means the supplied phase is outside the supported slice. */

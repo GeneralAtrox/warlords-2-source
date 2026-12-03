@@ -221,6 +221,29 @@ static void finish_local_diplomacy(W2DSavedCitySession *s, int side)
     }
 }
 
+static void retire_defeated_side(W2DSavedCitySession *s, int side)
+{
+    W2DSavedPlayer *p=s->player;
+    int removed=0;
+    for (int i=s->map.army_count; i-- > 0;) {
+        W2DArmy *army=s->map.armies+i;
+        if (army->owner!=side) continue;
+        w2d_clearArmyRecord(army);
+        removed=1;
+    }
+    if (removed) w2d_rebuildOccupancy(&s->production);
+    w2d_recordSideNews(p->state,side,4,(int16_t)side,0,NULL);
+    s->game.gold[side]=0;
+    put_word(p->state+0x137+2*side,0);
+    put_word(p->state+0x185+20*side,0);
+    for (int i=0; i<8; ++i) {
+        uint8_t *outgoing=p->orders.relations+8*side+i;
+        uint8_t *incoming=p->orders.relations+8*i+side;
+        *outgoing=(*outgoing&0xf0)|5;
+        *incoming=(*incoming&0xf0)|5;
+    }
+}
+
 static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
 {
     W2DSavedPlayer *p = s->player;
@@ -235,10 +258,16 @@ static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
         w2d_savedWord(g + 0x2ee1) || w2d_savedWord(g + 0x124) || w2d_savedWord(g + 0x11e))
         return 0;
     int16_t counts[8];
+    unsigned defeated=0;
     w2d_countCitiesBySide(s->game.cities,s->game.city_count,counts);
     for (int i = 0; i < 8; ++i) {
-        if (w2d_savedWord(g + 0x137 + 2 * i)) {
-            if (!counts[i]) return 0;
+        if (!w2d_savedWord(g + 0x137 + 2 * i)) continue;
+        if (!counts[i]) {
+            if (!computer_finished || i==side) return 0;
+            for (int j=0; j<s->map.army_count; ++j)
+                if (s->map.armies[j].owner==i && s->map.armies[j].type==28) return 0;
+            defeated|=1u<<i;
+        } else {
             ++players;
             computers += s->levels[i] != 0;
         }
@@ -257,11 +286,11 @@ static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
         if (next < 0 || next >= 8)
             return 0;
         wrap = ++cursor == 8;
-        if (w2d_savedWord(g + 0x137 + 2 * next))
+        if (!(defeated&(1u<<next)) && w2d_savedWord(g + 0x137 + 2 * next))
             break;
         next = -1;
     }
-    if (next < 0 || (new_round && computers && !allow_computer) || (computer_finished && s->levels[next]) ||
+    if (next < 0 || !counts[next] || (new_round && computers && !allow_computer) || (computer_finished && s->levels[next]) ||
         (s->levels[next] && (!allow_computer || s->levels[next] != 1 || new_round)))
         return 0;
     if (new_round && w2d_savedWord(g + 0x11a) > 1) {
@@ -303,11 +332,13 @@ static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
         for (int i = 0; i < s->map.army_count; ++i) {
             const W2DArmy *army=s->map.armies+i;
             if (army->owner!=next) continue;
-            if (army->position.x<0 && !w2d_isNewCityVector(army)) return 0;
+            if (army->position.x<0 && !w2d_isCityVector(army)) return 0;
             if (s->turn==1 && army->type==28) return 0;
         }
     }
     finish_local_diplomacy(s,side);
+    for (int i=0; i<8; ++i)
+        if (defeated&(1u<<i)) retire_defeated_side(s,i);
     if (new_round) {
         ++s->turn;
         put_word(g + 0x135, s->turn);

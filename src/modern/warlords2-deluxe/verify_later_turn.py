@@ -935,6 +935,140 @@ def eleventh_computer_opening(o):
         d.run('endTurn',instruction_limit=120000000)
     assert visited==['computer','planner','order','standing','cities','neutral','production','banner']
 
+    twelfth_computer_opening(o)
+
+
+def twelfth_computer_opening(o):
+    d,s=o.d,o.session
+    advance_quiet_human_round(o)
+    visited=[]
+    scratch=[]
+    attacks=[]
+    defeats=[]
+    mission_scratch=[]
+    from unicorn.x86_const import UC_X86_REG_BP,UC_X86_REG_SS
+
+    def remember_mission(cpu,*_):
+        at=16*cpu.reg_read(UC_X86_REG_SS)+((cpu.reg_read(UC_X86_REG_BP)-0xff)&0xffff)
+        mission_scratch.append(bytes(cpu.mem_read(at,1))[0])
+
+    def replay_missions(*calls):
+        if o.edition!='2.2.5-demo':
+            return all(fn(ct.byref(s)) for fn in calls)
+        callback=ct.CFUNCTYPE(ct.c_int,ct.c_void_p)
+        bind=o.lib.w2d_bindArmyMissionScratch
+        bind.argtypes=[ct.POINTER(SavedSession),callback,ct.c_void_p]
+        bind.restype=None
+        seeds=iter(mission_scratch)
+        read_slot=callback(lambda _: next(seeds,-1))
+        bind(ct.byref(s),read_slot,None)
+        try:
+            return all(fn(ct.byref(s)) for fn in calls)
+        finally:
+            bind(ct.byref(s),callback(),None)
+            mission_scratch.clear()
+
+    def same(phase):
+        o.same()
+        visited.append(phase)
+
+    def computer(*_):
+        assert o.lib.w2d_endScenarioTurn(ct.byref(s))
+        assert s.world.side==1 and s.turn==12 and s.game.gold[1]==2725
+        same('computer')
+
+    def planner(*_):
+        assert compare_recruitment_scratch(o,scratch)
+        assert s.game.gold[1]==3479
+        for army,x,y in ((130,83,60),(132,88,86)):
+            a=s.map.armies[army]
+            assert (a.position.x,a.position.y)==(x,y)
+        same('planner')
+
+    def order(*_):
+        assert replay_missions(o.lib.w2d_prepareComputerHeroOrder,o.lib.w2d_orderComputerHeroToSite)
+        assert s.game.gold[1]==5044
+        a=s.map.armies[81]
+        assert (a.position.x,a.position.y,a.points)==(72,150,2)
+        same('order')
+
+    def standing(*_):
+        assert replay_missions(o.lib.w2d_processStandingArmyOrders)
+        for i in (125,132,179):
+            a=s.map.armies[i]
+            assert (a.position.x,a.position.y,a.order.x,a.order.y)==(86,72,86,71)
+        same('standing')
+
+    def cities(*_):
+        assert o.lib.w2d_evaluateComputerCities(ct.byref(s))
+        same('cities')
+
+    def neutral(*_):
+        pending=NeutralOrder()
+        assert o.lib.w2d_beginNeutralCityOrder(ct.byref(s),ct.byref(pending))
+        assert o.lib.w2d_finishNeutralCityOrders(ct.byref(s),ct.byref(pending))
+        same('neutral')
+
+    def attack(*_):
+        args=struct.unpack('<3h',d.args(6))
+        if args[0]==74:
+            attacks.append(args)
+            assert d.word(o.gs+0x199)==5044
+
+    def production(*_):
+        assert replay_missions(o.lib.w2d_processComputerProduction)
+        assert attacks==[(74,14,137)]
+        assert s.game.cities[74].data[21]==1 and s.map.armies[5].owner==-1
+        assert s.game.gold[1]==4687 and s.game.gold[3]==1
+        for i in (82,83):
+            a=s.map.armies[i]
+            assert (a.position.x,a.position.y,a.points)==(59,137,2)
+        same('production')
+
+    # A local elimination notification waits for a human acknowledgement.
+    # Observe the real packet receiver and leave its state changes running.
+    net,switch=d.entries['commandSwitch']
+    header=bytes(d.cpu.mem_read(net*16+switch,96))
+    table=struct.unpack_from('<H',header,header.index(b'\x2e\xff\xa7')+3)[0]
+    d.entries['defeatPacket']=net,d.word(net*16+table+2*(0x54-4))
+    d.entries['retireSide']=far(d,'defeatPacket',0x15)
+
+    def notify_defeat(*_):
+        assert [struct.unpack('<h',body) for code,body in o.local_packets if code==0x54][-1:]==[(3,)]
+        defeats.append(3)
+
+    d.patch_call('retireSide',0x1e3,notify_defeat)
+    if o.edition=='2.2.6':
+        # The original formats the modal text from a SAGE string handle. The
+        # headless fixture has no handle for that resource, so omit this one
+        # formatting call along with the prompt that displays its buffer.
+        assert far(d,'retireSide',0x1b8)==(0,0x5506)
+        d.cpu.mem_write(d.location('retireSide',0x1b8),b'\x90'*5)
+    d.cpu.ctl_flush_tb()
+
+    def banner(*_):
+        assert o.lib.w2d_endScenarioTurn(ct.byref(s))
+        assert s.world.side==2 and s.turn==12 and s.game.gold[2]==325
+        assert defeats==[3] and s.game.gold[3]==0
+        same('banner')
+
+    o.battle_prompt=True
+    with ExitStack() as o.computer_checks:
+        if o.edition=='2.2.5-demo':
+            o.watch_computer(d.location('allocateMission',7),remember_mission)
+        for name,offset,callback in (
+            ('computerMain',0,computer),('armyAI',0,planner),
+            ('prepareNewArmy',0,lambda *_:gather_recruitment_scratch(o,scratch)),
+            ('armyAI',0x121,order),('armyAI',0x258,standing),('armyAI',0x2b5,cities),
+            ('armyAI',0x2e7,neutral),('neutralAttack',0,attack),
+            ('armyAI',0x424,production),('humanStart',0x2d7,banner),
+        ):
+            o.watch_computer(d.location(name,offset),callback)
+        d.run('endTurn',instruction_limit=120000000)
+    o.battle_prompt=False
+    assert visited==['computer','planner','order','standing','cities','neutral','production','banner']
+
+
 
 def verify_second_strategy(o,cleared):
     d,s=o.d,o.session

@@ -2,7 +2,7 @@
 import ctypes as ct
 import struct
 from unicorn import UC_HOOK_CODE, UC_HOOK_INTR
-from unicorn.x86_const import UC_X86_REG_AX, UC_X86_REG_CX, UC_X86_REG_DX
+from unicorn.x86_const import UC_X86_REG_AX, UC_X86_REG_BX, UC_X86_REG_CX, UC_X86_REG_DX, UC_X86_REG_EFLAGS
 from verify_originals import END,I16,STACK
 from verify_assaults import far
 from verify_production import SavedSession
@@ -55,7 +55,17 @@ def trace_neutral(o,visited):
     o.neutral_order=requested
     clock=[0]
     def clock_ticks(cpu,interrupt,*_):
-        assert interrupt==0x1a and cpu.reg_read(UC_X86_REG_AX)>>8==0
+        service=cpu.reg_read(UC_X86_REG_AX)>>8
+        if getattr(o,'battle_prompt',False):
+            if interrupt==0x21 and service==0x40 and cpu.reg_read(UC_X86_REG_BX) in (1,2):
+                cpu.reg_write(UC_X86_REG_AX,cpu.reg_read(UC_X86_REG_CX))
+                cpu.reg_write(UC_X86_REG_EFLAGS,cpu.reg_read(UC_X86_REG_EFLAGS)&~1)
+                return
+            if interrupt==0x16 and service in (0,1):
+                cpu.reg_write(UC_X86_REG_AX,0x1c0d)
+                cpu.reg_write(UC_X86_REG_EFLAGS,cpu.reg_read(UC_X86_REG_EFLAGS)&~0x40)
+                return
+        assert interrupt==0x1a and service==0
         clock[0]+=1
         cpu.reg_write(UC_X86_REG_AX,0);cpu.reg_write(UC_X86_REG_CX,0);cpu.reg_write(UC_X86_REG_DX,clock[0])
     d.cpu.hook_add(UC_HOOK_INTR,clock_ticks)

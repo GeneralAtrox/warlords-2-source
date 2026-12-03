@@ -243,16 +243,80 @@ static int quiet_assault_rally(const W2DSavedCitySession *s, const uint8_t *reco
         if (city<s->game.city_count && city!=target && !(plan[0x11e+city]&1) &&
             s->game.cities[city].bytes[21]==rival) return -1;
     }
-    /* Up to three defenders stay on the main square, leaving no assault party. */
+    /* The rally allocator supports a compact garrison. */
     W2DPoint at=s->game.movement_cities[rally].position;
     int defenders=0;
     for (int i=0; i<s->map.army_count; ++i) {
         const W2DArmy *army=s->map.armies+i;
         if (army->position.x<at.x || army->position.x>at.x+1 ||
             army->position.y<at.y || army->position.y>at.y+1) continue;
-        if (army->owner!=side || army->type<0 || army->type>=28 || ++defenders>3) return -1;
+        if (army->owner!=side || army->type<0 || army->type>=28 || ++defenders>8) return -1;
     }
     return rally;
+}
+
+static void track_rally_assault_commander(W2DSavedCitySession *s, uint8_t *record, W2DArmy *const troops[8], int count)
+{
+    int slot;
+    for (slot=4; slot-- > 0;)
+        if (w2d_savedWord(record+0x3e+2*slot)<0) break;
+    if (slot<0) return;
+
+    int commander=-1, highest=-1;
+    for (int i=0; i<count; ++i) {
+        const W2DArmy *army=troops[i];
+        int strength=(int8_t)army->bytes8to11[0];
+        if (army->type==28 || strength>highest) {
+            commander=(int)(army-s->map.armies);
+            highest=strength;
+        }
+        if (army->type==28) break;
+    }
+    if (commander>=0) store_word(record+0x3e+2*slot,commander);
+}
+
+static int launch_rally_assault(W2DSavedCitySession *s, uint8_t *record, int formation, int rally)
+{
+    W2DSavedPlayer *p=s->player;
+    const uint8_t *plan=p->plans[s->world.side].bytes;
+    W2DPoint at=s->game.movement_cities[rally].position;
+    ++at.x;
+    W2DArmy *troops[8];
+    int count=0;
+    for (int i=s->map.army_count; i-- > 0 && count<8;) {
+        W2DArmy *army=s->map.armies+i;
+        if (army->owner==s->world.side && army->position.x==at.x && army->position.y==at.y)
+            troops[count++]=army;
+    }
+    if (!count) return 1;
+    memset(s->map.group,0,sizeof(s->map.group));
+    memcpy(s->map.group,troops,(size_t)count*sizeof(*troops));
+    s->map.selected=troops[0];
+    w2d_prepareGroupMovement(s,count);
+    int movement=p->orders.group_points>2 ? p->orders.group_points-2 : 1;
+    int best_target=-1, best_score=-1;
+    for (int i=0; i<6; ++i) {
+        int target=w2d_savedWord(record+0x0e+2*i);
+        if (target<0) continue;
+        W2DPoint goal=s->game.movement_cities[target].position;
+        int odds=w2d_predictCityVictory(&p->orders,&s->game,goal,w2d_savedWord(plan+0x20),
+                                       w2d_savedWord(p->state+0x126),p->state,&p->seed);
+        if (odds<0) return 0;
+        int turns=w2d_savedWord(record+0x26+2*i)/movement+1;
+        int score=odds+w2d_xDice(&p->seed,1,4,0)+w2d_savedWord(record+0x32+2*i);
+        if (turns<=10) score+=10-turns;
+        if (turns==1) score+=100;
+        if ((odds>75 || count>7) && score>best_score) {
+            best_score=score;
+            best_target=target;
+        }
+    }
+    if (best_target<0) return 1;
+    track_rally_assault_commander(s,record,troops,count);
+    for (int i=0; i<count; ++i)
+        troops[i]->bytes14to17[0]=(troops[i]->bytes14to17[0]&0x8f)|(uint8_t)((formation+1)<<4);
+    return w2d_orderGarrisonAssault(s,troops,count,best_target,1) &&
+           w2d_arrangeNewComputerGarrison(s,(int16_t)rally);
 }
 
 int w2d_advanceExistingAssault(W2DSavedCitySession *s)
@@ -277,7 +341,8 @@ int w2d_advanceExistingAssault(W2DSavedCitySession *s)
         int rally=rallies[i];
         plan[0x56+w2d_savedWord(record+4)]=7;
         store_word(record+4,rally);
-        if (!w2d_arrangeNewComputerGarrison(s,(int16_t)rally)) return 0;
+        if (!w2d_arrangeNewComputerGarrison(s,(int16_t)rally) ||
+            !launch_rally_assault(s,record,i,rally)) return 0;
         store_word(record,w2d_savedWord(record)+1);
     }
     return 1;

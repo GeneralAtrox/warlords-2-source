@@ -87,6 +87,17 @@ def menu_entries(menu):
     return entries
 
 
+def select_map_tile(window, x, y):
+    title = win32gui.GetWindowText(window)
+    vx, vy = map(int, re.search(r"Map (\d+),(\d+)", title).groups())
+    for _ in range(abs(x - vx)):
+        win32gui.SendMessage(window, win32con.WM_KEYDOWN, win32con.VK_RIGHT if x > vx else win32con.VK_LEFT, 0)
+    for _ in range(abs(y - vy)):
+        win32gui.SendMessage(window, win32con.WM_KEYDOWN, win32con.VK_DOWN if y > vy else win32con.VK_UP, 0)
+    win32gui.SendMessage(window, win32con.WM_LBUTTONDOWN, 0, (180 << 16) | 180)
+    return win32gui.GetWindowText(window)
+
+
 def check(args, saved):
     with board_process(args) as window:
         def key(k):
@@ -201,15 +212,6 @@ def check_inventory(args):
         def click(message, col, row):
             return send(message, 0, ((row * 40 + 20) << 16) | (col * 40 + 20))
 
-        def select(x, y):
-            title = win32gui.GetWindowText(window)
-            vx, vy = map(int, re.search(r"Map (\d+),(\d+)", title).groups())
-            for _ in range(abs(x - vx)):
-                key(win32con.VK_RIGHT if x > vx else win32con.VK_LEFT)
-            for _ in range(abs(y - vy)):
-                key(win32con.VK_DOWN if y > vy else win32con.VK_UP)
-            click(win32con.WM_LBUTTONDOWN, 4, 4)
-
         def inventory(hero):
             root = win32gui.GetSubMenu(win32gui.GetMenu(window), 2)
             submenu = next(index for index, (_, label) in enumerate(menu_entries(root)) if label == f"Hero {hero}")
@@ -218,7 +220,7 @@ def check_inventory(args):
         def order(hero, label):
             return send(win32con.WM_COMMAND, inventory(hero)[label])
 
-        select(99, 60)
+        select_map_tile(window, 99, 60)
         assert "Dropped item" in order(4, "Drop Starter's Gun")
         assert "Drop Starter's Gun" not in inventory(4)
         assert "Picked up item" in order(4, "Take Starter's Gun")
@@ -226,7 +228,7 @@ def check_inventory(args):
         for expected in ("Round 20 | Side 6", "Round 21 | Side 0", "Round 21 | Side 2"):
             title = key(ord("E"))
             assert expected in title, title
-        select(91, 86)
+        select_map_tile(window, 91, 86)
         assert "Cannot plant the standard here" in order(5, "Plant standard")
         assert "Drop Orange Standard" in inventory(5)
         assert "Route 90,86" in click(win32con.WM_RBUTTONDOWN, 3, 4)
@@ -249,6 +251,40 @@ def check_inventory(args):
         assert "Plant standard" in inventory(5)
         assert "Round 21 | Side 4" in key(ord("E"))
         print("Hero items, standard planting and delivery to the planted standard verified", flush=True)
+
+
+def check_groups(args):
+    with board_process(args) as window:
+        menu = win32gui.GetSubMenu(win32gui.GetMenu(window), 3)
+
+        def order(label, army=None):
+            win32gui.SendMessage(window, win32con.WM_INITMENUPOPUP, menu, 3)
+            actions = menu
+            if army is not None:
+                submenu = next(i for i, (_, text) in enumerate(menu_entries(menu)) if text.startswith(f"Army {army}:"))
+                actions = win32gui.GetSubMenu(menu, submenu)
+            command = next(cmd for cmd, text in menu_entries(actions) if text == label)
+            win32gui.SendMessage(window, win32con.WM_COMMAND, command, 0)
+            return win32gui.GetWindowText(window)
+
+        split = "Separate all armies on this tile"
+        single = "Select this group"
+        assert "Group size 3" in select_map_tile(window, 46, 49)
+        assert "Group size 1" in order(split)
+        assert "Army 47 at 46,49" in order(single, 47)
+        assert "Group size 2" in order("Add this army to the selected group", 77)
+        assert "Group size 1" in order("Separate this army from the selected group", 77)
+        assert "Group size 3" in order("Join all armies on this tile")
+        order(split)
+        order(single, 47)
+        win32gui.SendMessage(window, win32con.WM_RBUTTONDOWN, 0, (180 << 16) | 220)
+        win32gui.SendMessage(window, win32con.WM_KEYDOWN, ord("M"), 0)
+        assert "Army 47 finished at 47,49" in win32gui.GetWindowText(window)
+        assert "Group size 1" in select_map_tile(window, 46, 49)
+        win32gui.SendMessage(window, win32con.WM_INITMENUPOPUP, menu, 3)
+        remaining = {int(label.split()[1].rstrip(":")) for _, label in menu_entries(menu) if label.startswith("Army ")}
+        assert remaining == {77, 122}, remaining
+        print("Army group selection, joining, splitting, and a single-army move verified", flush=True)
 
 
 def on_private_desktop():
@@ -301,4 +337,6 @@ if __name__ == "__main__":
             source = args.save if saved else args.install / "ERYTHEA/ERYTHEA"
             flags = ["--resume"] if saved else ["1", "--play"]
             check([args.executable, source, army_types, version, *flags, "--board"], saved)
-        check_inventory([args.executable, args.save, army_types, version, "--resume", "--seed", "42", "--board"])
+        tournament = [args.executable, args.save, army_types, version, "--resume", "--seed", "42", "--board"]
+        check_inventory(tournament)
+        check_groups(tournament)

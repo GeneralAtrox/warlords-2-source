@@ -9,6 +9,7 @@
 #include "board_graphics.h"
 #include "production.h"
 #include "city_conquest.h"
+#include "groups.h"
 #include "hero_inventory.h"
 #include "new_world.h"
 
@@ -19,7 +20,7 @@ typedef struct {
     W2cPoint center;
     char last_action[64];
     HWND status;
-    HMENU city_menu, hero_menu;
+    HMENU city_menu, hero_menu, group_menu;
     const W2cBoardNames *names;
     int city, choosing_delivery;
     int16_t city_choice;
@@ -33,6 +34,7 @@ static int clamp(int position, int low, int high)
 }
 
 enum { NEXT = 1, MOVE, ALL, DEFEND, END_TURN, OCCUPY, PILLAGE, SACK, RAZE, SLOT1, SLOT4 = SLOT1 + 3, STOP, DELIVERY, LOCAL };
+enum { JOIN_GROUPS = LOCAL + 1, SPLIT_GROUPS, SELECT_GROUP, TOGGLE_ARMY = SELECT_GROUP + 8, GROUP_END = TOGGLE_ARMY + 8 };
 enum { HERO_COMMAND = 100, TAKE_ITEM = 22, PLANT_STANDARD = 2 * TAKE_ITEM, HERO_ACTIONS = PLANT_STANDARD + 1 };
 
 static void refresh_city_menu(Board *b)
@@ -120,6 +122,37 @@ static void refresh_hero_menu(Board *b)
         AppendMenuA(b->hero_menu, MF_GRAYED, 0, "Select a stack with an owned hero");
 }
 
+static void refresh_group_menu(Board *b)
+{
+    while (GetMenuItemCount(b->group_menu) > 0)
+        DeleteMenu(b->group_menu, 0, MF_BYPOSITION);
+    W2cGroupPanel panel;
+    W2cArmyWorld *world = b->turn->world;
+    w2c_openGroupPanel(b->turn, &panel);
+    if (!panel.count) {
+        AppendMenuA(b->group_menu, MF_GRAYED, 0, "Select a stack on the map");
+        return;
+    }
+    UINT multiple = panel.count > 1 ? MF_STRING : MF_GRAYED;
+    AppendMenuA(b->group_menu, multiple, JOIN_GROUPS, "Join all armies on this tile");
+    AppendMenuA(b->group_menu, multiple, SPLIT_GROUPS, "Separate all armies on this tile");
+    AppendMenuA(b->group_menu, MF_SEPARATOR, 0, NULL);
+    for (int i = 0; i < panel.count; ++i) {
+        const W2cSelectedArmy *army = panel.army[i];
+        const char *unit = army->type < 29 ? b->names->unit[army->type] : "Army";
+        char label[80];
+        snprintf(label, sizeof(label), "Army %d: %s (Group %d)", (int)(army - world->armies), unit, panel.group[i] + 1);
+        HMENU menu = CreatePopupMenu();
+        UINT checked = panel.selected[i] ? MF_CHECKED : MF_UNCHECKED;
+        AppendMenuA(b->group_menu, MF_POPUP | checked, (UINT_PTR)menu, label);
+        AppendMenuA(menu, MF_STRING, SELECT_GROUP + i, "Select this group");
+        if (!panel.selected[i])
+            AppendMenuA(menu, MF_STRING, TOGGLE_ARMY + i, "Add this army to the selected group");
+        else if (world->group_count > 1)
+            AppendMenuA(menu, MF_STRING, TOGGLE_ARMY + i, "Separate this army from the selected group");
+    }
+}
+
 static void redraw(HWND window, Board *board)
 {
     W2cTurn *t = board->turn;
@@ -154,9 +187,9 @@ static void redraw(HWND window, Board *board)
     }
     char status[256], selected[96] = "";
     if (s->leader) {
-        snprintf(selected, sizeof(selected), " | Army %d at %d,%d | Route %d,%d",
+        snprintf(selected, sizeof(selected), " | Army %d at %d,%d | Route %d,%d | Group size %d",
                  (int)(s->leader - world->armies), s->leader->position.x, s->leader->position.y,
-                 s->leader->destination.x, s->leader->destination.y);
+                 s->leader->destination.x, s->leader->destination.y, world->group_count);
     }
     const char *prompt = board->choosing_delivery ? " | Click near an owned city or standard (Esc cancels)" : "";
     if (t->computer && t->computer->encounter_result)
@@ -205,6 +238,23 @@ static void order_hero(Board *board, unsigned command)
     snprintf(board->last_action, sizeof(board->last_action), " | %s", message);
 }
 
+static void order_group(W2cTurn *t, unsigned command)
+{
+    W2cGroupPanel panel;
+    w2c_openGroupPanel(t, &panel);
+    if (!panel.count)
+        return;
+    if (command == JOIN_GROUPS)
+        w2c_joinTileGroups(t, &panel);
+    else if (command == SPLIT_GROUPS)
+        w2c_splitTileGroups(t, &panel);
+    else if (command >= TOGGLE_ARMY)
+        w2c_toggleGroupArmy(t, &panel, command - TOGGLE_ARMY);
+    else if (command >= SELECT_GROUP)
+        w2c_selectGroupPortrait(t, &panel, command - SELECT_GROUP);
+    t->world->selection->preview.count = 0;
+}
+
 static void order(Board *board, unsigned command)
 {
     W2cTurn *t = board->turn;
@@ -221,6 +271,10 @@ static void order(Board *board, unsigned command)
     board->choosing_delivery = 0;
     if (command >= HERO_COMMAND) {
         order_hero(board, command);
+        return;
+    }
+    if (command >= JOIN_GROUPS && command < GROUP_END) {
+        order_group(t, command);
         return;
     }
     if (command == DELIVERY || command == LOCAL) {
@@ -350,6 +404,10 @@ static LRESULT CALLBACK board_proc(HWND window, UINT message, WPARAM key, LPARAM
     case WM_COMMAND:
         order(b, LOWORD(key));
         break;
+    case WM_INITMENUPOPUP:
+        if ((HMENU)key == b->group_menu)
+            refresh_group_menu(b);
+        return 0;
     case WM_KEYDOWN:
         switch (key) {
         case VK_ESCAPE:
@@ -451,6 +509,9 @@ int w2c_playBoardWindow(W2cTurn *turn, const char *army_file, const W2cBoardName
     AppendMenuA(bar, MF_POPUP, (UINT_PTR)b->city_menu, "&City");
     b->hero_menu = CreatePopupMenu();
     AppendMenuA(bar, MF_POPUP, (UINT_PTR)b->hero_menu, "&Hero");
+    b->group_menu = CreatePopupMenu();
+    AppendMenuA(b->group_menu, MF_GRAYED, 0, "Select a stack on the map");
+    AppendMenuA(bar, MF_POPUP, (UINT_PTR)b->group_menu, "&Group");
     DWORD style = WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX;
     RECT r = {0, 0, SIZE_PX, SIZE_PX + 84};
     AdjustWindowRect(&r, style, TRUE);

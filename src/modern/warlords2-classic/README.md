@@ -577,6 +577,8 @@ python src/modern/warlords2-classic/tests/sea_selection_dos.py `
 
 ## Joining and splitting armies
 
+On the Windows board, select a stack and open **Group**. Use **Join all armies on this tile** or **Separate all armies on this tile**, or open an individual army's menu to select its group or change its membership. The status line shows how many armies the next move will order. The Windows replay separates three dwarves and moves army 47 to (47,49), leaving armies 77 and 122 on their original tile. [Windows group replay](tests/board_window.py)
+
 The terminal accepts `portraits` after `select ARMY`. It shows the units on that square, their groups and which portraits are selected. Enter `split` to separate every unit and select the first portrait. Enter `toggle ARMY` to add or remove a member. The last selected army stays selected. Enter `portrait ARMY` to select that army's existing group, or `join` to select all armies on the square. The selected leader's existing destination is copied to the other members.
 
 The WC97 round-20 save supplies two examples. After ending three turns to reach Roger, enter `select 5`, `split`, `toggle 11`, then `step 5 W`. Roger and the spiders reach 90,86, leaving the other six defenders at Garmisch-P. With seed 42, taking the south step instead sends the two-army group into a field battle. The attackers lose one member and defeat seven opponents. In the save's starting position, enter `select 47`, `split`, `toggle 47`, `portrait 77`, `join`, then `moveall`. The three dwarves follow their saved route to 47,49.

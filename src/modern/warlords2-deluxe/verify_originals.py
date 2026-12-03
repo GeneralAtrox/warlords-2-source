@@ -4,6 +4,7 @@ import csv
 import ctypes as ct
 import hashlib
 import itertools
+from functools import lru_cache
 import json
 import re
 from pathlib import Path
@@ -34,6 +35,13 @@ class Palette(ct.Structure):
 def read_rows(path):
     with path.open(encoding="utf-8-sig") as source:
         return list(csv.DictReader(source, delimiter="\t"))
+
+
+@lru_cache(maxsize=1)
+def linked_editor_matches():
+    return {(r["edition"], r["address"]): r for r in
+            read_rows(HERE.parents[2] / "research/linked-donor-symbols.tsv")
+            if r["donor"] == "deluxe-dos-2.2.4-gog/W2GEO.EXE"}
 
 
 def native_library(path):
@@ -89,7 +97,12 @@ class Original:
                 donor = (builds / "deluxe-dos-2.2.4-gog/W2GEO.EXE").read_bytes()
                 donor_offset = int(rec["static_image_file_offset"], 16)
                 donor_body = donor[donor_offset:donor_offset + size]
-                if name == "fg_loadpcx":
+                if "linked-donor-symbols.tsv" in row["evidence"]:
+                    match = linked_editor_matches()[version, row["address"]]
+                    assert match["symbol"] == rec["symbol"] and int(match["donor_offset"], 16) == donor_offset
+                    assert hashlib.sha256(body).hexdigest() == match["sha256"]
+                    assert hashlib.sha256(donor_body).hexdigest() == match["donor_sha256"]
+                elif name == "fg_loadpcx":
                     assert hashlib.sha256(donor).hexdigest() == "3dec316283604768825e9a502b90d8a8f830bf4ea2f53b75c72999ce39d2c27e"
                     # Only the DGROUP addresses for the scanline and input buffer move.
                     rebased = bytearray(donor_body)

@@ -3,6 +3,7 @@
 #include <windowsx.h>
 #include "map_window.h"
 #include "map_pictures.h"
+#include "palette_cycle.h"
 #include "saved_player.h"
 #include "scenario.h"
 #include <stdio.h>
@@ -19,12 +20,33 @@ typedef struct {
 typedef struct {
     W2DSavedCitySession *session;
     W2DMapPictures pictures;
+    W2DPaletteCycles cycles;
     W2DMapViewport view;
     W2DPoint center;
     W2DMapDisplay current, previous;
     BoardBitmap bitmap;
     uint8_t frame[BOARD_SIZE * BOARD_SIZE];
 } BoardWindow;
+
+static void set_display_colors(BoardWindow *b)
+{
+    for (int i = 0; i < 256; ++i) {
+        const uint8_t *rgb = b->pictures.palette.colors[i];
+        RGBQUAD *entry = &b->bitmap.colors[i];
+        entry->rgbRed = (uint8_t)((rgb[0] << 2) | (rgb[0] >> 4));
+        entry->rgbGreen = (uint8_t)((rgb[1] << 2) | (rgb[1] >> 4));
+        entry->rgbBlue = (uint8_t)((rgb[2] << 2) | (rgb[2] >> 4));
+    }
+}
+
+static uint32_t bios_ticks_today(void)
+{
+    SYSTEMTIME local;
+    GetLocalTime(&local);
+    uint32_t ms = ((local.wHour * 60u + local.wMinute) * 60u + local.wSecond) * 1000u +
+                  local.wMilliseconds;
+    return (uint32_t)((uint64_t)ms * 1193182 / 65536000);
+}
 
 static int valid_map(const W2DSavedCitySession *s)
 {
@@ -144,6 +166,12 @@ static LRESULT CALLBACK map_proc(HWND window, UINT msg, WPARAM key, LPARAM arg)
     }
     if (!b) return DefWindowProc(window, msg, key, arg);
     switch (msg) {
+    case WM_TIMER:
+        if (key == 1 && w2d_xUpdateColorCycle(&b->cycles, &b->pictures.palette, bios_ticks_today())) {
+            set_display_colors(b);
+            InvalidateRect(window, NULL, FALSE);
+        }
+        return 0;
     case WM_DESTROY:
         PostThreadMessage(GetCurrentThreadId(), WM_NULL, 0, 0);
         return 0;
@@ -201,6 +229,7 @@ int w2d_showMapWindow(W2DSavedCitySession *session, const char *install, const c
     if (!b) return 0;
     int shown = 0;
     if (!w2d_loadMapPictures(&b->pictures, install, prefix, terrain, army)) goto done;
+    if (!w2d_loadMapColorCycles(&b->cycles, &b->pictures.palette, install, prefix, terrain)) goto done;
     b->session = session;
     b->view.tiles = session->map.tiles;
     b->view.roads = session->player->roads;
@@ -212,12 +241,7 @@ int w2d_showMapWindow(W2DSavedCitySession *session, const char *install, const c
     b->bitmap.header.biHeight = -BOARD_SIZE;
     b->bitmap.header.biPlanes = 1;
     b->bitmap.header.biBitCount = 8;
-    for (int i = 0; i < 256; ++i) {
-        const uint8_t *rgb = b->pictures.palette.colors[i];
-        b->bitmap.colors[i].rgbRed = (uint8_t)((rgb[0] << 2) | (rgb[0] >> 4));
-        b->bitmap.colors[i].rgbGreen = (uint8_t)((rgb[1] << 2) | (rgb[1] >> 4));
-        b->bitmap.colors[i].rgbBlue = (uint8_t)((rgb[2] << 2) | (rgb[2] >> 4));
-    }
+    set_display_colors(b);
     redraw(b, initial_center(session));
     HINSTANCE instance = GetModuleHandle(NULL);
     WNDCLASSA cls = {0};
@@ -232,6 +256,7 @@ int w2d_showMapWindow(W2DSavedCitySession *session, const char *install, const c
                                 CW_USEDEFAULT, CW_USEDEFAULT, rect.right - rect.left, rect.bottom - rect.top,
                                 NULL, NULL, instance, b);
     if (!window) goto done;
+    SetTimer(window, 1, 30, NULL);
     set_caption(window, b, "Map");
     STARTUPINFOA startup = {0};
     startup.cb = sizeof(startup);
@@ -246,6 +271,7 @@ int w2d_showMapWindow(W2DSavedCitySession *session, const char *install, const c
     if (IsWindow(window)) DestroyWindow(window);
     shown = 1;
 done:
+    w2d_stopMapColorCycles(&b->cycles);
     w2d_freeMapPictures(&b->pictures);
     free(b);
     return shown;

@@ -1813,10 +1813,12 @@ warlords2-deluxe	2.2	1748:1b6f	FUN_1748_1b6f	1748:1b87	1b9c:067b	w2d_xDice	Origi
 warlords2-deluxe	2.2	1748:209f	FUN_1748_209f	1748:20c1	1b9c:067b	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2	19ad:0490	FUN_19ad_0490	19ad:06f2	2d29:0005	w2d_fg_loadpcx	Original DOS far CALL
 warlords2-deluxe	2.2	1b9c:0005	FUN_1b9c_0005	1b9c:0136	1b9c:0700	w2d_xInitDice	Original DOS relative CALL
+warlords2-deluxe	2.2	1e9f:0029	FUN_1e9f_0029	1e9f:00ad	2523:07c0	w2d_xUpdateColorCycle	Original DOS far CALL
 warlords2-deluxe	2.2	2523:03a3	FUN_2523_03a3	2523:0407	2523:02bd	w2d_clearPaletteAttributes	Original DOS relative CALL
 warlords2-deluxe	2.2	2523:0474	FUN_2523_0474	2523:04d8	2523:02bd	w2d_clearPaletteAttributes	Original DOS relative CALL
 warlords2-deluxe	2.2	2523:073a	FUN_2523_073a	2523:07a0	2523:02bd	w2d_clearPaletteAttributes	Original DOS relative CALL
 warlords2-deluxe	2.2	25ef:02de	FUN_25ef_02de	25ef:03b8	2d29:0005	w2d_fg_loadpcx	Original DOS far CALL
+warlords2-deluxe	2.2	2b15:011c	FUN_2b15_011c	2b15:0134	2523:07c0	w2d_xUpdateColorCycle	Original DOS far CALL
 warlords2-deluxe	2.2	3269:0144	FUN_3269_0144	3269:01f3	1b9c:067b	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2	3269:0144	FUN_3269_0144	3269:02e9	1b9c:067b	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2	63f4:0034	FUN_63f4_0034	63f4:0290	8197:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
@@ -2306,15 +2308,21 @@ warlords2-deluxe	2.2	b4c9:0000	FUN_b4c9_0000	b4c9:001d	8197:04f1	w2d_getRuinAt	O
 warlords2-deluxe	2.2	b4c9:00e1	FUN_b4c9_00e1	b4c9:00f6	8197:04f1	w2d_getRuinAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b4ed:068b	FUN_b4ed_068b	b4ed:082e	1b9c:067b	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b4ed:1a4e	FUN_b4ed_1a4e	b4ed:1a69	1b9c:067b	w2d_xDice	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	b730:0000	FUN_b730_0000	b730:0017	2523:0afc	w2d_xStopColorCycle	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	b730:0000	FUN_b730_0000	b730:0024	2523:0a9c	w2d_xAddGroupColorCycle	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b730:0000	FUN_b730_0000	b730:01ca	8197:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b730:01df	FUN_b730_01df	b730:0205	8197:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b730:043d	FUN_b730_043d	b730:05fe	8197:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	b730:043d	FUN_b730_043d	b730:0859	9158:1f66	w2d_stopMapColorCycles	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	b730:043d	FUN_b730_043d	b730:085e	9158:1fa3	w2d_startMapColorCycles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b730:0b12	FUN_b730_0b12	b730:0cc5	7661:0087	w2d_collectArmiesAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b730:0e21	FUN_b730_0e21	b730:0e80	8197:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b8cd:0046	FUN_b8cd_0046	b8cd:0054	1dd4:02bf	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b8cd:0046	FUN_b8cd_0046	b8cd:0066	1dd4:02bf	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b8cd:0046	FUN_b8cd_0046	b8cd:0077	1dd4:02bf	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b8cd:0046	FUN_b8cd_0046	b8cd:0089	1dd4:02bf	w2d_scenarioDice	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	ba9f:0000	FUN_ba9f_0000	ba9f:00b4	9158:1f66	w2d_stopMapColorCycles	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	ba9f:0000	FUN_ba9f_0000	ba9f:0396	9158:1fa3	w2d_startMapColorCycles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	ba9f:0000	FUN_ba9f_0000	ba9f:03e5	baf2:1e94	w2d_clearFogTiles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	ba9f:041f	FUN_ba9f_041f	ba9f:048c	baf2:1e94	w2d_clearFogTiles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	baf2:002d	FUN_baf2_002d	baf2:01bf	baf2:0014	w2d_redrawMapDisplay	Original DOS relative CALL
@@ -2329,10 +2337,12 @@ warlords2-deluxe	2.2.3	1762:1b6c	FUN_1762_1b6c	1762:1b84	1bb7:0676	w2d_xDice	Ori
 warlords2-deluxe	2.2.3	1762:209c	FUN_1762_209c	1762:20be	1bb7:0676	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2.3	19c6:049d	FUN_19c6_049d	19c6:06ff	2d45:0003	w2d_fg_loadpcx	Original DOS far CALL
 warlords2-deluxe	2.2.3	1bb7:0000	FUN_1bb7_0000	1bb7:0131	1bb7:06fb	w2d_xInitDice	Original DOS relative CALL
+warlords2-deluxe	2.2.3	1eba:0024	FUN_1eba_0024	1eba:00a8	253f:07bf	w2d_xUpdateColorCycle	Original DOS far CALL
 warlords2-deluxe	2.2.3	253f:03a2	FUN_253f_03a2	253f:0406	253f:02bc	w2d_clearPaletteAttributes	Original DOS relative CALL
 warlords2-deluxe	2.2.3	253f:0473	FUN_253f_0473	253f:04d7	253f:02bc	w2d_clearPaletteAttributes	Original DOS relative CALL
 warlords2-deluxe	2.2.3	253f:0739	FUN_253f_0739	253f:079f	253f:02bc	w2d_clearPaletteAttributes	Original DOS relative CALL
 warlords2-deluxe	2.2.3	260b:02dd	FUN_260b_02dd	260b:03b7	2d45:0003	w2d_fg_loadpcx	Original DOS far CALL
+warlords2-deluxe	2.2.3	2b31:011b	FUN_2b31_011b	2b31:0133	253f:07bf	w2d_xUpdateColorCycle	Original DOS far CALL
 warlords2-deluxe	2.2.3	32a2:0141	FUN_32a2_0141	32a2:01f0	1bb7:0676	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2.3	32a2:0141	FUN_32a2_0141	32a2:02e6	1bb7:0676	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2.3	643c:0034	FUN_643c_0034	643c:0290	81df:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
@@ -2822,15 +2832,21 @@ warlords2-deluxe	2.2.3	b513:0000	FUN_b513_0000	b513:001d	81df:04f1	w2d_getRuinAt
 warlords2-deluxe	2.2.3	b513:00e1	FUN_b513_00e1	b513:00f6	81df:04f1	w2d_getRuinAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b537:068b	FUN_b537_068b	b537:082e	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b537:1a4e	FUN_b537_1a4e	b537:1a69	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	b77a:0000	FUN_b77a_0000	b77a:0017	253f:0afb	w2d_xStopColorCycle	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	b77a:0000	FUN_b77a_0000	b77a:0024	253f:0a9b	w2d_xAddGroupColorCycle	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b77a:0000	FUN_b77a_0000	b77a:01ca	81df:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b77a:01df	FUN_b77a_01df	b77a:0205	81df:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b77a:043d	FUN_b77a_043d	b77a:05fe	81df:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	b77a:043d	FUN_b77a_043d	b77a:0859	91a0:1f66	w2d_stopMapColorCycles	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	b77a:043d	FUN_b77a_043d	b77a:085e	91a0:1fa3	w2d_startMapColorCycles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b77a:0b12	FUN_b77a_0b12	b77a:0cc5	76a9:0087	w2d_collectArmiesAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b77a:0e21	FUN_b77a_0e21	b77a:0e80	81df:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b917:0046	FUN_b917_0046	b917:0054	1def:02ba	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b917:0046	FUN_b917_0046	b917:0066	1def:02ba	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b917:0046	FUN_b917_0046	b917:0077	1def:02ba	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b917:0046	FUN_b917_0046	b917:0089	1def:02ba	w2d_scenarioDice	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	bae9:0000	FUN_bae9_0000	bae9:00b4	91a0:1f66	w2d_stopMapColorCycles	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	bae9:0000	FUN_bae9_0000	bae9:0396	91a0:1fa3	w2d_startMapColorCycles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	bae9:0000	FUN_bae9_0000	bae9:03e5	bb3c:1e94	w2d_clearFogTiles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	bae9:041f	FUN_bae9_041f	bae9:048c	bb3c:1e94	w2d_clearFogTiles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	bb3c:002d	FUN_bb3c_002d	bb3c:01bf	bb3c:0014	w2d_redrawMapDisplay	Original DOS relative CALL
@@ -2845,11 +2861,13 @@ warlords2-deluxe	2.2.4	1762:1b6c	FUN_1762_1b6c	1762:1b84	1bb7:0676	w2d_xDice	Ori
 warlords2-deluxe	2.2.4	1762:209c	FUN_1762_209c	1762:20be	1bb7:0676	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2.4	19c6:049d	FUN_19c6_049d	19c6:06ff	2d45:0003	w2d_fg_loadpcx	Original DOS far CALL
 warlords2-deluxe	2.2.4	1bb7:0000	FUN_1bb7_0000	1bb7:0131	1bb7:06fb	w2d_xInitDice	Original DOS relative CALL
+warlords2-deluxe	2.2.4	1eba:0024	FUN_1eba_0024	1eba:00a8	253f:07bf	w2d_xUpdateColorCycle	Original DOS far CALL
 warlords2-deluxe	2.2.4	1eba:0473	FUN_1eba_0473		9c78:08b8	w2d_msgSack	Ghidra target pair
 warlords2-deluxe	2.2.4	253f:03a2	FUN_253f_03a2	253f:0406	253f:02bc	w2d_clearPaletteAttributes	Original DOS relative CALL
 warlords2-deluxe	2.2.4	253f:0473	FUN_253f_0473	253f:04d7	253f:02bc	w2d_clearPaletteAttributes	Original DOS relative CALL
 warlords2-deluxe	2.2.4	253f:0739	FUN_253f_0739	253f:079f	253f:02bc	w2d_clearPaletteAttributes	Original DOS relative CALL
 warlords2-deluxe	2.2.4	260b:02dd	FUN_260b_02dd	260b:03b7	2d45:0003	w2d_fg_loadpcx	Original DOS far CALL
+warlords2-deluxe	2.2.4	2b31:011b	FUN_2b31_011b	2b31:0133	253f:07bf	w2d_xUpdateColorCycle	Original DOS far CALL
 warlords2-deluxe	2.2.4	32a2:0141	FUN_32a2_0141	32a2:01f0	1bb7:0676	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2.4	32a2:0141	FUN_32a2_0141	32a2:02e6	1bb7:0676	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2.4	643e:0034	FUN_643e_0034	643e:0290	81e1:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
@@ -3335,15 +3353,21 @@ warlords2-deluxe	2.2.4	b514:0000	FUN_b514_0000	b514:001d	81e1:04f1	w2d_getRuinAt
 warlords2-deluxe	2.2.4	b514:00e1	FUN_b514_00e1	b514:00f6	81e1:04f1	w2d_getRuinAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b538:068b	FUN_b538_068b	b538:082e	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b538:1a4e	FUN_b538_1a4e	b538:1a69	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	b77b:0000	FUN_b77b_0000	b77b:0017	253f:0afb	w2d_xStopColorCycle	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	b77b:0000	FUN_b77b_0000	b77b:0024	253f:0a9b	w2d_xAddGroupColorCycle	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b77b:0000	FUN_b77b_0000	b77b:01ca	81e1:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b77b:01df	FUN_b77b_01df	b77b:0205	81e1:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b77b:0550	caseD_0	b77b:05fe	81e1:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	b77b:0550	caseD_0	b77b:0859	91a2:1f66	w2d_stopMapColorCycles	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	b77b:0550	caseD_0	b77b:085e	91a2:1fa3	w2d_startMapColorCycles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b77b:0b12	FUN_b77b_0b12	b77b:0cc5	76ab:0087	w2d_collectArmiesAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b77b:0e21	FUN_b77b_0e21	b77b:0e80	81e1:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b918:0046	FUN_b918_0046	b918:0054	1def:02ba	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b918:0046	FUN_b918_0046	b918:0066	1def:02ba	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b918:0046	FUN_b918_0046	b918:0077	1def:02ba	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b918:0046	FUN_b918_0046	b918:0089	1def:02ba	w2d_scenarioDice	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	baea:0000	FUN_baea_0000	baea:00b4	91a2:1f66	w2d_stopMapColorCycles	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	baea:0000	FUN_baea_0000	baea:0396	91a2:1fa3	w2d_startMapColorCycles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	baea:0000	FUN_baea_0000	baea:03e5	bb3d:1e94	w2d_clearFogTiles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	baea:041f	FUN_baea_041f	baea:048c	bb3d:1e94	w2d_clearFogTiles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	bb3d:002d	FUN_bb3d_002d	bb3d:01bf	bb3d:0014	w2d_redrawMapDisplay	Original DOS relative CALL
@@ -3358,10 +3382,12 @@ warlords2-deluxe	2.2.4-fast-pc	1762:1b6c	FUN_1762_1b6c	1762:1b84	1bb7:0676	w2d_x
 warlords2-deluxe	2.2.4-fast-pc	1762:209c	FUN_1762_209c	1762:20be	1bb7:0676	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2.4-fast-pc	19c6:049d	FUN_19c6_049d	19c6:06ff	2d45:0003	w2d_fg_loadpcx	Original DOS far CALL
 warlords2-deluxe	2.2.4-fast-pc	1bb7:0000	FUN_1bb7_0000	1bb7:0131	1bb7:06fb	w2d_xInitDice	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	1eba:0024	FUN_1eba_0024	1eba:00a8	253f:07bf	w2d_xUpdateColorCycle	Original DOS far CALL
 warlords2-deluxe	2.2.4-fast-pc	253f:03a2	FUN_253f_03a2	253f:0406	253f:02bc	w2d_clearPaletteAttributes	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	253f:0473	FUN_253f_0473	253f:04d7	253f:02bc	w2d_clearPaletteAttributes	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	253f:0739	FUN_253f_0739	253f:079f	253f:02bc	w2d_clearPaletteAttributes	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	260b:02dd	FUN_260b_02dd	260b:03b7	2d45:0003	w2d_fg_loadpcx	Original DOS far CALL
+warlords2-deluxe	2.2.4-fast-pc	2b31:011b	FUN_2b31_011b	2b31:0133	253f:07bf	w2d_xUpdateColorCycle	Original DOS far CALL
 warlords2-deluxe	2.2.4-fast-pc	32a2:0141	FUN_32a2_0141	32a2:01f0	1bb7:0676	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2.4-fast-pc	32a2:0141	FUN_32a2_0141	32a2:02e6	1bb7:0676	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2.4-fast-pc	643e:0034	FUN_643e_0034	643e:0290	81e1:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
@@ -3851,15 +3877,21 @@ warlords2-deluxe	2.2.4-fast-pc	b514:0000	FUN_b514_0000	b514:001d	81e1:04f1	w2d_g
 warlords2-deluxe	2.2.4-fast-pc	b514:00e1	FUN_b514_00e1	b514:00f6	81e1:04f1	w2d_getRuinAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b538:068b	FUN_b538_068b	b538:082e	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b538:1a4e	FUN_b538_1a4e	b538:1a69	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	b77b:0000	FUN_b77b_0000	b77b:0017	253f:0afb	w2d_xStopColorCycle	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	b77b:0000	FUN_b77b_0000	b77b:0024	253f:0a9b	w2d_xAddGroupColorCycle	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b77b:0000	FUN_b77b_0000	b77b:01ca	81e1:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b77b:01df	FUN_b77b_01df	b77b:0205	81e1:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b77b:043d	FUN_b77b_043d	b77b:05fe	81e1:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	b77b:043d	FUN_b77b_043d	b77b:0859	91a2:1f66	w2d_stopMapColorCycles	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	b77b:043d	FUN_b77b_043d	b77b:085e	91a2:1fa3	w2d_startMapColorCycles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b77b:0b12	FUN_b77b_0b12	b77b:0cc5	76ab:0087	w2d_collectArmiesAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b77b:0e21	FUN_b77b_0e21	b77b:0e80	81e1:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b918:0046	FUN_b918_0046	b918:0054	1def:02ba	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b918:0046	FUN_b918_0046	b918:0066	1def:02ba	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b918:0046	FUN_b918_0046	b918:0077	1def:02ba	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b918:0046	FUN_b918_0046	b918:0089	1def:02ba	w2d_scenarioDice	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	baea:0000	FUN_baea_0000	baea:00b4	91a2:1f66	w2d_stopMapColorCycles	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	baea:0000	FUN_baea_0000	baea:0396	91a2:1fa3	w2d_startMapColorCycles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	baea:0000	FUN_baea_0000	baea:03e5	bb3d:1e94	w2d_clearFogTiles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	baea:041f	FUN_baea_041f	baea:048c	bb3d:1e94	w2d_clearFogTiles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	bb3d:002d	FUN_bb3d_002d	bb3d:01bf	bb3d:0014	w2d_redrawMapDisplay	Original DOS relative CALL
@@ -3871,10 +3903,12 @@ warlords2-deluxe	2.2.5-demo	1605:1b09	FUN_1605_1b09	1605:1b21	1a53:0683	w2d_xDic
 warlords2-deluxe	2.2.5-demo	1605:2039	FUN_1605_2039	1605:205b	1a53:0683	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2.5-demo	1863:049a	FUN_1863_049a	1863:06fc	2be2:0001	w2d_fg_loadpcx	Original DOS far CALL
 warlords2-deluxe	2.2.5-demo	1a53:000d	FUN_1a53_000d	1a53:013e	1a53:0708	w2d_xInitDice	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	1d57:0021	FUN_1d57_0021	1d57:00a5	23dc:07bc	w2d_xUpdateColorCycle	Original DOS far CALL
 warlords2-deluxe	2.2.5-demo	23dc:039f	FUN_23dc_039f	23dc:0403	23dc:02b9	w2d_clearPaletteAttributes	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	23dc:0470	FUN_23dc_0470	23dc:04d4	23dc:02b9	w2d_clearPaletteAttributes	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	23dc:0736	FUN_23dc_0736	23dc:079c	23dc:02b9	w2d_clearPaletteAttributes	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	24a8:02da	FUN_24a8_02da	24a8:03b4	2be2:0001	w2d_fg_loadpcx	Original DOS far CALL
+warlords2-deluxe	2.2.5-demo	29ce:0118	FUN_29ce_0118	29ce:0130	23dc:07bc	w2d_xUpdateColorCycle	Original DOS far CALL
 warlords2-deluxe	2.2.5-demo	313f:013f	FUN_313f_013f	313f:01ee	1a53:0683	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2.5-demo	313f:013f	FUN_313f_013f	313f:02e4	1a53:0683	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2.5-demo	6281:0000	FUN_6281_0000	6281:06fb	23dc:0b6d	w2d_xSetPal	Original DOS far CALL with overlay fixup
@@ -4352,9 +4386,13 @@ warlords2-deluxe	2.2.5-demo	b35d:0000	FUN_b35d_0000	b35d:001d	80dc:04ed	w2d_getR
 warlords2-deluxe	2.2.5-demo	b35d:00e1	FUN_b35d_00e1	b35d:00f6	80dc:04ed	w2d_getRuinAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b381:068b	FUN_b381_068b	b381:082e	1a53:0683	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b381:1a4e	FUN_b381_1a4e	b381:1a69	1a53:0683	w2d_xDice	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	b5c4:0000	FUN_b5c4_0000	b5c4:0017	23dc:0af8	w2d_xStopColorCycle	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	b5c4:0000	FUN_b5c4_0000	b5c4:0024	23dc:0a98	w2d_xAddGroupColorCycle	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b5c4:0000	FUN_b5c4_0000	b5c4:01ca	80dc:0424	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b5c4:01df	FUN_b5c4_01df	b5c4:0205	80dc:0424	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b5c4:043d	FUN_b5c4_043d	b5c4:05fe	80dc:0424	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	b5c4:043d	FUN_b5c4_043d	b5c4:0859	909c:1e59	w2d_stopMapColorCycles	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	b5c4:043d	FUN_b5c4_043d	b5c4:085e	909c:1e96	w2d_startMapColorCycles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b5c4:0b17	FUN_b5c4_0b17	b5c4:0cca	7695:0087	w2d_collectArmiesAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b5c4:0e26	FUN_b5c4_0e26	b5c4:0e85	80dc:047a	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b761:0046	FUN_b761_0046	b761:0054	1c8c:02b7	w2d_scenarioDice	Original DOS far CALL with overlay fixup
@@ -4371,10 +4409,12 @@ warlords2-deluxe	2.2.6	1605:1b6a	FUN_1605_1b6a	1605:1b82	1a59:0684	w2d_xDice	Ori
 warlords2-deluxe	2.2.6	1605:209a	FUN_1605_209a	1605:20bc	1a59:0684	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2.6	1869:049b	FUN_1869_049b	1869:06fd	2be8:0001	w2d_fg_loadpcx	Original DOS far CALL
 warlords2-deluxe	2.2.6	1a59:000e	FUN_1a59_000e	1a59:013f	1a59:0709	w2d_xInitDice	Original DOS relative CALL
+warlords2-deluxe	2.2.6	1d5d:0022	FUN_1d5d_0022	1d5d:00a6	23e2:07bd	w2d_xUpdateColorCycle	Original DOS far CALL
 warlords2-deluxe	2.2.6	23e2:03a0	FUN_23e2_03a0	23e2:0404	23e2:02ba	w2d_clearPaletteAttributes	Original DOS relative CALL
 warlords2-deluxe	2.2.6	23e2:0471	FUN_23e2_0471	23e2:04d5	23e2:02ba	w2d_clearPaletteAttributes	Original DOS relative CALL
 warlords2-deluxe	2.2.6	23e2:0737	FUN_23e2_0737	23e2:079d	23e2:02ba	w2d_clearPaletteAttributes	Original DOS relative CALL
 warlords2-deluxe	2.2.6	24ae:02db	FUN_24ae_02db	24ae:03b5	2be8:0001	w2d_fg_loadpcx	Original DOS far CALL
+warlords2-deluxe	2.2.6	29d4:0119	FUN_29d4_0119	29d4:0131	23e2:07bd	w2d_xUpdateColorCycle	Original DOS far CALL
 warlords2-deluxe	2.2.6	3145:013f	FUN_3145_013f	3145:01ee	1a59:0684	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2.6	3145:013f	FUN_3145_013f	3145:02e4	1a59:0684	w2d_xDice	Original DOS far CALL
 warlords2-deluxe	2.2.6	62b1:0000	FUN_62b1_0000	62b1:0700	23e2:0b6e	w2d_xSetPal	Original DOS far CALL with overlay fixup
@@ -4868,15 +4908,21 @@ warlords2-deluxe	2.2.6	b540:0000	FUN_b540_0000	b540:001d	820d:04ed	w2d_getRuinAt
 warlords2-deluxe	2.2.6	b540:00e1	FUN_b540_00e1	b540:00f6	820d:04ed	w2d_getRuinAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b564:068b	FUN_b564_068b	b564:082e	1a59:0684	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b564:1a4e	FUN_b564_1a4e	b564:1a69	1a59:0684	w2d_xDice	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	b7a7:0000	FUN_b7a7_0000	b7a7:0017	23e2:0af9	w2d_xStopColorCycle	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	b7a7:0000	FUN_b7a7_0000	b7a7:0024	23e2:0a99	w2d_xAddGroupColorCycle	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b7a7:0000	FUN_b7a7_0000	b7a7:01ca	820d:0424	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b7a7:01df	FUN_b7a7_01df	b7a7:0205	820d:0424	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b7a7:043d	FUN_b7a7_043d	b7a7:05fe	820d:0424	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	b7a7:043d	FUN_b7a7_043d	b7a7:0859	91cd:1f66	w2d_stopMapColorCycles	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	b7a7:043d	FUN_b7a7_043d	b7a7:085e	91cd:1fa3	w2d_startMapColorCycles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b7a7:0b17	FUN_b7a7_0b17	b7a7:0cca	76d4:0087	w2d_collectArmiesAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b7a7:0e26	FUN_b7a7_0e26	b7a7:0e85	820d:047a	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b944:0046	FUN_b944_0046	b944:0054	1c92:02b8	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b944:0046	FUN_b944_0046	b944:0066	1c92:02b8	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b944:0046	FUN_b944_0046	b944:0077	1c92:02b8	w2d_scenarioDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b944:0046	FUN_b944_0046	b944:0089	1c92:02b8	w2d_scenarioDice	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	bb16:0000	FUN_bb16_0000	bb16:00b4	91cd:1f66	w2d_stopMapColorCycles	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	bb16:0000	FUN_bb16_0000	bb16:0396	91cd:1fa3	w2d_startMapColorCycles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	bb16:0000	FUN_bb16_0000	bb16:03e5	bb69:1e94	w2d_clearFogTiles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	bb16:041d	FUN_bb16_041d	bb16:048a	bb69:1e94	w2d_clearFogTiles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	bb69:002d	FUN_bb69_002d	bb69:01bf	bb69:0014	w2d_redrawMapDisplay	Original DOS relative CALL

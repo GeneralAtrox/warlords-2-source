@@ -1178,6 +1178,10 @@ warlords2-deluxe	2.2	w2d_setupScenarioSites	8ed0:0000	8ed0:0502	w2d_lordsDistanc
 warlords2-deluxe	2.2	w2d_setupScenarioSites	8ed0:0000	8ed0:0528	w2d_scenarioDice	1dd4:02bf	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	w2d_setupScenarioSites	8ed0:0000	8ed0:053f	w2d_scenarioDice	1dd4:02bf	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	w2d_setupScenarioSites	8ed0:0000	8ed0:0565	w2d_scenarioDice	1dd4:02bf	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_startMapColorCycles	9158:1fa3	9158:1fae	w2d_xAddGroupColorCycle	2523:0a9c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_startMapColorCycles	9158:1fa3	9158:1fe1	w2d_xAddGroupColorCycle	2523:0a9c	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_stopMapColorCycles	9158:1f66	9158:1f6d	w2d_xStopColorCycle	2523:0afc	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_stopMapColorCycles	9158:1f66	9158:1f8a	w2d_xStopColorCycle	2523:0afc	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	w2d_testMovement	988c:0139	988c:0166	w2d_lordsDistance	6e3f:104f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	w2d_testMovement	988c:0139	988c:01a8	w2d_setMoveMemory	988c:0449	Original DOS relative CALL
 warlords2-deluxe	2.2	w2d_testMovement	988c:0139	988c:01df	w2d_checkStore	988c:1f6f	Original DOS relative CALL
@@ -1332,6 +1336,10 @@ warlords2-deluxe	2.2.3	w2d_setupScenarioSites	8f18:0000	8f18:0502	w2d_lordsDista
 warlords2-deluxe	2.2.3	w2d_setupScenarioSites	8f18:0000	8f18:0528	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	w2d_setupScenarioSites	8f18:0000	8f18:053f	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	w2d_setupScenarioSites	8f18:0000	8f18:0565	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_startMapColorCycles	91a0:1fa3	91a0:1fae	w2d_xAddGroupColorCycle	253f:0a9b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_startMapColorCycles	91a0:1fa3	91a0:1fe1	w2d_xAddGroupColorCycle	253f:0a9b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_stopMapColorCycles	91a0:1f66	91a0:1f6d	w2d_xStopColorCycle	253f:0afb	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_stopMapColorCycles	91a0:1f66	91a0:1f8a	w2d_xStopColorCycle	253f:0afb	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139	98d4:0166	w2d_lordsDistance	6e87:104f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139	98d4:01a8	w2d_setMoveMemory	98d4:0449	Original DOS relative CALL
 warlords2-deluxe	2.2.3	w2d_testMovement	98d4:0139	98d4:01df	w2d_checkStore	98d4:1f6f	Original DOS relative CALL
@@ -1486,6 +1494,10 @@ warlords2-deluxe	2.2.4	w2d_setupScenarioSites	8f1a:0000	8f1a:0502	w2d_lordsDista
 warlords2-deluxe	2.2.4	w2d_setupScenarioSites	8f1a:0000	8f1a:0528	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	w2d_setupScenarioSites	8f1a:0000	8f1a:053f	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	w2d_setupScenarioSites	8f1a:0000	8f1a:0565	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_startMapColorCycles	91a2:1fa3	91a2:1fae	w2d_xAddGroupColorCycle	253f:0a9b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_startMapColorCycles	91a2:1fa3	91a2:1fe1	w2d_xAddGroupColorCycle	253f:0a9b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_stopMapColorCycles	91a2:1f66	91a2:1f6d	w2d_xStopColorCycle	253f:0afb	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_stopMapColorCycles	91a2:1f66	91a2:1f8a	w2d_xStopColorCycle	253f:0afb	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139	98d6:0166	w2d_lordsDistance	6e89:104f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139	98d6:01a8	w2d_setMoveMemory	98d6:0449	Original DOS relative CALL
 warlords2-deluxe	2.2.4	w2d_testMovement	98d6:0139	98d6:01df	w2d_checkStore	98d6:1f6f	Original DOS relative CALL
@@ -1640,6 +1652,10 @@ warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioSites	8f1a:0000	8f1a:0502	w2d_lo
 warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioSites	8f1a:0000	8f1a:0528	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioSites	8f1a:0000	8f1a:053f	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	w2d_setupScenarioSites	8f1a:0000	8f1a:0565	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_startMapColorCycles	91a2:1fa3	91a2:1fae	w2d_xAddGroupColorCycle	253f:0a9b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_startMapColorCycles	91a2:1fa3	91a2:1fe1	w2d_xAddGroupColorCycle	253f:0a9b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_stopMapColorCycles	91a2:1f66	91a2:1f6d	w2d_xStopColorCycle	253f:0afb	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_stopMapColorCycles	91a2:1f66	91a2:1f8a	w2d_xStopColorCycle	253f:0afb	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139	98d6:0166	w2d_lordsDistance	6e89:104f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139	98d6:01a8	w2d_setMoveMemory	98d6:0449	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_testMovement	98d6:0139	98d6:01df	w2d_checkStore	98d6:1f6f	Original DOS relative CALL
@@ -1794,6 +1810,10 @@ warlords2-deluxe	2.2.5-demo	w2d_setupScenarioSites	8e14:0000	8e14:0502	w2d_lords
 warlords2-deluxe	2.2.5-demo	w2d_setupScenarioSites	8e14:0000	8e14:0528	w2d_scenarioDice	1c8c:02b7	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	w2d_setupScenarioSites	8e14:0000	8e14:053f	w2d_scenarioDice	1c8c:02b7	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	w2d_setupScenarioSites	8e14:0000	8e14:0565	w2d_scenarioDice	1c8c:02b7	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_startMapColorCycles	909c:1e96	909c:1ea1	w2d_xAddGroupColorCycle	23dc:0a98	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_startMapColorCycles	909c:1e96	909c:1ed4	w2d_xAddGroupColorCycle	23dc:0a98	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_stopMapColorCycles	909c:1e59	909c:1e60	w2d_xStopColorCycle	23dc:0af8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_stopMapColorCycles	909c:1e59	909c:1e7d	w2d_xStopColorCycle	23dc:0af8	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139	97ae:0166	w2d_lordsDistance	6e73:104f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139	97ae:01a8	w2d_setMoveMemory	97ae:0449	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	w2d_testMovement	97ae:0139	97ae:01df	w2d_checkStore	97ae:1f6f	Original DOS relative CALL
@@ -1949,6 +1969,10 @@ warlords2-deluxe	2.2.6	w2d_setupScenarioSites	8f45:0000	8f45:0502	w2d_lordsDista
 warlords2-deluxe	2.2.6	w2d_setupScenarioSites	8f45:0000	8f45:0528	w2d_scenarioDice	1c92:02b8	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	w2d_setupScenarioSites	8f45:0000	8f45:053f	w2d_scenarioDice	1c92:02b8	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	w2d_setupScenarioSites	8f45:0000	8f45:0565	w2d_scenarioDice	1c92:02b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_startMapColorCycles	91cd:1fa3	91cd:1fae	w2d_xAddGroupColorCycle	23e2:0a99	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_startMapColorCycles	91cd:1fa3	91cd:1fe1	w2d_xAddGroupColorCycle	23e2:0a99	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_stopMapColorCycles	91cd:1f66	91cd:1f6d	w2d_xStopColorCycle	23e2:0af9	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_stopMapColorCycles	91cd:1f66	91cd:1f8a	w2d_xStopColorCycle	23e2:0af9	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139	9901:0166	w2d_lordsDistance	6eb2:104f	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139	9901:01a8	w2d_setMoveMemory	9901:0449	Original DOS relative CALL
 warlords2-deluxe	2.2.6	w2d_testMovement	9901:0139	9901:01df	w2d_checkStore	9901:1f6f	Original DOS relative CALL

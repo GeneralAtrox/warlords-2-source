@@ -1,5 +1,6 @@
 """Replay a human order through the hidden native Deluxe window using the installed art."""
 import argparse
+from contextlib import contextmanager
 import ctypes as ct
 from ctypes import wintypes
 import os
@@ -67,20 +68,17 @@ def check_terrain(image, install):
     return checked
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("game", type=Path)
-    p.add_argument("install", type=Path)
-    args = p.parse_args()
+@contextmanager
+def open_board(args, scenario, orders):
     startup = subprocess.STARTUPINFO()
     startup.dwFlags = subprocess.STARTF_USESHOWWINDOW
     startup.wShowWindow = win32con.SW_HIDE
-    proc = subprocess.Popen([str(args.game.resolve()), "--new", str(args.install.resolve()), "ERYTHEA"],
+    proc = subprocess.Popen([str(args.game.resolve()), "--new", str(args.install.resolve()), scenario],
                             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                             env=dict(os.environ, W2D_RUNTIME_SEED="1"), startupinfo=startup,
                             creationflags=subprocess.CREATE_NO_WINDOW)
     try:
-        proc.stdin.write("start\nbegin\naccept\ndone\narmy 80\nmap\n")
+        proc.stdin.write("start\nbegin\naccept\ndone\n" + orders + "map\n")
         proc.stdin.flush()
         found = []
         def inspect(window, _):
@@ -101,6 +99,58 @@ def main():
         flags = win32con.SWP_NOSIZE | win32con.SWP_NOACTIVATE | win32con.SWP_NOZORDER | win32con.SWP_SHOWWINDOW
         win32gui.SetWindowPos(window, 0, -16000, -16000, 0, 0, flags)
         win32gui.UpdateWindow(window)
+        yield window, proc
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+            proc.wait()
+
+
+def check_animated_terrain(args):
+    # Goblin Camp starts at (86,72). Tile (82,74) contains nineteen palette
+    # entries in the dungeon cycle, outside any army or road overlay.
+    location = (74 * 112 + 82) * 2
+    tiles = (args.install / "SCENARIO/TOMB/TOMB.MAP").read_bytes()
+    tile = tiles[location]
+    with Image.open(args.install / f"TERRAIN/DUNGEON/SCEN{tile//16:02}.PCX") as sheet:
+        sprite = sheet.crop((tile % 16 * 40, 0, (tile % 16 + 1) * 40, 40))
+        samples = [(i % 40, 240 + i // 40, pen) for i, pen in enumerate(sprite.tobytes())
+                   if 8 <= i % 40 < 32 and 146 <= pen < 160]
+    assert len(samples) == 19
+    fgi = (args.install / "DATA/W2.FGI").read_bytes()
+    group = fgi.index(b"PALT.RES\0") + 128
+    directory = group + struct.unpack_from("<I", fgi, group + 4)[0]
+    rgb = directory + struct.unpack_from("<I", fgi, directory + 100)[0] + 2
+    colors = [tuple(v << 2 | v >> 4 for v in fgi[rgb+3*i:rgb+3*i+3]) for i in range(146,160)]
+    phases = [tuple(colors[(pen - 146 + phase) % 14] for _, _, pen in samples)
+              for phase in range(14)]
+    with open_board(args, "TOMB", "army 26\n") as (window, proc):
+        previous = None
+        transitions = 0
+        deadline = time.monotonic() + 4
+        while transitions < 4 and time.monotonic() < deadline:
+            frame = capture(window)
+            pixels = tuple(frame.getpixel((x, y)) for x, y, _ in samples)
+            if previous is None:
+                previous = phases.index(pixels)
+            elif pixels != phases[previous]:
+                previous = (previous + 1) % 14
+                assert pixels == phases[previous]
+                transitions += 1
+            time.sleep(0.025)
+        assert transitions == 4
+        win32gui.SendMessage(window, win32con.WM_KEYDOWN, win32con.VK_ESCAPE, 0)
+        proc.communicate("quit\n", timeout=8)
+        assert proc.returncode == 0
+        print(f"{len(samples)} dungeon pixels followed four successive original palette steps on the Windows board.")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("game", type=Path)
+    p.add_argument("install", type=Path)
+    args = p.parse_args()
+    with open_board(args, "ERYTHEA", "army 80\n") as (window, proc):
         first = capture(window)
         assert first.size == (360, 360), first.size
         checked = check_terrain(first, args.install)
@@ -116,10 +166,7 @@ def main():
         result = proc.communicate("armies\nquit\n", timeout=8)[0]
         assert proc.returncode == 0 and "80  unit 28  (85,8)  movement 0" in result, result
         print(f"{checked} installed map tiles matched their PCX pixels. Pan, selection and hero move survived the window handoff.")
-    finally:
-        if proc.poll() is None:
-            proc.kill()
-            proc.wait()
+    check_animated_terrain(args)
 
 
 if __name__ == "__main__":

@@ -5513,11 +5513,11 @@ warlords2-deluxe	2.2	2523:04f9	_xFadePortionToBlack	_xFadePortionToBlack	Origina
 warlords2-deluxe	2.2	2523:0515	_xFadePortionToColor	_xFadePortionToColor	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)	w2d_xFadePortionToColor	202
 warlords2-deluxe	2.2	2523:05df	FUN_2523_05df	_xFadePortionToPalette	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		347
 warlords2-deluxe	2.2	2523:073a	FUN_2523_073a	_xFadePortionToPaletteFile	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		134
-warlords2-deluxe	2.2	2523:07c0	FUN_2523_07c0	_xUpdateColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		577
-warlords2-deluxe	2.2	2523:0a01	FUN_2523_0a01	_xAddSingleColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		155
-warlords2-deluxe	2.2	2523:0a9c	FUN_2523_0a9c	_xAddGroupColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		96
-warlords2-deluxe	2.2	2523:0afc	FUN_2523_0afc	_xStopColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		67
-warlords2-deluxe	2.2	2523:0b3f	FUN_2523_0b3f	_xStopAllColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		30
+warlords2-deluxe	2.2	2523:07c0	FUN_2523_07c0	_xUpdateColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xUpdateColorCycle	577
+warlords2-deluxe	2.2	2523:0a01	FUN_2523_0a01	_xAddSingleColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xAddSingleColorCycle	155
+warlords2-deluxe	2.2	2523:0a9c	FUN_2523_0a9c	_xAddGroupColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xAddGroupColorCycle	96
+warlords2-deluxe	2.2	2523:0afc	FUN_2523_0afc	_xStopColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xStopColorCycle	67
+warlords2-deluxe	2.2	2523:0b3f	FUN_2523_0b3f	_xStopAllColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xStopAllColorCycle	30
 warlords2-deluxe	2.2	2523:0b5d	FUN_2523_0b5d				10
 warlords2-deluxe	2.2	2523:0b67	FUN_2523_0b67				10
 warlords2-deluxe	2.2	2523:0b71	FUN_2523_0b71			w2d_xSetPal	73
@@ -6598,8 +6598,8 @@ warlords2-deluxe	2.2	9158:1ec6	FUN_9158_1ec6				34
 warlords2-deluxe	2.2	9158:1ee8	FUN_9158_1ee8				66
 warlords2-deluxe	2.2	9158:1f2a	FUN_9158_1f2a				9
 warlords2-deluxe	2.2	9158:1f33	FUN_9158_1f33				51
-warlords2-deluxe	2.2	9158:1f66	FUN_9158_1f66				61
-warlords2-deluxe	2.2	9158:1fa3	FUN_9158_1fa3				100
+warlords2-deluxe	2.2	9158:1f66	FUN_9158_1f66			w2d_stopMapColorCycles	61
+warlords2-deluxe	2.2	9158:1fa3	FUN_9158_1fa3			w2d_startMapColorCycles	100
 warlords2-deluxe	2.2	9158:2007	FUN_9158_2007				362
 warlords2-deluxe	2.2	9158:2171	FUN_9158_2171				140
 warlords2-deluxe	2.2	9158:21fd	FUN_9158_21fd				15
@@ -7948,11 +7948,11 @@ warlords2-deluxe	2.2.3	253f:04f8	_xFadePortionToBlack	_xFadePortionToBlack	Origi
 warlords2-deluxe	2.2.3	253f:0514	_xFadePortionToColor	_xFadePortionToColor	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)	w2d_xFadePortionToColor	202
 warlords2-deluxe	2.2.3	253f:05de	FUN_253f_05de	_xFadePortionToPalette	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		347
 warlords2-deluxe	2.2.3	253f:0739	FUN_253f_0739	_xFadePortionToPaletteFile	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		134
-warlords2-deluxe	2.2.3	253f:07bf	FUN_253f_07bf	_xUpdateColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		577
-warlords2-deluxe	2.2.3	253f:0a00	FUN_253f_0a00	_xAddSingleColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		155
-warlords2-deluxe	2.2.3	253f:0a9b	FUN_253f_0a9b	_xAddGroupColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		96
-warlords2-deluxe	2.2.3	253f:0afb	FUN_253f_0afb	_xStopColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		67
-warlords2-deluxe	2.2.3	253f:0b3e	FUN_253f_0b3e	_xStopAllColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		30
+warlords2-deluxe	2.2.3	253f:07bf	FUN_253f_07bf	_xUpdateColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xUpdateColorCycle	577
+warlords2-deluxe	2.2.3	253f:0a00	FUN_253f_0a00	_xAddSingleColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xAddSingleColorCycle	155
+warlords2-deluxe	2.2.3	253f:0a9b	FUN_253f_0a9b	_xAddGroupColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xAddGroupColorCycle	96
+warlords2-deluxe	2.2.3	253f:0afb	FUN_253f_0afb	_xStopColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xStopColorCycle	67
+warlords2-deluxe	2.2.3	253f:0b3e	FUN_253f_0b3e	_xStopAllColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xStopAllColorCycle	30
 warlords2-deluxe	2.2.3	253f:0b5c	FUN_253f_0b5c				10
 warlords2-deluxe	2.2.3	253f:0b66	FUN_253f_0b66				10
 warlords2-deluxe	2.2.3	253f:0b70	FUN_253f_0b70			w2d_xSetPal	73
@@ -9042,8 +9042,8 @@ warlords2-deluxe	2.2.3	91a0:1ec6	FUN_91a0_1ec6				34
 warlords2-deluxe	2.2.3	91a0:1ee8	FUN_91a0_1ee8				66
 warlords2-deluxe	2.2.3	91a0:1f2a	FUN_91a0_1f2a				9
 warlords2-deluxe	2.2.3	91a0:1f33	FUN_91a0_1f33				51
-warlords2-deluxe	2.2.3	91a0:1f66	FUN_91a0_1f66				61
-warlords2-deluxe	2.2.3	91a0:1fa3	FUN_91a0_1fa3				100
+warlords2-deluxe	2.2.3	91a0:1f66	FUN_91a0_1f66			w2d_stopMapColorCycles	61
+warlords2-deluxe	2.2.3	91a0:1fa3	FUN_91a0_1fa3			w2d_startMapColorCycles	100
 warlords2-deluxe	2.2.3	91a0:2007	FUN_91a0_2007				362
 warlords2-deluxe	2.2.3	91a0:2171	FUN_91a0_2171				140
 warlords2-deluxe	2.2.3	91a0:21fd	FUN_91a0_21fd				15
@@ -10404,11 +10404,11 @@ warlords2-deluxe	2.2.4	253f:04f8	_xFadePortionToBlack	_xFadePortionToBlack	Origi
 warlords2-deluxe	2.2.4	253f:0514	_xFadePortionToColor	_xFadePortionToColor	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)	w2d_xFadePortionToColor	202
 warlords2-deluxe	2.2.4	253f:05de	FUN_253f_05de	_xFadePortionToPalette	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		347
 warlords2-deluxe	2.2.4	253f:0739	FUN_253f_0739	_xFadePortionToPaletteFile	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		134
-warlords2-deluxe	2.2.4	253f:07bf	FUN_253f_07bf	_xUpdateColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		577
-warlords2-deluxe	2.2.4	253f:0a00	FUN_253f_0a00	_xAddSingleColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		155
-warlords2-deluxe	2.2.4	253f:0a9b	FUN_253f_0a9b	_xAddGroupColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		96
-warlords2-deluxe	2.2.4	253f:0afb	FUN_253f_0afb	_xStopColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		67
-warlords2-deluxe	2.2.4	253f:0b3e	FUN_253f_0b3e	_xStopAllColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		30
+warlords2-deluxe	2.2.4	253f:07bf	FUN_253f_07bf	_xUpdateColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xUpdateColorCycle	577
+warlords2-deluxe	2.2.4	253f:0a00	FUN_253f_0a00	_xAddSingleColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xAddSingleColorCycle	155
+warlords2-deluxe	2.2.4	253f:0a9b	FUN_253f_0a9b	_xAddGroupColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xAddGroupColorCycle	96
+warlords2-deluxe	2.2.4	253f:0afb	FUN_253f_0afb	_xStopColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xStopColorCycle	67
+warlords2-deluxe	2.2.4	253f:0b3e	FUN_253f_0b3e	_xStopAllColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xStopAllColorCycle	30
 warlords2-deluxe	2.2.4	253f:0b5c	FUN_253f_0b5c				10
 warlords2-deluxe	2.2.4	253f:0b66	FUN_253f_0b66				10
 warlords2-deluxe	2.2.4	253f:0b70	FUN_253f_0b70			w2d_xSetPal	73
@@ -11514,8 +11514,8 @@ warlords2-deluxe	2.2.4	91a2:1ec6	FUN_91a2_1ec6				34
 warlords2-deluxe	2.2.4	91a2:1ee8	FUN_91a2_1ee8				66
 warlords2-deluxe	2.2.4	91a2:1f2a	FUN_91a2_1f2a				9
 warlords2-deluxe	2.2.4	91a2:1f33	FUN_91a2_1f33				51
-warlords2-deluxe	2.2.4	91a2:1f66	FUN_91a2_1f66				61
-warlords2-deluxe	2.2.4	91a2:1fa3	FUN_91a2_1fa3				100
+warlords2-deluxe	2.2.4	91a2:1f66	FUN_91a2_1f66			w2d_stopMapColorCycles	61
+warlords2-deluxe	2.2.4	91a2:1fa3	FUN_91a2_1fa3			w2d_startMapColorCycles	100
 warlords2-deluxe	2.2.4	91a2:2007	FUN_91a2_2007				362
 warlords2-deluxe	2.2.4	91a2:2171	FUN_91a2_2171				140
 warlords2-deluxe	2.2.4	91a2:21fd	FUN_91a2_21fd				15
@@ -12888,11 +12888,11 @@ warlords2-deluxe	2.2.4-fast-pc	253f:04f8	_xFadePortionToBlack	_xFadePortionToBla
 warlords2-deluxe	2.2.4-fast-pc	253f:0514	_xFadePortionToColor	_xFadePortionToColor	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)	w2d_xFadePortionToColor	202
 warlords2-deluxe	2.2.4-fast-pc	253f:05de	FUN_253f_05de	_xFadePortionToPalette	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		347
 warlords2-deluxe	2.2.4-fast-pc	253f:0739	FUN_253f_0739	_xFadePortionToPaletteFile	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		134
-warlords2-deluxe	2.2.4-fast-pc	253f:07bf	FUN_253f_07bf	_xUpdateColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		577
-warlords2-deluxe	2.2.4-fast-pc	253f:0a00	FUN_253f_0a00	_xAddSingleColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		155
-warlords2-deluxe	2.2.4-fast-pc	253f:0a9b	FUN_253f_0a9b	_xAddGroupColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		96
-warlords2-deluxe	2.2.4-fast-pc	253f:0afb	FUN_253f_0afb	_xStopColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		67
-warlords2-deluxe	2.2.4-fast-pc	253f:0b3e	FUN_253f_0b3e	_xStopAllColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		30
+warlords2-deluxe	2.2.4-fast-pc	253f:07bf	FUN_253f_07bf	_xUpdateColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xUpdateColorCycle	577
+warlords2-deluxe	2.2.4-fast-pc	253f:0a00	FUN_253f_0a00	_xAddSingleColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xAddSingleColorCycle	155
+warlords2-deluxe	2.2.4-fast-pc	253f:0a9b	FUN_253f_0a9b	_xAddGroupColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xAddGroupColorCycle	96
+warlords2-deluxe	2.2.4-fast-pc	253f:0afb	FUN_253f_0afb	_xStopColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xStopColorCycle	67
+warlords2-deluxe	2.2.4-fast-pc	253f:0b3e	FUN_253f_0b3e	_xStopAllColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xStopAllColorCycle	30
 warlords2-deluxe	2.2.4-fast-pc	253f:0b5c	FUN_253f_0b5c				10
 warlords2-deluxe	2.2.4-fast-pc	253f:0b66	FUN_253f_0b66				10
 warlords2-deluxe	2.2.4-fast-pc	253f:0b70	FUN_253f_0b70			w2d_xSetPal	73
@@ -13980,8 +13980,8 @@ warlords2-deluxe	2.2.4-fast-pc	91a2:1ec6	FUN_91a2_1ec6				34
 warlords2-deluxe	2.2.4-fast-pc	91a2:1ee8	FUN_91a2_1ee8				66
 warlords2-deluxe	2.2.4-fast-pc	91a2:1f2a	FUN_91a2_1f2a				9
 warlords2-deluxe	2.2.4-fast-pc	91a2:1f33	FUN_91a2_1f33				51
-warlords2-deluxe	2.2.4-fast-pc	91a2:1f66	FUN_91a2_1f66				61
-warlords2-deluxe	2.2.4-fast-pc	91a2:1fa3	FUN_91a2_1fa3				100
+warlords2-deluxe	2.2.4-fast-pc	91a2:1f66	FUN_91a2_1f66			w2d_stopMapColorCycles	61
+warlords2-deluxe	2.2.4-fast-pc	91a2:1fa3	FUN_91a2_1fa3			w2d_startMapColorCycles	100
 warlords2-deluxe	2.2.4-fast-pc	91a2:2007	FUN_91a2_2007				362
 warlords2-deluxe	2.2.4-fast-pc	91a2:2171	FUN_91a2_2171				140
 warlords2-deluxe	2.2.4-fast-pc	91a2:21fd	FUN_91a2_21fd				15
@@ -15305,11 +15305,11 @@ warlords2-deluxe	2.2.5-demo	23dc:04f5	_xFadePortionToBlack	_xFadePortionToBlack	
 warlords2-deluxe	2.2.5-demo	23dc:0511	_xFadePortionToColor	_xFadePortionToColor	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)	w2d_xFadePortionToColor	202
 warlords2-deluxe	2.2.5-demo	23dc:05db	FUN_23dc_05db	_xFadePortionToPalette	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		347
 warlords2-deluxe	2.2.5-demo	23dc:0736	FUN_23dc_0736	_xFadePortionToPaletteFile	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		134
-warlords2-deluxe	2.2.5-demo	23dc:07bc	FUN_23dc_07bc	_xUpdateColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		577
-warlords2-deluxe	2.2.5-demo	23dc:09fd	FUN_23dc_09fd	_xAddSingleColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		155
-warlords2-deluxe	2.2.5-demo	23dc:0a98	FUN_23dc_0a98	_xAddGroupColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		96
-warlords2-deluxe	2.2.5-demo	23dc:0af8	FUN_23dc_0af8	_xStopColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		67
-warlords2-deluxe	2.2.5-demo	23dc:0b3b	FUN_23dc_0b3b	_xStopAllColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		30
+warlords2-deluxe	2.2.5-demo	23dc:07bc	FUN_23dc_07bc	_xUpdateColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xUpdateColorCycle	577
+warlords2-deluxe	2.2.5-demo	23dc:09fd	FUN_23dc_09fd	_xAddSingleColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xAddSingleColorCycle	155
+warlords2-deluxe	2.2.5-demo	23dc:0a98	FUN_23dc_0a98	_xAddGroupColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xAddGroupColorCycle	96
+warlords2-deluxe	2.2.5-demo	23dc:0af8	FUN_23dc_0af8	_xStopColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xStopColorCycle	67
+warlords2-deluxe	2.2.5-demo	23dc:0b3b	FUN_23dc_0b3b	_xStopAllColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xStopAllColorCycle	30
 warlords2-deluxe	2.2.5-demo	23dc:0b59	FUN_23dc_0b59				10
 warlords2-deluxe	2.2.5-demo	23dc:0b63	FUN_23dc_0b63				10
 warlords2-deluxe	2.2.5-demo	23dc:0b6d	FUN_23dc_0b6d			w2d_xSetPal	73
@@ -16417,8 +16417,8 @@ warlords2-deluxe	2.2.5-demo	909c:1db9	FUN_909c_1db9				34
 warlords2-deluxe	2.2.5-demo	909c:1ddb	FUN_909c_1ddb				66
 warlords2-deluxe	2.2.5-demo	909c:1e1d	FUN_909c_1e1d				9
 warlords2-deluxe	2.2.5-demo	909c:1e26	FUN_909c_1e26				51
-warlords2-deluxe	2.2.5-demo	909c:1e59	FUN_909c_1e59				61
-warlords2-deluxe	2.2.5-demo	909c:1e96	FUN_909c_1e96				100
+warlords2-deluxe	2.2.5-demo	909c:1e59	FUN_909c_1e59			w2d_stopMapColorCycles	61
+warlords2-deluxe	2.2.5-demo	909c:1e96	FUN_909c_1e96			w2d_startMapColorCycles	100
 warlords2-deluxe	2.2.5-demo	909c:1efa	FUN_909c_1efa				362
 warlords2-deluxe	2.2.5-demo	909c:2064	FUN_909c_2064				140
 warlords2-deluxe	2.2.5-demo	909c:20f0	FUN_909c_20f0				15
@@ -17739,11 +17739,11 @@ warlords2-deluxe	2.2.6	23e2:04f6	_xFadePortionToBlack	_xFadePortionToBlack	Origi
 warlords2-deluxe	2.2.6	23e2:0512	_xFadePortionToColor	_xFadePortionToColor	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)	w2d_xFadePortionToColor	202
 warlords2-deluxe	2.2.6	23e2:05dc	FUN_23e2_05dc	_xFadePortionToPalette	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		347
 warlords2-deluxe	2.2.6	23e2:0737	FUN_23e2_0737	_xFadePortionToPaletteFile	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		134
-warlords2-deluxe	2.2.6	23e2:07bd	FUN_23e2_07bd	_xUpdateColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		577
-warlords2-deluxe	2.2.6	23e2:09fe	FUN_23e2_09fe	_xAddSingleColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		155
-warlords2-deluxe	2.2.6	23e2:0a99	FUN_23e2_0a99	_xAddGroupColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		96
-warlords2-deluxe	2.2.6	23e2:0af9	FUN_23e2_0af9	_xStopColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		67
-warlords2-deluxe	2.2.6	23e2:0b3c	FUN_23e2_0b3c	_xStopAllColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		30
+warlords2-deluxe	2.2.6	23e2:07bd	FUN_23e2_07bd	_xUpdateColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xUpdateColorCycle	577
+warlords2-deluxe	2.2.6	23e2:09fe	FUN_23e2_09fe	_xAddSingleColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xAddSingleColorCycle	155
+warlords2-deluxe	2.2.6	23e2:0a99	FUN_23e2_0a99	_xAddGroupColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xAddGroupColorCycle	96
+warlords2-deluxe	2.2.6	23e2:0af9	FUN_23e2_0af9	_xStopColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xStopColorCycle	67
+warlords2-deluxe	2.2.6	23e2:0b3c	FUN_23e2_0b3c	_xStopAllColorCycle	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)	w2d_xStopAllColorCycle	30
 warlords2-deluxe	2.2.6	23e2:0b5a	FUN_23e2_0b5a				10
 warlords2-deluxe	2.2.6	23e2:0b64	FUN_23e2_0b64				10
 warlords2-deluxe	2.2.6	23e2:0b6e	FUN_23e2_0b6e			w2d_xSetPal	73
@@ -18854,8 +18854,8 @@ warlords2-deluxe	2.2.6	91cd:1ec6	FUN_91cd_1ec6				34
 warlords2-deluxe	2.2.6	91cd:1ee8	FUN_91cd_1ee8				66
 warlords2-deluxe	2.2.6	91cd:1f2a	FUN_91cd_1f2a				9
 warlords2-deluxe	2.2.6	91cd:1f33	FUN_91cd_1f33				51
-warlords2-deluxe	2.2.6	91cd:1f66	FUN_91cd_1f66				61
-warlords2-deluxe	2.2.6	91cd:1fa3	FUN_91cd_1fa3				100
+warlords2-deluxe	2.2.6	91cd:1f66	FUN_91cd_1f66			w2d_stopMapColorCycles	61
+warlords2-deluxe	2.2.6	91cd:1fa3	FUN_91cd_1fa3			w2d_startMapColorCycles	100
 warlords2-deluxe	2.2.6	91cd:2007	FUN_91cd_2007				362
 warlords2-deluxe	2.2.6	91cd:2171	FUN_91cd_2171				140
 warlords2-deluxe	2.2.6	91cd:21fd	FUN_91cd_21fd				15

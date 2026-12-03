@@ -2,6 +2,8 @@
 #define WARLORDS2_DELUXE_COMPUTER_CITIES_H
 #include "saved_player.h"
 
+#define W2D_GARRISON_LIMIT 16
+
 int16_t w2d_findNextStandingArmy(const W2DArmyMap *map, int16_t side, W2DPoint *cursor);
 void w2d_markFlyerProduction(const W2DSavedCitySession *session, W2DComputerPlan *plan);
 void w2d_rateComputerProduction(W2DSavedCitySession *session, int active_assault);

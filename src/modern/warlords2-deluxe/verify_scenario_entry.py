@@ -64,11 +64,12 @@ def main():
                 'Army 80 at (85,8), movement 0.', 'Turn 1, side 1, 101 gold.',
                 'Nick the Fierce offers to join you at Trogaar.', '66  Trogaar', 'Side 1 is ready for orders.'))
     print('Erythea catalog, opening hero, capital production, army movement and second local side passed.')
-    result=play(args,[str(index),'computer 1','sides','start','begin','accept','done','army 80','move 85 8','end',
+    campaign=([str(index),'computer 1','sides','start','begin','accept','done','army 80','move 85 8','end',
                       'begin','accept','build 2','done','army 15','move 41 86','armies','end'] +
                      ['begin','decline','done','end']*5 +
                      ['begin','end','begin','army 15','move 40 86','city 47','end'] +
-                     ['begin','end']*75 + ['begin','army 15','quit'])
+                     ['begin','end']*75 + ['begin','army 15','end'] + ['begin','end']*2 + ['begin'])
+    result=play(args,campaign+['decline','end','begin','end','begin','army 15','quit'])
     check_text(result,['Stone Giants         computer','Sir Accolon offers to join you at Mirea.',
                        'Army 80 at (85,8), movement 0.','Turn 1, computer side 1, 101 gold.',
                        'Computer hero 81 ordered to Ussyrus Stone. Now at (47,110), movement 0.',
@@ -120,8 +121,14 @@ def main():
                        'Ussyrus is training unit 10 (3 turns remaining).', 'Turn 12, side 2, 325 gold.',
                        'Turn 13, computer side 1, 5511 gold.', 'Blackoak is training unit 26 (4 turns remaining).',
                        '81  unit 28  (76,141)  movement 1  strength 6', 'Turn 13, side 2, 327 gold.',
-                       'Side 2 is ready for orders.', 'Army 15 selected at (40,86).'])
-    print('Erythea completed thirteen Stone Giants turns and returned control to the Dwarves after each.')
+                       'Side 2 is ready for orders.', 'Army 15 selected at (40,86).',
+                       "Janus Ebon offers to join you at Doom's Keep for 341 gold.",
+                       'Turn 14, computer side 1, 6129 gold.', 'continued toward Ferarth. Now at (76,141)',
+                       'Turn 14, side 2, 322 gold.'])
+    accepted=play(args,campaign+['accept','armies','quit'])
+    check_text(accepted,["Janus Ebon offers to join you at Doom's Keep for 341 gold.",
+                         'Side 7 is ready for orders.', '43  unit 28  (18,20)', '60  unit 25  (18,20)'])
+    print('Erythea completed fourteen Stone Giants turns, including both answers to the paid hero offer.')
     def lesson(name):
         lines=(install/'SCENARIO/TUTORIA'/(name+'.GFX')).read_bytes().splitlines()
         return '\n'.join(line.split(b'|')[1].decode('cp437') for line in lines if line.startswith((b'#C',b'#L')))

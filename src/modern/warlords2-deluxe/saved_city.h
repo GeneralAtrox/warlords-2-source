@@ -28,4 +28,6 @@ int w2d_finishLocalConquest(W2DSavedCitySession *session, W2DConquestChoice choi
 void w2d_countCitiesBySide(const W2DCityRecord *cities, int16_t count, int16_t totals[8]);
 int w2d_endSavedTurn(W2DSavedCitySession *session);
 int w2d_beginSavedTurn(W2DSavedCitySession *session);
+/* Returns 1 for orders, 2 for a pending hero offer, or 0 if the turn cannot start. */
+int w2d_beginInstalledSavedTurn(W2DSavedCitySession *session, const char *install);
 #endif

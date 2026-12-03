@@ -246,6 +246,47 @@ static void place_recruited_ally(W2DSavedCitySession *s, W2DPoint at, int type)
     }
 }
 
+static int load_later_hero_offer(W2DSavedCitySession *s, const char *install, int cities, int use_plan,
+                                 uint32_t *seed, int *city, char name[20], uint8_t *female)
+{
+    int side=s->world.side, roll=w2d_xDice(seed,1,(int16_t)cities,0), fallback=-1;
+    for (int i=0; i<s->game.city_count; ++i)
+        if (s->game.cities[i].bytes[21]==side && --roll==0) { fallback=i; break; }
+    if (fallback<0) return 0;
+    FILE *names=w2d_openScenarioHeroNames(install,s->scenario,side);
+    if (!names) return 0;
+    int count=0, ch;
+    while ((ch=fgetc(names))!=EOF) if (ch=='#') ++count;
+    rewind(names);
+    int offered=count>0 && count<=32767 && read_hero_name(names,count,seed,name,female);
+    *city=use_plan ? rank_recruitment_city(s,fallback,seed) : fallback;
+    rewind(names);
+    offered=offered && read_hero_name(names,count,seed,name,female);
+    fclose(names);
+    return offered;
+}
+
+static int recruit_later_hero(W2DSavedCitySession *s, int price, uint32_t seed)
+{
+    W2DSavedPlayer *p=s->player;
+    int side=s->world.side;
+    int type=choose_hero_ally_type(p,&seed);
+    int roll=w2d_xDice(&seed,1,100,0);
+    int allies=roll<70 ? 1 : roll<95 ? 2 : 3;
+    int free_slots=0;
+    for (int i=0; i<s->production.capacity && free_slots<=allies; ++i)
+        free_slots+=s->map.armies[i].owner==-1;
+    if (free_slots<=allies) return 0;
+    W2DPoint arrival;
+    if (!recruit_hero(s,&arrival)) return 0;
+    s->game.gold[side]-=(int16_t)price;
+    put16(p->state+0x185+20*side,s->game.gold[side]);
+    p->seed=seed;
+    for (int i=0; i<allies; ++i) place_recruited_ally(s,arrival,type);
+    put16(p->state+0x181,s->map.army_count);
+    return 1;
+}
+
 int w2d_recruitLaterComputerHero(W2DSavedCitySession *s, const char *install)
 {
     W2DSavedPlayer *p=s->player;
@@ -256,40 +297,41 @@ int w2d_recruitLaterComputerHero(W2DSavedCitySession *s, const char *install)
         p->seed=seed;
         return 1;
     }
-    int side=s->world.side, roll=w2d_xDice(&seed,1,(int16_t)cities,0), fallback=-1;
-    for (int i=0; i<s->game.city_count; ++i)
-        if (s->game.cities[i].bytes[21]==side && --roll==0) { fallback=i; break; }
-    if (fallback<0) return 0;
-    FILE *names=w2d_openScenarioHeroNames(install,s->scenario,side);
-    if (!names) return 0;
-    int count=0, ch;
-    while ((ch=fgetc(names))!=EOF) if (ch=='#') ++count;
-    rewind(names);
+    int city;
     char name[20];
     uint8_t female;
-    int offered=count>0 && count<=32767 && read_hero_name(names,count,&seed,name,&female);
-    int city=rank_recruitment_city(s,fallback,&seed);
-    rewind(names);
-    offered=offered && read_hero_name(names,count,&seed,name,&female);
-    fclose(names);
-    if (!offered) return 0;
-    int type=choose_hero_ally_type(p,&seed);
-    roll=w2d_xDice(&seed,1,100,0);
-    int allies=roll<70 ? 1 : roll<95 ? 2 : 3;
-    int free_slots=0;
-    for (int i=0; i<s->production.capacity && free_slots<=allies; ++i)
-        free_slots+=s->map.armies[i].owner==-1;
-    if (free_slots<=allies) return 0;
+    if (!load_later_hero_offer(s,install,cities,1,&seed,&city,name,&female)) return 0;
     p->hero_city=(int16_t)city;
     strcpy(p->hero_name,name);
     p->hero_female=female;
-    W2DPoint arrival;
-    if (!recruit_hero(s,&arrival)) return 0;
-    s->game.gold[side]-=(int16_t)price;
-    put16(p->state+0x185+20*side,s->game.gold[side]);
+    return recruit_later_hero(s,price,seed);
+}
+
+int w2d_prepareInstalledLaterHeroOffer(W2DSavedCitySession *s, const char *install, int price,
+                                      int cities, uint32_t seed)
+{
+    W2DSavedPlayer *p=s->player;
+    int city;
+    char name[20];
+    uint8_t female;
+    if (!load_later_hero_offer(s,install,cities,0,&seed,&city,name,&female)) return 0;
+    p->hero_city=(int16_t)city;
+    strcpy(p->hero_name,name);
+    p->hero_female=female;
+    p->hero_offer_price=(int16_t)price;
     p->seed=seed;
-    for (int i=0; i<allies; ++i) place_recruited_ally(s,arrival,type);
-    put16(p->state+0x181,s->map.army_count);
+    p->turn_dialog=2;
+    return 1;
+}
+
+int w2d_answerLaterHero(W2DSavedCitySession *s, int accepted)
+{
+    W2DSavedPlayer *p=s->player;
+    if (!p || p->turn_dialog!=2 || s->turn<=1) return 0;
+    if (accepted && p->hero_offer_price && !recruit_later_hero(s,p->hero_offer_price,p->seed)) return 0;
+    p->hero_offer_price=0;
+    if (w2d_runLocalCityProduction(&s->production,s->turn)<0) return 0;
+    p->turn_dialog=0;
     return 1;
 }
 

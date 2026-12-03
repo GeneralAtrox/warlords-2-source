@@ -438,16 +438,25 @@ int w2d_beginComputerOpening(W2DSavedCitySession *s, const char *install)
     return 1;
 }
 
-int w2d_beginSavedTurn(W2DSavedCitySession *s)
+int w2d_beginInstalledSavedTurn(W2DSavedCitySession *s, const char *install)
 {
     W2DSavedPlayer *p = s->player;
-    if (!p || !p->turn_dialog || s->turn <= 1 || w2d_savedWord(p->state + 0x15d))
+    if (!p || p->turn_dialog!=1 || s->turn<=1 || w2d_savedWord(p->state+0x15d))
         return 0;
     uint32_t seed = p->seed;
-    if (!check_hero_promotions(s,0) || w2d_laterHeroOfferPrice(s,&seed,NULL)) return 0;
+    if (!check_hero_promotions(s,0)) return 0;
+    int cities;
+    int price=w2d_laterHeroOfferPrice(s,&seed,&cities);
+    if (price)
+        return install && w2d_prepareInstalledLaterHeroOffer(s,install,price,cities,seed) ? 2 : 0;
     if (w2d_runLocalCityProduction(&s->production, s->turn) < 0)
         return 0;
     p->seed = seed;
     p->turn_dialog = 0;
     return 1;
+}
+
+int w2d_beginSavedTurn(W2DSavedCitySession *s)
+{
+    return w2d_beginInstalledSavedTurn(s,NULL);
 }

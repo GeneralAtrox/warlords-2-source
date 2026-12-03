@@ -323,7 +323,7 @@ def main():
         assert sum('verify_computer_cities.py' in r['comparison'] for r in coverage)==7
         assert sum('verify_neutral_orders.py' in r['comparison'] for r in coverage)==11
         assert sum('verify_computer_handoff.py' in r['comparison'] for r in coverage)==12
-        assert sum('verify_later_turn.py' in r['comparison'] for r in coverage)==81
+        assert sum('verify_later_turn.py' in r['comparison'] for r in coverage)==87
         ranges=[r for r in coverage if any(name in r['comparison'] for name in
                 ('verify_first_turn.py','verify_tutorial.py','verify_local_battle.py','verify_computer_turn.py','verify_strategic.py','verify_computer_hero.py','verify_computer_cities.py','verify_neutral_orders.py','verify_computer_handoff.py','verify_later_turn.py'))]
         for r in ranges:
@@ -403,7 +403,7 @@ def main():
                                 direct_hero_checks(o)
                                 o.strategy.compare_reset_inputs()
                         finally: lib.w2d_freeSavedCitySession(ct.byref(o.session))
-                    print(version,'first-turn clocks, thirteenth-turn return to the Dwarves and alternate-roster ally rescue matched',flush=True)
+                    print(version,'first-turn clocks, fourteenth-turn return to the Dwarves and alternate-roster ally rescue matched',flush=True)
         assert checked,(version,guarded)
         print(f'{version}: {len(checked)} first human starts with both hero decisions matched; '
               f'{len(guarded)} guarded scenarios {guarded}.',flush=True)

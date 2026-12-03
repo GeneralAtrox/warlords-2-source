@@ -38,6 +38,7 @@ typedef struct W2DSavedPlayer {
     int16_t income_balance;
     void *mission_scratch_context;
     int (*mission_slot_one_scratch)(void *context);
+    int16_t hero_offer_price;
 } W2DSavedPlayer;
 
 int16_t w2d_savedWord(const uint8_t *data);

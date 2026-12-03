@@ -263,7 +263,7 @@ static void track_rally_assault_commander(W2DSavedCitySession *s, uint8_t *recor
     if (slot<0) return;
 
     int commander=-1, highest=-1;
-    for (int i=0; i<count; ++i) {
+    for (int i=count; i-- > 0;) {
         const W2DArmy *army=troops[i];
         int strength=(int8_t)army->bytes8to11[0];
         if (army->type==28 || strength>highest) {

@@ -115,9 +115,19 @@ static void run_computer_opening(W2DSavedCitySession *s, const char *install)
         if (site>=0)
             printf("Computer hero %d ordered to %.20s. Now at (%d,%d), movement %d.\n",
                    hero,(const char *)p->state+0x815+31*site,a->position.x,a->position.y,a->movement);
-        else
-            printf("Computer hero %d continued toward %.20s. Now at (%d,%d), movement %d.\n",
-                   hero,(const char *)p->state+0x815+31*(a->bytes14to17[1]>>1),a->position.x,a->position.y,a->movement);
+        else {
+            int target=a->bytes14to17[1]>>1;
+            int mission=a->bytes14to17[0]&15;
+            const char *destination=NULL;
+            if (mission==1 && target<s->game.city_count)
+                destination=(const char *)s->game.cities[target].bytes+4;
+            else if (target<s->map.ruin_count)
+                destination=(const char *)p->state+0x815+31*target;
+            if (destination)
+                printf("Computer hero %d continued toward %.20s. Now at (%d,%d), movement %d.\n",hero,
+                       destination,a->position.x,a->position.y,a->movement);
+            else printf("Computer hero %d stayed at (%d,%d), movement %d.\n",hero,a->position.x,a->position.y,a->movement);
+        }
         if (p->turn_dialog==W2D_COMPUTER_SITE_ARRIVAL) puts("Computer turn reached the site search.");
         if (p->turn_dialog==W2D_COMPUTER_MOVE_RESULT) puts("Computer turn reached an unresolved movement result.");
         if (p->turn_dialog==W2D_COMPUTER_HERO_ORDERED) {
@@ -392,7 +402,12 @@ int main(int argc, char **argv)
                     if (*name && w2d_setOfferedHeroName(&s,name)) printf("Offered hero: %s.\n",name);
                     else puts("Enter a name of 1 to 19 characters.");
                 } else if (!strcmp(command,"accept") || !strcmp(command,"decline")) {
-                    if (w2d_answerStartingHero(&s,!strcmp(command,"accept"))) {
+                    if (s.turn>1) {
+                        if (w2d_answerLaterHero(&s,!strcmp(command,"accept"))) {
+                            at_turn_dialog=0;
+                            printf("Side %d is ready for orders.\n",s.world.side);
+                        } else puts("Unable to complete the hero offer and start this turn.");
+                    } else if (w2d_answerStartingHero(&s,!strcmp(command,"accept"))) {
                         at_turn_dialog = 3;
                         city_info(&s);
                         puts("Use build SLOT, stop or done to close the city.");
@@ -405,7 +420,13 @@ int main(int argc, char **argv)
                            s.player->hero_name,(char *)s.game.cities[s.player->hero_city].bytes + 4);
                 } else puts("Unable to prepare the opening hero offer for this side.");
             } else if (!strcmp(command, "begin")) {
-                if (w2d_beginSavedTurn(&s)) {
+                int result=w2d_beginInstalledSavedTurn(&s,install);
+                if (result==2) {
+                    at_turn_dialog=2;
+                    printf("%s offers to join you at %.16s for %d gold. Use name NAME, accept or decline.\n",
+                           s.player->hero_name,(char *)s.game.cities[s.player->hero_city].bytes+4,
+                           s.player->hero_offer_price);
+                } else if (result==1) {
                     at_turn_dialog = 0;
                     printf("Side %d is ready for orders.\n",s.world.side);
                 } else puts("This turn requires an additional hero, victory or recruitment decision.");

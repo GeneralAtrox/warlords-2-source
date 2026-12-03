@@ -9,6 +9,9 @@ int w2d_openScenarioSession(const W2DScenario *scenario, const W2DArmy *armies,
 int w2d_offerInstalledStartingHero(W2DSavedCitySession *session, const char *install);
 int w2d_laterHeroOfferPrice(const W2DSavedCitySession *session, uint32_t *seed, int *cities);
 int w2d_recruitLaterComputerHero(W2DSavedCitySession *session, const char *install);
+int w2d_prepareInstalledLaterHeroOffer(W2DSavedCitySession *session, const char *install, int price,
+                                      int cities, uint32_t seed);
+int w2d_answerLaterHero(W2DSavedCitySession *session, int accepted);
 int w2d_endScenarioTurn(W2DSavedCitySession *session);
 int w2d_beginComputerOpening(W2DSavedCitySession *session, const char *install);
 int w2d_setOfferedHeroName(W2DSavedCitySession *session, const char *name);

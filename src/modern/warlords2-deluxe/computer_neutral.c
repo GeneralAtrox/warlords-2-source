@@ -73,7 +73,8 @@ static int move_to_neutral(W2DSavedCitySession *s, W2DNeutralOrder *order, int16
     w2d_prepareGroupMovement(s,1);
     int result=w2d_orderSelectedArmy(&p->orders,a->order.x,a->order.y,1);
     if (result==5 && !s->map.water_change) p->turn_dialog=W2D_COMPUTER_NEUTRAL_BATTLE;
-    else if (result==2) {
+    else if (result==2 || (result==0 && a->movement<2)) {
+        if (result==0) a->order.x=a->order.y=-1;
         w2d_finishLocalArmyOrder(&s->map);
         p->turn_dialog=W2D_COMPUTER_NEUTRAL_MOVED;
     }
@@ -585,7 +586,7 @@ int w2d_processComputerProduction(W2DSavedCitySession *s)
     for (int i=0; i<s->game.city_count; ++i) {
         if (s->game.cities[i].bytes[21]!=side) continue;
         int posture=plan[0x56+i];
-        if (posture<3 || posture>8 || plan[0x182+i]>8) return 0;
+        if (posture<3 || posture>8 || plan[0x182+i]>W2D_GARRISON_LIMIT) return 0;
     }
     /* The original revisits standing orders after city dispatch. On this
        path there are no further moves, but it resets the processed flags. */

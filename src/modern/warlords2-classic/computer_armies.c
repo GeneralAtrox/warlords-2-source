@@ -1611,27 +1611,43 @@ int w2c_runAssaultParty(W2cTurn *t, int index)
 
 static void w2c_sendToPassiveNeutral(W2cTurn *t, int city, int army, int8_t reservations[100])
 {
-    uint8_t next[6], cost[6];
-    int best = -1, best_score = 1000;
-    w2c_neutralNeighbours(t, city, next, cost);
-    for (int i = 6; i-- > 0;) {
-        int other = next[i];
-        if (other == 255 || (player(t)->flags[other] & 1) || reservations[other] >= 3)
-            continue;
-        int score = w2c_dice(t->computer->random, 1, 10, 0) + cost[i] + 10 * reservations[other];
-        if (cost[i] >= 41)
-            score += 10;
-        if (cost[i] >= 51)
-            score += 30;
-        if (score < best_score) {
-            best_score = score;
-            best = other;
+    const W2cSearch *map = rules(t);
+    W2cComputer *ai = t->computer;
+    int from = city;
+    while (t->world->armies[army].owner == map->current_side) {
+        uint8_t next[6], cost[6];
+        if (!w2c_neutralNeighbours(t, from, next, cost))
+            return;
+        int best = -1, best_score = 1000;
+        for (int i = 6; i-- > 0;) {
+            int other = next[i];
+            if (other == 255 || (player(t)->flags[other] & 1) || reservations[other] >= 3)
+                continue;
+            int score = w2c_dice(ai->random, 1, 10, 0) + cost[i] + 10 * reservations[other];
+            if (cost[i] >= 41)
+                score += 10;
+            if (cost[i] >= 51)
+                score += 30;
+            if (score < best_score) {
+                best_score = score;
+                best = other;
+            }
         }
-    }
-    if (best >= 0) {
+        if (best < 0) {
+            if (map->hidden_map && ai->last_neutral_origin == city && ai->last_neutral_target >= 0)
+                w2c_issueSoloExpeditionOrder(t, army, ai->last_neutral_target);
+            return;
+        }
         ++reservations[best];
-        if (w2c_issueSoloExpeditionOrder(t, army, best))
-            w2c_marchComputerStack(t, t->world->selection->leader->destination, 0);
+        ai->last_neutral_origin = (int16_t)city;
+        ai->last_neutral_target = (int16_t)best;
+        if (!w2c_issueSoloExpeditionOrder(t, army, best))
+            return;
+        w2c_marchComputerStack(t, t->world->selection->leader->destination, 0);
+        if (ai->encounter_result || map->cities[best].owner != map->current_side ||
+            player(t)->settings[0x48 / 2] || w2c_nearestArmyDistance(t, map->cities[best].position, -1) < 10)
+            return;
+        from = best;
     }
 }
 

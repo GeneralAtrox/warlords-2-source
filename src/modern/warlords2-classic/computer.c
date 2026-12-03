@@ -114,6 +114,8 @@ void w2c_initComputerPlayer(W2cTurn *turn, int side)
 
 void w2c_initComputerPlayers(W2cTurn *turn)
 {
+    turn->computer->last_neutral_origin = 0;
+    turn->computer->last_neutral_target = -1;
     for (int side = 8; side-- > 0;)
         w2c_initComputerPlayer(turn, side);
 }

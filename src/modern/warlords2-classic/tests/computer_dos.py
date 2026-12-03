@@ -40,7 +40,8 @@ class Computer(ct.Structure):
                 ("encounter",WORD), ("attacker",WORD), ("combat",ct.c_void_p),
                 ("quest_hero", WORD * 8), ("quest_goal", WORD * 8), ("quest_progress", WORD * 8),
                 ("quest_game_ended", WORD), ("quest_notice", WORD * 8), ("quest_reward_type", WORD * 8),
-                ("quest_reward_value", WORD * 8), ("quest_battle_hero", WORD)]
+                ("quest_reward_value", WORD * 8), ("quest_battle_hero", WORD),
+                ("last_neutral_origin", WORD), ("last_neutral_target", WORD)]
 
 
 class CityBattle(Exception):

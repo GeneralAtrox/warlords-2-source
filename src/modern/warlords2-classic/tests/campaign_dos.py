@@ -55,6 +55,11 @@ class CampaignDOS(AssaultPlanDOS):
         self.alias("displayFogMask", "selectGroup", 8)
         self.load("displayFogMask")
         restore_scout_temple(self, "send_ruin_scout")
+        neutral_origin, neutral_target = {
+            "1.02": (0x40C0, 0x7C6),
+            "1.02a": (0x40F2, 0x7C6),
+            "1.11": (0x45F0, 0x7C8),
+        }[self.version]
         reached = []
         def on_computer(cpu, *_):
             side = self.word(self.side)
@@ -110,6 +115,10 @@ class CampaignDOS(AssaultPlanDOS):
                 equal(identity, label, value, self.cpu.mem_read(address, ct.sizeof(value)))
             equal(identity, "all sides' exploration", ct.string_at(world.explored, CELLS),
                   self.cpu.mem_read(16 * self.FOG + 512, CELLS))
+            for expected, address in ((self.ai.last_neutral_origin, neutral_origin),
+                                      (self.ai.last_neutral_target, neutral_target)):
+                assert expected == struct.unpack("<h", self.cpu.mem_read(16 * self.ds + address, 2))[0], (
+                    identity, "last neutral expedition", expected)
             assert r.turn.round == self.word(self.map_data + 0x135) == identity[2] + 1
             print(*identity, reached, "matched", flush=True)
 

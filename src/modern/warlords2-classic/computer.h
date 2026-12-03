@@ -34,6 +34,7 @@ typedef struct W2cComputer {
     int16_t quest_hero[8], quest_goal[8], quest_progress[8], quest_game_ended, quest_notice[8];
     int16_t quest_reward_type[8], quest_reward_value[8];
     int16_t quest_battle_hero;
+    int16_t last_neutral_origin, last_neutral_target;
 } W2cComputer;
 
 typedef struct {

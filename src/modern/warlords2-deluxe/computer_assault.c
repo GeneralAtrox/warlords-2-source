@@ -27,7 +27,7 @@ static int rank_assault_rivals(W2DSavedCitySession *s)
     int side=s->world.side;
     const uint8_t *plan=player->plans[side].bytes;
     const uint8_t *relations=player->orders.relations+8*side;
-    int cities[8]={0}, visible[8]={0}, former[8]={0}, nearby[8]={0}, dice[8];
+    int cities[8]={0}, visible[8]={0}, former[8]={0}, nearby[8]={0}, assigned[8]={0}, dice[8];
     for (int rival=8; rival-- > 0;) dice[rival]=w2d_xDice(&player->seed,1,10,0);
     for (int i=s->game.city_count; i-- > 0;) {
         const uint8_t *city=s->game.cities[i].bytes;
@@ -51,9 +51,16 @@ static int rank_assault_rivals(W2DSavedCitySession *s)
     int mode=w2d_savedWord(state+0xc0+2*side);
     int temperament=!w2d_savedWord(state+0xd0+2*side) ? 0x18 : mode==2 ? 0x1e : mode==1 ? 0x1a : 0x1c;
     int rating=w2d_savedWord(state+0x10e3+2*side);
+    for (int i=0; i<w2d_savedWord(plan+0x24a); ++i) {
+        const uint8_t *record=plan+0x24c+0x5c*i;
+        if (w2d_savedWord(record)) ++assigned[w2d_savedWord(record+2)];
+    }
     int best=-1, highest=0, capital=capital_owner(s,side);
+    int rivals=0;
+    for (int i=0; i<8; ++i) if (i!=side && cities[i]) ++rivals;
     for (int rival=8; rival-- > 0;) {
-        if (rival==side || !visible[rival] || (engaged && !(relations[rival]&12))) continue;
+        if (rival==side || !visible[rival] || (engaged && !(relations[rival]&12)) ||
+            (rivals>1 && cities[rival]/4<assigned[rival])) continue;
         const uint8_t *record=plan+2*rival;
         int attacks=w2d_savedWord(record+0x3dc)+w2d_savedWord(record+0x3fc);
         if (s->turn<early_limit && !attacks) continue;
@@ -198,6 +205,69 @@ static int roll_assault_policy(W2DSavedCitySession *s, const uint8_t *plan)
     return 0;
 }
 
+static int quiet_assault_rally(const W2DSavedCitySession *s, const uint8_t *record)
+{
+    const W2DSavedPlayer *p=s->player;
+    int side=s->world.side;
+    const uint8_t *plan=p->plans[side].bytes;
+    int rally=w2d_savedWord(record+4), target=w2d_savedWord(record+0x0e);
+    int rival=w2d_savedWord(record+2), capital=capital_owner(s,side);
+    if (rival<0 || rival>=8 || (capital!=side && capital!=15) || rally<0 || rally>=s->game.city_count ||
+        s->game.cities[rally].bytes[21]!=side || target<0 || target>=s->game.city_count ||
+        s->game.cities[target].bytes[21]!=rival || target==w2d_savedWord(plan+0x46)) return 0;
+    /* This branch is the first rally review, with a single goal and no field force. */
+    for (int i=1; i<6; ++i)
+        if (w2d_savedWord(record+0x0e+2*i)>=0) return 0;
+    for (int i=0; i<10; ++i)
+        if (w2d_savedWord(record+0x3e+2*i)>=0) return 0;
+    int rally_neighbor=0;
+    const uint8_t *routes=p->city_routes+6*target;
+    for (int i=0; i<6; ++i) {
+        int city=routes[i];
+        if (city>=s->game.city_count || (plan[0x11e+city]&1)) continue;
+        if (s->game.cities[city].bytes[21]==rival) return 0;
+        if (city==rally) rally_neighbor=1;
+    }
+    if (!rally_neighbor) return 0;
+    routes=p->city_routes+6*rally;
+    for (int i=0; i<6; ++i) {
+        int city=routes[i];
+        if (city<s->game.city_count && city!=target && !(plan[0x11e+city]&1) &&
+            s->game.cities[city].bytes[21]==rival) return 0;
+    }
+    /* A lone defender is kept on the main square, leaving no assault party. */
+    W2DPoint at=s->game.movement_cities[rally].position;
+    int defenders=0;
+    for (int i=0; i<s->map.army_count; ++i) {
+        const W2DArmy *army=s->map.armies+i;
+        if (army->position.x<at.x || army->position.x>at.x+1 ||
+            army->position.y<at.y || army->position.y>at.y+1) continue;
+        if (army->owner!=side || army->type<0 || army->type>=28 || ++defenders>1) return 0;
+    }
+    return 1;
+}
+
+int w2d_advanceExistingAssault(W2DSavedCitySession *s)
+{
+    uint8_t *plan=s->player->plans[s->world.side].bytes;
+    int slot=-1;
+    for (int i=0; i<w2d_savedWord(plan+0x24a); ++i) {
+        const uint8_t *record=plan+0x24c+0x5c*i;
+        if (!w2d_savedWord(record)) continue;
+        if (slot>=0 || !quiet_assault_rally(s,record)) return 0;
+        slot=i;
+    }
+    w2d_rateComputerProduction(s,slot>=0);
+    if (slot>=0) {
+        uint8_t *record=plan+0x24c+0x5c*slot;
+        int rally=w2d_savedWord(record+4);
+        plan[0x56+rally]=7;
+        if (!w2d_arrangeNewComputerGarrison(s,(int16_t)rally)) return 0;
+        store_word(record,w2d_savedWord(record)+1);
+    }
+    return 1;
+}
+
 int w2d_considerNewAssault(W2DSavedCitySession *s)
 {
     W2DSavedPlayer *p=s->player;
@@ -207,24 +277,25 @@ int w2d_considerNewAssault(W2DSavedCitySession *s)
     if (!w2d_savedWord(plan->bytes) || !limit) return 1;
     if (limit<0 || limit>4 || w2d_savedWord(p->state+0x116) ||
         (w2d_savedWord(p->state+0x11c) && w2d_savedWord(plan->bytes+0x38))) return 0;
-    int has_rally_city=0;
+    int rallies=0;
     for (int i=0; i<s->game.city_count; ++i) {
         int posture=plan->bytes[0x56+i];
-        if (s->game.cities[i].bytes[21]==side && (posture==5 || posture==8)) {
-            has_rally_city=1;
-            break;
-        }
+        if (s->game.cities[i].bytes[21]==side && (posture==5 || posture==8)) ++rallies;
     }
-    if (!has_rally_city) return 1;
+    int active=0, slot=-1;
+    for (int i=limit; i-- > 0;) {
+        if (w2d_savedWord(plan->bytes+0x24c+0x5c*i)) ++active;
+        else slot=i;
+    }
+    if (slot<0 || !rallies || (active && rallies<=2)) return 1;
 
-    /* Earlier phases currently support only the branch with no active groups. */
-    w2d_resetAssaultPlanSlot(plan,0);
+    w2d_resetAssaultPlanSlot(plan,slot);
     int rival=rank_assault_rivals(s);
     if (rival<0) return 1;
-    uint8_t *record=plan->bytes+0x24c;
+    uint8_t *record=plan->bytes+0x24c+0x5c*slot;
     int rally=choose_assault_rally(s,rival,record);
     if (rally<0) {
-        w2d_resetAssaultPlanSlot(plan,0);
+        w2d_resetAssaultPlanSlot(plan,slot);
         return 1;
     }
     store_word(record,1);
@@ -237,19 +308,18 @@ int w2d_considerNewAssault(W2DSavedCitySession *s)
         int target=w2d_savedWord(record+0x0e+2*i);
         if (target>=0) store_word(record+0x32+2*i,count_rival_neighbors(s,target,rival));
     }
-    w2d_rateComputerProduction(s,1);
     store_word(record+0x58,8);
+    w2d_rateComputerProduction(s,1);
     return 1;
 }
 
-void w2d_assignAssaultProduction(W2DSavedCitySession *s)
+static void select_assault_sources(W2DSavedCitySession *s, uint8_t *record)
 {
     W2DSavedPlayer *p=s->player;
     int side=s->world.side;
     uint8_t *plan=p->plans[side].bytes;
-    uint8_t *record=plan+0x24c;
-    if (!w2d_savedWord(record)) return;
-    int rally=w2d_savedWord(record+4);
+    int groups=w2d_savedWord(plan+0x24a);
+    int flags=w2d_savedWord(record+0x5a);
     int strength[4]={0};
     int advantage=w2d_savedWord(p->state+0xf0+2*side);
     int minimum_speed=w2d_savedWord(record+0x58);
@@ -258,7 +328,13 @@ void w2d_assignAssaultProduction(W2DSavedCitySession *s)
     for (int i=s->game.city_count; i-- > 0;) {
         W2DCityRecord *city=s->game.cities+i;
         int posture=plan[0x56+i];
-        if (city->bytes[21]!=side || i==rally || (posture!=5 && posture!=8) || (plan[0x11e+i]&0xc8)) continue;
+        if (city->bytes[21]!=side || (posture!=5 && posture!=8)) continue;
+        int rally=0;
+        for (int group=0; group<groups; ++group) {
+            const uint8_t *other=plan+0x24c+0x5c*group;
+            if (w2d_savedWord(other) && w2d_savedWord(other+4)==i) rally=1;
+        }
+        if (rally || (flags&0x10 ? !(plan[0x11e+i]&8) : (plan[0x11e+i]&0xc8))) continue;
         int type=w2d_bestCityProductionType(city,3,p->attributes,advantage);
         if (type<0) continue;
         int slot=w2d_findCityProductionSlot(city,(int16_t)type);
@@ -284,11 +360,26 @@ void w2d_assignAssaultProduction(W2DSavedCitySession *s)
     }
 }
 
-void w2d_restoreAssaultRally(W2DSavedCitySession *s)
+void w2d_assignAssaultProduction(W2DSavedCitySession *s)
 {
     uint8_t *plan=s->player->plans[s->world.side].bytes;
-    const uint8_t *record=plan+0x24c;
-    if (!w2d_savedWord(record)) return;
+    for (int i=0; i<s->game.city_count; ++i) {
+        W2DCityRecord *city=s->game.cities+i;
+        if (city->bytes[21]!=s->world.side || plan[0x56+i]!=6) continue;
+        plan[0x56+i]=8;
+        if (w2d_savedWord(city->bytes+49)) {
+            store_word(city->bytes+49,0);
+            if (s->production.send) s->production.send(s->production.context,0x14,(int16_t)i);
+        }
+    }
+    for (int i=w2d_savedWord(plan+0x24a); i-- > 0;) {
+        uint8_t *record=plan+0x24c+0x5c*i;
+        if (w2d_savedWord(record)) select_assault_sources(s,record);
+    }
+}
+
+static void restore_assault_rally(W2DSavedCitySession *s, uint8_t *plan, const uint8_t *record)
+{
     int rally=w2d_savedWord(record+4);
     if (rally<0 || s->game.cities[rally].bytes[21]!=s->world.side) return;
     W2DPoint at=s->game.movement_cities[rally].position;
@@ -302,5 +393,14 @@ void w2d_restoreAssaultRally(W2DSavedCitySession *s)
         store_word(city->bytes+51,underway ? at.x : -1);
         store_word(city->bytes+53,underway ? at.y : -1);
         if (s->production.send) s->production.send(s->production.context,0x14,(int16_t)source);
+    }
+}
+
+void w2d_restoreAssaultRally(W2DSavedCitySession *s)
+{
+    uint8_t *plan=s->player->plans[s->world.side].bytes;
+    for (int i=w2d_savedWord(plan+0x24a); i-- > 0;) {
+        const uint8_t *record=plan+0x24c+0x5c*i;
+        if (w2d_savedWord(record)) restore_assault_rally(s,plan,record);
     }
 }

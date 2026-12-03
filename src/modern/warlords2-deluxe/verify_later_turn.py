@@ -617,6 +617,100 @@ def eighth_computer_opening(o):
             o.watch_computer(d.location(name,offset),callback)
         d.run('endTurn',instruction_limit=80000000)
     assert visited==['computer','planner','hero','order','standing','cities','neutral','production','banner']
+    ninth_computer_opening(o)
+
+
+def ninth_computer_opening(o):
+    d,s=o.d,o.session
+    advance_quiet_human_round(o)
+    visited=[]
+    scratch=[]
+
+    def computer(*_):
+        assert o.lib.w2d_endScenarioTurn(ct.byref(s))
+        assert s.world.side==1 and s.turn==9 and s.game.gold[1]==3815
+        o.same()
+        visited.append('computer')
+
+    def planner(*_):
+        created=compare_recruitment_scratch(o,scratch)
+        assert len(created)==len(scratch) and 117 in created
+        assert s.game.gold[1]==4390
+        o.same()
+        visited.append('planner')
+
+    def hero(*_):
+        assert o.lib.w2d_prepareComputerHeroOrder(ct.byref(s))
+        o.same()
+        visited.append('hero')
+
+    def order(*_):
+        assert o.lib.w2d_orderComputerHeroToSite(ct.byref(s))
+        a=s.map.armies[81]
+        assert (a.position.x,a.position.y,a.points,a.order.x,a.order.y)==(61,135,4,56,140)
+        o.same()
+        visited.append('order')
+
+    def standing(*_):
+        assert o.lib.w2d_processStandingArmyOrders(ct.byref(s))
+        assert [s.game.cities[i].data[21] for i in (13,26,29,38,42,77)]==[1]*6
+        army=s.map.armies[30]
+        assert (army.position.x,army.position.y,army.order.x,army.order.y)==(41,94,-1,-1)
+        assert army.flags&0x40 and army.bytes14[0]&15==1
+        plan=ct.string_at(o.player.plans+1068,1068)
+        assert struct.unpack_from('<3h',plan,0x24c)==(2,6,48)
+        o.same()
+        visited.append('standing')
+
+    def cities(*_):
+        assert o.lib.w2d_evaluateComputerCities(ct.byref(s))
+        plan=ct.string_at(o.player.plans+1068,1068)
+        assert (plan[0x182+73],plan[0x11e+73])==(5,0x36)
+        assert (s.map.armies[81].position.x,s.map.armies[81].position.y)==(61,135)
+        o.same()
+        visited.append('cities')
+
+    def neutral(*_):
+        pending=NeutralOrder()
+        assert o.lib.w2d_beginNeutralCityOrder(ct.byref(s),ct.byref(pending))
+        assert (pending.army,pending.origin,pending.target)==(63,51,45)
+        assert o.lib.w2d_fightNeutralCity(ct.byref(s),ct.byref(pending))==0
+        assert o.lib.w2d_continueNeutralOrder(ct.byref(s),ct.byref(pending))
+        assert o.lib.w2d_finishNeutralCityOrders(ct.byref(s),ct.byref(pending))
+        assert s.map.armies[63].owner==-1 and s.game.cities[10].data[21]==1
+        o.same()
+        visited.append('neutral')
+
+    def production(*_):
+        assert o.lib.w2d_processComputerProduction(ct.byref(s))
+        assert s.game.gold[1]==3790
+        plan=ct.string_at(o.player.plans+1068,1068)
+        assert struct.unpack_from('<8h',plan,0x24c)==(2,6,48,65,64,55,63,41)
+        assert struct.unpack_from('<8h',plan,0x2a8)==(1,7,34,60,58,57,53,9)
+        assert struct.unpack_from('<2h',plan,0x2a4)==(12,4)
+        assert struct.unpack_from('<2h',plan,0x300)==(12,16)
+        assert plan[0x40]==11
+        o.same()
+        visited.append('production')
+
+    def banner(*_):
+        assert o.lib.w2d_endScenarioTurn(ct.byref(s))
+        assert s.world.side==2 and s.turn==9 and s.game.gold[2]==312
+        assert struct.unpack_from('<3h',bytes(s.game.cities[58]),49)==(1,83,60)
+        assert all(struct.unpack_from('<3h',bytes(s.game.cities[i]),49)==(1,88,86) for i in (64,65))
+        o.same()
+        visited.append('banner')
+
+    with ExitStack() as o.computer_checks:
+        for name,offset,callback in (
+            ('computerMain',0,computer),('armyAI',0,planner),('rankSites',0,hero),
+            ('prepareNewArmy',0,lambda *_:gather_recruitment_scratch(o,scratch)),
+            ('armyAI',0x121,order),('armyAI',0x258,standing),('armyAI',0x2b5,cities),
+            ('armyAI',0x2e7,neutral),('armyAI',0x424,production),('humanStart',0x2d7,banner),
+        ):
+            o.watch_computer(d.location(name,offset),callback)
+        d.run('endTurn',instruction_limit=80000000)
+    assert visited==['computer','planner','hero','order','standing','cities','neutral','production','banner']
 
 
 

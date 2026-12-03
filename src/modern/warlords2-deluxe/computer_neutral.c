@@ -120,7 +120,7 @@ static int next_neutral_dispatch(W2DSavedCitySession *s, W2DNeutralOrder *order,
         if (posture==1) {
             if (!w2d_arrangeNewComputerGarrison(s,(int16_t)i)) return -1;
             plan->bytes[0x56+i]=3;
-        } else if (posture!=3 && posture!=4 && posture!=5 && posture!=8) return -1;
+        } else if (posture!=3 && posture!=4 && posture!=5 && posture!=6 && posture!=8) return -1;
         if (!w2d_findNearbyNeutralCities(s,(int16_t)i,NULL,NULL)) {
             if (posture==3 || posture==1) plan->bytes[0x56+i]=4;
             if (posture==5 && s->turn<6) return -1;
@@ -355,8 +355,11 @@ int w2d_processComputerProduction(W2DSavedCitySession *s)
     int side=s->world.side;
     const uint8_t *plan=player->plans[side].bytes;
     if (w2d_savedWord(player->state+0x124) || s->game.gold[side]<40) return 0;
-    for (int group=0; group<4; ++group)
-        if (w2d_savedWord(plan+0x24c+0x5c*group)) return 0;
+    int groups=w2d_savedWord(plan+0x24a), active=0;
+    if (groups<0 || groups>4) return 0;
+    for (int group=0; group<groups; ++group)
+        if (w2d_savedWord(plan+0x24c+0x5c*group)) ++active;
+    if (active>1) return 0;
     for (int i=0; i<s->map.army_count; ++i) {
         const W2DArmy *a=s->map.armies+i;
         if (a->owner!=side || a->position.x<0) continue;
@@ -368,7 +371,7 @@ int w2d_processComputerProduction(W2DSavedCitySession *s)
     for (int i=0; i<s->game.city_count; ++i) {
         if (s->game.cities[i].bytes[21]!=side) continue;
         int posture=plan[0x56+i];
-        if ((posture!=3 && posture!=4 && posture!=5 && posture!=8) || plan[0x182+i]>=4) return 0;
+        if (posture<3 || posture>8 || (plan[0x182+i]>=4 && !(plan[0x11e+i]&0x20))) return 0;
         if (plan[0x11e+i]&0x20) {
             W2DPoint at=s->game.movement_cities[i].position;
             for (int j=0; j<s->map.army_count; ++j) {

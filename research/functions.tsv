@@ -5996,13 +5996,13 @@ warlords2-deluxe	2.2	65ea:09ef	FUN_65ea_09ef			w2d_resetAssaultPlanSlot	272
 warlords2-deluxe	2.2	65ea:0aff	FUN_65ea_0aff			count_rival_neighbors	188
 warlords2-deluxe	2.2	65ea:0bbb	FUN_65ea_0bbb				121
 warlords2-deluxe	2.2	65ea:0c34	FUN_65ea_0c34			w2d_assignAssaultProduction	164
-warlords2-deluxe	2.2	65ea:0cd8	FUN_65ea_0cd8			w2d_assignAssaultProduction	692
+warlords2-deluxe	2.2	65ea:0cd8	FUN_65ea_0cd8			select_assault_sources	692
 warlords2-deluxe	2.2	65ea:0f8e	FUN_65ea_0f8e			rank_assault_rivals	2418
 warlords2-deluxe	2.2	677b:0000	FUN_677b_0000				229
 warlords2-deluxe	2.2	677b:00e5	FUN_677b_00e5				150
 warlords2-deluxe	2.2	677b:017b	FUN_677b_017b				145
 warlords2-deluxe	2.2	677b:020c	FUN_677b_020c				91
-warlords2-deluxe	2.2	677b:0267	FUN_677b_0267				2095
+warlords2-deluxe	2.2	677b:0267	FUN_677b_0267			arrange_small_garrison	2095
 warlords2-deluxe	2.2	677b:0a96	FUN_677b_0a96			desired_garrison_size	466
 warlords2-deluxe	2.2	677b:0c68	FUN_677b_0c68			arrange_small_garrison	1399
 warlords2-deluxe	2.2	677b:11df	FUN_677b_11df				1060
@@ -6018,7 +6018,7 @@ warlords2-deluxe	2.2	69c5:03fd	FUN_69c5_03fd				326
 warlords2-deluxe	2.2	69c5:0543	FUN_69c5_0543				163
 warlords2-deluxe	2.2	69c5:05e6	FUN_69c5_05e6				813
 warlords2-deluxe	2.2	69c5:0915	FUN_69c5_0915				618
-warlords2-deluxe	2.2	6a7e:0000	FUN_6a7e_0000				754
+warlords2-deluxe	2.2	6a7e:0000	FUN_6a7e_0000			w2d_processStandingArmyOrders	754
 warlords2-deluxe	2.2	6a7e:02f2	FUN_6a7e_02f2				514
 warlords2-deluxe	2.2	6a7e:04f4	FUN_6a7e_04f4				452
 warlords2-deluxe	2.2	6a7e:06b8	FUN_6a7e_06b8				796
@@ -6081,21 +6081,21 @@ warlords2-deluxe	2.2	6f7b:18f1	FUN_6f7b_18f1				312
 warlords2-deluxe	2.2	6f7b:1a29	FUN_6f7b_1a29				1185
 warlords2-deluxe	2.2	6f7b:1eca	FUN_6f7b_1eca				255
 warlords2-deluxe	2.2	6f7b:1fc9	FUN_6f7b_1fc9				163
-warlords2-deluxe	2.2	7183:0000	FUN_7183_0000				216
-warlords2-deluxe	2.2	7183:00d8	FUN_7183_00d8				613
+warlords2-deluxe	2.2	7183:0000	FUN_7183_0000			w2d_advanceExistingAssault	216
+warlords2-deluxe	2.2	7183:00d8	FUN_7183_00d8			quiet_assault_rally	613
 warlords2-deluxe	2.2	7183:033d	FUN_7183_033d				322
-warlords2-deluxe	2.2	7183:047f	FUN_7183_047f				531
+warlords2-deluxe	2.2	7183:047f	FUN_7183_047f			quiet_assault_rally	531
 warlords2-deluxe	2.2	7183:0694	FUN_7183_0694				117
 warlords2-deluxe	2.2	7183:0709	FUN_7183_0709				128
-warlords2-deluxe	2.2	7183:0789	FUN_7183_0789				474
+warlords2-deluxe	2.2	7183:0789	FUN_7183_0789			quiet_assault_rally	474
 warlords2-deluxe	2.2	7183:0963	FUN_7183_0963				243
-warlords2-deluxe	2.2	7183:0a56	FUN_7183_0a56				359
+warlords2-deluxe	2.2	7183:0a56	FUN_7183_0a56			quiet_assault_rally	359
 warlords2-deluxe	2.2	7183:0c62	FUN_7183_0c62				244
 warlords2-deluxe	2.2	7183:0d56	FUN_7183_0d56				847
 warlords2-deluxe	2.2	7183:10a5	FUN_7183_10a5				877
 warlords2-deluxe	2.2	7183:1412	FUN_7183_1412				244
 warlords2-deluxe	2.2	7183:1506	FUN_7183_1506				608
-warlords2-deluxe	2.2	7183:1766	FUN_7183_1766				409
+warlords2-deluxe	2.2	7183:1766	FUN_7183_1766			quiet_assault_rally	409
 warlords2-deluxe	2.2	7183:18ff	FUN_7183_18ff				400
 warlords2-deluxe	2.2	7183:1a8f	FUN_7183_1a8f				275
 warlords2-deluxe	2.2	7183:1ba2	FUN_7183_1ba2				218
@@ -6111,7 +6111,7 @@ warlords2-deluxe	2.2	7359:0f76	FUN_7359_0f76			w2d_nearestCityCorner	39
 warlords2-deluxe	2.2	7359:0f9d	FUN_7359_0f9d				81
 warlords2-deluxe	2.2	7359:0fee	FUN_7359_0fee				86
 warlords2-deluxe	2.2	7359:1044	FUN_7359_1044				191
-warlords2-deluxe	2.2	7359:1103	FUN_7359_1103				204
+warlords2-deluxe	2.2	7359:1103	FUN_7359_1103			restore_assault_rally	204
 warlords2-deluxe	2.2	7359:11cf	FUN_7359_11cf			w2d_cityProductionUnderway	108
 warlords2-deluxe	2.2	7359:123b	FUN_7359_123b				422
 warlords2-deluxe	2.2	7359:13e1	FUN_7359_13e1				267
@@ -8434,13 +8434,13 @@ warlords2-deluxe	2.2.3	6632:09ef	FUN_6632_09ef			w2d_resetAssaultPlanSlot	272
 warlords2-deluxe	2.2.3	6632:0aff	FUN_6632_0aff			count_rival_neighbors	188
 warlords2-deluxe	2.2.3	6632:0bbb	FUN_6632_0bbb				121
 warlords2-deluxe	2.2.3	6632:0c34	FUN_6632_0c34			w2d_assignAssaultProduction	164
-warlords2-deluxe	2.2.3	6632:0cd8	FUN_6632_0cd8			w2d_assignAssaultProduction	692
+warlords2-deluxe	2.2.3	6632:0cd8	FUN_6632_0cd8			select_assault_sources	692
 warlords2-deluxe	2.2.3	6632:0f8e	FUN_6632_0f8e			rank_assault_rivals	2418
 warlords2-deluxe	2.2.3	67c3:0000	FUN_67c3_0000				229
 warlords2-deluxe	2.2.3	67c3:00e5	FUN_67c3_00e5				150
 warlords2-deluxe	2.2.3	67c3:017b	FUN_67c3_017b				145
 warlords2-deluxe	2.2.3	67c3:020c	FUN_67c3_020c				91
-warlords2-deluxe	2.2.3	67c3:0267	FUN_67c3_0267				2095
+warlords2-deluxe	2.2.3	67c3:0267	FUN_67c3_0267			arrange_small_garrison	2095
 warlords2-deluxe	2.2.3	67c3:0a96	FUN_67c3_0a96			desired_garrison_size	466
 warlords2-deluxe	2.2.3	67c3:0c68	FUN_67c3_0c68			arrange_small_garrison	1399
 warlords2-deluxe	2.2.3	67c3:11df	FUN_67c3_11df				1060
@@ -8456,7 +8456,7 @@ warlords2-deluxe	2.2.3	6a0d:03fd	FUN_6a0d_03fd				326
 warlords2-deluxe	2.2.3	6a0d:0543	FUN_6a0d_0543				163
 warlords2-deluxe	2.2.3	6a0d:05e6	FUN_6a0d_05e6				813
 warlords2-deluxe	2.2.3	6a0d:0915	FUN_6a0d_0915				618
-warlords2-deluxe	2.2.3	6ac6:0000	FUN_6ac6_0000				754
+warlords2-deluxe	2.2.3	6ac6:0000	FUN_6ac6_0000			w2d_processStandingArmyOrders	754
 warlords2-deluxe	2.2.3	6ac6:02f2	FUN_6ac6_02f2				514
 warlords2-deluxe	2.2.3	6ac6:04f4	FUN_6ac6_04f4				452
 warlords2-deluxe	2.2.3	6ac6:06b8	FUN_6ac6_06b8				796
@@ -8519,15 +8519,15 @@ warlords2-deluxe	2.2.3	6fc3:18f1	FUN_6fc3_18f1				312
 warlords2-deluxe	2.2.3	6fc3:1a29	FUN_6fc3_1a29				1184
 warlords2-deluxe	2.2.3	6fc3:1eca	FUN_6fc3_1eca				255
 warlords2-deluxe	2.2.3	6fc3:1fc9	FUN_6fc3_1fc9				163
-warlords2-deluxe	2.2.3	71cb:0000	FUN_71cb_0000				216
-warlords2-deluxe	2.2.3	71cb:00d8	FUN_71cb_00d8				613
+warlords2-deluxe	2.2.3	71cb:0000	FUN_71cb_0000			w2d_advanceExistingAssault	216
+warlords2-deluxe	2.2.3	71cb:00d8	FUN_71cb_00d8			quiet_assault_rally	613
 warlords2-deluxe	2.2.3	71cb:033d	FUN_71cb_033d				322
-warlords2-deluxe	2.2.3	71cb:047f	FUN_71cb_047f				531
+warlords2-deluxe	2.2.3	71cb:047f	FUN_71cb_047f			quiet_assault_rally	531
 warlords2-deluxe	2.2.3	71cb:0694	FUN_71cb_0694				117
 warlords2-deluxe	2.2.3	71cb:0709	FUN_71cb_0709				128
-warlords2-deluxe	2.2.3	71cb:0789	FUN_71cb_0789				474
+warlords2-deluxe	2.2.3	71cb:0789	FUN_71cb_0789			quiet_assault_rally	474
 warlords2-deluxe	2.2.3	71cb:0963	FUN_71cb_0963				243
-warlords2-deluxe	2.2.3	71cb:0a56	FUN_71cb_0a56				24
+warlords2-deluxe	2.2.3	71cb:0a56	FUN_71cb_0a56			quiet_assault_rally	24
 warlords2-deluxe	2.2.3	71cb:0a6e	FUN_71cb_0a6e				303
 warlords2-deluxe	2.2.3	71cb:0b9d	FUN_71cb_0b9d				8
 warlords2-deluxe	2.2.3	71cb:0bc7	FUN_71cb_0bc7				103
@@ -8539,7 +8539,7 @@ warlords2-deluxe	2.2.3	71cb:0d56	FUN_71cb_0d56				847
 warlords2-deluxe	2.2.3	71cb:10a5	FUN_71cb_10a5				877
 warlords2-deluxe	2.2.3	71cb:1412	FUN_71cb_1412				244
 warlords2-deluxe	2.2.3	71cb:1506	FUN_71cb_1506				608
-warlords2-deluxe	2.2.3	71cb:1766	FUN_71cb_1766				409
+warlords2-deluxe	2.2.3	71cb:1766	FUN_71cb_1766			quiet_assault_rally	409
 warlords2-deluxe	2.2.3	71cb:18ff	FUN_71cb_18ff				400
 warlords2-deluxe	2.2.3	71cb:1a8f	FUN_71cb_1a8f				275
 warlords2-deluxe	2.2.3	71cb:1ba2	FUN_71cb_1ba2				218
@@ -8555,7 +8555,7 @@ warlords2-deluxe	2.2.3	73a1:0f76	FUN_73a1_0f76			w2d_nearestCityCorner	39
 warlords2-deluxe	2.2.3	73a1:0f9d	FUN_73a1_0f9d				81
 warlords2-deluxe	2.2.3	73a1:0fee	FUN_73a1_0fee				86
 warlords2-deluxe	2.2.3	73a1:1044	FUN_73a1_1044				191
-warlords2-deluxe	2.2.3	73a1:1103	FUN_73a1_1103				204
+warlords2-deluxe	2.2.3	73a1:1103	FUN_73a1_1103			restore_assault_rally	204
 warlords2-deluxe	2.2.3	73a1:11cf	FUN_73a1_11cf			w2d_cityProductionUnderway	108
 warlords2-deluxe	2.2.3	73a1:123b	FUN_73a1_123b				422
 warlords2-deluxe	2.2.3	73a1:13e1	FUN_73a1_13e1				267
@@ -10890,13 +10890,13 @@ warlords2-deluxe	2.2.4	6634:09ef	FUN_6634_09ef			w2d_resetAssaultPlanSlot	272
 warlords2-deluxe	2.2.4	6634:0aff	FUN_6634_0aff			count_rival_neighbors	188
 warlords2-deluxe	2.2.4	6634:0bbb	FUN_6634_0bbb				121
 warlords2-deluxe	2.2.4	6634:0c34	FUN_6634_0c34			w2d_assignAssaultProduction	164
-warlords2-deluxe	2.2.4	6634:0cd8	FUN_6634_0cd8			w2d_assignAssaultProduction	692
+warlords2-deluxe	2.2.4	6634:0cd8	FUN_6634_0cd8			select_assault_sources	692
 warlords2-deluxe	2.2.4	6634:0f8e	FUN_6634_0f8e			rank_assault_rivals	2418
 warlords2-deluxe	2.2.4	67c5:0000	FUN_67c5_0000				229
 warlords2-deluxe	2.2.4	67c5:00e5	FUN_67c5_00e5				150
 warlords2-deluxe	2.2.4	67c5:017b	FUN_67c5_017b				145
 warlords2-deluxe	2.2.4	67c5:020c	FUN_67c5_020c				91
-warlords2-deluxe	2.2.4	67c5:0267	FUN_67c5_0267				2095
+warlords2-deluxe	2.2.4	67c5:0267	FUN_67c5_0267			arrange_small_garrison	2095
 warlords2-deluxe	2.2.4	67c5:0a96	FUN_67c5_0a96			desired_garrison_size	466
 warlords2-deluxe	2.2.4	67c5:0c68	FUN_67c5_0c68			arrange_small_garrison	1399
 warlords2-deluxe	2.2.4	67c5:11df	FUN_67c5_11df				1060
@@ -10912,7 +10912,7 @@ warlords2-deluxe	2.2.4	6a0f:03fd	FUN_6a0f_03fd				326
 warlords2-deluxe	2.2.4	6a0f:0543	FUN_6a0f_0543				163
 warlords2-deluxe	2.2.4	6a0f:05e6	FUN_6a0f_05e6				813
 warlords2-deluxe	2.2.4	6a0f:0915	FUN_6a0f_0915				618
-warlords2-deluxe	2.2.4	6ac8:0000	FUN_6ac8_0000				754
+warlords2-deluxe	2.2.4	6ac8:0000	FUN_6ac8_0000			w2d_processStandingArmyOrders	754
 warlords2-deluxe	2.2.4	6ac8:02f2	FUN_6ac8_02f2				514
 warlords2-deluxe	2.2.4	6ac8:04f4	FUN_6ac8_04f4				452
 warlords2-deluxe	2.2.4	6ac8:06b8	FUN_6ac8_06b8				796
@@ -10976,15 +10976,15 @@ warlords2-deluxe	2.2.4	6fc5:18f1	FUN_6fc5_18f1				312
 warlords2-deluxe	2.2.4	6fc5:1a29	FUN_6fc5_1a29				1184
 warlords2-deluxe	2.2.4	6fc5:1eca	FUN_6fc5_1eca				255
 warlords2-deluxe	2.2.4	6fc5:1fc9	FUN_6fc5_1fc9				163
-warlords2-deluxe	2.2.4	71cd:0000	FUN_71cd_0000				216
-warlords2-deluxe	2.2.4	71cd:00d8	FUN_71cd_00d8				613
+warlords2-deluxe	2.2.4	71cd:0000	FUN_71cd_0000			w2d_advanceExistingAssault	216
+warlords2-deluxe	2.2.4	71cd:00d8	FUN_71cd_00d8			quiet_assault_rally	613
 warlords2-deluxe	2.2.4	71cd:033d	FUN_71cd_033d				322
-warlords2-deluxe	2.2.4	71cd:047f	FUN_71cd_047f				531
+warlords2-deluxe	2.2.4	71cd:047f	FUN_71cd_047f			quiet_assault_rally	531
 warlords2-deluxe	2.2.4	71cd:0694	FUN_71cd_0694				117
 warlords2-deluxe	2.2.4	71cd:0709	FUN_71cd_0709				128
-warlords2-deluxe	2.2.4	71cd:0789	FUN_71cd_0789				474
+warlords2-deluxe	2.2.4	71cd:0789	FUN_71cd_0789			quiet_assault_rally	474
 warlords2-deluxe	2.2.4	71cd:0963	FUN_71cd_0963				243
-warlords2-deluxe	2.2.4	71cd:0a56	FUN_71cd_0a56				24
+warlords2-deluxe	2.2.4	71cd:0a56	FUN_71cd_0a56			quiet_assault_rally	24
 warlords2-deluxe	2.2.4	71cd:0a6e	FUN_71cd_0a6e				303
 warlords2-deluxe	2.2.4	71cd:0ba7	FUN_71cd_0ba7				4
 warlords2-deluxe	2.2.4	71cd:0c3a	FUN_71cd_0c3a				9
@@ -10995,7 +10995,7 @@ warlords2-deluxe	2.2.4	71cd:0d56	FUN_71cd_0d56				847
 warlords2-deluxe	2.2.4	71cd:10a5	FUN_71cd_10a5				877
 warlords2-deluxe	2.2.4	71cd:1412	FUN_71cd_1412				244
 warlords2-deluxe	2.2.4	71cd:1506	FUN_71cd_1506				608
-warlords2-deluxe	2.2.4	71cd:1766	FUN_71cd_1766				409
+warlords2-deluxe	2.2.4	71cd:1766	FUN_71cd_1766			quiet_assault_rally	409
 warlords2-deluxe	2.2.4	71cd:18ff	FUN_71cd_18ff				400
 warlords2-deluxe	2.2.4	71cd:1a8f	FUN_71cd_1a8f				275
 warlords2-deluxe	2.2.4	71cd:1ba2	FUN_71cd_1ba2				218
@@ -11011,7 +11011,7 @@ warlords2-deluxe	2.2.4	73a3:0f76	FUN_73a3_0f76			w2d_nearestCityCorner	39
 warlords2-deluxe	2.2.4	73a3:0f9d	FUN_73a3_0f9d				81
 warlords2-deluxe	2.2.4	73a3:0fee	FUN_73a3_0fee				86
 warlords2-deluxe	2.2.4	73a3:1044	FUN_73a3_1044				191
-warlords2-deluxe	2.2.4	73a3:1103	FUN_73a3_1103				204
+warlords2-deluxe	2.2.4	73a3:1103	FUN_73a3_1103			restore_assault_rally	204
 warlords2-deluxe	2.2.4	73a3:11cf	FUN_73a3_11cf			w2d_cityProductionUnderway	108
 warlords2-deluxe	2.2.4	73a3:123b	FUN_73a3_123b				422
 warlords2-deluxe	2.2.4	73a3:13e1	FUN_73a3_13e1				267
@@ -13373,13 +13373,13 @@ warlords2-deluxe	2.2.4-fast-pc	6634:09ef	FUN_6634_09ef			w2d_resetAssaultPlanSlo
 warlords2-deluxe	2.2.4-fast-pc	6634:0aff	FUN_6634_0aff			count_rival_neighbors	188
 warlords2-deluxe	2.2.4-fast-pc	6634:0bbb	FUN_6634_0bbb				121
 warlords2-deluxe	2.2.4-fast-pc	6634:0c34	FUN_6634_0c34			w2d_assignAssaultProduction	164
-warlords2-deluxe	2.2.4-fast-pc	6634:0cd8	FUN_6634_0cd8			w2d_assignAssaultProduction	692
+warlords2-deluxe	2.2.4-fast-pc	6634:0cd8	FUN_6634_0cd8			select_assault_sources	692
 warlords2-deluxe	2.2.4-fast-pc	6634:0f8e	FUN_6634_0f8e			rank_assault_rivals	2418
 warlords2-deluxe	2.2.4-fast-pc	67c5:0000	FUN_67c5_0000				229
 warlords2-deluxe	2.2.4-fast-pc	67c5:00e5	FUN_67c5_00e5				150
 warlords2-deluxe	2.2.4-fast-pc	67c5:017b	FUN_67c5_017b				145
 warlords2-deluxe	2.2.4-fast-pc	67c5:020c	FUN_67c5_020c				91
-warlords2-deluxe	2.2.4-fast-pc	67c5:0267	FUN_67c5_0267				2095
+warlords2-deluxe	2.2.4-fast-pc	67c5:0267	FUN_67c5_0267			arrange_small_garrison	2095
 warlords2-deluxe	2.2.4-fast-pc	67c5:0a96	FUN_67c5_0a96			desired_garrison_size	466
 warlords2-deluxe	2.2.4-fast-pc	67c5:0c68	FUN_67c5_0c68			arrange_small_garrison	1399
 warlords2-deluxe	2.2.4-fast-pc	67c5:11df	FUN_67c5_11df				1060
@@ -13395,7 +13395,7 @@ warlords2-deluxe	2.2.4-fast-pc	6a0f:03fd	FUN_6a0f_03fd				326
 warlords2-deluxe	2.2.4-fast-pc	6a0f:0543	FUN_6a0f_0543				163
 warlords2-deluxe	2.2.4-fast-pc	6a0f:05e6	FUN_6a0f_05e6				813
 warlords2-deluxe	2.2.4-fast-pc	6a0f:0915	FUN_6a0f_0915				618
-warlords2-deluxe	2.2.4-fast-pc	6ac8:0000	FUN_6ac8_0000				754
+warlords2-deluxe	2.2.4-fast-pc	6ac8:0000	FUN_6ac8_0000			w2d_processStandingArmyOrders	754
 warlords2-deluxe	2.2.4-fast-pc	6ac8:02f2	FUN_6ac8_02f2				514
 warlords2-deluxe	2.2.4-fast-pc	6ac8:04f4	FUN_6ac8_04f4				452
 warlords2-deluxe	2.2.4-fast-pc	6ac8:06b8	FUN_6ac8_06b8				796
@@ -13458,15 +13458,15 @@ warlords2-deluxe	2.2.4-fast-pc	6fc5:18f1	FUN_6fc5_18f1				312
 warlords2-deluxe	2.2.4-fast-pc	6fc5:1a29	FUN_6fc5_1a29				1184
 warlords2-deluxe	2.2.4-fast-pc	6fc5:1eca	FUN_6fc5_1eca				255
 warlords2-deluxe	2.2.4-fast-pc	6fc5:1fc9	FUN_6fc5_1fc9				163
-warlords2-deluxe	2.2.4-fast-pc	71cd:0000	FUN_71cd_0000				216
-warlords2-deluxe	2.2.4-fast-pc	71cd:00d8	FUN_71cd_00d8				613
+warlords2-deluxe	2.2.4-fast-pc	71cd:0000	FUN_71cd_0000			w2d_advanceExistingAssault	216
+warlords2-deluxe	2.2.4-fast-pc	71cd:00d8	FUN_71cd_00d8			quiet_assault_rally	613
 warlords2-deluxe	2.2.4-fast-pc	71cd:033d	FUN_71cd_033d				322
-warlords2-deluxe	2.2.4-fast-pc	71cd:047f	FUN_71cd_047f				531
+warlords2-deluxe	2.2.4-fast-pc	71cd:047f	FUN_71cd_047f			quiet_assault_rally	531
 warlords2-deluxe	2.2.4-fast-pc	71cd:0694	FUN_71cd_0694				117
 warlords2-deluxe	2.2.4-fast-pc	71cd:0709	FUN_71cd_0709				128
-warlords2-deluxe	2.2.4-fast-pc	71cd:0789	FUN_71cd_0789				474
+warlords2-deluxe	2.2.4-fast-pc	71cd:0789	FUN_71cd_0789			quiet_assault_rally	474
 warlords2-deluxe	2.2.4-fast-pc	71cd:0963	FUN_71cd_0963				243
-warlords2-deluxe	2.2.4-fast-pc	71cd:0a56	FUN_71cd_0a56				24
+warlords2-deluxe	2.2.4-fast-pc	71cd:0a56	FUN_71cd_0a56			quiet_assault_rally	24
 warlords2-deluxe	2.2.4-fast-pc	71cd:0a6e	FUN_71cd_0a6e				303
 warlords2-deluxe	2.2.4-fast-pc	71cd:0ba7	FUN_71cd_0ba7				4
 warlords2-deluxe	2.2.4-fast-pc	71cd:0c3a	FUN_71cd_0c3a				9
@@ -13477,7 +13477,7 @@ warlords2-deluxe	2.2.4-fast-pc	71cd:0d56	FUN_71cd_0d56				847
 warlords2-deluxe	2.2.4-fast-pc	71cd:10a5	FUN_71cd_10a5				877
 warlords2-deluxe	2.2.4-fast-pc	71cd:1412	FUN_71cd_1412				244
 warlords2-deluxe	2.2.4-fast-pc	71cd:1506	FUN_71cd_1506				608
-warlords2-deluxe	2.2.4-fast-pc	71cd:1766	FUN_71cd_1766				409
+warlords2-deluxe	2.2.4-fast-pc	71cd:1766	FUN_71cd_1766			quiet_assault_rally	409
 warlords2-deluxe	2.2.4-fast-pc	71cd:18ff	FUN_71cd_18ff				400
 warlords2-deluxe	2.2.4-fast-pc	71cd:1a8f	FUN_71cd_1a8f				275
 warlords2-deluxe	2.2.4-fast-pc	71cd:1ba2	FUN_71cd_1ba2				218
@@ -13493,7 +13493,7 @@ warlords2-deluxe	2.2.4-fast-pc	73a3:0f76	FUN_73a3_0f76			w2d_nearestCityCorner	3
 warlords2-deluxe	2.2.4-fast-pc	73a3:0f9d	FUN_73a3_0f9d				81
 warlords2-deluxe	2.2.4-fast-pc	73a3:0fee	FUN_73a3_0fee				86
 warlords2-deluxe	2.2.4-fast-pc	73a3:1044	FUN_73a3_1044				191
-warlords2-deluxe	2.2.4-fast-pc	73a3:1103	FUN_73a3_1103				204
+warlords2-deluxe	2.2.4-fast-pc	73a3:1103	FUN_73a3_1103			restore_assault_rally	204
 warlords2-deluxe	2.2.4-fast-pc	73a3:11cf	FUN_73a3_11cf			w2d_cityProductionUnderway	108
 warlords2-deluxe	2.2.4-fast-pc	73a3:123b	FUN_73a3_123b				422
 warlords2-deluxe	2.2.4-fast-pc	73a3:13e1	FUN_73a3_13e1				267
@@ -15822,13 +15822,13 @@ warlords2-deluxe	2.2.5-demo	661e:09ef	FUN_661e_09ef			w2d_resetAssaultPlanSlot	2
 warlords2-deluxe	2.2.5-demo	661e:0aff	FUN_661e_0aff			count_rival_neighbors	188
 warlords2-deluxe	2.2.5-demo	661e:0bbb	FUN_661e_0bbb				121
 warlords2-deluxe	2.2.5-demo	661e:0c34	FUN_661e_0c34			w2d_assignAssaultProduction	164
-warlords2-deluxe	2.2.5-demo	661e:0cd8	FUN_661e_0cd8			w2d_assignAssaultProduction	692
+warlords2-deluxe	2.2.5-demo	661e:0cd8	FUN_661e_0cd8			select_assault_sources	692
 warlords2-deluxe	2.2.5-demo	661e:0f8e	FUN_661e_0f8e			rank_assault_rivals	2418
 warlords2-deluxe	2.2.5-demo	67af:0000	FUN_67af_0000				229
 warlords2-deluxe	2.2.5-demo	67af:00e5	FUN_67af_00e5				150
 warlords2-deluxe	2.2.5-demo	67af:017b	FUN_67af_017b				145
 warlords2-deluxe	2.2.5-demo	67af:020c	FUN_67af_020c				91
-warlords2-deluxe	2.2.5-demo	67af:0267	FUN_67af_0267				2095
+warlords2-deluxe	2.2.5-demo	67af:0267	FUN_67af_0267			arrange_small_garrison	2095
 warlords2-deluxe	2.2.5-demo	67af:0a96	FUN_67af_0a96			desired_garrison_size	466
 warlords2-deluxe	2.2.5-demo	67af:0c68	FUN_67af_0c68			arrange_small_garrison	1399
 warlords2-deluxe	2.2.5-demo	67af:11df	FUN_67af_11df				1060
@@ -15844,7 +15844,7 @@ warlords2-deluxe	2.2.5-demo	69f9:03fd	FUN_69f9_03fd				326
 warlords2-deluxe	2.2.5-demo	69f9:0543	FUN_69f9_0543				163
 warlords2-deluxe	2.2.5-demo	69f9:05e6	FUN_69f9_05e6				813
 warlords2-deluxe	2.2.5-demo	69f9:0915	FUN_69f9_0915				618
-warlords2-deluxe	2.2.5-demo	6ab2:0000	FUN_6ab2_0000				754
+warlords2-deluxe	2.2.5-demo	6ab2:0000	FUN_6ab2_0000			w2d_processStandingArmyOrders	754
 warlords2-deluxe	2.2.5-demo	6ab2:02f2	FUN_6ab2_02f2				514
 warlords2-deluxe	2.2.5-demo	6ab2:04f4	FUN_6ab2_04f4				452
 warlords2-deluxe	2.2.5-demo	6ab2:06b8	FUN_6ab2_06b8				796
@@ -15907,21 +15907,21 @@ warlords2-deluxe	2.2.5-demo	6faf:18f1	FUN_6faf_18f1				312
 warlords2-deluxe	2.2.5-demo	6faf:1a29	FUN_6faf_1a29				1185
 warlords2-deluxe	2.2.5-demo	6faf:1eca	FUN_6faf_1eca				255
 warlords2-deluxe	2.2.5-demo	6faf:1fc9	FUN_6faf_1fc9				163
-warlords2-deluxe	2.2.5-demo	71b7:0000	FUN_71b7_0000				216
-warlords2-deluxe	2.2.5-demo	71b7:00d8	FUN_71b7_00d8				613
+warlords2-deluxe	2.2.5-demo	71b7:0000	FUN_71b7_0000			w2d_advanceExistingAssault	216
+warlords2-deluxe	2.2.5-demo	71b7:00d8	FUN_71b7_00d8			quiet_assault_rally	613
 warlords2-deluxe	2.2.5-demo	71b7:033d	FUN_71b7_033d				322
-warlords2-deluxe	2.2.5-demo	71b7:047f	FUN_71b7_047f				531
+warlords2-deluxe	2.2.5-demo	71b7:047f	FUN_71b7_047f			quiet_assault_rally	531
 warlords2-deluxe	2.2.5-demo	71b7:0694	FUN_71b7_0694				117
 warlords2-deluxe	2.2.5-demo	71b7:0709	FUN_71b7_0709				128
-warlords2-deluxe	2.2.5-demo	71b7:0789	FUN_71b7_0789				474
+warlords2-deluxe	2.2.5-demo	71b7:0789	FUN_71b7_0789			quiet_assault_rally	474
 warlords2-deluxe	2.2.5-demo	71b7:0963	FUN_71b7_0963				243
-warlords2-deluxe	2.2.5-demo	71b7:0a56	FUN_71b7_0a56				359
+warlords2-deluxe	2.2.5-demo	71b7:0a56	FUN_71b7_0a56			quiet_assault_rally	359
 warlords2-deluxe	2.2.5-demo	71b7:0c62	FUN_71b7_0c62				244
 warlords2-deluxe	2.2.5-demo	71b7:0d56	FUN_71b7_0d56				847
 warlords2-deluxe	2.2.5-demo	71b7:10a5	FUN_71b7_10a5				877
 warlords2-deluxe	2.2.5-demo	71b7:1412	FUN_71b7_1412				244
 warlords2-deluxe	2.2.5-demo	71b7:1506	FUN_71b7_1506				608
-warlords2-deluxe	2.2.5-demo	71b7:1766	FUN_71b7_1766				409
+warlords2-deluxe	2.2.5-demo	71b7:1766	FUN_71b7_1766			quiet_assault_rally	409
 warlords2-deluxe	2.2.5-demo	71b7:18ff	FUN_71b7_18ff				400
 warlords2-deluxe	2.2.5-demo	71b7:1a8f	FUN_71b7_1a8f				275
 warlords2-deluxe	2.2.5-demo	71b7:1ba2	FUN_71b7_1ba2				218
@@ -15937,7 +15937,7 @@ warlords2-deluxe	2.2.5-demo	738d:0f76	FUN_738d_0f76			w2d_nearestCityCorner	39
 warlords2-deluxe	2.2.5-demo	738d:0f9d	FUN_738d_0f9d				81
 warlords2-deluxe	2.2.5-demo	738d:0fee	FUN_738d_0fee				86
 warlords2-deluxe	2.2.5-demo	738d:1044	FUN_738d_1044				191
-warlords2-deluxe	2.2.5-demo	738d:1103	FUN_738d_1103				204
+warlords2-deluxe	2.2.5-demo	738d:1103	FUN_738d_1103			restore_assault_rally	204
 warlords2-deluxe	2.2.5-demo	738d:11cf	FUN_738d_11cf			w2d_cityProductionUnderway	108
 warlords2-deluxe	2.2.5-demo	738d:123b	FUN_738d_123b				422
 warlords2-deluxe	2.2.5-demo	738d:13e1	FUN_738d_13e1				267
@@ -18251,13 +18251,13 @@ warlords2-deluxe	2.2.6	665d:09ef	FUN_665d_09ef			w2d_resetAssaultPlanSlot	272
 warlords2-deluxe	2.2.6	665d:0aff	FUN_665d_0aff			count_rival_neighbors	188
 warlords2-deluxe	2.2.6	665d:0bbb	FUN_665d_0bbb				121
 warlords2-deluxe	2.2.6	665d:0c34	FUN_665d_0c34			w2d_assignAssaultProduction	164
-warlords2-deluxe	2.2.6	665d:0cd8	FUN_665d_0cd8			w2d_assignAssaultProduction	692
+warlords2-deluxe	2.2.6	665d:0cd8	FUN_665d_0cd8			select_assault_sources	692
 warlords2-deluxe	2.2.6	665d:0f8e	FUN_665d_0f8e			rank_assault_rivals	2418
 warlords2-deluxe	2.2.6	67ee:0000	FUN_67ee_0000				229
 warlords2-deluxe	2.2.6	67ee:00e5	FUN_67ee_00e5				150
 warlords2-deluxe	2.2.6	67ee:017b	FUN_67ee_017b				145
 warlords2-deluxe	2.2.6	67ee:020c	FUN_67ee_020c				91
-warlords2-deluxe	2.2.6	67ee:0267	FUN_67ee_0267				2095
+warlords2-deluxe	2.2.6	67ee:0267	FUN_67ee_0267			arrange_small_garrison	2095
 warlords2-deluxe	2.2.6	67ee:0a96	FUN_67ee_0a96			desired_garrison_size	466
 warlords2-deluxe	2.2.6	67ee:0c68	FUN_67ee_0c68			arrange_small_garrison	1399
 warlords2-deluxe	2.2.6	67ee:11df	FUN_67ee_11df				1060
@@ -18273,7 +18273,7 @@ warlords2-deluxe	2.2.6	6a38:03fd	FUN_6a38_03fd				326
 warlords2-deluxe	2.2.6	6a38:0543	FUN_6a38_0543				163
 warlords2-deluxe	2.2.6	6a38:05e6	FUN_6a38_05e6				813
 warlords2-deluxe	2.2.6	6a38:0915	FUN_6a38_0915				618
-warlords2-deluxe	2.2.6	6af1:0000	FUN_6af1_0000				754
+warlords2-deluxe	2.2.6	6af1:0000	FUN_6af1_0000			w2d_processStandingArmyOrders	754
 warlords2-deluxe	2.2.6	6af1:02f2	FUN_6af1_02f2				514
 warlords2-deluxe	2.2.6	6af1:04f4	FUN_6af1_04f4				452
 warlords2-deluxe	2.2.6	6af1:06b8	FUN_6af1_06b8				796
@@ -18336,21 +18336,21 @@ warlords2-deluxe	2.2.6	6fee:18f1	FUN_6fee_18f1				312
 warlords2-deluxe	2.2.6	6fee:1a29	FUN_6fee_1a29				1185
 warlords2-deluxe	2.2.6	6fee:1eca	FUN_6fee_1eca				255
 warlords2-deluxe	2.2.6	6fee:1fc9	FUN_6fee_1fc9				163
-warlords2-deluxe	2.2.6	71f6:0000	FUN_71f6_0000				216
-warlords2-deluxe	2.2.6	71f6:00d8	FUN_71f6_00d8				613
+warlords2-deluxe	2.2.6	71f6:0000	FUN_71f6_0000			w2d_advanceExistingAssault	216
+warlords2-deluxe	2.2.6	71f6:00d8	FUN_71f6_00d8			quiet_assault_rally	613
 warlords2-deluxe	2.2.6	71f6:033d	FUN_71f6_033d				322
-warlords2-deluxe	2.2.6	71f6:047f	FUN_71f6_047f				531
+warlords2-deluxe	2.2.6	71f6:047f	FUN_71f6_047f			quiet_assault_rally	531
 warlords2-deluxe	2.2.6	71f6:0694	FUN_71f6_0694				117
 warlords2-deluxe	2.2.6	71f6:0709	FUN_71f6_0709				128
-warlords2-deluxe	2.2.6	71f6:0789	FUN_71f6_0789				474
+warlords2-deluxe	2.2.6	71f6:0789	FUN_71f6_0789			quiet_assault_rally	474
 warlords2-deluxe	2.2.6	71f6:0963	FUN_71f6_0963				243
-warlords2-deluxe	2.2.6	71f6:0a56	FUN_71f6_0a56				359
+warlords2-deluxe	2.2.6	71f6:0a56	FUN_71f6_0a56			quiet_assault_rally	359
 warlords2-deluxe	2.2.6	71f6:0c62	FUN_71f6_0c62				244
 warlords2-deluxe	2.2.6	71f6:0d56	FUN_71f6_0d56				847
 warlords2-deluxe	2.2.6	71f6:10a5	FUN_71f6_10a5				877
 warlords2-deluxe	2.2.6	71f6:1412	FUN_71f6_1412				244
 warlords2-deluxe	2.2.6	71f6:1506	FUN_71f6_1506				608
-warlords2-deluxe	2.2.6	71f6:1766	FUN_71f6_1766				409
+warlords2-deluxe	2.2.6	71f6:1766	FUN_71f6_1766			quiet_assault_rally	409
 warlords2-deluxe	2.2.6	71f6:18ff	FUN_71f6_18ff				400
 warlords2-deluxe	2.2.6	71f6:1a8f	FUN_71f6_1a8f				275
 warlords2-deluxe	2.2.6	71f6:1ba2	FUN_71f6_1ba2				218
@@ -18366,7 +18366,7 @@ warlords2-deluxe	2.2.6	73cc:0f76	FUN_73cc_0f76			w2d_nearestCityCorner	39
 warlords2-deluxe	2.2.6	73cc:0f9d	FUN_73cc_0f9d				81
 warlords2-deluxe	2.2.6	73cc:0fee	FUN_73cc_0fee				86
 warlords2-deluxe	2.2.6	73cc:1044	FUN_73cc_1044				191
-warlords2-deluxe	2.2.6	73cc:1103	FUN_73cc_1103				204
+warlords2-deluxe	2.2.6	73cc:1103	FUN_73cc_1103			restore_assault_rally	204
 warlords2-deluxe	2.2.6	73cc:11cf	FUN_73cc_11cf			w2d_cityProductionUnderway	108
 warlords2-deluxe	2.2.6	73cc:123b	FUN_73cc_123b				422
 warlords2-deluxe	2.2.6	73cc:13e1	FUN_73cc_13e1				267

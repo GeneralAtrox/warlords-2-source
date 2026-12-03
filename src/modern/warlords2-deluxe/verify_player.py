@@ -23,7 +23,7 @@ class SavedPlayer(ct.Structure):
               ("ready",ct.c_int),("dialog",ct.c_int),
               ('hero_move',ct.c_uint8),('hero_strength',ct.c_uint8),('female',ct.c_uint8),('city',I16),('name',ct.c_char*20),
               ('tutorial_page',ct.CFUNCTYPE(None,ct.c_void_p,ct.c_int)),('tutorial_context',ct.c_void_p),
-              ('battle_units',Bonuses*29),('production_costs',I16*29),('last_battle',Battle),('seen_city_victory',ct.c_int),('plans',ct.c_void_p),('postures',I16*8),('computer_heroes',I16*32)]
+              ('battle_units',Bonuses*29),('production_costs',I16*29),('last_battle',Battle),('seen_city_victory',ct.c_int),('plans',ct.c_void_p),('postures',I16*8),('computer_heroes',I16*32),('cursor',I16*2),('city_routes',ct.c_uint8*1200)]
 
 
 def entry(d, rows, name, off, size):

@@ -6069,7 +6069,7 @@ warlords2-deluxe	2.2	6e3f:1243	FUN_6e3f_1243			w2d_orderSelectedArmy	266
 warlords2-deluxe	2.2	6e3f:134d	FUN_6e3f_134d			w2d_syncSelectedArmyGroup	92
 warlords2-deluxe	2.2	6f7b:0000	FUN_6f7b_0000				218
 warlords2-deluxe	2.2	6f7b:00da	FUN_6f7b_00da				368
-warlords2-deluxe	2.2	6f7b:024a	FUN_6f7b_024a				271
+warlords2-deluxe	2.2	6f7b:024a	FUN_6f7b_024a			w2d_findNearbyNeutralCities	271
 warlords2-deluxe	2.2	6f7b:0359	FUN_6f7b_0359				190
 warlords2-deluxe	2.2	6f7b:0417	FUN_6f7b_0417				867
 warlords2-deluxe	2.2	6f7b:077a	FUN_6f7b_077a				206
@@ -6135,7 +6135,7 @@ warlords2-deluxe	2.2	7359:1d4c	FUN_7359_1d4c				138
 warlords2-deluxe	2.2	7538:0000	FUN_7538_0000				466
 warlords2-deluxe	2.2	7538:01d2	FUN_7538_01d2				1642
 warlords2-deluxe	2.2	7538:0919	FUN_7538_0919			w2d_resetComputerPlan	537
-warlords2-deluxe	2.2	7538:0b32	FUN_7538_0b32				188
+warlords2-deluxe	2.2	7538:0b32	FUN_7538_0b32			w2d_markFlyerProduction	188
 warlords2-deluxe	2.2	7538:0bee	FUN_7538_0bee				232
 warlords2-deluxe	2.2	7538:0cd6	FUN_7538_0cd6				68
 warlords2-deluxe	2.2	7538:0d1a	FUN_7538_0d1a				139
@@ -6970,7 +6970,7 @@ warlords2-deluxe	2.2	ab15:0362	FUN_ab15_0362				81
 warlords2-deluxe	2.2	ab15:03b3	FUN_ab15_03b3				19
 warlords2-deluxe	2.2	ab15:03c6	FUN_ab15_03c6				117
 warlords2-deluxe	2.2	ab15:043b	FUN_ab15_043b				424
-warlords2-deluxe	2.2	ab15:05e3	FUN_ab15_05e3				288
+warlords2-deluxe	2.2	ab15:05e3	FUN_ab15_05e3			w2d_findNextStandingArmy	288
 warlords2-deluxe	2.2	ab15:0703	FUN_ab15_0703				583
 warlords2-deluxe	2.2	ab15:094a	FUN_ab15_094a				210
 warlords2-deluxe	2.2	ab15:0a1c	FUN_ab15_0a1c				153
@@ -8507,7 +8507,7 @@ warlords2-deluxe	2.2.3	6e87:1243	FUN_6e87_1243			w2d_orderSelectedArmy	266
 warlords2-deluxe	2.2.3	6e87:134d	FUN_6e87_134d			w2d_syncSelectedArmyGroup	92
 warlords2-deluxe	2.2.3	6fc3:0000	FUN_6fc3_0000				218
 warlords2-deluxe	2.2.3	6fc3:00da	FUN_6fc3_00da				368
-warlords2-deluxe	2.2.3	6fc3:024a	FUN_6fc3_024a				271
+warlords2-deluxe	2.2.3	6fc3:024a	FUN_6fc3_024a			w2d_findNearbyNeutralCities	271
 warlords2-deluxe	2.2.3	6fc3:0359	FUN_6fc3_0359				21
 warlords2-deluxe	2.2.3	6fc3:0417	FUN_6fc3_0417				867
 warlords2-deluxe	2.2.3	6fc3:077a	FUN_6fc3_077a				670
@@ -8579,7 +8579,7 @@ warlords2-deluxe	2.2.3	73a1:1d4c	FUN_73a1_1d4c				138
 warlords2-deluxe	2.2.3	7580:0000	FUN_7580_0000				466
 warlords2-deluxe	2.2.3	7580:01d2	FUN_7580_01d2				1642
 warlords2-deluxe	2.2.3	7580:0919	FUN_7580_0919			w2d_resetComputerPlan	537
-warlords2-deluxe	2.2.3	7580:0b32	FUN_7580_0b32				188
+warlords2-deluxe	2.2.3	7580:0b32	FUN_7580_0b32			w2d_markFlyerProduction	188
 warlords2-deluxe	2.2.3	7580:0bee	FUN_7580_0bee				232
 warlords2-deluxe	2.2.3	7580:0cd6	FUN_7580_0cd6				68
 warlords2-deluxe	2.2.3	7580:0d1a	FUN_7580_0d1a				139
@@ -9416,7 +9416,7 @@ warlords2-deluxe	2.2.3	ab5d:0362	FUN_ab5d_0362				81
 warlords2-deluxe	2.2.3	ab5d:03b3	FUN_ab5d_03b3				19
 warlords2-deluxe	2.2.3	ab5d:03c6	FUN_ab5d_03c6				117
 warlords2-deluxe	2.2.3	ab5d:043b	FUN_ab5d_043b				424
-warlords2-deluxe	2.2.3	ab5d:05e3	FUN_ab5d_05e3				288
+warlords2-deluxe	2.2.3	ab5d:05e3	FUN_ab5d_05e3			w2d_findNextStandingArmy	288
 warlords2-deluxe	2.2.3	ab5d:0703	FUN_ab5d_0703				583
 warlords2-deluxe	2.2.3	ab5d:094a	FUN_ab5d_094a				210
 warlords2-deluxe	2.2.3	ab5d:0a1c	FUN_ab5d_0a1c				153
@@ -10963,7 +10963,7 @@ warlords2-deluxe	2.2.4	6e89:1243	FUN_6e89_1243			w2d_orderSelectedArmy	266
 warlords2-deluxe	2.2.4	6e89:134d	FUN_6e89_134d			w2d_syncSelectedArmyGroup	92
 warlords2-deluxe	2.2.4	6fc5:0000	FUN_6fc5_0000				218
 warlords2-deluxe	2.2.4	6fc5:00da	FUN_6fc5_00da				368
-warlords2-deluxe	2.2.4	6fc5:024a	FUN_6fc5_024a				271
+warlords2-deluxe	2.2.4	6fc5:024a	FUN_6fc5_024a			w2d_findNearbyNeutralCities	271
 warlords2-deluxe	2.2.4	6fc5:0359	FUN_6fc5_0359				21
 warlords2-deluxe	2.2.4	6fc5:03b8	caseD_1				95
 warlords2-deluxe	2.2.4	6fc5:0417	FUN_6fc5_0417				867
@@ -11035,7 +11035,7 @@ warlords2-deluxe	2.2.4	73a3:1d4c	FUN_73a3_1d4c				138
 warlords2-deluxe	2.2.4	7582:0000	FUN_7582_0000				466
 warlords2-deluxe	2.2.4	7582:01d2	FUN_7582_01d2				1642
 warlords2-deluxe	2.2.4	7582:0919	FUN_7582_0919			w2d_resetComputerPlan	537
-warlords2-deluxe	2.2.4	7582:0b32	FUN_7582_0b32				188
+warlords2-deluxe	2.2.4	7582:0b32	FUN_7582_0b32			w2d_markFlyerProduction	188
 warlords2-deluxe	2.2.4	7582:0bee	FUN_7582_0bee				232
 warlords2-deluxe	2.2.4	7582:0cd6	FUN_7582_0cd6				68
 warlords2-deluxe	2.2.4	7582:0d1a	FUN_7582_0d1a				139
@@ -11902,7 +11902,7 @@ warlords2-deluxe	2.2.4	ab5f:0362	FUN_ab5f_0362				81
 warlords2-deluxe	2.2.4	ab5f:03b3	FUN_ab5f_03b3				19
 warlords2-deluxe	2.2.4	ab5f:03c6	FUN_ab5f_03c6				117
 warlords2-deluxe	2.2.4	ab5f:043b	FUN_ab5f_043b				424
-warlords2-deluxe	2.2.4	ab5f:05e3	FUN_ab5f_05e3				288
+warlords2-deluxe	2.2.4	ab5f:05e3	FUN_ab5f_05e3			w2d_findNextStandingArmy	288
 warlords2-deluxe	2.2.4	ab5f:0703	FUN_ab5f_0703				583
 warlords2-deluxe	2.2.4	ab5f:094a	FUN_ab5f_094a				210
 warlords2-deluxe	2.2.4	ab5f:0a1c	FUN_ab5f_0a1c				153
@@ -13446,7 +13446,7 @@ warlords2-deluxe	2.2.4-fast-pc	6e89:1243	FUN_6e89_1243			w2d_orderSelectedArmy	2
 warlords2-deluxe	2.2.4-fast-pc	6e89:134d	FUN_6e89_134d			w2d_syncSelectedArmyGroup	92
 warlords2-deluxe	2.2.4-fast-pc	6fc5:0000	FUN_6fc5_0000				218
 warlords2-deluxe	2.2.4-fast-pc	6fc5:00da	FUN_6fc5_00da				368
-warlords2-deluxe	2.2.4-fast-pc	6fc5:024a	FUN_6fc5_024a				271
+warlords2-deluxe	2.2.4-fast-pc	6fc5:024a	FUN_6fc5_024a			w2d_findNearbyNeutralCities	271
 warlords2-deluxe	2.2.4-fast-pc	6fc5:0359	FUN_6fc5_0359				21
 warlords2-deluxe	2.2.4-fast-pc	6fc5:0417	FUN_6fc5_0417				867
 warlords2-deluxe	2.2.4-fast-pc	6fc5:077a	FUN_6fc5_077a				670
@@ -13517,7 +13517,7 @@ warlords2-deluxe	2.2.4-fast-pc	73a3:1d4c	FUN_73a3_1d4c				138
 warlords2-deluxe	2.2.4-fast-pc	7582:0000	FUN_7582_0000				466
 warlords2-deluxe	2.2.4-fast-pc	7582:01d2	FUN_7582_01d2				1642
 warlords2-deluxe	2.2.4-fast-pc	7582:0919	FUN_7582_0919			w2d_resetComputerPlan	537
-warlords2-deluxe	2.2.4-fast-pc	7582:0b32	FUN_7582_0b32				188
+warlords2-deluxe	2.2.4-fast-pc	7582:0b32	FUN_7582_0b32			w2d_markFlyerProduction	188
 warlords2-deluxe	2.2.4-fast-pc	7582:0bee	FUN_7582_0bee				232
 warlords2-deluxe	2.2.4-fast-pc	7582:0cd6	FUN_7582_0cd6				68
 warlords2-deluxe	2.2.4-fast-pc	7582:0d1a	FUN_7582_0d1a				139
@@ -14354,7 +14354,7 @@ warlords2-deluxe	2.2.4-fast-pc	ab5f:0362	FUN_ab5f_0362				81
 warlords2-deluxe	2.2.4-fast-pc	ab5f:03b3	FUN_ab5f_03b3				19
 warlords2-deluxe	2.2.4-fast-pc	ab5f:03c6	FUN_ab5f_03c6				117
 warlords2-deluxe	2.2.4-fast-pc	ab5f:043b	FUN_ab5f_043b				424
-warlords2-deluxe	2.2.4-fast-pc	ab5f:05e3	FUN_ab5f_05e3				288
+warlords2-deluxe	2.2.4-fast-pc	ab5f:05e3	FUN_ab5f_05e3			w2d_findNextStandingArmy	288
 warlords2-deluxe	2.2.4-fast-pc	ab5f:0703	FUN_ab5f_0703				583
 warlords2-deluxe	2.2.4-fast-pc	ab5f:094a	FUN_ab5f_094a				210
 warlords2-deluxe	2.2.4-fast-pc	ab5f:0a1c	FUN_ab5f_0a1c				153
@@ -15895,7 +15895,7 @@ warlords2-deluxe	2.2.5-demo	6e73:1243	FUN_6e73_1243			w2d_orderSelectedArmy	266
 warlords2-deluxe	2.2.5-demo	6e73:134d	FUN_6e73_134d			w2d_syncSelectedArmyGroup	92
 warlords2-deluxe	2.2.5-demo	6faf:0000	FUN_6faf_0000				218
 warlords2-deluxe	2.2.5-demo	6faf:00da	FUN_6faf_00da				368
-warlords2-deluxe	2.2.5-demo	6faf:024a	FUN_6faf_024a				271
+warlords2-deluxe	2.2.5-demo	6faf:024a	FUN_6faf_024a			w2d_findNearbyNeutralCities	271
 warlords2-deluxe	2.2.5-demo	6faf:0359	FUN_6faf_0359				190
 warlords2-deluxe	2.2.5-demo	6faf:0417	FUN_6faf_0417				867
 warlords2-deluxe	2.2.5-demo	6faf:077a	FUN_6faf_077a				670
@@ -15961,7 +15961,7 @@ warlords2-deluxe	2.2.5-demo	738d:1d4c	FUN_738d_1d4c				138
 warlords2-deluxe	2.2.5-demo	756c:0000	FUN_756c_0000				466
 warlords2-deluxe	2.2.5-demo	756c:01d2	FUN_756c_01d2				1642
 warlords2-deluxe	2.2.5-demo	756c:0919	FUN_756c_0919			w2d_resetComputerPlan	537
-warlords2-deluxe	2.2.5-demo	756c:0b32	FUN_756c_0b32				188
+warlords2-deluxe	2.2.5-demo	756c:0b32	FUN_756c_0b32			w2d_markFlyerProduction	188
 warlords2-deluxe	2.2.5-demo	756c:0bee	FUN_756c_0bee				232
 warlords2-deluxe	2.2.5-demo	756c:0cd6	FUN_756c_0cd6				68
 warlords2-deluxe	2.2.5-demo	756c:0d1a	FUN_756c_0d1a				139
@@ -16786,7 +16786,7 @@ warlords2-deluxe	2.2.5-demo	aa37:0362	FUN_aa37_0362				81
 warlords2-deluxe	2.2.5-demo	aa37:03b3	FUN_aa37_03b3				19
 warlords2-deluxe	2.2.5-demo	aa37:03c6	FUN_aa37_03c6				117
 warlords2-deluxe	2.2.5-demo	aa37:043b	FUN_aa37_043b				424
-warlords2-deluxe	2.2.5-demo	aa37:05e3	FUN_aa37_05e3				288
+warlords2-deluxe	2.2.5-demo	aa37:05e3	FUN_aa37_05e3			w2d_findNextStandingArmy	288
 warlords2-deluxe	2.2.5-demo	aa37:0703	FUN_aa37_0703				583
 warlords2-deluxe	2.2.5-demo	aa37:094a	FUN_aa37_094a				210
 warlords2-deluxe	2.2.5-demo	aa37:0a1c	FUN_aa37_0a1c				153
@@ -18324,7 +18324,7 @@ warlords2-deluxe	2.2.6	6eb2:1243	FUN_6eb2_1243			w2d_orderSelectedArmy	266
 warlords2-deluxe	2.2.6	6eb2:134d	FUN_6eb2_134d			w2d_syncSelectedArmyGroup	92
 warlords2-deluxe	2.2.6	6fee:0000	FUN_6fee_0000				218
 warlords2-deluxe	2.2.6	6fee:00da	FUN_6fee_00da				23
-warlords2-deluxe	2.2.6	6fee:024a	FUN_6fee_024a				271
+warlords2-deluxe	2.2.6	6fee:024a	FUN_6fee_024a			w2d_findNearbyNeutralCities	271
 warlords2-deluxe	2.2.6	6fee:0359	FUN_6fee_0359				190
 warlords2-deluxe	2.2.6	6fee:0417	FUN_6fee_0417				867
 warlords2-deluxe	2.2.6	6fee:077a	FUN_6fee_077a				670
@@ -18390,7 +18390,7 @@ warlords2-deluxe	2.2.6	73cc:1d4c	FUN_73cc_1d4c				138
 warlords2-deluxe	2.2.6	75ab:0000	FUN_75ab_0000				466
 warlords2-deluxe	2.2.6	75ab:01d2	FUN_75ab_01d2				1642
 warlords2-deluxe	2.2.6	75ab:0919	FUN_75ab_0919			w2d_resetComputerPlan	537
-warlords2-deluxe	2.2.6	75ab:0b32	FUN_75ab_0b32				188
+warlords2-deluxe	2.2.6	75ab:0b32	FUN_75ab_0b32			w2d_markFlyerProduction	188
 warlords2-deluxe	2.2.6	75ab:0bee	FUN_75ab_0bee				232
 warlords2-deluxe	2.2.6	75ab:0cd6	FUN_75ab_0cd6				68
 warlords2-deluxe	2.2.6	75ab:0d1a	FUN_75ab_0d1a				139
@@ -19227,7 +19227,7 @@ warlords2-deluxe	2.2.6	ab8a:0362	FUN_ab8a_0362				81
 warlords2-deluxe	2.2.6	ab8a:03b3	FUN_ab8a_03b3				19
 warlords2-deluxe	2.2.6	ab8a:03c6	FUN_ab8a_03c6				117
 warlords2-deluxe	2.2.6	ab8a:043b	FUN_ab8a_043b				424
-warlords2-deluxe	2.2.6	ab8a:05e3	FUN_ab8a_05e3				288
+warlords2-deluxe	2.2.6	ab8a:05e3	FUN_ab8a_05e3			w2d_findNextStandingArmy	288
 warlords2-deluxe	2.2.6	ab8a:0703	FUN_ab8a_0703				583
 warlords2-deluxe	2.2.6	ab8a:094a	FUN_ab8a_094a				210
 warlords2-deluxe	2.2.6	ab8a:0a1c	FUN_ab8a_0a1c				153

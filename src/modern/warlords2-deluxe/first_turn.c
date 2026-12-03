@@ -44,6 +44,7 @@ int w2d_openScenarioSession(const W2DScenario *scenario, const W2DArmy *armies,
         w2d_freeSavedCitySession(s);
         return 0;
     }
+    memcpy(s->player->city_routes,pos->routes,sizeof(s->player->city_routes));
     s->player->seed = scenario->runtime_seed;
     if (!w2d_bindArmySet(s,scenario->units) || !w2d_enterFirstSide(s)) {
         w2d_freeSavedCitySession(s);

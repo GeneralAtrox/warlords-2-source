@@ -6,7 +6,7 @@
 #include "computer_hero.h"
 
 enum { W2D_COMPUTER_OPENING = 4, W2D_COMPUTER_PLANNING = 5, W2D_COMPUTER_HERO_TARGET = 6, W2D_COMPUTER_HERO_ORDERED = 7,
-       W2D_COMPUTER_SITE_ARRIVAL = 8, W2D_COMPUTER_MOVE_RESULT = 9 };
+       W2D_COMPUTER_SITE_ARRIVAL = 8, W2D_COMPUTER_MOVE_RESULT = 9, W2D_COMPUTER_STANDING_ORDERS = 10, W2D_COMPUTER_NEUTRAL_ORDERS = 11 };
 
 typedef struct W2DSavedPlayer {
     uint8_t *state, *roads, *visibility;
@@ -29,6 +29,8 @@ typedef struct W2DSavedPlayer {
     W2DComputerPlan *plans;
     int16_t computer_posture[8];
     W2DComputerHeroes computer_heroes;
+    W2DPoint standing_cursor;
+    uint8_t city_routes[1200];
 } W2DSavedPlayer;
 
 int16_t w2d_savedWord(const uint8_t *data);

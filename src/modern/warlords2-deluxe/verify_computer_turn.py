@@ -56,7 +56,7 @@ def computer_opening(o):
     d.cpu.hook_add(UC_HOOK_CODE,reached,begin=at,end=at)
     d.cpu.ctl_flush_tb()
     d.run('endTurn',instruction_limit=35000000)
-    assert visited==['computer','planner','hero','ordered'] and progress==[5,10,15]
+    assert visited==['computer','planner','hero','ordered','standing','cities'] and progress==[5,10,15,20,25,30,40,45,50,55]
     count_cities(o)
 
 

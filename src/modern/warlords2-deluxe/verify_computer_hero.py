@@ -68,7 +68,8 @@ def trace_computer_hero(o,visited):
         assert o.player.computer_heroes[26]==30 and o.player.computer_heroes[27]==11
         visited.append('ordered')
     d.cpu.hook_add(UC_HOOK_CODE,ordered,begin=final,end=final)
-    d.cpu.mem_write(final,b'\xbc\x04\xfe\xea'+struct.pack('<HH',0,END>>4))
+    from verify_computer_cities import trace_cities
+    trace_cities(o,visited)
 
 def name_calls(d):
     def near(label,name,off):

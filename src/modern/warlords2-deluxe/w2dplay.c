@@ -1,5 +1,6 @@
 #include "saved_city.h"
 #include "saved_player.h"
+#include "computer_cities.h"
 #include "scenario.h"
 #include "scenario_world.h"
 #include "scenario_garrison.h"
@@ -68,6 +69,14 @@ static void run_computer_opening(W2DSavedCitySession *s, const char *install)
                hero,(const char *)p->state+0x815+31*site,a->position.x,a->position.y,a->movement);
         if (p->turn_dialog==W2D_COMPUTER_SITE_ARRIVAL) puts("Computer turn reached the site search.");
         if (p->turn_dialog==W2D_COMPUTER_MOVE_RESULT) puts("Computer turn reached an unresolved movement result.");
+        if (p->turn_dialog==W2D_COMPUTER_HERO_ORDERED) {
+            if (!w2d_processStandingArmyOrders(s)) puts("Computer turn reached standing army orders.");
+            else if (w2d_evaluateComputerCities(s)) {
+                const uint8_t *plan=p->plans[s->world.side].bytes;
+                printf("Computer city counts: %d friendly, %d enemy, %d neutral. Next: neutral city orders.\n",
+                       w2d_savedWord(plan+2),w2d_savedWord(plan+4),w2d_savedWord(plan+6));
+            } else puts("Computer turn reached city evaluation.");
+        }
     }
     list_armies(s);
 }

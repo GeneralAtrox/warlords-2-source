@@ -68,8 +68,9 @@ def main():
     check_text(result,['Stone Giants         computer','Sir Accolon offers to join you at Mirea.',
                        'Army 80 at (85,8), movement 0.','Turn 1, computer side 1, 101 gold.',
                        'Computer hero 81 ordered to Ussyrus Stone. Now at (47,110), movement 0.',
+                       'Computer city counts: 1 friendly, 7 enemy, 72 neutral. Next: neutral city orders.',
                        '13  unit 22  (48,121)  movement 14','81  unit 28  (47,110)  movement 0'])
-    print('A human Erythea turn passed to the Stone Giants, whose hero reached Ussyrus Stone at (47,110).')
+    print('A human Erythea turn passed to the Stone Giants, whose hero reached Ussyrus Stone before the computer evaluated 80 cities.')
     def lesson(name):
         lines=(install/'SCENARIO/TUTORIA'/(name+'.GFX')).read_bytes().splitlines()
         return '\n'.join(line.split(b'|')[1].decode('cp437') for line in lines if line.startswith((b'#C',b'#L')))

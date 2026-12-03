@@ -98,6 +98,44 @@ int w2c_defendSelectedArmies(W2cTurn *turn)
     return w2c_selectNextArmy(turn);
 }
 
+int w2c_markSelectedArmiesDone(W2cSelection *selection)
+{
+    if (!selection->leader)
+        return 0;
+    for (int i = 0; i < (selection->multiple ? 8 : 1); ++i) {
+        W2cSelectedArmy *a = selection->multiple ? selection->armies[i] : selection->leader;
+        if (a)
+            a->flags |= 0x40;
+    }
+    if (selection->multiple) {
+        selection->preview.count = 0;
+        if (selection->notify)
+            selection->notify(selection, W2C_REDRAW_ORDERS);
+    }
+    return 1;
+}
+
+void w2c_skipArmyGroup(W2cTurn *turn)
+{
+    w2c_markSelectedArmiesDone(turn->world->selection);
+    w2c_selectNextArmy(turn);
+}
+
+void w2c_moveAssignedGroups(W2cTurn *turn)
+{
+    W2cSelection *selection = turn->world->selection;
+    if (selection->leader && selection->leader->destination.x >= 0)
+        w2c_moveHumanSelection(turn, selection->leader->destination);
+    W2cSelectedArmy *a;
+    while ((a = w2c_nextComputerArmy(turn)) != NULL) {
+        a->flags |= 0x200;
+        if (a->destination.x >= 0) {
+            w2c_selectArmyGroup(turn, a);
+            w2c_moveHumanSelection(turn, selection->leader->destination);
+        }
+    }
+}
+
 void w2c_fortifyStationaryArmies(W2cTurn *turn)
 {
     W2cArmyWorld *world = turn->world;
@@ -290,12 +328,7 @@ int w2c_moveHumanSelection(W2cTurn *t, W2cPoint destination)
     if (a->destination.x == a->position.x && a->destination.y == a->position.y)
         a->destination.x = a->destination.y = -1;
     if (result == 2) {
-        if (s->multiple) {
-            for (int i = 0; i < 8; ++i)
-                if (s->armies[i])
-                    s->armies[i]->flags |= 64;
-        } else
-            a->flags |= 64;
+        w2c_markSelectedArmiesDone(s);
         s->leader = NULL;
     } else if (t->tutorial) {
         if (!(t->tutorial_flags & 16))

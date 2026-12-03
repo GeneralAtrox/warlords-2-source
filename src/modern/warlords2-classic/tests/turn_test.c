@@ -138,6 +138,22 @@ static int play_fixture(W2cSearchEdition edition)
     w2c_fortifyStationaryArmies(&turn);
     if (tiles[square] != 0x350a)
         return 1;
+    selection.leader = NULL;
+    if (w2c_markSelectedArmiesDone(&selection))
+        return 1;
+    selection.leader = &armies[0];
+    selection.armies[0] = selection.leader;
+    selection.armies[7] = &armies[1];
+    armies[0].flags = armies[1].flags = 1;
+    selection.preview.count = 3;
+    selection.multiple = 0;
+    if (!w2c_markSelectedArmiesDone(&selection) || armies[0].flags != 0x41 || armies[1].flags != 1 ||
+        selection.preview.count != 3)
+        return 1;
+    selection.multiple = 1;
+    if (!w2c_markSelectedArmiesDone(&selection) || armies[0].flags != 0x41 || armies[1].flags != 0x41 ||
+        selection.preview.count != 0)
+        return 1;
     printf("Round %u, side %d: army moved from (10,10) to (%d,%d), %d movement points remain.\n",
            (unsigned)turn.round, turn.displayed_side, armies[0].position.x, armies[0].position.y,
            armies[0].movement_points);

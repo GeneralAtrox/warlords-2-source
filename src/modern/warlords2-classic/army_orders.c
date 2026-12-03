@@ -38,6 +38,13 @@ void w2c_setSelectedArmyDestination(W2cSelection *selection, int16_t large_map, 
     }
     if (!selection->tile_visible(selection, tile))
         return;
+    w2c_orderSelectedArmyToTile(selection, tile, refresh);
+}
+
+int w2c_orderSelectedArmyToTile(W2cSelection *selection, W2cPoint tile, int16_t refresh)
+{
+    if (!selection->leader)
+        return 0;
     int cancel = tile.x == selection->leader->position.x && tile.y == selection->leader->position.y;
     W2cPoint order = tile;
     if (cancel)
@@ -48,13 +55,13 @@ void w2c_setSelectedArmyDestination(W2cSelection *selection, int16_t large_map, 
     }
     if (cancel) {
         selection->notify(selection, W2C_REDRAW_ORDERS);
-        return;
+        return 1;
     }
     W2cMove move;
     w2c_setMoveData(selection, &move);
     if (!w2c_testMovement(selection->movement, &move)) {
         selection->notify(selection, W2C_ORDER_REJECTED);
-        return;
+        return 0;
     }
     w2c_projectRoute(&selection->preview, selection->leader->position, move.path);
     int16_t budget = selection->multiple ? selection->group_movement_points : selection->leader->movement_points;
@@ -63,4 +70,5 @@ void w2c_setSelectedArmyDestination(W2cSelection *selection, int16_t large_map, 
     selection->notify(selection, W2C_REDRAW_ORDERS);
     if (refresh)
         selection->notify(selection, W2C_REFRESH_DISPLAY);
+    return 1;
 }

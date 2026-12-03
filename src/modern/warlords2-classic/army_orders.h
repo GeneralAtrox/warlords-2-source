@@ -33,5 +33,6 @@ typedef struct W2cSelection {
 void w2c_setMoveData(const W2cSelection *selection, W2cMove *move);
 void w2c_projectRoute(W2cRoutePreview *preview, W2cPoint start, const uint8_t *path);
 void w2c_setSelectedArmyDestination(W2cSelection *selection, int16_t large_map, int16_t refresh);
+int w2c_orderSelectedArmyToTile(W2cSelection *selection, W2cPoint visible_tile, int16_t refresh);
 
 #endif

@@ -17,7 +17,7 @@ from play_dos import load_parts
 from production_dos import army_bytes
 
 
-def replay(d, lib, r, world, combat, snapshot, end_turn):
+def prepare_selection(d):
     prepare_battle(d)
     seg, _ = d.entries["fortifyStationaryArmies"]
     d.entries["defendSelected"] = seg, 0x3b1 if d.version=="1.11" else 0x3a6
@@ -38,6 +38,10 @@ def replay(d, lib, r, world, combat, snapshot, end_turn):
     d.omit("defendSelected",0)
     for i in (0,1,3,5,6,7,8,9,11,12,13,14):
         d.omit("nextArmy",i)
+
+
+def replay(d, lib, r, world, combat, snapshot, end_turn):
+    prepare_selection(d)
     def state(label):
         snapshot(label)
         compare_hero_records(d,r,combat,label)

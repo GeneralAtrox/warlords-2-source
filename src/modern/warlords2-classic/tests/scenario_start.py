@@ -79,6 +79,22 @@ def run(native, dos, dosbox, install, save=None):
                 sessions.append(("ROUND.SAV",save,["--resume","--seed",str(seed)],
                                  orders+["end"],required+["Round 21, side 4, gold"]))
             hero_turn = ["end", "end", "end"]
+            sessions.append(("ROUND.SAV",save,["--resume"],["moveall","moveall","armies","end"],
+                             ["Finished assigned moves.","Army 115: Dwarves at 36,39 with 2 movement points.",
+                              "Army 47: Dwarves at 47,49", "Round 20, side 6, gold"]))
+            sessions.append(("ROUND.SAV",save,["--resume"],
+                             ["select 47","skip","moveall","armies"] + ["end"]*4 + ["moveall","armies","end"],
+                             ["Selected army 122 at 46,49.", "Selected army 166 at 12,30.",
+                              "Army 47: Dwarves at 46,49 with 20 movement points.",
+                              "Army 47: Dwarves at 47,49 with 18 movement points.", "Round 21, side 6, gold"]))
+            for dest, first, second in ((49,(49,14),(49,20)),(60,(59,2),(60,18)),(68,(46,20),(46,20))):
+                orders = ["select 47","route 46 49",f"route {dest} 49","moveall","armies"]
+                orders += ["end"]*4 + ["moveall","armies","end"]
+                sessions.append(("ROUND.SAV",save,["--resume"],orders,
+                                 ["Cleared the group's route.", "No route." if dest==68 else f"Assigned the group a route to {dest},49.",
+                                  f"Army 47: Dwarves at {first[0]},49 with {first[1]} movement points.",
+                                  f"Army 47: Dwarves at {second[0]},49 with {second[1]} movement points.",
+                                  "Round 21, side 6, gold"]))
             equipment = ["inventory 5", "plant 5", "step 5 W", "plant 5", "inventory 5",
                          "drop 5 9", "drop 5 18", "drop 5 8", "inventory 5", "take 5 2",
                          "take 5 18", "take 5 8", "take 5 9", "inventory 5", "step 5 W", "end"]

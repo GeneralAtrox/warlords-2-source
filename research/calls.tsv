@@ -25202,7 +25202,7 @@ warlords2-classic	1.11	8fc5:034c	8fc5:038a	8123:0b91	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8fc5:034c	8fc5:038f	8d9b:0356	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8fc5:034c	8fc5:0394	840c:0174	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8fc5:039e	8fc5:03a1	17bb:0041	UNCONDITIONAL_CALL
-warlords2-classic	1.11	8fc5:039e	8fc5:03a8	7ee0:1756	UNCONDITIONAL_CALL
+warlords2-classic	1.11	8fc5:039e	8fc5:03a8	8fc5:0906	Original PUSH CS; CALL rel16, executed by tests/assigned_orders_dos.py
 warlords2-classic	1.11	8fc5:039e	8fc5:03ac	8fc5:019b	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8fc5:03b1	8fc5:03c0	17bb:0041	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8fc5:03b1	8fc5:0414	8fc5:019b	Original PUSH CS; CALL rel16, executed by tests/fortified_site_dos.py

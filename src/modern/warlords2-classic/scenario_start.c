@@ -490,7 +490,7 @@ static void show_battle(void)
 static void command_loop(void)
 {
     char line[128];
-    puts("Commands: armies, cities, move ARMY X Y, step ARMY DIRECTION, defend ARMY, next, inventory HERO, "
+    puts("Commands: armies, cities, move ARMY X Y, step ARMY DIRECTION, select ARMY, route X Y, defend ARMY, skip, next, moveall, inventory HERO, "
          "drop HERO ITEM, take HERO ITEM, plant HERO, build CITY SLOT, end, quit.");
     for (;;) {
         if (computer.encounter_result) {
@@ -584,8 +584,44 @@ static void command_loop(void)
                 puts("The hero cannot plant their standard here.");
             continue;
         }
-        if (!strcmp(line, "next")) {
-            w2c_selectNextArmy(&turn);
+        if (sscanf(line, "route %d %d %c", &x, &y, &tail) == 2) {
+            W2cPoint tile;
+            if (!selection.leader || x < 0 || y < 0 || x >= W2C_MAP_WIDTH || y >= W2C_MAP_HEIGHT) {
+                puts("Select an army and choose a square on the map.");
+                continue;
+            }
+            tile.x = (int16_t)x;
+            tile.y = (int16_t)y;
+            if (!w2c_humanRouteTileVisible(&turn, tile)) {
+                puts("That square is hidden.");
+                continue;
+            }
+            if (w2c_orderSelectedArmyToTile(&selection, tile, 1)) {
+                if (selection.leader->destination.x < 0)
+                    puts("Cleared the group's route.");
+                else
+                    printf("Assigned the group a route to %d,%d.\n", x, y);
+            }
+            continue;
+        }
+        if (!strcmp(line, "moveall")) {
+            w2c_moveAssignedGroups(&turn);
+            puts("Finished assigned moves.");
+            continue;
+        }
+        int select_army = sscanf(line, "select %d %c", &index, &tail) == 1;
+        if (select_army || !strcmp(line, "next") || !strcmp(line, "skip")) {
+            if (select_army) {
+                if (index < 0 || index >= world.army_count || armies[index].owner != rules.current_side ||
+                    !in_map(armies[index].position, 0)) {
+                    puts("Choose an active army.");
+                    continue;
+                }
+                w2c_selectArmyGroup(&turn, &armies[index]);
+            } else if (!strcmp(line, "skip"))
+                w2c_skipArmyGroup(&turn);
+            else
+                w2c_selectNextArmy(&turn);
             if (selection.leader)
                 printf("Selected army %d at %d,%d.\n", (int)(selection.leader - armies),
                        selection.leader->position.x, selection.leader->position.y);
@@ -672,7 +708,7 @@ static void command_loop(void)
                            cities[i].position.y, production[i].current, production[i].remaining);
             continue;
         }
-        puts("Use armies, cities, move ARMY X Y, step ARMY DIRECTION, defend ARMY, next, inventory HERO, "
+        puts("Use armies, cities, move ARMY X Y, step ARMY DIRECTION, select ARMY, route X Y, defend ARMY, skip, next, moveall, inventory HERO, "
              "drop HERO ITEM, take HERO ITEM, plant HERO, build CITY SLOT, end or quit.");
     }
 }

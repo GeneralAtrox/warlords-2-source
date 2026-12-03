@@ -411,6 +411,29 @@ python src/modern/warlords2-classic/tests/hero_inventory_dos.py `
   $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV"
 ```
 
+## Assigning and moving army groups
+
+Use `select ARMY` to select an army and its group. The terminal reports the leader that the original selection routine chose. Enter `route X Y` to assign a destination to every selected member, or give the group's current square to cancel its route. Enter `moveall` to execute the standing orders. `skip` rests the group for the remainder of its turn and selects the next available army. The skipped group keeps its route for the next turn.
+
+The move-all command first attempts the already selected group's route. It then visits the remaining available armies in order of distance from the last selection. Its search ends once it has visited each available army. The interactive `next` command can continue cycling. A failed path search leaves the destination assigned in all three original releases. In a hidden-map game a square inside the viewport can be partly visible along the boundary of explored land. The terminal checks the same world-coordinate visibility before assigning a route.
+
+| Position in the unmodified WC97 round-20 save | Observed in Classic 1.02, 1.02a and 1.11 |
+| --- | --- |
+| Resume as side 4 and type `moveall`. | Six armies have standing destinations. Group leaders 115, 122, 62 and 95 execute them in that order. Selecting army 47 first moves its three-dwarf group with leader 122 before the others. |
+| Enter `select 47`, `skip`, then `moveall`. | The three dwarves stay at 46,49 while the other groups move. Side 4's next turn clears the skip flag. A second `moveall` takes the dwarves to their saved destination at 47,49. |
+| Enter `select 47`, `route 46 49`, `route 60 49`, then `moveall`. End four turns and enter `moveall` again. | The first route cancels the saved destination. The new route takes the dwarves to 59,49 in round 20, then to 60,49 in round 21. A destination of 68,49 is unreachable in this position and remains assigned after both attempts. |
+
+The original-executable comparison runs the mouse-to-map conversion, visibility decision, route finder, group movement and side handoffs. It supplies the input coordinates and omits the original display and sound calls. It checks the route preview, every army record, the map and the order in which the original movement handler runs. It also compares the eight-neighbour fog patterns against all 256 entries of each edition's original visibility lookup. The 1.11 skip command's relative call really targets the group-done handler at `8fc5:0906`. [Executable comparisons](tests/assigned_orders_dos.py) · [Names and edition evidence](name-map.tsv) · [Corrected relative call](near-calls.tsv)
+
+The three newly mapped routine names are descriptive. Both the original computer march controller and the human move-all command call the same nearest-unvisited-army routine, already mapped as `w2c_nextComputerArmy`. The donated Warlords III source calls its corresponding skip action `msgCommandQuitGroup` and refers to moving all the armies together in `move.cpp`. The Classic executable instructions establish the flags, traversal and return behavior used here. [Warlords III group selection](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/select.cpp#L105) · [Warlords III movement code](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/move.cpp#L348)
+
+```powershell
+$research = "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
+python src/modern/warlords2-classic/tests/assigned_orders_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV"
+```
+
 ## The hero's battle south of Garmisch-P
 
 In the WC97 save, end three turns to reach side 2, then enter `step 5 S`. The hero and seven companions attack seven side-4 units at (91,87). Seed 42 costs the party one unit. Seed 4 costs four units and awards army 26 a medal. Both victories give the surviving hero one experience point. [Battle and aftermath](combat.c) · [Original replay](tests/hero_combat_dos.py)

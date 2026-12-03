@@ -106,6 +106,22 @@ int16_t w2c_hiddenNeighbourMask(const uint8_t *overlay, W2cPoint pos, int16_t pr
     return mask;
 }
 
+/* The original human map uses a cached fog sprite inside the viewport. Only
+   mask 255 produces sprite 14 (completely hidden) in each edition. Outside
+   that viewport, the world-coordinate query reads only the tile's own bit. */
+int w2c_humanRouteTileVisible(const W2cTurn *turn, W2cPoint tile)
+{
+    const W2cSelection *selection = turn->world->selection;
+    if (!selection->movement->search->hidden_map)
+        return 1;
+    const uint8_t *overlay = turn->world_map->overlay;
+    if (overlay[(unsigned)tile.y * W2C_MAP_WIDTH + tile.x] & 32)
+        return 1;
+    int dx = tile.x - selection->viewport.x, dy = tile.y - selection->viewport.y;
+    return dx >= 0 && dx < 9 && dy >= 0 && dy < 9 &&
+           w2c_hiddenNeighbourMask(overlay, tile, 0) != 255;
+}
+
 void w2c_fillVisibilityGaps(uint8_t *overlay)
 {
     for (int pass = 0; pass < 2; ++pass)

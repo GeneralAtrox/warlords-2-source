@@ -16,8 +16,8 @@ def computer_opening(o):
         compare_computer_opening(o)
 
 
-def compare_computer_opening(o):
-    d,s=o.d,o.session
+def prepare_computer_replay(o):
+    d=o.d
     demo=o.edition=='2.2.5-demo'
     entry(d,o.rows,'endTurn',0x2a49 if demo else 0x2b14,304)
     for delta in (0x1f,0x32,0x6c): d.patch_call('endTurn',delta,lambda *_:None)
@@ -60,6 +60,12 @@ def compare_computer_opening(o):
     d.patch_call('computerMain',0x239-0x21b,lambda *_:None)
     o.lib.w2d_endScenarioTurn.argtypes=[ct.POINTER(SavedSession)]
     o.lib.w2d_beginComputerOpening.argtypes=[ct.POINTER(SavedSession),ct.c_char_p]
+    return progress
+
+
+def compare_computer_opening(o):
+    d,s=o.d,o.session
+    progress=prepare_computer_replay(o)
     visited=[]
     def entered(*_):
         assert o.lib.w2d_endScenarioTurn(ct.byref(s))

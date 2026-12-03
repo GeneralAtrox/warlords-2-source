@@ -275,17 +275,8 @@ class Opening(GarrisonOracle):
         assert s.world.side==1
 
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('library',type=Path)
-    p.add_argument('--research',type=Path,required=True)
-    p.add_argument('--install',type=Path,required=True)
-    p.add_argument('--edition',choices=EDITIONS)
-    p.add_argument('--scenario',default='ERYTHEA')
-    p.add_argument('--all',action='store_true',help='Check every scenario in the matching installation.')
-    args=p.parse_args()
-    if not __debug__: raise SystemExit('Enable Python assertions.')
-    lib=setup_library(args.library)
+def opening_library(path):
+    lib=setup_library(path)
     S,session,seed=ct.POINTER(Scenario),ct.POINTER(SavedSession),ct.POINTER(ct.c_uint32)
     for n,types in [('openScenario',[ct.c_char_p,ct.c_char_p,S]),('freeScenario',[S]),('acceptScenarioSides',[S,BYTES]),
                     ('beginScenarioWorld',[S,BYTES,ct.c_size_t,seed,BYTES]),('completeScenarioWorld',[S,BYTES,ct.POINTER(Position),seed]),
@@ -298,6 +289,20 @@ def main():
     lib.w2d_selectSavedArmy.argtypes=[session,ct.c_int16]
     lib.w2d_moveSavedArmy.argtypes=[session,ct.c_int16,ct.c_int16]
     lib.w2d_tutorialPage.argtypes=[session,ct.c_int,U8]
+    return lib
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('library',type=Path)
+    p.add_argument('--research',type=Path,required=True)
+    p.add_argument('--install',type=Path,required=True)
+    p.add_argument('--edition',choices=EDITIONS)
+    p.add_argument('--scenario',default='ERYTHEA')
+    p.add_argument('--all',action='store_true',help='Check every scenario in the matching installation.')
+    args=p.parse_args()
+    if not __debug__: raise SystemExit('Enable Python assertions.')
+    lib=opening_library(args.library)
     donor_dir=args.research/'references/local-builds/deluxe-dos-2.2.4-gog'
     donor=(donor_dir/'W2GEO.EXE').read_bytes()
     symbols={r['symbol']:r for r in read_rows(args.research/'decompilation/symbols/deluxe-dos-2.2.4-gog-W2GEO.tsv')}

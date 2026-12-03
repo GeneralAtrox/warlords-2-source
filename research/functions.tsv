@@ -338,7 +338,7 @@ warlords2-classic	1.02	1b62:0928	FUN_1b62_0928				166
 warlords2-classic	1.02	1b62:09ce	FUN_1b62_09ce				30
 warlords2-classic	1.02	1b62:09ec	FUN_1b62_09ec				23
 warlords2-classic	1.02	1b62:0a03	FUN_1b62_0a03				731
-warlords2-classic	1.02	1b62:0cde	FUN_1b62_0cde				167
+warlords2-classic	1.02	1b62:0cde	FUN_1b62_0cde			w2c_freeArmyGroupId	167
 warlords2-classic	1.02	1b62:0d85	FUN_1b62_0d85			w2c_clearSingleArmyGroups	278
 warlords2-classic	1.02	1b62:0e9b	FUN_1b62_0e9b				5
 warlords2-classic	1.02	1b62:0ea0	auto_ui_armies_sunk			w2c_sinkUnsupportedArmies	1031
@@ -1538,18 +1538,18 @@ warlords2-classic	1.02	8961:0227	FUN_8961_0227				965
 warlords2-classic	1.02	8961:05ec	FUN_8961_05ec				172
 warlords2-classic	1.02	8961:0698	FUN_8961_0698				323
 warlords2-classic	1.02	89e0:0000	FUN_8961_07f0				10
-warlords2-classic	1.02	89e0:000a	FUN_89e0_000a				844
+warlords2-classic	1.02	89e0:000a	FUN_89e0_000a			w2c_applyGroupPortraits	844
 warlords2-classic	1.02	89e0:0356	FUN_89e0_0356				529
 warlords2-classic	1.02	89e0:0567	FUN_89e0_0567				60
 warlords2-classic	1.02	89e0:05a3	FUN_89e0_05a3				362
 warlords2-classic	1.02	89e0:070d	FUN_89e0_070d				515
-warlords2-classic	1.02	89e0:0910	FUN_89e0_0910				83
-warlords2-classic	1.02	89e0:0963	FUN_89e0_0963				242
-warlords2-classic	1.02	89e0:0a55	FUN_89e0_0a55				68
-warlords2-classic	1.02	89e0:0a99	FUN_89e0_0a99				64
+warlords2-classic	1.02	89e0:0910	FUN_89e0_0910			w2c_selectGroupPortrait	83
+warlords2-classic	1.02	89e0:0963	FUN_89e0_0963			w2c_toggleGroupArmy	242
+warlords2-classic	1.02	89e0:0a55	FUN_89e0_0a55			w2c_joinTileGroups	68
+warlords2-classic	1.02	89e0:0a99	FUN_89e0_0a99			w2c_splitTileGroups	64
 warlords2-classic	1.02	89e0:0ad9	auto_str_select_armies_when_present				443
 warlords2-classic	1.02	89e0:0c9c	FUN_89e0_0c9c				148
-warlords2-classic	1.02	89e0:0d30	FUN_89e0_0d30				341
+warlords2-classic	1.02	89e0:0d30	FUN_89e0_0d30			w2c_openGroupPanel	341
 warlords2-classic	1.02	89e0:0e85	FUN_89e0_0e85				1440
 warlords2-classic	1.02	89e0:1425	FUN_89e0_1425				174
 warlords2-classic	1.02	89e0:14d3	FUN_89e0_14d3				42
@@ -1559,7 +1559,7 @@ warlords2-classic	1.02	89e0:166f	FUN_89e0_166f				86
 warlords2-classic	1.02	89e0:16c5	FUN_89e0_16c5				63
 warlords2-classic	1.02	89e0:1704	FUN_89e0_1704				67
 warlords2-classic	1.02	89e0:1747	auto_str_select_armies_when_present_2				160
-warlords2-classic	1.02	89e0:17e7	FUN_89e0_17e7				544
+warlords2-classic	1.02	89e0:17e7	FUN_89e0_17e7			w2c_arrangeGroupPortraits	544
 warlords2-classic	1.02	89e0:1a07	auto_ui_army_bonus_text				405
 warlords2-classic	1.02	89e0:1b9c	FUN_89e0_1b9c				671
 warlords2-classic	1.02	89e0:1e3b	FUN_89e0_1e3b				116
@@ -1930,7 +1930,7 @@ warlords2-classic	1.02a	1b6e:0924	FUN_1b6e_0924				60
 warlords2-classic	1.02a	1b6e:09ca	FUN_1b6e_09ca				30
 warlords2-classic	1.02a	1b6e:09e8	FUN_1b6e_09e8				23
 warlords2-classic	1.02a	1b6e:09ff	FUN_1b6e_09ff				731
-warlords2-classic	1.02a	1b6e:0cda	FUN_1b6e_0cda				167
+warlords2-classic	1.02a	1b6e:0cda	FUN_1b6e_0cda			w2c_freeArmyGroupId	167
 warlords2-classic	1.02a	1b6e:0d81	FUN_1b6e_0d81			w2c_clearSingleArmyGroups	278
 warlords2-classic	1.02a	1b6e:0e97	FUN_1b6e_0e97				5
 warlords2-classic	1.02a	1b6e:0e9c	FUN_1b6e_0e9c			w2c_sinkUnsupportedArmies	1031
@@ -3138,18 +3138,18 @@ warlords2-classic	1.02a	8963:0237	FUN_8963_0237				997
 warlords2-classic	1.02a	8963:061c	FUN_8963_061c				188
 warlords2-classic	1.02a	8963:06d8	FUN_8963_06d8				339
 warlords2-classic	1.02a	89e7:0000	FUN_8963_0840				10
-warlords2-classic	1.02a	89e7:000a	FUN_89e7_000a				844
+warlords2-classic	1.02a	89e7:000a	FUN_89e7_000a			w2c_applyGroupPortraits	844
 warlords2-classic	1.02a	89e7:0356	FUN_89e7_0356				529
 warlords2-classic	1.02a	89e7:0567	FUN_89e7_0567				60
 warlords2-classic	1.02a	89e7:05a3	FUN_89e7_05a3				362
 warlords2-classic	1.02a	89e7:070d	FUN_89e7_070d				515
-warlords2-classic	1.02a	89e7:0910	FUN_89e7_0910				83
-warlords2-classic	1.02a	89e7:0963	FUN_89e7_0963				242
-warlords2-classic	1.02a	89e7:0a55	FUN_89e7_0a55				68
-warlords2-classic	1.02a	89e7:0a99	FUN_89e7_0a99				64
+warlords2-classic	1.02a	89e7:0910	FUN_89e7_0910			w2c_selectGroupPortrait	83
+warlords2-classic	1.02a	89e7:0963	FUN_89e7_0963			w2c_toggleGroupArmy	242
+warlords2-classic	1.02a	89e7:0a55	FUN_89e7_0a55			w2c_joinTileGroups	68
+warlords2-classic	1.02a	89e7:0a99	FUN_89e7_0a99			w2c_splitTileGroups	64
 warlords2-classic	1.02a	89e7:0ad9	FUN_89e7_0ad9				443
 warlords2-classic	1.02a	89e7:0c9c	FUN_89e7_0c9c				148
-warlords2-classic	1.02a	89e7:0d30	FUN_89e7_0d30				341
+warlords2-classic	1.02a	89e7:0d30	FUN_89e7_0d30			w2c_openGroupPanel	341
 warlords2-classic	1.02a	89e7:0e85	FUN_89e7_0e85				1440
 warlords2-classic	1.02a	89e7:1425	FUN_89e7_1425				174
 warlords2-classic	1.02a	89e7:14d3	FUN_89e7_14d3				42
@@ -3159,7 +3159,7 @@ warlords2-classic	1.02a	89e7:166f	FUN_89e7_166f				86
 warlords2-classic	1.02a	89e7:16c5	FUN_89e7_16c5				63
 warlords2-classic	1.02a	89e7:1704	FUN_89e7_1704				67
 warlords2-classic	1.02a	89e7:1747	FUN_89e7_1747				160
-warlords2-classic	1.02a	89e7:17e7	FUN_89e7_17e7				544
+warlords2-classic	1.02a	89e7:17e7	FUN_89e7_17e7			w2c_arrangeGroupPortraits	544
 warlords2-classic	1.02a	89e7:1a07	FUN_89e7_1a07				436
 warlords2-classic	1.02a	89e7:1bbb	FUN_89e7_1bbb				692
 warlords2-classic	1.02a	89e7:1e6f	FUN_89e7_1e6f				116
@@ -3542,7 +3542,7 @@ warlords2-classic	1.11	1c4e:0930	FUN_1c4e_0930				166
 warlords2-classic	1.11	1c4e:09d6	FUN_1c4e_09d6				30
 warlords2-classic	1.11	1c4e:09f4	FUN_1c4e_09f4				23
 warlords2-classic	1.11	1c4e:0a0b	FUN_1c4e_0a0b				731
-warlords2-classic	1.11	1c4e:0ce6	FUN_1c4e_0ce6				167
+warlords2-classic	1.11	1c4e:0ce6	FUN_1c4e_0ce6			w2c_freeArmyGroupId	167
 warlords2-classic	1.11	1c4e:0d8d	FUN_1c4e_0d8d			w2c_clearSingleArmyGroups	278
 warlords2-classic	1.11	1c4e:0ea3	FUN_1c4e_0ea3				5
 warlords2-classic	1.11	1c4e:0ea8	FUN_1c4e_0ea8			w2c_sinkUnsupportedArmies	1031
@@ -4776,18 +4776,18 @@ warlords2-classic	1.11	8d15:061c	FUN_8d15_061c				198
 warlords2-classic	1.11	8d15:06e2	FUN_8d15_06e2				345
 warlords2-classic	1.11	8d15:083b	FUN_8d15_083b				11
 warlords2-classic	1.11	8d9b:0000	FUN_8d15_0860				10
-warlords2-classic	1.11	8d9b:000a	FUN_8d9b_000a				844
+warlords2-classic	1.11	8d9b:000a	FUN_8d9b_000a			w2c_applyGroupPortraits	844
 warlords2-classic	1.11	8d9b:0356	FUN_8d9b_0356				529
 warlords2-classic	1.11	8d9b:0567	FUN_8d9b_0567				60
 warlords2-classic	1.11	8d9b:05a3	FUN_8d9b_05a3				362
 warlords2-classic	1.11	8d9b:070d	FUN_8d9b_070d				515
-warlords2-classic	1.11	8d9b:0910	FUN_8d9b_0910				83
-warlords2-classic	1.11	8d9b:0963	FUN_8d9b_0963				242
-warlords2-classic	1.11	8d9b:0a55	FUN_8d9b_0a55				68
-warlords2-classic	1.11	8d9b:0a99	FUN_8d9b_0a99				64
+warlords2-classic	1.11	8d9b:0910	FUN_8d9b_0910			w2c_selectGroupPortrait	83
+warlords2-classic	1.11	8d9b:0963	FUN_8d9b_0963			w2c_toggleGroupArmy	242
+warlords2-classic	1.11	8d9b:0a55	FUN_8d9b_0a55			w2c_joinTileGroups	68
+warlords2-classic	1.11	8d9b:0a99	FUN_8d9b_0a99			w2c_splitTileGroups	64
 warlords2-classic	1.11	8d9b:0ad9	FUN_8d9b_0ad9				443
 warlords2-classic	1.11	8d9b:0c9c	FUN_8d9b_0c9c				148
-warlords2-classic	1.11	8d9b:0d30	FUN_8d9b_0d30				341
+warlords2-classic	1.11	8d9b:0d30	FUN_8d9b_0d30			w2c_openGroupPanel	341
 warlords2-classic	1.11	8d9b:0e85	FUN_8d9b_0e85				1440
 warlords2-classic	1.11	8d9b:1425	FUN_8d9b_1425				173
 warlords2-classic	1.11	8d9b:14d3	FUN_8d9b_14d3				42
@@ -4798,12 +4798,7 @@ warlords2-classic	1.11	8d9b:166f	FUN_8d9b_166f				86
 warlords2-classic	1.11	8d9b:16c5	FUN_8d9b_16c5				63
 warlords2-classic	1.11	8d9b:1704	FUN_8d9b_1704				67
 warlords2-classic	1.11	8d9b:1747	FUN_8d9b_1747				160
-warlords2-classic	1.11	8d9b:17e7	FUN_8d9b_17e7				44
-warlords2-classic	1.11	8d9b:1813	FUN_8d9b_1813				91
-warlords2-classic	1.11	8d9b:186e	FUN_8d9b_186e				92
-warlords2-classic	1.11	8d9b:18ca	FUN_8d9b_18ca				127
-warlords2-classic	1.11	8d9b:1949	FUN_8d9b_1949				10
-warlords2-classic	1.11	8d9b:1953	FUN_8d9b_1953				180
+warlords2-classic	1.11	8d9b:17e7	FUN_8d9b_17e7			w2c_arrangeGroupPortraits	544
 warlords2-classic	1.11	8d9b:1a07	FUN_8d9b_1a07				435
 warlords2-classic	1.11	8d9b:1bbb	FUN_8d9b_1bbb				692
 warlords2-classic	1.11	8d9b:1e6f	FUN_8d9b_1e6f				116

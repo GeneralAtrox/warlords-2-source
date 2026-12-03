@@ -23478,7 +23478,7 @@ warlords2-classic	1.11	7ee0:1269	7ee0:12f1	8217:0375	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:1269	7ee0:1309	79cd:1646	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:1269	7ee0:130e	23a5:0774	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:1348	7ee0:136e	8d9b:205f	UNCONDITIONAL_CALL
-warlords2-classic	1.11	7ee0:1348	7ee0:1372	8d9b:18ca	UNCONDITIONAL_CALL
+warlords2-classic	1.11	7ee0:1348	7ee0:1372	7ee0:047a	Original PUSH CS; CALL rel16, executed by tests/group_orders_dos.py
 warlords2-classic	1.11	7ee0:1377	7ee0:137c	5681:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:1377	7ee0:1386	7ee0:139f	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:1377	7ee0:1392	7d29:05ce	UNCONDITIONAL_CALL
@@ -23531,7 +23531,7 @@ warlords2-classic	1.11	7ee0:17d4	7ee0:1801	7ee0:16c3	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:1806	7ee0:1809	5681:06b8	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:1806	7ee0:181e	8d9b:1450	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:1806	7ee0:1825	8d9b:205f	UNCONDITIONAL_CALL
-warlords2-classic	1.11	7ee0:182a	7ee0:1843	8d9b:18ca	UNCONDITIONAL_CALL
+warlords2-classic	1.11	7ee0:182a	7ee0:1843	7ee0:047a	Original PUSH CS; CALL rel16, executed by tests/group_orders_dos.py
 warlords2-classic	1.11	7ee0:182a	7ee0:186e	1000:4dd4	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:182a	7ee0:18b3	7c76:03d9	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:182a	7ee0:1927	5681:0000	UNCONDITIONAL_CALL
@@ -23634,7 +23634,7 @@ warlords2-classic	1.11	7ee0:2164	7ee0:2189	8d9b:1ae8	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:2191	7ee0:21de	7c76:03d9	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:2191	7ee0:21ef	8217:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:2191	7ee0:2209	8d9b:1ae8	UNCONDITIONAL_CALL
-warlords2-classic	1.11	7ee0:2191	7ee0:2216	8d9b:18ca	UNCONDITIONAL_CALL
+warlords2-classic	1.11	7ee0:2191	7ee0:2216	7ee0:047a	Original PUSH CS; CALL rel16, executed by tests/group_orders_dos.py
 warlords2-classic	1.11	7ee0:221c	7ee0:2238	7ee0:2301	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:221c	7ee0:2245	174b:000a	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:221c	7ee0:2257	174b:00ad	UNCONDITIONAL_CALL
@@ -23647,7 +23647,7 @@ warlords2-classic	1.11	7ee0:2301	7ee0:2314	1000:4dd4	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:2301	7ee0:235e	1000:4ca8	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:2369	7ee0:236e	7ee0:237b	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:2369	7ee0:2372	8d9b:205f	UNCONDITIONAL_CALL
-warlords2-classic	1.11	7ee0:2369	7ee0:2376	8d9b:18ca	UNCONDITIONAL_CALL
+warlords2-classic	1.11	7ee0:2369	7ee0:2376	7ee0:047a	Original PUSH CS; CALL rel16, executed by tests/group_orders_dos.py
 warlords2-classic	1.11	7ee0:237b	7ee0:2388	8217:0505	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:237b	7ee0:2392	174b:000a	UNCONDITIONAL_CALL
 warlords2-classic	1.11	7ee0:237b	7ee0:23b0	174b:0071	UNCONDITIONAL_CALL
@@ -25108,12 +25108,6 @@ warlords2-classic	1.11	8d9b:1747	8d9b:17bf	76a9:0639	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8d9b:1747	8d9b:17cd	76a9:1234	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8d9b:1747	8d9b:17dd	76a9:1114	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8d9b:17e7	8d9b:17f8	1c4e:002c	UNCONDITIONAL_CALL
-warlords2-classic	1.11	8d9b:17e7	8d9b:180a	8d9b:1953	UNCONDITIONAL_CALL
-warlords2-classic	1.11	8d9b:1813	8d9b:1833	8d9b:1949	UNCONDITIONAL_CALL
-warlords2-classic	1.11	8d9b:1813	8d9b:1866	8d9b:1949	UNCONDITIONAL_CALL
-warlords2-classic	1.11	8d9b:18ca	8d9b:1905	8d9b:186e	UNCONDITIONAL_CALL
-warlords2-classic	1.11	8d9b:18ca	8d9b:1946	8d9b:186e	UNCONDITIONAL_CALL
-warlords2-classic	1.11	8d9b:1949	8d9b:1950	8d9b:1813	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8d9b:1a07	8d9b:1a17	8217:04f0	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8d9b:1a07	8d9b:1a25	1000:4dd4	UNCONDITIONAL_CALL
 warlords2-classic	1.11	8d9b:1a07	8d9b:1a44	8217:04f0	UNCONDITIONAL_CALL

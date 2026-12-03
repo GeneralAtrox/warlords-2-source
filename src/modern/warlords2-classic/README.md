@@ -570,3 +570,20 @@ python src/modern/warlords2-classic/tests/sea_selection_dos.py `
   build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
   $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV"
 ```
+
+## Joining and splitting armies
+
+The terminal accepts `portraits` after `select ARMY`. It shows the units on that square, their groups and which portraits are selected. Enter `split` to separate every unit and select the first portrait. Enter `toggle ARMY` to add or remove a member. The last selected army stays selected. Enter `portrait ARMY` to select that army's existing group, or `join` to select all armies on the square. The selected leader's existing destination is copied to the other members.
+
+The WC97 round-20 save supplies two examples. After ending three turns to reach Roger, enter `select 5`, `split`, `toggle 11`, then `step 5 W`. Roger and the spiders reach 90,86, leaving the other six defenders at Garmisch-P. With seed 42, taking the south step instead sends the two-army group into a field battle. The attackers lose one member and defeat seven opponents. In the save's starting position, enter `select 47`, `split`, `toggle 47`, `portrait 77`, `join`, then `moveall`. The three dwarves follow their saved route to 47,49.
+
+The comparison executes all four portrait commands and the resulting moves in each original Classic executable. It checks portrait order, group borders, selection pointers, group identifiers in the army records, destinations, casualties, map state and the next side. It supplies the saved world and omits display, sound and mouse effects. The terminal uses the original behavior for sorting and membership. Its deterministic allocator reserves group ID 1 for defending armies. All three DOS games leave the allocation word for ID 1 uninitialized if the current side has no army using that ID. In the same original dwarf session, a toggle can consequently allocate ID 1 and a later join can allocate ID 11. The replay reads that stack word at entry to the original routine and supplies it explicitly to the reconstructed code. Nine controlled cases per edition cover both initial states, an exhausted ID pool, ownership, released army slots and the last allocatable ID.
+
+The descriptive names come from the Classic routines' actions and callers. Warlords III's stack panel contains related routines for sorting portraits, choosing group IDs, toggling membership and applying a group to the game. The Classic 1.11 export splits the portrait sorter into six entries. The observed branches use near jumps inside one 544-byte routine, with one prologue and one far return. The function and call indexes verify those six opcodes and the complete routine hash against the 1.11 executable. [Edition-specific names and hashes](name-map.tsv) · [Six original internal jumps](internal-jumps.tsv) · [Playthrough and allocator comparison](tests/group_orders_dos.py) · [Warlords III stack panel and group allocator](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/Stack.cpp#L443) · [Warlords III army toggle and application](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/Stack.cpp#L634)
+
+```powershell
+$research = "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
+python src/modern/warlords2-classic/tests/group_orders_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV"
+```

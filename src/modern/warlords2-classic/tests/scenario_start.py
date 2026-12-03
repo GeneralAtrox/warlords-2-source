@@ -79,6 +79,18 @@ def run(native, dos, dosbox, install, save=None):
                 sessions.append(("ROUND.SAV",save,["--resume","--seed",str(seed)],
                                  orders+["end"],required+["Round 21, side 4, gold"]))
             hero_turn = ["end", "end", "end"]
+            regroup = hero_turn + ["select 5", "portraits", "split", "toggle 11", "toggle 5", "toggle 5",
+                                   "portrait 26", "join", "split", "toggle 11", "portraits"]
+            for direction, outcome in (("W", "Army 11: Spiders at 90,86"),
+                                       ("S", "won the field battle at 91,87. Attacker losses 1, defender losses 7.")):
+                sessions.append(("ROUND.SAV", save, ["--resume", "--seed", "42"],
+                                 regroup + ["step 5 " + direction, "armies", "end"],
+                                 ["Selected group of 1 led by army 11.", "Selected group of 2 led by army 5.",
+                                  "Group of 2 stepped " + direction, outcome, "Round 21, side 4, gold"]))
+            sessions.append(("ROUND.SAV", save, ["--resume", "--seed", "42"],
+                             ["select 47", "split", "toggle 47", "portrait 77", "join", "moveall", "armies", "end"],
+                             ["Selected group of 3 led by army 122.", "Army 47: Dwarves at 47,49",
+                              "Round 20, side 6, gold"]))
             sea = hero_turn + ["select 5","route 92 93","moveall","armies"]
             for selection_check in (True,False):
                 orders = ["drop 5 9"] + (["select 5"] if selection_check else [])

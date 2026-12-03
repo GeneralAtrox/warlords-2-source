@@ -46,11 +46,70 @@ def normalize_calls(folder, family):
             yield r["caller"], r["call_site"], r["callee"], r["resolution"]
 
 
-def classic_calls(folder, version, image, index, records):
+def classic_routine_blocks(version, image, index, records):
+    """Rejoin complete routines that the export divided at internal jump targets."""
+    routines, jumps, parents = {}, {}, {}
+    for r in records:
+        if r["edition"] != version:
+            continue
+        entry, caller, site, target = (
+            r[k] for k in ("routine_entry", "listed_caller", "site", "listed_target")
+        )
+        start, length = int(r["file_offset"], 16), int(r["full_bytes"])
+        scope = start, length, r["full_sha256"]
+        if entry in routines and routines[entry] != scope:
+            raise ValueError(f"Inconsistent Classic routine span at {version} {entry}")
+        routines[entry] = scope
+        if any(a not in index for a in (entry, caller, target)) or (caller, site) in jumps:
+            raise ValueError(f"Unknown or duplicated Classic block at {version} {site}")
+        segment, first = entry.split(":")
+        ip = int(site[5:], 16)
+        pos = start + ip - int(first, 16)
+        raw = image[pos : pos + 3]
+        caller_first = int(caller[5:], 16)
+        if (
+            any(a[:4] != segment for a in (caller, site, target))
+            or not start <= pos <= start + length - 3
+            or not caller_first <= ip <= caller_first + int(index[caller]["body_bytes"]) - 3
+            or raw != bytes.fromhex(r["original_bytes"])
+            or raw[:1] != b"\xe9"
+            or ((ip + 3 + struct.unpack("<h", raw[1:])[0]) & 0xffff) != int(target[5:], 16)
+        ):
+            raise ValueError(f"Incorrect Classic internal jump at {version} {site}")
+        jumps[caller, site] = target
+        for a in (caller, target):
+            if a in parents and parents[a] != entry:
+                raise ValueError(f"Conflicting Classic block ownership at {version} {a}")
+            parents[a] = entry
+    canonical = dict(index)
+    for entry, (start, length, digest) in routines.items():
+        if (
+            int(index[entry]["original_file_offset"], 16) != start
+            or hashlib.sha256(image[start : start + length]).hexdigest() != digest
+        ):
+            raise ValueError(f"Wrong original Classic routine at {version} {entry}")
+        cursor = start
+        for a in sorted(a for a in parents if parents[a] == entry):
+            if int(index[a]["original_file_offset"], 16) != cursor or int(index[a]["ranges"]) != 1:
+                raise ValueError(f"Noncontiguous Classic block at {version} {a}")
+            cursor += int(index[a]["body_bytes"])
+            if a != entry:
+                del canonical[a]
+        if cursor != start + length:
+            raise ValueError(f"Classic fragments do not span the recovered routine at {version} {entry}")
+        canonical[entry] = dict(index[entry], body_bytes=str(length))
+    return canonical, jumps, parents
+
+
+def classic_calls(folder, version, image, index, records, jumps, parents):
     overrides = {(r["caller"], r["site"]): r for r in records if r["edition"] == version}
     if len(overrides) != sum(r["edition"] == version for r in records):
         raise ValueError(f"Duplicate Classic near call for {version}")
     for caller, site, target, proof in normalize_calls(folder, "warlords2-classic"):
+        if (caller, site) in jumps:
+            if jumps.pop((caller, site)) != target:
+                raise ValueError(f"Incorrect Classic export jump at {version} {site}")
+            continue
         row = overrides.pop((caller, site), None)
         if row:
             segment, start = (int(v, 16) for v in caller.split(":"))
@@ -68,9 +127,13 @@ def classic_calls(folder, version, image, index, records):
             if target != row["runtime_target"] or target not in index:
                 raise ValueError(f"Incorrect Classic near-call target at {version} {site}")
             proof = "Original PUSH CS; CALL rel16, executed by " + row["comparison"]
-        yield caller, site, target, proof
+        if target in parents and target != parents[target]:
+            raise ValueError(f"Unexpected call into a recovered Classic routine at {version} {site}")
+        yield parents.get(caller, caller), site, target, proof
     if overrides:
         raise ValueError(f"Classic near-call site absent from the export for {version}: {sorted(overrides)}")
+    if jumps:
+        raise ValueError(f"Classic internal jump absent from the export for {version}: {sorted(jumps)}")
 
 
 def evidence_labels(folder, family):
@@ -271,6 +334,7 @@ def main():
             scope = (int(row["original_file_offset"], 16), int(row["full_routine_bytes"]), row["full_routine_sha256"])
             strategy_ranges.setdefault(row["edition"], {})[row["full_routine_entry"]] = scope
     classic_near_calls = read_table(ROOT / "src/modern/warlords2-classic/near-calls.tsv")
+    classic_jumps = read_table(ROOT / "src/modern/warlords2-classic/internal-jumps.tsv")
     inventory, graph, ported, callers, coverage = [], [], [], [], []
     for edition in editions:
         family, version = edition["family"], edition["edition"]
@@ -282,6 +346,8 @@ def main():
         index = {(r.get("address") or r["ghidra_entry"]).lower(): r for r in entries}
         if len(index) != len(entries):
             raise ValueError(f"Duplicate entry address in {folder}")
+        if family.endswith("classic"):
+            index, jumps, block_parents = classic_routine_blocks(version, image, index, classic_jumps)
         mapped = maps[family, version]
         names = {address: m["name"] for address, m in mapped.items()}
         if set(names) - set(index):
@@ -318,7 +384,7 @@ def main():
             calls = deluxe_calls(folder, image, index, deluxe_sites[version],
                                  deluxe_checksum_calls(image, names, index, mapped), strategy_ranges[version])
         elif family.endswith("classic"):
-            calls = classic_calls(folder, version, image, index, classic_near_calls)
+            calls = classic_calls(folder, version, image, index, classic_near_calls, jumps, block_parents)
         else:
             calls = normalize_calls(folder, family)
         incoming = set()

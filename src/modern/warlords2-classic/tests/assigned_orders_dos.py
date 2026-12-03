@@ -96,9 +96,11 @@ def replay(d, lib, r, world, combat, snapshot, end_turn):
     d.alias("selectionPanel", "moveAll", 1)
     d.load("selectionPanel")
     # Preserve the panel's armies-at-tile query, original sorting and solo
-    # selection writes. The other calls paint controls and portraits.
+    # selection writes. Calls 6 and 15 are Borland far-argument copies
+    # which adjust SP when a portrait is displayed. Omit only drawing effects.
     for i in range(2, len(d.edges_from("selectionPanel"))):
-        d.omit("selectionPanel", i)
+        if i not in (6, 15):
+            d.omit("selectionPanel", i)
     d.omit("moveAll", 4)
     if not d.resumed:
         end_turn(21, 4)

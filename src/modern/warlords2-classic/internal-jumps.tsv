@@ -1,0 +1,7 @@
+edition	routine_entry	file_offset	full_bytes	full_sha256	listed_caller	site	listed_target	original_bytes	comparison
+1.11	8d9b:17e7	0x85e87	544	26f4b0ea2d959ca4787fbeb50f874a4f1cbfb68d9807b48687fb4e9ad3217bb3	8d9b:17e7	8d9b:180a	8d9b:1953	e94601	tests/group_orders_dos.py
+1.11	8d9b:17e7	0x85e87	544	26f4b0ea2d959ca4787fbeb50f874a4f1cbfb68d9807b48687fb4e9ad3217bb3	8d9b:1813	8d9b:1833	8d9b:1949	e91301	tests/group_orders_dos.py
+1.11	8d9b:17e7	0x85e87	544	26f4b0ea2d959ca4787fbeb50f874a4f1cbfb68d9807b48687fb4e9ad3217bb3	8d9b:1813	8d9b:1866	8d9b:1949	e9e000	tests/group_orders_dos.py
+1.11	8d9b:17e7	0x85e87	544	26f4b0ea2d959ca4787fbeb50f874a4f1cbfb68d9807b48687fb4e9ad3217bb3	8d9b:18ca	8d9b:1905	8d9b:186e	e966ff	tests/group_orders_dos.py
+1.11	8d9b:17e7	0x85e87	544	26f4b0ea2d959ca4787fbeb50f874a4f1cbfb68d9807b48687fb4e9ad3217bb3	8d9b:18ca	8d9b:1946	8d9b:186e	e925ff	tests/group_orders_dos.py
+1.11	8d9b:17e7	0x85e87	544	26f4b0ea2d959ca4787fbeb50f874a4f1cbfb68d9807b48687fb4e9ad3217bb3	8d9b:1949	8d9b:1950	8d9b:1813	e9c0fe	tests/group_orders_dos.py

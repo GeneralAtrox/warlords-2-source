@@ -7,6 +7,7 @@
 #include "combat.h"
 #include "city_conquest.h"
 #include "hero_inventory.h"
+#include "groups.h"
 #include <ctype.h>
 #include <errno.h>
 #include <stdio.h>
@@ -492,7 +493,7 @@ static void show_battle(void)
 static void command_loop(void)
 {
     char line[128];
-    puts("Commands: armies, cities, move ARMY X Y, step ARMY DIRECTION, select ARMY, route X Y, defend ARMY, skip, next, moveall, inventory HERO, "
+    puts("Commands: armies, cities, move ARMY X Y, step ARMY DIRECTION, select ARMY, portraits, join, split, toggle ARMY, portrait ARMY, route X Y, defend ARMY, skip, next, moveall, inventory HERO, "
          "drop HERO ITEM, take HERO ITEM, plant HERO, build CITY SLOT, end, quit.");
     for (;;) {
         if (computer.encounter_result) {
@@ -584,6 +585,40 @@ static void command_loop(void)
                        armies[index].position.x, armies[index].position.y);
             else
                 puts("The hero cannot plant their standard here.");
+            continue;
+        }
+        int toggle = sscanf(line, "toggle %d %c", &index, &tail) == 1;
+        int portrait = sscanf(line, "portrait %d %c", &index, &tail) == 1;
+        if (!strcmp(line, "join") || !strcmp(line, "split") || !strcmp(line, "portraits") || toggle ||
+            portrait) {
+            W2cGroupPanel panel;
+            if (!selection.leader) {
+                puts("Select an army first.");
+                continue;
+            }
+            w2c_openGroupPanel(&turn, &panel);
+            if (toggle || portrait) {
+                int slot = 0;
+                while (slot < panel.count && panel.army[slot] - armies != index)
+                    ++slot;
+                if (slot == panel.count) {
+                    puts("Choose an army on the selected square.");
+                    continue;
+                }
+                if (toggle)
+                    w2c_toggleGroupArmy(&turn, &panel, slot);
+                else
+                    w2c_selectGroupPortrait(&turn, &panel, slot);
+            } else if (!strcmp(line, "join"))
+                w2c_joinTileGroups(&turn, &panel);
+            else if (!strcmp(line, "split"))
+                w2c_splitTileGroups(&turn, &panel);
+            printf("Selected group of %d led by army %d.\n", world.group_count,
+                   (int)(selection.leader - armies));
+            if (!strcmp(line, "portraits"))
+                for (int i = 0; i < panel.count; ++i)
+                    printf("Army %d: group %d%s.\n", (int)(panel.army[i] - armies), panel.group[i] + 1,
+                           panel.selected[i] ? ", selected" : "");
             continue;
         }
         if (sscanf(line, "route %d %d %c", &x, &y, &tail) == 2) {
@@ -706,7 +741,7 @@ static void command_loop(void)
                            cities[i].position.y, production[i].current, production[i].remaining);
             continue;
         }
-        puts("Use armies, cities, move ARMY X Y, step ARMY DIRECTION, select ARMY, route X Y, defend ARMY, skip, next, moveall, inventory HERO, "
+        puts("Use armies, cities, move ARMY X Y, step ARMY DIRECTION, select ARMY, portraits, join, split, toggle ARMY, portrait ARMY, route X Y, defend ARMY, skip, next, moveall, inventory HERO, "
              "drop HERO ITEM, take HERO ITEM, plant HERO, build CITY SLOT, end or quit.");
     }
 }

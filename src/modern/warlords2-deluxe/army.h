@@ -40,4 +40,5 @@ void w2d_relocateSelectedArmies(W2DArmyMap *map, int16_t x, int16_t y);
 void w2d_finishArmyMoveTile(W2DArmyMap *map, int16_t status, int16_t bonus);
 int16_t w2d_getRuinAt(const W2DRuin *ruins, int16_t count, int16_t x, int16_t y);
 int16_t w2d_canUseLastArmyMove(const W2DArmyMap *map, int16_t points);
+void w2d_finishLocalArmyOrder(W2DArmyMap *map);
 #endif

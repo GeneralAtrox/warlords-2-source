@@ -26,6 +26,7 @@ class Opening(GarrisonOracle):
         d=self.d
         self.clock_seconds=clock_seconds
         self.computer_side=False
+        self.return_to_human=False
         assert d.entries['xInitDice']==(d.entries['xDice'][0],d.entries['xDice'][1]+133)
         assert far(d,'xInitDice',23)==d.entries['srand']
         assert far(d,'xInitDice',11)==(0,0x31c6)
@@ -113,7 +114,11 @@ class Opening(GarrisonOracle):
             ('mainMap',[0x5d,0x74,0x7e,0x83,0x86,0x96,0xae,0x11d]),
             ('humanStart',[0x653-0x43d,0x696-0x43d,0x69e-0x43d,0x6a3-0x43d,0x6cd-0x43d,0x702-0x43d]),
             ('setTerrain',[8])]:
-            for delta in offsets:d.patch_call(label,delta,lambda *_:None)
+            for delta in offsets:
+                if self.return_to_human and label=='mainMap' and delta==0x5d:
+                    from verify_computer_handoff import bind_main_page
+                    bind_main_page(self)
+                else: d.patch_call(label,delta,lambda *_:None)
         # Read the real human-start instructions up to banner painting.
         human=d.location('humanStart')
         assert d.cpu.mem_read(human+0x2d7,3)==bytes.fromhex('168d46')
@@ -159,9 +164,9 @@ class Opening(GarrisonOracle):
         assert (hero_name,d.cpu.mem_read(self.sex_addr,1)[0])==(p.name,p.female),(hero_name,d.cpu.mem_read(self.sex_addr,1),p.name,p.female)
         self.same()
 
-    def answer(self,accept):
+    def answer(self,accept,rename=True):
         d,s=self.d,self.session
-        if accept and self.prefix==b'ERYTHEA':
+        if accept and rename and self.prefix==b'ERYTHEA':
             d.entries['renameHero']=(d.entries['heroDialog'][0],0xeef)
             assert d.entries['renameHero']==d.entries['setOfferedHeroName']
             for text in (b'',b'A'*19,b'Sir Test'):
@@ -182,8 +187,32 @@ class Opening(GarrisonOracle):
         panel_addr=self.ds+d.word(d.location('firstPanel',0x2f))
         assert s.world.panel.city==d.word(panel_addr+6)
 
+    def choose_second_production(self):
+        d,s=self.d,self.session
+        d.entries['panelEvent']=(d.entries['firstPanel'][0],0x249d)
+        assert far(d,'panelEvent',0x25ca-0x249d)==d.entries['chooseCityProduction']
+        def hit(cpu,*_):
+            assert struct.unpack('<hh',d.args(4))==(260,142)
+            cpu.reg_write(UC_X86_REG_AX,7)  # second production slot
+        d.patch_call('panelEvent',0x2567-0x249d,hit)
+        for offset in (0x5f,0x65,0x6a):
+            d.patch_call('applyCityProduction',offset,lambda *_:None)
+        event=bytearray(18)
+        struct.pack_into('<h',event,0,11)
+        struct.pack_into('<I',event,6,1)
+        struct.pack_into('<hh',event,14,260,142)
+        d.cpu.mem_write(STACK+0x6000,bytes(event))
+        before=len(self.local_packets)
+        assert d.run('panelEvent',0x6000,STACK>>4)[0]==0
+        assert self.lib.w2d_cityProductionInput(ct.byref(s.p),11,7,1)==1
+        assert self.local_packets[before:]==[(0x14,struct.pack('<h',47)+bytes(s.game.cities[47]))]
+        assert s.world.panel.city==47 and bytes(s.game.cities[47])[44:46]==bytes((9,3))
+        self.same()
+
     def play_order(self, destination=(85,8)):
         d,s=self.d,self.session
+        from verify_local_battle import install_local_packets
+        install_local_packets(self)
         entry(d,self.rows,'selectArmy',0x703,583)
         entry(d,self.rows,'setDestination',0xc3d,67)
         d.entries['applyDestination']=(d.entries['setDestination'][0],0x24c)
@@ -208,15 +237,26 @@ class Opening(GarrisonOracle):
         d.patch_call('selectArmy',0x8f1-0x703,lambda cpu,*_:cpu.reg_write(UC_X86_REG_AX,0))
         d.cpu.mem_write(d.location('applyDestination',0x34d-0x24c),b'\x90'*5)
         idx=next(i for i in range(s.map.army_count) if s.map.armies[i].owner==s.world.side and s.map.armies[i].kind==28)
-        assert d.run('selectArmy',0x8880+22*idx,self.tile_ptr>>4)[0]==self.lib.w2d_selectSavedArmy(ct.byref(s),idx)==1
+        expected=d.run('selectArmy',0x8880+22*idx,self.tile_ptr>>4)[0]
+        actual=self.lib.w2d_selectSavedArmy(ct.byref(s),idx)
+        assert expected==actual==1,(s.world.side,idx,expected,actual,self.player.dialog,bytes(s.map.armies[idx]).hex())
         if self.tutorial:
             self.tutorial.selected()
             self.same()
             assert d.run('selectArmy',0x8880+22*idx,self.tile_ptr>>4)[0]==self.lib.w2d_selectSavedArmy(ct.byref(s),idx)==1
             self.tutorial.selected()
         self.same()
-        assert d.run('setDestination',*destination,instruction_limit=22000000)[0]==self.lib.w2d_moveSavedArmy(ct.byref(s),*destination)
-        if not self.tutorial: assert (s.map.armies[idx].position.x,s.map.armies[idx].position.y)==(85,8)
+        before=len(self.local_packets)
+        received=len(self.army_receiver_calls)
+        result=d.run('setDestination',*destination,instruction_limit=22000000)[0]
+        assert result==self.lib.w2d_moveSavedArmy(ct.byref(s),*destination)
+        if result==2:
+            assert [code for code,_ in self.local_packets[before:] if code in (8,6)]==[8,6]
+            assert self.army_receiver_calls[received:][-2:]==[8,6]
+            selected=self.ds+d.word(d.location('relocateSelectedArmies',0x1b))
+            assert not s.map.selected and d.cpu.mem_read(selected,4)==bytes(4)
+            assert s.map.armies[idx].flags&0x40 and s.map.route.length==0
+        if not self.tutorial: assert (s.map.armies[idx].position.x,s.map.armies[idx].position.y)==destination
         self.same()
 
     def end_turn(self):
@@ -278,8 +318,9 @@ def main():
         assert sum('verify_computer_hero.py' in r['comparison'] for r in coverage)==10
         assert sum('verify_computer_cities.py' in r['comparison'] for r in coverage)==7
         assert sum('verify_neutral_orders.py' in r['comparison'] for r in coverage)==11
+        assert sum('verify_computer_handoff.py' in r['comparison'] for r in coverage)==12
         ranges=[r for r in coverage if any(name in r['comparison'] for name in
-                ('verify_first_turn.py','verify_tutorial.py','verify_local_battle.py','verify_computer_turn.py','verify_strategic.py','verify_computer_hero.py','verify_computer_cities.py','verify_neutral_orders.py'))]
+                ('verify_first_turn.py','verify_tutorial.py','verify_local_battle.py','verify_computer_turn.py','verify_strategic.py','verify_computer_hero.py','verify_computer_cities.py','verify_neutral_orders.py','verify_computer_handoff.py'))]
         for r in ranges:
             addr=int(r['original_file_offset'],16)
             assert addr==int(index[r['full_routine_entry']]['input_file_offset'],16)
@@ -324,9 +365,10 @@ def main():
                 checked.append(name)
                 if name=='ERYTHEA':
                     from verify_computer_turn import computer_opening
-                    for clock in (1,0x51f12345):
+                    for clock,returning in ((1,False),(1,True),(0x51f12345,True)):
                         o=Opening(args.research,version,install,lib,clock)
                         o.computer_side=True
+                        o.return_to_human=returning
                         assert o.compare_world(lib,i,catalog[84*i:84*i+84],0)
                         try:
                             o.resume_to_banner()
@@ -334,7 +376,14 @@ def main():
                             o.answer(True)
                             o.play_order()
                             computer_opening(o)
-                            if clock==1:
+                            if returning:
+                                o.offer()
+                                if clock==1: assert o.player.name==b'Steve the Dwarf'
+                                o.answer(True,rename=False)
+                                o.choose_second_production()
+                                assert o.session.map.armies[15].kind==28 and o.session.map.armies[15].owner==2
+                                o.play_order((41,86))
+                            else:
                                 from verify_computer_hero import direct_hero_checks
                                 from verify_computer_cities import direct_city_checks
                                 from verify_neutral_orders import direct_neutral_checks

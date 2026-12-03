@@ -96,7 +96,6 @@ static void run_neutral_army_orders(W2DSavedCitySession *s)
             printf("%.16s is training unit %d (%d turns remaining).\n",
                    (const char *)city+4,(int8_t)city[44],city[45]);
     }
-    puts("Computer turn reached end-of-turn diplomacy.");
 }
 
 static void run_computer_opening(W2DSavedCitySession *s, const char *install)
@@ -436,10 +435,10 @@ int main(int argc, char **argv)
             else
                 puts("Select an army of the current player and supply the scenario's army-set DAT at startup.");
         } else if (!strcmp(command, "move") && n == 3 && arg >= 0 && arg < 112 && y >= 0 && y < 156) {
+            W2DArmy *army = s.map.selected;
             int result = w2d_moveSavedArmy(&s, (int16_t)arg, (int16_t)y);
             if (result < 0) puts("Select an army first.");
             else {
-                W2DArmy *army = s.map.selected;
                 printf("Army %d at (%d,%d), movement %d. ", (int)(army - s.map.armies),
                        army->position.x, army->position.y, army->movement);
                 switch (result) {
@@ -483,7 +482,11 @@ int main(int argc, char **argv)
             if (install ? w2d_endScenarioTurn(&s) : w2d_endSavedTurn(&s)) {
                 if (s.player->turn_dialog == W2D_COMPUTER_OPENING) {
                     run_computer_opening(&s,install);
-                    continue;
+                    if (s.player->turn_dialog!=W2D_COMPUTER_POST_PRODUCTION) continue;
+                    if (!w2d_endScenarioTurn(&s)) {
+                        puts("Computer turn reached an unresolved handoff.");
+                        continue;
+                    }
                 }
                 printf("Turn %d, side %d, %d gold. Reached the next player's start-of-turn dialog.\n",
                        s.turn, s.world.side, s.game.gold[s.world.side]);

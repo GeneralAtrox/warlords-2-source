@@ -54,6 +54,10 @@ int16_t w2d_attackSelectedSquare(W2DSavedCitySession *s, int16_t x, int16_t y)
     p->seed = b->seed;
     for (int i = 0; i < 6; ++i) write_word(p->state + 0x175 + 2*i,s->game.camera[i]);
     sync_treasuries(s);
+    if (won && s->map.selected) {
+        int16_t winner = (int16_t)(s->map.selected - s->map.armies);
+        w2d_selectSavedArmy(s, winner);
+    }
     if (won && result == 5) {
         s->world.razing_allowed = w2d_savedWord(p->state + 0x114);
         s->world.raze_visible = 1;

@@ -33,39 +33,35 @@ def install_local_packets(opening):
         body=bytes(cpu.mem_read(16*sg+off,n))
         packets.append((msg,body))
         cpu.mem_write(STACK+0x6400,struct.pack('<BBHH',0,0,msg,n)+body)
-    hook=d.cpu.hook_add(UC_HOOK_CODE,packet,begin=tx,end=tx)
+    d.cpu.hook_add(UC_HOOK_CODE,packet,begin=tx,end=tx)
     # Feed each packet straight back into the real receiver while preserving the
     # active visibility plane and the game-side packet format and ordering.
     loop=(b'\x55\x89\xe5\x83\x7e\x06\x4a\x74\x0e\x68'+struct.pack('<H',STACK>>4)+
           b'\x68\x00\x64\x9a'+struct.pack('<HH',switch,net)+b'\x83\xc4\x04\x5d\xcb')
-    undo=[(tx,bytes(d.cpu.mem_read(tx,len(loop))),hook)]
     d.cpu.mem_write(tx,loop)
-    undo.append(d.patch_call('killSender',0x4c,lambda *_:None))
+    d.patch_call('killSender',0x4c,lambda *_:None)
     head=bytes(d.cpu.mem_read(d.location('commandSwitch'),96))
     table=struct.unpack_from('<H',head,head.index(b'\x2e\xff\xa7')+3)[0]
-    for cmd,size in [(7,48),(0x22,48),(0x14,95),(0x1d,150)]:
+    opening.army_receiver_calls=[]
+    for cmd,offset in ((6,0),(7,0x21),(8,0x30)):
+        case='localArmyCommand'+str(cmd)
+        d.entries[case]=(net,d.word(16*net+table+2*(cmd-4)))
+        seg,ip=far(d,case,offset)
+        address=16*seg+ip
+        def received(*_,cmd=cmd): opening.army_receiver_calls.append(cmd)
+        d.cpu.hook_add(UC_HOOK_CODE,received,begin=address,end=address)
+    for cmd,size in [(0x22,48),(0x14,95),(0x1d,150)]:
         addr=d.word(16*net+table+2*(cmd-4))
         label='packet'+str(cmd)
         d.entries[label]=(net,addr)
         code=bytes(d.cpu.mem_read(16*net+addr,size))
         if cmd==0x14: calls=[code.index(b'\xb9\x41\x00\x9a')+8]
         elif cmd==0x1d: calls=[code.index(b'\x9a',code.index(b'\x85\x01\x00\x00')+4)]
-        elif cmd==7: calls=[code.index(b'\x9a')]
         else: calls=[code.index(b'\x9a'),code.index(b'\x9a',code.index(b'\x9a')+5)]
-        for offset in calls: undo.append(d.patch_call(label,offset,lambda *_:None))
-    opening.packet_transport_undo=undo
+        for offset in calls: d.patch_call(label,offset,lambda *_:None)
     opening.local_packets=packets
     d.cpu.ctl_flush_tb()
     return packets
-
-
-def restore_local_transport(opening):
-    d=opening.d
-    for address,previous,hook in reversed(opening.packet_transport_undo):
-        d.cpu.hook_del(hook)
-        d.cpu.mem_write(address,previous)
-    d.cpu.ctl_flush_tb()
-    del opening.local_packets, opening.packet_transport_undo
 
 
 class LocalCombat:
@@ -152,11 +148,16 @@ class LocalCombat:
             d.cpu.mem_write(o.seed,struct.pack('<I',runtime_seed))
         d.entries['stepAttack']=(d.entries['playerDestination'][0],0x4e2)
         assert far(d,'stepAttack',0x534-0x4e2)==d.entries['manager']
+        received=len(o.army_receiver_calls)
         d.run('stepAttack',4,instruction_limit=12000000)
         result=o.lib.w2d_attackSelectedSquare(ct.byref(s),55,79)
         assert result==(runtime_seed==34)
         self.compare_battle()
         o.compare_saved_state()
+        if result:
+            assert 7 in o.army_receiver_calls[received:] and (7, struct.pack('<hh',14,0)) in self.packets
+            assert s.map.group_mode==0 and not any(s.map.group[1:])
+            assert ct.addressof(s.map.selected.contents)==ct.addressof(s.map.group[0].contents)==ct.addressof(s.map.armies[14])
         assert o.player.seed==struct.unpack('<I',d.cpu.mem_read(o.seed,4))[0]
         assert self.battle_messages==[(146 if result else 147,0)]
         lost=[struct.unpack('<h',body)[0] for tag,body in self.packets if tag==0x12]

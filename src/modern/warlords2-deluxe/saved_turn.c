@@ -221,8 +221,10 @@ static void finish_local_diplomacy(W2DSavedCitySession *s, int side)
 static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
 {
     W2DSavedPlayer *p = s->player;
-    if (!p || !p->ready || !p->visibility || p->turn_dialog)
-        return 0;
+    if (!p || !p->ready || !p->visibility) return 0;
+    int computer_finished = allow_computer && s->levels[s->world.side]==1 &&
+                            p->turn_dialog==W2D_COMPUTER_POST_PRODUCTION;
+    if (p->turn_dialog && !computer_finished) return 0;
     uint8_t *g = p->state;
     int side = s->world.side, next = -1, cursor = w2d_savedWord(g + 0x173);
     int wrap = w2d_savedWord(g + 0x118), new_round = 0, players = 0, computers = 0;
@@ -256,7 +258,7 @@ static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
             break;
         next = -1;
     }
-    if (next < 0 || (new_round && computers) ||
+    if (next < 0 || (new_round && computers) || (computer_finished && s->levels[next]) ||
         (s->levels[next] && (!allow_computer || s->levels[next] != 1 || s->turn != 1 || new_round)))
         return 0;
     if (new_round && w2d_savedWord(g + 0x11a) > 1) {
@@ -299,9 +301,12 @@ static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
             }
         }
     }
-    for (unsigned i = 0; i < 17472u; ++i)
-        if (p->roads[i] & 32)
-            p->visibility[i] |= (uint8_t)(1u << side);
+    /* The visible-map computer close skips the outgoing human visibility update. */
+    if (!computer_finished) {
+        for (unsigned i = 0; i < 17472u; ++i)
+            if (p->roads[i] & 32)
+                p->visibility[i] |= (uint8_t)(1u << side);
+    }
     s->map.selected = NULL;
     memset(s->map.group, 0, sizeof(s->map.group));
     s->world.panel.city = -1;

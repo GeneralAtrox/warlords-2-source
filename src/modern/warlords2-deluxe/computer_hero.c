@@ -211,12 +211,7 @@ int16_t w2d_chooseComputerHeroObjective(W2DComputerHeroes *h, int slot, int garr
 
 void w2d_finishComputerArmyOrder(W2DArmyMap *map)
 {
-    if (!map->selected) return;
-    if (map->group_mode) {
-        for (int i=0; i<8; ++i)
-            if (map->group[i] && map->group[i]->position.x!=-1) map->group[i]->flags|=0x40;
-    } else if (map->selected->position.x!=-1) map->selected->flags|=0x40;
-    map->selected=NULL;
+    w2d_finishLocalArmyOrder(map);
 }
 
 int w2d_orderComputerHeroToSite(W2DSavedCitySession *s)

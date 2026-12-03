@@ -129,3 +129,20 @@ int16_t w2d_canUseLastArmyMove(const W2DArmyMap *map, int16_t points)
     }
     return 0;
 }
+
+void w2d_finishLocalArmyOrder(W2DArmyMap *map)
+{
+    if (!map->selected)
+        return;
+    if (map->group_mode) {
+        for (int i = 0; i < 8; ++i) {
+            W2DArmy *army = map->group[i];
+            if (army && army->position.x != -1)
+                army->flags |= 0x40;
+        }
+    } else if (map->selected->position.x != -1) {
+        map->selected->flags |= 0x40;
+    }
+    map->route.length = 0;
+    map->selected = NULL;
+}

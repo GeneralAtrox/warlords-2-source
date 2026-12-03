@@ -67,7 +67,12 @@ def computer_opening(o):
     from verify_computer_hero import trace_computer_hero
     at=d.location('armyAI')
     assert d.cpu.mem_read(at,3)==b'\x55\x8b\xec'
+    final=d.location('armyAI',0x44d)
+    original_end=bytes(d.cpu.mem_read(final,8))
     trace_computer_hero(o,visited)
+    if o.return_to_human:
+        from verify_computer_handoff import trace_return
+        trace_return(o,visited,original_end)
     def reached(*_):
         assert d.args(2)==b'\x01\x00'
         assert o.lib.w2d_beginComputerOpening(ct.byref(s),os.fsencode(o.install))
@@ -77,7 +82,9 @@ def computer_opening(o):
     d.cpu.hook_add(UC_HOOK_CODE,reached,begin=at,end=at)
     d.cpu.ctl_flush_tb()
     d.run('endTurn',instruction_limit=35000000)
-    assert visited==['computer','planner','hero','ordered','standing','cities','neutral_order','neutral_battle','neutral_end','production','vectors'] and progress==[5,10,15,20,25,30,40,45,50,55,60,65,70,75,80,85,90,100]
+    expected=['computer','planner','hero','ordered','standing','cities','neutral_order','neutral_battle','neutral_end','production','vectors']
+    if o.return_to_human: expected+=['diplomacy','strategy-sent','human','banner']
+    assert visited==expected and progress==[5,10,15,20,25,30,40,45,50,55,60,65,70,75,80,85,90,100]
     count_cities(o)
 
 

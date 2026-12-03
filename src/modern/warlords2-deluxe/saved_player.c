@@ -292,6 +292,7 @@ int16_t w2d_moveSavedArmy(W2DSavedCitySession *s, int16_t x, int16_t y)
     if (a->order.x == a->position.x && a->order.y == a->position.y)
         a->order.x = a->order.y = -1;
     if (result == 2) {
+        w2d_finishLocalArmyOrder(m);
         if (s->turn == 1) w2d_tutorialPage(s,W2D_TUTORIAL_END_TURN,0);
     } else {
         w2d_tutorialArmyPosition(s);

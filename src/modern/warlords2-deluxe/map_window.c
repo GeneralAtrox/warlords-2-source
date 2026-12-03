@@ -115,10 +115,9 @@ static void paint(HWND window, BoardWindow *b, HDC dc)
                   (const BITMAPINFO *)&b->bitmap, DIB_RGB_COLORS, SRCCOPY);
 }
 
-static void set_caption(HWND window, BoardWindow *b, const char *action)
+static void set_caption(HWND window, BoardWindow *b, const char *action, const W2DArmy *a)
 {
     char title[180];
-    W2DArmy *a = b->session->map.selected;
     if (a)
         snprintf(title, sizeof(title), "Warlords II Deluxe | %s | Army %d at (%d,%d), movement %d",
                  action, (int)(a - b->session->map.armies), a->position.x, a->position.y, a->movement);
@@ -137,10 +136,11 @@ static void click_square(HWND window, BoardWindow *b, POINT cursor, int move)
     if (pos.x > b->view.bounds.high.x || pos.y > b->view.bounds.high.y) return;
     W2DSavedCitySession *s = b->session;
     if (move) {
+        const W2DArmy *ordered = s->map.selected;
         int result = w2d_moveSavedArmy(s, pos.x, pos.y);
         const char *status = result < 0 ? "Select an army first" : result == 2 ? "Movement exhausted" :
             result == 3 || result == 5 ? "Enemy encountered" : result == 1 ? "No route" : "Order processed";
-        set_caption(window, b, status);
+        set_caption(window, b, status, ordered);
         if (result == 3 || result == 5)
             printf("Enemy encountered. Use attack %d %d to engage.\n", s->player->orders.encounter.x, s->player->orders.encounter.y);
     } else {
@@ -148,7 +148,7 @@ static void click_square(HWND window, BoardWindow *b, POINT cursor, int move)
             const W2DArmy *a = &s->map.armies[i];
             if (a->owner == s->world.side && a->position.x == pos.x && a->position.y == pos.y &&
                 w2d_selectSavedArmy(s, (int16_t)i)) {
-                set_caption(window, b, "Selected");
+                set_caption(window, b, "Selected", s->map.selected);
                 break;
             }
         }
@@ -257,7 +257,7 @@ int w2d_showMapWindow(W2DSavedCitySession *session, const char *install, const c
                                 NULL, NULL, instance, b);
     if (!window) goto done;
     SetTimer(window, 1, 30, NULL);
-    set_caption(window, b, "Map");
+    set_caption(window, b, "Map", b->session->map.selected);
     STARTUPINFOA startup = {0};
     startup.cb = sizeof(startup);
     GetStartupInfoA(&startup);

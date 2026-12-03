@@ -71,7 +71,7 @@ static int move_to_neutral(W2DSavedCitySession *s, W2DNeutralOrder *order, int16
     int result=w2d_orderSelectedArmy(&p->orders,a->order.x,a->order.y,1);
     if (result==5 && !s->map.water_change) p->turn_dialog=W2D_COMPUTER_NEUTRAL_BATTLE;
     else if (result==2 && !s->map.water_change) {
-        w2d_finishComputerArmyOrder(&s->map);
+        w2d_finishLocalArmyOrder(&s->map);
         p->turn_dialog=W2D_COMPUTER_NEUTRAL_MOVED;
     }
     else p->turn_dialog=W2D_COMPUTER_MOVE_RESULT;
@@ -153,7 +153,7 @@ int w2d_continueNeutralOrder(W2DSavedCitySession *s, W2DNeutralOrder *order)
 {
     W2DSavedPlayer *p=s->player;
     if (!p || p->turn_dialog!=W2D_COMPUTER_NEUTRAL_RESULT) return 0;
-    w2d_finishComputerArmyOrder(&s->map);
+    w2d_finishLocalArmyOrder(&s->map);
     int16_t captured=order->target, side=s->world.side;
     if (s->game.cities[captured].bytes[21]==side && !w2d_savedWord(p->plans[side].bytes+0x48) &&
         w2d_nearestPlayerArmyDistance(s,s->game.movement_cities[captured].position,-1)>=10) {

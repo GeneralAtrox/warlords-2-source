@@ -334,7 +334,10 @@ int main(int argc, char **argv)
                     case 0: puts("Order processed."); break;
                     case 1: puts("No route."); break;
                     case 2: puts("Movement exhausted."); break;
-                    case 3: puts("Enemy army encountered. Combat awaits resolution."); break;
+                    case 3:
+                        printf("Enemy army encountered. Use attack %d %d to engage.\n",
+                               s.player->orders.encounter.x,s.player->orders.encounter.y);
+                        break;
                     case 5:
                         printf("Enemy city encountered. Use attack %d %d to engage.\n",
                                s.player->orders.encounter.x,s.player->orders.encounter.y);

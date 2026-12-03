@@ -43,7 +43,7 @@ def configure_end(d, b, f):
     return prepare(d, b, f)
 
 
-def check(v, lib, d, b, f, path, pool, types, explored):
+def restore_save(v, lib, d, b, f, path, pool, types, explored, seed):
     state = configure_end(d, b, f)
     d.cpu.mem_write(d.map_data, path.read_bytes())
     r = Round(d, path, "shipped")
@@ -103,8 +103,8 @@ def check(v, lib, d, b, f, path, pool, types, explored):
     r.flight = (U8 * 29)(*r.traits[::6])
     r.world.flight = r.flight
     rnd = Random()
-    lib.w2c_srand(ct.byref(rnd), 42)
-    d.run("srand", 42)
+    lib.w2c_srand(ct.byref(rnd), seed)
+    d.run("srand", seed)
     r.turn.service = Service(
         lambda t, event, argument: lib.w2c_dice(ct.byref(rnd), 1, argument, 0) if event == 36 else 0
     )
@@ -112,6 +112,14 @@ def check(v, lib, d, b, f, path, pool, types, explored):
     d.run("setTerrain", r.rules.current_side, 1, instruction_limit=4000000)
     lib.w2c_setTerrain(ct.byref(r.sys), r.rules.current_side, 1)
     d.reply = lambda job: 1 if job in (2, 5) else 0xFFFFFFFF if job == 8 else 0
+    world_map.viewport = Point(*struct.unpack_from("<hh", r.source, 0x17d))
+    r.s.viewport = Point(r.word(0x177), r.word(0x175))
+    world_map.diplomacy = r.word(0x11c)
+    return r, world_map, rnd, state
+
+
+def check(v, lib, d, b, f, path, pool, types, explored):
+    r, world_map, rnd, state = restore_save(v, lib, d, b, f, path, pool, types, explored, 42)
     # Orders redirect no unrelated armies. The test player selects a single unit by original army index.
     moved = 0
     for phase in range(9):

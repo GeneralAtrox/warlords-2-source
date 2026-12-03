@@ -279,7 +279,7 @@ In the stock Tutorial, side 7 sends light infantry from Skullcrag to attack the 
 
 In all three originals, army 5 starts at (51,50), reaches (41,54) with three movement points and calls the combat routine with (40,55) and city-attack mode 1. The comparison executes all original tactical phases reached on these turns. It checks the 8,544 bytes of AI state, all 1,000 army records, every tile, city queues, treasuries and the random generator before combat. Seventy-five additional garrison cases per edition compare the ranked and consumed rosters with heroes, specialty units, flight requirements and minimum movement. The harness supplies file I/O, memory locks, presentation, human input and previously isolated side-preparation services. [Original executable checks](tests/computer_dos.py) · [16-bit and native command replay](tests/scenario_start.py) · [Function names, addresses and hashes](name-map.tsv)
 
-This path covers ordinary garrisons and solo expeditions against passive neutrals on a visible map. Hero and scouting orders, contested or over-capacity garrisons, late disbanding, multi-army expeditions, active assault plans and broader diplomacy remain partial. Loaded games still require restoration of saved AI records before using the computer phases.
+This path covers ordinary garrisons and solo expeditions against passive neutrals on a visible map. Hero and scouting orders, contested or over-capacity garrisons, late disbanding, multi-army expeditions, active assault plans and broader diplomacy remain partial. The save adapter restores opponent histories for human play. Resuming computer turns also requires their strategy records and region graph.
 
 ```powershell
 python src/modern/warlords2-classic/tests/computer_dos.py `
@@ -332,4 +332,34 @@ python src/modern/warlords2-classic/tests/human_combat_dos.py `
   build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
   "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
   "C:/Games/Warlords II Classic"
+```
+
+
+## Human field battles
+
+The WC97 Round A tournament save opens on side 4 in round 20. End three turns and side 2 gains control in round 21. Army 8 starts at (100,78). Ordering it to (101,78) attacks five side 4 units on hills. Seed 1 costs the attacker its army and the defenders two units. With seed 42 the attacker survives, takes the square and eliminates all five defenders. The next end-turn hands control to side 4 in both cases. These orders use the units and positions already in the save. The seed sets the local game clock equivalent for reproducibility. The save's originating executable is unidentified.
+
+| Release | Human attack | Battle setup | Defender statistics | Save strategy reader |
+| --- | --- | --- | --- | --- |
+| 1.02 | `67cc:0000` | `6a89:008b` | `5db9:09d7` | `623c:0dff` |
+| 1.02a | `678f:0000` | `6a4c:008b` | `5d7b:09d7` | `61ff:0dff` |
+| 1.11 | `6a39:0000` | `6cfb:008b` | `5fa1:09d7` | `6470:0dff` |
+
+A field battle gathers defenders from the contested square in descending army-slot order. Both rosters are sorted by their own side's marching grades. Each player records losses against the side that lost the armies. In a field engagement, the defender's strategy record also counts casualties, engagements and defeats against the attacker. Ordinary and specialty units occupy separate casualty columns. The original save reader restores eight 1,068-byte player blocks, then a 1,200-byte region graph. The human-only adapter reads the saved opponent-history words that field battles update. [Land combat and aftermath](combat.c) · [Save reader and console](scenario_start.c) · [Per-release names and byte signatures](name-map.tsv)
+
+The comparison executes the actual DOS save-reader, attack, combat and handoff instructions in each release. It compares all 1,000 army slots, city records, map tiles, exploration and road overlays, treasuries, casualty counters, eight strategy records, diplomacy, viewport and RNG. Each release also matched 75 controlled formations spanning open ground, forest and hills with every pairing of the five stack effects. The later releases recognize fortification ability 4 on open land. The 1.02 executable ignores it. Warlords III's fight source provides a comparison for rosters and wounds. The Classic executable establishes the statistics layout and terrain rules. [Original field comparisons](tests/field_combat_dos.py) · [Portable combat checks](tests/combat_test.c) · [Warlords III fight source](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/Fight.cpp#L272)
+
+The connected path covers visible, unfortified land, human attackers and player-owned regular or specialty units. Hero and item effects, active quests, ships, fortified squares, hostile city conquests and computer-initiated field combat remain outside the verified path. The comparison supplies file reads from the local save and skips presentation calls. Original combat and turn decisions run from the executable.
+
+```powershell
+$research = "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
+$game = "C:/Games/Warlords II Classic"
+$save = "$research/references/tournament/A14T20S4.SAV"
+python src/modern/warlords2-classic/tests/field_combat_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  $research $game $save
+
+"end","end","end","move 8 101 78","end","quit" | `
+  & build/classic-native/src/modern/warlords2-classic/Release/W2START.exe `
+    $save "$game/TERRAIN0/ARMYTYPE.DAT" 1.02 --resume --seed 42
 ```

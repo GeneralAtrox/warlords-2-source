@@ -75,17 +75,20 @@ static void set_strength(const W2cTurn *t, W2cFighter *roster, int n, int ground
     }
 }
 
-/* Regular land armies in a visible, intact neutral city. Heroes require carried
- * item and command calculations; later aftermath also checks active quests. */
-int w2c_prepareCityBattle(W2cTurn *t, W2cBattle *b, int city)
+/* A negative city selects the single contested square instead of a city footprint. */
+int w2c_prepareLandBattle(W2cTurn *t, W2cBattle *b, int city)
 {
     W2cArmyWorld *world = t->world;
     W2cSelection *s = world->selection;
-    W2cCombat *combat = t->computer->combat;
+    W2cCombat *combat = t->computer ? t->computer->combat : NULL;
+    if (!combat)
+        return 0;
     int side = s->movement->search->current_side;
-    if (!combat || !s->leader || t->selected_hero || s->movement->search->hidden_map ||
-        combat->cities[city].owner != 15 || t->computer->quest_active[side] ||
-        world->tiles[(unsigned)world->encounter.y * W2C_MAP_WIDTH + world->encounter.x] & 0x2000)
+    uint16_t tile = world->tiles[(unsigned)world->encounter.y * W2C_MAP_WIDTH + world->encounter.x];
+    int defender = city >= 0 ? combat->cities[city].owner : (tile >> 8) & 15;
+    if (!s->leader || t->selected_hero || s->movement->search->hidden_map ||
+        (city >= 0 ? defender != 15 : defender >= 8 || defender == side) || t->computer->quest_active[side] ||
+        (tile & 0x2000))
         return 0;
     memset(b, 0, sizeof(*b));
     int multiple = s->multiple;
@@ -99,22 +102,26 @@ int w2c_prepareCityBattle(W2cTurn *t, W2cBattle *b, int city)
         const W2cSelectedArmy *a = multiple ? s->armies[i] : s->leader;
         if (!a)
             continue;
-        if (a->type >= 28)
+        if (a->type >= 28 || (city < 0 && (a->flags & 0x1000)))
             return 0;
         add_fighter(t, b->attackers, b->attacker_count++, (int)(a - world->armies), side);
     }
-    W2cPoint p = combat->cities[city].position;
+    W2cPoint p = city >= 0 ? combat->cities[city].position : world->encounter;
+    int extent = city >= 0;
     for (int i = world->army_count; i-- > 0;) {
         const W2cSelectedArmy *a = &world->armies[i];
-        if (a->owner == side || a->position.x < p.x || a->position.x > p.x + 1 || a->position.y < p.y ||
-            a->position.y > p.y + 1)
+        if (a->owner == side || a->position.x < p.x || a->position.x > p.x + extent || a->position.y < p.y ||
+            a->position.y > p.y + extent)
             continue;
-        if (a->type >= 28 || a->owner != 15 || b->defender_count >= W2C_DEFENDERS)
+        if (a->type >= 28 || a->owner != defender || b->defender_count >= W2C_DEFENDERS ||
+            (city < 0 && (a->flags & 0x1000)))
             return 0;
-        add_fighter(t, b->defenders, b->defender_count++, i, 15);
+        add_fighter(t, b->defenders, b->defender_count++, i, defender);
     }
     /* Victory in a large siege also writes a historical event. */
-    if (b->defender_count > 3 && b->attacker_count + b->defender_count > 7)
+    if (city < 0 && !b->defender_count)
+        return 0;
+    if (city >= 0 && b->defender_count > 3 && b->attacker_count + b->defender_count > 7)
         return 0;
     int ground = w2c_combatTerrainClass(s->movement, world->encounter);
     BattleBonuses offence = group_bonuses(t, b->attackers, b->attacker_count, ground);
@@ -123,7 +130,9 @@ int w2c_prepareCityBattle(W2cTurn *t, W2cBattle *b, int city)
     int defending = offence.ignore_group ? 0 : defence.terrain_bonus;
     if (s->movement->search->edition != W2C_CLASSIC_102 && offence.fort_bonus && !defence.ignore_fort)
         ++attacking;
-    if (ground == 0 && !offence.ignore_fort)
+    if (city < 0 && s->movement->search->edition != W2C_CLASSIC_102 && defence.fort_bonus && !offence.ignore_fort)
+        ++defending;
+    if (city >= 0 && ground == 0 && !offence.ignore_fort)
         defending += t->computer->city_defence[city] / 2;
     if (attacking > combat->strength_bonus_limit)
         attacking = combat->strength_bonus_limit;
@@ -132,6 +141,11 @@ int w2c_prepareCityBattle(W2cTurn *t, W2cBattle *b, int city)
     set_strength(t, b->attackers, b->attacker_count, ground, attacking + defence.enemy_penalty);
     set_strength(t, b->defenders, b->defender_count, ground, defending + offence.enemy_penalty);
     return 1;
+}
+
+int w2c_prepareCityBattle(W2cTurn *t, W2cBattle *b, int city)
+{
+    return city >= 0 && w2c_prepareLandBattle(t, b, city);
 }
 
 int w2c_resolveBattle(W2cBattle *b, W2cRandom *random, int alternate, int protected_hero)
@@ -211,7 +225,7 @@ static void capture_city(W2cTurn *t, int city, int side)
     w2c_recalcIncome(t);
 }
 
-static void w2c_enterCityBattle(W2cTurn *t, const W2cBattle *battle)
+static void w2c_enterLandBattle(W2cTurn *t, const W2cBattle *battle)
 {
     W2cArmyWorld *w = t->world;
     W2cSelection *s = w->selection;
@@ -229,26 +243,52 @@ static void w2c_enterCityBattle(W2cTurn *t, const W2cBattle *battle)
     }
 }
 
-static void w2c_recordNeutralLosses(W2cTurn *t, const W2cBattle *battle, int side)
+static void add_counter(int16_t *counter, int amount)
 {
+    *counter = (int16_t)((uint16_t)*counter + (uint16_t)amount);
+}
+
+static void count_roster_losses(W2cTurn *t, const W2cFighter *roster, int n, int victim, int opponent)
+{
+    if (victim == 15)
+        return;
     W2cCombat *combat = t->computer->combat;
-    for (int i = 0; i < battle->attacker_count; ++i) {
-        const W2cFighter *a = &battle->attackers[i];
-        if (!a->alive) {
-            int type = t->unit_traits[a->type * 6 + 4] ? 1 : 0;
-            int16_t *losses = &combat->losses[side][side][type];
-            *losses = (int16_t)((uint16_t)*losses + 1);
-        }
+    for (int i = 0; i < n; ++i) {
+        if (roster[i].alive)
+            continue;
+        int type = t->unit_traits[roster[i].type * 6 + 4] ? 1 : 0;
+        add_counter(&combat->losses[victim][victim][type], 1);
+        if (opponent != 15)
+            add_counter(&combat->losses[opponent][victim][type], 1);
     }
 }
 
-static void w2c_applyNeutralBattleOutcome(W2cTurn *t, const W2cBattle *battle, int city)
+static void w2c_recordBattleLosses(W2cTurn *t, const W2cBattle *battle, int side, int defender)
+{
+    count_roster_losses(t, battle->attackers, battle->attacker_count, side, defender);
+    count_roster_losses(t, battle->defenders, battle->defender_count, defender, side);
+}
+
+static void w2c_recordDefenderBattle(W2cTurn *t, const W2cBattle *battle, int side, int defender)
+{
+    if (defender == 15)
+        return;
+    W2cAIPlayer *player = &t->computer->player[defender];
+    int lost = 0;
+    for (int i = 0; i < battle->defender_count; ++i)
+        lost += !battle->defenders[i].alive;
+    add_counter(&player->opponent[1][side], lost);
+    add_counter(&player->opponent[2][side], 1);
+    add_counter(&player->opponent[3][side], lost == battle->defender_count);
+}
+
+static void w2c_applyBattleOutcome(W2cTurn *t, const W2cBattle *battle, int city, int defender)
 {
     W2cArmyWorld *w = t->world;
     W2cSelection *s = w->selection;
     W2cCombat *combat = t->computer->combat;
     int side = s->movement->search->current_side;
-    w2c_recordNeutralLosses(t, battle, side);
+    w2c_recordBattleLosses(t, battle, side, defender);
     combat->attacker_losses = combat->defender_losses = 0;
     memset(s->armies, 0, sizeof(s->armies));
     w->group_count = 0;
@@ -271,9 +311,11 @@ static void w2c_applyNeutralBattleOutcome(W2cTurn *t, const W2cBattle *battle, i
     w2c_countCitiesOwned(t);
     w2c_computeUpkeep(t);
     w2c_recalcIncome(t);
-    if (combat->attacker_won)
+    unsigned index = (unsigned)combat->contact.y * W2C_MAP_WIDTH + combat->contact.x;
+    w->tiles[index] = (w->tiles[index] & 0xf0ffu) | ((combat->attacker_won ? side : defender) << 8);
+    if (city >= 0 && combat->attacker_won)
         capture_city(t, city, side);
-    else
+    else if (!combat->attacker_won)
         w2c_refreshMapOwners(w);
 }
 
@@ -293,10 +335,10 @@ static void w2c_checkRegularMedals(W2cTurn *t, const W2cBattle *battle)
         w2c_dice(t->computer->random, 1, 100, 0);
 }
 
-static int fight_city(W2cTurn *t, int city, int human, int entry_cost)
+static int fight_land(W2cTurn *t, int city, int human, int entry_cost)
 {
     W2cBattle battle;
-    if (!w2c_prepareCityBattle(t, &battle, city))
+    if (!w2c_prepareLandBattle(t, &battle, city))
         return 0;
     W2cArmyWorld *w = t->world;
     W2cSelection *s = w->selection;
@@ -308,15 +350,19 @@ static int fight_city(W2cTurn *t, int city, int human, int entry_cost)
     combat->last_city = (int16_t)city;
     combat->contact = w->encounter;
     ++combat->battle_number;
-    t->production[city].active |= (uint8_t)(1u << side);
+    unsigned square = (unsigned)w->encounter.y * W2C_MAP_WIDTH + w->encounter.x;
+    int defender = city >= 0 ? combat->cities[city].owner : (w->tiles[square] >> 8) & 15;
+    if (city >= 0)
+        t->production[city].active |= (uint8_t)(1u << side);
     if (s->movement->search->edition == W2C_CLASSIC_111)
         s->multiple = battle.attacker_count > 1;
-    w2c_enterCityBattle(t, &battle);
+    w2c_enterLandBattle(t, &battle);
     combat->attacker_won =
         (int16_t)w2c_resolveBattle(&battle, t->computer->random, combat->alternate_dice, 0);
+    w2c_recordDefenderBattle(t, &battle, side, defender);
     if (human)
         w2c_refreshMapOwners(w);
-    w2c_applyNeutralBattleOutcome(t, &battle, city);
+    w2c_applyBattleOutcome(t, &battle, city, defender);
     if (human && combat->attacker_won) {
         int16_t count;
         w->tiles[(unsigned)w->encounter.y * W2C_MAP_WIDTH + w->encounter.x] |= 0x1000;
@@ -333,7 +379,7 @@ static int fight_city(W2cTurn *t, int city, int human, int entry_cost)
 
 static int w2c_fightNeutralCity(W2cTurn *t, int city)
 {
-    return fight_city(t, city, 0, 0);
+    return fight_land(t, city, 0, 0);
 }
 
 static void follow_attacking_army(W2cTurn *t, W2cPoint from, W2cPoint to)
@@ -363,29 +409,47 @@ static void follow_attacking_army(W2cTurn *t, W2cPoint from, W2cPoint to)
     }
 }
 
-int w2c_attackNeutralCity(W2cTurn *t)
+static int w2c_attackHumanLand(W2cTurn *t, int field)
 {
     W2cSelection *s = t->world->selection;
     if (!s->leader || !t->computer || !t->computer->combat)
         return 0;
     W2cPoint encounter = t->world->encounter;
     int city = w2c_getCityAt(t, encounter);
-    if (city < 0 || s->movement->search->cities[city].owner != 15)
+    if (field ? city >= 0 : city < 0 || s->movement->search->cities[city].owner != 15)
         return 0;
     unsigned index = (unsigned)encounter.y * W2C_MAP_WIDTH + encounter.x;
     int ground = s->movement->map.classes[(uint8_t)t->world->tiles[index]];
     int cost = s->movement->map.move_cost[ground];
     int points = s->multiple ? s->group_movement_points : s->leader->movement_points;
-    if (ground != 10 || points < 1 ||
+    if (field) {
+        int owner = (t->world->tiles[index] >> 8) & 15;
+        int side = s->movement->search->current_side;
+        if (owner >= 8 || owner == side || !(t->world->tiles[index] & 0x1000) ||
+            ground == 2 || ground == 3 || ground == 10 || ground == 11 ||
+            (t->world_map->diplomacy_enabled && !(t->diplomacy[side * 8 + owner] & 3)))
+            return 0;
+    }
+    if ((!field && ground != 10) || points < 1 ||
         (s->status != 2 && cost < 1 && !(s->movement->search->visibility[index] & 31)))
         return 0;
     W2cPoint from = s->leader->position;
-    if (!fight_city(t, city, 1, cost < 2 ? 2 : cost))
+    if (!fight_land(t, city, 1, cost < 2 ? 2 : cost))
         return 0;
-    t->computer->combat->capture_pending = t->computer->combat->attacker_won;
+    t->computer->combat->capture_pending = !field && t->computer->combat->attacker_won;
     t->stop_after_computer = t->computer->combat->capture_pending;
     follow_attacking_army(t, from, encounter);
     return 1;
+}
+
+int w2c_attackNeutralCity(W2cTurn *t)
+{
+    return w2c_attackHumanLand(t, 0);
+}
+
+int w2c_attackHostileArmy(W2cTurn *t)
+{
+    return w2c_attackHumanLand(t, 1);
 }
 
 int w2c_enterOrAttackNeutralCity(W2cTurn *t, int city)

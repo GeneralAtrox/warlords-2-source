@@ -16,6 +16,10 @@ typedef struct {
     const W2DUnitBonuses *units; /* 29 entries indexed by unit type. */
 } W2DAssaultState;
 
+typedef void (*W2DSendLossTable)(void *context, int16_t side, const uint8_t *table);
+void w2d_recordBattleCasualties(uint8_t *game, const W2DArmy *army_base,
+                               const W2DBattle *battle, const W2DFieldRoster *roster,
+                               const uint8_t *unit_flags, W2DSendLossTable send, void *context);
 int16_t w2d_battleTerrain(const W2DTerrainTable *terrain, int16_t x, int16_t y);
 void w2d_setCityTileOwner(uint8_t *tiles, const W2DCityRecord *city, int16_t side);
 /* Resolve an ordinary city assault from a selected army/group at the encounter.
@@ -24,7 +28,7 @@ void w2d_setCityTileOwner(uint8_t *tiles, const W2DCityRecord *city, int16_t sid
  * Includes the last approach move, camera and post-battle active army selection. */
 int16_t w2d_resolveCityAssault(W2DArmyOrders *orders, int16_t result, W2DBattle *battle,
                                W2DFieldRoster *roster, W2DAssaultState *state);
-int16_t w2d_resolveLocalCityAssault(W2DArmyOrders *orders, W2DBattle *battle,
+int16_t w2d_resolveLocalBattle(W2DArmyOrders *orders, int16_t result, W2DBattle *battle,
                                     W2DFieldRoster *roster, W2DAssaultState *state, uint8_t *game_state,
                                     W2DPoint target, int check_only);
 int16_t w2d_heroItemStrength(const uint8_t *state, int16_t army);

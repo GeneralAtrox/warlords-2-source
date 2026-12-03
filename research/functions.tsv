@@ -886,7 +886,7 @@ warlords2-classic	1.02	5db9:06d4	ai_production			w2c_computerProduction	369
 warlords2-classic	1.02	5db9:085f	ai_vectoring			w2c_vectorPlanProduction	186
 warlords2-classic	1.02	5db9:0919	ai_hero_city				146
 warlords2-classic	1.02	5db9:09ab	is_computer_turn	is_computer_turn	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		44
-warlords2-classic	1.02	5db9:09d7	ai_record_battle				283
+warlords2-classic	1.02	5db9:09d7	ai_record_battle			w2c_recordDefenderBattle	283
 warlords2-classic	1.02	5db9:0af2	ai_rebuilding				223
 warlords2-classic	1.02	5db9:0bd1	ai_buy_production_type				178
 warlords2-classic	1.02	5db9:0c83	ai_city_for_type				298
@@ -937,7 +937,7 @@ warlords2-classic	1.02	623c:0ae7	FUN_623c_0ae7			w2c_issueSoloExpeditionOrder	40
 warlords2-classic	1.02	623c:0c7e	FUN_623c_0c7e			w2c_setArmyOrderTarget	266
 warlords2-classic	1.02	623c:0d88	FUN_623c_0d88				33
 warlords2-classic	1.02	623c:0da9	save_ai_data				86
-warlords2-classic	1.02	623c:0dff	FUN_623c_0dff				91
+warlords2-classic	1.02	623c:0dff	FUN_623c_0dff			w2c_readSavedOpponents	91
 warlords2-classic	1.02	623c:0e5a	set_city_production	set_city_production	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_setCityProduction	182
 warlords2-classic	1.02	623c:0f10	vector_city_to	vector_city_to	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_vectorCityTo	197
 warlords2-classic	1.02	623c:0fd5	city_is_building	city_is_building	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_cityIsBuilding	104
@@ -1016,18 +1016,18 @@ warlords2-classic	1.02	66d4:0c50	auto_ui_items_list				700
 warlords2-classic	1.02	66d4:0f0c	FUN_66d4_0f0c				33
 warlords2-classic	1.02	66d4:0f2d	FUN_66d4_0f2d				33
 warlords2-classic	1.02	66d4:0f4e	auto_file_hitem_gfx				30
-warlords2-classic	1.02	67cc:0000	attack_tile			w2c_attackNeutralCity	1271
+warlords2-classic	1.02	67cc:0000	attack_tile			w2c_attackHumanLand	1271
 warlords2-classic	1.02	67cc:04f7	FUN_67cc_04f7				43
-warlords2-classic	1.02	67cc:0522	FUN_67cc_0522			w2c_enterCityBattle	900
+warlords2-classic	1.02	67cc:0522	FUN_67cc_0522			w2c_enterLandBattle	900
 warlords2-classic	1.02	67cc:08a6	combat_resolve			w2c_resolveBattle	453
-warlords2-classic	1.02	67cc:0a6b	after_battle			w2c_applyNeutralBattleOutcome	1644
+warlords2-classic	1.02	67cc:0a6b	after_battle			w2c_applyBattleOutcome	1644
 warlords2-classic	1.02	67cc:10d7	FUN_67cc_10d7			w2c_repositionCapitol	371
 warlords2-classic	1.02	67cc:124a	auto_ui_being_attacked			w2c_fightNeutralCity	1129
 warlords2-classic	1.02	67cc:16b3	FUN_67cc_16b3				26
 warlords2-classic	1.02	67cc:16cd	hero_drop_items				361
 warlords2-classic	1.02	67cc:1836	FUN_67cc_1836				523
 warlords2-classic	1.02	67cc:1a41	FUN_67cc_1a41				190
-warlords2-classic	1.02	67cc:1aff	FUN_67cc_1aff			w2c_recordNeutralLosses	1050
+warlords2-classic	1.02	67cc:1aff	FUN_67cc_1aff			w2c_recordBattleLosses	1050
 warlords2-classic	1.02	67cc:1f19	military_advisor				311
 warlords2-classic	1.02	67cc:2050	FUN_67cc_2050				21
 warlords2-classic	1.02	67cc:2065	advisor_simulate_wins				67
@@ -1041,7 +1041,7 @@ warlords2-classic	1.02	6a35:041c	FUN_6a35_041c				169
 warlords2-classic	1.02	6a35:04c5	FUN_6a35_04c5				49
 warlords2-classic	1.02	6a35:04f6	FUN_6a35_04f6				46
 warlords2-classic	1.02	6a89:0000	combat_terrain_class			w2c_combatTerrainClass	123
-warlords2-classic	1.02	6a89:008b	combat_setup			w2c_prepareCityBattle	3215
+warlords2-classic	1.02	6a89:008b	combat_setup			w2c_prepareLandBattle	3215
 warlords2-classic	1.02	6a89:0d1a	hero_battle_items				87
 warlords2-classic	1.02	6a89:0d71	hero_command_items				112
 warlords2-classic	1.02	6a89:0de1	FUN_6a89_0de1				105
@@ -2481,7 +2481,7 @@ warlords2-classic	1.02a	5d7b:06d4	FUN_5d7b_06d4			w2c_computerProduction	369
 warlords2-classic	1.02a	5d7b:085f	FUN_5d7b_085f			w2c_vectorPlanProduction	186
 warlords2-classic	1.02a	5d7b:0919	FUN_5d7b_0919				146
 warlords2-classic	1.02a	5d7b:09ab	is_computer_turn	is_computer_turn	upstream label		44
-warlords2-classic	1.02a	5d7b:09d7	FUN_5d7b_09d7				283
+warlords2-classic	1.02a	5d7b:09d7	FUN_5d7b_09d7			w2c_recordDefenderBattle	283
 warlords2-classic	1.02a	5d7b:0af2	FUN_5d7b_0af2				223
 warlords2-classic	1.02a	5d7b:0bd1	FUN_5d7b_0bd1				185
 warlords2-classic	1.02a	5d7b:0c8a	FUN_5d7b_0c8a				298
@@ -2536,7 +2536,7 @@ warlords2-classic	1.02a	61ff:0ae7	FUN_61ff_0ae7			w2c_issueSoloExpeditionOrder	4
 warlords2-classic	1.02a	61ff:0c7e	FUN_61ff_0c7e			w2c_setArmyOrderTarget	266
 warlords2-classic	1.02a	61ff:0d88	FUN_61ff_0d88				33
 warlords2-classic	1.02a	61ff:0da9	FUN_61ff_0da9				86
-warlords2-classic	1.02a	61ff:0dff	FUN_61ff_0dff				91
+warlords2-classic	1.02a	61ff:0dff	FUN_61ff_0dff			w2c_readSavedOpponents	91
 warlords2-classic	1.02a	61ff:0e5a	set_city_production	set_city_production	upstream label	w2c_setCityProduction	182
 warlords2-classic	1.02a	61ff:0f10	vector_city_to	vector_city_to	upstream label	w2c_vectorCityTo	197
 warlords2-classic	1.02a	61ff:0fd5	city_is_building	city_is_building	upstream label	w2c_cityIsBuilding	104
@@ -2615,18 +2615,18 @@ warlords2-classic	1.02a	6697:0c50	FUN_6697_0c50				700
 warlords2-classic	1.02a	6697:0f0c	FUN_6697_0f0c				33
 warlords2-classic	1.02a	6697:0f2d	FUN_6697_0f2d				33
 warlords2-classic	1.02a	6697:0f4e	auto_file_hitem_gfx	auto_file_hitem_gfx	upstream heuristic		30
-warlords2-classic	1.02a	678f:0000	FUN_678f_0000			w2c_attackNeutralCity	1271
+warlords2-classic	1.02a	678f:0000	FUN_678f_0000			w2c_attackHumanLand	1271
 warlords2-classic	1.02a	678f:04f7	FUN_678f_04f7				43
-warlords2-classic	1.02a	678f:0522	FUN_678f_0522			w2c_enterCityBattle	900
+warlords2-classic	1.02a	678f:0522	FUN_678f_0522			w2c_enterLandBattle	900
 warlords2-classic	1.02a	678f:08a6	FUN_678f_08a6			w2c_resolveBattle	453
-warlords2-classic	1.02a	678f:0a6b	FUN_678f_0a6b			w2c_applyNeutralBattleOutcome	1644
+warlords2-classic	1.02a	678f:0a6b	FUN_678f_0a6b			w2c_applyBattleOutcome	1644
 warlords2-classic	1.02a	678f:10d7	FUN_678f_10d7			w2c_repositionCapitol	371
 warlords2-classic	1.02a	678f:124a	FUN_678f_124a			w2c_fightNeutralCity	1129
 warlords2-classic	1.02a	678f:16b3	FUN_678f_16b3				26
 warlords2-classic	1.02a	678f:16cd	FUN_678f_16cd				361
 warlords2-classic	1.02a	678f:1836	FUN_678f_1836				523
 warlords2-classic	1.02a	678f:1a41	FUN_678f_1a41				190
-warlords2-classic	1.02a	678f:1aff	FUN_678f_1aff			w2c_recordNeutralLosses	1050
+warlords2-classic	1.02a	678f:1aff	FUN_678f_1aff			w2c_recordBattleLosses	1050
 warlords2-classic	1.02a	678f:1f19	FUN_678f_1f19				311
 warlords2-classic	1.02a	678f:2050	FUN_678f_2050				21
 warlords2-classic	1.02a	678f:2065	advisor_simulate_wins	advisor_simulate_wins	upstream label		67
@@ -2640,7 +2640,7 @@ warlords2-classic	1.02a	69f8:041c	FUN_69f8_041c				169
 warlords2-classic	1.02a	69f8:04c5	FUN_69f8_04c5				49
 warlords2-classic	1.02a	69f8:04f6	FUN_69f8_04f6				46
 warlords2-classic	1.02a	6a4c:0000	FUN_6a4c_0000			w2c_combatTerrainClass	123
-warlords2-classic	1.02a	6a4c:008b	FUN_6a4c_008b			w2c_prepareCityBattle	3342
+warlords2-classic	1.02a	6a4c:008b	FUN_6a4c_008b			w2c_prepareLandBattle	3342
 warlords2-classic	1.02a	6a4c:0d99	FUN_6a4c_0d99				87
 warlords2-classic	1.02a	6a4c:0df0	FUN_6a4c_0df0				112
 warlords2-classic	1.02a	6a4c:0e60	FUN_6a4c_0e60				105
@@ -4108,7 +4108,7 @@ warlords2-classic	1.11	5fa1:06d4	FUN_5fa1_06d4			w2c_computerProduction	369
 warlords2-classic	1.11	5fa1:085f	FUN_5fa1_085f			w2c_vectorPlanProduction	186
 warlords2-classic	1.11	5fa1:0919	FUN_5fa1_0919				146
 warlords2-classic	1.11	5fa1:09ab	FUN_5fa1_09ab				44
-warlords2-classic	1.11	5fa1:09d7	FUN_5fa1_09d7				283
+warlords2-classic	1.11	5fa1:09d7	FUN_5fa1_09d7			w2c_recordDefenderBattle	283
 warlords2-classic	1.11	5fa1:0af2	FUN_5fa1_0af2				201
 warlords2-classic	1.11	5fa1:0bbc	FUN_5fa1_0bbc				152
 warlords2-classic	1.11	5fa1:0c54	FUN_5fa1_0c54				183
@@ -4161,7 +4161,7 @@ warlords2-classic	1.11	6470:0ae7	FUN_6470_0ae7			w2c_issueSoloExpeditionOrder	40
 warlords2-classic	1.11	6470:0c7e	FUN_6470_0c7e			w2c_setArmyOrderTarget	266
 warlords2-classic	1.11	6470:0d88	FUN_6470_0d88				33
 warlords2-classic	1.11	6470:0da9	FUN_6470_0da9				86
-warlords2-classic	1.11	6470:0dff	FUN_6470_0dff				91
+warlords2-classic	1.11	6470:0dff	FUN_6470_0dff			w2c_readSavedOpponents	91
 warlords2-classic	1.11	6470:0e5a	set_city_production	set_city_production	upstream label	w2c_setCityProduction	182
 warlords2-classic	1.11	6470:0f10	vector_city_to	vector_city_to	upstream label	w2c_vectorCityTo	197
 warlords2-classic	1.11	6470:0fd5	city_is_building	city_is_building	upstream label	w2c_cityIsBuilding	104
@@ -4241,11 +4241,11 @@ warlords2-classic	1.11	6920:0f63	FUN_6920_0f63				33
 warlords2-classic	1.11	6920:0f84	FUN_6920_0f84				33
 warlords2-classic	1.11	6920:0fa5	auto_file_hitem_gfx	auto_file_hitem_gfx	upstream heuristic		30
 warlords2-classic	1.11	6920:0fc3	FUN_6920_0fc3			w2c_rankSiteGuardians	437
-warlords2-classic	1.11	6a39:0000	FUN_6a39_0000			w2c_attackNeutralCity	1271
+warlords2-classic	1.11	6a39:0000	FUN_6a39_0000			w2c_attackHumanLand	1271
 warlords2-classic	1.11	6a39:04f7	FUN_6a39_04f7				43
-warlords2-classic	1.11	6a39:0522	FUN_6a39_0522			w2c_enterCityBattle	900
+warlords2-classic	1.11	6a39:0522	FUN_6a39_0522			w2c_enterLandBattle	900
 warlords2-classic	1.11	6a39:08a6	FUN_6a39_08a6			w2c_resolveBattle	453
-warlords2-classic	1.11	6a39:0a6b	FUN_6a39_0a6b			w2c_applyNeutralBattleOutcome	1737
+warlords2-classic	1.11	6a39:0a6b	FUN_6a39_0a6b			w2c_applyBattleOutcome	1737
 warlords2-classic	1.11	6a39:1134	FUN_6a39_1134			w2c_repositionCapitol	173
 warlords2-classic	1.11	6a39:11e1	FUN_6a39_11e1				194
 warlords2-classic	1.11	6a39:12a3	FUN_6a39_12a3				4
@@ -4254,7 +4254,7 @@ warlords2-classic	1.11	6a39:170e	FUN_6a39_170e				26
 warlords2-classic	1.11	6a39:1728	FUN_6a39_1728				361
 warlords2-classic	1.11	6a39:1891	FUN_6a39_1891				523
 warlords2-classic	1.11	6a39:1a9c	FUN_6a39_1a9c				190
-warlords2-classic	1.11	6a39:1b5a	FUN_6a39_1b5a			w2c_recordNeutralLosses	1050
+warlords2-classic	1.11	6a39:1b5a	FUN_6a39_1b5a			w2c_recordBattleLosses	1050
 warlords2-classic	1.11	6a39:1f74	FUN_6a39_1f74				311
 warlords2-classic	1.11	6a39:20ab	FUN_6a39_20ab				21
 warlords2-classic	1.11	6a39:20c0	FUN_6a39_20c0				67
@@ -4268,7 +4268,7 @@ warlords2-classic	1.11	6ca7:041c	FUN_6ca7_041c				169
 warlords2-classic	1.11	6ca7:04c5	FUN_6ca7_04c5				49
 warlords2-classic	1.11	6ca7:04f6	FUN_6ca7_04f6				46
 warlords2-classic	1.11	6cfb:0000	FUN_6cfb_0000			w2c_combatTerrainClass	123
-warlords2-classic	1.11	6cfb:008b	FUN_6cfb_008b			w2c_prepareCityBattle	3490
+warlords2-classic	1.11	6cfb:008b	FUN_6cfb_008b			w2c_prepareLandBattle	3490
 warlords2-classic	1.11	6cfb:0e2d	FUN_6cfb_0e2d				87
 warlords2-classic	1.11	6cfb:0e84	FUN_6cfb_0e84				112
 warlords2-classic	1.11	6cfb:0ef4	FUN_6cfb_0ef4				105
@@ -6362,7 +6362,7 @@ warlords2-deluxe	2.2	8316:1950	FUN_8316_1950				44
 warlords2-deluxe	2.2	8316:197c	FUN_8316_197c				258
 warlords2-deluxe	2.2	8316:1a7e	FUN_8316_1a7e				267
 warlords2-deluxe	2.2	8316:1b89	FUN_8316_1b89				143
-warlords2-deluxe	2.2	8316:1c18	FUN_8316_1c18				1106
+warlords2-deluxe	2.2	8316:1c18	FUN_8316_1c18			w2d_recordBattleCasualties	1106
 warlords2-deluxe	2.2	8316:206a	FUN_8316_206a				199
 warlords2-deluxe	2.2	8316:2131	FUN_8316_2131				22
 warlords2-deluxe	2.2	8316:2147	FUN_8316_2147				67
@@ -8806,7 +8806,7 @@ warlords2-deluxe	2.2.3	835e:1950	FUN_835e_1950				44
 warlords2-deluxe	2.2.3	835e:197c	FUN_835e_197c				258
 warlords2-deluxe	2.2.3	835e:1a7e	FUN_835e_1a7e				267
 warlords2-deluxe	2.2.3	835e:1b89	FUN_835e_1b89				143
-warlords2-deluxe	2.2.3	835e:1c18	FUN_835e_1c18				1106
+warlords2-deluxe	2.2.3	835e:1c18	FUN_835e_1c18			w2d_recordBattleCasualties	1106
 warlords2-deluxe	2.2.3	835e:206a	FUN_835e_206a				199
 warlords2-deluxe	2.2.3	835e:2131	FUN_835e_2131				22
 warlords2-deluxe	2.2.3	835e:2147	FUN_835e_2147				67
@@ -11263,7 +11263,7 @@ warlords2-deluxe	2.2.4	8360:1950	FUN_8360_1950				44
 warlords2-deluxe	2.2.4	8360:197c	FUN_8360_197c				258
 warlords2-deluxe	2.2.4	8360:1a7e	FUN_8360_1a7e				267
 warlords2-deluxe	2.2.4	8360:1b89	FUN_8360_1b89				143
-warlords2-deluxe	2.2.4	8360:1c18	FUN_8360_1c18				1106
+warlords2-deluxe	2.2.4	8360:1c18	FUN_8360_1c18			w2d_recordBattleCasualties	1106
 warlords2-deluxe	2.2.4	8360:206a	FUN_8360_206a				89
 warlords2-deluxe	2.2.4	8360:2131	FUN_8360_2131				22
 warlords2-deluxe	2.2.4	8360:2147	FUN_8360_2147				67
@@ -13744,7 +13744,7 @@ warlords2-deluxe	2.2.4-fast-pc	8360:1950	FUN_8360_1950				44
 warlords2-deluxe	2.2.4-fast-pc	8360:197c	FUN_8360_197c				258
 warlords2-deluxe	2.2.4-fast-pc	8360:1a7e	FUN_8360_1a7e				267
 warlords2-deluxe	2.2.4-fast-pc	8360:1b89	FUN_8360_1b89				143
-warlords2-deluxe	2.2.4-fast-pc	8360:1c18	FUN_8360_1c18				1106
+warlords2-deluxe	2.2.4-fast-pc	8360:1c18	FUN_8360_1c18			w2d_recordBattleCasualties	1106
 warlords2-deluxe	2.2.4-fast-pc	8360:206a	FUN_8360_206a				199
 warlords2-deluxe	2.2.4-fast-pc	8360:2131	FUN_8360_2131				22
 warlords2-deluxe	2.2.4-fast-pc	8360:2147	FUN_8360_2147				67
@@ -16180,7 +16180,7 @@ warlords2-deluxe	2.2.5-demo	825a:1950	FUN_825a_1950				44
 warlords2-deluxe	2.2.5-demo	825a:197c	FUN_825a_197c				258
 warlords2-deluxe	2.2.5-demo	825a:1a7e	FUN_825a_1a7e				267
 warlords2-deluxe	2.2.5-demo	825a:1b89	FUN_825a_1b89				143
-warlords2-deluxe	2.2.5-demo	825a:1c18	FUN_825a_1c18				1106
+warlords2-deluxe	2.2.5-demo	825a:1c18	FUN_825a_1c18			w2d_recordBattleCasualties	1106
 warlords2-deluxe	2.2.5-demo	825a:206a	FUN_825a_206a				199
 warlords2-deluxe	2.2.5-demo	825a:2131	FUN_825a_2131				22
 warlords2-deluxe	2.2.5-demo	825a:2147	FUN_825a_2147				67
@@ -18618,7 +18618,7 @@ warlords2-deluxe	2.2.6	838b:1950	FUN_838b_1950				44
 warlords2-deluxe	2.2.6	838b:197c	FUN_838b_197c				258
 warlords2-deluxe	2.2.6	838b:1a7e	FUN_838b_1a7e				267
 warlords2-deluxe	2.2.6	838b:1b89	FUN_838b_1b89				143
-warlords2-deluxe	2.2.6	838b:1c18	FUN_838b_1c18				1106
+warlords2-deluxe	2.2.6	838b:1c18	FUN_838b_1c18			w2d_recordBattleCasualties	1106
 warlords2-deluxe	2.2.6	838b:206a	FUN_838b_206a				199
 warlords2-deluxe	2.2.6	838b:2131	FUN_838b_2131				22
 warlords2-deluxe	2.2.6	838b:2147	FUN_838b_2147				67

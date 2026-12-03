@@ -148,7 +148,9 @@ static size_t directory_length(const char *path, size_t end)
     return end;
 }
 
-static int setup_computers(const char *army_path)
+static int saved_opponent_records;
+
+static void connect_combat(void)
 {
     turn.computer = &computer;
     computer.combat = &combat;
@@ -172,6 +174,11 @@ static int setup_computers(const char *army_path)
         computer.quest_type[side] = word(scenario + 0x1105 + 12 * side);
         computer.quest_target[side] = word(scenario + 0x1109 + 12 * side);
     }
+}
+
+static int setup_computers(const char *army_path)
+{
+    connect_combat();
     if (!w2c_configureSetupSides(&turn, cities))
         return 0;
     size_t dir = directory_length(army_path, strlen(army_path));
@@ -326,6 +333,13 @@ static int connect_scenario(int later, int validate_homes, int saved, const char
         turn.levels[rules.current_side] == 1)
         return 0;
     if (saved) {
+        int human_only = 1;
+        for (int i = 0; i < 8; ++i)
+            if (turn.active[i] && turn.levels[i] == 1)
+                human_only = 0;
+        if (human_only && saved_opponent_records)
+            connect_combat();
+        new_world.diplomacy_enabled = word(scenario + 0x11c);
         new_world.viewport = point(scenario + 0x17d);
         selection.viewport.x = word(scenario + 0x177);
         selection.viewport.y = word(scenario + 0x175);
@@ -361,6 +375,32 @@ static int connect_scenario(int later, int validate_homes, int saved, const char
         return 0;
     for (int i = 0; i < 29; ++i)
         fly[i] = traits[i * 6];
+    return 1;
+}
+
+/* The loader embeds two length-prefixed files, or four for custom maps, before
+ * the optional strategy data. Human battles need the final 56 opponent words
+ * of each 1,068-byte player record. The first 956 bytes belong to AI orders. */
+static int w2c_readSavedOpponents(FILE *f)
+{
+    int chunks = word(scenario + 0x120) ? 4 : 2;
+    for (int i = 0; i < chunks; ++i) {
+        uint8_t size[4];
+        if (fread(size, 1, sizeof(size), f) != sizeof(size))
+            return 0;
+        uint32_t n = (uint32_t)size[0] | (uint32_t)size[1] << 8 | (uint32_t)size[2] << 16 |
+                     (uint32_t)size[3] << 24;
+        if (n > 65535 || fseek(f, (long)n, SEEK_CUR))
+            return 0;
+    }
+    for (int player = 0; player < 8; ++player) {
+        uint8_t opponents[112];
+        if (fseek(f, 956L, SEEK_CUR) || fread(opponents, 1, sizeof(opponents), f) != sizeof(opponents))
+            return 0;
+        for (int k = 0; k < 7; ++k)
+            for (int side = 0; side < 8; ++side)
+                computer.player[player].opponent[k][side] = word(opponents + 2 * (8 * k + side));
+    }
     return 1;
 }
 
@@ -405,6 +445,8 @@ static int read_save(const char *path)
     }
     if (ok)
         ok = fread(overlay, 1, CELLS, f) == CELLS && fread(new_world.explored, 1, CELLS, f) == CELLS;
+    if (ok)
+        saved_opponent_records = w2c_readSavedOpponents(f);
     fclose(f);
     return ok;
 }
@@ -424,6 +466,12 @@ static void show_armies(void)
 
 static void show_battle(void)
 {
+    if (combat.last_city < 0) {
+        printf("Army %d %s the field battle at %d,%d. Attacker losses %d, defender losses %d.\n",
+               combat.last_army, combat.attacker_won ? "won" : "lost", combat.contact.x, combat.contact.y,
+               combat.attacker_losses, combat.defender_losses);
+        return;
+    }
     printf("Army %d %s %.16s at %d,%d. Attacker losses %d, defender losses %d.\n",
            combat.last_army, combat.attacker_won ? "captured" : "was defeated at",
            (char *)(scenario + 0x157d + 65 * combat.last_city + 4), combat.contact.x, combat.contact.y,
@@ -505,7 +553,7 @@ static void command_loop(void)
             selection.leader = selection.armies[0] = &armies[index];
             w2c_stackMovementMode(&turn);
             int result = w2c_moveStack(&world, p, 1);
-            if (result == 5 && w2c_attackNeutralCity(&turn)) {
+            if ((result == 5 && w2c_attackNeutralCity(&turn)) || (result == 3 && w2c_attackHostileArmy(&turn))) {
                 show_battle();
                 continue;
             }

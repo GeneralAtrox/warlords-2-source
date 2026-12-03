@@ -13,13 +13,8 @@ from verify_originals import DATA, STACK, END, HERE
 from verify_player import SavedPlayer, entry
 from verify_production import SavedSession, setup_library
 from verify_scenario_garrisons import GarrisonOracle, Position, Scenario, far, read_rows
-from verify_tutorial import TutorialTrace, verify_welcome, TUTORIAL_PAGE
+from verify_tutorial import TutorialTrace, verify_welcome
 from verify_local_battle import LocalCombat
-
-
-class OpeningPlayer(ct.Structure):
-    _fields_=SavedPlayer._fields_+[('hero_move',U8),('hero_strength',U8),('female',U8),('city',ct.c_int16),('name',ct.c_char*20),
-                                  ('tutorial_page',TUTORIAL_PAGE),('tutorial_context',ct.c_void_p)]
 
 
 class Opening(GarrisonOracle):
@@ -57,7 +52,7 @@ class Opening(GarrisonOracle):
             # The console stops at a tutorial, CPU opening side or unsupported map boundary.
             assert not self.session.player
             return
-        self.player=ct.cast(self.session.player,ct.POINTER(OpeningPlayer)).contents
+        self.player=ct.cast(self.session.player,ct.POINTER(SavedPlayer)).contents
         if s.prefix==b'TUTORIA':
             self.tutorial=TutorialTrace(self)
             self.player.tutorial_page=self.tutorial.callback

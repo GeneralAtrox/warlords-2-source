@@ -10,6 +10,9 @@ from verify_armies import Ruin, configure_army
 from verify_gameplay import DATA, EDITIONS, Gameplay, I16, Finder, Frame, STACK, configure
 from verify_orders import Controller, Orders, configure_orders
 from verify_originals import read_rows
+from verify_local_battle import LocalCombat
+from verify_assaults import Bonuses
+from verify_combat import Battle
 from verify_production import SavedSession, far, setup_library
 
 
@@ -17,7 +20,10 @@ class SavedPlayer(ct.Structure):
     _fields_=[("state",ct.c_void_p),("roads",ct.c_void_p),("visibility",ct.c_void_p),
               ("ruins",Ruin*40),("attributes",(ct.c_uint8*6)*29),("transport",ct.c_uint8*29),
               ("modes",I16*8),("orders",Orders),("finder",Finder),("seed",ct.c_uint32),
-              ("ready",ct.c_int),("dialog",ct.c_int)]
+              ("ready",ct.c_int),("dialog",ct.c_int),
+              ('hero_move',ct.c_uint8),('hero_strength',ct.c_uint8),('female',ct.c_uint8),('city',I16),('name',ct.c_char*20),
+              ('tutorial_page',ct.CFUNCTYPE(None,ct.c_void_p,ct.c_int)),('tutorial_context',ct.c_void_p),
+              ('battle_units',Bonuses*29),('production_costs',I16*29),('last_battle',Battle),('seen_city_victory',ct.c_int)]
 
 
 def entry(d, rows, name, off, size):
@@ -55,7 +61,8 @@ class PlayerOracle:
         c.draw = 0
         c.dos_commands = []
         c.write(c.display, 0)
-        body = armyset.read_bytes()
+        self.ds = c.ds
+        body = self.army_set_bytes = armyset.read_bytes()
         rows = read_rows(root / "decompilation" / ("deluxe-"+edition) / "functions.tsv")
         self.rows,self.payload,self.edition=rows,payload,edition
         raw=(root/"references/local-builds"/EDITIONS[edition]/"W2.EXE").read_bytes()
@@ -238,5 +245,17 @@ def main():
                     selected+=1
             print(ed,selected,"saved-side army selections matched",flush=True)
         finally:lib.w2d_freeSavedCitySession(ct.byref(o.s))
+        for seed in (None,34):
+            o=PlayerOracle(lib,args.research,ed,save,args.army_set)
+            try:
+                o.end_turn()
+                o.begin_turn()
+                assert o.order(14,55,79)==3
+                assert (o.s.map.selected.contents.position.x,o.s.map.selected.contents.position.y)==(55,78)
+                battle=LocalCombat(o)
+                lost=battle.field_attack(seed)
+                if seed==34: battle.statistics_cases()
+                print(ed,'tournament field '+('victory' if seed else 'defeat'),lost,'casualties matched',flush=True)
+            finally: lib.w2d_freeSavedCitySession(ct.byref(o.s))
 
 if __name__=="__main__":main()

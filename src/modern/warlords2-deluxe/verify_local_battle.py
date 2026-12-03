@@ -7,7 +7,7 @@ from unicorn.x86_const import UC_X86_REG_AX
 from verify_armies import Army
 from verify_assaults import far
 from verify_originals import U8, I16, BYTES
-from verify_combat import Combat
+from verify_combat import Combat, Battle, Roster, PA
 from verify_originals import STACK
 from verify_production import SavedSession
 
@@ -42,10 +42,27 @@ class LocalCombat:
         d.cpu.mem_write(d.location('menu',0x17b),b'\xe9'+struct.pack('<h',0x1ee-0x17e))
         self.packets=[]
         self.link_packets()
-        # Some earlier headless setup calls temporarily stub the shared string copy.
-        sg,ip=far(d,'lookupPage',0x33d-0x141)
-        loc=16*sg+ip
-        d.cpu.mem_write(loc,opening.flat[opening.header+loc:opening.header+loc+1])
+        self.battle_messages=[]
+        if 'lookupPage' in d.entries:
+            # Earlier headless setup can temporarily replace the shared string copy.
+            sg,ip=far(d,'lookupPage',0x33d-0x141)
+            loc=16*sg+ip
+            d.cpu.mem_write(loc,opening.flat[opening.header+loc:opening.header+loc+1])
+        else:
+            # The tournament save and its army set ship independently of STRING.TEX.
+            # This field battle requests fixed entries 146:0 (won) or 147:0 (lost).
+            def text_lookup(cpu,*_):
+                handle,group,index=struct.unpack('<3H',d.args(6))
+                self.battle_messages.append((group,index))
+                cpu.reg_write(UC_X86_REG_AX,0)
+            d.patch_call('manager',0x486,text_lookup)
+            d.patch_call('manager',0x490,quiet)
+            # Run the original encounter-history formatter up to its out-of-bank writer.
+            at=d.location('apply',0xf)
+            assert d.cpu.mem_read(at,1)==b'\xe8'
+            sg,ip=d.entries['apply']
+            d.entries['fieldHistory']=(sg,ip+0xf+3+struct.unpack('<h',d.cpu.mem_read(at+1,2))[0])
+            d.patch_call('fieldHistory',0x255f-0x2436,quiet)
         d.cpu.ctl_flush_tb()
 
     def link_packets(self):
@@ -82,6 +99,107 @@ class LocalCombat:
             elif cmd==7: calls=[code.index(b'\x9a')]
             else: calls=[code.index(b'\x9a'),code.index(b'\x9a',code.index(b'\x9a')+5)]
             for offset in calls: d.patch_call(label,offset,lambda *_:None)
+
+    def compare_battle(self):
+        o,core=self.opening,self.core
+        d=o.d
+        b=o.player.last_battle
+        for i,side in enumerate((b.attackers,b.defenders)):
+            count=d.cpu.mem_read(core.base+0xcb4+i,1)[0]
+            assert side.count==count
+            # DOS retains unused array tails between encounters; only staged slots participate.
+            for addr,key in [(0xbec,'alive'),(0xc3c,'types'),(0xc64,'hits'),(0xc8c,'strength')]:
+                assert d.cpu.mem_read(core.base+addr+8*i,count)==bytes(getattr(side,key))[:count],key
+        n=b.casualties
+        assert d.cpu.mem_read(core.base+0xb7c,n+1)==bytes([n])+bytes(b.losses)[:n]
+        assert d.word(core.base+0xb7a)==b.unopposed
+
+    def field_attack(self, runtime_seed):
+        o=self.opening
+        s,d=o.s,o.d
+        o.lib.w2d_attackSelectedSquare.argtypes=[ct.POINTER(SavedSession),I16,I16]
+        if runtime_seed is not None:
+            # The save omits the process RNG. Replay a second valid process state
+            # to cover the other outcome with the same unmodified armies and map.
+            o.player.seed=runtime_seed
+            d.cpu.mem_write(o.seed,struct.pack('<I',runtime_seed))
+        d.entries['stepAttack']=(d.entries['playerDestination'][0],0x4e2)
+        assert far(d,'stepAttack',0x534-0x4e2)==d.entries['manager']
+        d.run('stepAttack',4,instruction_limit=12000000)
+        result=o.lib.w2d_attackSelectedSquare(ct.byref(s),55,79)
+        assert result==(runtime_seed==34)
+        self.compare_battle()
+        o.compare_saved_state()
+        assert o.player.seed==struct.unpack('<I',d.cpu.mem_read(o.seed,4))[0]
+        assert self.battle_messages==[(146 if result else 147,0)]
+        lost=[struct.unpack('<h',body)[0] for tag,body in self.packets if tag==0x12]
+        assert lost==([23,45,200,111,272,201,64,9,1] if result else [23,45,14,200,111])
+        tables=[body for tag,body in self.packets if tag==0x2c]
+        assert [int.from_bytes(b[:2],'little') for b in tables]==[4,0]
+        g=ct.string_at(o.player.state,12003)
+        for table in tables:
+            base=0x1163+80*int.from_bytes(table[:2],'little')
+            assert table[2:]==g[base:base+80]
+        assert not s.world.active
+        return len(lost)
+
+    def statistics_cases(self):
+        o=self.opening
+        d,core=o.d,self.core
+        call=d.location('apply',0xa)
+        assert d.cpu.mem_read(call,1)==b'\xe8'
+        sg,ip=d.entries['apply']
+        dest=ip+0xa+3+struct.unpack('<h',d.cpu.mem_read(call+1,2))[0]
+        assert d.entries['recordBattleCasualties']==(sg,dest)
+        emit=ct.CFUNCTYPE(None,ct.c_void_p,I16,BYTES)
+        fn=o.lib.w2d_recordBattleCasualties
+        fn.argtypes=[BYTES,PA,ct.POINTER(Battle),ct.POINTER(Roster),BYTES,emit,ct.c_void_p]
+        original=bytes(d.cpu.mem_read(o.gs,12003))
+        for sides in [(0,7),(7,0),(2,15),(15,4)]:
+            for winner in (0,1):
+                for cls in (2,7):
+                    state=(U8*12003).from_buffer_copy(original)
+                    state[0x1163:0x13e3]=bytes([255])*640
+                    flags=(U8*29)()
+                    flags[2]=1
+                    d.cpu.mem_write(o.c.transport,bytes(174))
+                    d.cpu.mem_write(o.c.transport+6*2+4,bytes([1]))
+                    army=(Army*6)()
+                    battle=Battle()
+                    roster=Roster()
+                    roster.side,battle.defender_side=sides
+                    roster.tile_class=cls
+                    for team in (0,1):
+                        unit=battle.defenders if team else battle.attackers
+                        pointers=roster.defenders if team else roster.attackers
+                        unit.count=3
+                        for i,kind in enumerate((1,2,28)):
+                            idx=team*3+i
+                            army[idx].kind=kind
+                            army[idx].flags=0x1000 if i==0 else 0
+                            unit.types[i]=kind
+                            unit.alive[i]=int(team==winner and i==2)
+                            pointers[i]=ct.pointer(army[idx])
+                            d.cpu.mem_write(o.c.armies+22*idx,bytes(army[idx]))
+                            d.cpu.mem_write(core.base+(0xcd6 if team else 0xcb6)+4*i,o.c.ptr(idx))
+                        d.cpu.mem_write(core.base+0xbc4+8*team,bytes([int(cls==2),0,0]))
+                    for i in range(22):
+                        at=0xce9+i*29
+                        state[at:at+29]=bytes(29)
+                        state[at+22:at+25]=struct.pack('<Bh',3 if i%3 else 2,(2,5)[i%2])
+                    d.cpu.mem_write(o.gs,bytes(state))
+                    core.stage(battle,sides[0])
+                    # Staging the precomputed fight changes the optional game flags.
+                    # Use the original state of these flags on both sides.
+                    d.cpu.mem_write(o.gs,bytes(state))
+                    self.packets.clear()
+                    d.run('recordBattleCasualties')
+                    sent=[]
+                    capture=emit(lambda _,side,table:sent.append(struct.pack('<h',side)+ct.string_at(table,80)))
+                    fn(state,army,ct.byref(battle),ct.byref(roster),flags,capture,None)
+                    assert bytes(state)==d.cpu.mem_read(o.gs,12003)
+                    assert sent==[body for tag,body in self.packets if tag==0x2c]
+                    assert len(sent)==2
 
     def hero_helpers(self):
         o=self.opening
@@ -139,6 +257,7 @@ class LocalCombat:
         d.run('stepAttack',5,instruction_limit=22000000)
         assert o.lib.w2d_attackSelectedSquare(ct.byref(s),x,y)==1
         o.same()
+        self.compare_battle()
         assert s.world.active and s.world.city==3
         assert o.tutorial.expected[-1]==10
         d.cpu.mem_write(STACK+0x6000,struct.pack('<2h',9,choice))

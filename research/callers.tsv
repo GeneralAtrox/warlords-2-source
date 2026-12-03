@@ -24,7 +24,7 @@ warlords2-classic	1.02	1c8c:01fd	auto_tutorial_hook_2	1c8c:0271	1a8b:0c4f	w2c_mo
 warlords2-classic	1.02	1c8c:01fd	auto_tutorial_hook_2	1c8c:02d1	8065:225b	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1c8c:01fd	auto_tutorial_hook_2	1c8c:034e	828e:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1c8c:041f	FUN_1c8c_041f	1c8c:0443	1a8b:0b4d	w2c_lordsCurmv0	UNCONDITIONAL_CALL
-warlords2-classic	1.02	1c8c:041f	FUN_1c8c_041f	1c8c:046a	67cc:0000	w2c_attackNeutralCity	UNCONDITIONAL_CALL
+warlords2-classic	1.02	1c8c:041f	FUN_1c8c_041f	1c8c:046a	67cc:0000	w2c_attackHumanLand	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1c8c:04c4	FUN_1c8c_04c4	1c8c:04f3	8c07:06eb	w2c_selectArmyGroup	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1c8c:04c4	FUN_1c8c_04c4	1c8c:0513	8c07:05c4	w2c_nextComputerArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02	1c8c:07fa	FUN_1c8c_07fa	1c8c:0886	66d4:08b4	w2c_heroFlightItems	UNCONDITIONAL_CALL
@@ -321,7 +321,6 @@ warlords2-classic	1.02	6087:1637	FUN_6087_1637	6087:169a	8065:225b	w2c_gameTurn	
 warlords2-classic	1.02	6087:1637	FUN_6087_1637	6087:16c8	623c:16ae	w2c_visibleNearArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02	6087:1736	FUN_6087_1736	6087:1777	623c:16ae	w2c_visibleNearArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02	6087:1736	FUN_6087_1736	6087:17ac	828e:044a	w2c_getCityAt	UNCONDITIONAL_CALL
-warlords2-classic	1.02	623c:0dff	FUN_623c_0dff	623c:0e51	1555:0350	w2c_clearStorePaths	UNCONDITIONAL_CALL
 warlords2-classic	1.02	623c:15c5	FUN_623c_15c5	623c:15f7	67cc:124a	w2c_fightNeutralCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02	623c:1771	FUN_623c_1771	623c:17fc	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	623c:1771	FUN_623c_1771	623c:1829	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
@@ -373,7 +372,7 @@ warlords2-classic	1.02	67cc:04f7	FUN_67cc_04f7	67cc:0502	828e:044a	w2c_getCityAt
 warlords2-classic	1.02	67cc:2065	advisor_simulate_wins	67cc:207c	67cc:124a	w2c_fightNeutralCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02	67cc:20a8	auto_ui_diplomacy_events	67cc:20f7	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	67cc:20a8	auto_ui_diplomacy_events	67cc:212a	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
-warlords2-classic	1.02	67cc:20a8	auto_ui_diplomacy_events	67cc:21ee	67cc:0000	w2c_attackNeutralCity	UNCONDITIONAL_CALL
+warlords2-classic	1.02	67cc:20a8	auto_ui_diplomacy_events	67cc:21ee	67cc:0000	w2c_attackHumanLand	UNCONDITIONAL_CALL
 warlords2-classic	1.02	6a89:1475	FUN_6a89_1475	6a89:14b2	7087:14ac	w2c_armytypeLookup	UNCONDITIONAL_CALL
 warlords2-classic	1.02	6c1b:00f9	auto_ui_army_info_labels	6c1b:0142	1b62:007d	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.02	6c1b:00f9	auto_ui_army_info_labels	6c1b:014c	828e:044a	w2c_getCityAt	UNCONDITIONAL_CALL
@@ -407,7 +406,7 @@ warlords2-classic	1.02	7204:06de	auto_ui_city_info	7204:1360	7563:0b47	w2c_stand
 warlords2-classic	1.02	740d:0000	FUN_740d_0000	740d:00d9	1c8c:0007	w2c_setSelectedArmyDestination	UNCONDITIONAL_CALL
 warlords2-classic	1.02	740d:0000	FUN_740d_0000	740d:0108	828e:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02	740d:0000	FUN_740d_0000	740d:011e	828e:044a	w2c_getCityAt	UNCONDITIONAL_CALL
-warlords2-classic	1.02	740d:0000	FUN_740d_0000	740d:0179	67cc:0000	w2c_attackNeutralCity	UNCONDITIONAL_CALL
+warlords2-classic	1.02	740d:0000	FUN_740d_0000	740d:0179	67cc:0000	w2c_attackHumanLand	UNCONDITIONAL_CALL
 warlords2-classic	1.02	740d:0000	FUN_740d_0000	740d:025c	828e:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02	740d:0000	FUN_740d_0000	740d:0274	828e:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02	740d:0000	FUN_740d_0000	740d:02a2	828e:04b5	w2c_siteAt	UNCONDITIONAL_CALL
@@ -445,6 +444,7 @@ warlords2-classic	1.02	7721:02d3	auto_ui_load_game_2	7721:037a	66d4:09f2	w2c_upd
 warlords2-classic	1.02	7721:02d3	auto_ui_load_game_2	7721:0380	828e:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7721:02d3	auto_ui_load_game_2	7721:0391	1555:0d9e	w2c_setTerrain	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7721:0414	auto_file_save_any_dat	7721:05d4	8611:113b	w2c_initSeen	UNCONDITIONAL_CALL
+warlords2-classic	1.02	7721:0414	auto_file_save_any_dat	7721:08a4	623c:0dff	w2c_readSavedOpponents	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7721:12f2	auto_file_rmaptemp_dat_2	7721:136f	828e:03f9	w2c_countCitiesOwned	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7721:12f2	auto_file_rmaptemp_dat_2	7721:1374	828e:02bf	w2c_computeUpkeep	UNCONDITIONAL_CALL
 warlords2-classic	1.02	7721:12f2	auto_file_rmaptemp_dat_2	7721:1379	828e:0372	w2c_recalcIncome	UNCONDITIONAL_CALL
@@ -561,7 +561,7 @@ warlords2-classic	1.02a	1c98:01f9	FUN_1c98_01f9	1c98:026d	1a96:0c5b	w2c_moveStac
 warlords2-classic	1.02a	1c98:01f9	FUN_1c98_01f9	1c98:02cd	805e:225b	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1c98:01f9	FUN_1c98_01f9	1c98:034a	8287:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1c98:041b	FUN_1c98_041b	1c98:043f	1a96:0b59	w2c_lordsCurmv0	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	1c98:041b	FUN_1c98_041b	1c98:0466	678f:0000	w2c_attackNeutralCity	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	1c98:041b	FUN_1c98_041b	1c98:0466	678f:0000	w2c_attackHumanLand	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1c98:04c0	FUN_1c98_04c0	1c98:04ef	8c11:06eb	w2c_selectArmyGroup	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1c98:04c0	FUN_1c98_04c0	1c98:050f	8c11:05c4	w2c_nextComputerArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1c98:07f6	FUN_1c98_07f6	1c98:0882	6697:08b4	w2c_heroFlightItems	UNCONDITIONAL_CALL
@@ -859,7 +859,6 @@ warlords2-classic	1.02a	604a:1637	FUN_604a_1637	604a:169a	805e:225b	w2c_gameTurn
 warlords2-classic	1.02a	604a:1637	FUN_604a_1637	604a:16c8	61ff:16b5	w2c_visibleNearArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	604a:1736	FUN_604a_1736	604a:1777	61ff:16b5	w2c_visibleNearArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	604a:1736	FUN_604a_1736	604a:17ac	8287:044a	w2c_getCityAt	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	61ff:0dff	FUN_61ff_0dff	61ff:0e51	1555:0350	w2c_clearStorePaths	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	61ff:15cc	FUN_61ff_15cc	61ff:15fe	678f:124a	w2c_fightNeutralCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	61ff:1778	FUN_61ff_1778	61ff:1803	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	61ff:1778	FUN_61ff_1778	61ff:1830	1555:1ab9	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
@@ -911,7 +910,7 @@ warlords2-classic	1.02a	678f:04f7	FUN_678f_04f7	678f:0502	8287:044a	w2c_getCityA
 warlords2-classic	1.02a	678f:2065	advisor_simulate_wins	678f:207c	678f:124a	w2c_fightNeutralCity	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	678f:20a8	FUN_678f_20a8	678f:20f7	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	678f:20a8	FUN_678f_20a8	678f:212a	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	678f:20a8	FUN_678f_20a8	678f:21ee	678f:0000	w2c_attackNeutralCity	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	678f:20a8	FUN_678f_20a8	678f:21ee	678f:0000	w2c_attackHumanLand	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	6a4c:14f4	FUN_6a4c_14f4	6a4c:1531	7054:1502	w2c_armytypeLookup	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	6be6:00f9	FUN_6be6_00f9	6be6:0142	1b6e:0079	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	6be6:00f9	FUN_6be6_00f9	6be6:014c	8287:044a	w2c_getCityAt	UNCONDITIONAL_CALL
@@ -944,7 +943,7 @@ warlords2-classic	1.02a	71d6:06de	FUN_71d6_06de	71d6:1360	7539:0b47	w2c_standard
 warlords2-classic	1.02a	73df:0000	FUN_73df_0000	73df:00d9	1c98:0003	w2c_setSelectedArmyDestination	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	73df:0000	FUN_73df_0000	73df:0108	8287:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	73df:0000	FUN_73df_0000	73df:011e	8287:044a	w2c_getCityAt	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	73df:0000	FUN_73df_0000	73df:0179	678f:0000	w2c_attackNeutralCity	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	73df:0000	FUN_73df_0000	73df:0179	678f:0000	w2c_attackHumanLand	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	73df:0000	FUN_73df_0000	73df:025c	8287:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	73df:0000	FUN_73df_0000	73df:0274	8287:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	73df:0000	FUN_73df_0000	73df:02a2	8287:04b5	w2c_siteAt	UNCONDITIONAL_CALL
@@ -983,6 +982,7 @@ warlords2-classic	1.02a	76fd:02e7	FUN_76fd_02e7	76fd:039a	6697:09f2	w2c_updateSi
 warlords2-classic	1.02a	76fd:02e7	FUN_76fd_02e7	76fd:03a0	8287:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	76fd:02e7	FUN_76fd_02e7	76fd:03b1	1555:0d9e	w2c_setTerrain	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	76fd:0434	FUN_76fd_0434	76fd:05f4	860e:113b	w2c_initSeen	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	76fd:0434	FUN_76fd_0434	76fd:08c4	61ff:0dff	w2c_readSavedOpponents	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	76fd:13da	FUN_76fd_13da	76fd:1465	8287:03f9	w2c_countCitiesOwned	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	76fd:13da	FUN_76fd_13da	76fd:146a	8287:02bf	w2c_computeUpkeep	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	76fd:13da	FUN_76fd_13da	76fd:146f	8287:0372	w2c_recalcIncome	UNCONDITIONAL_CALL
@@ -1098,7 +1098,7 @@ warlords2-classic	1.11	1d78:0205	FUN_1d78_0205	1d78:0279	1b54:0e87	w2c_moveStack
 warlords2-classic	1.11	1d78:0205	FUN_1d78_0205	1d78:02d9	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1d78:0205	FUN_1d78_0205	1d78:0356	8637:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1d78:0427	FUN_1d78_0427	1d78:044b	1b54:0d85	w2c_lordsCurmv0	UNCONDITIONAL_CALL
-warlords2-classic	1.11	1d78:0427	FUN_1d78_0427	1d78:0472	6a39:0000	w2c_attackNeutralCity	UNCONDITIONAL_CALL
+warlords2-classic	1.11	1d78:0427	FUN_1d78_0427	1d78:0472	6a39:0000	w2c_attackHumanLand	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1d78:04cc	FUN_1d78_04cc	1d78:04fb	8fc5:06f6	w2c_selectArmyGroup	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1d78:04cc	FUN_1d78_04cc	1d78:051b	8fc5:05cf	w2c_nextComputerArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1d78:0822	FUN_1d78_0822	1d78:08ae	6920:0908	w2c_heroFlightItems	UNCONDITIONAL_CALL
@@ -1406,7 +1406,6 @@ warlords2-classic	1.11	628c:18c7	FUN_628c_18c7	628c:1956	840c:2276	w2c_gameTurn	
 warlords2-classic	1.11	628c:18c7	FUN_628c_18c7	628c:196c	6470:16b5	w2c_visibleNearArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.11	628c:19da	FUN_628c_19da	628c:1a1c	6470:16b5	w2c_visibleNearArmy	UNCONDITIONAL_CALL
 warlords2-classic	1.11	628c:19da	FUN_628c_19da	628c:1a51	8637:044a	w2c_getCityAt	UNCONDITIONAL_CALL
-warlords2-classic	1.11	6470:0dff	FUN_6470_0dff	6470:0e51	1592:034d	w2c_clearStorePaths	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6470:15cc	FUN_6470_15cc	6470:15fe	6a39:12a7	w2c_fightNeutralCity	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6470:1778	FUN_6470_1778	6470:1803	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6470:1778	FUN_6470_1778	6470:1830	1592:1aee	w2c_scanThisArmyLoc	UNCONDITIONAL_CALL
@@ -1459,7 +1458,7 @@ warlords2-classic	1.11	6a39:11e1	FUN_6a39_11e1	6a39:1265	8637:04fa	w2c_getNeares
 warlords2-classic	1.11	6a39:20c0	FUN_6a39_20c0	6a39:20d7	6a39:12a7	w2c_fightNeutralCity	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6a39:2103	FUN_6a39_2103	6a39:2152	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6a39:2103	FUN_6a39_2103	6a39:2185	8217:02bf	w2c_dice	UNCONDITIONAL_CALL
-warlords2-classic	1.11	6a39:2103	FUN_6a39_2103	6a39:2249	6a39:0000	w2c_attackNeutralCity	UNCONDITIONAL_CALL
+warlords2-classic	1.11	6a39:2103	FUN_6a39_2103	6a39:2249	6a39:0000	w2c_attackHumanLand	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6cfb:158b	FUN_6cfb_158b	6cfb:15c8	7312:15b4	w2c_armytypeLookup	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6ea1:00f9	FUN_6ea1_00f9	6ea1:0142	1c4e:0085	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6ea1:00f9	FUN_6ea1_00f9	6ea1:014c	8637:044a	w2c_getCityAt	UNCONDITIONAL_CALL
@@ -1492,7 +1491,7 @@ warlords2-classic	1.11	749f:06ee	FUN_749f_06ee	749f:1370	7803:0b5c	w2c_standardP
 warlords2-classic	1.11	76a9:0000	FUN_76a9_0000	76a9:00d9	1d78:000f	w2c_setSelectedArmyDestination	UNCONDITIONAL_CALL
 warlords2-classic	1.11	76a9:0000	FUN_76a9_0000	76a9:0108	8637:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.11	76a9:0000	FUN_76a9_0000	76a9:011e	8637:044a	w2c_getCityAt	UNCONDITIONAL_CALL
-warlords2-classic	1.11	76a9:0000	FUN_76a9_0000	76a9:0179	6a39:0000	w2c_attackNeutralCity	UNCONDITIONAL_CALL
+warlords2-classic	1.11	76a9:0000	FUN_76a9_0000	76a9:0179	6a39:0000	w2c_attackHumanLand	UNCONDITIONAL_CALL
 warlords2-classic	1.11	76a9:0000	FUN_76a9_0000	76a9:0264	8637:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.11	76a9:0000	FUN_76a9_0000	76a9:027c	8637:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.11	76a9:0000	FUN_76a9_0000	76a9:02aa	8637:04b5	w2c_siteAt	UNCONDITIONAL_CALL
@@ -1532,6 +1531,7 @@ warlords2-classic	1.11	79cd:03f7	FUN_79cd_03f7	79cd:04aa	6920:0a46	w2c_updateSit
 warlords2-classic	1.11	79cd:03f7	FUN_79cd_03f7	79cd:04b0	8637:0000	w2c_refreshMapOwners	UNCONDITIONAL_CALL
 warlords2-classic	1.11	79cd:03f7	FUN_79cd_03f7	79cd:04c1	1592:0dcf	w2c_setTerrain	UNCONDITIONAL_CALL
 warlords2-classic	1.11	79cd:0544	FUN_79cd_0544	79cd:0704	89bc:1153	w2c_initSeen	UNCONDITIONAL_CALL
+warlords2-classic	1.11	79cd:0544	FUN_79cd_0544	79cd:0a14	6470:0dff	w2c_readSavedOpponents	UNCONDITIONAL_CALL
 warlords2-classic	1.11	79cd:1754	FUN_79cd_1754	79cd:17df	8637:03f9	w2c_countCitiesOwned	UNCONDITIONAL_CALL
 warlords2-classic	1.11	79cd:1754	FUN_79cd_1754	79cd:17e4	8637:02bf	w2c_computeUpkeep	UNCONDITIONAL_CALL
 warlords2-classic	1.11	79cd:1754	FUN_79cd_1754	79cd:17e9	8637:0372	w2c_recalcIncome	UNCONDITIONAL_CALL
@@ -1775,6 +1775,7 @@ warlords2-deluxe	2.2	8316:0000	FUN_8316_0000	8316:03b5	8197:047e	w2d_getCityAt	O
 warlords2-deluxe	2.2	8316:0000	FUN_8316_0000	8316:04f3	7661:0087	w2d_collectArmiesAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	8316:0000	FUN_8316_0000	8316:056d	8197:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	8316:058f	FUN_8316_058f	8316:0656	8ed0:0999	w2d_countHeroFlightItems	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	8316:0b3e	FUN_8316_0b3e	8316:0b48	8316:1c18	w2d_recordBattleCasualties	Original DOS relative CALL
 warlords2-deluxe	2.2	8316:0b3e	FUN_8316_0b3e	8316:0b5e	8197:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	8316:0b3e	FUN_8316_0b3e	8316:0ba1	8197:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	8316:0b3e	FUN_8316_0b3e	8316:0bc3	8197:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
@@ -2242,6 +2243,7 @@ warlords2-deluxe	2.2.3	835e:0000	FUN_835e_0000	835e:03b5	81df:047e	w2d_getCityAt
 warlords2-deluxe	2.2.3	835e:0000	FUN_835e_0000	835e:04f3	76a9:0087	w2d_collectArmiesAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	835e:0000	FUN_835e_0000	835e:056d	81df:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	835e:058f	FUN_835e_058f	835e:0656	8f18:0999	w2d_countHeroFlightItems	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	835e:0b3e	FUN_835e_0b3e	835e:0b48	835e:1c18	w2d_recordBattleCasualties	Original DOS relative CALL
 warlords2-deluxe	2.2.3	835e:0b3e	FUN_835e_0b3e	835e:0b5e	81df:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	835e:0b3e	FUN_835e_0b3e	835e:0ba1	81df:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	835e:0b3e	FUN_835e_0b3e	835e:0bc3	81df:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
@@ -2710,6 +2712,7 @@ warlords2-deluxe	2.2.4	8360:0000	FUN_8360_0000	8360:03b5	81e1:047e	w2d_getCityAt
 warlords2-deluxe	2.2.4	8360:0000	FUN_8360_0000	8360:04f3	76ab:0087	w2d_collectArmiesAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	8360:0000	FUN_8360_0000	8360:056d	81e1:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	8360:058f	FUN_8360_058f	8360:0656	8f1a:0999	w2d_countHeroFlightItems	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	8360:0b3e	FUN_8360_0b3e	8360:0b48	8360:1c18	w2d_recordBattleCasualties	Original DOS relative CALL
 warlords2-deluxe	2.2.4	8360:0b3e	FUN_8360_0b3e	8360:0b5e	81e1:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	8360:0b3e	FUN_8360_0b3e	8360:0ba1	81e1:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	8360:0b3e	FUN_8360_0b3e	8360:0bc3	81e1:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
@@ -3172,6 +3175,7 @@ warlords2-deluxe	2.2.4-fast-pc	8360:0000	FUN_8360_0000	8360:03b5	81e1:047e	w2d_g
 warlords2-deluxe	2.2.4-fast-pc	8360:0000	FUN_8360_0000	8360:04f3	76ab:0087	w2d_collectArmiesAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	8360:0000	FUN_8360_0000	8360:056d	81e1:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	8360:058f	FUN_8360_058f	8360:0656	8f1a:0999	w2d_countHeroFlightItems	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	8360:0b3e	FUN_8360_0b3e	8360:0b48	8360:1c18	w2d_recordBattleCasualties	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	8360:0b3e	FUN_8360_0b3e	8360:0b5e	81e1:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	8360:0b3e	FUN_8360_0b3e	8360:0ba1	81e1:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	8360:0b3e	FUN_8360_0b3e	8360:0bc3	81e1:047e	w2d_getCityAt	Original DOS far CALL with overlay fixup
@@ -3635,6 +3639,7 @@ warlords2-deluxe	2.2.5-demo	825a:0000	FUN_825a_0000	825a:03b5	80dc:047a	w2d_getC
 warlords2-deluxe	2.2.5-demo	825a:0000	FUN_825a_0000	825a:04f3	7695:0087	w2d_collectArmiesAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	825a:0000	FUN_825a_0000	825a:056d	80dc:047a	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	825a:058f	FUN_825a_058f	825a:0656	8e14:0999	w2d_countHeroFlightItems	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	825a:0b3e	FUN_825a_0b3e	825a:0b48	825a:1c18	w2d_recordBattleCasualties	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	825a:0b3e	FUN_825a_0b3e	825a:0b5e	80dc:047a	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	825a:0b3e	FUN_825a_0b3e	825a:0ba1	80dc:047a	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	825a:0b3e	FUN_825a_0b3e	825a:0bc3	80dc:047a	w2d_getCityAt	Original DOS far CALL with overlay fixup
@@ -4092,6 +4097,7 @@ warlords2-deluxe	2.2.6	838b:0000	FUN_838b_0000	838b:03b5	820d:047a	w2d_getCityAt
 warlords2-deluxe	2.2.6	838b:0000	FUN_838b_0000	838b:04f3	76d4:0087	w2d_collectArmiesAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	838b:0000	FUN_838b_0000	838b:056d	820d:047a	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	838b:058f	FUN_838b_058f	838b:0656	8f45:0999	w2d_countHeroFlightItems	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	838b:0b3e	FUN_838b_0b3e	838b:0b48	838b:1c18	w2d_recordBattleCasualties	Original DOS relative CALL
 warlords2-deluxe	2.2.6	838b:0b3e	FUN_838b_0b3e	838b:0b5e	820d:047a	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	838b:0b3e	FUN_838b_0b3e	838b:0ba1	820d:047a	w2d_getCityAt	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	838b:0b3e	FUN_838b_0b3e	838b:0bc3	820d:047a	w2d_getCityAt	Original DOS far CALL with overlay fixup

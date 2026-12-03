@@ -56,6 +56,60 @@ static int conquest(void)
     return !w2c_finishConquest(&turn, 0, W2C_SACK);
 }
 
+static int field_formation(void)
+{
+    static W2cCombat combat;
+    static W2cComputer computer;
+    static W2cTurn turn;
+    static W2cSearch rules;
+    static W2cMovement movement;
+    static W2cSelection selection;
+    static W2cArmyWorld world;
+    static W2cSelectedArmy units[4];
+    static int8_t grades[9 * W2C_UNIT_TYPES];
+    static uint8_t classes[256], records[W2C_UNIT_TYPES * W2C_TYPE_BYTES];
+    uint16_t tiles[] = {0x1200, 0x1400, 0x1400};
+    W2cBattle battle;
+    combat.strength_bonus_limit = 9;
+    computer.combat = &combat;
+    computer.unit_records = records;
+    turn.world = &world;
+    turn.computer = &computer;
+    selection.movement = &movement;
+    movement.map.tiles = tiles;
+    movement.map.classes = classes;
+    movement.search = &rules;
+    world.selection = &selection;
+    world.armies = units;
+    world.army_count = 4;
+    world.strength = grades;
+    world.tiles = tiles;
+    world.encounter.x = 1;
+    selection.armies[0] = selection.leader = &units[0];
+    rules.current_side = 2;
+    for (int i = 0; i < 4; ++i) {
+        records[i * W2C_TYPE_BYTES] = (uint8_t)i;
+        units[i].type = (uint8_t)i;
+        units[i].strength = 5;
+        units[i].owner = i == 0 ? 2 : 4;
+        units[i].position.x = i == 0 ? 0 : i == 3 ? 2 : 1;
+    }
+    grades[4 * W2C_UNIT_TYPES + 2] = 1;
+    records[W2C_TYPE_BYTES + 52] = 4;
+    for (int edition = 0; edition < 3; ++edition) {
+        rules.edition = edition;
+        if (!w2c_prepareLandBattle(&turn, &battle, -1) || battle.attacker_count != 1 ||
+            battle.defender_count != 2 || battle.defenders[0].index != 1 || battle.defenders[1].index != 2 ||
+            battle.defenders[1].strength != (edition == W2C_CLASSIC_102 ? 5 : 6))
+            return 0;
+    }
+    records[52] = 1;
+    if (!w2c_prepareLandBattle(&turn, &battle, -1) || battle.defenders[0].strength != 5)
+        return 0;
+    units[1].type = 28;
+    return !w2c_prepareLandBattle(&turn, &battle, -1);
+}
+
 int main(void)
 {
     static const uint8_t deaths[] = {0, 0, 1, 0, 1, 1, 0, 0};
@@ -84,7 +138,7 @@ int main(void)
     if (!w2c_resolveBattle(&battle, &random, 1, 1) || battle.death_count != 3 ||
         battle.attackers[0].wounds != 1 || random.state != 0x80d48a45UL)
         return 1;
-    if (!conquest())
+    if (!conquest() || !field_formation())
         return 1;
     puts("Classic battle results, casualties, conquest, tutorial protection and RNG "
          "matched.");

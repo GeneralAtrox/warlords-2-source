@@ -24,34 +24,37 @@ int16_t w2d_attackSelectedSquare(W2DSavedCitySession *s, int16_t x, int16_t y)
     unsigned cell = 112u * y + x;
     int terrain = s->map.finder->table.tile_classes[s->map.tiles[2u*cell]];
     int other = s->map.tiles[2u*cell+1] & 15, side = s->world.side;
-    if (terrain != 10 || (other > 7 && other != 15) || other == side) return -1;
+    if ((other > 7 && other != 15) || other == side || terrain < 0 || terrain >= 12) return -1;
+    int road = p->roads[cell] & 31, terrain_cost = s->map.finder->table.class_costs[terrain];
+    if (!road && (terrain_cost == 7 || (p->orders.status != 2 && terrain_cost < 1))) return -1;
+    int result = terrain == 10 ? 5 : 3;
     int city = w2d_getCityAt(s->game.movement_cities,s->game.city_count,x,y);
-    if (city < 0) return -1;
+    if (result == 5 && city < 0) return -1;
     int relation = other < 8 ? p->orders.relations[8*side+other] & 3 : 2;
     if (w2d_savedWord(p->state+0x11c) && other != 15 && (!relation || (relation == 1 && city > 0))) return -1;
     if (w2d_savedWord(p->state+0x11e) && w2d_savedWord(p->state+0x1103+12*side)) return -1;
 
+    W2DPoint target;
+    target.x = x;
+    target.y = y;
+    if (w2d_resolveLocalBattle(&p->orders,(int16_t)result,NULL,NULL,&s->game,p->state,target,1) < 0) return -1;
+    if (w2d_moveSavedArmy(s,x,y) != result) return -1;
     W2DBattle *b = &p->last_battle;
     memset(b,0,sizeof(*b));
     b->seed = p->seed;
     b->tutorial = w2d_savedWord(p->state + 0x12e);
     b->large_dice = w2d_savedWord(p->state + 0x126);
-    W2DPoint target;
-    target.x = x;
-    target.y = y;
-    if (w2d_resolveLocalCityAssault(&p->orders,b,NULL,&s->game,p->state,target,1) < 0) return -1;
-    if (w2d_moveSavedArmy(s,x,y) != 5) return -1;
     s->game.bonus_cap = w2d_savedWord(p->state + 0x112);
     s->game.game_turn = s->turn;
     for (int i = 0; i < 6; ++i) s->game.camera[i] = w2d_savedWord(p->state + 0x175 + 2*i);
     W2DFieldRoster roster;
     memset(&roster,0,sizeof(roster));
-    int16_t won = w2d_resolveLocalCityAssault(&p->orders,b,&roster,&s->game,p->state,target,0);
+    int16_t won = w2d_resolveLocalBattle(&p->orders,(int16_t)result,b,&roster,&s->game,p->state,target,0);
     if (won < 0) return -1;
     p->seed = b->seed;
     for (int i = 0; i < 6; ++i) write_word(p->state + 0x175 + 2*i,s->game.camera[i]);
     sync_treasuries(s);
-    if (won) {
+    if (won && result == 5) {
         s->world.razing_allowed = w2d_savedWord(p->state + 0x114);
         s->world.raze_visible = 1;
         w2d_beginConquest(&s->world,(int16_t)side,(int16_t)other,(int16_t)city);

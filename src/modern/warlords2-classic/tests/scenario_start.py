@@ -58,6 +58,11 @@ def run(native, dos, dosbox, install, save=None):
                     ["Round 20, side 4, gold 2694", "Round 20, side 6"],
                 )
             )
+            for seed, result, lost, killed in ((1,"lost",1,2),(42,"won",0,5)):
+                sessions.append(("ROUND.SAV", save, ["--resume","--seed",str(seed)],
+                                 ["end","end","end","move 8 101 78","end"],
+                                 [f"Army 8 {result} the field battle at 101,78. Attacker losses {lost}, defender losses {killed}.",
+                                  "Round 21, side 4, gold"]))
         for n, (short, base, args, commands, checks) in enumerate(sessions):
             for v, version in enumerate(("1.02", "1.02a", "1.11")):
                 inp = f"I{n}{v}.TXT"

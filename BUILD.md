@@ -44,6 +44,8 @@ $game = 'C:/Games/Warlords II Deluxe'
 
 Use `armies` to list your armies, `army ID` to select one and `move X Y` to give it a destination. Use `end` and then `begin` to hand off to the next human player in a supported position. With just the save path, you can still use `cities`, `city ID`, `build SLOT` and `phase` to manage city production. The session keeps its changes in memory. [Deluxe commands and supported gameplay](src/modern/warlords2-deluxe/README.md)
 
+In the Round A Deluxe save above, enter `end`, `begin`, `army 14`, `move 55 79` and `attack 55 79` to fight the seven defenders on that square. The Classic Round A save uses a different position. Its field battle is documented with the replay commands and original executable addresses. [Classic tournament battle](src/modern/warlords2-classic/README.md#human-field-battles)
+
 ## 16-bit DOS
 
 Use Open Watcom v2, CMake and Ninja for DOS builds. To run the resulting tests, Python 3 and DOSBox are also required on the host. Set the two installation paths to the locations on your machine. [Open Watcom release used for verification](https://github.com/open-watcom/open-watcom-v2/releases/tag/2026-11-01-Build)

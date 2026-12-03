@@ -27,8 +27,10 @@ typedef struct W2cCombat {
 } W2cCombat;
 
 int w2c_combatTerrainClass(const W2cMovement *movement, W2cPoint tile);
+int w2c_prepareLandBattle(W2cTurn *turn, W2cBattle *battle, int city);
 int w2c_prepareCityBattle(W2cTurn *turn, W2cBattle *battle, int city);
 int w2c_resolveBattle(W2cBattle *battle, W2cRandom *random, int alternate_dice, int protect_attacking_hero);
 int w2c_enterOrAttackNeutralCity(W2cTurn *turn, int city);
+int w2c_attackHostileArmy(W2cTurn *turn);
 int w2c_attackNeutralCity(W2cTurn *turn);
 #endif

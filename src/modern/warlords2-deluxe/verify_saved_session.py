@@ -12,7 +12,7 @@ COMMANDS = ("city 4", "build 1", "phase", "stop", "cities", "armies", "quit")
 def transcript(executable, save, dosbox, army_set=None):
     commands = list(COMMANDS)
     if army_set:
-        commands[-1:] = ["army 12", "move 48 110", "end", "begin", "army 25", "move 40 69", "quit"]
+        commands[-1:] = ["army 12", "move 48 110", "end", "begin", "army 25", "move 40 69", "army 14", "move 55 79", "attack 55 79", "armies", "quit"]
     script = ("\r\n".join(commands) + "\r\n").encode("ascii")
     if not dosbox:
         command = [str(executable), str(save)]
@@ -63,7 +63,8 @@ def main():
     if args.army_set:
         expected += ("Army 279 selected at (47,110).", "Army 279 at (48,110), movement 17.",
                      "Turn 21, side 0, 0 gold.", "Side 0 is ready for orders.",
-                     "Army 25 selected at (72,54).", "Army 25 at (63,63), movement 9. Movement exhausted.")
+                     "Army 25 selected at (72,54).", "Army 25 at (63,63), movement 9. Movement exhausted.",
+                     "Army 45 selected at (55,77).", "Use attack 55 79 to engage.", "The defending army won the battle.")
     pos=0
     for text in expected:
         found=result.find(text,pos)
@@ -71,6 +72,6 @@ def main():
         pos=found+len(text)
     assert digest()==known
     print("Round A loaded at turn 20; Beijing build, phase, stop, city and army inspection passed.")
-    if args.army_set: print("Two players issued army orders across the turn 20 to 21 handoff.")
+    if args.army_set: print("Two players issued army orders across the turn 20 to 21 handoff and resolved the field battle.")
 
 if __name__=="__main__":main()

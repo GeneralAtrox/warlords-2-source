@@ -571,6 +571,66 @@ int w2c_mayAttackCity(const W2cTurn *t, int city)
     return 1;
 }
 
+int w2c_retargetCapturedCity(W2cTurn *t)
+{
+    W2cSelection *s = t->world->selection;
+    const W2cSearch *map = rules(t);
+    const W2cAIPlayer *strategy = player(t);
+    int city = s->leader->vector >> 1;
+    if (map->cities[city].owner != map->current_side) {
+        if (w2c_mayAttackCity(t, city))
+            return 1;
+        for (int i = 0; i < 8; ++i) {
+            W2cSelectedArmy *a = s->armies[i];
+            if (a) {
+                a->orders &= 0xf0;
+                a->vector &= 1;
+                a->destination.x = a->destination.y = -1;
+            }
+        }
+        return 0;
+    }
+
+    W2cPoint from = s->leader->position;
+    int origin = w2c_getCityAt(t, from);
+    uint8_t neighbours[6];
+    if (origin < 0 || !w2c_neutralNeighbours(t, origin, neighbours, NULL))
+        w2c_neutralNeighbours(t, city, neighbours, NULL);
+    int alternate = -1, closest = 1000;
+    for (int i = 6; i-- > 0;) {
+        int candidate = neighbours[i];
+        if (candidate == 255 || (strategy->flags[candidate] & 1))
+            continue;
+        if (t->neutral_level && w2c_estimateComputerCityAttack(t, candidate) < 75)
+            continue;
+        W2cPoint target = map->cities[candidate].position;
+        int distance = w2c_lordsDistance(from.x, from.y, target.x, target.y);
+        if (distance < closest) {
+            alternate = candidate;
+            closest = distance;
+        }
+    }
+    if (alternate >= 0) {
+        for (int i = 0; i < 8; ++i) {
+            W2cSelectedArmy *a = s->armies[i];
+            if (a) {
+                a->orders = (a->orders & 0xf0) | 1;
+                a->vector = (uint8_t)((a->vector & 1) | (alternate << 1));
+                w2c_setArmyOrderTarget(t, a, 1, alternate);
+            }
+        }
+    } else if (map->hidden_map && w2c_gameTurn(t) < 10) {
+        for (int i = 0; i < 8; ++i)
+            if (s->armies[i]) {
+                w2c_scoutWithArmy(t, (int)(s->armies[i] - t->world->armies));
+                if (t->computer->encounter_result)
+                    break;
+            }
+        return 0;
+    }
+    return 1;
+}
+
 void w2c_marchComputerArmies(W2cTurn *t)
 {
     W2cSelection *s = t->world->selection;
@@ -593,24 +653,26 @@ void w2c_marchComputerArmies(W2cTurn *t)
         int invalid =
             !order || (order == 1 && (city >= map->city_count || city == player(t)->settings[0x46 / 2] ||
                                       map_class(t, map->cities[city].position) != 10));
-        if (invalid || (order == 1 && (a->flags & 128) && map->cities[city].owner != map->current_side &&
-                        !w2c_mayAttackCity(t, city))) {
+        if (invalid) {
             for (int i = 0; i < 8; ++i)
                 if (s->armies[i]) {
                     s->armies[i]->orders &= 0xf0;
                     s->armies[i]->vector &= 1;
                     s->armies[i]->destination.x = s->armies[i]->destination.y = -1;
-                    if (invalid)
-                        s->armies[i]->flags |= 64;
+                    s->armies[i]->flags |= 64;
                 }
             continue;
         }
-        if (order == 1 && map->cities[city].owner == map->current_side) {
-            /* Reconsidering a captured target can create a new expedition. Leave that
-             * decision pending if this army carries the retarget flag. */
-            if (a->flags & 128)
+        if (order == 1 && (a->flags & 128)) {
+            int march = w2c_retargetCapturedCity(t);
+            if (t->computer->encounter_result)
+                return;
+            if (!march)
                 continue;
-            s->leader->destination = map->cities[city].position;
+        }
+        int next_city = a->vector >> 1;
+        if ((a->orders & 15) == 1 && map->cities[next_city].owner == map->current_side) {
+            s->leader->destination = map->cities[next_city].position;
             ++s->leader->destination.x;
             ++s->leader->destination.y;
         }

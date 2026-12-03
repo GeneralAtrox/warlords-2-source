@@ -847,7 +847,7 @@ warlords2-classic	1.02	59bf:0d7b	FUN_59bf_0d7b			w2c_applyComputerCard	890
 warlords2-classic	1.02	5ad0:0000	ai_phase_move			w2c_marchComputerArmies	644
 warlords2-classic	1.02	5ad0:0284	ai_phase_move_search			w2c_resumeComputerScouts	468
 warlords2-classic	1.02	5ad0:0458	ai_phase_move_explore				421
-warlords2-classic	1.02	5ad0:05ff	FUN_5ad0_05ff				649
+warlords2-classic	1.02	5ad0:05ff	FUN_5ad0_05ff			w2c_retargetCapturedCity	649
 warlords2-classic	1.02	5ad0:0888	ai_phase_rescue				709
 warlords2-classic	1.02	5ad0:0b4d	ai_phase_last_rescue				270
 warlords2-classic	1.02	5ad0:0c5b	ai_send_army_home				737
@@ -2442,7 +2442,7 @@ warlords2-classic	1.02a	597f:0d7b	FUN_597f_0d7b			w2c_applyComputerCard	890
 warlords2-classic	1.02a	5a90:0000	FUN_5a90_0000			w2c_marchComputerArmies	657
 warlords2-classic	1.02a	5a90:0291	FUN_5a90_0291			w2c_resumeComputerScouts	469
 warlords2-classic	1.02a	5a90:0466	FUN_5a90_0466				424
-warlords2-classic	1.02a	5a90:060e	FUN_5a90_060e				683
+warlords2-classic	1.02a	5a90:060e	FUN_5a90_060e			w2c_retargetCapturedCity	683
 warlords2-classic	1.02a	5a90:08b9	FUN_5a90_08b9				589
 warlords2-classic	1.02a	5a90:0b06	FUN_5a90_0b06				266
 warlords2-classic	1.02a	5a90:0c10	FUN_5a90_0c10				765
@@ -4067,7 +4067,7 @@ warlords2-classic	1.11	5b61:10cc	FUN_5b61_10cc				352
 warlords2-classic	1.11	5c85:0000	FUN_5c85_0000			w2c_marchComputerArmies	644
 warlords2-classic	1.11	5c85:0284	FUN_5c85_0284			w2c_resumeComputerScouts	468
 warlords2-classic	1.11	5c85:0458	FUN_5c85_0458				421
-warlords2-classic	1.11	5c85:05ff	FUN_5c85_05ff				649
+warlords2-classic	1.11	5c85:05ff	FUN_5c85_05ff			w2c_retargetCapturedCity	649
 warlords2-classic	1.11	5c85:0888	FUN_5c85_0888				593
 warlords2-classic	1.11	5c85:0ad9	FUN_5c85_0ad9				270
 warlords2-classic	1.11	5c85:0be7	FUN_5c85_0be7				737

@@ -566,7 +566,7 @@ static void send_ruin_scout(W2cTurn *turn, int index)
 frontier_move:
     selection->leader = army;
     int rejected = 1;
-    if (frontier || find_hidden_city(turn, army->position, &destination)) {
+    if (frontier || (turn->unit_traits[6 * army->type] && find_hidden_city(turn, army->position, &destination))) {
         army->flags |= 0x200;
         rejected = w2c_marchComputerStack(turn, destination, 0) == 1;
     }
@@ -581,7 +581,7 @@ finish_order:
         army->destination.x = army->destination.y = -1;
 }
 
-static void scout_with_army(W2cTurn *turn, int index)
+void w2c_scoutWithArmy(W2cTurn *turn, int index)
 {
     W2cSelectedArmy *army = &turn->world->armies[index];
     W2cSelection *selection = turn->world->selection;
@@ -613,7 +613,7 @@ void w2c_followRuinAllies(W2cTurn *turn, W2cPoint position)
         if (army->owner != side || (army->orders & 15) || !turn->unit_traits[6 * army->type + 4] ||
             army->position.x != position.x || army->position.y != position.y)
             continue;
-        scout_with_army(turn, i);
+        w2c_scoutWithArmy(turn, i);
         if (turn->computer->encounter_result)
             break;
     }
@@ -650,7 +650,7 @@ void w2c_resumeComputerScouts(W2cTurn *turn)
                 army->flags &= (uint16_t)~0x20U;
                 continue;
             }
-            scout_with_army(turn, i);
+            w2c_scoutWithArmy(turn, i);
             if (army->owner == side)
                 ++*(flies ? flying : ground);
             if (turn->computer->encounter_result)

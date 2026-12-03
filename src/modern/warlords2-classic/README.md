@@ -667,3 +667,9 @@ The computer resolves occupied-city battles during its march on both visible and
 An early capture from a human can lead to occupation, sacking or razing according to the computer's campaign settings, nearby allies and the value of the city's production. The 1.11 rules also account for whether razing is enabled. If a siege starts a war, the port records the original event priority and factions and leaves the event name empty. The original reads an unspecified string for that event.
 
 The original executable comparison replays eight orders per edition. It covers victory and defeat with and without fog, a rerouted assault, a truce broken at contact, sacking and razing. It compares the complete army pool and map, visibility, city records, treasuries, casualty totals, diplomacy, history and random state through the end of the march. [Original computer siege comparison](tests/computer_siege_dos.py) · [Function and caller evidence](name-map.tsv)
+
+### Standing orders after a capture
+
+The two computer movement passes reconsider expeditions headed toward a city their side has already taken. They check neighbouring neutrals near the army first, then the old destination's neighbours. The nearest eligible visible city wins. Against stronger neutrals the group needs estimated combat odds of at least 75 percent. If no neutral qualifies, the group can resume exploring in an early hidden game or continue into the friendly city.
+
+The Tutorial replay follows the original capture of Dragonwood, then gives army 5 a standing order to the captured city. In all three editions, the army turns toward Zekond. The replay compares ten complete turns through the human handoffs, including the route, all armies and cities, strategy records, economy, diplomacy, casualty totals, viewport and random state. [Original computer-turn comparison](tests/post_capture_turn_dos.py) · [Function and caller evidence](name-map.tsv)

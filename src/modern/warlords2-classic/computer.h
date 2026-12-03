@@ -62,6 +62,8 @@ void w2c_prepareComputerAssaults(W2cTurn *turn);
 void w2c_clearAssaultPlan(W2cTurn *turn, int index);
 int w2c_revalidateAssault(W2cTurn *turn, int index);
 int w2c_runAssaultParty(W2cTurn *turn, int index);
+int w2c_pickAssaultOpponent(const W2cTurn *turn);
+void w2c_createAssaultPlan(W2cTurn *turn);
 int w2c_rankGarrison(W2cTurn *turn, int city, int count, int16_t *input, int16_t *sorted);
 int w2c_positionCityGarrison(W2cTurn *turn, int city, int force);
 void w2c_reviewGarrisons(W2cTurn *turn);

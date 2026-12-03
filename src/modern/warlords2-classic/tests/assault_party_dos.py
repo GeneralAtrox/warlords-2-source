@@ -17,7 +17,7 @@ from production_dos import army_bytes
 
 
 class AssaultPartyDOS(CombatDOS):
-    def compare_phase(self, _dos, lib, r, _startup, world, rng):
+    def open_assaults(self, lib, r, rng):
         combat = self.connect_combat(lib, r, rng)
         self.alias("assaultParty", "phase20", 1)
         self.alias("assaultRevalidate", "assaultParty", 2)
@@ -45,7 +45,10 @@ class AssaultPartyDOS(CombatDOS):
             load_overlay(self, self.binary, self.folder, name, full_segment=True)
         self.omit("markDone", 0)
         self.omit("marchStack", len(self.edges_from("marchStack")) - 1)
+        return combat
 
+    def compare_phase(self, _dos, lib, r, _startup, world, rng):
+        combat = self.open_assaults(lib, r, rng)
         pool = self.pool_seg * 16 + self.pool_off
         ai = self.AI_SEG * 16 + 7 * ct.sizeof(Player)
         image, tiles, overlay = bytes(r.armies), bytes(r.tiles), bytes(r.overlay)

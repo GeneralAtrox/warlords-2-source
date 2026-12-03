@@ -1,0 +1,123 @@
+"""Compare the four-plane native board with DOS raster routines on a tournament save."""
+from collections import Counter
+import argparse
+import ctypes as ct
+import struct
+from pathlib import Path
+from board_graphics_dos import Graphics
+from map_display_dos import Board, Display, Painter, I16, check_save
+from map_picture_dos import Machine, HEAP, SRC, VERSIONS
+
+# Real-mode entry points for the EGA memory-to-memory overlay, fog and line routines.
+DRIVERS = {
+    "1.02": ((0x1f00,0xc4d),(0x152a,0x17f),(0x2012,0xf08)),
+    "1.02a": ((0x1f08,0xbbf),(0x152a,0x17f),(0x2011,0xed1)),
+    "1.11": ((0x1feb,0xc11),(0x1567,0x178),(0x20fb,0xf4e)),
+}
+
+
+class Raster(Machine):
+    def __init__(self, research, version, graphics):
+        super().__init__(research, version)
+        self.graphics = graphics
+        for name,(seg,off) in zip(("overlay","fog","line"), DRIVERS[version]):
+            self.entries[name] = seg-0x1000,off
+        seg,off = self.entries["copyMapTile"]
+        self.entries["installTileCopier"] = seg,off+0x248
+        self.run("installTileCopier")
+        shift = self.word(self.at("copyMapTile")+0x64)
+        self.cpu.mem_write(self.ds*16+shift,struct.pack("<HH",3,4))
+        line = self.at("line")
+        code = bytes(self.cpu.mem_read(line,32))
+        mode = code.index(bytes.fromhex("833e"))+2
+        self.cpu.mem_write(self.ds*16+self.word(line+mode),bytes([1,0]))
+        self.dest = SRC+0x2000
+        self.set_picture(64,360,360,self.dest,0x500)
+
+    def set_picture(self, off, width, height, base, step):
+        address = HEAP*16+off
+        self.descriptor(address,width,height)
+        self.cpu.mem_write(address+10,bytes(16))
+        for i in range(4):
+            self.cpu.mem_write(address+26+4*i,struct.pack("<HH",0,base+step*i))
+
+    def render(self, events):
+        for name,*args in events:
+            if name == "prepare":
+                continue
+            if name == "line":
+                self.run(name,64,HEAP,*args)
+                continue
+            if name == "fog":
+                x,y,mx,my = args
+                pic,sx,sy,mask = 0,0,0,9
+            elif name == "overlay":
+                pic,sx,sy,w,h,x,y,mask,mx,my = args
+            elif name == "copy":
+                pic,sx,sy,x,y = args
+            else:
+                raise ValueError(name)
+            source = self.graphics.pictures[pic]
+            self.set_picture(0,source.width,source.height,SRC,0x800)
+            for i in range(4):
+                assert source.height*source.stride <= 0x8000
+                self.cpu.mem_write((SRC+0x800*i)*16,ct.string_at(source.planes[i],source.height*source.stride))
+            if name == "copy":
+                self.run("copyMapTile",0,HEAP,sx,sy,64,HEAP,x,y)
+                continue
+            m = self.graphics.masks[mask]
+            self.set_picture(128,m.stride*8,m.height,HEAP+0x100,0)
+            self.cpu.mem_write((HEAP+0x100)*16,ct.string_at(m.bits,m.stride*m.height))
+            if name == "fog":
+                self.run("fog",0,HEAP,sx,sy,64,HEAP,x,y,128,HEAP,mx,my)
+            else:
+                self.run("overlay",0,HEAP,sx,sy,w,h,64,HEAP,x,y,128,HEAP,mx,my)
+
+
+def compare(lib, research, install, save, version):
+    board = Board(research,version,draw_armies=True)
+    g = Graphics()
+    assert lib.w2c_loadBoardGraphics(ct.byref(g),str(install).encode(),0,board.edition)
+    try:
+        raster = Raster(research,version,g)
+        lib.w2c_boardPainter.restype = Painter
+        painter = lib.w2c_boardPainter(ct.byref(g))
+        calls = Counter()
+        def check_frame(d,display,hidden):
+            d.cpu.mem_write(d.refresh,struct.pack("<H",1))
+            d.events.clear()
+            d.run("drawMapDisplay")
+            calls.update(e[0] for e in d.events)
+            raster.render(d.events)
+            flag = I16(1)
+            lib.w2c_drawMapDisplay(d.edition,display,hidden,ct.byref(flag),ct.byref(painter))
+            for i in range(4):
+                size = g.view.stride*g.view.height
+                actual = ct.string_at(g.view.planes[i],size)
+                expected = bytes(raster.cpu.mem_read((raster.dest+i*0x500)*16,size))
+                assert actual == expected,(version,i,next(j for j in range(size) if actual[j]!=expected[j]))
+        boards,_ = check_save(board,lib,save,check_frame)
+        # The tournament game is fully explored. Exercise every resident fog
+        # stamp on the last real board, including the rightmost padded column.
+        display = Display.from_buffer_copy(board.cpu.mem_read(board.current,678))
+        mask = g.masks[9]
+        variants = min(32, (mask.height + 1)//41 * 7)
+        for cell in range(81):
+            display[22 + 8*cell + 3] |= 128
+            display[22 + 8*cell + 4] = cell % variants
+        board.cpu.mem_write(board.current,bytes(display))
+        board.cpu.mem_write(board.game+0x124,struct.pack("<H",1))
+        check_frame(board,display,1)
+        assert all(calls[name] for name in ("copy","overlay","line","fog")), calls
+        print(version,dict(calls),boards,"saved-game boards matched all four original planes")
+    finally:
+        lib.w2c_freeBoardGraphics(ct.byref(g))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("library","research","install","save"):
+        parser.add_argument(name,type=Path)
+    args = parser.parse_args()
+    for v in VERSIONS:
+        compare(ct.CDLL(str(args.library.resolve())),args.research,args.install,args.save,v)

@@ -63,7 +63,7 @@ class Painter(ct.Structure):
 
 
 class Board(Machine):
-    def __init__(self, root, version):
+    def __init__(self, root, version, draw_armies=False):
         super().__init__(root, version)
         path, _ = VERSIONS[version]
         binary = (root / "references/local-builds" / path / "WARLORD2.EXE").read_bytes()
@@ -140,7 +140,16 @@ class Board(Machine):
         self.hook(HEAP * 16 + 0x4000, self.overlay)
         self.hook(self.far(draw + fog_cb), self.fog_draw)
         segment, _ = self.entries["drawMapDisplay"]
-        self.hook(segment * 16 + 0x335, self.army)
+        army = segment * 16 + 0x335
+        if draw_armies:
+            self.entries["paintArmyStack"] = (segment, 0x335)
+            later = version == "1.11"
+            self.hook(self.far(army + 0x5C), lambda: None)
+            self.hook(self.far(army + (0xA7 if later else 0xA1)), lambda: None)
+            self.hook(self.far(army + (0xC1 if later else 0xBB)), self.vertical_line)
+            self.side_symbols = ds + self.word(army + (0x1C8 if later else 0x1B6))
+        else:
+            self.hook(army, self.army)
         scroll = self.at("scrollMapDisplay")
         assert self.cpu.mem_read(scroll + 0x341, 2) == b"\xff\x1e"
         self.cpu.mem_write(ds + self.word(scroll + 0x343), struct.pack("<HH", 0x4100, HEAP))
@@ -160,6 +169,11 @@ class Board(Machine):
         pic, seg, sx, sy, w, h, dst, dseg, x, y, mask, mseg, mx, my = self.args(14)
         assert (seg, dst, dseg, mseg) == (self.ds, self.target, self.ds, self.ds)
         self.events.append(("overlay", self.pic[pic], sx, sy, w, h, x, y, self.pic[mask], mx, my))
+
+    def vertical_line(self):
+        dest, seg, x, y, height, color = self.args(6)
+        assert (dest, seg) == (self.target, self.ds)
+        self.events.append(("line", x, y, height, color))
 
     def army(self):
         dst, seg, side, unit, count, x, y = self.args(7)
@@ -319,7 +333,7 @@ def check_maps(d, lib, install):
     return total, calls
 
 
-def check_save(d, lib, path):
+def check_save(d, lib, path, check_frame=None):
     save = path.read_bytes()
     game = bytearray(save[84 : 84 + 12001])
     pos = 84 + len(game)
@@ -414,6 +428,9 @@ def check_save(d, lib, path):
                 )
             raise AssertionError(("buildMapDisplay", k, x, y))
         d.check_fog(view)
+        if check_frame:
+            check_frame(d, out, view.hidden)
+            continue
         calls += check_draw(d, lib, expected, view.hidden, 0)
         # Redraw the same view, and a one-square scroll from each compass
         # direction, through the original top-level call rather than its parts.

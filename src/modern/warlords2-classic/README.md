@@ -587,3 +587,15 @@ python src/modern/warlords2-classic/tests/group_orders_dos.py `
   build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
   $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV"
 ```
+
+### Classic board pixels
+
+The board painter loads the installed Classic EGA pictures and palette and draws into a 360 by 360 pixel surface. Classic 1.02 and 1.02a share the last army mask loaded across all nine colours. Classic 1.11 keeps a mask for each colour. The map display supplies the draw order and coordinates.
+
+With the native comparison library built, run these checks against your Classic installation and local research files. The first checks army-stack drawing commands, sprite masks and masked blending. The second replays the DOS raster routines for 62 army positions in the tournament save and an additional board with fog, comparing every byte in all four planes including scan-line padding.
+
+```powershell
+$dll = "build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll"
+python src/modern/warlords2-classic/tests/board_graphics_dos.py $dll $research "C:/Games/Warlords II Classic"
+python src/modern/warlords2-classic/tests/board_frame_dos.py $dll $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV"
+```

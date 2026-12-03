@@ -125,6 +125,7 @@ warlords2-classic	1.02	w2c_doSideProduction	6f8c:0000	6f8c:05c6	w2c_getCityAt	82
 warlords2-classic	1.02	w2c_drawMapDisplay	8611:1a79	8611:1b8f	w2c_copyMapTile	152a:0009	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_drawMapDisplay	8611:1a79	8611:1ce1	w2c_copyMapTile	152a:0009	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_drawMapDisplay	8611:1a79	8611:1e08	w2c_copyMapTile	152a:0009	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_drawMapDisplay	8611:1a79	8611:22a4	w2c_paintArmyStack	8611:0335	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_dropDeadHeroItems	67cc:16cd	67cc:16fd	w2c_listHeroInventory	796c:03d9	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_dropDeadHeroItems	67cc:16cd	67cc:17c5	w2c_citiesVectoringTo	7087:0410	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_endTurn	8065:2074	8065:2087	w2c_scoreDiplomacy	484e:1063	UNCONDITIONAL_CALL
@@ -521,6 +522,7 @@ warlords2-classic	1.02a	w2c_doSideProduction	6f59:0000	6f59:05c6	w2c_getCityAt	8
 warlords2-classic	1.02a	w2c_drawMapDisplay	860e:1a79	860e:1b97	w2c_copyMapTile	152a:0009	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_drawMapDisplay	860e:1a79	860e:1cf9	w2c_copyMapTile	152a:0009	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_drawMapDisplay	860e:1a79	860e:1e30	w2c_copyMapTile	152a:0009	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_drawMapDisplay	860e:1a79	860e:22d4	w2c_paintArmyStack	860e:0335	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_dropDeadHeroItems	678f:16cd	678f:16fd	w2c_listHeroInventory	795a:03d9	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_dropDeadHeroItems	678f:16cd	678f:17c5	w2c_citiesVectoringTo	7054:0410	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_endTurn	805e:2074	805e:2087	w2c_scoreDiplomacy	480c:1063	UNCONDITIONAL_CALL
@@ -924,6 +926,7 @@ warlords2-classic	1.11	w2c_doSideProduction	7217:0000	7217:061b	w2c_cityProduceA
 warlords2-classic	1.11	w2c_drawMapDisplay	89bc:1a91	89bc:1baf	w2c_copyMapTile	1567:0002	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_drawMapDisplay	89bc:1a91	89bc:1d11	w2c_copyMapTile	1567:0002	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_drawMapDisplay	89bc:1a91	89bc:1e48	w2c_copyMapTile	1567:0002	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_drawMapDisplay	89bc:1a91	89bc:230b	w2c_paintArmyStack	89bc:0335	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_dropDeadHeroItems	6a39:1728	6a39:1758	w2c_listHeroInventory	7c76:03d9	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_dropDeadHeroItems	6a39:1728	6a39:1820	w2c_citiesVectoringTo	7312:0410	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_endTurn	840c:208f	840c:20a2	w2c_scoreDiplomacy	49aa:1063	UNCONDITIONAL_CALL

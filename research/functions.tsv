@@ -382,7 +382,7 @@ warlords2-classic	1.02	1e68:0018	FUN_1e68_0018				34
 warlords2-classic	1.02	1e68:003a	FUN_1e68_003a				13
 warlords2-classic	1.02	1e68:0047	FUN_1e68_0047				18
 warlords2-classic	1.02	1e68:0059	FUN_1e68_0059				154
-warlords2-classic	1.02	1e68:00f3	FUN_1e68_00f3				129
+warlords2-classic	1.02	1e68:00f3	FUN_1e68_00f3			w2c_blendMaskedPlane	129
 warlords2-classic	1.02	1e68:0174	FUN_1e68_0174				116
 warlords2-classic	1.02	1e68:01e8	FUN_1e68_01e8				50
 warlords2-classic	1.02	1e68:021a	FUN_1e68_021a				48
@@ -551,7 +551,7 @@ warlords2-classic	1.02	251d:0009	FUN_251d_0009				119
 warlords2-classic	1.02	251d:0080	FUN_251d_0080				10
 warlords2-classic	1.02	251d:008a	FUN_251d_008a				15
 warlords2-classic	1.02	251d:0099	FUN_251d_0099				54
-warlords2-classic	1.02	251d:00cf	auto_str_cannot_allocate_mask				670
+warlords2-classic	1.02	251d:00cf	auto_str_cannot_allocate_mask			w2c_makePictureMask	670
 warlords2-classic	1.02	2553:000d	FUN_2553_000d				12
 warlords2-classic	1.02	2553:0019	FUN_2553_0019				22
 warlords2-classic	1.02	2553:004d	FUN_2553_004d				23
@@ -1497,7 +1497,7 @@ warlords2-classic	1.02	8611:0042	FUN_8611_0042				17
 warlords2-classic	1.02	8611:0053	FUN_8611_0053			w2c_redrawMapDisplay	25
 warlords2-classic	1.02	8611:006c	FUN_8611_006c				458
 warlords2-classic	1.02	8611:0238	FUN_8611_0238				253
-warlords2-classic	1.02	8611:0335	FUN_8611_0335				560
+warlords2-classic	1.02	8611:0335	FUN_8611_0335			w2c_paintArmyStack	560
 warlords2-classic	1.02	8611:0565	FUN_8611_0565				79
 warlords2-classic	1.02	8611:05b4	FUN_8611_05b4				117
 warlords2-classic	1.02	8611:0629	FUN_8611_0629				250
@@ -1976,7 +1976,7 @@ warlords2-classic	1.02a	1e74:0014	FUN_1e74_0014				34
 warlords2-classic	1.02a	1e74:0036	FUN_1e74_0036				13
 warlords2-classic	1.02a	1e74:0043	FUN_1e74_0043				18
 warlords2-classic	1.02a	1e74:0055	FUN_1e74_0055				154
-warlords2-classic	1.02a	1e74:00ef	FUN_1e74_00ef				129
+warlords2-classic	1.02a	1e74:00ef	FUN_1e74_00ef			w2c_blendMaskedPlane	129
 warlords2-classic	1.02a	1e74:0170	FUN_1e74_0170				116
 warlords2-classic	1.02a	1e74:01e4	FUN_1e74_01e4				48
 warlords2-classic	1.02a	1e74:0214	FUN_1e74_0214				48
@@ -2145,7 +2145,7 @@ warlords2-classic	1.02a	24d5:0004	FUN_24d5_0004				117
 warlords2-classic	1.02a	24d5:0079	FUN_24d5_0079				6
 warlords2-classic	1.02a	24d5:007f	FUN_24d5_007f				11
 warlords2-classic	1.02a	24d5:008a	FUN_24d5_008a				51
-warlords2-classic	1.02a	24d5:00bd	FUN_24d5_00bd				688
+warlords2-classic	1.02a	24d5:00bd	FUN_24d5_00bd			w2c_makePictureMask	688
 warlords2-classic	1.02a	250b:000d	FUN_250b_000d				12
 warlords2-classic	1.02a	250b:0019	FUN_250b_0019				22
 warlords2-classic	1.02a	250b:004d	FUN_250b_004d				23
@@ -3097,7 +3097,7 @@ warlords2-classic	1.02a	860e:0042	FUN_860e_0042				17
 warlords2-classic	1.02a	860e:0053	FUN_860e_0053			w2c_redrawMapDisplay	25
 warlords2-classic	1.02a	860e:006c	FUN_860e_006c				458
 warlords2-classic	1.02a	860e:0238	FUN_860e_0238				253
-warlords2-classic	1.02a	860e:0335	FUN_860e_0335				560
+warlords2-classic	1.02a	860e:0335	FUN_860e_0335			w2c_paintArmyStack	560
 warlords2-classic	1.02a	860e:0565	caseD_4				79
 warlords2-classic	1.02a	860e:05b4	FUN_860e_05b4				117
 warlords2-classic	1.02a	860e:0629	FUN_860e_0629				250
@@ -3586,7 +3586,7 @@ warlords2-classic	1.11	1f57:0010	FUN_1f57_0010				34
 warlords2-classic	1.11	1f57:0032	FUN_1f57_0032				13
 warlords2-classic	1.11	1f57:003f	FUN_1f57_003f				18
 warlords2-classic	1.11	1f57:0051	FUN_1f57_0051				154
-warlords2-classic	1.11	1f57:00eb	FUN_1f57_00eb				129
+warlords2-classic	1.11	1f57:00eb	FUN_1f57_00eb			w2c_blendMaskedPlane	129
 warlords2-classic	1.11	1f57:016c	FUN_1f57_016c				116
 warlords2-classic	1.11	1f57:01e0	FUN_1f57_01e0				48
 warlords2-classic	1.11	1f57:0210	FUN_1f57_0210				48
@@ -3760,7 +3760,7 @@ warlords2-classic	1.11	25ed:000f	FUN_25ed_000f				119
 warlords2-classic	1.11	25ed:0086	FUN_25ed_0086				10
 warlords2-classic	1.11	25ed:0090	FUN_25ed_0090				15
 warlords2-classic	1.11	25ed:009f	FUN_25ed_009f				54
-warlords2-classic	1.11	25ed:00d5	FUN_25ed_00d5				702
+warlords2-classic	1.11	25ed:00d5	FUN_25ed_00d5			w2c_makePictureMask	702
 warlords2-classic	1.11	2626:0003	FUN_25ed_0393				12
 warlords2-classic	1.11	2626:0043	FUN_2626_0043				23
 warlords2-classic	1.11	2626:005a	FUN_2626_005a				66
@@ -4734,7 +4734,7 @@ warlords2-classic	1.11	89bc:0042	FUN_89bc_0042				17
 warlords2-classic	1.11	89bc:0053	FUN_89bc_0053			w2c_redrawMapDisplay	25
 warlords2-classic	1.11	89bc:006c	FUN_89bc_006c				458
 warlords2-classic	1.11	89bc:0238	FUN_89bc_0238				253
-warlords2-classic	1.11	89bc:0335	FUN_89bc_0335				578
+warlords2-classic	1.11	89bc:0335	FUN_89bc_0335			w2c_paintArmyStack	578
 warlords2-classic	1.11	89bc:0577	FUN_89bc_0577				79
 warlords2-classic	1.11	89bc:05c6	FUN_89bc_05c6				117
 warlords2-classic	1.11	89bc:063b	FUN_89bc_063b				250

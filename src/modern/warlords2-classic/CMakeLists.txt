@@ -1,4 +1,4 @@
-add_library(warlords2_classic_core STATIC map_display.c map_picture.c path_cache.c movement.c search.c army_orders.c army_movement.c turn.c side_upkeep.c production.c economy.c recruitment.c startup.c random.c play.c sites.c new_world.c computer.c computer_production.c computer_armies.c combat.c city_conquest.c hero_inventory.c groups.c)
+add_library(warlords2_classic_core STATIC board_graphics.c map_display.c map_picture.c path_cache.c movement.c search.c army_orders.c army_movement.c turn.c side_upkeep.c production.c economy.c recruitment.c startup.c random.c play.c sites.c new_world.c computer.c computer_production.c computer_armies.c combat.c city_conquest.c hero_inventory.c groups.c)
 target_include_directories(warlords2_classic_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 if(UNIX)
     target_link_libraries(warlords2_classic_core PRIVATE m)
@@ -59,7 +59,7 @@ if(BUILD_TESTING)
 
     if(NOT CMAKE_CROSSCOMPILING)
         # ctypes loads the same source for the optional comparison against DOS.
-        add_library(warlords2_classic_compare SHARED EXCLUDE_FROM_ALL map_display.c map_picture.c path_cache.c movement.c search.c army_orders.c army_movement.c turn.c side_upkeep.c production.c economy.c recruitment.c startup.c random.c play.c sites.c new_world.c computer.c computer_production.c computer_armies.c combat.c city_conquest.c hero_inventory.c groups.c)
+        add_library(warlords2_classic_compare SHARED EXCLUDE_FROM_ALL board_graphics.c map_display.c map_picture.c path_cache.c movement.c search.c army_orders.c army_movement.c turn.c side_upkeep.c production.c economy.c recruitment.c startup.c random.c play.c sites.c new_world.c computer.c computer_production.c computer_armies.c combat.c city_conquest.c hero_inventory.c groups.c)
         set_target_properties(warlords2_classic_compare PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
         if(UNIX)
             target_link_libraries(warlords2_classic_compare PRIVATE m)

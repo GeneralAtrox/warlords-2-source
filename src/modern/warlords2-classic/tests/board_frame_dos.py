@@ -1,5 +1,6 @@
 """Compare the four-plane native board with DOS raster routines on a tournament save."""
 from collections import Counter
+import csv
 import argparse
 import ctypes as ct
 import struct
@@ -9,22 +10,43 @@ from board_graphics_dos import Graphics
 from map_display_dos import Board, Display, Painter, I16, check_save
 from map_picture_dos import Machine, HEAP, SRC, VERSIONS
 
-# Real-mode entry points for the EGA memory-to-memory overlay, fog and line routines.
-DRIVERS = {
-    "1.02": ((0x1f00,0xc4d),(0x152a,0x17f),(0x2012,0xf08)),
-    "1.02a": ((0x1f08,0xbbf),(0x152a,0x17f),(0x2011,0xed1)),
-    "1.11": ((0x1feb,0xc11),(0x1567,0x178),(0x20fb,0xf4e)),
-}
+def board_drivers(board, version):
+    """Resolve the actual targets from the callers and the EGA mode initializer."""
+    draw = board.at("drawMapDisplay")
+    fog_site = draw + {"1.02": 0xAA5, "1.02a": 0xAE5, "1.11": 0xB04}[version]
+    army = board.at("paintArmyStack")
+    line_site = army + (0xC1 if version == "1.11" else 0xBB)
+
+    def far_call(site):
+        assert board.cpu.mem_read(site, 1) == b"\x9a"
+        return board.word(site + 3), board.word(site + 1)
+
+    targets = {"fog": far_call(fog_site), "line": far_call(line_site)}
+    # The game stores a far pointer as two MOV instructions. Match the
+    # destination against the variable used by each caller's indirect CALL.
+    setup = {"1.02": 0x10236, "1.02a": 0x1022D, "1.11": 0x110CB}[version]
+    for key, site, pair in (
+        ("scroll", board.at("scrollMapDisplay") + 0x341, setup),
+        ("overlay", draw + (0x489 if version == "1.02" else 0x4B9), setup + 12),
+    ):
+        assert board.cpu.mem_read(site, 2) == b"\xff\x1e"
+        field = board.word(site + 2)
+        for i, offset in enumerate((field + 2, field)):
+            assert board.cpu.mem_read(pair + 6*i, 4) == struct.pack("<HH", 0x06C7, offset)
+        targets[key] = board.word(pair + 4), board.word(pair + 10)
+    path = Path(__file__).resolve().parents[1] / "graphics-labels.tsv"
+    with path.open() as stream:
+        expected = {r["driver"]: r["address"] for r in csv.DictReader(stream, delimiter="\t")
+                    if r["edition"] == version}
+    assert expected == {k: f"{seg+0x1000:04x}:{off:04x}" for k, (seg, off) in targets.items()}
+    return targets
 
 
 class Raster(Machine):
-    def __init__(self, research, version, graphics):
+    def __init__(self, research, version, graphics, targets):
         super().__init__(research, version)
         self.graphics = graphics
-        segment = DRIVERS[version][0][0] - 0x1000
-        self.entries["scroll"] = segment, {"1.02": 0x3a1, "1.02a": 0x38c, "1.11": 0x3aa}[version]
-        for name,(seg,off) in zip(("overlay","fog","line"), DRIVERS[version]):
-            self.entries[name] = seg-0x1000,off
+        self.entries.update(targets)
         seg,off = self.entries["copyMapTile"]
         self.entries["installTileCopier"] = seg,off+0x248
         self.run("installTileCopier")
@@ -93,7 +115,7 @@ def compare(lib, research, install, save, version):
     g = Graphics()
     assert lib.w2c_loadBoardGraphics(ct.byref(g),str(install).encode(),0,board.edition)
     try:
-        raster = Raster(research,version,g)
+        raster = Raster(research,version,g,board_drivers(board,version))
         lib.w2c_boardPainter.restype = Painter
         painter = lib.w2c_boardPainter(ct.byref(g))
         calls = Counter()

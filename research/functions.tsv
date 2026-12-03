@@ -204,7 +204,7 @@ warlords2-classic	1.02	1000:50e4	write	___write	Original Borland compiler symbol
 warlords2-classic	1.02	1000:5235	_write	__write	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		60
 warlords2-classic	1.02	1000:5271	__xfflush				56
 warlords2-classic	1.02	152a:0009	FUN_152a_0009			w2c_copyMapTile	374
-warlords2-classic	1.02	152a:017f	FUN_152a_017f				210
+warlords2-classic	1.02	152a:017f	FUN_152a_017f	blitMaskedMapCell	The final fog layer calls this fixed-size masked draw with a cover picture and a stamp from HIDDEN.PCK. It draws 48 by 40 pixels. Verified by board_frame_dos.py.		210
 warlords2-classic	1.02	152a:0251	FUN_152a_0251				17
 warlords2-classic	1.02	1550:002e	FUN_1550_002e				44
 warlords2-classic	1.02	1555:000a	pathfind			w2c_testMovement	516
@@ -411,9 +411,9 @@ warlords2-classic	1.02	1ecc:0166	auto_str_palloc_no_hdr				333
 warlords2-classic	1.02	1ecc:02b3	auto_str_palloc_out_of_hdrs				132
 warlords2-classic	1.02	1ecc:0337	FUN_1ecc_0337				21
 warlords2-classic	1.02	1f00:019c	FUN_1f00_019c				517
-warlords2-classic	1.02	1f00:03a1	FUN_1f00_03a1				1251
+warlords2-classic	1.02	1f00:03a1	FUN_1f00_03a1	copyPictureRectangle	The scroll routine calls this EGA dispatch entry with the same source and destination and overlapping rectangles. Verified by board_frame_dos.py.		1251
 warlords2-classic	1.02	1f00:0884	FUN_1f00_0884				969
-warlords2-classic	1.02	1f00:0c4d	FUN_1f00_0c4d				838
+warlords2-classic	1.02	1f00:0c4d	FUN_1f00_0c4d	blitMaskedEgaRectangle	The map painter supplies a picture, rectangle, destination and transparency mask through the installed EGA dispatch pointer. Verified by board_frame_dos.py.		838
 warlords2-classic	1.02	2012:0005	FUN_2012_0005				62
 warlords2-classic	1.02	2012:0043	FUN_2012_0043				314
 warlords2-classic	1.02	2012:0187	FUN_2012_0187				119
@@ -432,7 +432,7 @@ warlords2-classic	1.02	2012:09cf	FUN_2012_09cf				20
 warlords2-classic	1.02	2012:09e3	FUN_2012_09e3				24
 warlords2-classic	1.02	2012:09fb	auto_str_plane_handle_not_allocated				438
 warlords2-classic	1.02	2012:0bb7	FUN_2012_0bb7				849
-warlords2-classic	1.02	2012:0f08	FUN_2012_0f08				657
+warlords2-classic	1.02	2012:0f08	FUN_2012_0f08	drawPictureVerticalLine	The army stack painter draws three adjacent 40-pixel lines with colours 14, 13 and 14. The recovered board uses the four-plane memory path. Verified by board_frame_dos.py.		657
 warlords2-classic	1.02	2012:1199	map_distance_impl			w2c_lordsDistance	132
 warlords2-classic	1.02	2133:001e	FUN_2133_001e				19
 warlords2-classic	1.02	2133:0031	FUN_2133_0031				45
@@ -1796,7 +1796,7 @@ warlords2-classic	1.02a	1000:50e4	FUN_1000_50e4	___write	Original Borland compil
 warlords2-classic	1.02a	1000:5235	FUN_1000_5235	__write	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		60
 warlords2-classic	1.02a	1000:5271	FUN_1000_5271				56
 warlords2-classic	1.02a	152a:0009	FUN_152a_0009			w2c_copyMapTile	374
-warlords2-classic	1.02a	152a:017f	FUN_152a_017f				210
+warlords2-classic	1.02a	152a:017f	FUN_152a_017f	blitMaskedMapCell	The final fog layer calls this fixed-size masked draw with a cover picture and a stamp from HIDDEN.PCK. It draws 48 by 40 pixels. Verified by board_frame_dos.py.		210
 warlords2-classic	1.02a	152a:0251	FUN_152a_0251				17
 warlords2-classic	1.02a	1550:002e	FUN_1550_002e				44
 warlords2-classic	1.02a	1555:000a	FUN_1555_000a			w2c_testMovement	516
@@ -2005,9 +2005,9 @@ warlords2-classic	1.02a	1ed8:013b	FUN_1ed8_013b				310
 warlords2-classic	1.02a	1ed8:0271	FUN_1ed8_0271				129
 warlords2-classic	1.02a	1ed8:02f2	FUN_1ed8_02f2				21
 warlords2-classic	1.02a	1f08:018c	FUN_1f08_018c				512
-warlords2-classic	1.02a	1f08:038c	FUN_1f08_038c				1151
+warlords2-classic	1.02a	1f08:038c	FUN_1f08_038c	copyPictureRectangle	The scroll routine calls this EGA dispatch entry with the same source and destination and overlapping rectangles. Verified by board_frame_dos.py.		1151
 warlords2-classic	1.02a	1f08:080b	FUN_1f08_080b				948
-warlords2-classic	1.02a	1f08:0bbf	FUN_1f08_0bbf				815
+warlords2-classic	1.02a	1f08:0bbf	FUN_1f08_0bbf	blitMaskedEgaRectangle	The map painter supplies a picture, rectangle, destination and transparency mask through the installed EGA dispatch pointer. Verified by board_frame_dos.py.		815
 warlords2-classic	1.02a	2011:000f	FUN_2011_000f				60
 warlords2-classic	1.02a	2011:004b	FUN_2011_004b				308
 warlords2-classic	1.02a	2011:0189	FUN_2011_0189				119
@@ -2026,7 +2026,7 @@ warlords2-classic	1.02a	2011:09a7	FUN_2011_09a7				20
 warlords2-classic	1.02a	2011:09bb	FUN_2011_09bb				24
 warlords2-classic	1.02a	2011:09d3	FUN_2011_09d3				434
 warlords2-classic	1.02a	2011:0b85	FUN_2011_0b85				844
-warlords2-classic	1.02a	2011:0ed1	FUN_2011_0ed1				655
+warlords2-classic	1.02a	2011:0ed1	FUN_2011_0ed1	drawPictureVerticalLine	The army stack painter draws three adjacent 40-pixel lines with colours 14, 13 and 14. The recovered board uses the four-plane memory path. Verified by board_frame_dos.py.		655
 warlords2-classic	1.02a	2011:1160	FUN_2011_1160			w2c_lordsDistance	128
 warlords2-classic	1.02a	212f:0011	FUN_212f_0011				19
 warlords2-classic	1.02a	212f:0024	FUN_212f_0024				44
@@ -3402,7 +3402,7 @@ warlords2-classic	1.11	1000:54ad	FUN_1000_54ad	___write	Original Borland compile
 warlords2-classic	1.11	1000:55fe	FUN_1000_55fe	__write	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		60
 warlords2-classic	1.11	1000:563a	FUN_1000_563a				56
 warlords2-classic	1.11	1567:0002	FUN_1567_0002			w2c_copyMapTile	374
-warlords2-classic	1.11	1567:0178	FUN_1567_0178				210
+warlords2-classic	1.11	1567:0178	FUN_1567_0178	blitMaskedMapCell	The final fog layer calls this fixed-size masked draw with a cover picture and a stamp from HIDDEN.PCK. It draws 48 by 40 pixels. Verified by board_frame_dos.py.		210
 warlords2-classic	1.11	1567:024a	FUN_1567_024a				17
 warlords2-classic	1.11	158c:0038	FUN_158c_0038				44
 warlords2-classic	1.11	1592:0004	FUN_1592_0004			w2c_testMovement	519
@@ -3616,9 +3616,9 @@ warlords2-classic	1.11	1fba:014f	FUN_1fba_014f				312
 warlords2-classic	1.11	1fba:0287	FUN_1fba_0287				131
 warlords2-classic	1.11	1fba:030a	FUN_1fba_030a				21
 warlords2-classic	1.11	1feb:019e	FUN_1feb_019e				479
-warlords2-classic	1.11	1feb:03aa	FUN_1feb_03aa				1187
+warlords2-classic	1.11	1feb:03aa	FUN_1feb_03aa	copyPictureRectangle	The scroll routine calls this EGA dispatch entry with the same source and destination and overlapping rectangles. Verified by board_frame_dos.py.		1187
 warlords2-classic	1.11	1feb:084d	FUN_1feb_084d				964
-warlords2-classic	1.11	1feb:0c11	FUN_1feb_0c11				1273
+warlords2-classic	1.11	1feb:0c11	FUN_1feb_0c11	blitMaskedEgaRectangle	The map painter supplies a picture, rectangle, destination and transparency mask through the installed EGA dispatch pointer. Verified by board_frame_dos.py.		1273
 warlords2-classic	1.11	20fb:000a	FUN_20fb_000a				62
 warlords2-classic	1.11	20fb:0048	FUN_20fb_0048				314
 warlords2-classic	1.11	20fb:018c	FUN_20fb_018c				119
@@ -3637,7 +3637,7 @@ warlords2-classic	1.11	20fb:0a05	FUN_20fb_0a05				20
 warlords2-classic	1.11	20fb:0a19	FUN_20fb_0a19				24
 warlords2-classic	1.11	20fb:0a31	FUN_20fb_0a31				438
 warlords2-classic	1.11	20fb:0bed	FUN_20fb_0bed				865
-warlords2-classic	1.11	20fb:0f4e	FUN_20fb_0f4e				673
+warlords2-classic	1.11	20fb:0f4e	FUN_20fb_0f4e	drawPictureVerticalLine	The army stack painter draws three adjacent 40-pixel lines with colours 14, 13 and 14. The recovered board uses the four-plane memory path. Verified by board_frame_dos.py.		673
 warlords2-classic	1.11	20fb:11ef	map_distance_impl			w2c_lordsDistance	132
 warlords2-classic	1.11	2222:0014	FUN_2222_0014				19
 warlords2-classic	1.11	2222:0027	FUN_2222_0027				44

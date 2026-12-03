@@ -353,6 +353,18 @@ def main():
         if set(names) - set(index):
             raise ValueError(f"Unknown entry addresses in {folder}: {set(names) - set(index)}")
         labels = evidence_labels(folder, family)
+        if family.endswith("classic"):
+            for row in read_table(ROOT / "src/modern/warlords2-classic/graphics-labels.tsv"):
+                if row["edition"] != version:
+                    continue
+                address = row["address"]
+                entry = index[address]
+                start, size = int(row["file_offset"], 16), int(row["bytes"])
+                if (int(entry["original_file_offset"], 16) != start or int(entry["body_bytes"]) != size
+                        or hashlib.sha256(image[start:start + size]).hexdigest() != row["sha256"]):
+                    raise ValueError(f"Incorrect graphics driver at {version} {address}")
+                if address not in labels:
+                    labels[address] = row["name"], row["evidence"] + " Verified by board_frame_dos.py."
         for address, item in index.items():
             label, basis = labels.get(address, ("", ""))
             if family.endswith("deluxe") and not label and (version, address) in shared_labels:

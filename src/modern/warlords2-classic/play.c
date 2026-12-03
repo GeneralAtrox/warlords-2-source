@@ -234,7 +234,7 @@ int w2c_stepSelectedGroup(W2cTurn *t, uint8_t direction)
     if (result == 3)
         w2c_attackHostileArmy(t);
     else if (result == 5)
-        w2c_attackNeutralCity(t);
+        w2c_attackCity(t);
     if (s->multiple)
         for (int i = 0; i < 8; ++i)
             if (s->armies[i])

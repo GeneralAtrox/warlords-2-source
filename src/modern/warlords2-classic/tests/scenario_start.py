@@ -110,6 +110,17 @@ def run(native, dos, dosbox, install, save=None):
                                  ["Group of 7 stepped NW (result 3).",
                                   f"Army 125 {result} the field battle at 90,86. Attacker losses {lost}, defender losses {killed}.",
                                   "Round 21, side 6, gold"]))
+            for action, gold in (("occupy",3101),("pillage",3601),("sack",3751),("raze",3101)):
+                orders = hero_turn + ["end", "step 56 W", action, "end"]
+                sessions.append(("ROUND.SAV", save, ["--resume", "--seed", "17"], orders,
+                                 ["Army 180 captured Sydney at 100,78. Attacker losses 1, defender losses 3.",
+                                  f"City 12: {action}. Treasury {gold}.", "Round 21, side 6, gold"]))
+            sessions.append(("ROUND.SAV", save, ["--resume", "--seed", "1"], hero_turn + ["end", "step 56 W", "end"],
+                             ["Army 180 was defeated at Sydney at 100,78.", "Round 21, side 6, gold"]))
+            sessions.append(("ROUND.SAV", save, ["--resume", "--seed", "1"],
+                             hero_turn + ["step 5 W", "end", "step 25 N", "pillage", "end"],
+                             ["Army 125 captured Garmisch-P at 91,86. Attacker losses 1, defender losses 2.",
+                              "City 30: pillage. Treasury 3601.", "Round 21, side 6, gold"]))
         for n, (short, base, args, commands, checks) in enumerate(sessions):
             for v, version in enumerate(("1.02", "1.02a", "1.11")):
                 inp = f"I{n}{v}.TXT"

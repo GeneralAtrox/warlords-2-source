@@ -134,8 +134,23 @@ static int field_formation(void)
     units[0].type = 0;
     units[1].type = 28;
     items[2].carrier = items[8].carrier = items[18].carrier = 1;
-    return w2c_prepareLandBattle(&turn, &battle, -1) && battle.defenders[0].type == 28 &&
-           battle.defenders[0].strength == 13 && battle.defenders[1].strength == 11;
+    if (!w2c_prepareLandBattle(&turn, &battle, -1) || battle.defenders[0].type != 28 ||
+        battle.defenders[0].strength != 13 || battle.defenders[1].strength != 11)
+        return 0;
+    W2cCity city = {{1, 0}, 4};
+    uint8_t fort = 3;
+    combat.cities = &city;
+    rules.cities = &city;
+    rules.city_count = 1;
+    computer.city_defence = &fort;
+    units[1].type = 1;
+    classes[0] = 10;
+    records[52] = 0;
+    if (!w2c_prepareCityBattle(&turn, &battle, 0) || battle.defender_count != 3 ||
+        battle.defenders[0].strength != 8)
+        return 0;
+    city.owner = 2;
+    return !w2c_prepareCityBattle(&turn, &battle, 0);
 }
 
 int main(void)

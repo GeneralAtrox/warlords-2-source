@@ -47,4 +47,5 @@ int w2c_enterOrAttackNeutralCity(W2cTurn *turn, int city);
 int w2c_fightComputerFieldArmy(W2cTurn *turn);
 int w2c_attackHostileArmy(W2cTurn *turn);
 int w2c_attackNeutralCity(W2cTurn *turn);
+int w2c_attackCity(W2cTurn *turn);
 #endif

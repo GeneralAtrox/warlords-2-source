@@ -77,6 +77,8 @@ def restore_save(v, lib, d, b, f, path, pool, types, explored, seed):
     r.rules.edition = {"1.02": 0, "1.02a": 2, "1.11": 1}[v]
     connect_turn(d, lib, r, path)
     world_map = NewWorld()
+    for i in range(r.n):
+        world_map.region[i] = r.source[0x157d + 65*i + 47]
     world_map.overlay = r.overlay
     world_map.explored = (U8 * CELLS).from_buffer_copy(explored)
     r.turn.world_map = ct.addressof(world_map)

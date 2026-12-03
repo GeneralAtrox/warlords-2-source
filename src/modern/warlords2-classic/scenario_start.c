@@ -625,7 +625,7 @@ static void command_loop(void)
             selection.leader = selection.armies[0] = &armies[index];
             w2c_stackMovementMode(&turn);
             int result = w2c_moveStack(&world, p, 1);
-            if ((result == 5 && w2c_attackNeutralCity(&turn)) || (result == 3 && w2c_attackHostileArmy(&turn))) {
+            if ((result == 5 && w2c_attackCity(&turn)) || (result == 3 && w2c_attackHostileArmy(&turn))) {
                 show_battle();
                 continue;
             }

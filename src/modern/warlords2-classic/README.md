@@ -446,3 +446,18 @@ python src/modern/warlords2-classic/tests/defending_hero_dos.py `
   build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
   $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV"
 ```
+
+## Sieges of player-owned cities
+
+Resume the WC97 save with seed 17 and enter `end` four times to reach side 4 in round 21. Enter `step 56 W` to attack Sydney. Army 180 leads five units against side 2's three defenders. One attacker falls and the survivors take the city. Occupying or razing Sydney leaves 3,101 gold. Pillaging leaves 3,601 and sacking leaves 3,751. Seed 1 loses all five attackers and the defender keeps the city.
+
+Garmisch-P gives the two players an alternative sequence. With seed 1, end three turns, enter `step 5 W` to move the party out of the city, then `end`. Side 4's `step 25 N` attacks the two remaining garrison troops. One attacker falls. Pillaging Garmisch-P leaves side 4 with 3,601 gold. These sieges use the original city region, full defensive bonus, incoming production orders and opponent statistics. Human sieges involving heroes or the original large-victory history branch still require recovery. [Command sessions](tests/scenario_start.py) · [Siege code](combat.c)
+
+Eight replays per edition compare the original response to each order, all four choices at Sydney, city records and all four map squares, every army, both treasuries, opponent records and the handoff to side 6. Two cases vary the starting rules or treasury. A relationship with low bits equal to one blocks the attack on Sydney. With side 2 holding 4,000 gold in its two cities, capture removes 2,000 and transfers 1,000 to the attacker. A treasury that starts at 29,999 therefore finishes at 30,999 in 1.02 and 1.02a, and 30,000 in 1.11. The same controlled case gives both players an incoming unit and sets an active city production order. The capture releases the former owner's incoming unit, preserves the attacker's and cancels the city order to Sydney. [Original siege replays](tests/player_city_dos.py) · [Per-edition evidence](name-map.tsv)
+
+```powershell
+$research = "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
+python src/modern/warlords2-classic/tests/player_city_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV"
+```

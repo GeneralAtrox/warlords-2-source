@@ -108,7 +108,7 @@ static int supported_fighter(const W2cCombat *combat, const W2cSelectedArmy *a, 
 }
 
 /* A negative city selects the single contested square instead of a city footprint. */
-int w2c_prepareLandBattle(W2cTurn *t, W2cBattle *b, int city)
+static int prepare_land_battle(W2cTurn *t, W2cBattle *b, int city, int simulation)
 {
     W2cArmyWorld *world = t->world;
     W2cSelection *s = world->selection;
@@ -121,7 +121,7 @@ int w2c_prepareLandBattle(W2cTurn *t, W2cBattle *b, int city)
     int terrain = s->movement->map.classes[(uint8_t)tile];
     if (city < 0 && (terrain == 2 || terrain == 3 || terrain == 10))
         return 0;
-    if (!s->leader || s->movement->search->hidden_map || defender == side ||
+    if (!s->leader || (!simulation && s->movement->search->hidden_map) || defender == side ||
         (defender >= 8 && (city < 0 || defender != 15)))
         return 0;
     memset(b, 0, sizeof(*b));
@@ -190,9 +190,39 @@ int w2c_prepareLandBattle(W2cTurn *t, W2cBattle *b, int city)
     return 1;
 }
 
+int w2c_prepareLandBattle(W2cTurn *t, W2cBattle *b, int city)
+{
+    return prepare_land_battle(t, b, city, 0);
+}
+
 int w2c_prepareCityBattle(W2cTurn *t, W2cBattle *b, int city)
 {
     return city >= 0 && w2c_prepareLandBattle(t, b, city);
+}
+
+int w2c_estimateComputerCityAttack(W2cTurn *turn, int city)
+{
+    W2cComputer *ai = turn->computer;
+    W2cArmyWorld *world = turn->world;
+    const W2cSearch *search = world->selection->movement->search;
+    if (!ai->combat)
+        return -1;
+    int trials = ai->player[search->current_side].settings[0x20 / 2];
+    if (trials < 1)
+        trials = 1;
+    W2cPoint previous = world->encounter;
+    world->encounter = search->cities[city].position;
+    int wins = 0;
+    for (int i = 0; i < trials; ++i) {
+        W2cBattle battle;
+        if (!prepare_land_battle(turn, &battle, city, 1)) {
+            world->encounter = previous;
+            return -1;
+        }
+        wins += w2c_resolveBattle(&battle, ai->random, ai->combat->alternate_dice, 0);
+    }
+    world->encounter = previous;
+    return (int)((int32_t)wins * 100 / trials);
 }
 
 int w2c_resolveBattle(W2cBattle *b, W2cRandom *random, int alternate, int protected_hero)

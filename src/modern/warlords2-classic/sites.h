@@ -36,6 +36,8 @@ int w2c_computerCanSearchSite(const W2cTurn *turn, int site, int army);
 void w2c_findComputerRuin(W2cTurn *turn, int slot, const int16_t heroes[6], W2cHeroRuinTargets *targets);
 int w2c_chooseComputerHeroGoal(W2cTurn *turn, const W2cHeroTargets *targets, int current_city);
 int w2c_issueComputerRuinOrder(W2cTurn *turn, int hero_index, int site, int current_city);
+void w2c_findHeroEnemyCity(W2cTurn *turn, int hero_index, int16_t *city, int16_t *range);
+int w2c_findScoutAssault(W2cTurn *turn, int army, W2cPoint nearby);
 int w2c_findRuinAllySearch(W2cTurn *turn, int army, W2cPoint *frontier, int16_t *priority, W2cPoint *target);
 void w2c_followRuinAllies(W2cTurn *turn, W2cPoint position);
 int16_t w2c_revealComputerSearchStep(W2cTurn *turn, W2cPoint position);

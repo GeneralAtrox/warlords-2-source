@@ -480,7 +480,7 @@ int w2c_selectArmyGroup(W2cTurn *t, W2cSelectedArmy *leader)
     return 1;
 }
 
-static int may_attack_city(const W2cTurn *t, int city)
+int w2c_mayAttackCity(const W2cTurn *t, int city)
 {
     int side = rules(t)->current_side, owner = rules(t)->cities[city].owner;
     if (owner == 15)
@@ -520,7 +520,7 @@ void w2c_marchComputerArmies(W2cTurn *t)
             !order || (order == 1 && (city >= map->city_count || city == player(t)->settings[0x46 / 2] ||
                                       map_class(t, map->cities[city].position) != 10));
         if (invalid || (order == 1 && (a->flags & 128) && map->cities[city].owner != map->current_side &&
-                        !may_attack_city(t, city))) {
+                        !w2c_mayAttackCity(t, city))) {
             for (int i = 0; i < 8; ++i)
                 if (s->armies[i]) {
                     s->armies[i]->orders &= 0xf0;

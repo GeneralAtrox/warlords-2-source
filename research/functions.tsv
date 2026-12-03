@@ -788,7 +788,7 @@ warlords2-classic	1.02	54f6:08c7	FUN_54f6_08c7				47
 warlords2-classic	1.02	54f6:08f6	FUN_54f6_08f6				68
 warlords2-classic	1.02	54f6:093a	FUN_54f6_093a				33
 warlords2-classic	1.02	558d:0000	ai_phase_diplomacy				2129
-warlords2-classic	1.02	558d:0851	FUN_558d_0851				198
+warlords2-classic	1.02	558d:0851	FUN_558d_0851			w2c_mayAttackCity	198
 warlords2-classic	1.02	558d:0917	FUN_558d_0917			w2c_claimNearbyRegion	343
 warlords2-classic	1.02	558d:0a6e	FUN_558d_0a6e				144
 warlords2-classic	1.02	563e:0000	ai_phase_assault				202
@@ -822,7 +822,7 @@ warlords2-classic	1.02	57ea:0a3e	FUN_57ea_0a3e			w2c_nearestArmyDistance	219
 warlords2-classic	1.02	57ea:0b19	FUN_57ea_0b19				818
 warlords2-classic	1.02	57ea:0e4b	FUN_57ea_0e4b			w2c_followRuinAllies	251
 warlords2-classic	1.02	57ea:0f46	FUN_57ea_0f46				354
-warlords2-classic	1.02	57ea:10a8	FUN_57ea_10a8				579
+warlords2-classic	1.02	57ea:10a8	FUN_57ea_10a8			w2c_findScoutAssault	579
 warlords2-classic	1.02	57ea:12eb	FUN_57ea_12eb				662
 warlords2-classic	1.02	57ea:1581	FUN_57ea_1581				205
 warlords2-classic	1.02	57ea:164e	FUN_57ea_164e				305
@@ -845,7 +845,7 @@ warlords2-classic	1.02	59bf:0cd2	FUN_59bf_0cd2				5
 warlords2-classic	1.02	59bf:0cd7	FUN_59bf_0cd7				164
 warlords2-classic	1.02	59bf:0d7b	FUN_59bf_0d7b			w2c_applyComputerCard	890
 warlords2-classic	1.02	5ad0:0000	ai_phase_move			w2c_marchComputerArmies	644
-warlords2-classic	1.02	5ad0:0284	ai_phase_move_search				468
+warlords2-classic	1.02	5ad0:0284	ai_phase_move_search			w2c_resumeComputerScouts	468
 warlords2-classic	1.02	5ad0:0458	ai_phase_move_explore				421
 warlords2-classic	1.02	5ad0:05ff	FUN_5ad0_05ff				649
 warlords2-classic	1.02	5ad0:0888	ai_phase_rescue				709
@@ -923,7 +923,7 @@ warlords2-classic	1.02	6087:0cf3	auto_str_quest_city_going_dist				521
 warlords2-classic	1.02	6087:0efc	ai_choose_target			w2c_chooseComputerHeroGoal	222
 warlords2-classic	1.02	6087:0fda	auto_str_legal_site_dist_current			w2c_findComputerRuin	542
 warlords2-classic	1.02	6087:11f8	FUN_6087_11f8				336
-warlords2-classic	1.02	6087:1348	auto_str_enemy_city_combat_dist				751
+warlords2-classic	1.02	6087:1348	auto_str_enemy_city_combat_dist			w2c_findHeroEnemyCity	751
 warlords2-classic	1.02	6087:1637	FUN_6087_1637			w2c_computerCanSearchSite	255
 warlords2-classic	1.02	6087:1736	FUN_6087_1736				165
 warlords2-classic	1.02	6087:17db	FUN_6087_17db				594
@@ -946,7 +946,7 @@ warlords2-classic	1.02	623c:11d5	ai_city_flag_check			w2c_buyFlyingProduction	24
 warlords2-classic	1.02	623c:12c9	FUN_623c_12c9				233
 warlords2-classic	1.02	623c:13b2	ai_collect_stack				289
 warlords2-classic	1.02	623c:14d3	FUN_623c_14d3				242
-warlords2-classic	1.02	623c:15c5	FUN_623c_15c5				97
+warlords2-classic	1.02	623c:15c5	FUN_623c_15c5			w2c_estimateComputerCityAttack	97
 warlords2-classic	1.02	623c:1626	FUN_623c_1626				136
 warlords2-classic	1.02	623c:16ae	FUN_623c_16ae			w2c_visibleNearArmy	94
 warlords2-classic	1.02	623c:170c	FUN_623c_170c				101
@@ -2383,7 +2383,7 @@ warlords2-classic	1.02a	54b4:08e3	FUN_54b4_08e3				47
 warlords2-classic	1.02a	54b4:0912	FUN_54b4_0912				68
 warlords2-classic	1.02a	54b4:0956	FUN_54b4_0956				33
 warlords2-classic	1.02a	554d:0000	FUN_554d_0000				2129
-warlords2-classic	1.02a	554d:0851	FUN_554d_0851				198
+warlords2-classic	1.02a	554d:0851	FUN_554d_0851			w2c_mayAttackCity	198
 warlords2-classic	1.02a	554d:0917	FUN_554d_0917			w2c_claimNearbyRegion	343
 warlords2-classic	1.02a	554d:0a6e	FUN_554d_0a6e				144
 warlords2-classic	1.02a	55fe:0000	FUN_55fe_0000				202
@@ -2417,7 +2417,7 @@ warlords2-classic	1.02a	57aa:0a3e	FUN_57aa_0a3e			w2c_nearestArmyDistance	219
 warlords2-classic	1.02a	57aa:0b19	FUN_57aa_0b19				818
 warlords2-classic	1.02a	57aa:0e4b	FUN_57aa_0e4b			w2c_followRuinAllies	251
 warlords2-classic	1.02a	57aa:0f46	FUN_57aa_0f46				354
-warlords2-classic	1.02a	57aa:10a8	FUN_57aa_10a8				579
+warlords2-classic	1.02a	57aa:10a8	FUN_57aa_10a8			w2c_findScoutAssault	579
 warlords2-classic	1.02a	57aa:12eb	FUN_57aa_12eb				662
 warlords2-classic	1.02a	57aa:1581	FUN_57aa_1581				205
 warlords2-classic	1.02a	57aa:164e	FUN_57aa_164e				305
@@ -2440,7 +2440,7 @@ warlords2-classic	1.02a	597f:0cd2	FUN_597f_0cd2				5
 warlords2-classic	1.02a	597f:0cd7	FUN_597f_0cd7				164
 warlords2-classic	1.02a	597f:0d7b	FUN_597f_0d7b			w2c_applyComputerCard	890
 warlords2-classic	1.02a	5a90:0000	FUN_5a90_0000			w2c_marchComputerArmies	657
-warlords2-classic	1.02a	5a90:0291	FUN_5a90_0291				469
+warlords2-classic	1.02a	5a90:0291	FUN_5a90_0291			w2c_resumeComputerScouts	469
 warlords2-classic	1.02a	5a90:0466	FUN_5a90_0466				424
 warlords2-classic	1.02a	5a90:060e	FUN_5a90_060e				683
 warlords2-classic	1.02a	5a90:08b9	FUN_5a90_08b9				589
@@ -2522,7 +2522,7 @@ warlords2-classic	1.02a	604a:0cf3	FUN_604a_0cf3				521
 warlords2-classic	1.02a	604a:0efc	FUN_604a_0efc			w2c_chooseComputerHeroGoal	222
 warlords2-classic	1.02a	604a:0fda	FUN_604a_0fda			w2c_findComputerRuin	542
 warlords2-classic	1.02a	604a:11f8	FUN_604a_11f8				336
-warlords2-classic	1.02a	604a:1348	FUN_604a_1348				751
+warlords2-classic	1.02a	604a:1348	FUN_604a_1348			w2c_findHeroEnemyCity	751
 warlords2-classic	1.02a	604a:1637	FUN_604a_1637			w2c_computerCanSearchSite	255
 warlords2-classic	1.02a	604a:1736	FUN_604a_1736				165
 warlords2-classic	1.02a	604a:17db	FUN_604a_17db				594
@@ -2545,7 +2545,7 @@ warlords2-classic	1.02a	61ff:11d5	FUN_61ff_11d5			w2c_buyFlyingProduction	251
 warlords2-classic	1.02a	61ff:12d0	FUN_61ff_12d0				233
 warlords2-classic	1.02a	61ff:13b9	ai_collect_stack	ai_collect_stack	upstream label		289
 warlords2-classic	1.02a	61ff:14da	FUN_61ff_14da				242
-warlords2-classic	1.02a	61ff:15cc	FUN_61ff_15cc				97
+warlords2-classic	1.02a	61ff:15cc	FUN_61ff_15cc			w2c_estimateComputerCityAttack	97
 warlords2-classic	1.02a	61ff:162d	FUN_61ff_162d				136
 warlords2-classic	1.02a	61ff:16b5	FUN_61ff_16b5			w2c_visibleNearArmy	94
 warlords2-classic	1.02a	61ff:1713	FUN_61ff_1713				101
@@ -4007,7 +4007,7 @@ warlords2-classic	1.11	5681:08e3	FUN_5681_08e3				47
 warlords2-classic	1.11	5681:0912	FUN_5681_0912				68
 warlords2-classic	1.11	5681:0956	FUN_5681_0956				33
 warlords2-classic	1.11	571a:0000	FUN_571a_0000				2129
-warlords2-classic	1.11	571a:0851	FUN_571a_0851				198
+warlords2-classic	1.11	571a:0851	FUN_571a_0851			w2c_mayAttackCity	198
 warlords2-classic	1.11	571a:0917	FUN_571a_0917			w2c_claimNearbyRegion	343
 warlords2-classic	1.11	571a:0a6e	FUN_571a_0a6e				144
 warlords2-classic	1.11	57cb:0000	FUN_57cb_0000				202
@@ -4041,7 +4041,7 @@ warlords2-classic	1.11	598c:0a40	FUN_598c_0a40			w2c_nearestArmyDistance	219
 warlords2-classic	1.11	598c:0b1b	FUN_598c_0b1b				820
 warlords2-classic	1.11	598c:0e4f	FUN_598c_0e4f			w2c_followRuinAllies	251
 warlords2-classic	1.11	598c:0f4a	FUN_598c_0f4a				354
-warlords2-classic	1.11	598c:10ac	FUN_598c_10ac				579
+warlords2-classic	1.11	598c:10ac	FUN_598c_10ac			w2c_findScoutAssault	579
 warlords2-classic	1.11	598c:12ef	FUN_598c_12ef				662
 warlords2-classic	1.11	598c:1585	FUN_598c_1585				205
 warlords2-classic	1.11	598c:1652	FUN_598c_1652				305
@@ -4065,7 +4065,7 @@ warlords2-classic	1.11	5b61:0cd7	FUN_5b61_0cd7				164
 warlords2-classic	1.11	5b61:0d7b	FUN_5b61_0d7b			w2c_applyComputerCard	849
 warlords2-classic	1.11	5b61:10cc	FUN_5b61_10cc				352
 warlords2-classic	1.11	5c85:0000	FUN_5c85_0000			w2c_marchComputerArmies	644
-warlords2-classic	1.11	5c85:0284	FUN_5c85_0284				468
+warlords2-classic	1.11	5c85:0284	FUN_5c85_0284			w2c_resumeComputerScouts	468
 warlords2-classic	1.11	5c85:0458	FUN_5c85_0458				421
 warlords2-classic	1.11	5c85:05ff	FUN_5c85_05ff				649
 warlords2-classic	1.11	5c85:0888	FUN_5c85_0888				593
@@ -4147,7 +4147,7 @@ warlords2-classic	1.11	628c:0f6c	FUN_628c_0f6c			w2c_chooseComputerHeroGoal	282
 warlords2-classic	1.11	628c:1086	FUN_628c_1086				375
 warlords2-classic	1.11	628c:11fd	FUN_628c_11fd			w2c_findComputerRuin	594
 warlords2-classic	1.11	628c:144f	FUN_628c_144f				393
-warlords2-classic	1.11	628c:15d8	FUN_628c_15d8				751
+warlords2-classic	1.11	628c:15d8	FUN_628c_15d8			w2c_findHeroEnemyCity	751
 warlords2-classic	1.11	628c:18c7	FUN_628c_18c7			w2c_computerCanSearchSite	275
 warlords2-classic	1.11	628c:19da	FUN_628c_19da				240
 warlords2-classic	1.11	628c:1aca	FUN_628c_1aca				594
@@ -4170,7 +4170,7 @@ warlords2-classic	1.11	6470:11d5	FUN_6470_11d5			w2c_buyFlyingProduction	251
 warlords2-classic	1.11	6470:12d0	FUN_6470_12d0				233
 warlords2-classic	1.11	6470:13b9	ai_collect_stack	ai_collect_stack	upstream label		289
 warlords2-classic	1.11	6470:14da	FUN_6470_14da				242
-warlords2-classic	1.11	6470:15cc	FUN_6470_15cc				97
+warlords2-classic	1.11	6470:15cc	FUN_6470_15cc			w2c_estimateComputerCityAttack	97
 warlords2-classic	1.11	6470:162d	FUN_6470_162d				136
 warlords2-classic	1.11	6470:16b5	FUN_6470_16b5			w2c_visibleNearArmy	94
 warlords2-classic	1.11	6470:1713	FUN_6470_1713				101

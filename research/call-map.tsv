@@ -2071,6 +2071,7 @@ warlords2-deluxe	2.2	arrange_city_garrison	677b:0267	677b:06b3	find_assault_corn
 warlords2-deluxe	2.2	arrange_city_garrison	677b:0267	677b:0714	disband_surplus_garrison	677b:11df	Original DOS relative CALL
 warlords2-deluxe	2.2	can_vector_army_land	9e6e:0c56	9e6e:0c66	w2d_getCityAt	8197:047e	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	cancel_assault_plan	7183:0709	7183:077f	w2d_resetAssaultPlanSlot	65ea:09ef	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	cancel_unplanted_standard_orders	899d:08e7	899d:0903	w2d_standardPlantedAt	899d:0851	Original DOS relative CALL
 warlords2-deluxe	2.2	check_hero_promotions	899d:0617	899d:069a	promote_hero	900c:0000	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	check_hero_promotions	899d:0617	899d:06d0	promote_hero	900c:0000	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	check_hero_promotions	899d:0617	899d:0706	promote_hero	900c:0000	Original DOS far CALL with overlay fixup
@@ -2155,8 +2156,10 @@ warlords2-deluxe	2.2	roll_assault_policy	65ea:0793	65ea:089c	w2d_xDice	1b9c:067b
 warlords2-deluxe	2.2	roll_assault_policy	65ea:0793	65ea:08d7	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	settle_assault_conquest	7183:1506	7183:154d	arrange_city_garrison	677b:0267	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	settle_assault_conquest	7183:1506	7183:172a	cancel_assault_plan	7183:0709	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_advanceComputerProductionTimers	9e6e:0014	9e6e:0081	cancel_unplanted_standard_orders	899d:08e7	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	w2d_advanceComputerProductionTimers	9e6e:0014	9e6e:01da	w2d_findOpenCitySquare	9e6e:0b00	Original DOS relative CALL
 warlords2-deluxe	2.2	w2d_advanceComputerProductionTimers	9e6e:0014	9e6e:01ff	can_vector_army_land	9e6e:0c56	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_advanceComputerProductionTimers	9e6e:0014	9e6e:0409	w2d_standardPlantedAt	899d:0851	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	w2d_advanceComputerProductionTimers	9e6e:0014	9e6e:041f	w2d_collectArmiesAt	7661:0087	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	w2d_advanceComputerProductionTimers	9e6e:0014	9e6e:048e	can_vector_army_land	9e6e:0c56	Original DOS relative CALL
 warlords2-deluxe	2.2	w2d_advanceComputerProductionTimers	9e6e:0014	9e6e:06e8	w2d_findOpenCitySquare	9e6e:0b00	Original DOS relative CALL
@@ -2378,6 +2381,7 @@ warlords2-deluxe	2.2.3	arrange_city_garrison	67c3:0267	67c3:06b3	find_assault_co
 warlords2-deluxe	2.2.3	arrange_city_garrison	67c3:0267	67c3:0714	disband_surplus_garrison	67c3:11df	Original DOS relative CALL
 warlords2-deluxe	2.2.3	can_vector_army_land	9eb6:0c56	9eb6:0c66	w2d_getCityAt	81df:047e	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	cancel_assault_plan	71cb:0709	71cb:077f	w2d_resetAssaultPlanSlot	6632:09ef	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	cancel_unplanted_standard_orders	89e5:08e7	89e5:0903	w2d_standardPlantedAt	89e5:0851	Original DOS relative CALL
 warlords2-deluxe	2.2.3	check_hero_promotions	89e5:0617	89e5:069a	promote_hero	9054:0000	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	check_hero_promotions	89e5:0617	89e5:06d0	promote_hero	9054:0000	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	check_hero_promotions	89e5:0617	89e5:0706	promote_hero	9054:0000	Original DOS far CALL with overlay fixup
@@ -2465,8 +2469,10 @@ warlords2-deluxe	2.2.3	roll_assault_policy	6632:0793	6632:089c	w2d_xDice	1bb7:06
 warlords2-deluxe	2.2.3	roll_assault_policy	6632:0793	6632:08d7	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	settle_assault_conquest	71cb:1506	71cb:154d	arrange_city_garrison	67c3:0267	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	settle_assault_conquest	71cb:1506	71cb:172a	cancel_assault_plan	71cb:0709	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_advanceComputerProductionTimers	9eb6:0014	9eb6:0081	cancel_unplanted_standard_orders	89e5:08e7	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	w2d_advanceComputerProductionTimers	9eb6:0014	9eb6:01da	w2d_findOpenCitySquare	9eb6:0b00	Original DOS relative CALL
 warlords2-deluxe	2.2.3	w2d_advanceComputerProductionTimers	9eb6:0014	9eb6:01ff	can_vector_army_land	9eb6:0c56	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_advanceComputerProductionTimers	9eb6:0014	9eb6:0409	w2d_standardPlantedAt	89e5:0851	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	w2d_advanceComputerProductionTimers	9eb6:0014	9eb6:041f	w2d_collectArmiesAt	76a9:0087	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	w2d_advanceComputerProductionTimers	9eb6:0014	9eb6:048e	can_vector_army_land	9eb6:0c56	Original DOS relative CALL
 warlords2-deluxe	2.2.3	w2d_advanceComputerProductionTimers	9eb6:0014	9eb6:06e8	w2d_findOpenCitySquare	9eb6:0b00	Original DOS relative CALL
@@ -2688,6 +2694,7 @@ warlords2-deluxe	2.2.4	arrange_city_garrison	67c5:0267	67c5:06b3	find_assault_co
 warlords2-deluxe	2.2.4	arrange_city_garrison	67c5:0267	67c5:0714	disband_surplus_garrison	67c5:11df	Original DOS relative CALL
 warlords2-deluxe	2.2.4	can_vector_army_land	9eb8:0c56	9eb8:0c66	w2d_getCityAt	81e1:047e	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	cancel_assault_plan	71cd:0709	71cd:077f	w2d_resetAssaultPlanSlot	6634:09ef	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	cancel_unplanted_standard_orders	89e7:08e7	89e7:0903	w2d_standardPlantedAt	89e7:0851	Original DOS relative CALL
 warlords2-deluxe	2.2.4	check_hero_promotions	89e7:0617	89e7:069a	promote_hero	9056:0000	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	check_hero_promotions	89e7:0617	89e7:06d0	promote_hero	9056:0000	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	check_hero_promotions	89e7:0617	89e7:0706	promote_hero	9056:0000	Original DOS far CALL with overlay fixup
@@ -2775,8 +2782,10 @@ warlords2-deluxe	2.2.4	roll_assault_policy	6634:0793	6634:089c	w2d_xDice	1bb7:06
 warlords2-deluxe	2.2.4	roll_assault_policy	6634:0793	6634:08d7	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	settle_assault_conquest	71cd:1506	71cd:154d	arrange_city_garrison	67c5:0267	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	settle_assault_conquest	71cd:1506	71cd:172a	cancel_assault_plan	71cd:0709	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:0081	cancel_unplanted_standard_orders	89e7:08e7	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:01da	w2d_findOpenCitySquare	9eb8:0b00	Original DOS relative CALL
 warlords2-deluxe	2.2.4	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:01ff	can_vector_army_land	9eb8:0c56	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:0409	w2d_standardPlantedAt	89e7:0851	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:041f	w2d_collectArmiesAt	76ab:0087	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:048e	can_vector_army_land	9eb8:0c56	Original DOS relative CALL
 warlords2-deluxe	2.2.4	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:06e8	w2d_findOpenCitySquare	9eb8:0b00	Original DOS relative CALL
@@ -2998,6 +3007,7 @@ warlords2-deluxe	2.2.4-fast-pc	arrange_city_garrison	67c5:0267	67c5:06b3	find_as
 warlords2-deluxe	2.2.4-fast-pc	arrange_city_garrison	67c5:0267	67c5:0714	disband_surplus_garrison	67c5:11df	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	can_vector_army_land	9eb8:0c56	9eb8:0c66	w2d_getCityAt	81e1:047e	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	cancel_assault_plan	71cd:0709	71cd:077f	w2d_resetAssaultPlanSlot	6634:09ef	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	cancel_unplanted_standard_orders	89e7:08e7	89e7:0903	w2d_standardPlantedAt	89e7:0851	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	check_hero_promotions	89e7:0617	89e7:069a	promote_hero	9056:0000	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	check_hero_promotions	89e7:0617	89e7:06d0	promote_hero	9056:0000	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	check_hero_promotions	89e7:0617	89e7:0706	promote_hero	9056:0000	Original DOS far CALL with overlay fixup
@@ -3085,8 +3095,10 @@ warlords2-deluxe	2.2.4-fast-pc	roll_assault_policy	6634:0793	6634:089c	w2d_xDice
 warlords2-deluxe	2.2.4-fast-pc	roll_assault_policy	6634:0793	6634:08d7	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	settle_assault_conquest	71cd:1506	71cd:154d	arrange_city_garrison	67c5:0267	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	settle_assault_conquest	71cd:1506	71cd:172a	cancel_assault_plan	71cd:0709	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:0081	cancel_unplanted_standard_orders	89e7:08e7	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:01da	w2d_findOpenCitySquare	9eb8:0b00	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:01ff	can_vector_army_land	9eb8:0c56	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:0409	w2d_standardPlantedAt	89e7:0851	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:041f	w2d_collectArmiesAt	76ab:0087	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:048e	can_vector_army_land	9eb8:0c56	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_advanceComputerProductionTimers	9eb8:0014	9eb8:06e8	w2d_findOpenCitySquare	9eb8:0b00	Original DOS relative CALL
@@ -3309,6 +3321,7 @@ warlords2-deluxe	2.2.5-demo	arrange_city_garrison	67af:0267	67af:06b3	find_assau
 warlords2-deluxe	2.2.5-demo	arrange_city_garrison	67af:0267	67af:0714	disband_surplus_garrison	67af:11df	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	can_vector_army_land	9d90:0c56	9d90:0c66	w2d_getCityAt	80dc:047a	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	cancel_assault_plan	71b7:0709	71b7:077f	w2d_resetAssaultPlanSlot	661e:09ef	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	cancel_unplanted_standard_orders	88e1:08e7	88e1:0903	w2d_standardPlantedAt	88e1:0851	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	check_hero_promotions	88e1:0617	88e1:069a	promote_hero	8f50:0000	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	check_hero_promotions	88e1:0617	88e1:06d0	promote_hero	8f50:0000	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	check_hero_promotions	88e1:0617	88e1:0706	promote_hero	8f50:0000	Original DOS far CALL with overlay fixup
@@ -3396,8 +3409,10 @@ warlords2-deluxe	2.2.5-demo	roll_assault_policy	661e:0793	661e:089c	w2d_xDice	1a
 warlords2-deluxe	2.2.5-demo	roll_assault_policy	661e:0793	661e:08d7	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	settle_assault_conquest	71b7:1506	71b7:154d	arrange_city_garrison	67af:0267	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	settle_assault_conquest	71b7:1506	71b7:172a	cancel_assault_plan	71b7:0709	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_advanceComputerProductionTimers	9d90:0014	9d90:0081	cancel_unplanted_standard_orders	88e1:08e7	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	w2d_advanceComputerProductionTimers	9d90:0014	9d90:01da	w2d_findOpenCitySquare	9d90:0b00	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	w2d_advanceComputerProductionTimers	9d90:0014	9d90:01ff	can_vector_army_land	9d90:0c56	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_advanceComputerProductionTimers	9d90:0014	9d90:0409	w2d_standardPlantedAt	88e1:0851	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	w2d_advanceComputerProductionTimers	9d90:0014	9d90:041f	w2d_collectArmiesAt	7695:0087	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	w2d_advanceComputerProductionTimers	9d90:0014	9d90:048e	can_vector_army_land	9d90:0c56	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	w2d_advanceComputerProductionTimers	9d90:0014	9d90:06e8	w2d_findOpenCitySquare	9d90:0b00	Original DOS relative CALL
@@ -3620,6 +3635,7 @@ warlords2-deluxe	2.2.6	arrange_city_garrison	67ee:0267	67ee:06b3	find_assault_co
 warlords2-deluxe	2.2.6	arrange_city_garrison	67ee:0267	67ee:0714	disband_surplus_garrison	67ee:11df	Original DOS relative CALL
 warlords2-deluxe	2.2.6	can_vector_army_land	9ee3:0c56	9ee3:0c66	w2d_getCityAt	820d:047a	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	cancel_assault_plan	71f6:0709	71f6:077f	w2d_resetAssaultPlanSlot	665d:09ef	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	cancel_unplanted_standard_orders	8a12:08e7	8a12:0903	w2d_standardPlantedAt	8a12:0851	Original DOS relative CALL
 warlords2-deluxe	2.2.6	check_hero_promotions	8a12:0617	8a12:069a	promote_hero	9081:0000	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	check_hero_promotions	8a12:0617	8a12:06d0	promote_hero	9081:0000	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	check_hero_promotions	8a12:0617	8a12:0706	promote_hero	9081:0000	Original DOS far CALL with overlay fixup
@@ -3708,8 +3724,10 @@ warlords2-deluxe	2.2.6	roll_assault_policy	665d:0793	665d:089c	w2d_xDice	1a59:06
 warlords2-deluxe	2.2.6	roll_assault_policy	665d:0793	665d:08d7	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	settle_assault_conquest	71f6:1506	71f6:154d	arrange_city_garrison	67ee:0267	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	settle_assault_conquest	71f6:1506	71f6:172a	cancel_assault_plan	71f6:0709	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_advanceComputerProductionTimers	9ee3:0014	9ee3:0081	cancel_unplanted_standard_orders	8a12:08e7	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	w2d_advanceComputerProductionTimers	9ee3:0014	9ee3:01da	w2d_findOpenCitySquare	9ee3:0b00	Original DOS relative CALL
 warlords2-deluxe	2.2.6	w2d_advanceComputerProductionTimers	9ee3:0014	9ee3:01ff	can_vector_army_land	9ee3:0c56	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_advanceComputerProductionTimers	9ee3:0014	9ee3:0409	w2d_standardPlantedAt	8a12:0851	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	w2d_advanceComputerProductionTimers	9ee3:0014	9ee3:041f	w2d_collectArmiesAt	76d4:0087	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	w2d_advanceComputerProductionTimers	9ee3:0014	9ee3:048e	can_vector_army_land	9ee3:0c56	Original DOS relative CALL
 warlords2-deluxe	2.2.6	w2d_advanceComputerProductionTimers	9ee3:0014	9ee3:06e8	w2d_findOpenCitySquare	9ee3:0b00	Original DOS relative CALL

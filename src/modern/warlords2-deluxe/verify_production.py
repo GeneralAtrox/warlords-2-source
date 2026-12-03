@@ -6,7 +6,7 @@ import ctypes as ct
 from pathlib import Path
 import struct
 from unicorn import UC_HOOK_CODE
-from unicorn.x86_const import UC_X86_REG_AX, UC_X86_REG_BP, UC_X86_REG_DI, UC_X86_REG_DS, UC_X86_REG_SI
+from unicorn.x86_const import UC_X86_REG_AX, UC_X86_REG_BP, UC_X86_REG_DI, UC_X86_REG_DS, UC_X86_REG_SI, UC_X86_REG_SS
 from verify_assaults import Assault, Cities, CityRecord, far
 from verify_armies import Army, ArmyMap
 from verify_combat import Combat, Controller, EDITIONS, Gameplay, I16, STACK, U8, native_library
@@ -23,7 +23,8 @@ class Report(ct.Structure):
 
 class Production(ct.Structure):
     _fields_=[('world',ct.POINTER(Victory)),('capacity',I16),('bonus',I16),('scratch',Army),
-              ('context',ct.c_void_p),('send',SEND),('refresh',REFRESH),('view',I16),('draw',DRAW),('report_count',I16),('reports',Report*100)]
+              ('context',ct.c_void_p),('send',SEND),('refresh',REFRESH),('view',I16),('draw',DRAW),('report_count',I16),('reports',Report*100),
+              ('items',ct.POINTER(U8)),('roads',ct.POINTER(U8)),('initial_standard_block',I16)]
 
 class SavedSession(ct.Structure):
     _fields_=[('p',Production),('world',Victory),('game',Assault),('map',ArmyMap),('levels',I16*8),
@@ -235,7 +236,7 @@ class ProductionOracle(Cities):
                 fields=[d.cpu.mem_read(report_base+off+i,1)[0] for off in (0,100,200,300)]
                 # Retail stores a pointer to temporary returned production data. The
                 # portable report retains the slot actually synchronized in command 0x11.
-                assert fields==[r.kind,r.unit,r.city,r.destination&255] and r.army==index
+                assert fields==[r.kind,r.unit,r.city,r.destination&255] and r.army==index, (fields,r.kind,r.unit,r.city,r.destination,r.army,index)
         self.check()
         return count
 
@@ -405,7 +406,7 @@ def synthetic_cases(o):
                 runs+=1
     return runs
 
-def city_vector_case(o):
+def vector_case(o, standard=None):
     cities=bytearray(130)
     for i in range(2):
         struct.pack_into('<hh',cities,65*i,14+8*i,10)
@@ -413,8 +414,14 @@ def city_vector_case(o):
     cities[22]=4
     cities[26]=4
     cities[44:46]=bytes((4,1))
-    struct.pack_into('<hhh',cities,49,1,22,10)
-    o.fixture(bytes(cities),bytes(34944)+initial_armies(),0,3,100,0)
+    target=22 if standard is None else 32
+    delivery=(22,10) if standard is None else (-2,-2)
+    struct.pack_into('<hhh',cities,49,1,*delivery)
+    occupied={'enemy':1,'full':8,'room':7}.get(standard,0)
+    records=bytearray(initial_armies())
+    for i in range(occupied):
+        struct.pack_into('<hhbb',records,22*i,target,10,1,2 if standard=='enemy' else 3)
+    o.fixture(bytes(cities),bytes(34944)+records,occupied,3,100,0)
     o.game.movement_cities=(City*2)(City(Point(14,10),3),City(Point(22,10),3))
     o.map.finder=ct.pointer(Finder())
     o.map.types=(U8*29)()
@@ -427,10 +434,60 @@ def city_vector_case(o):
     offset=code.index(bytes.fromhex('80bf'))+2
     transport=struct.unpack_from('<H',code,offset)[0]
     o.dos.cpu.mem_write(o.c.ds+transport+6*4,bytes([1]))
+    if standard is not None:
+        code=bytes(o.dos.cpu.mem_read(seg*16+0x14,2074))
+        signature=bytes.fromhex('9a5108')
+        assert code.count(signature)==1
+        off=code.index(signature)
+        standard_entry=struct.unpack_from('<H',code,off+3)[0]*16+0x851
+        # Match both possible inputs of the original uninitialized enemy flag.
+        o.prod.initial_standard_block=255 if standard=='stale' else 0
+        def stack_input(cpu,*_):
+            frame=16*cpu.reg_read(UC_X86_REG_SS)+cpu.reg_read(UC_X86_REG_BP)
+            o.c.write(frame-24,o.prod.initial_standard_block)
+        frame_ready=seg*16+0x1a
+        assert o.dos.cpu.mem_read(frame_ready-3,3)==bytes.fromhex('83ec1c')
+        o.dos.cpu.hook_add(UC_HOOK_CODE,stack_input,begin=frame_ready,end=frame_ready)
+        assert standard_entry==o.dos.location('standardPlantedAt')
+        road_base=o.dos.word(standard_entry+0x4e)*16
+        o.prod.items=(U8*(29*8))()
+        o.prod.roads=(U8*17472)()
+        item=bytearray(29)
+        item[22]=1
+        struct.pack_into('<hh',item,25,target,10)
+        ct.memmove(ct.addressof(o.prod.items.contents)+3*29, bytes(item), 29)
+        o.dos.cpu.mem_write(o.core.gs+0xce9+3*29,bytes(item))
+        bits=0 if standard=='absent' else 0x40
+        o.prod.roads[1120+target]=bits
+        o.dos.cpu.mem_write(road_base+1120+target,bytes([bits]))
+        fn=o.lib.w2d_standardPlantedAt
+        fn.argtypes=[ct.POINTER(Production),ct.c_int,ct.POINTER(Point)]
+        for side in range(8):
+            planted,_=o.dos.run('standardPlantedAt',side,0x6100,STACK>>4,0x6102,STACK>>4)
+            point=Point()
+            assert fn(ct.byref(o.prod),side,ct.byref(point))==planted
+            assert (point.x,point.y)==struct.unpack('<hh',o.dos.cpu.mem_read(STACK+0x6100,4))
+    if standard=='absent':
+        assert o.turn(2)==1 and o.prod.reports[0].kind==2
+        assert bytes(o.cities[0])[49:55]==struct.pack('<hhh',0,-2,-2)
+        return
     assert o.turn(2)==1 and o.prod.reports[0].kind==1
-    assert o.turn(3)==0 and o.armies[0].bytes14[2]==102
+    if standard=='unplanted':
+        o.prod.roads[1120+target]=0
+        o.dos.cpu.mem_write(road_base+1120+target,bytes([0]))
+    if standard=='carried':
+        o.prod.items[3*29+22]=3
+        o.dos.cpu.mem_write(o.core.gs+0xce9+3*29+22,bytes([3]))
+    assert o.prod.reports[0].destination==(1 if standard is None else 103)
+    assert o.turn(3)==0 and o.armies[occupied].bytes14[2]==102
+    if standard in ('enemy','full','unplanted','carried','stale'):
+        assert o.turn(4)==0 and o.armies[occupied].position.x==-1 and o.armies[occupied].bytes14[2]==101
+        assert o.turn(5)==0 and o.armies[occupied].bytes14[2]==102
+        assert o.turn(6)==2
+        assert (o.armies[occupied].position.x,o.armies[occupied].position.y)==(14,10)
+        return
     assert o.turn(4)==1 and o.prod.reports[0].kind==0
-    assert (o.armies[0].position.x,o.armies[0].position.y)==(22,10)
+    assert (o.armies[occupied].position.x,o.armies[occupied].position.y)==(target,10)
 
 
 def scenario_case(oracle,path):
@@ -498,7 +555,8 @@ def main():
     lib=setup_library(a.library)
     for edition in ((a.edition,) if a.edition else EDITIONS):
         o=ProductionOracle(lib,a.research,edition);compare_open_city_squares(o);compare_hero_arrivals(o);first_case(o)
-        city_vector_case(o)
+        for standard in (None,'planted','unplanted','carried','enemy','full','room','stale','absent'):
+            vector_case(ProductionOracle(lib,a.research,edition),standard)
         synthetic=synthetic_cases(o)
         direct=direct_recruits(o)
         read_saved_banks(lib,a.research,edition,a.research/'references/tournament/A19T21S1.SAV')
@@ -510,6 +568,6 @@ def main():
             for path in paths:
                 try:scenarios+=scenario_case(o,path)
                 except Exception as e:raise AssertionError((edition,path)) from e
-        print(f'{edition}: {synthetic+1} synthetic sequences, {direct} direct recruits, {count} tournament save cases ({units} recruits), {scenarios} scenario production orders passed.',flush=True)
+        print(f'{edition}: {synthetic+1} synthetic sequences, nine vector routes, {direct} direct recruits, {count} tournament save cases ({units} recruits), {scenarios} scenario production orders passed.',flush=True)
 
 if __name__=='__main__':main()

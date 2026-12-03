@@ -61,6 +61,8 @@ int w2d_bindLocalPosition(W2DSavedCitySession *s, const char prefix[8])
     s->world.panel.city = -1;
     s->production.world = &s->world;
     s->production.capacity = 1000;
+    s->production.items = g + 0xce9;
+    s->production.roads = s->player->roads;
     s->production.strength_bonus = w2d_savedWord(g + 0xf0 + 2 * side);
     memcpy(s->scenario, prefix, 8);
     s->scenario[8] = 0;

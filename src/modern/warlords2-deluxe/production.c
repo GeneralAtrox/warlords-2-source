@@ -231,10 +231,53 @@ static void advance_city_timer(W2DProduction *p, int16_t index)
     send(p, 0x14, index);
 }
 
+int w2d_isArmyInTransit(const W2DArmy *army)
+{
+    return (army->position.x==-1 || army->position.x==-2) && army->position.y==-1 &&
+           (army->bytes14to17[2]==101 || army->bytes14to17[2]==102);
+}
+
 int w2d_isCityVector(const W2DArmy *army)
 {
-    return army->position.x==-1 && army->position.y==-1 &&
-           (army->bytes14to17[2]==101 || army->bytes14to17[2]==102);
+    return army->position.x == -1 && w2d_isArmyInTransit(army);
+}
+
+static int vector_destination(const W2DProduction *p, const uint8_t *city)
+{
+    if (!read16(city + VECTOR)) return -1;
+    const W2DAssaultState *game = p->world->game;
+    int destination = w2d_getCityAt(game->movement_cities, game->city_count,
+                                    read16(city + VECTOR + 2), read16(city + VECTOR + 4));
+    return destination < 0 ? 100 + p->world->side : destination;
+}
+
+int w2d_standardPlantedAt(const W2DProduction *p, int side, W2DPoint *at)
+{
+    at->x = at->y = -1;
+    if (!p->items || !p->roads || side < 0 || side >= 8) return 0;
+    const uint8_t *item = p->items + 29 * side;
+    at->x = read16(item + 25);
+    at->y = read16(item + 27);
+    if (item[22] == 1 && at->x >= 0 && at->x < W2D_MAP_WIDTH &&
+        at->y >= 0 && at->y < W2D_MAP_HEIGHT &&
+        (p->roads[(unsigned)at->y * W2D_MAP_WIDTH + at->x] & 0x40))
+        return 1;
+    at->x = at->y = -1;
+    return 0;
+}
+
+static void cancel_unplanted_standard_orders(W2DProduction *p)
+{
+    W2DPoint at;
+    if (!p->items || !p->roads || w2d_standardPlantedAt(p, p->world->side, &at)) return;
+    W2DAssaultState *game = p->world->game;
+    for (int i = 0; i < game->city_count; ++i) {
+        uint8_t *city = game->cities[i].bytes;
+        if (city[OWNER] == p->world->side && read16(city + VECTOR + 2) == -2) {
+            city[VECTOR] = 0;
+            city[VECTOR + 1] = 0;
+        }
+    }
 }
 
 static int can_vector_army_land(const W2DArmyMap *map, const W2DArmy *army, W2DPoint at)
@@ -246,7 +289,24 @@ static int can_vector_army_land(const W2DArmyMap *map, const W2DArmy *army, W2DP
     return map->finder->table.class_costs[terrain]>=1;
 }
 
-static void arrive_city_vector(W2DProduction *p, int16_t index)
+static int standard_has_space(const W2DProduction *p, W2DPoint *at, int *blocked)
+{
+    if (!w2d_standardPlantedAt(p, p->world->side, at)) return 0;
+    const W2DArmyMap *map = p->world->map;
+    int count = 0;
+    for (int i = map->army_count; i-- > 0;) {
+        const W2DArmy *army = map->armies + i;
+        if (army->position.x != at->x || army->position.y != at->y) continue;
+        if (army->owner != p->world->side) *blocked = 1;
+        if (++count == 8) return 0;
+    }
+    if (*blocked) return 0;
+    const W2DAssaultState *game = p->world->game;
+    int city = w2d_getCityAt(game->movement_cities, game->city_count, at->x, at->y);
+    return city < 0 || game->cities[city].bytes[OWNER] == p->world->side;
+}
+
+static void arrive_vectored_army(W2DProduction *p, int16_t index, int *standard_blocked)
 {
     const W2DVictory *world=p->world;
     W2DArmyMap *map=world->map;
@@ -254,10 +314,12 @@ static void arrive_city_vector(W2DProduction *p, int16_t index)
     int destination=army->bytes14to17[1]>>1;
     int origin=(int8_t)army->bytes8to11[1];
     W2DPoint at;
-    if (destination<world->game->city_count &&
-        world->game->cities[destination].bytes[OWNER]==world->side &&
-        w2d_findOpenCitySquare(map,world->game->cities[destination].bytes,&at) &&
-        can_vector_army_land(map,army,at)) {
+    int standard = army->position.x == -2;
+    int space = standard ? standard_has_space(p, &at, standard_blocked) :
+        destination < world->game->city_count &&
+        world->game->cities[destination].bytes[OWNER] == world->side &&
+        w2d_findOpenCitySquare(map, world->game->cities[destination].bytes, &at);
+    if (space && can_vector_army_land(map,army,at)) {
         army->position=at;
         army->bytes14to17[0]&=0xf0;
         army->bytes14to17[1]&=1;
@@ -265,6 +327,7 @@ static void arrive_city_vector(W2DProduction *p, int16_t index)
         if (world->player_levels[world->side])
             w2d_installNewArmy(p,index,army);
     } else if (origin>=0 && origin<world->game->city_count && destination!=origin) {
+        army->position.x=-1;
         army->bytes14to17[1]=(army->bytes14to17[1]&1)|(uint8_t)(origin<<1);
         army->bytes14to17[2]=101;
     } else {
@@ -278,10 +341,12 @@ static void arrive_city_vector(W2DProduction *p, int16_t index)
 void w2d_advanceComputerProductionTimers(W2DProduction *p)
 {
     const W2DVictory *world = p->world;
+    cancel_unplanted_standard_orders(p);
+    int standard_blocked = p->initial_standard_block;
     for (int16_t i=world->map->army_count; i-- > 0;) {
         W2DArmy *army=world->map->armies+i;
-        if (army->owner!=world->side || !w2d_isCityVector(army)) continue;
-        if (army->bytes14to17[2]==102) arrive_city_vector(p,i);
+        if (army->owner!=world->side || !w2d_isArmyInTransit(army)) continue;
+        if (army->bytes14to17[2]==102) arrive_vectored_army(p,i,&standard_blocked);
         else {
             army->bytes14to17[2]=102;
             send(p,0x13,i);
@@ -294,10 +359,7 @@ void w2d_advanceComputerProductionTimers(W2DProduction *p)
         advance_city_timer(p, i);
         if (!city[LEFT] && world->game->gold[world->side] > 0) {
             W2DPoint at={0,0};
-            int destination=-1;
-            if (read16(city+VECTOR))
-                destination=w2d_getCityAt(world->game->movement_cities,world->game->city_count,
-                    read16(city+VECTOR+2),read16(city+VECTOR+4));
+            int destination=vector_destination(p,city);
             if (destination>=0 || w2d_findOpenCitySquare(world->map,city,&at))
                 w2d_recruitCityArmy(p,i,at,(int16_t)destination);
         }
@@ -318,13 +380,16 @@ int16_t w2d_runLocalCityProduction(W2DProduction *p, int16_t game_turn)
         return 0;
     int free_records = 0, due = 0;
     int arrivals = 0;
+    W2DPoint standard;
+    int planted = w2d_standardPlantedAt(p,v->side,&standard);
     for (int j = 0; j < p->capacity; ++j) {
         W2DArmy *a = &m->armies[j];
         if (a->owner == -1)
             ++free_records;
         if (j < m->army_count && a->owner == v->side && a->position.x < 0 && a->position.y == -1 &&
             (a->bytes14to17[2] == 101 || a->bytes14to17[2] == 102)) {
-            if (!w2d_isCityVector(a)) return -1;
+            if (!w2d_isArmyInTransit(a)) return -1;
+            if (a->position.x == -2 && (!p->items || !p->roads || !g->movement_cities)) return -1;
             if (a->bytes14to17[2] == 102 && (!m->finder || !m->type_transport)) return -1;
             arrivals += a->bytes14to17[2] == 102;
         }
@@ -335,27 +400,28 @@ int16_t w2d_runLocalCityProduction(W2DProduction *p, int16_t game_turn)
             continue;
         int vector=read16(city + VECTOR);
         if (vector && (!g->movement_cities ||
-            w2d_getCityAt(g->movement_cities,g->city_count,read16(city+VECTOR+2),read16(city+VECTOR+4))<0))
-            return -1;
+            (vector_destination(p,city) >= 100 && (!p->items || !p->roads)))) return -1;
         if (city[LEFT] == 1 && g->gold[v->side] > 0) {
             W2DPoint at;
-            if (vector || w2d_findOpenCitySquare(m, city, &at))
+            if ((vector && (read16(city+VECTOR+2)!=-2 || planted)) || w2d_findOpenCitySquare(m, city, &at))
                 ++due;
         }
     }
     /* A full DOS roster makes the original report dereference a failed allocation. */
     if (due > free_records || arrivals+due>100)
         return -1;
+    cancel_unplanted_standard_orders(p);
+    int standard_blocked = p->initial_standard_block;
     for (int16_t i=m->army_count; i-- > 0;) {
         W2DArmy *army=m->armies+i;
-        if (army->owner!=v->side || !w2d_isCityVector(army)) continue;
+        if (army->owner!=v->side || !w2d_isArmyInTransit(army)) continue;
         if (army->bytes14to17[2]==101) {
             army->bytes14to17[2]=102;
             send(p,0x13,i);
             continue;
         }
         int destination=army->bytes14to17[1]>>1;
-        arrive_city_vector(p,i);
+        arrive_vectored_army(p,i,&standard_blocked);
         if (army->position.x>=0) {
             W2DProductionReport *report=&p->reports[total++];
             report->kind=0;
@@ -372,10 +438,7 @@ int16_t w2d_runLocalCityProduction(W2DProduction *p, int16_t game_turn)
         advance_city_timer(p, i);
         if (city->bytes[LEFT] == 0 && g->gold[v->side] > 0) {
             W2DPoint at={0,0};
-            int16_t destination=-1;
-            if (read16(city->bytes+VECTOR))
-                destination=w2d_getCityAt(g->movement_cities,g->city_count,
-                    read16(city->bytes+VECTOR+2),read16(city->bytes+VECTOR+4));
+            int16_t destination=(int16_t)vector_destination(p,city->bytes);
             if (destination>=0 || w2d_findOpenCitySquare(m, city->bytes, &at)) {
                 W2DProductionReport *report = &p->reports[total++];
                 report->kind = destination>=0 ? 1 : 2;

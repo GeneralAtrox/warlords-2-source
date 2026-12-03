@@ -6454,8 +6454,8 @@ warlords2-deluxe	2.2	899d:0587	FUN_899d_0587			w2d_awardHeroExperience	144
 warlords2-deluxe	2.2	899d:0617	FUN_899d_0617			check_hero_promotions	261
 warlords2-deluxe	2.2	899d:071c	FUN_899d_071c				127
 warlords2-deluxe	2.2	899d:079b	FUN_899d_079b				182
-warlords2-deluxe	2.2	899d:0851	FUN_899d_0851				150
-warlords2-deluxe	2.2	899d:08e7	FUN_899d_08e7				146
+warlords2-deluxe	2.2	899d:0851	FUN_899d_0851			w2d_standardPlantedAt	150
+warlords2-deluxe	2.2	899d:08e7	FUN_899d_08e7			cancel_unplanted_standard_orders	146
 warlords2-deluxe	2.2	899d:0979	FUN_899d_0979			read_hero_name	370
 warlords2-deluxe	2.2	899d:0aeb	FUN_899d_0aeb			w2d_prepareInstalledLaterHeroOffer	939
 warlords2-deluxe	2.2	899d:0e96	FUN_899d_0e96			w2d_answerLaterHero	52
@@ -8898,8 +8898,8 @@ warlords2-deluxe	2.2.3	89e5:0587	FUN_89e5_0587			w2d_awardHeroExperience	144
 warlords2-deluxe	2.2.3	89e5:0617	FUN_89e5_0617			check_hero_promotions	261
 warlords2-deluxe	2.2.3	89e5:071c	FUN_89e5_071c				127
 warlords2-deluxe	2.2.3	89e5:079b	FUN_89e5_079b				182
-warlords2-deluxe	2.2.3	89e5:0851	FUN_89e5_0851				150
-warlords2-deluxe	2.2.3	89e5:08e7	FUN_89e5_08e7				146
+warlords2-deluxe	2.2.3	89e5:0851	FUN_89e5_0851			w2d_standardPlantedAt	150
+warlords2-deluxe	2.2.3	89e5:08e7	FUN_89e5_08e7			cancel_unplanted_standard_orders	146
 warlords2-deluxe	2.2.3	89e5:0979	FUN_89e5_0979			read_hero_name	370
 warlords2-deluxe	2.2.3	89e5:0aeb	FUN_89e5_0aeb			w2d_prepareInstalledLaterHeroOffer	939
 warlords2-deluxe	2.2.3	89e5:0e96	FUN_89e5_0e96			w2d_answerLaterHero	52
@@ -11357,8 +11357,8 @@ warlords2-deluxe	2.2.4	89e7:0587	FUN_89e7_0587			w2d_awardHeroExperience	144
 warlords2-deluxe	2.2.4	89e7:0617	FUN_89e7_0617			check_hero_promotions	261
 warlords2-deluxe	2.2.4	89e7:071c	FUN_89e7_071c				127
 warlords2-deluxe	2.2.4	89e7:079b	FUN_89e7_079b				182
-warlords2-deluxe	2.2.4	89e7:0851	FUN_89e7_0851				150
-warlords2-deluxe	2.2.4	89e7:08e7	FUN_89e7_08e7				146
+warlords2-deluxe	2.2.4	89e7:0851	FUN_89e7_0851			w2d_standardPlantedAt	150
+warlords2-deluxe	2.2.4	89e7:08e7	FUN_89e7_08e7			cancel_unplanted_standard_orders	146
 warlords2-deluxe	2.2.4	89e7:0979	FUN_89e7_0979			read_hero_name	370
 warlords2-deluxe	2.2.4	89e7:0aeb	FUN_89e7_0aeb			w2d_prepareInstalledLaterHeroOffer	784
 warlords2-deluxe	2.2.4	89e7:0e96	FUN_89e7_0e96			w2d_answerLaterHero	52
@@ -13836,8 +13836,8 @@ warlords2-deluxe	2.2.4-fast-pc	89e7:0587	FUN_89e7_0587			w2d_awardHeroExperience
 warlords2-deluxe	2.2.4-fast-pc	89e7:0617	FUN_89e7_0617			check_hero_promotions	261
 warlords2-deluxe	2.2.4-fast-pc	89e7:071c	FUN_89e7_071c				127
 warlords2-deluxe	2.2.4-fast-pc	89e7:079b	FUN_89e7_079b				182
-warlords2-deluxe	2.2.4-fast-pc	89e7:0851	FUN_89e7_0851				150
-warlords2-deluxe	2.2.4-fast-pc	89e7:08e7	FUN_89e7_08e7				146
+warlords2-deluxe	2.2.4-fast-pc	89e7:0851	FUN_89e7_0851			w2d_standardPlantedAt	150
+warlords2-deluxe	2.2.4-fast-pc	89e7:08e7	FUN_89e7_08e7			cancel_unplanted_standard_orders	146
 warlords2-deluxe	2.2.4-fast-pc	89e7:0979	FUN_89e7_0979			read_hero_name	370
 warlords2-deluxe	2.2.4-fast-pc	89e7:0aeb	FUN_89e7_0aeb			w2d_prepareInstalledLaterHeroOffer	939
 warlords2-deluxe	2.2.4-fast-pc	89e7:0e96	FUN_89e7_0e96			w2d_answerLaterHero	52
@@ -16272,8 +16272,8 @@ warlords2-deluxe	2.2.5-demo	88e1:0587	FUN_88e1_0587			w2d_awardHeroExperience	14
 warlords2-deluxe	2.2.5-demo	88e1:0617	FUN_88e1_0617			check_hero_promotions	261
 warlords2-deluxe	2.2.5-demo	88e1:071c	FUN_88e1_071c				127
 warlords2-deluxe	2.2.5-demo	88e1:079b	FUN_88e1_079b				182
-warlords2-deluxe	2.2.5-demo	88e1:0851	FUN_88e1_0851				150
-warlords2-deluxe	2.2.5-demo	88e1:08e7	FUN_88e1_08e7				146
+warlords2-deluxe	2.2.5-demo	88e1:0851	FUN_88e1_0851			w2d_standardPlantedAt	150
+warlords2-deluxe	2.2.5-demo	88e1:08e7	FUN_88e1_08e7			cancel_unplanted_standard_orders	146
 warlords2-deluxe	2.2.5-demo	88e1:0979	FUN_88e1_0979			read_hero_name	370
 warlords2-deluxe	2.2.5-demo	88e1:0aeb	FUN_88e1_0aeb			w2d_prepareInstalledLaterHeroOffer	939
 warlords2-deluxe	2.2.5-demo	88e1:0e96	FUN_88e1_0e96			w2d_answerLaterHero	52
@@ -18710,8 +18710,8 @@ warlords2-deluxe	2.2.6	8a12:0587	FUN_8a12_0587			w2d_awardHeroExperience	144
 warlords2-deluxe	2.2.6	8a12:0617	FUN_8a12_0617			check_hero_promotions	261
 warlords2-deluxe	2.2.6	8a12:071c	FUN_8a12_071c				127
 warlords2-deluxe	2.2.6	8a12:079b	FUN_8a12_079b				182
-warlords2-deluxe	2.2.6	8a12:0851	FUN_8a12_0851				150
-warlords2-deluxe	2.2.6	8a12:08e7	FUN_8a12_08e7				146
+warlords2-deluxe	2.2.6	8a12:0851	FUN_8a12_0851			w2d_standardPlantedAt	150
+warlords2-deluxe	2.2.6	8a12:08e7	FUN_8a12_08e7			cancel_unplanted_standard_orders	146
 warlords2-deluxe	2.2.6	8a12:0979	FUN_8a12_0979			read_hero_name	370
 warlords2-deluxe	2.2.6	8a12:0aeb	FUN_8a12_0aeb			w2d_prepareInstalledLaterHeroOffer	939
 warlords2-deluxe	2.2.6	8a12:0e96	FUN_8a12_0e96			w2d_answerLaterHero	52

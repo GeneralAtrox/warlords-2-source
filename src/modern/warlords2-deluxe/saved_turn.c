@@ -327,7 +327,9 @@ static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
             if (w2d_savedWord(city + 49)) {
                 int destination=w2d_getCityAt(s->game.movement_cities,s->game.city_count,
                     w2d_savedWord(city+51),w2d_savedWord(city+53));
-                if (destination<0 || s->game.cities[destination].bytes[21]!=next) return 0;
+                if (destination < 0) {
+                    if (!s->production.items || !s->production.roads) return 0;
+                } else if (s->game.cities[destination].bytes[21]!=next) return 0;
             }
             if (s->turn == 1 && (int8_t)city[45] > 0)
                 return 0;
@@ -341,7 +343,8 @@ static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
         for (int i = 0; i < s->map.army_count; ++i) {
             const W2DArmy *army=s->map.armies+i;
             if (army->owner!=next) continue;
-            if (army->position.x<0 && !w2d_isCityVector(army)) return 0;
+            if (army->position.x<0 && !w2d_isArmyInTransit(army)) return 0;
+            if (army->position.x==-2 && (!s->production.items || !s->production.roads)) return 0;
             if (s->turn==1 && army->type==28) return 0;
         }
     }

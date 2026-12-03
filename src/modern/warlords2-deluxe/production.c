@@ -213,8 +213,14 @@ void w2d_advanceComputerProductionTimers(W2DProduction *p)
     const W2DVictory *world = p->world;
     for (int16_t i = 0; i < world->game->city_count; ++i) {
         const uint8_t *city = world->game->cities[i].bytes;
-        if (city[OWNER] == world->side && (int8_t)city[LEFT] > 1)
-            advance_city_timer(p, i);
+        if (city[OWNER] != world->side || (int8_t)city[LEFT] <= 0)
+            continue;
+        advance_city_timer(p, i);
+        if (!city[LEFT] && world->game->gold[world->side] > 0) {
+            W2DPoint at;
+            if (w2d_findOpenCitySquare(world->map, city, &at))
+                w2d_recruitCityArmy(p, i, at, -1);
+        }
     }
 }
 

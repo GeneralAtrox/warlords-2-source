@@ -280,13 +280,18 @@ static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
             return 0;
     }
     if (s->levels[next]) {
-        /* The first capital is idle. Later timers can advance while ordinary
-           land armies remain on the map and no recruitment or vector is due. */
+        int due = 0;
         for (int i = 0; i < s->game.city_count; ++i) {
             const uint8_t *city = s->game.cities[i].bytes;
             if (city[21] != next) continue;
-            if (w2d_savedWord(city + 49) || (s->turn == 1 ? (int8_t)city[45] > 0 : city[45] == 1))
+            if (w2d_savedWord(city + 49) || (s->turn == 1 && (int8_t)city[45] > 0))
                 return 0;
+            if (city[45] == 1) ++due;
+        }
+        if (due) {
+            for (int i = 0; i < s->production.capacity && due; ++i)
+                if (s->map.armies[i].owner == -1) --due;
+            if (due) return 0;
         }
         for (int i = 0; i < s->map.army_count; ++i)
             if (s->map.armies[i].owner == next &&
@@ -383,7 +388,10 @@ int w2d_beginComputerOpening(W2DSavedCitySession *s, const char *install)
     }
     int side = s->world.side;
     apply_treasury(s,side);
-    if (s->turn > 1) w2d_advanceComputerProductionTimers(&s->production);
+    if (s->turn > 1) {
+        w2d_advanceComputerProductionTimers(&s->production);
+        put_word(p->state + 0x181,s->map.army_count);
+    }
     refresh_side_armies(s,side);
     s->player->turn_dialog = W2D_COMPUTER_PLANNING;
     return 1;

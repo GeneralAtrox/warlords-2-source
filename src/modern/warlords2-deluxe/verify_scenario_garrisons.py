@@ -46,8 +46,11 @@ class GarrisonOracle(WorldOracle):
         self.routes_addr = self.ds + d.word(d.location('routeBuffer',0x6ce-0x6bc))
         self.dirty_addr = self.ds + d.word(d.location('visibility',0x1893-0x180c))
         self.scratch = []
+        self.capturing_garrisons = False
         self.mode = 0
         def capture(cpu,*_):
+            if not self.capturing_garrisons:
+                return
             off,seg = struct.unpack('<HH',d.args(4))
             ret = d.word(STACK+cpu.reg_read(UC_X86_REG_SP))
             assert ret in (0x2d2,0x4a3),hex(ret)
@@ -78,6 +81,7 @@ class GarrisonOracle(WorldOracle):
 
     def before_original(self):
         self.scratch.clear()
+        self.capturing_garrisons = True
 
     def configure_scenario(self, s, options, seed):
         super().configure_scenario(s,options,seed)
@@ -92,6 +96,7 @@ class GarrisonOracle(WorldOracle):
                     ct.memmove(offset,struct.pack('<H',value),2)
 
     def finish_world(self, lib, s, armies, local):
+        self.capturing_garrisons = False
         d = self.d
         position = Position()
         assert lib.w2d_readScenarioRoutes(os.fsencode(self.install),ct.byref(s),position.routes)

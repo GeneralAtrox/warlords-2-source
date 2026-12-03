@@ -87,6 +87,36 @@ def second_erythea_turn(o,cleared):
     o.play_order((40,86))
     assert s.map.armies[15].points==18
     compare_side_news(o)
+    third_computer_opening(o)
+
+
+def third_computer_opening(o):
+    d,s=o.d,o.session
+    for side in (3,4,5,6,7,0):
+        d.run('endTurn',instruction_limit=35000000)
+        assert o.lib.w2d_endScenarioTurn(ct.byref(s))
+        assert s.world.side==side and s.turn==(2 if side else 3)
+        o.same()
+        d.run('dismiss',0,instruction_limit=30000000)
+        assert o.lib.w2d_beginSavedTurn(ct.byref(s))
+        o.same()
+    visited=[]
+    def computer(*_):
+        assert o.lib.w2d_endScenarioTurn(ct.byref(s))
+        assert s.world.side==1 and s.turn==3 and s.game.gold[1]==147
+        o.same()
+        visited.append('computer')
+    def planner(*_):
+        assert o.lib.w2d_beginComputerOpening(ct.byref(s),os.fsencode(o.install))
+        assert s.game.gold[1]==222 and [s.game.cities[i].data[45] for i in (58,64,66)]==[1,0,0]
+        assert [(s.map.armies[i].owner,s.map.armies[i].kind) for i in (21,84)]==[(1,0),(1,9)]
+        o.same()
+        visited.append('planner')
+    with ExitStack() as o.computer_checks:
+        o.watch_computer(d.location('computerMain'),computer)
+        o.watch_computer(d.location('armyAI'),planner)
+        d.run('endTurn',instruction_limit=65000000)
+    assert visited==['computer','planner']
 
 
 def verify_second_strategy(o,cleared):

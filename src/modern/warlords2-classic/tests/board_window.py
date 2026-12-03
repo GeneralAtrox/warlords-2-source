@@ -78,6 +78,15 @@ def frame(window):
         win32gui.ReleaseDC(window, src_handle)
 
 
+def menu_entries(menu):
+    entries = []
+    for i in range(win32gui.GetMenuItemCount(menu)):
+        label = ctypes.create_unicode_buffer(200)
+        ctypes.windll.user32.GetMenuStringW(wt.HANDLE(menu), i, label, len(label), win32con.MF_BYPOSITION)
+        entries.append((win32gui.GetMenuItemID(menu, i), label.value))
+    return entries
+
+
 def check(args, saved):
     with board_process(args) as window:
         def key(k):
@@ -96,13 +105,7 @@ def check(args, saved):
 
         def city_commands():
             bar = win32gui.GetMenu(window)
-            menu = win32gui.GetSubMenu(bar, 1)
-            entries = []
-            for i in range(win32gui.GetMenuItemCount(menu)):
-                label = ctypes.create_unicode_buffer(200)
-                ctypes.windll.user32.GetMenuStringW(wt.HANDLE(menu), i, label, len(label), win32con.MF_BYPOSITION)
-                entries.append((win32gui.GetMenuItemID(menu, i), label.value))
-            return entries
+            return menu_entries(win32gui.GetSubMenu(bar, 1))
 
         def city_command(label):
             command = next(cmd for cmd, text in city_commands() if text == label)
@@ -186,6 +189,68 @@ def check(args, saved):
         print(title, "=>", moved, "=>", end, flush=True)
 
 
+def check_inventory(args):
+    with board_process(args) as window:
+        def send(message, key, param=0):
+            win32gui.SendMessage(window, message, key, param)
+            return win32gui.GetWindowText(window)
+
+        def key(code):
+            return send(win32con.WM_KEYDOWN, code)
+
+        def click(message, col, row):
+            return send(message, 0, ((row * 40 + 20) << 16) | (col * 40 + 20))
+
+        def select(x, y):
+            title = win32gui.GetWindowText(window)
+            vx, vy = map(int, re.search(r"Map (\d+),(\d+)", title).groups())
+            for _ in range(abs(x - vx)):
+                key(win32con.VK_RIGHT if x > vx else win32con.VK_LEFT)
+            for _ in range(abs(y - vy)):
+                key(win32con.VK_DOWN if y > vy else win32con.VK_UP)
+            click(win32con.WM_LBUTTONDOWN, 4, 4)
+
+        def inventory(hero):
+            root = win32gui.GetSubMenu(win32gui.GetMenu(window), 2)
+            submenu = next(index for index, (_, label) in enumerate(menu_entries(root)) if label == f"Hero {hero}")
+            return {label: command for command, label in menu_entries(win32gui.GetSubMenu(root, submenu)) if label}
+
+        def order(hero, label):
+            return send(win32con.WM_COMMAND, inventory(hero)[label])
+
+        select(99, 60)
+        assert "Dropped item" in order(4, "Drop Starter's Gun")
+        assert "Drop Starter's Gun" not in inventory(4)
+        assert "Picked up item" in order(4, "Take Starter's Gun")
+        assert "Drop Starter's Gun" in inventory(4)
+        for expected in ("Round 20 | Side 6", "Round 21 | Side 0", "Round 21 | Side 2"):
+            title = key(ord("E"))
+            assert expected in title, title
+        select(91, 86)
+        assert "Cannot plant the standard here" in order(5, "Plant standard")
+        assert "Drop Orange Standard" in inventory(5)
+        assert "Route 90,86" in click(win32con.WM_RBUTTONDOWN, 3, 4)
+        title = key(ord("M"))
+        assert "finished at 90,86" in title, title
+        assert "Planted standard" in order(5, "Plant standard")
+        assert "Plant standard" not in inventory(5)
+        assert "City: Garmisch-P" in click(win32con.WM_LBUTTONDBLCLK, 5, 4)
+        city = win32gui.GetSubMenu(win32gui.GetMenu(window), 1)
+        choice = next(command for command, label in menu_entries(city) if "strength " in label)
+        send(win32con.WM_COMMAND, choice)
+        delivery = {label: command for command, label in menu_entries(city)}
+        send(win32con.WM_COMMAND, delivery["Choose delivery destination on map"])
+        click(win32con.WM_LBUTTONDOWN, 4, 4)
+        assert any(label == "Delivery: Planted standard" for _, label in menu_entries(city))
+        send(win32con.WM_COMMAND, delivery["Recruit locally"])
+        assert "Dropped item" in order(5, "Drop Cool Runnings sled")
+        assert "Picked up item" in order(5, "Take Cool Runnings sled")
+        assert "Picked up item" in order(5, "Take Orange Standard")
+        assert "Plant standard" in inventory(5)
+        assert "Round 21 | Side 4" in key(ord("E"))
+        print("Hero items, standard planting and delivery to the planted standard verified", flush=True)
+
+
 def on_private_desktop():
     # Run the driver and its children on a separate desktop. Never switch the
     # user's input desktop. Ordinary window painting and input remain available.
@@ -231,8 +296,9 @@ if __name__ == "__main__":
         sys.exit(on_private_desktop())
     sys.stdout = sys.stderr = args.worker_log.open("w", buffering=1)
     for version in ("1.02", "1.02a", "1.11"):
+        army_types = args.install / "TERRAIN0/ARMYTYPE.DAT"
         for saved in (False, True):
             source = args.save if saved else args.install / "ERYTHEA/ERYTHEA"
             flags = ["--resume"] if saved else ["1", "--play"]
-            check([args.executable, source, args.install / "TERRAIN0/ARMYTYPE.DAT",
-                   version, *flags, "--board"], saved)
+            check([args.executable, source, army_types, version, *flags, "--board"], saved)
+        check_inventory([args.executable, args.save, army_types, version, "--resume", "--seed", "42", "--board"])

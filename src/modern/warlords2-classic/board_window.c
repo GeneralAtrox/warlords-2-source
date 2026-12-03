@@ -9,6 +9,7 @@
 #include "board_graphics.h"
 #include "production.h"
 #include "city_conquest.h"
+#include "hero_inventory.h"
 #include "new_world.h"
 
 enum { SIZE_PX = W2C_VIEW_SIZE * W2C_TILE_PIXELS };
@@ -16,9 +17,9 @@ typedef struct {
     W2cTurn *turn;
     W2cBoardGraphics graphics;
     W2cPoint center;
-    char last_move[64];
+    char last_action[64];
     HWND status;
-    HMENU city_menu;
+    HMENU city_menu, hero_menu;
     const W2cBoardNames *names;
     int city, choosing_delivery;
     int16_t city_choice;
@@ -32,6 +33,7 @@ static int clamp(int position, int low, int high)
 }
 
 enum { NEXT = 1, MOVE, ALL, DEFEND, END_TURN, OCCUPY, PILLAGE, SACK, RAZE, SLOT1, SLOT4 = SLOT1 + 3, STOP, DELIVERY, LOCAL };
+enum { HERO_COMMAND = 100, TAKE_ITEM = 22, PLANT_STANDARD = 2 * TAKE_ITEM, HERO_ACTIONS = PLANT_STANDARD + 1 };
 
 static void refresh_city_menu(Board *b)
 {
@@ -74,6 +76,48 @@ static void refresh_city_menu(Board *b)
     UINT state = q->remaining > 0 ? MF_STRING : MF_GRAYED;
     AppendMenuA(b->city_menu, state, DELIVERY, "Choose delivery destination on map");
     AppendMenuA(b->city_menu, state, LOCAL, "Recruit locally");
+}
+
+static void refresh_hero_menu(Board *b)
+{
+    while (GetMenuItemCount(b->hero_menu) > 0)
+        DeleteMenu(b->hero_menu, 0, MF_BYPOSITION);
+    W2cTurn *t = b->turn;
+    W2cArmyWorld *world = t->world;
+    const W2cSelection *s = world->selection;
+    W2cEconomy *inventory = &t->economy;
+    if (s->leader && s->leader->position.x >= 0 && inventory->items) {
+        int16_t count;
+        int side = s->movement->search->current_side;
+        w2c_armiesAtTile(world, s->leader->position, &count);
+        for (int i = 0; i < count; ++i) {
+            const W2cSelectedArmy *army = world->tile_armies[i];
+            if (army->owner != side || army->type != 28)
+                continue;
+            int hero = (int)(army - world->armies);
+            unsigned command = HERO_COMMAND + HERO_ACTIONS * hero;
+            HMENU menu = CreatePopupMenu();
+            char label[64];
+            snprintf(label, sizeof(label), "Hero %d", hero);
+            AppendMenuA(b->hero_menu, MF_POPUP, (UINT_PTR)menu, label);
+            w2c_listHeroInventory(t, hero, 1);
+            for (int j = 0; j < inventory->carried_count; ++j) {
+                unsigned item = inventory->carried[j];
+                int on_ground = inventory->items[item].location == 1;
+                snprintf(label, sizeof(label), "%s %s", on_ground ? "Take" : "Drop", inventory->carried_names[j]);
+                AppendMenuA(menu, MF_STRING, command + item + (on_ground ? TAKE_ITEM : 0), label);
+            }
+            if (!inventory->carried_count)
+                AppendMenuA(menu, MF_GRAYED, 0, "No items carried or on this tile");
+            const W2cItem *standard = &inventory->items[side];
+            if (standard->location == 3 && standard->carrier == hero) {
+                AppendMenuA(menu, MF_SEPARATOR, 0, NULL);
+                AppendMenuA(menu, MF_STRING, command + PLANT_STANDARD, "Plant standard");
+            }
+        }
+    }
+    if (GetMenuItemCount(b->hero_menu) == 0)
+        AppendMenuA(b->hero_menu, MF_GRAYED, 0, "Select a stack with an owned hero");
 }
 
 static void redraw(HWND window, Board *board)
@@ -121,16 +165,44 @@ static void redraw(HWND window, Board *board)
         prompt = " | Choose city action from Orders";
     snprintf(status, sizeof(status), "Warlords II Classic | Round %u | Side %d | Map %d,%d%s%s%s",
              (unsigned)t->round, rules->current_side, board->center.x, board->center.y, selected,
-             board->last_move, prompt);
+             board->last_action, prompt);
     if (board->city >= 0) {
         size_t used = strlen(status);
         snprintf(status + used, sizeof(status) - used, " | City: %s", board->names->city[board->city]);
     }
     refresh_city_menu(board);
+    refresh_hero_menu(board);
     SetWindowTextA(window, status);
     SetWindowTextA(board->status, status + strlen("Warlords II Classic | "));
 
     InvalidateRect(window, NULL, FALSE);
+}
+
+static void order_hero(Board *board, unsigned command)
+{
+    W2cTurn *t = board->turn;
+    W2cSelection *s = t->world->selection;
+    int hero = (command - HERO_COMMAND) / HERO_ACTIONS;
+    unsigned action = (command - HERO_COMMAND) % HERO_ACTIONS;
+    const char *message;
+    int changed;
+    if (action == PLANT_STANDARD) {
+        changed = w2c_plantStandard(t, hero);
+        message = changed ? "Planted standard" : "Cannot plant the standard here";
+    } else if (action >= TAKE_ITEM) {
+        changed = w2c_pickUpHeroItem(t, hero, action - TAKE_ITEM);
+        message = changed ? "Picked up item" : "Item unavailable to this hero";
+    } else {
+        changed = w2c_dropHeroItem(t, hero, action);
+        message = changed ? "Dropped item" : "Item unavailable to this hero";
+    }
+    if (changed && s->leader && action != PLANT_STANDARD) {
+        int status = s->status, bonus = s->bonus;
+        w2c_stackMovementMode(t);
+        if (s->status != status || s->bonus != bonus)
+            s->preview.count = 0;
+    }
+    snprintf(board->last_action, sizeof(board->last_action), " | %s", message);
 }
 
 static void order(Board *board, unsigned command)
@@ -145,8 +217,12 @@ static void order(Board *board, unsigned command)
             w2c_finishConquest(t, combat->last_city, (W2cConquest)(command - OCCUPY));
         return;
     }
-    board->last_move[0] = 0;
+    board->last_action[0] = 0;
     board->choosing_delivery = 0;
+    if (command >= HERO_COMMAND) {
+        order_hero(board, command);
+        return;
+    }
     if (command == DELIVERY || command == LOCAL) {
         const W2cSearch *map = s->movement->search;
         if (board->city < 0 || map->cities[board->city].owner != map->current_side ||
@@ -185,7 +261,7 @@ static void order(Board *board, unsigned command)
             if (result == 5)
                 w2c_attackCity(t);
             if (army->position.x >= 0)
-                snprintf(board->last_move, sizeof(board->last_move), " | Army %d finished at %d,%d",
+                snprintf(board->last_action, sizeof(board->last_action), " | Army %d finished at %d,%d",
                          (int)(army - t->world->armies), army->position.x, army->position.y);
             if (s->leader)
                 board->center = s->leader->position;
@@ -373,6 +449,8 @@ int w2c_playBoardWindow(W2cTurn *turn, const char *army_file, const W2cBoardName
         AppendMenuA(menu, MF_STRING, i + 1, names[i]);
     b->city_menu = CreatePopupMenu();
     AppendMenuA(bar, MF_POPUP, (UINT_PTR)b->city_menu, "&City");
+    b->hero_menu = CreatePopupMenu();
+    AppendMenuA(bar, MF_POPUP, (UINT_PTR)b->hero_menu, "&Hero");
     DWORD style = WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX;
     RECT r = {0, 0, SIZE_PX, SIZE_PX + 84};
     AdjustWindowRect(&r, style, TRUE);

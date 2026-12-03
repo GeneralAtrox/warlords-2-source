@@ -848,10 +848,10 @@ warlords2-classic	1.02	5ad0:0000	ai_phase_move			w2c_marchComputerArmies	644
 warlords2-classic	1.02	5ad0:0284	ai_phase_move_search			w2c_resumeComputerScouts	468
 warlords2-classic	1.02	5ad0:0458	ai_phase_move_explore				421
 warlords2-classic	1.02	5ad0:05ff	FUN_5ad0_05ff			w2c_retargetCapturedCity	649
-warlords2-classic	1.02	5ad0:0888	ai_phase_rescue				709
-warlords2-classic	1.02	5ad0:0b4d	ai_phase_last_rescue				270
-warlords2-classic	1.02	5ad0:0c5b	ai_send_army_home				737
-warlords2-classic	1.02	5ad0:0f3c	FUN_5ad0_0f3c				423
+warlords2-classic	1.02	5ad0:0888	ai_phase_rescue			w2c_rescueStrandedArmies	709
+warlords2-classic	1.02	5ad0:0b4d	ai_phase_last_rescue			w2c_reviewStrandedArmies	270
+warlords2-classic	1.02	5ad0:0c5b	ai_send_army_home			w2c_sendStrandedArmyHome	737
+warlords2-classic	1.02	5ad0:0f3c	FUN_5ad0_0f3c			w2c_chooseRescueCity	423
 warlords2-classic	1.02	5ad0:10e3	ai_phase_specials				195
 warlords2-classic	1.02	5ad0:11a6	ai_send_hero_party				1053
 warlords2-classic	1.02	5ad0:15c3	FUN_5ad0_15c3			w2c_visitRuinAfterMarch	576
@@ -864,7 +864,7 @@ warlords2-classic	1.02	5c52:026b	caseD_3				525
 warlords2-classic	1.02	5c52:0478	FUN_5c52_0478				190
 warlords2-classic	1.02	5ca7:0000	FUN_5ca7_0000				202
 warlords2-classic	1.02	5ca7:00ca	FUN_5ca7_00ca				148
-warlords2-classic	1.02	5ca7:015e	FUN_5ca7_015e				147
+warlords2-classic	1.02	5ca7:015e	FUN_5ca7_015e			w2c_disbandStrandedArmy	147
 warlords2-classic	1.02	5ca7:01f1	ai_phase_clean_city			w2c_reviewGarrisons	78
 warlords2-classic	1.02	5ca7:023f	ai_city_garrison_check			w2c_positionCityGarrison	2046
 warlords2-classic	1.02	5ca7:0a3d	ai_wanted_garrison			w2c_wantedGarrison	287
@@ -2443,10 +2443,10 @@ warlords2-classic	1.02a	5a90:0000	FUN_5a90_0000			w2c_marchComputerArmies	657
 warlords2-classic	1.02a	5a90:0291	FUN_5a90_0291			w2c_resumeComputerScouts	469
 warlords2-classic	1.02a	5a90:0466	FUN_5a90_0466				424
 warlords2-classic	1.02a	5a90:060e	FUN_5a90_060e			w2c_retargetCapturedCity	683
-warlords2-classic	1.02a	5a90:08b9	FUN_5a90_08b9				589
-warlords2-classic	1.02a	5a90:0b06	FUN_5a90_0b06				266
-warlords2-classic	1.02a	5a90:0c10	FUN_5a90_0c10				765
-warlords2-classic	1.02a	5a90:0f0d	FUN_5a90_0f0d				436
+warlords2-classic	1.02a	5a90:08b9	FUN_5a90_08b9			w2c_rescueStrandedArmies	589
+warlords2-classic	1.02a	5a90:0b06	FUN_5a90_0b06			w2c_reviewStrandedArmies	266
+warlords2-classic	1.02a	5a90:0c10	FUN_5a90_0c10			w2c_sendStrandedArmyHome	765
+warlords2-classic	1.02a	5a90:0f0d	FUN_5a90_0f0d			w2c_chooseRescueCity	436
 warlords2-classic	1.02a	5a90:10c1	FUN_5a90_10c1				214
 warlords2-classic	1.02a	5a90:1197	FUN_5a90_1197				1102
 warlords2-classic	1.02a	5a90:15e7	FUN_5a90_15e7			w2c_visitRuinAfterMarch	581
@@ -2459,7 +2459,7 @@ warlords2-classic	1.02a	5c14:026b	FUN_5c14_026b				525
 warlords2-classic	1.02a	5c14:0478	FUN_5c14_0478				190
 warlords2-classic	1.02a	5c69:0000	FUN_5c69_0000				202
 warlords2-classic	1.02a	5c69:00ca	FUN_5c69_00ca				148
-warlords2-classic	1.02a	5c69:015e	FUN_5c69_015e				147
+warlords2-classic	1.02a	5c69:015e	FUN_5c69_015e			w2c_disbandStrandedArmy	147
 warlords2-classic	1.02a	5c69:01f1	FUN_5c69_01f1			w2c_reviewGarrisons	78
 warlords2-classic	1.02a	5c69:023f	FUN_5c69_023f			w2c_positionCityGarrison	2046
 warlords2-classic	1.02a	5c69:0a3d	ai_wanted_garrison	ai_wanted_garrison	upstream label	w2c_wantedGarrison	287
@@ -4068,10 +4068,10 @@ warlords2-classic	1.11	5c85:0000	FUN_5c85_0000			w2c_marchComputerArmies	644
 warlords2-classic	1.11	5c85:0284	FUN_5c85_0284			w2c_resumeComputerScouts	468
 warlords2-classic	1.11	5c85:0458	FUN_5c85_0458				421
 warlords2-classic	1.11	5c85:05ff	FUN_5c85_05ff			w2c_retargetCapturedCity	649
-warlords2-classic	1.11	5c85:0888	FUN_5c85_0888				593
-warlords2-classic	1.11	5c85:0ad9	FUN_5c85_0ad9				270
-warlords2-classic	1.11	5c85:0be7	FUN_5c85_0be7				737
-warlords2-classic	1.11	5c85:0ec8	FUN_5c85_0ec8				423
+warlords2-classic	1.11	5c85:0888	FUN_5c85_0888			w2c_rescueStrandedArmies	593
+warlords2-classic	1.11	5c85:0ad9	FUN_5c85_0ad9			w2c_reviewStrandedArmies	270
+warlords2-classic	1.11	5c85:0be7	FUN_5c85_0be7			w2c_sendStrandedArmyHome	737
+warlords2-classic	1.11	5c85:0ec8	FUN_5c85_0ec8			w2c_chooseRescueCity	423
 warlords2-classic	1.11	5c85:106f	FUN_5c85_106f				195
 warlords2-classic	1.11	5c85:1132	FUN_5c85_1132				1053
 warlords2-classic	1.11	5c85:154f	FUN_5c85_154f			w2c_visitRuinAfterMarch	576
@@ -4084,7 +4084,7 @@ warlords2-classic	1.11	5dff:026b	FUN_5dff_026b				525
 warlords2-classic	1.11	5dff:0478	FUN_5dff_0478				190
 warlords2-classic	1.11	5e54:0000	FUN_5e54_0000				202
 warlords2-classic	1.11	5e54:00ca	FUN_5e54_00ca				148
-warlords2-classic	1.11	5e54:015e	FUN_5e54_015e				147
+warlords2-classic	1.11	5e54:015e	FUN_5e54_015e			w2c_disbandStrandedArmy	147
 warlords2-classic	1.11	5e54:01f1	FUN_5e54_01f1			w2c_reviewGarrisons	78
 warlords2-classic	1.11	5e54:023f	FUN_5e54_023f			w2c_positionCityGarrison	1944
 warlords2-classic	1.11	5e54:09d7	ai_wanted_garrison	ai_wanted_garrison	upstream label	w2c_wantedGarrison	287

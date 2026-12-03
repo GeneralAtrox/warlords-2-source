@@ -673,3 +673,11 @@ The original executable comparison replays eight orders per edition. It covers v
 The two computer movement passes reconsider expeditions headed toward a city their side has already taken. They check neighbouring neutrals near the army first, then the old destination's neighbours. The nearest eligible visible city wins. Against stronger neutrals the group needs estimated combat odds of at least 75 percent. If no neutral qualifies, the group can resume exploring in an early hidden game or continue into the friendly city.
 
 The Tutorial replay follows the original capture of Dragonwood, then gives army 5 a standing order to the captured city. In all three editions, the army turns toward Zekond. The replay compares ten complete turns through the human handoffs, including the route, all armies and cities, strategy records, economy, diplomacy, casualty totals, viewport and random state. [Original computer-turn comparison](tests/post_capture_turn_dos.py) · [Function and caller evidence](name-map.tsv)
+
+### Stranded computer armies
+
+After the first movement pass, the computer directs idle armies outside cities to a reachable refuge. It can disband a weak ground unit or a company that cannot reach an eligible city. Otherwise it forms a group from the units with movement left and issues a standard city order. The last rescue pass reconsiders stranded units with extra movement before production.
+
+Classic 1.02 clears an order to a ruined city on the first pass when the army has exactly two points above its base movement. The later editions do so whenever the army still has its base movement. The last pass requires exactly two extra points in 1.02 and at least two in 1.02a and 1.11.
+
+Seven original cases per edition compare disbanding a weak unit, returning a group, failing to find refuge, reacting to a ruined destination with and without bonus movement, and retrying with two or more extra points. The replay compares every army record, map tile, strategy record and random state. [Original rescue comparisons](tests/rescue_dos.py) · [Function and caller evidence](name-map.tsv)

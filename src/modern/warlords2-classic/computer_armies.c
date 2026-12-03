@@ -1,6 +1,7 @@
 #include "computer.h"
 #include "combat.h"
 #include "city_conquest.h"
+#include "groups.h"
 #include "sites.h"
 #include <stdlib.h>
 #include <string.h>
@@ -677,6 +678,180 @@ void w2c_marchComputerArmies(W2cTurn *t)
             ++s->leader->destination.y;
         }
         w2c_marchComputerStack(t, s->leader->destination, 0);
+        if (t->computer->encounter_result)
+            return;
+    }
+}
+
+static void w2c_disbandStrandedArmy(W2cTurn *t, int index)
+{
+    W2cSelectedArmy *a = &t->world->armies[index];
+    if (a->type == 28)
+        w2c_dropDeadHeroItems(t, index, a->position);
+    w2c_releaseArmy(a);
+}
+
+static int w2c_chooseRescueCity(W2cTurn *t, int party_size)
+{
+    W2cMovement *movement = t->world->selection->movement;
+    const W2cSearch *map = movement->search;
+    const W2cAIPlayer *strategy = player(t);
+    int side = map->current_side, best = 1000, result = -1;
+    for (int i = map->city_count; i-- > 0;) {
+        const W2cCity *city = &map->cities[i];
+        int owner = city->owner;
+        if (map_class(t, city->position) != 10 || (strategy->flags[i] & 1) ||
+            strategy->settings[0x46 / 2] == i ||
+            (owner != side && owner != 15 && (t->diplomacy[side * 8 + owner] & 3) != 2))
+            continue;
+        W2cPoint approach;
+        int cost = w2c_cityApproachCost(movement, (int16_t)i, &approach, 0);
+        if (approach.x < 0)
+            continue;
+        if (owner == side) {
+            cost += strategy->role[i] == 7 ? 10 : 30;
+            cost += party_size > 3 ? 100 : 0;
+        } else if (w2c_estimateComputerCityAttackAt(t, i, approach) < 75)
+            continue;
+        if (cost < best) {
+            best = cost;
+            result = i;
+        }
+    }
+    return result;
+}
+
+static void w2c_sendStrandedArmyHome(W2cTurn *t, int index)
+{
+    W2cArmyWorld *world = t->world;
+    W2cSelection *s = world->selection;
+    const W2cSearch *map = rules(t);
+    const W2cSelectedArmy *original = &world->armies[index];
+    W2cPoint from = original->position;
+    int weak = original->strength < 3 || original->base_movement < 8;
+    if (weak && !t->unit_traits[6 * original->type]) {
+        w2c_disbandStrandedArmy(t, index);
+        return;
+    }
+
+    int party_size = 0, count = 0, fliers = 0, heroes = 0, regular = 0;
+    int roster[8];
+    for (int i = world->army_count; i-- > 0 && party_size < 8;) {
+        const W2cSelectedArmy *a = &world->armies[i];
+        if (a->owner != map->current_side || a->position.x != from.x || a->position.y != from.y)
+            continue;
+        ++party_size;
+        if (a->movement_points < 8)
+            continue;
+        roster[count++] = i;
+        if (t->unit_traits[6 * a->type])
+            ++fliers;
+        else if (a->type == 28)
+            ++heroes;
+        else
+            ++regular;
+    }
+    if (!party_size)
+        return;
+    if (party_size < 2 && weak) {
+        w2c_disbandStrandedArmy(t, index);
+        return;
+    }
+    if (fliers && heroes && regular) {
+        int kept = 0;
+        for (int i = 0; i < count; ++i) {
+            const W2cSelectedArmy *a = &world->armies[roster[i]];
+            if (a->type == 28 || t->unit_traits[6 * a->type])
+                roster[kept++] = roster[i];
+        }
+        count = kept;
+    }
+    if (!count)
+        return;
+
+    memset(s->armies, 0, sizeof(s->armies));
+    for (int i = 0; i < count; ++i)
+        s->armies[i] = &world->armies[roster[i]];
+    s->leader = s->armies[0];
+    w2c_stackMovementMode(t);
+
+    int span = t->selected_hero ? 50 : original->strength / 2 * 10;
+    for (int i = map->city_count; i-- > 0;) {
+        W2cPoint point = map->cities[i].position;
+        if (map->cities[i].owner != map->current_side || map_class(t, point) != 10)
+            continue;
+        int distance = w2c_lordsDistance(from.x, from.y, point.x, point.y) + 10;
+        if (distance < span)
+            span = distance;
+    }
+    w2c_scanThisArmyLoc(s->movement, (int16_t)span, from, s->status, s->bonus);
+    int city = w2c_chooseRescueCity(t, party_size);
+    if (city < 0) {
+        for (int i = count; i-- > 0;)
+            w2c_disbandStrandedArmy(t, roster[i]);
+        w2c_refreshMapOwners(world);
+        return;
+    }
+
+    int best_grade = -1;
+    int group = count > 1 ? w2c_freeArmyGroupId(t, 0) : 0;
+    for (int i = 0; i < count; ++i) {
+        W2cSelectedArmy *a = s->armies[i];
+        int score = grade(t, a);
+        if (score > best_grade) {
+            best_grade = score;
+            s->leader = a;
+        }
+        a->orders = (a->orders & 0xf0) | 1;
+        a->vector = (uint8_t)((a->vector & 1) | (city << 1));
+        a->reserved = (uint8_t)group;
+        a->flags &= (uint16_t)~0xa0;
+        w2c_setArmyOrderTarget(t, a, 1, city);
+    }
+    w2c_stackMovementMode(t);
+    w2c_marchComputerStack(t, s->leader->destination, 0);
+}
+
+void w2c_rescueStrandedArmies(W2cTurn *t)
+{
+    const W2cSearch *map = rules(t);
+    for (int i = t->world->army_count; i-- > 0;) {
+        W2cSelectedArmy *a = &t->world->armies[i];
+        if (a->owner != map->current_side || a->position.x < 0 || a->movement_points < a->base_movement ||
+            map_class(t, a->position) == 10)
+            continue;
+        int city = a->vector >> 1;
+        int destroyed = city >= map->city_count || map_class(t, map->cities[city].position) != 10;
+        if ((a->orders & 15) == 1 && destroyed &&
+            (map->edition != W2C_CLASSIC_102 || a->movement_points == a->base_movement + 2)) {
+            for (int j = t->world->army_count; j-- > 0;) {
+                W2cSelectedArmy *unit = &t->world->armies[j];
+                if (unit->owner == a->owner && unit->position.x == a->position.x && unit->position.y == a->position.y &&
+                    (unit->orders & 15) == 1 && unit->vector >> 1 == city)
+                    unit->orders &= 0x80;
+            }
+        }
+        if (!(a->flags & 0x20) && !(a->orders & 15)) {
+            w2c_sendStrandedArmyHome(t, i);
+            if (t->computer->encounter_result)
+                return;
+        }
+    }
+}
+
+void w2c_reviewStrandedArmies(W2cTurn *t)
+{
+    const W2cSearch *map = rules(t);
+    for (int i = t->world->army_count; i-- > 0;) {
+        W2cSelectedArmy *a = &t->world->armies[i];
+        int extra = a->movement_points - a->base_movement;
+        if (a->owner != map->current_side || a->position.x < 0 || extra < 2 ||
+            (map->edition == W2C_CLASSIC_102 && extra != 2) || map_class(t, a->position) == 10)
+            continue;
+        a->flags &= (uint16_t)~0xa0;
+        a->orders &= 0xf0;
+        a->destination.x = a->destination.y = -1;
+        w2c_sendStrandedArmyHome(t, i);
         if (t->computer->encounter_result)
             return;
     }

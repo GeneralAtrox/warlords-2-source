@@ -384,9 +384,9 @@ warlords2-classic	1.02	1e68:0047	FUN_1e68_0047				18
 warlords2-classic	1.02	1e68:0059	FUN_1e68_0059				154
 warlords2-classic	1.02	1e68:00f3	FUN_1e68_00f3			w2c_blendMaskedPlane	129
 warlords2-classic	1.02	1e68:0174	FUN_1e68_0174				116
-warlords2-classic	1.02	1e68:01e8	FUN_1e68_01e8				50
-warlords2-classic	1.02	1e68:021a	FUN_1e68_021a				48
-warlords2-classic	1.02	1e68:024a	FUN_1e68_024a				46
+warlords2-classic	1.02	1e68:01e8	FUN_1e68_01e8	copyPictureRowsByDwords	The EGA rectangle dispatcher installs this far pointer. The routine advances both pointers after every row, copying forwards in units of 4 byte(s). Overlapping writes and odd row widths are compared against DOS memory. Verified by board_frame_dos.py.		50
+warlords2-classic	1.02	1e68:021a	FUN_1e68_021a	copyPictureRowsByWords	The EGA rectangle dispatcher installs this far pointer. The routine advances both pointers after every row, copying forwards in units of 2 byte(s). Overlapping writes and odd row widths are compared against DOS memory. Verified by board_frame_dos.py.		48
+warlords2-classic	1.02	1e68:024a	FUN_1e68_024a	copyPictureRowsByBytes	The EGA rectangle dispatcher installs this far pointer. The routine advances both pointers after every row, copying forwards in units of 1 byte(s). Overlapping writes and odd row widths are compared against DOS memory. Verified by board_frame_dos.py.		46
 warlords2-classic	1.02	1e8f:0018	FUN_1e8f_0018	_setIntr	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		16
 warlords2-classic	1.02	1e8f:004b	FUN_1e8f_004b				37
 warlords2-classic	1.02	1e8f:0070	FUN_1e8f_0070				34
@@ -1979,8 +1979,8 @@ warlords2-classic	1.02a	1e74:0055	FUN_1e74_0055				154
 warlords2-classic	1.02a	1e74:00ef	FUN_1e74_00ef			w2c_blendMaskedPlane	129
 warlords2-classic	1.02a	1e74:0170	FUN_1e74_0170				116
 warlords2-classic	1.02a	1e74:01e4	FUN_1e74_01e4				48
-warlords2-classic	1.02a	1e74:0214	FUN_1e74_0214				48
-warlords2-classic	1.02a	1e74:0244	FUN_1e74_0244				46
+warlords2-classic	1.02a	1e74:0214	FUN_1e74_0214	copyPictureRowsByWords	The EGA rectangle dispatcher installs this far pointer. The routine advances both pointers after every row, copying forwards in units of 2 byte(s). Overlapping writes and odd row widths are compared against DOS memory. Verified by board_frame_dos.py.		48
+warlords2-classic	1.02a	1e74:0244	FUN_1e74_0244	copyPictureRowsByBytes	The EGA rectangle dispatcher installs this far pointer. The routine advances both pointers after every row, copying forwards in units of 1 byte(s). Overlapping writes and odd row widths are compared against DOS memory. Verified by board_frame_dos.py.		46
 warlords2-classic	1.02a	1e9b:0012	FUN_1e9b_0012	_setIntr	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		16
 warlords2-classic	1.02a	1e9b:0045	FUN_1e9b_0045	_initKybdInt	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		37
 warlords2-classic	1.02a	1e9b:006a	FUN_1e9b_006a	_rmKybdInt	Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)		34
@@ -3589,8 +3589,8 @@ warlords2-classic	1.11	1f57:0051	FUN_1f57_0051				154
 warlords2-classic	1.11	1f57:00eb	FUN_1f57_00eb			w2c_blendMaskedPlane	129
 warlords2-classic	1.11	1f57:016c	FUN_1f57_016c				116
 warlords2-classic	1.11	1f57:01e0	FUN_1f57_01e0				48
-warlords2-classic	1.11	1f57:0210	FUN_1f57_0210				48
-warlords2-classic	1.11	1f57:0240	FUN_1f57_0240				46
+warlords2-classic	1.11	1f57:0210	FUN_1f57_0210	copyPictureRowsByWords	The EGA rectangle dispatcher installs this far pointer. The routine advances both pointers after every row, copying forwards in units of 2 byte(s). Overlapping writes and odd row widths are compared against DOS memory. Verified by board_frame_dos.py.		48
+warlords2-classic	1.11	1f57:0240	FUN_1f57_0240	copyPictureRowsByBytes	The EGA rectangle dispatcher installs this far pointer. The routine advances both pointers after every row, copying forwards in units of 1 byte(s). Overlapping writes and odd row widths are compared against DOS memory. Verified by board_frame_dos.py.		46
 warlords2-classic	1.11	1f7d:001e	_setIntr	_setIntr	Original compiler symbol: byte-identical complete reachable routine (donor-symbols.tsv)		16
 warlords2-classic	1.11	1f7d:0051	FUN_1f7d_0051				37
 warlords2-classic	1.11	1f7d:0076	FUN_1f7d_0076				34

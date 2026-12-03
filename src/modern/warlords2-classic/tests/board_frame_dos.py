@@ -38,7 +38,12 @@ def board_drivers(board, version):
     with path.open() as stream:
         expected = {r["driver"]: r["address"] for r in csv.DictReader(stream, delimiter="\t")
                     if r["edition"] == version}
-    assert expected == {k: f"{seg+0x1000:04x}:{off:04x}" for k, (seg, off) in targets.items()}
+    outer = {k:v for k,v in expected.items() if not k.startswith("rows")}
+    assert outer == {k: f"{seg+0x1000:04x}:{off:04x}" for k, (seg, off) in targets.items()}
+    for key,address in expected.items():
+        if key.startswith("rows"):
+            segment,offset = (int(x,16) for x in address.split(":"))
+            targets[key] = segment-0x1000, offset
     return targets
 
 
@@ -55,6 +60,9 @@ class Raster(Machine):
         # Install the three forward-copy variants from the original EGA
         # mode initializer. Each pair stores a segment then an offset.
         setup = {"1.02":0x1026a, "1.02a":0x1025d, "1.11":0x110ff}[version]
+        for slot, width in enumerate((1,2,4 if version == "1.02" else 2)):
+            pair = setup + 12*slot
+            assert self.entries[f"rows{width}"] == (self.word(pair+4),self.word(pair+10))
         for n in range(6):
             addr = setup + 6*n
             assert self.cpu.mem_read(addr,2) == bytes.fromhex("c706")
@@ -65,6 +73,29 @@ class Raster(Machine):
         self.cpu.mem_write(self.ds*16+self.word(line+mode),bytes([1,0]))
         self.dest = SRC+0x2000
         self.set_picture(64,360,360,self.dest,0x500)
+
+    def check_row_copies(self):
+        # Forward MOVS reads each unit after all preceding writes. This
+        # distinguishes the three implementations on overlapping ranges.
+        for unit in (1, 2, 4):
+            name = f"rows{unit}"
+            if name not in self.entries:
+                continue
+            for width in (1, 2, 3, 4, 7, 16, 45):
+                for displacement in (-3, 0, 1, 2, 5, 96):
+                    reference = bytearray((i * 37 + 11) & 255 for i in range(512))
+                    self.cpu.mem_write(SRC*16, bytes(reference))
+                    start, dest = 16, 16 + displacement
+                    self.run(name, start, SRC, dest, SRC, 4, width, 3, 5)
+                    for _ in range(4):
+                        for _ in range(width // unit):
+                            reference[dest:dest+unit] = reference[start:start+unit]
+                            start += unit
+                            dest += unit
+                        start += 3
+                        dest += 5
+                    assert self.cpu.mem_read(SRC*16,len(reference)) == reference, (
+                        name, width, displacement)
 
     def set_picture(self, off, width, height, base, step):
         address = HEAP*16+off
@@ -116,6 +147,7 @@ def compare(lib, research, install, save, version):
     assert lib.w2c_loadBoardGraphics(ct.byref(g),str(install).encode(),0,board.edition)
     try:
         raster = Raster(research,version,g,board_drivers(board,version))
+        raster.check_row_copies()
         lib.w2c_boardPainter.restype = Painter
         painter = lib.w2c_boardPainter(ct.byref(g))
         calls = Counter()

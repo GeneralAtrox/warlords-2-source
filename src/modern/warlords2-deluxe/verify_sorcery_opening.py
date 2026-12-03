@@ -1,4 +1,4 @@
-"""Compare the original Deluxe Sorcery opening with the rebuilt arrival and item resolver."""
+"""Compare the Deluxe Sorcery opening and human handoff with the retail originals."""
 import argparse
 import ctypes as ct
 from contextlib import ExitStack
@@ -16,6 +16,7 @@ from verify_computer_hero import name_calls
 from verify_computer_turn import prepare_computer_replay
 from verify_first_turn import Opening, opening_library
 from verify_later_turn import compare_recruitment_scratch, gather_recruitment_scratch
+from verify_neutral_orders import NeutralOrder
 from verify_originals import EDITIONS
 from verify_production import SavedSession
 
@@ -41,8 +42,12 @@ def compare_opening(o):
     for name, args in (
         ('prepareComputerHeroOrder', ()),
         ('orderComputerHeroToSite', ()),
-        ('searchItemSite', (ct.c_int16, ct.c_int16)),
-        ('consultComputerSage', (ct.c_int16, ct.c_int16)),
+        ('finishComputerSiteArrival', ()),
+        ('processStandingArmyOrders', ()),
+        ('evaluateComputerCities', ()),
+        ('beginNeutralCityOrder', (ct.POINTER(NeutralOrder),)),
+        ('finishNeutralCityOrders', (ct.POINTER(NeutralOrder),)),
+        ('processComputerProduction', ()),
     ):
         getattr(o.lib, 'w2d_' + name).argtypes = [ct.POINTER(SavedSession), *args]
 
@@ -98,16 +103,12 @@ def compare_opening(o):
             assert o.lib.w2d_orderComputerHeroToSite(ct.byref(session)) == 1
             assert bytes(session.map.armies[21]) == hero()
             assert player.seed == seed() and player.computer_heroes[26] == 4
+            assert o.lib.w2d_finishComputerSiteArrival(ct.byref(session)) == 1
             phases.append('Unicorn Ring arrival')
         else:
             assert phases[-1] == 'Unicorn Ring result'
             assert position() == (79, 56, 1)
             assert tile(79, 56) == b'\x0c\x14' and seed() == 3693723791
-            # Import the original arrival to isolate the sage from the incomplete console route.
-            ct.memmove(player.state, bytes(d.cpu.mem_read(o.gs, 12003)), 12003)
-            ct.memmove(session.map.tiles, bytes(d.cpu.mem_read(o.tile_ptr, 34944)), 34944)
-            ct.memmove(session.map.armies, bytes(d.cpu.mem_read(roster, 22000)), 22000)
-            player.seed = seed()
             phases.append("Unicorn's Eye arrival")
 
     def original_visit_result(*_):
@@ -117,28 +118,41 @@ def compare_opening(o):
             horn = o.gs + 0xce9 + 29 * 9
             assert bytes(d.cpu.mem_read(horn, 12)) == b'Horn of Ages'
             assert bytes(d.cpu.mem_read(horn + 22, 3)) == b'\x03\x15\x00'
-            assert o.lib.w2d_searchItemSite(ct.byref(session), 21, 4) == 1
-            assert bytes(session.map.armies[21]) == hero() and player.seed == seed()
-            assert ct.string_at(session.map.tiles, 34944) == d.cpu.mem_read(o.tile_ptr, 34944)
-            assert ct.string_at(player.state + 0xce9, 29 * 22) == d.cpu.mem_read(o.gs + 0xce9, 29 * 22)
             phases.append('Unicorn Ring result')
         else:
             assert phases[-1] == "Unicorn's Eye arrival"
             assert position() == (79, 56, 1) and gold(4) == 897
             assert tile(79, 56) == b'\x0c\x54' and seed() == 260785394
-            assert o.lib.w2d_consultComputerSage(ct.byref(session), 21, 2) == 1
-            assert session.game.gold[4] == gold(4) and player.seed == seed()
-            assert bytes(session.map.armies[21]) == hero()
-            assert ct.string_at(session.map.tiles, 34944) == d.cpu.mem_read(o.tile_ptr, 34944)
             phases.append("Unicorn's Eye result")
 
     def original_hero_end(*_):
         assert position() == (79, 56, 1) and (hero()[14] & 15) == 0
+        o.same()
         phases.append('hero end')
+
+    def original_standing_end(*_):
+        assert o.lib.w2d_processStandingArmyOrders(ct.byref(session))
+        o.same()
+
+    def original_city_evaluation_end(*_):
+        assert o.lib.w2d_evaluateComputerCities(ct.byref(session))
+        o.same()
+
+    def original_neutral_orders_end(*_):
+        order = NeutralOrder()
+        assert o.lib.w2d_beginNeutralCityOrder(ct.byref(session), ct.byref(order)) == 1
+        assert order.army == 15 and o.lib.w2d_finishNeutralCityOrders(ct.byref(session), ct.byref(order))
+        o.same()
+
+    def original_production_end(*_):
+        assert o.lib.w2d_processComputerProduction(ct.byref(session))
+        o.same()
 
     def original_banner(*_):
         assert d.word(o.gs + 0x110) == 5 and d.word(o.gs + 0x135) == 1
         assert gold(5) == 136 and gold(4) == 897 and seed() == 3486216972
+        assert o.lib.w2d_endScenarioTurn(ct.byref(session)) and session.world.side == 5
+        o.same()
         phases.append('Summoners banner')
 
     for name, offset, callback in (
@@ -149,6 +163,10 @@ def compare_opening(o):
         ('siteAction', 0, original_arrival),
         ('visitSite', 0xf5, original_visit_result),
         ('armyAI', 0x121, original_hero_end),
+        ('armyAI', 0x258, original_standing_end),
+        ('armyAI', 0x2b5, original_city_evaluation_end),
+        ('armyAI', 0x2d7, original_neutral_orders_end),
+        ('armyAI', 0x44d, original_production_end),
         ('humanStart', 0x2d7, original_banner),
     ):
         o.watch_computer(d.location(name, offset), callback)
@@ -172,16 +190,18 @@ def compare_opening(o):
     ], phases
 
 
-def compare_console(executable, install):
+def compare_console(executable, install, index):
     # Use the ordinary new-scenario path and end the Magicians' first turn.
     result = subprocess.run(
         [str(executable), '--new', str(install)],
-        input='30\ncomputer 4\nstart\nbegin\naccept\ndone\nend\nquit\n',
+        input=f'{index}\ncomputer 4\nstart\nbegin\naccept\ndone\nend\nquit\n',
         text=True, capture_output=True, check=True, timeout=20,
         env={**os.environ, 'W2D_RUNTIME_SEED': '1'},
     )
     assert 'Isles of Sorcery' in result.stdout, result.stdout
-    assert 'side 5, 136 gold' in result.stdout, result.stdout
+    assert "Computer hero 21 ordered to Unicorn's Eye. Now at (79,56), movement 1." in result.stdout, result.stdout
+    assert 'Turn 1, side 5, 136 gold.' in result.stdout, result.stdout
+    print('The normal console reached the Summoners banner after both visits.')
 
 
 def main():
@@ -211,9 +231,9 @@ def main():
                 compare_opening(original)
         finally:
             lib.w2d_freeSavedCitySession(ct.byref(original.session))
-        print(f'{edition}: original routes and Summoners banner verified. Rebuilt first arrival and both site resolvers matched.')
+        print(f'{edition}: original routes and Summoners banner verified. The rebuilt hero phase and handoff matched.')
     if args.console:
-        compare_console(args.console, args.install)
+        compare_console(args.console, args.install, index)
 
 
 if __name__ == '__main__':

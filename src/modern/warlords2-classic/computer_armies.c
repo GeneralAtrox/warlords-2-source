@@ -395,6 +395,8 @@ int w2c_marchComputerStack(W2cTurn *t, W2cPoint to, int silent)
         if (site >= 0 && t->world->sites[site].type != 1 && t->world->sites[site].type != 3) {
             int16_t reward;
             w2c_visitRuinAfterMarch(t, &reward);
+            if (t->computer->encounter_result)
+                return result;
             for (int i = 0; i < 8; ++i)
                 if (s->armies[i])
                     s->armies[i]->orders &= 0x80;

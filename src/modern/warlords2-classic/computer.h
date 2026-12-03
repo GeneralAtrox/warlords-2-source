@@ -46,6 +46,7 @@ void w2c_prepareComputerCities(W2cTurn *turn);
 void w2c_claimNearbyRegion(W2cTurn *turn);
 void w2c_collectComputerHeroes(W2cTurn *turn, W2cAIHeroes *heroes);
 void w2c_prepareComputerHeroes(W2cTurn *turn);
+void w2c_runComputerRuinGoals(W2cTurn *turn, const W2cAIHeroes *heroes);
 void w2c_markFlyingCities(W2cTurn *turn);
 void w2c_checkCitySeen(W2cTurn *turn, int city);
 void w2c_clearSeenCityFlags(W2cTurn *turn);

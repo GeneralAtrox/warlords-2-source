@@ -201,6 +201,8 @@ void w2c_prepareComputerHeroes(W2cTurn *turn)
     ai->player[side].settings[0x46 / 2] = (int16_t)target;
     W2cAIHeroes heroes;
     w2c_collectComputerHeroes(turn, &heroes);
+    if (turn->ruins && turn->world->site_count > 0 && map_of(turn)->visibility)
+        w2c_runComputerRuinGoals(turn, &heroes);
 }
 
 void w2c_markFlyingCities(W2cTurn *turn)

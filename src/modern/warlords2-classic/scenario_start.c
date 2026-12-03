@@ -44,6 +44,13 @@ static W2cPathCache cache;
 static int16_t *weights;
 static int choice = -1, chosen_city = -1;
 
+static uint32_t game_movement_event(W2cArmyWorld *world, W2cMoveEvent event, W2cPoint position)
+{
+    if (event == W2C_REVEAL_TILE && world->selection->movement->search->computer_turn)
+        return (uint32_t)w2c_revealComputerSearchStep(&turn, position);
+    return event == W2C_CLOCK ? UINT32_MAX : 0;
+}
+
 static int16_t word(const uint8_t *p)
 {
     return (int16_t)((uint16_t)p[0] | (uint16_t)p[1] << 8);
@@ -301,6 +308,7 @@ static int connect_scenario(int later, int validate_homes, int saved, const char
     turn.world_map = &new_world;
     new_world.overlay = overlay;
     world.selection = &selection;
+    world.event = game_movement_event;
     selection.movement = &movement;
     movement.search = &rules;
     world.tiles = tiles;

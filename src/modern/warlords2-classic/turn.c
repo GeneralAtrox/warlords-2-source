@@ -157,6 +157,8 @@ void w2c_turnLoop(W2cTurn *turn)
         turn->displayed_side = rules->current_side;
         turn->service(turn, W2C_BEGIN_COMPUTER_DISPLAY, 0);
         turn->service(turn, W2C_COMPUTER_PRESENTATION_AND_DIPLOMACY, rules->current_side);
+        if (turn->world_map && rules->hidden_map)
+            w2c_loadSideExploration(turn);
         w2c_countCitiesOwned(turn);
         if (turn->cities_owned[rules->current_side] < 1) {
             turn->service(turn, W2C_COMPUTER_WITHOUT_CITY, rules->current_side);
@@ -175,6 +177,7 @@ void w2c_turnLoop(W2cTurn *turn)
                 w2c_prepareComputerCities(turn);
                 w2c_claimNearbyRegion(turn);
                 w2c_prepareComputerHeroes(turn);
+                if (turn->computer->encounter_result) return;
                 w2c_reviewUnplannedArmies(turn);
                 w2c_marchComputerArmies(turn);
                 if (turn->computer->encounter_result) return;
@@ -192,6 +195,8 @@ void w2c_turnLoop(W2cTurn *turn)
                 w2c_scoreDiplomacy(turn);
             }
         }
+        if (turn->world_map && rules->hidden_map)
+            w2c_saveSideExploration(turn);
         turn->service(turn, W2C_END_COMPUTER_DISPLAY, 0);
         w2c_nextSide(turn);
         turn->service(turn, W2C_POLL_SOUND, 0);

@@ -197,6 +197,8 @@ W2cRuinResult w2c_visitRuinAfterMarch(W2cTurn *turn, int16_t *reward)
             if (selection->armies[i])
                 selection->armies[i]->flags &= (uint16_t)~64U;
     }
+    if (result == W2C_RUIN_ALLIES && selection->movement->search->hidden_map)
+        w2c_followRuinAllies(turn, hero->position);
     return result;
 }
 

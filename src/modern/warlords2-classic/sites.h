@@ -25,6 +25,20 @@ typedef enum { W2C_RUIN_NONE, W2C_RUIN_EMPTY, W2C_RUIN_ITEM, W2C_RUIN_GOLD,
 W2cRuinResult w2c_searchRuin(W2cTurn *turn, int16_t *reward);
 W2cRuinResult w2c_visitRuinAfterMarch(W2cTurn *turn, int16_t *reward);
 void w2c_createAllyArmy(W2cTurn *turn, int type, W2cPoint position);
+typedef struct {
+    int16_t temple, temple_distance, site, site_distance;
+} W2cHeroRuinTargets;
+typedef struct {
+    W2cHeroRuinTargets ruins;
+    int16_t city, city_distance, item, item_distance;
+} W2cHeroTargets;
+int w2c_computerCanSearchSite(const W2cTurn *turn, int site, int army);
+void w2c_findComputerRuin(W2cTurn *turn, int slot, const int16_t heroes[6], W2cHeroRuinTargets *targets);
+int w2c_chooseComputerHeroGoal(W2cTurn *turn, const W2cHeroTargets *targets, int current_city);
+int w2c_issueComputerRuinOrder(W2cTurn *turn, int hero_index, int site, int current_city);
+int w2c_findRuinAllySearch(W2cTurn *turn, int army, W2cPoint *frontier, int16_t *priority, W2cPoint *target);
+void w2c_followRuinAllies(W2cTurn *turn, W2cPoint position);
+int16_t w2c_revealComputerSearchStep(W2cTurn *turn, W2cPoint position);
 int16_t w2c_blessArmiesAtTemple(W2cTurn *turn, int16_t site);
 int16_t w2c_itemReserved(const W2cItem *item);
 void w2c_markRichSites(W2cTurn *turn, W2cSiteSetup *sites);

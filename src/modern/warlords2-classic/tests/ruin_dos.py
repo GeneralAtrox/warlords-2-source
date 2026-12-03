@@ -55,6 +55,17 @@ def compare(lib, binary, edition, analysis, scenario, unit_types):
     load("siteSearch", f"{segment:04x}:0000", 0x1AB)
     load("humanKey", KEYBOARD[edition])
     load("aiArrival", AI_ARRIVAL[edition], 0x182F if edition == "1.02a" else None)
+    scout = calls(AI_ARRIVAL[edition])[2]["callee"]
+    load("scoutArrival", scout)
+    scout_setup = calls(scout)[0]["callee"]
+    load("scoutSetup", scout_setup)
+    setup_call = calls(scout_setup)[-1]
+    setup_segment, setup_ip = (int(part, 16) for part in setup_call["call_site"].split(":"))
+    setup_pc = (setup_segment - 0x1000) * 16 + setup_ip
+    assert dos.cpu.mem_read(setup_pc, 1) == b"\x9a"
+    # This fixture gives the recruited allies one movement point. Keep the
+    # original scout invocation and order setup and omit the display callback.
+    dos.cpu.mem_write(setup_pc, b"\x90" * 5)
     load("ruin", ruin)
     load("guardian", f"{segment:04x}:{guardian:04x}")
     rng_state = prepare(dos, binary, analysis)
@@ -96,7 +107,6 @@ def compare(lib, binary, edition, analysis, scenario, unit_types):
         assert dos.cpu.mem_read(lookup + at, 2) == b"\x0e\xe8"
         dos.cpu.mem_write(lookup + at, b"\x90" * 4)
     dos.cpu.mem_write(dos.ds * 16 + dos.word(lookup + 0x12), struct.pack("<HH", 0, 0xD400))
-    dos.cpu.mem_write(0xD4000, unit_types)
     cases = (
         # Type, guardian, richness, hero strength, tile army count, move points, expected result, AI.
         (0, 0, 0, 5, 1, 8, 1, 0), (2, 0, 0, 5, 1, 8, 2, 0), (2, 0, 0, 5, 1, 1, 2, 1),
@@ -106,15 +116,27 @@ def compare(lib, binary, edition, analysis, scenario, unit_types):
         (2, 0, 0, 5, 1, 0, 0, 0), (2, 0, 0, 5, 1, 8, 0, 0),
         (4, 8, 1, 9, 2, 8, 3, 1), (2, 8, 0, 1, 2, 8, 5, 1),
         (5, 19, 1, 5, 2, 8, 4, 1),
+        (5, 19, 1, 5, 2, 8, 4, 1),
     )
     trace = deque(maxlen=20)
     dos.cpu.hook_add(UC_HOOK_CODE, lambda _, pc, *_args: trace.append(hex(pc)))
     for case, (kind, guard, rich, strength, count, moves, expected, computer) in enumerate(cases):
         r = Round(dos, scenario, "shipped")
         side, p = 2, Point(30, 24)
+        hidden = case == len(cases) - 1
+        type_data = bytearray(unit_types)
+        if hidden:
+            unit = next(offset for offset in range(0, len(type_data), 62)
+                        if struct.unpack_from("<h", type_data, offset)[0] == guard)
+            type_data[unit + 28] = 1
+            r.traits[6 * guard + 4] = 1
+            r.turn.levels[side] = 1
+        traits_address = 16 * dos.ds + dos.word(dos.location("bestProductionFor") + 0xFA)
+        dos.cpu.mem_write(traits_address, bytes(r.traits))
+        dos.cpu.mem_write(0xD4000, bytes(type_data))
         index = p.y * 112 + p.x
         # The original ally routine consults the exact same installed unit table.
-        types = (U8 * len(unit_types)).from_buffer_copy(unit_types)
+        types = (U8 * len(type_data)).from_buffer_copy(type_data)
         rng, ai, combat, heroes = Random(1), Computer(), Combat(), HeroBattleRecords()
         ai.rng, ai.records = ct.pointer(rng), types
         ai.combat, r.turn.computer = ct.addressof(combat), ct.addressof(ai)
@@ -127,6 +149,7 @@ def compare(lib, binary, edition, analysis, scenario, unit_types):
         dos.cpu.mem_write(dos.map_data + 0x1163, bytes(combat.losses))
         dos.cpu.mem_write(rng_state, bytes(rng))
         r.rules.computer_turn = dos.computer_turn = computer
+        r.rules.hidden_map = hidden
         site = Site(p, kind, rich, 0xFF)
         site_array = (Site * 1)(site)
         contents, guards = (U8 * 1)(9), (U8 * 1)(guard)
@@ -165,7 +188,7 @@ def compare(lib, binary, edition, analysis, scenario, unit_types):
         dos.cpu.mem_write(dos.slots, bytes(slots))
         dos.cpu.mem_write(dos.multiple, struct.pack("<h", r.s.multiple))
         dos.cpu.mem_write(dos.groups, struct.pack("<h", count))
-        r.write_word(0x124, 0)
+        r.write_word(0x124, hidden)
         reward = WORD()
         assert lib.w2c_selectedRuin(ct.byref(r.turn)) == (0 if expected else -1)
         try:

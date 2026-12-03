@@ -385,13 +385,22 @@ static int order_multiple_computer_heroes(W2DSavedCitySession *s, W2DComputerHer
         if (id<0) continue;
         W2DArmy *hero=s->map.armies+id;
         int at_site=h->ruin[slot];
-        int allied_site=at_site>=0 && p->state[0x811+31*at_site+24]==5;
+        int occupied_kind=-1;
+        if (at_site>=0 && hero->movement>0 &&
+            w2d_isComputerHeroSiteEligible(s,(int16_t)at_site,(int16_t)id))
+            occupied_kind=p->state[0x811+31*at_site+24];
+        int allied_site=occupied_kind==5;
         if (allied_site) {
             uint32_t seed;
             int allies=w2d_checkAlliedSite(s,(int16_t)id,(int16_t)at_site,&seed);
             if (!allies) return 0;
             w2d_searchAlliedSite(s,(int16_t)id,(int16_t)at_site,allies,seed);
             w2d_finishComputerArmyOrder(&s->map);
+        } else if (occupied_kind==2) {
+            w2d_prepareOccupiedSiteSearch(s,(int16_t)id,(int16_t)at_site);
+            if (!w2d_searchItemSite(s,(int16_t)id,(int16_t)at_site)) return 0;
+            w2d_finishComputerArmyOrder(&s->map);
+            if (hero->owner<0) continue;
         }
         if (home>=0 && !w2d_arrangeNewComputerGarrison(s,(int16_t)home)) return 0;
         for (int attempt=0; attempt<2 && hero->movement>=(attempt ? 4 : 2); ++attempt) {

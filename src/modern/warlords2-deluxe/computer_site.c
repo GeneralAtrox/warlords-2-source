@@ -56,7 +56,7 @@ void w2d_rewardAlliedSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site,
     w2d_recordSideNews(p->state,s->world.side,6,100,site,name);
 }
 
-void w2d_searchAlliedSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site, int allies, uint32_t seed)
+void w2d_prepareOccupiedSiteSearch(W2DSavedCitySession *s, int16_t hero_id, int16_t site)
 {
     W2DArmy *hero=s->map.armies+hero_id;
     memset(s->map.group,0,sizeof(s->map.group));
@@ -67,6 +67,11 @@ void w2d_searchAlliedSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site,
     hero->flags&=0xff5f;
     hero->order=hero->position;
     w2d_prepareGroupMovement(s,1);
+}
+
+void w2d_searchAlliedSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site, int allies, uint32_t seed)
+{
+    w2d_prepareOccupiedSiteSearch(s,hero_id,site);
     w2d_rewardAlliedSite(s,hero_id,site,allies,seed);
 }
 
@@ -181,7 +186,10 @@ int w2d_searchItemSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site)
         int strength=(int8_t)hero->bytes8to11[0]+w2d_heroItemStrength(p->state,hero_id);
         int chance=90+3*army_count_at(&s->map,at)+
             5*(strength-w2d_savedWord(p->state+0x1007+2*guardian));
-        if (w2d_xDice(&seed,1,100,0)>chance) return 0;
+        if (w2d_xDice(&seed,1,100,0)>chance) {
+            lose_hero_to_guardian(s,hero_id,seed);
+            return 1;
+        }
     }
     p->seed=seed;
     uint8_t *reward=p->state+0xce9+29*item;

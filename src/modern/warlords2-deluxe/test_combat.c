@@ -1,4 +1,6 @@
 #include "combat.h"
+#include "computer_site.h"
+#include "saved_player.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -11,8 +13,48 @@ static W2DFieldRoster roster;
 static W2DArmy armies[2];
 static uint8_t tiles[2u * W2D_MAP_WIDTH * W2D_MAP_HEIGHT];
 
+static int check_unlight_tower_guardian(void)
+{
+    static W2DSavedCitySession session;
+    static W2DSavedPlayer player;
+    static uint8_t state[12003];
+    static int8_t tile_classes[256];
+    W2DArmy hero = {0};
+    unsigned cell = 29u * W2D_MAP_WIDTH + 19u;
+    uint8_t *ruin = state + 0x811 + 6 * 31;
+    session.player = &player;
+    session.production.world = &session.world;
+    session.world.game = &session.game;
+    session.world.map = &session.map;
+    session.world.side = 1;
+    session.map.tiles = tiles;
+    session.map.armies = &hero;
+    session.map.army_count = 1;
+    player.state = state;
+    player.finder.table.tile_classes = tile_classes;
+    player.seed = UINT32_C(3033866870);
+    hero.position.x = 19;
+    hero.position.y = 29;
+    hero.type = 28;
+    hero.owner = 1;
+    hero.movement = 16;
+    hero.bytes8to11[0] = 5;
+    ruin[24] = 2;
+    ruin[25] = 11;
+    ruin[26] = 2;
+    state[0x1007 + 2 * ruin[26]] = 7;
+    tiles[2 * cell + 1] = 0x11;
+    CHECK(w2d_searchItemSite(&session, 0, 6));
+    CHECK(hero.owner == -1 && hero.position.x == -1 && hero.position.y == -1);
+    CHECK(player.seed == UINT32_C(4095481455));
+    CHECK(ruin[24] == 2 && ruin[26] == 2 && tiles[2 * cell + 1] == 15);
+    CHECK(state[0x1167 + 0x5a] == 1 && state[0xce9 + 29 * 11 + 22] == 0);
+    return 0;
+}
+
 int main(void)
 {
+    CHECK(check_unlight_tower_guardian() == 0);
     uint32_t seed;
     w2d_srand(&seed, 1);
     CHECK(w2d_rand(&seed) == 346);

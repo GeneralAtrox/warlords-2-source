@@ -163,6 +163,14 @@ def main():
     check_text(accepted,["Janus Ebon offers to join you at Doom's Keep for 341 gold.",
                          'Side 7 is ready for orders.', '43  unit 28  (18,20)', '60  unit 25  (18,20)'])
     print('Erythea reached the Stone Giants victory in round 23 and stayed there after End Turn.')
+    sorcery=str(titles.index(b'Isles of Sorcery'))
+    result=play(args,[sorcery,'computer 4','start','begin','accept','done','end','quit'])
+    check_text(result,['Turn 1, computer side 4, 75 gold.',
+                       "Computer hero 21 ordered to Unicorn's Eye. Now at (79,56), movement 1.",
+                       'Green College is training unit 6 (1 turn remaining).',
+                       'Turn 1, side 5, 136 gold.'])
+    print('Isles of Sorcery reached the Summoners after the Druid hero visited both sites.')
+
     def lesson(name):
         lines=(install/'SCENARIO/TUTORIA'/(name+'.GFX')).read_bytes().splitlines()
         return '\n'.join(line.split(b'|')[1].decode('cp437') for line in lines if line.startswith((b'#C',b'#L')))

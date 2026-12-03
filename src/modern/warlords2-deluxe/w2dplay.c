@@ -113,6 +113,7 @@ static void run_computer_opening(W2DSavedCitySession *s, const char *install)
     else if (!w2d_orderComputerHeroToSite(s)) puts("Computer turn reached hero target selection.");
     else {
         W2DSavedPlayer *p=s->player;
+        if (p->turn_dialog==W2D_COMPUTER_SITE_ARRIVAL) w2d_finishComputerSiteArrival(s);
         int hero=p->computer_heroes.army[0], site=p->computer_heroes.site;
         W2DArmy *a=s->map.armies+hero;
         if (site>=0)

@@ -7,7 +7,7 @@ enum { W2C_ATTACKERS = 8, W2C_DEFENDERS = 32 };
 
 typedef struct {
     int16_t index;
-    int8_t type, grade, strength, wounds, alive;
+    int8_t type, grade, strength, wounds, alive, ship;
 } W2cFighter;
 
 typedef struct W2cBattle {

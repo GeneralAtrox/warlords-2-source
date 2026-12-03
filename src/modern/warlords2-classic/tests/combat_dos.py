@@ -34,7 +34,7 @@ class Combat(ct.Structure):
 
 
 class Fighter(ct.Structure):
-    _fields_ = [("index", WORD)] + [(n, ct.c_int8) for n in ("type", "grade", "strength", "wounds", "alive")]
+    _fields_ = [("index", WORD)] + [(n, ct.c_int8) for n in ("type", "grade", "strength", "wounds", "alive", "ship")]
 
 
 class Battle(ct.Structure):

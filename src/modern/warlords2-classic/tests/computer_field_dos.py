@@ -19,6 +19,78 @@ from turn_dos import Service
 
 
 class ExpeditionDOS(CombatDOS):
+    def naval_battles(self, lib, r, combat, rng, sorcery=False):
+        attacker, defender = 7, 4 if sorcery else 0
+        target = Point(59, 70) if sorcery else Point(41, 54)
+        origin = Point(60, 71) if sorcery else Point(42, 54)
+        index = target.y * 112 + target.x
+        terrain_id = r.tiles[index] & 255
+        pool = self.pool_seg * 16 + self.pool_off
+        r.rules.current_side = attacker
+        r.rules.computer_turn = r.world.player_level = 1
+        r.write_word(0x110, attacker)
+        r.world.army_count = 2
+        r.write_word(0x181, 2)
+        r.world.encounter = target
+        lib.w2c_fightComputerFieldArmy.argtypes = [ct.POINTER(type(r.turn))]
+        lib.w2c_fightComputerFieldArmy.restype = ct.c_int
+        if sorcery:
+            r.turn.active[defender] = r.turn.levels[defender] = 1
+            r.write_word(0x137 + 2 * defender, 1)
+            r.write_word(0xd0 + 2 * defender, 1)
+        # The Sorcery case starts with the RNG word captured at the battle entry.
+        cases = ((2, 0x1261, 2996044728),) if sorcery else ((2, 0x1000, 1), (3, 0x1000, 22), (3, 0, 23))
+        for terrain, flags, seed in cases:
+            r.classes[terrain_id] = terrain
+            self.cpu.mem_write(self.class_base + terrain_id, bytes([terrain]))
+            for i, army in enumerate(r.armies[:2]):
+                army.position = origin if i == 0 else target
+                army.owner = attacker if i == 0 else defender
+                army.flags = flags if i == 0 else 0x1000
+                army.type, army.points, army.base_movement, army.strength = (15, 10, 16, 8 if i == 0 else 2)
+                army.orders = 0
+                army.destination = target if i == 0 else Point(-1, -1)
+            if sorcery:
+                a, d = r.armies[:2]
+                a.type, a.base_movement, a.points, a.strength, a.home_city = 24, 18, 11, 7, 19
+                a.orders, a.vector, a.arrival, a.reserved = 4, 0, 13, 0
+                d.points, d.strength, d.home_city, d.flags = 0, 1, 4, 0x261
+                d.orders, d.vector, d.arrival, d.reserved = 4, 0, 0, 0
+            lib.w2c_refreshMapOwners(ct.byref(r.world))
+            self.cpu.mem_write(self.tile_base, bytes(r.tiles))
+            self.cpu.mem_write(pool, b"".join(map(army_bytes, r.armies[:2])))
+            r.s.leader = r.s.armies[0] = ct.pointer(r.armies[0])
+            r.s.multiple = 0
+            for i in range(1, 8):
+                r.s.armies[i] = None
+            pointer = struct.pack("<HH", self.pool_off, self.pool_seg)
+            self.cpu.mem_write(self.leader, pointer)
+            self.cpu.mem_write(self.slots, pointer + bytes(28))
+            self.cpu.mem_write(self.multiple, bytes(2))
+            self.cpu.mem_write(self.groups, b"\x01\x00")
+            self.cpu.mem_write(self.locked_ai, struct.pack("<HH", attacker * ct.sizeof(self.ai.player[0]), self.AI_SEG))
+            self.run("stackMovementMode", instruction_limit=10000000)
+            lib.w2c_stackMovementMode(ct.byref(r.turn))
+            if sorcery:
+                rng.state = seed
+            else:
+                lib.w2c_srand(ct.byref(rng), seed)
+            self.cpu.mem_write(self.rng_state, bytes(rng))
+            original = self.run("fieldHandler", target.x, target.y, instruction_limit=8000000)
+            actual = lib.w2c_fightComputerFieldArmy(ct.byref(r.turn))
+            label = (self.version, "Sorcery naval encounter", (target.x, target.y)) if sorcery else (
+                self.version, "naval field battle", terrain, flags, seed)
+            assert original == actual, (label, original, actual)
+            if sorcery:
+                assert (combat.won, combat.attacker_losses, combat.defender_losses) == (1, 0, 1)
+            equal(label, "army pool", b"".join(map(army_bytes, r.armies[:2])), self.cpu.mem_read(pool, 44))
+            equal(label, "tiles", r.tiles, self.cpu.mem_read(self.tile_base, 2 * CELLS))
+            equal(label, "losses", combat.losses, self.cpu.mem_read(self.map_data + 0x1163, 640))
+            equal(label, "player records", self.ai.player,
+                  self.cpu.mem_read(self.AI_SEG * 16, ct.sizeof(self.ai.player)))
+            equal(label, "RNG", rng, self.cpu.mem_read(self.rng_state, 4))
+            print(*label, "matched", flush=True)
+
     def after_opening(self, d, lib, r, startup, world, rng):
         combat = self.connect_combat(lib, r, rng)
         self.alias("fieldHandler", "marchStack", len(self.edges_from("marchStack")) - 3)
@@ -131,6 +203,11 @@ class ExpeditionDOS(CombatDOS):
             f"{self.version} seed {self.seed}: field {'victory and same-order capture of Dragonwood' if won else 'defeat'}, army pool, casualties, city ownership and human round {r.turn.round} matched.",
             flush=True,
         )
+        r.turn.service = Service(lambda *_: 0)
+        if self.seed == 1:
+            self.naval_battles(lib, r, combat, rng)
+            if self.version == "1.11":
+                self.naval_battles(lib, r, combat, rng, sorcery=True)
 
 
 if __name__ == "__main__":

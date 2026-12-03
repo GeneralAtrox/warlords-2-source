@@ -41,20 +41,39 @@ void w2c_readHeroBattleRecords(W2cHeroBattleRecords *h, const uint8_t scenario[1
     memcpy(h->history, scenario + 0x13e3, sizeof(h->history));
 }
 
-static void add_fighter(const W2cTurn *turn, W2cFighter *roster, int count, int index, int side)
+static void add_fighter(const W2cTurn *turn, W2cFighter *entry, int index, int side)
 {
     const W2cSelectedArmy *a = &turn->world->armies[index];
-    W2cFighter entry;
-    entry.index = (int16_t)index;
-    entry.type = (int8_t)a->type;
-    entry.grade = turn->world->strength[(side == 15 ? 8 : side) * 29 + a->type];
-    entry.strength = a->strength;
-    entry.wounds = entry.alive = 1;
-    while (count && roster[count - 1].grade > entry.grade) {
-        roster[count] = roster[count - 1];
-        --count;
+    entry->index = (int16_t)index;
+    entry->type = (int8_t)a->type;
+    entry->grade = turn->world->strength[(side == 15 ? 8 : side) * 29 + a->type];
+    entry->strength = a->strength;
+    entry->wounds = entry->alive = 1;
+}
+
+static void sort_fighters(const W2cTurn *turn, W2cFighter *roster, int count, int prioritize_flight)
+{
+    if (prioritize_flight) {
+        int has_hero = 0;
+        for (int i = 0; i < count; ++i)
+            has_hero |= roster[i].type == 28;
+        for (int i = 0; has_hero && i < count; ++i) {
+            const W2cSelectedArmy *army = &turn->world->armies[roster[i].index];
+            if (!(army->flags & 0x1000) && turn->unit_traits[6 * army->type]) {
+                roster[i].grade = (int8_t)(roster[i].grade + 80);
+                break;
+            }
+        }
     }
-    roster[count] = entry;
+    for (int i = 1; i < count; ++i) {
+        W2cFighter fighter = roster[i];
+        int j = i;
+        while (j && roster[j - 1].grade > fighter.grade) {
+            roster[j] = roster[j - 1];
+            --j;
+        }
+        roster[j] = fighter;
+    }
 }
 
 static BattleBonuses group_bonuses(W2cTurn *t, const W2cFighter *roster, int n, int ground)
@@ -88,9 +107,14 @@ static BattleBonuses group_bonuses(W2cTurn *t, const W2cFighter *roster, int n, 
     return group;
 }
 
-static void set_strength(W2cTurn *t, W2cFighter *roster, int n, int ground, int bonus)
+static void set_strength(W2cTurn *t, W2cFighter *roster, int n, int ground, int bonus, int water)
 {
     for (int i = 0; i < n; ++i) {
+        if (water && (t->world->armies[roster[i].index].flags & 0x1000)) {
+            roster[i].strength = 4;
+            roster[i].ship = 1;
+            continue;
+        }
         uint8_t row[W2C_TYPE_BYTES];
         w2c_armytypeLookup(t->computer->unit_records, roster[i].type, row);
         int items = roster[i].type == 28 ? w2c_heroBattleItems(t, roster[i].index) : 0;
@@ -99,10 +123,8 @@ static void set_strength(W2cTurn *t, W2cFighter *roster, int n, int ground, int 
     }
 }
 
-static int supported_fighter(const W2cCombat *combat, const W2cSelectedArmy *a, int city, int terrain)
+static int supported_fighter(const W2cCombat *combat, const W2cSelectedArmy *a, int terrain)
 {
-    if (city < 0 && (a->flags & 0x1000))
-        return 0;
     if (a->type != 28)
         return a->type < 28;
     return terrain != 6 && combat->heroes && a->experience >= 0 && a->experience < 40;
@@ -120,7 +142,7 @@ static int prepare_land_battle(W2cTurn *t, W2cBattle *b, int city)
     uint16_t tile = world->tiles[(unsigned)world->encounter.y * W2C_MAP_WIDTH + world->encounter.x];
     int defender = city >= 0 ? combat->cities[city].owner : (tile >> 8) & 15;
     int terrain = s->movement->map.classes[(uint8_t)tile];
-    if (city < 0 && (terrain == 2 || terrain == 3 || terrain == 10))
+    if (city < 0 && terrain == 10)
         return 0;
     if (!s->leader || defender == side || (defender >= 8 && (city < 0 || defender != 15)))
         return 0;
@@ -136,9 +158,9 @@ static int prepare_land_battle(W2cTurn *t, W2cBattle *b, int city)
         const W2cSelectedArmy *a = multiple ? s->armies[i] : s->leader;
         if (!a)
             continue;
-        if (!supported_fighter(combat, a, city, terrain))
+        if (!supported_fighter(combat, a, terrain))
             return 0;
-        add_fighter(t, b->attackers, b->attacker_count++, (int)(a - world->armies), side);
+        add_fighter(t, &b->attackers[b->attacker_count++], (int)(a - world->armies), side);
     }
     W2cPoint p = city >= 0 ? combat->cities[city].position : world->encounter;
     int extent = city >= 0;
@@ -147,10 +169,10 @@ static int prepare_land_battle(W2cTurn *t, W2cBattle *b, int city)
         if (a->owner == side || a->position.x < p.x || a->position.x > p.x + extent || a->position.y < p.y ||
             a->position.y > p.y + extent)
             continue;
-        if (!supported_fighter(combat, a, city, terrain) || a->owner != defender ||
+        if (!supported_fighter(combat, a, terrain) || a->owner != defender ||
             b->defender_count >= W2C_DEFENDERS)
             return 0;
-        add_fighter(t, b->defenders, b->defender_count++, i, defender);
+        add_fighter(t, &b->defenders[b->defender_count++], i, defender);
     }
     /* Victory in a large siege also writes a historical event. */
     if (city < 0 && !b->defender_count)
@@ -158,6 +180,9 @@ static int prepare_land_battle(W2cTurn *t, W2cBattle *b, int city)
     if (!combat->heroes && city >= 0 && b->defender_count > 3 && b->attacker_count + b->defender_count > 7)
         return 0;
     int ground = w2c_combatTerrainClass(s->movement, world->encounter);
+    int water = terrain == 2 || terrain == 3;
+    sort_fighters(t, b->attackers, b->attacker_count, water || terrain == 6);
+    sort_fighters(t, b->defenders, b->defender_count, water || terrain == 6);
     BattleBonuses offence = group_bonuses(t, b->attackers, b->attacker_count, ground);
     BattleBonuses defence = group_bonuses(t, b->defenders, b->defender_count, ground);
     int attacking = defence.ignore_group ? 0 : offence.terrain_bonus;
@@ -185,8 +210,8 @@ static int prepare_land_battle(W2cTurn *t, W2cBattle *b, int city)
         attacking = combat->strength_bonus_limit;
     if (defending > combat->strength_bonus_limit)
         defending = combat->strength_bonus_limit;
-    set_strength(t, b->attackers, b->attacker_count, ground, attacking + defence.enemy_penalty);
-    set_strength(t, b->defenders, b->defender_count, ground, defending + offence.enemy_penalty);
+    set_strength(t, b->attackers, b->attacker_count, ground, attacking + defence.enemy_penalty, water);
+    set_strength(t, b->defenders, b->defender_count, ground, defending + offence.enemy_penalty, water);
     return 1;
 }
 
@@ -325,22 +350,33 @@ static void capture_city(W2cTurn *t, int city, int side)
     w2c_recalcIncome(t);
 }
 
-static void w2c_enterLandBattle(W2cTurn *t, const W2cBattle *battle)
+static int w2c_enterLandBattle(W2cTurn *t, const W2cBattle *battle)
 {
     W2cArmyWorld *w = t->world;
     W2cSelection *s = w->selection;
     W2cCombat *combat = t->computer->combat;
+    uint16_t tile = w->tiles[(unsigned)combat->contact.y * W2C_MAP_WIDTH + combat->contact.x];
+    int terrain = s->movement->map.classes[(uint8_t)tile];
+    int embark = (terrain == 2 || terrain == 3) && !(s->leader->flags & 0x1000) && s->status != 2;
+    if (embark)
+        s->group_movement_points = 0;
     if (s->multiple)
         s->group_movement_points = s->group_movement_points < combat->entry_cost
                                        ? 0
                                        : (int16_t)(s->group_movement_points - combat->entry_cost);
     for (int i = 0; i < battle->attacker_count; ++i) {
         W2cSelectedArmy *a = &w->armies[battle->attackers[i].index];
+        if (embark && !t->unit_traits[6 * a->type] &&
+            (a->type != 28 || !w2c_heroFlightItems(t, battle->attackers[i].index))) {
+            a->flags |= 0x1000;
+            a->movement_points = 0;
+        }
         a->position = combat->contact;
         a->destination.x = a->destination.y = -1;
         a->movement_points =
             a->movement_points < combat->entry_cost ? 0 : (int8_t)(a->movement_points - combat->entry_cost);
     }
+    return embark;
 }
 
 static void add_counter(int16_t *counter, int amount)
@@ -360,6 +396,11 @@ static void count_roster_losses(W2cTurn *t, const W2cFighter *roster, int n, int
         add_counter(&combat->losses[victim][victim][type], 1);
         if (opponent != 15)
             add_counter(&combat->losses[opponent][victim][type], 1);
+        if (roster[i].ship) {
+            add_counter(&combat->losses[victim][victim][3], 1);
+            if (opponent != 15)
+                add_counter(&combat->losses[opponent][victim][3], 1);
+        }
     }
 }
 
@@ -626,6 +667,8 @@ static int fight_land(W2cTurn *t, int city, int human, int entry_cost)
     }
     if (s->movement->search->edition == W2C_CLASSIC_111)
         s->multiple = battle.attacker_count > 1;
+    if (w2c_enterLandBattle(t, &battle) && human)
+        w2c_prepareLandBattle(t, &battle, city);
     /* Unoccupied roster entries retain the last battle's type bytes in DOS. */
     for (int i = 0; i < battle.attacker_count; ++i)
         combat->roster_types[i] = (uint8_t)battle.attackers[i].type;
@@ -633,7 +676,6 @@ static int fight_land(W2cTurn *t, int city, int human, int entry_cost)
         combat->roster_types[W2C_ATTACKERS+i] = (uint8_t)battle.defenders[i].type;
     W2cPoint site = city >= 0 ? combat->cities[city].position : combat->contact;
     int fortified = w->tiles[(unsigned)site.y * W2C_MAP_WIDTH + site.x] & 0x2000;
-    w2c_enterLandBattle(t, &battle);
     combat->attacker_won =
         (int16_t)w2c_resolveBattle(&battle, t->computer->random, combat->alternate_dice, 0);
     w2c_recordDefenderBattle(t, &battle, side, defender, city);
@@ -718,8 +760,7 @@ static int w2c_attackHumanLand(W2cTurn *t, int field)
             return 0;
     }
     if (field) {
-        if (owner >= 8 || !(t->world->tiles[index] & 0x1000) ||
-            ground == 2 || ground == 3 || ground == 10)
+        if (owner >= 8 || !(t->world->tiles[index] & 0x1000) || ground == 10)
             return 0;
     }
     if ((!field && ground != 10) || points < 1 ||

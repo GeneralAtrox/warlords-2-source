@@ -6026,7 +6026,7 @@ warlords2-deluxe	2.2	6a7e:09d4	FUN_6a7e_09d4				630
 warlords2-deluxe	2.2	6a7e:0c4a	FUN_6a7e_0c4a			w2d_recoverIdleArmyGroups	304
 warlords2-deluxe	2.2	6a7e:0d7a	FUN_6a7e_0d7a			rescue_field_army	779
 warlords2-deluxe	2.2	6a7e:1085	FUN_6a7e_1085				469
-warlords2-deluxe	2.2	6a7e:125a	FUN_6a7e_125a				222
+warlords2-deluxe	2.2	6a7e:125a	FUN_6a7e_125a			w2d_redeployCityHeroes	222
 warlords2-deluxe	2.2	6a7e:1338	FUN_6a7e_1338				1190
 warlords2-deluxe	2.2	6a7e:17e0	FUN_6a7e_17e0				612
 warlords2-deluxe	2.2	6c24:0000	FUN_6c24_0000			order_multiple_computer_heroes	1062
@@ -6049,7 +6049,7 @@ warlords2-deluxe	2.2	6c24:1cbd	FUN_6c24_1cbd			w2d_isComputerHeroItemEligible	24
 warlords2-deluxe	2.2	6c24:1db4	FUN_6c24_1db4				672
 warlords2-deluxe	2.2	6c24:2078	FUN_6c24_2078				285
 warlords2-deluxe	2.2	6e3f:0000	FUN_6e3f_0000				288
-warlords2-deluxe	2.2	6e3f:0337	FUN_6e3f_0337			resolve_computer_city_battle	681
+warlords2-deluxe	2.2	6e3f:0337	FUN_6e3f_0337			w2d_resolveComputerCityEncounter	681
 warlords2-deluxe	2.2	6e3f:05e0	FUN_6e3f_05e0				153
 warlords2-deluxe	2.2	6e3f:0679	FUN_6e3f_0679			w2d_dispatchArmyRouteSteps	171
 warlords2-deluxe	2.2	6e3f:0724	FUN_6e3f_0724			w2d_relocateSelectedArmies	274
@@ -6089,7 +6089,7 @@ warlords2-deluxe	2.2	7183:0694	FUN_7183_0694				117
 warlords2-deluxe	2.2	7183:0709	FUN_7183_0709				128
 warlords2-deluxe	2.2	7183:0789	FUN_7183_0789			launch_rally_assault	474
 warlords2-deluxe	2.2	7183:0963	FUN_7183_0963			track_rally_assault_commander	243
-warlords2-deluxe	2.2	7183:0a56	FUN_7183_0a56			quiet_assault_rally	359
+warlords2-deluxe	2.2	7183:0a56	FUN_7183_0a56			advance_assault_company	359
 warlords2-deluxe	2.2	7183:0c62	FUN_7183_0c62				244
 warlords2-deluxe	2.2	7183:0d56	FUN_7183_0d56				847
 warlords2-deluxe	2.2	7183:10a5	FUN_7183_10a5				877
@@ -6124,14 +6124,14 @@ warlords2-deluxe	2.2	7359:1920	FUN_7359_1920			w2d_isNearVisibleTile	102
 warlords2-deluxe	2.2	7359:1986	FUN_7359_1986				5
 warlords2-deluxe	2.2	7359:198b	FUN_7359_198b				266
 warlords2-deluxe	2.2	7359:1a95	FUN_7359_1a95				49
-warlords2-deluxe	2.2	7359:1ac6	FUN_7359_1ac6				481
+warlords2-deluxe	2.2	7359:1ac6	FUN_7359_1ac6			alternate_garrison_target	481
 warlords2-deluxe	2.2	7359:1ca7	FUN_7359_1ca7				165
 warlords2-deluxe	2.2	7359:1d4c	FUN_7359_1d4c				138
 warlords2-deluxe	2.2	7538:0000	FUN_7538_0000				466
 warlords2-deluxe	2.2	7538:01d2	FUN_7538_01d2			w2d_rateComputerProduction	1642
 warlords2-deluxe	2.2	7538:0919	FUN_7538_0919			w2d_resetComputerPlan	537
 warlords2-deluxe	2.2	7538:0b32	FUN_7538_0b32			w2d_markFlyerProduction	188
-warlords2-deluxe	2.2	7538:0bee	FUN_7538_0bee				232
+warlords2-deluxe	2.2	7538:0bee	FUN_7538_0bee			w2d_cityApproachCost	232
 warlords2-deluxe	2.2	7538:0cd6	FUN_7538_0cd6				68
 warlords2-deluxe	2.2	7538:0d1a	FUN_7538_0d1a				139
 warlords2-deluxe	2.2	7538:0da5	FUN_7538_0da5				125
@@ -6451,7 +6451,7 @@ warlords2-deluxe	2.2	899d:0227	FUN_899d_0227				264
 warlords2-deluxe	2.2	899d:032f	FUN_899d_032f			w2d_recruitLaterComputerHero	26
 warlords2-deluxe	2.2	899d:0349	FUN_899d_0349			recruit_hero	574
 warlords2-deluxe	2.2	899d:0587	FUN_899d_0587			w2d_awardHeroExperience	144
-warlords2-deluxe	2.2	899d:0617	FUN_899d_0617				261
+warlords2-deluxe	2.2	899d:0617	FUN_899d_0617			check_hero_promotions	261
 warlords2-deluxe	2.2	899d:071c	FUN_899d_071c				127
 warlords2-deluxe	2.2	899d:079b	FUN_899d_079b				182
 warlords2-deluxe	2.2	899d:0851	FUN_899d_0851				150
@@ -6553,7 +6553,7 @@ warlords2-deluxe	2.2	8ed0:1173	FUN_8ed0_1173				13
 warlords2-deluxe	2.2	8ed0:1180	FUN_8ed0_1180				21
 warlords2-deluxe	2.2	8ed0:11cc	FUN_8ed0_11cc				5
 warlords2-deluxe	2.2	8ed0:11d1	FUN_8ed0_11d1				139
-warlords2-deluxe	2.2	900c:0000	FUN_900c_0000				795
+warlords2-deluxe	2.2	900c:0000	FUN_900c_0000			promote_hero	795
 warlords2-deluxe	2.2	900c:031b	FUN_900c_031b				18
 warlords2-deluxe	2.2	900c:032d	FUN_900c_032d				45
 warlords2-deluxe	2.2	900c:037d	FUN_900c_037d				13
@@ -8464,7 +8464,7 @@ warlords2-deluxe	2.2.3	6ac6:09d4	FUN_6ac6_09d4				630
 warlords2-deluxe	2.2.3	6ac6:0c4a	FUN_6ac6_0c4a			w2d_recoverIdleArmyGroups	304
 warlords2-deluxe	2.2.3	6ac6:0d7a	FUN_6ac6_0d7a			rescue_field_army	779
 warlords2-deluxe	2.2.3	6ac6:1085	FUN_6ac6_1085				469
-warlords2-deluxe	2.2.3	6ac6:125a	FUN_6ac6_125a				222
+warlords2-deluxe	2.2.3	6ac6:125a	FUN_6ac6_125a			w2d_redeployCityHeroes	222
 warlords2-deluxe	2.2.3	6ac6:1338	FUN_6ac6_1338				1190
 warlords2-deluxe	2.2.3	6ac6:17e0	FUN_6ac6_17e0				612
 warlords2-deluxe	2.2.3	6c6c:0000	FUN_6c6c_0000			order_multiple_computer_heroes	1062
@@ -8487,7 +8487,7 @@ warlords2-deluxe	2.2.3	6c6c:1cbd	FUN_6c6c_1cbd			w2d_isComputerHeroItemEligible	
 warlords2-deluxe	2.2.3	6c6c:1db4	FUN_6c6c_1db4				672
 warlords2-deluxe	2.2.3	6c6c:2078	FUN_6c6c_2078				285
 warlords2-deluxe	2.2.3	6e87:0000	FUN_6e87_0000				288
-warlords2-deluxe	2.2.3	6e87:0337	FUN_6e87_0337			resolve_computer_city_battle	681
+warlords2-deluxe	2.2.3	6e87:0337	FUN_6e87_0337			w2d_resolveComputerCityEncounter	681
 warlords2-deluxe	2.2.3	6e87:05e0	FUN_6e87_05e0				153
 warlords2-deluxe	2.2.3	6e87:0679	FUN_6e87_0679			w2d_dispatchArmyRouteSteps	171
 warlords2-deluxe	2.2.3	6e87:0724	FUN_6e87_0724			w2d_relocateSelectedArmies	274
@@ -8527,7 +8527,7 @@ warlords2-deluxe	2.2.3	71cb:0694	FUN_71cb_0694				117
 warlords2-deluxe	2.2.3	71cb:0709	FUN_71cb_0709				128
 warlords2-deluxe	2.2.3	71cb:0789	FUN_71cb_0789			launch_rally_assault	474
 warlords2-deluxe	2.2.3	71cb:0963	FUN_71cb_0963			track_rally_assault_commander	243
-warlords2-deluxe	2.2.3	71cb:0a56	FUN_71cb_0a56			quiet_assault_rally	24
+warlords2-deluxe	2.2.3	71cb:0a56	FUN_71cb_0a56			advance_assault_company	24
 warlords2-deluxe	2.2.3	71cb:0a6e	FUN_71cb_0a6e				303
 warlords2-deluxe	2.2.3	71cb:0b9d	FUN_71cb_0b9d				8
 warlords2-deluxe	2.2.3	71cb:0bc7	FUN_71cb_0bc7				103
@@ -8568,14 +8568,14 @@ warlords2-deluxe	2.2.3	73a1:1920	FUN_73a1_1920			w2d_isNearVisibleTile	102
 warlords2-deluxe	2.2.3	73a1:1986	FUN_73a1_1986				5
 warlords2-deluxe	2.2.3	73a1:198b	FUN_73a1_198b				266
 warlords2-deluxe	2.2.3	73a1:1a95	FUN_73a1_1a95				49
-warlords2-deluxe	2.2.3	73a1:1ac6	FUN_73a1_1ac6				481
+warlords2-deluxe	2.2.3	73a1:1ac6	FUN_73a1_1ac6			alternate_garrison_target	481
 warlords2-deluxe	2.2.3	73a1:1ca7	FUN_73a1_1ca7				165
 warlords2-deluxe	2.2.3	73a1:1d4c	FUN_73a1_1d4c				138
 warlords2-deluxe	2.2.3	7580:0000	FUN_7580_0000				466
 warlords2-deluxe	2.2.3	7580:01d2	FUN_7580_01d2			w2d_rateComputerProduction	1642
 warlords2-deluxe	2.2.3	7580:0919	FUN_7580_0919			w2d_resetComputerPlan	537
 warlords2-deluxe	2.2.3	7580:0b32	FUN_7580_0b32			w2d_markFlyerProduction	188
-warlords2-deluxe	2.2.3	7580:0bee	FUN_7580_0bee				232
+warlords2-deluxe	2.2.3	7580:0bee	FUN_7580_0bee			w2d_cityApproachCost	232
 warlords2-deluxe	2.2.3	7580:0cd6	FUN_7580_0cd6				68
 warlords2-deluxe	2.2.3	7580:0d1a	FUN_7580_0d1a				139
 warlords2-deluxe	2.2.3	7580:0da5	FUN_7580_0da5				125
@@ -8895,7 +8895,7 @@ warlords2-deluxe	2.2.3	89e5:0227	FUN_89e5_0227				264
 warlords2-deluxe	2.2.3	89e5:032f	FUN_89e5_032f			w2d_recruitLaterComputerHero	26
 warlords2-deluxe	2.2.3	89e5:0349	FUN_89e5_0349			recruit_hero	574
 warlords2-deluxe	2.2.3	89e5:0587	FUN_89e5_0587			w2d_awardHeroExperience	144
-warlords2-deluxe	2.2.3	89e5:0617	FUN_89e5_0617				261
+warlords2-deluxe	2.2.3	89e5:0617	FUN_89e5_0617			check_hero_promotions	261
 warlords2-deluxe	2.2.3	89e5:071c	FUN_89e5_071c				127
 warlords2-deluxe	2.2.3	89e5:079b	FUN_89e5_079b				182
 warlords2-deluxe	2.2.3	89e5:0851	FUN_89e5_0851				150
@@ -8997,7 +8997,7 @@ warlords2-deluxe	2.2.3	8f18:1173	FUN_8f18_1173				13
 warlords2-deluxe	2.2.3	8f18:1180	FUN_8f18_1180				21
 warlords2-deluxe	2.2.3	8f18:11cc	FUN_8f18_11cc				5
 warlords2-deluxe	2.2.3	8f18:11d1	FUN_8f18_11d1				466
-warlords2-deluxe	2.2.3	9054:0000	FUN_9054_0000				795
+warlords2-deluxe	2.2.3	9054:0000	FUN_9054_0000			promote_hero	795
 warlords2-deluxe	2.2.3	9054:031b	FUN_9054_031b				18
 warlords2-deluxe	2.2.3	9054:032d	FUN_9054_032d				45
 warlords2-deluxe	2.2.3	9054:037d	FUN_9054_037d				13
@@ -10920,7 +10920,7 @@ warlords2-deluxe	2.2.4	6ac8:09d4	FUN_6ac8_09d4				630
 warlords2-deluxe	2.2.4	6ac8:0c4a	FUN_6ac8_0c4a			w2d_recoverIdleArmyGroups	304
 warlords2-deluxe	2.2.4	6ac8:0d7a	FUN_6ac8_0d7a			rescue_field_army	779
 warlords2-deluxe	2.2.4	6ac8:1085	FUN_6ac8_1085				469
-warlords2-deluxe	2.2.4	6ac8:125a	FUN_6ac8_125a				222
+warlords2-deluxe	2.2.4	6ac8:125a	FUN_6ac8_125a			w2d_redeployCityHeroes	222
 warlords2-deluxe	2.2.4	6ac8:1338	FUN_6ac8_1338				1190
 warlords2-deluxe	2.2.4	6ac8:17e0	FUN_6ac8_17e0				612
 warlords2-deluxe	2.2.4	6c6e:0000	FUN_6c6e_0000			order_multiple_computer_heroes	1062
@@ -10943,7 +10943,7 @@ warlords2-deluxe	2.2.4	6c6e:1cbd	FUN_6c6e_1cbd			w2d_isComputerHeroItemEligible	
 warlords2-deluxe	2.2.4	6c6e:1db4	FUN_6c6e_1db4				672
 warlords2-deluxe	2.2.4	6c6e:2078	FUN_6c6e_2078				285
 warlords2-deluxe	2.2.4	6e89:0000	FUN_6e89_0000				288
-warlords2-deluxe	2.2.4	6e89:0337	FUN_6e89_0337			resolve_computer_city_battle	681
+warlords2-deluxe	2.2.4	6e89:0337	FUN_6e89_0337			w2d_resolveComputerCityEncounter	681
 warlords2-deluxe	2.2.4	6e89:05e0	FUN_6e89_05e0				153
 warlords2-deluxe	2.2.4	6e89:0679	FUN_6e89_0679			w2d_dispatchArmyRouteSteps	171
 warlords2-deluxe	2.2.4	6e89:0724	FUN_6e89_0724			w2d_relocateSelectedArmies	274
@@ -10984,7 +10984,7 @@ warlords2-deluxe	2.2.4	71cd:0694	FUN_71cd_0694				117
 warlords2-deluxe	2.2.4	71cd:0709	FUN_71cd_0709				128
 warlords2-deluxe	2.2.4	71cd:0789	FUN_71cd_0789			launch_rally_assault	474
 warlords2-deluxe	2.2.4	71cd:0963	FUN_71cd_0963			track_rally_assault_commander	243
-warlords2-deluxe	2.2.4	71cd:0a56	FUN_71cd_0a56			quiet_assault_rally	24
+warlords2-deluxe	2.2.4	71cd:0a56	FUN_71cd_0a56			advance_assault_company	24
 warlords2-deluxe	2.2.4	71cd:0a6e	FUN_71cd_0a6e				303
 warlords2-deluxe	2.2.4	71cd:0ba7	FUN_71cd_0ba7				4
 warlords2-deluxe	2.2.4	71cd:0c3a	FUN_71cd_0c3a				9
@@ -11024,14 +11024,14 @@ warlords2-deluxe	2.2.4	73a3:1920	FUN_73a3_1920			w2d_isNearVisibleTile	102
 warlords2-deluxe	2.2.4	73a3:1986	FUN_73a3_1986				5
 warlords2-deluxe	2.2.4	73a3:198b	FUN_73a3_198b				266
 warlords2-deluxe	2.2.4	73a3:1a95	FUN_73a3_1a95				49
-warlords2-deluxe	2.2.4	73a3:1ac6	FUN_73a3_1ac6				481
+warlords2-deluxe	2.2.4	73a3:1ac6	FUN_73a3_1ac6			alternate_garrison_target	481
 warlords2-deluxe	2.2.4	73a3:1ca7	FUN_73a3_1ca7				165
 warlords2-deluxe	2.2.4	73a3:1d4c	FUN_73a3_1d4c				138
 warlords2-deluxe	2.2.4	7582:0000	FUN_7582_0000				466
 warlords2-deluxe	2.2.4	7582:01d2	FUN_7582_01d2			w2d_rateComputerProduction	1642
 warlords2-deluxe	2.2.4	7582:0919	FUN_7582_0919			w2d_resetComputerPlan	537
 warlords2-deluxe	2.2.4	7582:0b32	FUN_7582_0b32			w2d_markFlyerProduction	188
-warlords2-deluxe	2.2.4	7582:0bee	FUN_7582_0bee				232
+warlords2-deluxe	2.2.4	7582:0bee	FUN_7582_0bee			w2d_cityApproachCost	232
 warlords2-deluxe	2.2.4	7582:0cd6	FUN_7582_0cd6				68
 warlords2-deluxe	2.2.4	7582:0d1a	FUN_7582_0d1a				139
 warlords2-deluxe	2.2.4	7582:0da5	FUN_7582_0da5				125
@@ -11354,7 +11354,7 @@ warlords2-deluxe	2.2.4	89e7:0227	FUN_89e7_0227				264
 warlords2-deluxe	2.2.4	89e7:032f	FUN_89e7_032f			w2d_recruitLaterComputerHero	26
 warlords2-deluxe	2.2.4	89e7:0349	FUN_89e7_0349			recruit_hero	574
 warlords2-deluxe	2.2.4	89e7:0587	FUN_89e7_0587			w2d_awardHeroExperience	144
-warlords2-deluxe	2.2.4	89e7:0617	FUN_89e7_0617				261
+warlords2-deluxe	2.2.4	89e7:0617	FUN_89e7_0617			check_hero_promotions	261
 warlords2-deluxe	2.2.4	89e7:071c	FUN_89e7_071c				127
 warlords2-deluxe	2.2.4	89e7:079b	FUN_89e7_079b				182
 warlords2-deluxe	2.2.4	89e7:0851	FUN_89e7_0851				150
@@ -11468,7 +11468,7 @@ warlords2-deluxe	2.2.4	8f1a:1173	FUN_8f1a_1173				13
 warlords2-deluxe	2.2.4	8f1a:1180	FUN_8f1a_1180				21
 warlords2-deluxe	2.2.4	8f1a:11cc	FUN_8f1a_11cc				5
 warlords2-deluxe	2.2.4	8f1a:11d1	FUN_8f1a_11d1				466
-warlords2-deluxe	2.2.4	9056:0000	FUN_9056_0000				795
+warlords2-deluxe	2.2.4	9056:0000	FUN_9056_0000			promote_hero	795
 warlords2-deluxe	2.2.4	9056:031b	FUN_9056_031b				18
 warlords2-deluxe	2.2.4	9056:032d	FUN_9056_032d				45
 warlords2-deluxe	2.2.4	9056:037d	FUN_9056_037d				13
@@ -13403,7 +13403,7 @@ warlords2-deluxe	2.2.4-fast-pc	6ac8:09d4	FUN_6ac8_09d4				630
 warlords2-deluxe	2.2.4-fast-pc	6ac8:0c4a	FUN_6ac8_0c4a			w2d_recoverIdleArmyGroups	304
 warlords2-deluxe	2.2.4-fast-pc	6ac8:0d7a	FUN_6ac8_0d7a			rescue_field_army	779
 warlords2-deluxe	2.2.4-fast-pc	6ac8:1085	FUN_6ac8_1085				469
-warlords2-deluxe	2.2.4-fast-pc	6ac8:125a	FUN_6ac8_125a				222
+warlords2-deluxe	2.2.4-fast-pc	6ac8:125a	FUN_6ac8_125a			w2d_redeployCityHeroes	222
 warlords2-deluxe	2.2.4-fast-pc	6ac8:1338	FUN_6ac8_1338				1190
 warlords2-deluxe	2.2.4-fast-pc	6ac8:17e0	FUN_6ac8_17e0				612
 warlords2-deluxe	2.2.4-fast-pc	6c6e:0000	FUN_6c6e_0000			order_multiple_computer_heroes	1062
@@ -13426,7 +13426,7 @@ warlords2-deluxe	2.2.4-fast-pc	6c6e:1cbd	FUN_6c6e_1cbd			w2d_isComputerHeroItemE
 warlords2-deluxe	2.2.4-fast-pc	6c6e:1db4	FUN_6c6e_1db4				672
 warlords2-deluxe	2.2.4-fast-pc	6c6e:2078	FUN_6c6e_2078				285
 warlords2-deluxe	2.2.4-fast-pc	6e89:0000	FUN_6e89_0000				288
-warlords2-deluxe	2.2.4-fast-pc	6e89:0337	FUN_6e89_0337			resolve_computer_city_battle	681
+warlords2-deluxe	2.2.4-fast-pc	6e89:0337	FUN_6e89_0337			w2d_resolveComputerCityEncounter	681
 warlords2-deluxe	2.2.4-fast-pc	6e89:05e0	FUN_6e89_05e0				153
 warlords2-deluxe	2.2.4-fast-pc	6e89:0679	FUN_6e89_0679			w2d_dispatchArmyRouteSteps	171
 warlords2-deluxe	2.2.4-fast-pc	6e89:0724	FUN_6e89_0724			w2d_relocateSelectedArmies	274
@@ -13466,7 +13466,7 @@ warlords2-deluxe	2.2.4-fast-pc	71cd:0694	FUN_71cd_0694				117
 warlords2-deluxe	2.2.4-fast-pc	71cd:0709	FUN_71cd_0709				128
 warlords2-deluxe	2.2.4-fast-pc	71cd:0789	FUN_71cd_0789			launch_rally_assault	474
 warlords2-deluxe	2.2.4-fast-pc	71cd:0963	FUN_71cd_0963			track_rally_assault_commander	243
-warlords2-deluxe	2.2.4-fast-pc	71cd:0a56	FUN_71cd_0a56			quiet_assault_rally	24
+warlords2-deluxe	2.2.4-fast-pc	71cd:0a56	FUN_71cd_0a56			advance_assault_company	24
 warlords2-deluxe	2.2.4-fast-pc	71cd:0a6e	FUN_71cd_0a6e				303
 warlords2-deluxe	2.2.4-fast-pc	71cd:0ba7	FUN_71cd_0ba7				4
 warlords2-deluxe	2.2.4-fast-pc	71cd:0c3a	FUN_71cd_0c3a				9
@@ -13506,14 +13506,14 @@ warlords2-deluxe	2.2.4-fast-pc	73a3:1920	FUN_73a3_1920			w2d_isNearVisibleTile	1
 warlords2-deluxe	2.2.4-fast-pc	73a3:1986	FUN_73a3_1986				5
 warlords2-deluxe	2.2.4-fast-pc	73a3:198b	FUN_73a3_198b				266
 warlords2-deluxe	2.2.4-fast-pc	73a3:1a95	FUN_73a3_1a95				49
-warlords2-deluxe	2.2.4-fast-pc	73a3:1ac6	FUN_73a3_1ac6				481
+warlords2-deluxe	2.2.4-fast-pc	73a3:1ac6	FUN_73a3_1ac6			alternate_garrison_target	481
 warlords2-deluxe	2.2.4-fast-pc	73a3:1ca7	FUN_73a3_1ca7				165
 warlords2-deluxe	2.2.4-fast-pc	73a3:1d4c	FUN_73a3_1d4c				138
 warlords2-deluxe	2.2.4-fast-pc	7582:0000	FUN_7582_0000				466
 warlords2-deluxe	2.2.4-fast-pc	7582:01d2	FUN_7582_01d2			w2d_rateComputerProduction	1642
 warlords2-deluxe	2.2.4-fast-pc	7582:0919	FUN_7582_0919			w2d_resetComputerPlan	537
 warlords2-deluxe	2.2.4-fast-pc	7582:0b32	FUN_7582_0b32			w2d_markFlyerProduction	188
-warlords2-deluxe	2.2.4-fast-pc	7582:0bee	FUN_7582_0bee				232
+warlords2-deluxe	2.2.4-fast-pc	7582:0bee	FUN_7582_0bee			w2d_cityApproachCost	232
 warlords2-deluxe	2.2.4-fast-pc	7582:0cd6	FUN_7582_0cd6				68
 warlords2-deluxe	2.2.4-fast-pc	7582:0d1a	FUN_7582_0d1a				139
 warlords2-deluxe	2.2.4-fast-pc	7582:0da5	FUN_7582_0da5				125
@@ -13833,7 +13833,7 @@ warlords2-deluxe	2.2.4-fast-pc	89e7:0227	FUN_89e7_0227				264
 warlords2-deluxe	2.2.4-fast-pc	89e7:032f	FUN_89e7_032f			w2d_recruitLaterComputerHero	26
 warlords2-deluxe	2.2.4-fast-pc	89e7:0349	FUN_89e7_0349			recruit_hero	574
 warlords2-deluxe	2.2.4-fast-pc	89e7:0587	FUN_89e7_0587			w2d_awardHeroExperience	144
-warlords2-deluxe	2.2.4-fast-pc	89e7:0617	FUN_89e7_0617				261
+warlords2-deluxe	2.2.4-fast-pc	89e7:0617	FUN_89e7_0617			check_hero_promotions	261
 warlords2-deluxe	2.2.4-fast-pc	89e7:071c	FUN_89e7_071c				127
 warlords2-deluxe	2.2.4-fast-pc	89e7:079b	FUN_89e7_079b				182
 warlords2-deluxe	2.2.4-fast-pc	89e7:0851	FUN_89e7_0851				150
@@ -13935,7 +13935,7 @@ warlords2-deluxe	2.2.4-fast-pc	8f1a:1173	FUN_8f1a_1173				13
 warlords2-deluxe	2.2.4-fast-pc	8f1a:1180	FUN_8f1a_1180				21
 warlords2-deluxe	2.2.4-fast-pc	8f1a:11cc	FUN_8f1a_11cc				5
 warlords2-deluxe	2.2.4-fast-pc	8f1a:11d1	FUN_8f1a_11d1				466
-warlords2-deluxe	2.2.4-fast-pc	9056:0000	FUN_9056_0000				795
+warlords2-deluxe	2.2.4-fast-pc	9056:0000	FUN_9056_0000			promote_hero	795
 warlords2-deluxe	2.2.4-fast-pc	9056:031b	FUN_9056_031b				18
 warlords2-deluxe	2.2.4-fast-pc	9056:032d	FUN_9056_032d				45
 warlords2-deluxe	2.2.4-fast-pc	9056:037d	FUN_9056_037d				13
@@ -15852,7 +15852,7 @@ warlords2-deluxe	2.2.5-demo	6ab2:09d4	FUN_6ab2_09d4				629
 warlords2-deluxe	2.2.5-demo	6ab2:0c4a	FUN_6ab2_0c4a			w2d_recoverIdleArmyGroups	304
 warlords2-deluxe	2.2.5-demo	6ab2:0d7a	FUN_6ab2_0d7a			rescue_field_army	779
 warlords2-deluxe	2.2.5-demo	6ab2:1085	FUN_6ab2_1085				469
-warlords2-deluxe	2.2.5-demo	6ab2:125a	FUN_6ab2_125a				222
+warlords2-deluxe	2.2.5-demo	6ab2:125a	FUN_6ab2_125a			w2d_redeployCityHeroes	222
 warlords2-deluxe	2.2.5-demo	6ab2:1338	FUN_6ab2_1338				1190
 warlords2-deluxe	2.2.5-demo	6ab2:17e0	FUN_6ab2_17e0				612
 warlords2-deluxe	2.2.5-demo	6c58:0000	FUN_6c58_0000			order_multiple_computer_heroes	1062
@@ -15875,7 +15875,7 @@ warlords2-deluxe	2.2.5-demo	6c58:1cbd	FUN_6c58_1cbd			w2d_isComputerHeroItemElig
 warlords2-deluxe	2.2.5-demo	6c58:1db4	FUN_6c58_1db4				672
 warlords2-deluxe	2.2.5-demo	6c58:2078	FUN_6c58_2078				285
 warlords2-deluxe	2.2.5-demo	6e73:0000	FUN_6e73_0000				288
-warlords2-deluxe	2.2.5-demo	6e73:0337	FUN_6e73_0337			resolve_computer_city_battle	681
+warlords2-deluxe	2.2.5-demo	6e73:0337	FUN_6e73_0337			w2d_resolveComputerCityEncounter	681
 warlords2-deluxe	2.2.5-demo	6e73:05e0	FUN_6e73_05e0				153
 warlords2-deluxe	2.2.5-demo	6e73:0679	FUN_6e73_0679			w2d_dispatchArmyRouteSteps	171
 warlords2-deluxe	2.2.5-demo	6e73:0724	FUN_6e73_0724			w2d_relocateSelectedArmies	274
@@ -15915,7 +15915,7 @@ warlords2-deluxe	2.2.5-demo	71b7:0694	FUN_71b7_0694				117
 warlords2-deluxe	2.2.5-demo	71b7:0709	FUN_71b7_0709				128
 warlords2-deluxe	2.2.5-demo	71b7:0789	FUN_71b7_0789			launch_rally_assault	474
 warlords2-deluxe	2.2.5-demo	71b7:0963	FUN_71b7_0963			track_rally_assault_commander	243
-warlords2-deluxe	2.2.5-demo	71b7:0a56	FUN_71b7_0a56			quiet_assault_rally	359
+warlords2-deluxe	2.2.5-demo	71b7:0a56	FUN_71b7_0a56			advance_assault_company	359
 warlords2-deluxe	2.2.5-demo	71b7:0c62	FUN_71b7_0c62				244
 warlords2-deluxe	2.2.5-demo	71b7:0d56	FUN_71b7_0d56				847
 warlords2-deluxe	2.2.5-demo	71b7:10a5	FUN_71b7_10a5				877
@@ -15950,14 +15950,14 @@ warlords2-deluxe	2.2.5-demo	738d:1920	FUN_738d_1920			w2d_isNearVisibleTile	102
 warlords2-deluxe	2.2.5-demo	738d:1986	FUN_738d_1986				5
 warlords2-deluxe	2.2.5-demo	738d:198b	FUN_738d_198b				266
 warlords2-deluxe	2.2.5-demo	738d:1a95	FUN_738d_1a95				49
-warlords2-deluxe	2.2.5-demo	738d:1ac6	FUN_738d_1ac6				481
+warlords2-deluxe	2.2.5-demo	738d:1ac6	FUN_738d_1ac6			alternate_garrison_target	481
 warlords2-deluxe	2.2.5-demo	738d:1ca7	FUN_738d_1ca7				165
 warlords2-deluxe	2.2.5-demo	738d:1d4c	FUN_738d_1d4c				138
 warlords2-deluxe	2.2.5-demo	756c:0000	FUN_756c_0000				466
 warlords2-deluxe	2.2.5-demo	756c:01d2	FUN_756c_01d2			w2d_rateComputerProduction	1642
 warlords2-deluxe	2.2.5-demo	756c:0919	FUN_756c_0919			w2d_resetComputerPlan	537
 warlords2-deluxe	2.2.5-demo	756c:0b32	FUN_756c_0b32			w2d_markFlyerProduction	188
-warlords2-deluxe	2.2.5-demo	756c:0bee	FUN_756c_0bee				232
+warlords2-deluxe	2.2.5-demo	756c:0bee	FUN_756c_0bee			w2d_cityApproachCost	232
 warlords2-deluxe	2.2.5-demo	756c:0cd6	FUN_756c_0cd6				68
 warlords2-deluxe	2.2.5-demo	756c:0d1a	FUN_756c_0d1a				139
 warlords2-deluxe	2.2.5-demo	756c:0da5	FUN_756c_0da5				125
@@ -16269,7 +16269,7 @@ warlords2-deluxe	2.2.5-demo	88e1:0227	FUN_88e1_0227				264
 warlords2-deluxe	2.2.5-demo	88e1:032f	FUN_88e1_032f			w2d_recruitLaterComputerHero	26
 warlords2-deluxe	2.2.5-demo	88e1:0349	FUN_88e1_0349			recruit_hero	574
 warlords2-deluxe	2.2.5-demo	88e1:0587	FUN_88e1_0587			w2d_awardHeroExperience	144
-warlords2-deluxe	2.2.5-demo	88e1:0617	FUN_88e1_0617				261
+warlords2-deluxe	2.2.5-demo	88e1:0617	FUN_88e1_0617			check_hero_promotions	261
 warlords2-deluxe	2.2.5-demo	88e1:071c	FUN_88e1_071c				127
 warlords2-deluxe	2.2.5-demo	88e1:079b	FUN_88e1_079b				182
 warlords2-deluxe	2.2.5-demo	88e1:0851	FUN_88e1_0851				150
@@ -16371,7 +16371,7 @@ warlords2-deluxe	2.2.5-demo	8e14:1173	FUN_8e14_1173				13
 warlords2-deluxe	2.2.5-demo	8e14:1180	FUN_8e14_1180				21
 warlords2-deluxe	2.2.5-demo	8e14:11cc	FUN_8e14_11cc				5
 warlords2-deluxe	2.2.5-demo	8e14:11d1	FUN_8e14_11d1				466
-warlords2-deluxe	2.2.5-demo	8f50:0000	FUN_8f50_0000				795
+warlords2-deluxe	2.2.5-demo	8f50:0000	FUN_8f50_0000			promote_hero	795
 warlords2-deluxe	2.2.5-demo	8f50:031b	FUN_8f50_031b				18
 warlords2-deluxe	2.2.5-demo	8f50:032d	FUN_8f50_032d				45
 warlords2-deluxe	2.2.5-demo	8f50:037d	FUN_8f50_037d				13
@@ -18281,7 +18281,7 @@ warlords2-deluxe	2.2.6	6af1:09d4	FUN_6af1_09d4				630
 warlords2-deluxe	2.2.6	6af1:0c4a	FUN_6af1_0c4a			w2d_recoverIdleArmyGroups	304
 warlords2-deluxe	2.2.6	6af1:0d7a	FUN_6af1_0d7a			rescue_field_army	779
 warlords2-deluxe	2.2.6	6af1:1085	FUN_6af1_1085				469
-warlords2-deluxe	2.2.6	6af1:125a	FUN_6af1_125a				222
+warlords2-deluxe	2.2.6	6af1:125a	FUN_6af1_125a			w2d_redeployCityHeroes	222
 warlords2-deluxe	2.2.6	6af1:1338	FUN_6af1_1338				1190
 warlords2-deluxe	2.2.6	6af1:17e0	FUN_6af1_17e0				612
 warlords2-deluxe	2.2.6	6c97:0000	FUN_6c97_0000			order_multiple_computer_heroes	1062
@@ -18304,7 +18304,7 @@ warlords2-deluxe	2.2.6	6c97:1cbd	FUN_6c97_1cbd			w2d_isComputerHeroItemEligible	
 warlords2-deluxe	2.2.6	6c97:1db4	FUN_6c97_1db4				672
 warlords2-deluxe	2.2.6	6c97:2078	FUN_6c97_2078				285
 warlords2-deluxe	2.2.6	6eb2:0000	FUN_6eb2_0000				288
-warlords2-deluxe	2.2.6	6eb2:0337	FUN_6eb2_0337			resolve_computer_city_battle	681
+warlords2-deluxe	2.2.6	6eb2:0337	FUN_6eb2_0337			w2d_resolveComputerCityEncounter	681
 warlords2-deluxe	2.2.6	6eb2:05e0	FUN_6eb2_05e0				153
 warlords2-deluxe	2.2.6	6eb2:0679	FUN_6eb2_0679			w2d_dispatchArmyRouteSteps	171
 warlords2-deluxe	2.2.6	6eb2:0724	FUN_6eb2_0724			w2d_relocateSelectedArmies	274
@@ -18344,7 +18344,7 @@ warlords2-deluxe	2.2.6	71f6:0694	FUN_71f6_0694				117
 warlords2-deluxe	2.2.6	71f6:0709	FUN_71f6_0709				128
 warlords2-deluxe	2.2.6	71f6:0789	FUN_71f6_0789			launch_rally_assault	474
 warlords2-deluxe	2.2.6	71f6:0963	FUN_71f6_0963			track_rally_assault_commander	243
-warlords2-deluxe	2.2.6	71f6:0a56	FUN_71f6_0a56			quiet_assault_rally	359
+warlords2-deluxe	2.2.6	71f6:0a56	FUN_71f6_0a56			advance_assault_company	359
 warlords2-deluxe	2.2.6	71f6:0c62	FUN_71f6_0c62				244
 warlords2-deluxe	2.2.6	71f6:0d56	FUN_71f6_0d56				847
 warlords2-deluxe	2.2.6	71f6:10a5	FUN_71f6_10a5				877
@@ -18379,14 +18379,14 @@ warlords2-deluxe	2.2.6	73cc:1920	FUN_73cc_1920			w2d_isNearVisibleTile	102
 warlords2-deluxe	2.2.6	73cc:1986	FUN_73cc_1986				5
 warlords2-deluxe	2.2.6	73cc:198b	FUN_73cc_198b				266
 warlords2-deluxe	2.2.6	73cc:1a95	FUN_73cc_1a95				49
-warlords2-deluxe	2.2.6	73cc:1ac6	FUN_73cc_1ac6				481
+warlords2-deluxe	2.2.6	73cc:1ac6	FUN_73cc_1ac6			alternate_garrison_target	481
 warlords2-deluxe	2.2.6	73cc:1ca7	FUN_73cc_1ca7				165
 warlords2-deluxe	2.2.6	73cc:1d4c	FUN_73cc_1d4c				138
 warlords2-deluxe	2.2.6	75ab:0000	FUN_75ab_0000				466
 warlords2-deluxe	2.2.6	75ab:01d2	FUN_75ab_01d2			w2d_rateComputerProduction	1642
 warlords2-deluxe	2.2.6	75ab:0919	FUN_75ab_0919			w2d_resetComputerPlan	537
 warlords2-deluxe	2.2.6	75ab:0b32	FUN_75ab_0b32			w2d_markFlyerProduction	188
-warlords2-deluxe	2.2.6	75ab:0bee	FUN_75ab_0bee				232
+warlords2-deluxe	2.2.6	75ab:0bee	FUN_75ab_0bee			w2d_cityApproachCost	232
 warlords2-deluxe	2.2.6	75ab:0cd6	FUN_75ab_0cd6				68
 warlords2-deluxe	2.2.6	75ab:0d1a	FUN_75ab_0d1a				139
 warlords2-deluxe	2.2.6	75ab:0da5	FUN_75ab_0da5				125
@@ -18707,7 +18707,7 @@ warlords2-deluxe	2.2.6	8a12:0227	FUN_8a12_0227				264
 warlords2-deluxe	2.2.6	8a12:032f	FUN_8a12_032f			w2d_recruitLaterComputerHero	26
 warlords2-deluxe	2.2.6	8a12:0349	FUN_8a12_0349			recruit_hero	574
 warlords2-deluxe	2.2.6	8a12:0587	FUN_8a12_0587			w2d_awardHeroExperience	144
-warlords2-deluxe	2.2.6	8a12:0617	FUN_8a12_0617				261
+warlords2-deluxe	2.2.6	8a12:0617	FUN_8a12_0617			check_hero_promotions	261
 warlords2-deluxe	2.2.6	8a12:071c	FUN_8a12_071c				127
 warlords2-deluxe	2.2.6	8a12:079b	FUN_8a12_079b				182
 warlords2-deluxe	2.2.6	8a12:0851	FUN_8a12_0851				150
@@ -18809,7 +18809,7 @@ warlords2-deluxe	2.2.6	8f45:1173	FUN_8f45_1173				13
 warlords2-deluxe	2.2.6	8f45:1180	FUN_8f45_1180				21
 warlords2-deluxe	2.2.6	8f45:11cc	FUN_8f45_11cc				5
 warlords2-deluxe	2.2.6	8f45:11d1	FUN_8f45_11d1				466
-warlords2-deluxe	2.2.6	9081:0000	FUN_9081_0000				795
+warlords2-deluxe	2.2.6	9081:0000	FUN_9081_0000			promote_hero	795
 warlords2-deluxe	2.2.6	9081:031b	FUN_9081_031b				18
 warlords2-deluxe	2.2.6	9081:032d	FUN_9081_032d				45
 warlords2-deluxe	2.2.6	9081:037d	FUN_9081_037d				13

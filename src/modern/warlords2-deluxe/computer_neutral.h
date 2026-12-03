@@ -17,6 +17,7 @@ int w2d_fightNeutralCity(W2DSavedCitySession *s, const W2DNeutralOrder *order);
 int w2d_continueNeutralOrder(W2DSavedCitySession *s, W2DNeutralOrder *order);
 int w2d_finishNeutralCityOrders(W2DSavedCitySession *s, const W2DNeutralOrder *order);
 int w2d_cityProductionUnderway(const W2DCityRecord *city);
+int w2d_resolveComputerCityEncounter(W2DSavedCitySession *s, int target, W2DPoint goal);
 int w2d_orderGarrisonAssault(W2DSavedCitySession *s, W2DArmy *const troops[8], int count, int target, int first_group);
 int w2d_processComputerProduction(W2DSavedCitySession *session);
 #endif

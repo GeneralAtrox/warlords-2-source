@@ -186,6 +186,12 @@ Armies 130 and 132 arrive at Eventoria and Ferarth. Nick reaches the Test of Sor
 
 A surplus company captures Ussyrus, which starts training unit type 10. The former Red Tower escort accepts a new city mission and ends the turn at (59,137). The Stone Giants finish with 4,687 gold. The Orcs lose their last city and are retired before the Dwarves regain control with 325 gold. [City orders](computer_neutral.c) · [Field rescue](computer_cities.c) · [Original replay](verify_later_turn.py) · [Routine ranges](combat-coverage.tsv)
 
+### Thirteenth Erythea turn
+
+Nick enters the turn with 15 experience. He gains one strength and two base movement when promoted. Ferarth's deployed company continues toward Starfire and loses all three armies. Thurg's standing company captures Blackoak, and his two escorts fall in the battle. [Hero promotion](saved_turn.c) · [Assault orders](computer_assault.c) · [Standing city encounters](computer_neutral.c)
+
+The Red Tower escorts reach Starmist. Nick and one flyer depart toward Ferarth, ending at (76,141). Blackoak starts training type 26. The Stone Giants finish with 5,335 gold. Blackoak's former side is retired before control returns to the Dwarves with 327 gold. [Hero redeployment](computer_cities.c) · [Original replay](verify_later_turn.py) · [Routine ranges](combat-coverage.tsv)
+
 ## Playing a field battle from Round A
 
 Load the locally supplied Round A tournament save and its matching `TOURNAM.DAT`. Enter `end`, `begin`, `army 14`, `move 55 79` and `attack 55 79`. The game selects army 45 as the leader of the three-unit company. It advances from (55,77) to (55,78) and engages seven enemies on the square to its south. With the default resumed random state the attackers lose all three units and kill two defenders. The save does not store the original process's random state. A second controlled replay leaves army 14 holding the square after killing all seven defenders. The two replays matched all six original DOS executables, including terrain-dependent strengths, casualty order, 80-byte loss-table messages, surviving armies, selection and runtime random state. The ordinary resumed route also passed through the rebuilt DOS and Windows programs. [Playable session](local_battle.c) Â· [Original release comparison](verify_player.py) Â· [Executable checks](verify_saved_session.py)

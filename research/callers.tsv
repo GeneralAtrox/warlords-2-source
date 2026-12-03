@@ -1589,6 +1589,7 @@ warlords2-deluxe	2.2	6503:0000	FUN_6503_0000	6503:0223	6a7e:0000	w2d_processStan
 warlords2-deluxe	2.2	6503:0000	FUN_6503_0000	6503:0304	6a7e:0000	w2d_processStandingArmyOrders	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	6503:0000	FUN_6503_0000	6503:032d	69c5:0543	forecast_surplus_garrisons	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	6503:0000	FUN_6503_0000	6503:0374	65ea:0000	w2d_considerNewAssault	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	6503:0000	FUN_6503_0000	6503:039d	6a7e:125a	w2d_redeployCityHeroes	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	6503:0000	FUN_6503_0000	6503:03ef	6a7e:0c4a	w2d_recoverIdleArmyGroups	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	6503:0000	FUN_6503_0000	6503:041a	6503:075d	finish_computer_city_production	Original DOS relative CALL
 warlords2-deluxe	2.2	6503:0000	FUN_6503_0000	6503:0443	6503:0907	w2d_restoreAssaultRally	Original DOS relative CALL
@@ -1606,9 +1607,9 @@ warlords2-deluxe	2.2	6a7e:06b8	FUN_6a7e_06b8	6a7e:0755	6f7b:024a	w2d_findNearbyN
 warlords2-deluxe	2.2	6a7e:06b8	FUN_6a7e_06b8	6a7e:07b7	7359:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	6a7e:06b8	FUN_6a7e_06b8	6a7e:07ee	6e3f:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	6a7e:09d4	FUN_6a7e_09d4	6a7e:0c2f	6a7e:0d7a	rescue_field_army	Original DOS relative CALL
+warlords2-deluxe	2.2	6a7e:1085	FUN_6a7e_1085	6a7e:112d	7538:0bee	w2d_cityApproachCost	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	6a7e:1085	FUN_6a7e_1085	6a7e:117b	7359:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	6a7e:1085	FUN_6a7e_1085	6a7e:1240	988c:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2	6a7e:125a	FUN_6a7e_125a	6a7e:1309	7359:11cf	w2d_cityProductionUnderway	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	6a7e:1338	FUN_6a7e_1338	6a7e:158e	7359:1920	w2d_isNearVisibleTile	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	6a7e:1338	FUN_6a7e_1338	6a7e:160a	6e3f:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	6a7e:1338	FUN_6a7e_1338	6a7e:16bb	6e3f:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
@@ -1632,7 +1633,7 @@ warlords2-deluxe	2.2	6c24:16f2	FUN_6c24_16f2	6c24:17b4	6c24:1cbd	w2d_isComputerH
 warlords2-deluxe	2.2	6c24:16f2	FUN_6c24_16f2	6c24:1857	6e3f:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	6e3f:0000	FUN_6e3f_0000	6e3f:0058	6c24:046c	w2d_collectDroppedHeroItems	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	6e3f:0000	FUN_6e3f_0000	6e3f:006a	6e3f:1243	w2d_orderSelectedArmy	Original DOS relative CALL
-warlords2-deluxe	2.2	6e3f:0000	FUN_6e3f_0000	6e3f:019c	6e3f:0337	resolve_computer_city_battle	Original DOS relative CALL (executed neutral-order caller)
+warlords2-deluxe	2.2	6e3f:0000	FUN_6e3f_0000	6e3f:019c	6e3f:0337	w2d_resolveComputerCityEncounter	Original DOS relative CALL (executed neutral-order caller)
 warlords2-deluxe	2.2	6f7b:00da	FUN_6f7b_00da	6f7b:0136	677b:0267	arrange_small_garrison	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	6f7b:00da	FUN_6f7b_00da	6f7b:0161	6f7b:024a	w2d_findNearbyNeutralCities	Original DOS relative CALL
 warlords2-deluxe	2.2	6f7b:00da	FUN_6f7b_00da	6f7b:0214	6f7b:0a18	w2d_findUnassignedNeutralCity	Original DOS relative CALL (executed neutral-order caller)
@@ -1660,6 +1661,7 @@ warlords2-deluxe	2.2	6f7b:1eca	FUN_6f7b_1eca	6f7b:1f10	6e3f:104f	w2d_lordsDistan
 warlords2-deluxe	2.2	6f7b:1eca	FUN_6f7b_1eca	6f7b:1f4b	988c:1ab2	w2d_inPortCity	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	7183:033d	FUN_7183_033d	7183:0423	6e3f:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	7183:0709	FUN_7183_0709	7183:077f	65ea:09ef	w2d_resetAssaultPlanSlot	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	7183:0c62	FUN_7183_0c62	7183:0ca6	7538:0bee	w2d_cityApproachCost	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	7183:0c62	FUN_7183_0c62	7183:0cde	7359:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	7183:0c62	FUN_7183_0c62	7183:0d27	988c:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	7183:0d56	FUN_7183_0d56	7183:0db7	988c:2639	w2d_lockMapSystem	Original DOS far CALL with overlay fixup
@@ -1685,6 +1687,7 @@ warlords2-deluxe	2.2	7359:010b	FUN_7359_010b	7359:0473	7359:0b6e	w2d_findNearest
 warlords2-deluxe	2.2	7359:0486	FUN_7359_0486	7359:04fa	988c:177c	w2d_setTerrain	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	7359:0486	FUN_7359_0486	7359:068d	988c:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	7359:0486	FUN_7359_0486	7359:06ea	988c:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	7359:084a	FUN_7359_084a	7359:08a8	7538:0bee	w2d_cityApproachCost	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	7359:084a	FUN_7359_084a	7359:0b60	988c:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	7359:0e4e	FUN_7359_0e4e	7359:0ed7	7359:0f76	w2d_nearestCityCorner	Original DOS relative CALL
 warlords2-deluxe	2.2	7359:0fee	FUN_7359_0fee	7359:103b	988c:0469	w2d_clearStorePaths	Original DOS far CALL with overlay fixup
@@ -1693,14 +1696,12 @@ warlords2-deluxe	2.2	7359:1044	FUN_7359_1044	7359:10da	7359:1103	restore_assault
 warlords2-deluxe	2.2	7359:198b	FUN_7359_198b	7359:199a	7359:1833	w2d_predictCityVictory	Original DOS relative CALL
 warlords2-deluxe	2.2	7359:198b	FUN_7359_198b	7359:1a39	1b9c:067b	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	7359:198b	FUN_7359_198b	7359:1a67	988c:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	7359:198b	FUN_7359_198b	7359:1a78	7359:1ac6	alternate_garrison_target	Original DOS relative CALL
 warlords2-deluxe	2.2	7359:1a95	FUN_7359_1a95	7359:1aac	988c:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2	7359:1ac6	FUN_7359_1ac6	7359:1c35	7359:1833	w2d_predictCityVictory	Original DOS relative CALL
-warlords2-deluxe	2.2	7359:1ac6	FUN_7359_1ac6	7359:1c99	988c:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	7359:1a95	FUN_7359_1a95	7359:1aba	7359:1ac6	alternate_garrison_target	Original DOS relative CALL
 warlords2-deluxe	2.2	7359:1ca7	FUN_7359_1ca7	7359:1cd0	9cde:0000	w2d_findCityProductionSlot	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	7538:0000	FUN_7538_0000	7538:0007	7538:0b32	w2d_markFlyerProduction	Original DOS relative CALL
 warlords2-deluxe	2.2	7538:0000	FUN_7538_0000	7538:01a4	6f7b:024a	w2d_findNearbyNeutralCities	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2	7538:0bee	FUN_7538_0bee	7538:0c08	988c:2639	w2d_lockMapSystem	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2	7538:0bee	FUN_7538_0bee	7538:0c68	6e3f:113e	w2d_lordsCurmv0	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	7538:0da5	FUN_7538_0da5	7538:0dd6	6f7b:024a	w2d_findNearbyNeutralCities	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	7538:1110	FUN_7538_1110	7538:1208	1b9c:067b	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	7538:1110	FUN_7538_1110	7538:1222	1b9c:067b	w2d_xDice	Original DOS far CALL with overlay fixup
@@ -2060,10 +2061,12 @@ warlords2-deluxe	2.2	b730:0000	FUN_b730_0000	b730:01ca	8197:0428	w2d_countCities
 warlords2-deluxe	2.2	b730:01df	FUN_b730_01df	b730:0205	8197:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b730:021b	FUN_b730_021b	b730:02a2	899d:0000	w2d_laterHeroOfferPrice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b730:021b	FUN_b730_021b	b730:02ab	899d:032f	w2d_recruitLaterComputerHero	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	b730:021b	FUN_b730_021b	b730:02b5	899d:0617	check_hero_promotions	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b730:021b	FUN_b730_021b	b730:02c9	9e6e:0014	w2d_advanceComputerProductionTimers	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b730:043d	FUN_b730_043d	b730:05fe	8197:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b730:043d	FUN_b730_043d	b730:0859	9158:1f66	w2d_stopMapColorCycles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b730:043d	FUN_b730_043d	b730:085e	9158:1fa3	w2d_startMapColorCycles	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	b730:09b3	FUN_b730_09b3	b730:0a13	899d:0617	check_hero_promotions	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b730:09b3	FUN_b730_09b3	b730:0a18	899d:0000	w2d_laterHeroOfferPrice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b730:09b3	FUN_b730_09b3	b730:0aa5	9e6e:0014	w2d_advanceComputerProductionTimers	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	b730:0b12	FUN_b730_0b12	b730:0cc5	7661:0087	w2d_collectArmiesAt	Original DOS far CALL with overlay fixup
@@ -2107,6 +2110,7 @@ warlords2-deluxe	2.2.3	654b:0000	FUN_654b_0000	654b:0223	6ac6:0000	w2d_processSt
 warlords2-deluxe	2.2.3	654b:0000	FUN_654b_0000	654b:0304	6ac6:0000	w2d_processStandingArmyOrders	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	654b:0000	FUN_654b_0000	654b:032d	6a0d:0543	forecast_surplus_garrisons	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	654b:0000	FUN_654b_0000	654b:0374	6632:0000	w2d_considerNewAssault	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	654b:0000	FUN_654b_0000	654b:039d	6ac6:125a	w2d_redeployCityHeroes	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	654b:0000	FUN_654b_0000	654b:03ef	6ac6:0c4a	w2d_recoverIdleArmyGroups	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	654b:0000	FUN_654b_0000	654b:041a	654b:075d	finish_computer_city_production	Original DOS relative CALL
 warlords2-deluxe	2.2.3	654b:0000	FUN_654b_0000	654b:0443	654b:0907	w2d_restoreAssaultRally	Original DOS relative CALL
@@ -2124,9 +2128,9 @@ warlords2-deluxe	2.2.3	6ac6:06b8	FUN_6ac6_06b8	6ac6:0755	6fc3:024a	w2d_findNearb
 warlords2-deluxe	2.2.3	6ac6:06b8	FUN_6ac6_06b8	6ac6:07b7	73a1:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	6ac6:06b8	FUN_6ac6_06b8	6ac6:07ee	6e87:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	6ac6:09d4	FUN_6ac6_09d4	6ac6:0c2f	6ac6:0d7a	rescue_field_army	Original DOS relative CALL
+warlords2-deluxe	2.2.3	6ac6:1085	FUN_6ac6_1085	6ac6:112d	7580:0bee	w2d_cityApproachCost	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	6ac6:1085	FUN_6ac6_1085	6ac6:117b	73a1:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	6ac6:1085	FUN_6ac6_1085	6ac6:1240	98d4:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.3	6ac6:125a	FUN_6ac6_125a	6ac6:1309	73a1:11cf	w2d_cityProductionUnderway	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	6ac6:1338	FUN_6ac6_1338	6ac6:158e	73a1:1920	w2d_isNearVisibleTile	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	6ac6:1338	FUN_6ac6_1338	6ac6:160a	6e87:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	6ac6:1338	FUN_6ac6_1338	6ac6:16bb	6e87:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
@@ -2150,7 +2154,7 @@ warlords2-deluxe	2.2.3	6c6c:16f2	FUN_6c6c_16f2	6c6c:17b4	6c6c:1cbd	w2d_isCompute
 warlords2-deluxe	2.2.3	6c6c:16f2	FUN_6c6c_16f2	6c6c:1857	6e87:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	6e87:0000	FUN_6e87_0000	6e87:0058	6c6c:046c	w2d_collectDroppedHeroItems	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	6e87:0000	FUN_6e87_0000	6e87:006a	6e87:1243	w2d_orderSelectedArmy	Original DOS relative CALL
-warlords2-deluxe	2.2.3	6e87:0000	FUN_6e87_0000	6e87:019c	6e87:0337	resolve_computer_city_battle	Original DOS relative CALL (executed neutral-order caller)
+warlords2-deluxe	2.2.3	6e87:0000	FUN_6e87_0000	6e87:019c	6e87:0337	w2d_resolveComputerCityEncounter	Original DOS relative CALL (executed neutral-order caller)
 warlords2-deluxe	2.2.3	6fc3:00da	FUN_6fc3_00da	6fc3:0136	67c3:0267	arrange_small_garrison	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	6fc3:00da	FUN_6fc3_00da	6fc3:0161	6fc3:024a	w2d_findNearbyNeutralCities	Original DOS relative CALL
 warlords2-deluxe	2.2.3	6fc3:00da	FUN_6fc3_00da	6fc3:0214	6fc3:0a18	w2d_findUnassignedNeutralCity	Original DOS relative CALL (executed neutral-order caller)
@@ -2179,6 +2183,7 @@ warlords2-deluxe	2.2.3	6fc3:1eca	FUN_6fc3_1eca	6fc3:1f4b	98d4:1ab2	w2d_inPortCit
 warlords2-deluxe	2.2.3	71cb:033d	FUN_71cb_033d	71cb:0423	6e87:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	71cb:0709	FUN_71cb_0709	71cb:077f	6632:09ef	w2d_resetAssaultPlanSlot	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	71cb:0a6e	FUN_71cb_0a6e	71cb:0b53	98d4:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	71cb:0c62	FUN_71cb_0c62	71cb:0ca6	7580:0bee	w2d_cityApproachCost	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	71cb:0c62	FUN_71cb_0c62	71cb:0cde	73a1:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	71cb:0c62	FUN_71cb_0c62	71cb:0d27	98d4:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	71cb:0d56	FUN_71cb_0d56	71cb:0db7	98d4:2639	w2d_lockMapSystem	Original DOS far CALL with overlay fixup
@@ -2204,6 +2209,7 @@ warlords2-deluxe	2.2.3	73a1:010b	FUN_73a1_010b	73a1:0473	73a1:0b6e	w2d_findNeare
 warlords2-deluxe	2.2.3	73a1:0486	FUN_73a1_0486	73a1:04fa	98d4:177c	w2d_setTerrain	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	73a1:0486	FUN_73a1_0486	73a1:068d	98d4:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	73a1:0486	FUN_73a1_0486	73a1:06ea	98d4:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	73a1:084a	FUN_73a1_084a	73a1:08a8	7580:0bee	w2d_cityApproachCost	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	73a1:084a	FUN_73a1_084a	73a1:0b60	98d4:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	73a1:0e4e	FUN_73a1_0e4e	73a1:0ed7	73a1:0f76	w2d_nearestCityCorner	Original DOS relative CALL
 warlords2-deluxe	2.2.3	73a1:0fee	FUN_73a1_0fee	73a1:103b	98d4:0469	w2d_clearStorePaths	Original DOS far CALL with overlay fixup
@@ -2212,14 +2218,12 @@ warlords2-deluxe	2.2.3	73a1:1044	FUN_73a1_1044	73a1:10da	73a1:1103	restore_assau
 warlords2-deluxe	2.2.3	73a1:198b	FUN_73a1_198b	73a1:199a	73a1:1833	w2d_predictCityVictory	Original DOS relative CALL
 warlords2-deluxe	2.2.3	73a1:198b	FUN_73a1_198b	73a1:1a39	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	73a1:198b	FUN_73a1_198b	73a1:1a67	98d4:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	73a1:198b	FUN_73a1_198b	73a1:1a78	73a1:1ac6	alternate_garrison_target	Original DOS relative CALL
 warlords2-deluxe	2.2.3	73a1:1a95	FUN_73a1_1a95	73a1:1aac	98d4:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.3	73a1:1ac6	FUN_73a1_1ac6	73a1:1c35	73a1:1833	w2d_predictCityVictory	Original DOS relative CALL
-warlords2-deluxe	2.2.3	73a1:1ac6	FUN_73a1_1ac6	73a1:1c99	98d4:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	73a1:1a95	FUN_73a1_1a95	73a1:1aba	73a1:1ac6	alternate_garrison_target	Original DOS relative CALL
 warlords2-deluxe	2.2.3	73a1:1ca7	FUN_73a1_1ca7	73a1:1cd0	9d26:0000	w2d_findCityProductionSlot	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	7580:0000	FUN_7580_0000	7580:0007	7580:0b32	w2d_markFlyerProduction	Original DOS relative CALL
 warlords2-deluxe	2.2.3	7580:0000	FUN_7580_0000	7580:01a4	6fc3:024a	w2d_findNearbyNeutralCities	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.3	7580:0bee	FUN_7580_0bee	7580:0c08	98d4:2639	w2d_lockMapSystem	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.3	7580:0bee	FUN_7580_0bee	7580:0c68	6e87:113e	w2d_lordsCurmv0	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	7580:0da5	FUN_7580_0da5	7580:0dd6	6fc3:024a	w2d_findNearbyNeutralCities	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	7580:1110	FUN_7580_1110	7580:1208	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	7580:1110	FUN_7580_1110	7580:1222	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
@@ -2579,10 +2583,12 @@ warlords2-deluxe	2.2.3	b77a:0000	FUN_b77a_0000	b77a:01ca	81df:0428	w2d_countCiti
 warlords2-deluxe	2.2.3	b77a:01df	FUN_b77a_01df	b77a:0205	81df:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b77a:021b	FUN_b77a_021b	b77a:02a2	89e5:0000	w2d_laterHeroOfferPrice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b77a:021b	FUN_b77a_021b	b77a:02ab	89e5:032f	w2d_recruitLaterComputerHero	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	b77a:021b	FUN_b77a_021b	b77a:02b5	89e5:0617	check_hero_promotions	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b77a:021b	FUN_b77a_021b	b77a:02c9	9eb6:0014	w2d_advanceComputerProductionTimers	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b77a:043d	FUN_b77a_043d	b77a:05fe	81df:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b77a:043d	FUN_b77a_043d	b77a:0859	91a0:1f66	w2d_stopMapColorCycles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b77a:043d	FUN_b77a_043d	b77a:085e	91a0:1fa3	w2d_startMapColorCycles	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	b77a:09b3	FUN_b77a_09b3	b77a:0a13	89e5:0617	check_hero_promotions	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b77a:09b3	FUN_b77a_09b3	b77a:0a18	89e5:0000	w2d_laterHeroOfferPrice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b77a:09b3	FUN_b77a_09b3	b77a:0aa5	9eb6:0014	w2d_advanceComputerProductionTimers	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	b77a:0b12	FUN_b77a_0b12	b77a:0cc5	76a9:0087	w2d_collectArmiesAt	Original DOS far CALL with overlay fixup
@@ -2627,6 +2633,7 @@ warlords2-deluxe	2.2.4	654d:0000	FUN_654d_0000	654d:0223	6ac8:0000	w2d_processSt
 warlords2-deluxe	2.2.4	654d:0000	FUN_654d_0000	654d:0304	6ac8:0000	w2d_processStandingArmyOrders	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	654d:0000	FUN_654d_0000	654d:032d	6a0f:0543	forecast_surplus_garrisons	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	654d:0000	FUN_654d_0000	654d:0374	6634:0000	w2d_considerNewAssault	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	654d:0000	FUN_654d_0000	654d:039d	6ac8:125a	w2d_redeployCityHeroes	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	654d:0000	FUN_654d_0000	654d:03ef	6ac8:0c4a	w2d_recoverIdleArmyGroups	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	654d:0000	FUN_654d_0000	654d:041a	654d:075d	finish_computer_city_production	Original DOS relative CALL
 warlords2-deluxe	2.2.4	654d:0000	FUN_654d_0000	654d:0443	654d:0907	w2d_restoreAssaultRally	Original DOS relative CALL
@@ -2644,9 +2651,9 @@ warlords2-deluxe	2.2.4	6ac8:06b8	FUN_6ac8_06b8	6ac8:0755	6fc5:024a	w2d_findNearb
 warlords2-deluxe	2.2.4	6ac8:06b8	FUN_6ac8_06b8	6ac8:07b7	73a3:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	6ac8:06b8	FUN_6ac8_06b8	6ac8:07ee	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	6ac8:09d4	FUN_6ac8_09d4	6ac8:0c2f	6ac8:0d7a	rescue_field_army	Original DOS relative CALL
+warlords2-deluxe	2.2.4	6ac8:1085	FUN_6ac8_1085	6ac8:112d	7582:0bee	w2d_cityApproachCost	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	6ac8:1085	FUN_6ac8_1085	6ac8:117b	73a3:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	6ac8:1085	FUN_6ac8_1085	6ac8:1240	98d6:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.4	6ac8:125a	FUN_6ac8_125a	6ac8:1309	73a3:11cf	w2d_cityProductionUnderway	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	6ac8:1338	FUN_6ac8_1338	6ac8:158e	73a3:1920	w2d_isNearVisibleTile	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	6ac8:1338	FUN_6ac8_1338	6ac8:160a	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	6ac8:1338	FUN_6ac8_1338	6ac8:16bb	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
@@ -2670,7 +2677,7 @@ warlords2-deluxe	2.2.4	6c6e:16f2	FUN_6c6e_16f2	6c6e:17b4	6c6e:1cbd	w2d_isCompute
 warlords2-deluxe	2.2.4	6c6e:16f2	FUN_6c6e_16f2	6c6e:1857	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	6e89:0000	FUN_6e89_0000	6e89:0058	6c6e:046c	w2d_collectDroppedHeroItems	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	6e89:0000	FUN_6e89_0000	6e89:006a	6e89:1243	w2d_orderSelectedArmy	Original DOS relative CALL
-warlords2-deluxe	2.2.4	6e89:0000	FUN_6e89_0000	6e89:019c	6e89:0337	resolve_computer_city_battle	Original DOS relative CALL (executed neutral-order caller)
+warlords2-deluxe	2.2.4	6e89:0000	FUN_6e89_0000	6e89:019c	6e89:0337	w2d_resolveComputerCityEncounter	Original DOS relative CALL (executed neutral-order caller)
 warlords2-deluxe	2.2.4	6fc5:00da	FUN_6fc5_00da	6fc5:0136	67c5:0267	arrange_small_garrison	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	6fc5:00da	FUN_6fc5_00da	6fc5:0161	6fc5:024a	w2d_findNearbyNeutralCities	Original DOS relative CALL
 warlords2-deluxe	2.2.4	6fc5:00da	FUN_6fc5_00da	6fc5:0214	6fc5:0a18	w2d_findUnassignedNeutralCity	Original DOS relative CALL (executed neutral-order caller)
@@ -2699,6 +2706,7 @@ warlords2-deluxe	2.2.4	6fc5:1eca	FUN_6fc5_1eca	6fc5:1f4b	98d6:1ab2	w2d_inPortCit
 warlords2-deluxe	2.2.4	71cd:033d	FUN_71cd_033d	71cd:0423	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	71cd:0709	FUN_71cd_0709	71cd:077f	6634:09ef	w2d_resetAssaultPlanSlot	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	71cd:0a6e	FUN_71cd_0a6e	71cd:0b53	98d6:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	71cd:0c62	FUN_71cd_0c62	71cd:0ca6	7582:0bee	w2d_cityApproachCost	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	71cd:0c62	FUN_71cd_0c62	71cd:0cde	73a3:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	71cd:0c62	FUN_71cd_0c62	71cd:0d27	98d6:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	71cd:0d56	FUN_71cd_0d56	71cd:0db7	98d6:2639	w2d_lockMapSystem	Original DOS far CALL with overlay fixup
@@ -2724,6 +2732,7 @@ warlords2-deluxe	2.2.4	73a3:010b	FUN_73a3_010b	73a3:0473	73a3:0b6e	w2d_findNeare
 warlords2-deluxe	2.2.4	73a3:0486	FUN_73a3_0486	73a3:04fa	98d6:177c	w2d_setTerrain	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	73a3:0486	FUN_73a3_0486	73a3:068d	98d6:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	73a3:0486	FUN_73a3_0486	73a3:06ea	98d6:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	73a3:084a	FUN_73a3_084a	73a3:08a8	7582:0bee	w2d_cityApproachCost	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	73a3:084a	FUN_73a3_084a	73a3:0b60	98d6:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	73a3:0e4e	FUN_73a3_0e4e	73a3:0ed7	73a3:0f76	w2d_nearestCityCorner	Original DOS relative CALL
 warlords2-deluxe	2.2.4	73a3:0fee	FUN_73a3_0fee	73a3:103b	98d6:0469	w2d_clearStorePaths	Original DOS far CALL with overlay fixup
@@ -2732,14 +2741,12 @@ warlords2-deluxe	2.2.4	73a3:1044	FUN_73a3_1044	73a3:10da	73a3:1103	restore_assau
 warlords2-deluxe	2.2.4	73a3:198b	FUN_73a3_198b	73a3:199a	73a3:1833	w2d_predictCityVictory	Original DOS relative CALL
 warlords2-deluxe	2.2.4	73a3:198b	FUN_73a3_198b	73a3:1a39	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	73a3:198b	FUN_73a3_198b	73a3:1a67	98d6:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	73a3:198b	FUN_73a3_198b	73a3:1a78	73a3:1ac6	alternate_garrison_target	Original DOS relative CALL
 warlords2-deluxe	2.2.4	73a3:1a95	FUN_73a3_1a95	73a3:1aac	98d6:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.4	73a3:1ac6	FUN_73a3_1ac6	73a3:1c35	73a3:1833	w2d_predictCityVictory	Original DOS relative CALL
-warlords2-deluxe	2.2.4	73a3:1ac6	FUN_73a3_1ac6	73a3:1c99	98d6:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	73a3:1a95	FUN_73a3_1a95	73a3:1aba	73a3:1ac6	alternate_garrison_target	Original DOS relative CALL
 warlords2-deluxe	2.2.4	73a3:1ca7	FUN_73a3_1ca7	73a3:1cd0	9d28:0000	w2d_findCityProductionSlot	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	7582:0000	FUN_7582_0000	7582:0007	7582:0b32	w2d_markFlyerProduction	Original DOS relative CALL
 warlords2-deluxe	2.2.4	7582:0000	FUN_7582_0000	7582:01a4	6fc5:024a	w2d_findNearbyNeutralCities	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.4	7582:0bee	FUN_7582_0bee	7582:0c08	98d6:2639	w2d_lockMapSystem	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.4	7582:0bee	FUN_7582_0bee	7582:0c68	6e89:113e	w2d_lordsCurmv0	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	7582:0da5	FUN_7582_0da5	7582:0dd6	6fc5:024a	w2d_findNearbyNeutralCities	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	7582:1110	FUN_7582_1110	7582:1208	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	7582:1110	FUN_7582_1110	7582:1222	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
@@ -3096,10 +3103,12 @@ warlords2-deluxe	2.2.4	b77b:0000	FUN_b77b_0000	b77b:01ca	81e1:0428	w2d_countCiti
 warlords2-deluxe	2.2.4	b77b:01df	FUN_b77b_01df	b77b:0205	81e1:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b77b:021b	FUN_b77b_021b	b77b:02a2	89e7:0000	w2d_laterHeroOfferPrice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b77b:021b	FUN_b77b_021b	b77b:02ab	89e7:032f	w2d_recruitLaterComputerHero	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	b77b:021b	FUN_b77b_021b	b77b:02b5	89e7:0617	check_hero_promotions	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b77b:021b	FUN_b77b_021b	b77b:02c9	9eb8:0014	w2d_advanceComputerProductionTimers	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b77b:0550	caseD_0	b77b:05fe	81e1:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b77b:0550	caseD_0	b77b:0859	91a2:1f66	w2d_stopMapColorCycles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b77b:0550	caseD_0	b77b:085e	91a2:1fa3	w2d_startMapColorCycles	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	b77b:09b3	FUN_b77b_09b3	b77b:0a13	89e7:0617	check_hero_promotions	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b77b:09b3	FUN_b77b_09b3	b77b:0a18	89e7:0000	w2d_laterHeroOfferPrice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b77b:09b3	FUN_b77b_09b3	b77b:0aa5	9eb8:0014	w2d_advanceComputerProductionTimers	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	b77b:0b12	FUN_b77b_0b12	b77b:0cc5	76ab:0087	w2d_collectArmiesAt	Original DOS far CALL with overlay fixup
@@ -3143,6 +3152,7 @@ warlords2-deluxe	2.2.4-fast-pc	654d:0000	FUN_654d_0000	654d:0223	6ac8:0000	w2d_p
 warlords2-deluxe	2.2.4-fast-pc	654d:0000	FUN_654d_0000	654d:0304	6ac8:0000	w2d_processStandingArmyOrders	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	654d:0000	FUN_654d_0000	654d:032d	6a0f:0543	forecast_surplus_garrisons	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	654d:0000	FUN_654d_0000	654d:0374	6634:0000	w2d_considerNewAssault	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	654d:0000	FUN_654d_0000	654d:039d	6ac8:125a	w2d_redeployCityHeroes	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	654d:0000	FUN_654d_0000	654d:03ef	6ac8:0c4a	w2d_recoverIdleArmyGroups	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	654d:0000	FUN_654d_0000	654d:041a	654d:075d	finish_computer_city_production	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	654d:0000	FUN_654d_0000	654d:0443	654d:0907	w2d_restoreAssaultRally	Original DOS relative CALL
@@ -3160,9 +3170,9 @@ warlords2-deluxe	2.2.4-fast-pc	6ac8:06b8	FUN_6ac8_06b8	6ac8:0755	6fc5:024a	w2d_f
 warlords2-deluxe	2.2.4-fast-pc	6ac8:06b8	FUN_6ac8_06b8	6ac8:07b7	73a3:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	6ac8:06b8	FUN_6ac8_06b8	6ac8:07ee	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	6ac8:09d4	FUN_6ac8_09d4	6ac8:0c2f	6ac8:0d7a	rescue_field_army	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	6ac8:1085	FUN_6ac8_1085	6ac8:112d	7582:0bee	w2d_cityApproachCost	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	6ac8:1085	FUN_6ac8_1085	6ac8:117b	73a3:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	6ac8:1085	FUN_6ac8_1085	6ac8:1240	98d6:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.4-fast-pc	6ac8:125a	FUN_6ac8_125a	6ac8:1309	73a3:11cf	w2d_cityProductionUnderway	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	6ac8:1338	FUN_6ac8_1338	6ac8:158e	73a3:1920	w2d_isNearVisibleTile	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	6ac8:1338	FUN_6ac8_1338	6ac8:160a	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	6ac8:1338	FUN_6ac8_1338	6ac8:16bb	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
@@ -3186,7 +3196,7 @@ warlords2-deluxe	2.2.4-fast-pc	6c6e:16f2	FUN_6c6e_16f2	6c6e:17b4	6c6e:1cbd	w2d_i
 warlords2-deluxe	2.2.4-fast-pc	6c6e:16f2	FUN_6c6e_16f2	6c6e:1857	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	6e89:0000	FUN_6e89_0000	6e89:0058	6c6e:046c	w2d_collectDroppedHeroItems	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	6e89:0000	FUN_6e89_0000	6e89:006a	6e89:1243	w2d_orderSelectedArmy	Original DOS relative CALL
-warlords2-deluxe	2.2.4-fast-pc	6e89:0000	FUN_6e89_0000	6e89:019c	6e89:0337	resolve_computer_city_battle	Original DOS relative CALL (executed neutral-order caller)
+warlords2-deluxe	2.2.4-fast-pc	6e89:0000	FUN_6e89_0000	6e89:019c	6e89:0337	w2d_resolveComputerCityEncounter	Original DOS relative CALL (executed neutral-order caller)
 warlords2-deluxe	2.2.4-fast-pc	6fc5:00da	FUN_6fc5_00da	6fc5:0136	67c5:0267	arrange_small_garrison	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	6fc5:00da	FUN_6fc5_00da	6fc5:0161	6fc5:024a	w2d_findNearbyNeutralCities	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	6fc5:00da	FUN_6fc5_00da	6fc5:0214	6fc5:0a18	w2d_findUnassignedNeutralCity	Original DOS relative CALL (executed neutral-order caller)
@@ -3215,6 +3225,7 @@ warlords2-deluxe	2.2.4-fast-pc	6fc5:1eca	FUN_6fc5_1eca	6fc5:1f4b	98d6:1ab2	w2d_i
 warlords2-deluxe	2.2.4-fast-pc	71cd:033d	FUN_71cd_033d	71cd:0423	6e89:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	71cd:0709	FUN_71cd_0709	71cd:077f	6634:09ef	w2d_resetAssaultPlanSlot	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	71cd:0a6e	FUN_71cd_0a6e	71cd:0b53	98d6:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	71cd:0c62	FUN_71cd_0c62	71cd:0ca6	7582:0bee	w2d_cityApproachCost	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	71cd:0c62	FUN_71cd_0c62	71cd:0cde	73a3:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	71cd:0c62	FUN_71cd_0c62	71cd:0d27	98d6:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	71cd:0d56	FUN_71cd_0d56	71cd:0db7	98d6:2639	w2d_lockMapSystem	Original DOS far CALL with overlay fixup
@@ -3240,6 +3251,7 @@ warlords2-deluxe	2.2.4-fast-pc	73a3:010b	FUN_73a3_010b	73a3:0473	73a3:0b6e	w2d_f
 warlords2-deluxe	2.2.4-fast-pc	73a3:0486	FUN_73a3_0486	73a3:04fa	98d6:177c	w2d_setTerrain	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	73a3:0486	FUN_73a3_0486	73a3:068d	98d6:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	73a3:0486	FUN_73a3_0486	73a3:06ea	98d6:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	73a3:084a	FUN_73a3_084a	73a3:08a8	7582:0bee	w2d_cityApproachCost	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	73a3:084a	FUN_73a3_084a	73a3:0b60	98d6:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	73a3:0e4e	FUN_73a3_0e4e	73a3:0ed7	73a3:0f76	w2d_nearestCityCorner	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	73a3:0fee	FUN_73a3_0fee	73a3:103b	98d6:0469	w2d_clearStorePaths	Original DOS far CALL with overlay fixup
@@ -3248,14 +3260,12 @@ warlords2-deluxe	2.2.4-fast-pc	73a3:1044	FUN_73a3_1044	73a3:10da	73a3:1103	resto
 warlords2-deluxe	2.2.4-fast-pc	73a3:198b	FUN_73a3_198b	73a3:199a	73a3:1833	w2d_predictCityVictory	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	73a3:198b	FUN_73a3_198b	73a3:1a39	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	73a3:198b	FUN_73a3_198b	73a3:1a67	98d6:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	73a3:198b	FUN_73a3_198b	73a3:1a78	73a3:1ac6	alternate_garrison_target	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	73a3:1a95	FUN_73a3_1a95	73a3:1aac	98d6:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.4-fast-pc	73a3:1ac6	FUN_73a3_1ac6	73a3:1c35	73a3:1833	w2d_predictCityVictory	Original DOS relative CALL
-warlords2-deluxe	2.2.4-fast-pc	73a3:1ac6	FUN_73a3_1ac6	73a3:1c99	98d6:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	73a3:1a95	FUN_73a3_1a95	73a3:1aba	73a3:1ac6	alternate_garrison_target	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	73a3:1ca7	FUN_73a3_1ca7	73a3:1cd0	9d28:0000	w2d_findCityProductionSlot	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	7582:0000	FUN_7582_0000	7582:0007	7582:0b32	w2d_markFlyerProduction	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	7582:0000	FUN_7582_0000	7582:01a4	6fc5:024a	w2d_findNearbyNeutralCities	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.4-fast-pc	7582:0bee	FUN_7582_0bee	7582:0c08	98d6:2639	w2d_lockMapSystem	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.4-fast-pc	7582:0bee	FUN_7582_0bee	7582:0c68	6e89:113e	w2d_lordsCurmv0	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	7582:0da5	FUN_7582_0da5	7582:0dd6	6fc5:024a	w2d_findNearbyNeutralCities	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	7582:1110	FUN_7582_1110	7582:1208	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	7582:1110	FUN_7582_1110	7582:1222	1bb7:0676	w2d_xDice	Original DOS far CALL with overlay fixup
@@ -3615,10 +3625,12 @@ warlords2-deluxe	2.2.4-fast-pc	b77b:0000	FUN_b77b_0000	b77b:01ca	81e1:0428	w2d_c
 warlords2-deluxe	2.2.4-fast-pc	b77b:01df	FUN_b77b_01df	b77b:0205	81e1:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b77b:021b	FUN_b77b_021b	b77b:02a2	89e7:0000	w2d_laterHeroOfferPrice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b77b:021b	FUN_b77b_021b	b77b:02ab	89e7:032f	w2d_recruitLaterComputerHero	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	b77b:021b	FUN_b77b_021b	b77b:02b5	89e7:0617	check_hero_promotions	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b77b:021b	FUN_b77b_021b	b77b:02c9	9eb8:0014	w2d_advanceComputerProductionTimers	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b77b:043d	FUN_b77b_043d	b77b:05fe	81e1:0428	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b77b:043d	FUN_b77b_043d	b77b:0859	91a2:1f66	w2d_stopMapColorCycles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b77b:043d	FUN_b77b_043d	b77b:085e	91a2:1fa3	w2d_startMapColorCycles	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	b77b:09b3	FUN_b77b_09b3	b77b:0a13	89e7:0617	check_hero_promotions	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b77b:09b3	FUN_b77b_09b3	b77b:0a18	89e7:0000	w2d_laterHeroOfferPrice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b77b:09b3	FUN_b77b_09b3	b77b:0aa5	9eb8:0014	w2d_advanceComputerProductionTimers	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	b77b:0b12	FUN_b77b_0b12	b77b:0cc5	76ab:0087	w2d_collectArmiesAt	Original DOS far CALL with overlay fixup
@@ -3662,6 +3674,7 @@ warlords2-deluxe	2.2.5-demo	6537:0000	FUN_6537_0000	6537:0223	6ab2:0000	w2d_proc
 warlords2-deluxe	2.2.5-demo	6537:0000	FUN_6537_0000	6537:0304	6ab2:0000	w2d_processStandingArmyOrders	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6537:0000	FUN_6537_0000	6537:032d	69f9:0543	forecast_surplus_garrisons	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6537:0000	FUN_6537_0000	6537:0374	661e:0000	w2d_considerNewAssault	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	6537:0000	FUN_6537_0000	6537:039d	6ab2:125a	w2d_redeployCityHeroes	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6537:0000	FUN_6537_0000	6537:03ef	6ab2:0c4a	w2d_recoverIdleArmyGroups	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6537:0000	FUN_6537_0000	6537:041a	6537:075d	finish_computer_city_production	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	6537:0000	FUN_6537_0000	6537:0443	6537:0907	w2d_restoreAssaultRally	Original DOS relative CALL
@@ -3679,9 +3692,9 @@ warlords2-deluxe	2.2.5-demo	6ab2:06b8	FUN_6ab2_06b8	6ab2:0755	6faf:024a	w2d_find
 warlords2-deluxe	2.2.5-demo	6ab2:06b8	FUN_6ab2_06b8	6ab2:07b7	738d:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6ab2:06b8	FUN_6ab2_06b8	6ab2:07ee	6e73:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6ab2:09d4	FUN_6ab2_09d4	6ab2:0c2f	6ab2:0d7a	rescue_field_army	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	6ab2:1085	FUN_6ab2_1085	6ab2:112d	756c:0bee	w2d_cityApproachCost	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6ab2:1085	FUN_6ab2_1085	6ab2:117b	738d:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6ab2:1085	FUN_6ab2_1085	6ab2:1240	97ae:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.5-demo	6ab2:125a	FUN_6ab2_125a	6ab2:1309	738d:11cf	w2d_cityProductionUnderway	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6ab2:1338	FUN_6ab2_1338	6ab2:158e	738d:1920	w2d_isNearVisibleTile	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6ab2:1338	FUN_6ab2_1338	6ab2:160a	6e73:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6ab2:1338	FUN_6ab2_1338	6ab2:16bb	6e73:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
@@ -3705,7 +3718,7 @@ warlords2-deluxe	2.2.5-demo	6c58:16f2	FUN_6c58_16f2	6c58:17b4	6c58:1cbd	w2d_isCo
 warlords2-deluxe	2.2.5-demo	6c58:16f2	FUN_6c58_16f2	6c58:1857	6e73:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6e73:0000	FUN_6e73_0000	6e73:0058	6c58:046c	w2d_collectDroppedHeroItems	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6e73:0000	FUN_6e73_0000	6e73:006a	6e73:1243	w2d_orderSelectedArmy	Original DOS relative CALL
-warlords2-deluxe	2.2.5-demo	6e73:0000	FUN_6e73_0000	6e73:019c	6e73:0337	resolve_computer_city_battle	Original DOS relative CALL (executed neutral-order caller)
+warlords2-deluxe	2.2.5-demo	6e73:0000	FUN_6e73_0000	6e73:019c	6e73:0337	w2d_resolveComputerCityEncounter	Original DOS relative CALL (executed neutral-order caller)
 warlords2-deluxe	2.2.5-demo	6faf:00da	FUN_6faf_00da	6faf:0136	67af:0267	arrange_small_garrison	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	6faf:00da	FUN_6faf_00da	6faf:0161	6faf:024a	w2d_findNearbyNeutralCities	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	6faf:00da	FUN_6faf_00da	6faf:0214	6faf:0a18	w2d_findUnassignedNeutralCity	Original DOS relative CALL (executed neutral-order caller)
@@ -3734,6 +3747,7 @@ warlords2-deluxe	2.2.5-demo	6faf:1eca	FUN_6faf_1eca	6faf:1f10	6e73:104f	w2d_lord
 warlords2-deluxe	2.2.5-demo	6faf:1eca	FUN_6faf_1eca	6faf:1f4b	97ae:1ab2	w2d_inPortCity	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	71b7:033d	FUN_71b7_033d	71b7:0423	6e73:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	71b7:0709	FUN_71b7_0709	71b7:077f	661e:09ef	w2d_resetAssaultPlanSlot	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	71b7:0c62	FUN_71b7_0c62	71b7:0ca6	756c:0bee	w2d_cityApproachCost	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	71b7:0c62	FUN_71b7_0c62	71b7:0cde	738d:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	71b7:0c62	FUN_71b7_0c62	71b7:0d27	97ae:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	71b7:0d56	FUN_71b7_0d56	71b7:0db7	97ae:2639	w2d_lockMapSystem	Original DOS far CALL with overlay fixup
@@ -3759,6 +3773,7 @@ warlords2-deluxe	2.2.5-demo	738d:010b	FUN_738d_010b	738d:0473	738d:0b6e	w2d_find
 warlords2-deluxe	2.2.5-demo	738d:0486	FUN_738d_0486	738d:04fa	97ae:177c	w2d_setTerrain	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	738d:0486	FUN_738d_0486	738d:068d	97ae:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	738d:0486	FUN_738d_0486	738d:06ea	97ae:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	738d:084a	FUN_738d_084a	738d:08a8	756c:0bee	w2d_cityApproachCost	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	738d:084a	FUN_738d_084a	738d:0b60	97ae:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	738d:0e4e	FUN_738d_0e4e	738d:0ed7	738d:0f76	w2d_nearestCityCorner	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	738d:0fee	FUN_738d_0fee	738d:103b	97ae:0469	w2d_clearStorePaths	Original DOS far CALL with overlay fixup
@@ -3767,14 +3782,12 @@ warlords2-deluxe	2.2.5-demo	738d:1044	FUN_738d_1044	738d:10da	738d:1103	restore_
 warlords2-deluxe	2.2.5-demo	738d:198b	FUN_738d_198b	738d:199a	738d:1833	w2d_predictCityVictory	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	738d:198b	FUN_738d_198b	738d:1a39	1a53:0683	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	738d:198b	FUN_738d_198b	738d:1a67	97ae:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	738d:198b	FUN_738d_198b	738d:1a78	738d:1ac6	alternate_garrison_target	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	738d:1a95	FUN_738d_1a95	738d:1aac	97ae:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.5-demo	738d:1ac6	FUN_738d_1ac6	738d:1c35	738d:1833	w2d_predictCityVictory	Original DOS relative CALL
-warlords2-deluxe	2.2.5-demo	738d:1ac6	FUN_738d_1ac6	738d:1c99	97ae:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	738d:1a95	FUN_738d_1a95	738d:1aba	738d:1ac6	alternate_garrison_target	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	738d:1ca7	FUN_738d_1ca7	738d:1cd0	9c00:0000	w2d_findCityProductionSlot	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	756c:0000	FUN_756c_0000	756c:0007	756c:0b32	w2d_markFlyerProduction	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	756c:0000	FUN_756c_0000	756c:01a4	6faf:024a	w2d_findNearbyNeutralCities	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.5-demo	756c:0bee	FUN_756c_0bee	756c:0c08	97ae:2639	w2d_lockMapSystem	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.5-demo	756c:0bee	FUN_756c_0bee	756c:0c68	6e73:113e	w2d_lordsCurmv0	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	756c:0da5	FUN_756c_0da5	756c:0dd6	6faf:024a	w2d_findNearbyNeutralCities	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	756c:1110	FUN_756c_1110	756c:1208	1a53:0683	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	756c:1110	FUN_756c_1110	756c:1222	1a53:0683	w2d_xDice	Original DOS far CALL with overlay fixup
@@ -4118,10 +4131,12 @@ warlords2-deluxe	2.2.5-demo	b5c4:0000	FUN_b5c4_0000	b5c4:01ca	80dc:0424	w2d_coun
 warlords2-deluxe	2.2.5-demo	b5c4:01df	FUN_b5c4_01df	b5c4:0205	80dc:0424	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b5c4:021b	FUN_b5c4_021b	b5c4:02a2	88e1:0000	w2d_laterHeroOfferPrice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b5c4:021b	FUN_b5c4_021b	b5c4:02ab	88e1:032f	w2d_recruitLaterComputerHero	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	b5c4:021b	FUN_b5c4_021b	b5c4:02b5	88e1:0617	check_hero_promotions	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b5c4:021b	FUN_b5c4_021b	b5c4:02c9	9d90:0014	w2d_advanceComputerProductionTimers	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b5c4:043d	FUN_b5c4_043d	b5c4:05fe	80dc:0424	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b5c4:043d	FUN_b5c4_043d	b5c4:0859	909c:1e59	w2d_stopMapColorCycles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b5c4:043d	FUN_b5c4_043d	b5c4:085e	909c:1e96	w2d_startMapColorCycles	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	b5c4:09b3	FUN_b5c4_09b3	b5c4:0a13	88e1:0617	check_hero_promotions	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b5c4:09b3	FUN_b5c4_09b3	b5c4:0a18	88e1:0000	w2d_laterHeroOfferPrice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b5c4:09b3	FUN_b5c4_09b3	b5c4:0aa5	9d90:0014	w2d_advanceComputerProductionTimers	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	b5c4:0b17	FUN_b5c4_0b17	b5c4:0cca	7695:0087	w2d_collectArmiesAt	Original DOS far CALL with overlay fixup
@@ -4162,6 +4177,7 @@ warlords2-deluxe	2.2.6	6576:0000	FUN_6576_0000	6576:0223	6af1:0000	w2d_processSt
 warlords2-deluxe	2.2.6	6576:0000	FUN_6576_0000	6576:0304	6af1:0000	w2d_processStandingArmyOrders	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	6576:0000	FUN_6576_0000	6576:032d	6a38:0543	forecast_surplus_garrisons	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	6576:0000	FUN_6576_0000	6576:0374	665d:0000	w2d_considerNewAssault	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	6576:0000	FUN_6576_0000	6576:039d	6af1:125a	w2d_redeployCityHeroes	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	6576:0000	FUN_6576_0000	6576:03ef	6af1:0c4a	w2d_recoverIdleArmyGroups	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	6576:0000	FUN_6576_0000	6576:041a	6576:075d	finish_computer_city_production	Original DOS relative CALL
 warlords2-deluxe	2.2.6	6576:0000	FUN_6576_0000	6576:0443	6576:0907	w2d_restoreAssaultRally	Original DOS relative CALL
@@ -4179,9 +4195,9 @@ warlords2-deluxe	2.2.6	6af1:06b8	FUN_6af1_06b8	6af1:0755	6fee:024a	w2d_findNearb
 warlords2-deluxe	2.2.6	6af1:06b8	FUN_6af1_06b8	6af1:07b7	73cc:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	6af1:06b8	FUN_6af1_06b8	6af1:07ee	6eb2:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	6af1:09d4	FUN_6af1_09d4	6af1:0c2f	6af1:0d7a	rescue_field_army	Original DOS relative CALL
+warlords2-deluxe	2.2.6	6af1:1085	FUN_6af1_1085	6af1:112d	75ab:0bee	w2d_cityApproachCost	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	6af1:1085	FUN_6af1_1085	6af1:117b	73cc:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	6af1:1085	FUN_6af1_1085	6af1:1240	9901:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.6	6af1:125a	FUN_6af1_125a	6af1:1309	73cc:11cf	w2d_cityProductionUnderway	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	6af1:1338	FUN_6af1_1338	6af1:158e	73cc:1920	w2d_isNearVisibleTile	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	6af1:1338	FUN_6af1_1338	6af1:160a	6eb2:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	6af1:1338	FUN_6af1_1338	6af1:16bb	6eb2:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
@@ -4205,7 +4221,7 @@ warlords2-deluxe	2.2.6	6c97:16f2	FUN_6c97_16f2	6c97:17b4	6c97:1cbd	w2d_isCompute
 warlords2-deluxe	2.2.6	6c97:16f2	FUN_6c97_16f2	6c97:1857	6eb2:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	6eb2:0000	FUN_6eb2_0000	6eb2:0058	6c97:046c	w2d_collectDroppedHeroItems	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	6eb2:0000	FUN_6eb2_0000	6eb2:006a	6eb2:1243	w2d_orderSelectedArmy	Original DOS relative CALL
-warlords2-deluxe	2.2.6	6eb2:0000	FUN_6eb2_0000	6eb2:019c	6eb2:0337	resolve_computer_city_battle	Original DOS relative CALL (executed neutral-order caller)
+warlords2-deluxe	2.2.6	6eb2:0000	FUN_6eb2_0000	6eb2:019c	6eb2:0337	w2d_resolveComputerCityEncounter	Original DOS relative CALL (executed neutral-order caller)
 warlords2-deluxe	2.2.6	6fee:00da	FUN_6fee_00da	6fee:0214	6fee:0a18	w2d_findUnassignedNeutralCity	Original DOS relative CALL (executed neutral-order caller)
 warlords2-deluxe	2.2.6	6fee:0359	FUN_6fee_0359	6fee:03a3	6fee:024a	w2d_findNearbyNeutralCities	Original DOS relative CALL
 warlords2-deluxe	2.2.6	6fee:0417	FUN_6fee_0417	6fee:0443	6fee:0b38	w2d_nearestPlayerArmyDistance	Original DOS relative CALL
@@ -4232,6 +4248,7 @@ warlords2-deluxe	2.2.6	6fee:1eca	FUN_6fee_1eca	6fee:1f10	6eb2:104f	w2d_lordsDist
 warlords2-deluxe	2.2.6	6fee:1eca	FUN_6fee_1eca	6fee:1f4b	9901:1ab2	w2d_inPortCity	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	71f6:033d	FUN_71f6_033d	71f6:0423	6eb2:104f	w2d_lordsDistance	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	71f6:0709	FUN_71f6_0709	71f6:077f	665d:09ef	w2d_resetAssaultPlanSlot	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	71f6:0c62	FUN_71f6_0c62	71f6:0ca6	75ab:0bee	w2d_cityApproachCost	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	71f6:0c62	FUN_71f6_0c62	71f6:0cde	73cc:1833	w2d_predictCityVictory	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	71f6:0c62	FUN_71f6_0c62	71f6:0d27	9901:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	71f6:0d56	FUN_71f6_0d56	71f6:0db7	9901:2639	w2d_lockMapSystem	Original DOS far CALL with overlay fixup
@@ -4257,6 +4274,7 @@ warlords2-deluxe	2.2.6	73cc:010b	FUN_73cc_010b	73cc:0473	73cc:0b6e	w2d_findNeare
 warlords2-deluxe	2.2.6	73cc:0486	FUN_73cc_0486	73cc:04fa	9901:177c	w2d_setTerrain	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	73cc:0486	FUN_73cc_0486	73cc:068d	9901:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	73cc:0486	FUN_73cc_0486	73cc:06ea	9901:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	73cc:084a	FUN_73cc_084a	73cc:08a8	75ab:0bee	w2d_cityApproachCost	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	73cc:084a	FUN_73cc_084a	73cc:0b60	9901:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	73cc:0e4e	FUN_73cc_0e4e	73cc:0ed7	73cc:0f76	w2d_nearestCityCorner	Original DOS relative CALL
 warlords2-deluxe	2.2.6	73cc:0fee	FUN_73cc_0fee	73cc:103b	9901:0469	w2d_clearStorePaths	Original DOS far CALL with overlay fixup
@@ -4265,14 +4283,12 @@ warlords2-deluxe	2.2.6	73cc:1044	FUN_73cc_1044	73cc:10da	73cc:1103	restore_assau
 warlords2-deluxe	2.2.6	73cc:198b	FUN_73cc_198b	73cc:199a	73cc:1833	w2d_predictCityVictory	Original DOS relative CALL
 warlords2-deluxe	2.2.6	73cc:198b	FUN_73cc_198b	73cc:1a39	1a59:0684	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	73cc:198b	FUN_73cc_198b	73cc:1a67	9901:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	73cc:198b	FUN_73cc_198b	73cc:1a78	73cc:1ac6	alternate_garrison_target	Original DOS relative CALL
 warlords2-deluxe	2.2.6	73cc:1a95	FUN_73cc_1a95	73cc:1aac	9901:25e8	w2d_scanThisArmyLoc	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.6	73cc:1ac6	FUN_73cc_1ac6	73cc:1c35	73cc:1833	w2d_predictCityVictory	Original DOS relative CALL
-warlords2-deluxe	2.2.6	73cc:1ac6	FUN_73cc_1ac6	73cc:1c99	9901:265c	w2d_unlockMapSystem	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	73cc:1a95	FUN_73cc_1a95	73cc:1aba	73cc:1ac6	alternate_garrison_target	Original DOS relative CALL
 warlords2-deluxe	2.2.6	73cc:1ca7	FUN_73cc_1ca7	73cc:1cd0	9d53:0000	w2d_findCityProductionSlot	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	75ab:0000	FUN_75ab_0000	75ab:0007	75ab:0b32	w2d_markFlyerProduction	Original DOS relative CALL
 warlords2-deluxe	2.2.6	75ab:0000	FUN_75ab_0000	75ab:01a4	6fee:024a	w2d_findNearbyNeutralCities	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.6	75ab:0bee	FUN_75ab_0bee	75ab:0c08	9901:2639	w2d_lockMapSystem	Original DOS far CALL with overlay fixup
-warlords2-deluxe	2.2.6	75ab:0bee	FUN_75ab_0bee	75ab:0c68	6eb2:113e	w2d_lordsCurmv0	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	75ab:0da5	FUN_75ab_0da5	75ab:0dd6	6fee:024a	w2d_findNearbyNeutralCities	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	75ab:1110	FUN_75ab_1110	75ab:1208	1a59:0684	w2d_xDice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	75ab:1110	FUN_75ab_1110	75ab:1222	1a59:0684	w2d_xDice	Original DOS far CALL with overlay fixup
@@ -4632,10 +4648,12 @@ warlords2-deluxe	2.2.6	b7a7:0000	FUN_b7a7_0000	b7a7:01ca	820d:0424	w2d_countCiti
 warlords2-deluxe	2.2.6	b7a7:01df	FUN_b7a7_01df	b7a7:0205	820d:0424	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b7a7:021b	FUN_b7a7_021b	b7a7:02a2	8a12:0000	w2d_laterHeroOfferPrice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b7a7:021b	FUN_b7a7_021b	b7a7:02ab	8a12:032f	w2d_recruitLaterComputerHero	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	b7a7:021b	FUN_b7a7_021b	b7a7:02b5	8a12:0617	check_hero_promotions	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b7a7:021b	FUN_b7a7_021b	b7a7:02c9	9ee3:0014	w2d_advanceComputerProductionTimers	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b7a7:043d	FUN_b7a7_043d	b7a7:05fe	820d:0424	w2d_countCitiesBySide	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b7a7:043d	FUN_b7a7_043d	b7a7:0859	91cd:1f66	w2d_stopMapColorCycles	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b7a7:043d	FUN_b7a7_043d	b7a7:085e	91cd:1fa3	w2d_startMapColorCycles	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	b7a7:09b3	FUN_b7a7_09b3	b7a7:0a13	8a12:0617	check_hero_promotions	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b7a7:09b3	FUN_b7a7_09b3	b7a7:0a18	8a12:0000	w2d_laterHeroOfferPrice	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b7a7:09b3	FUN_b7a7_09b3	b7a7:0aa5	9ee3:0014	w2d_advanceComputerProductionTimers	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	b7a7:0b17	FUN_b7a7_0b17	b7a7:0cca	76d4:0087	w2d_collectArmiesAt	Original DOS far CALL with overlay fixup

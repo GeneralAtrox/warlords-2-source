@@ -391,6 +391,69 @@ static int decide_computer_city_capture(W2DSavedCitySession *s, int target, int 
     return 1;
 }
 
+static int alternate_garrison_target(W2DSavedCitySession *s, int at_war)
+{
+    W2DSavedPlayer *p=s->player;
+    int side=s->world.side;
+    const uint8_t *plan=p->plans[side].bytes;
+    W2DPoint at=s->map.selected->position;
+    w2d_scanThisArmyLoc(s->map.finder,15,at.x,at.y,p->orders.status,p->orders.bonus);
+    const W2DMovementFrame *frame=s->map.finder->frame;
+    if (!frame) return -2;
+    int best=-1, best_score=-1;
+    for (int city=s->game.city_count; city-- > 0;) {
+        int owner=s->game.cities[city].bytes[21];
+        W2DPoint pos=s->game.movement_cities[city].position;
+        unsigned tile=2u*(112u*pos.y+pos.x);
+        if ((at_war && owner==side) || p->finder.table.tile_classes[s->map.tiles[tile]]!=10 ||
+            city==w2d_savedWord(plan+0x46) || (plan[0x11e+city]&1) ||
+            (owner!=15 && owner!=side && (owner>=8 || (p->orders.relations[8*owner+side]&3)!=2)))
+            continue;
+        int cost=w2d_cityApproachCost(frame,pos);
+        if (cost>=100) continue;
+        int odds=15;
+        if (owner==side) cost+=20;
+        else {
+            odds=w2d_predictCityVictory(&p->orders,&s->game,pos,w2d_savedWord(plan+0x20),
+                                        w2d_savedWord(p->state+0x126),p->state,&p->seed);
+            if (odds<0) return -2;
+        }
+        int score=odds>=51 && cost<p->orders.group_points ? 400-cost+10*odds :
+                  odds>=11 ? 100-cost+5*odds : -2;
+        if (score>best_score) {
+            best=city;
+            best_score=score;
+        }
+    }
+    return best;
+}
+
+int w2d_resolveComputerCityEncounter(W2DSavedCitySession *s, int target, W2DPoint goal)
+{
+    W2DSavedPlayer *p=s->player;
+    int owner=s->game.cities[target].bytes[21], side=s->world.side;
+    if (owner<8) {
+        int odds=w2d_predictCityVictory(&p->orders,&s->game,goal,w2d_savedWord(p->plans[side].bytes+0x20),
+                                       w2d_savedWord(p->state+0x126),p->state,&p->seed);
+        int at_war=(p->orders.relations[8*owner+side]&3)==2;
+        if (!s->levels[owner] && w2d_savedWord(p->state+0x116)) at_war=1;
+        if (!s->levels[owner] && !w2d_xDice(&p->seed,1,4,-1)) at_war=1;
+        if (odds<0) return -1;
+        if (!at_war || odds<51) {
+            int alternative=alternate_garrison_target(s,at_war);
+            if (alternative!=-1 && alternative!=target) return -1;
+        }
+    }
+    int won=resolve_computer_city_battle(s,target);
+    if (won>0) {
+        if (!decide_computer_city_capture(s,target,owner)) return -1;
+        uint16_t gold=(uint16_t)s->game.gold[side];
+        p->state[0x185+20*side]=(uint8_t)gold;
+        p->state[0x186+20*side]=(uint8_t)(gold>>8);
+    }
+    return won;
+}
+
 int w2d_orderGarrisonAssault(W2DSavedCitySession *s, W2DArmy *const troops[8], int count, int target, int first_group)
 {
     W2DSavedPlayer *p=s->player;
@@ -398,6 +461,8 @@ int w2d_orderGarrisonAssault(W2DSavedCitySession *s, W2DArmy *const troops[8], i
     W2DPoint goal=s->game.movement_cities[target].position;
     if (s->game.cities[target].bytes[21]==s->world.side) { ++goal.x; ++goal.y; }
     else goal=w2d_nearestCityCorner(troops[0]->position,goal);
+    memset(s->map.group,0,sizeof(s->map.group));
+    memcpy(s->map.group,troops,(size_t)count*sizeof(*troops));
     int group=count>1 ? w2d_nextArmyMissionGroup(s,first_group) : 0, best=-1;
     for (int i=0; i<count; ++i) {
         W2DArmy *a=troops[i];
@@ -411,25 +476,14 @@ int w2d_orderGarrisonAssault(W2DSavedCitySession *s, W2DArmy *const troops[8], i
         a->order=goal;
         a->flags&=0xff5f;
     }
+    w2d_prepareGroupMovement(s,count);
     int result=w2d_orderSelectedArmy(&p->orders,goal.x,goal.y,1);
     if (s->map.water_change) return 0;
     if (result==5) {
-        int owner=s->game.cities[target].bytes[21], side=s->world.side;
-        if (owner<8) {
-            int odds=w2d_predictCityVictory(&p->orders,&s->game,goal,w2d_savedWord(p->plans[side].bytes+0x20),
-                                           w2d_savedWord(p->state+0x126),p->state,&p->seed);
-            int at_war=(p->orders.relations[8*owner+side]&3)==2;
-            if (!s->levels[owner] && !w2d_xDice(&p->seed,1,4,-1)) at_war=1;
-            if (!at_war || odds<51) return 0;
-        }
-        int won=resolve_computer_city_battle(s,target);
-        if (won<0) return 0;
-        if (won && !decide_computer_city_capture(s,target,owner)) return 0;
-        if (won) {
-            uint16_t gold=(uint16_t)s->game.gold[side];
-            p->state[0x185+20*side]=(uint8_t)gold;
-            p->state[0x186+20*side]=(uint8_t)(gold>>8);
-        }
+        if (w2d_resolveComputerCityEncounter(s,target,goal)<0) return 0;
+    } else if ((result==0 || result==4) && s->game.cities[target].bytes[21]==s->world.side &&
+               s->map.selected->position.x==goal.x && s->map.selected->position.y==goal.y) {
+        s->map.selected->order.x=s->map.selected->order.y=-1;
     } else if (result!=2) return 0;
     w2d_finishLocalArmyOrder(&s->map);
     return 1;
@@ -532,13 +586,6 @@ int w2d_processComputerProduction(W2DSavedCitySession *s)
         if (s->game.cities[i].bytes[21]!=side) continue;
         int posture=plan[0x56+i];
         if (posture<3 || posture>8 || plan[0x182+i]>8) return 0;
-        if (plan[0x11e+i]&0x20) {
-            W2DPoint at=s->game.movement_cities[i].position;
-            for (int j=0; j<s->map.army_count; ++j) {
-                const W2DArmy *a=s->map.armies+j;
-                if (a->owner==side && a->position.x==at.x+1 && a->position.y==at.y) return 0;
-            }
-        }
     }
     /* The original revisits standing orders after city dispatch. On this
        path there are no further moves, but it resets the processed flags. */
@@ -549,7 +596,7 @@ int w2d_processComputerProduction(W2DSavedCitySession *s)
         if (a->movement<2 || (a->flags&0x41)==1) a->flags|=0x200;
     }
     if (!forecast_surplus_garrisons(s)) return 0;
-    if (!w2d_considerNewAssault(s)) return 0;
+    if (!w2d_considerNewAssault(s) || !w2d_redeployCityHeroes(s)) return 0;
     int advantage=w2d_savedWord(player->state+0xf0+2*side);
     buy_computer_production(s,advantage);
     if (!w2d_recoverIdleArmyGroups(s)) return 0;

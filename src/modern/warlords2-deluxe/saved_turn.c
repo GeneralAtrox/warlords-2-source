@@ -383,23 +383,33 @@ int w2d_endScenarioTurn(W2DSavedCitySession *s)
     return end_local_turn(s,1);
 }
 
-static int no_hero_promotion(W2DSavedCitySession *s)
+static void promote_hero(W2DSavedCitySession *s, W2DArmy *hero, int slot)
 {
-    W2DSavedPlayer *p = s->player;
-    int side = s->world.side;
-    for (int i = 0; i < s->map.army_count; ++i) {
-        W2DArmy *a = &s->map.armies[i];
-        if (a->type != 28)
-            continue;
-        if (a->owner != side)
-            continue;
-        int slot = (int8_t)a->bytes8to11[2];
-        if (slot < 0 || slot > 39)
-            return 0;
-        unsigned skill = p->state[0x5e3 + slot], level = skill & 3, experience = skill >> 2;
-        if ((level == 0 && experience > 14) || (level == 1 && experience > 29) ||
-            (level == 2 && experience > 59))
-            return 0;
+    W2DSavedPlayer *p=s->player;
+    uint8_t *g=p->state;
+    ++g[0x5e3+slot];
+    if (s->production.send) s->production.send(s->production.context,0x1c,(int16_t)slot);
+    int strength=(int8_t)hero->bytes8to11[0]+1;
+    hero->bytes8to11[0]=(uint8_t)(strength>9 ? 9 : strength);
+    hero->byte6+=2;
+    if (s->production.send)
+        s->production.send(s->production.context,0x13,(int16_t)(hero-s->map.armies));
+    w2d_recordSideNews(g,s->world.side,11,0,0,(const char *)g+0x223+20*slot);
+}
+
+static int check_hero_promotions(W2DSavedCitySession *s, int promote)
+{
+    static const uint8_t required_experience[]={15,30,60,64};
+    int side=s->world.side;
+    for (int i=s->map.army_count; i-- > 0;) {
+        W2DArmy *hero=s->map.armies+i;
+        if (hero->type!=28 || hero->owner!=side) continue;
+        int slot=(int8_t)hero->bytes8to11[2];
+        if (slot<0 || slot>39) return 0;
+        unsigned skill=s->player->state[0x5e3+slot];
+        if ((skill>>2)<required_experience[skill&3]) continue;
+        if (!promote) return 0;
+        promote_hero(s,hero,slot);
     }
     return 1;
 }
@@ -411,8 +421,8 @@ int w2d_beginComputerOpening(W2DSavedCitySession *s, const char *install)
     if (s->turn == 1) {
         if (!w2d_recruitComputerOpeningHero(s,install)) return 0;
     } else {
-        if (w2d_savedWord(p->state+0x15d) || !no_hero_promotion(s) ||
-            !w2d_recruitLaterComputerHero(s,install)) return 0;
+        if (w2d_savedWord(p->state+0x15d) || !w2d_recruitLaterComputerHero(s,install) ||
+            !check_hero_promotions(s,1)) return 0;
     }
     int side = s->world.side;
     apply_treasury(s,side);
@@ -434,7 +444,7 @@ int w2d_beginSavedTurn(W2DSavedCitySession *s)
     if (!p || !p->turn_dialog || s->turn <= 1 || w2d_savedWord(p->state + 0x15d))
         return 0;
     uint32_t seed = p->seed;
-    if (!no_hero_promotion(s) || w2d_laterHeroOfferPrice(s,&seed,NULL)) return 0;
+    if (!check_hero_promotions(s,0) || w2d_laterHeroOfferPrice(s,&seed,NULL)) return 0;
     if (w2d_runLocalCityProduction(&s->production, s->turn) < 0)
         return 0;
     p->seed = seed;

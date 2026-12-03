@@ -112,13 +112,14 @@ int w2d_prepareComputerHeroOrder(W2DSavedCitySession *s)
         }
         if (hero < 0 || home < 0 || s->game.cities[home].bytes[21] != side) return 0;
         W2DPoint at = s->map.armies[hero].position;
-        int visiting=terrain(s,at)==11;
+        int16_t here=terrain(s,at)==11 ? w2d_getRuinAt(s->map.ruins,s->map.ruin_count,at.x,at.y) : -1;
+        int visiting=here>=0 && w2d_isComputerHeroSiteEligible(s,here,(int16_t)hero);
         int16_t site;
         uint32_t seed=p->seed;
         int allies=0;
         if (visiting) {
-            site=w2d_getRuinAt(s->map.ruins,s->map.ruin_count,at.x,at.y);
-            if (site<0 || !(allies=w2d_checkAlliedSite(s,(int16_t)hero,site,&seed))) return 0;
+            site=here;
+            if (!(allies=w2d_checkAlliedSite(s,(int16_t)hero,site,&seed))) return 0;
         } else {
             W2DArmy *a=s->map.armies+hero;
             site=a->bytes14to17[1]>>1;
@@ -343,8 +344,10 @@ int w2d_orderComputerHeroToSite(W2DSavedCitySession *s)
     W2DPoint target=s->map.ruins[h.site].position;
     if (target.x==at.x && target.y==at.y) return 0;
 
-    /* A ruin arrival leaves the first group-number byte set on this caller's stack. */
-    int first_group=terrain(s,at)==11 && h.ruin[0]<0 ? 2 : 1;
+    /* The preceding field movement leaves the first group-number byte set. */
+    int continued=(hero->bytes14to17[0]&15)==3 && (hero->flags&0x40);
+    int arrived=terrain(s,at)==11 && h.ruin[0]<0;
+    int first_group=continued || arrived ? 2 : 1;
     w2d_assignHeroSiteMission(s,hero,h.site,home >= 0,first_group);
     p->computer_heroes=h;
     p->seed=seed;

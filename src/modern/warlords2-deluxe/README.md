@@ -134,6 +134,12 @@ The Stone Giants begin their fourth computer turn with 356 gold. Nick and his tw
 
 The computer captures six cities across its standing and neutral orders and loses army 14 in the attack on city 44. It spends 600 gold to add type 4 to Moraj's production options and starts training it. The Stone Giants end with 3,411 gold. The Dwarves return with 246 gold and can select Steve at (40,86). The comparison checks all six original DOS releases through the Dwarven banner, including game, city, army, tile, road, visibility, strategy and RNG data. [Production and neutral orders](computer_neutral.c) · [Original routine ranges](combat-coverage.tsv) · [Playable replay](verify_scenario_entry.py)
 
+### Fifth Erythea turn
+
+The Stone Giants can afford another hero, but the original recruitment roll produces no offer. Their turn income and seven new units leave 3,670 gold. Nick's party leaves the explored Guresh Ruins, moves to (73,120) and keeps its order to Nereid's Home. [Turn opening](saved_turn.c) · [Hero orders](computer_hero.c)
+
+The neutral phase updates each city's strategy as its army finishes, then visits newly captured cities. Point Haar and Tempora keep their neutral-city orders based on the targets available when the original dispatcher visited them. The Stone Giants spend 800 gold to add type 17 at Ihnion and start its production. The Dwarves regain control with 262 gold. [City dispatch and production](computer_neutral.c) · [Original comparison](verify_later_turn.py)
+
 ## Playing a field battle from Round A
 
 Load the locally supplied Round A tournament save and its matching `TOURNAM.DAT`. Enter `end`, `begin`, `army 14`, `move 55 79` and `attack 55 79`. The game selects army 45 as the leader of the three-unit company. It advances from (55,77) to (55,78) and engages seven enemies on the square to its south. With the default resumed random state the attackers lose all three units and kill two defenders. The save does not store the original process's random state. A second controlled replay leaves army 14 holding the square after killing all seven defenders. The two replays matched all six original DOS executables, including terrain-dependent strengths, casualty order, 80-byte loss-table messages, surviving armies, selection and runtime random state. The ordinary resumed route also passed through the rebuilt DOS and Windows programs. [Playable session](local_battle.c) Â· [Original release comparison](verify_player.py) Â· [Executable checks](verify_saved_session.py)

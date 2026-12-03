@@ -365,12 +365,9 @@ static int no_later_hero_event(W2DSavedCitySession *s, uint32_t *seed)
             return 0;
     }
     if (heroes < 40 && owned_heroes < (cities > 39 ? 6 : 5)) {
-        int minimum = owned_heroes ? 1000 : 300;
-        /* The saved file omits the running process's random seed. An affordable
-           offer depends on that seed; leave the dialog open in those positions. */
-        if (s->game.gold[side] > minimum)
+        int price=w2d_xDice(seed,1,owned_heroes ? 600 : 400,owned_heroes ? 1000 : 300);
+        if (s->game.gold[side]>=price && w2d_xDice(seed,1,30,0)<7)
             return 0;
-        w2d_xDice(seed, 1, owned_heroes ? 600 : 400, (int16_t)minimum);
     }
     return 1;
 }

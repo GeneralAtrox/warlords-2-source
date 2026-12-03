@@ -79,25 +79,36 @@ static int move_to_neutral(W2DSavedCitySession *s, W2DNeutralOrder *order, int16
     return 1;
 }
 
-static int next_neutral_dispatch(W2DSavedCitySession *s, W2DNeutralOrder *order, int start)
+static void update_neutral_posture(W2DSavedCitySession *s, const W2DNeutralOrder *order, int city)
+{
+    uint8_t *plan=s->player->plans[s->world.side].bytes;
+    plan[0x56+city]=w2d_findUnassignedNeutralCity(s,(int16_t)city,order->en_route)==255 ? 4 : 3;
+}
+
+static int next_neutral_dispatch(W2DSavedCitySession *s, W2DNeutralOrder *order, int start, int new_cities)
 {
     int side=s->world.side;
-    const W2DComputerPlan *plan=s->player->plans+side;
+    W2DComputerPlan *plan=s->player->plans+side;
     int extra=0;
     for (int i=0; i<8; ++i) extra+=w2d_savedWord(plan->bytes+0x40c+2*i);
     for (int i=start; i-- > 0;) {
         if (s->game.cities[i].bytes[21]!=side) continue;
         int posture=plan->bytes[0x56+i];
+        if (new_cities && posture!=1) continue;
         if (posture==1) {
             W2DPoint at=s->game.movement_cities[i].position;
             for (int j=0; j<s->map.army_count; ++j) {
                 W2DPoint pos=s->map.armies[j].position;
                 if (pos.x>=at.x && pos.x<=at.x+1 && pos.y>=at.y && pos.y<=at.y+1) return -1;
             }
+            plan->bytes[0x11e+i]=(plan->bytes[0x11e+i]&0xcf)|4;
+            plan->bytes[0x182+i]=plan->bytes[0x1e6+i]=0;
+            plan->bytes[0x56+i]=3;
+        } else if (posture!=3 && posture!=4) return -1;
+        if (!w2d_findNearbyNeutralCities(s,(int16_t)i,NULL,NULL)) {
+            plan->bytes[0x56+i]=4;
             continue;
         }
-        if (posture!=3 && posture!=4) return -1;
-        if (!w2d_findNearbyNeutralCities(s,(int16_t)i,NULL,NULL)) continue;
         W2DPoint at=s->game.movement_cities[i].position;
         int distance=w2d_nearestPlayerArmyDistance(s,at,-1);
         int reserve=(distance<5 ? 2 : 0)+(distance<15)+(w2d_savedWord(plan->bytes+0x48) ? 2 : 0);
@@ -116,6 +127,7 @@ static int next_neutral_dispatch(W2DSavedCitySession *s, W2DNeutralOrder *order,
             order->origin=(int16_t)i;
             return move_to_neutral(s,order,(int16_t)i) ? 1 : -1;
         }
+        update_neutral_posture(s,order,i);
     }
     return 0;
 }
@@ -133,7 +145,7 @@ int w2d_beginNeutralCityOrder(W2DSavedCitySession *s, W2DNeutralOrder *order)
         if (a->owner==side && (a->bytes14to17[0]&15)==1 && destination<s->game.city_count)
             ++order->en_route[destination];
     }
-    return next_neutral_dispatch(s,order,s->game.city_count)>0;
+    return next_neutral_dispatch(s,order,s->game.city_count,0)>0;
 }
 
 int w2d_fightNeutralCity(W2DSavedCitySession *s, const W2DNeutralOrder *order)
@@ -186,35 +198,20 @@ int w2d_finishNeutralCityOrders(W2DSavedCitySession *s, const W2DNeutralOrder *o
     W2DSavedPlayer *p=s->player;
     if (!p || p->turn_dialog!=W2D_COMPUTER_NEUTRAL_MOVED) return 0;
     W2DNeutralOrder pending=*order;
+    int new_cities=0;
     for (;;) {
-        int next=next_neutral_dispatch(s,&pending,pending.origin);
+        update_neutral_posture(s,&pending,pending.origin);
+        int next=next_neutral_dispatch(s,&pending,pending.origin,new_cities);
+        if (!next) {
+            new_cities=1;
+            next=next_neutral_dispatch(s,&pending,s->game.city_count,1);
+        }
         if (next<0) return 0;
         if (!next) break;
         while (p->turn_dialog==W2D_COMPUTER_NEUTRAL_BATTLE) {
             if (w2d_fightNeutralCity(s,&pending)<0 || !w2d_continueNeutralOrder(s,&pending)) return 0;
         }
         if (p->turn_dialog!=W2D_COMPUTER_NEUTRAL_MOVED) return 0;
-    }
-    int16_t side=s->world.side;
-    W2DComputerPlan *plan=p->plans+side;
-    for (int i=0; i<s->game.city_count; ++i) {
-        if (s->game.cities[i].bytes[21]!=side || i==order->origin) continue;
-        int posture=plan->bytes[0x56+i];
-        if (posture==3 || posture==4) continue;
-        if (posture!=1) return 0;
-        W2DPoint at=s->game.movement_cities[i].position;
-        for (int j=0; j<s->map.army_count; ++j) {
-            W2DPoint army=s->map.armies[j].position;
-            if (at.x<=army.x && army.x<=at.x+1 && at.y<=army.y && army.y<=at.y+1) return 0;
-        }
-    }
-    for (int i=s->game.city_count; i-- > 0;) {
-        if (s->game.cities[i].bytes[21]!=side) continue;
-        if (plan->bytes[0x56+i]==1 && i!=order->origin) {
-            plan->bytes[0x11e+i]=(plan->bytes[0x11e+i]&0xcf)|4;
-            plan->bytes[0x182+i]=plan->bytes[0x1e6+i]=0;
-        }
-        plan->bytes[0x56+i]=w2d_findUnassignedNeutralCity(s,(int16_t)i,pending.en_route)==255 ? 4 : 3;
     }
     p->turn_dialog=W2D_COMPUTER_POST_NEUTRAL;
     return 1;
@@ -344,12 +341,14 @@ int w2d_processComputerProduction(W2DSavedCitySession *s)
         if (w2d_savedWord(plan+0x24c+0x5c*group)) return 0;
     for (int i=0; i<s->map.army_count; ++i) {
         const W2DArmy *a=s->map.armies+i;
-        if (a->owner==side && a->position.x!=-1 &&
-            ((a->movement>=2 && !(a->flags&0x40)) || (int8_t)a->byte6<0)) return 0;
+        if (a->owner!=side || a->position.x<0) continue;
+        unsigned cell=112u*a->position.y+a->position.x;
+        int city=player->finder.table.tile_classes[s->map.tiles[2u*cell]]==10;
+        if ((a->movement>=2 && !(a->flags&0x40) && !city) || (int8_t)a->byte6<0) return 0;
     }
     for (int i=0; i<s->game.city_count; ++i) {
         if (s->game.cities[i].bytes[21]!=side) continue;
-        if (plan[0x56+i]!=3 || plan[0x182+i]>=4) return 0;
+        if ((plan[0x56+i]!=3 && plan[0x56+i]!=4) || plan[0x182+i]>=4) return 0;
         if (plan[0x11e+i]&0x20) {
             W2DPoint at=s->game.movement_cities[i].position;
             for (int j=0; j<s->map.army_count; ++j) {
@@ -370,8 +369,9 @@ int w2d_processComputerProduction(W2DSavedCitySession *s)
         if (city->bytes[21]!=side) continue;
         memset(city->bytes+49,0,2);
         memset(city->bytes+51,255,4);
+        int city_mode=plan[0x56+i]==5 ? 3 : plan[0x56+i]==4 ? 2 : mode;
         if (!w2d_cityProductionUnderway(city) &&
-            w2d_chooseGarrisonProduction(city,plan[0x56+i]==5 ? 3 : mode,player->attributes,advantage) && s->production.send)
+            w2d_chooseGarrisonProduction(city,city_mode,player->attributes,advantage) && s->production.send)
             s->production.send(s->production.context,0x14,(int16_t)i);
         if (s->production.send) s->production.send(s->production.context,0x14,(int16_t)i);
     }

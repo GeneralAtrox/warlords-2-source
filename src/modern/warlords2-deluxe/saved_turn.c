@@ -390,7 +390,10 @@ int w2d_beginComputerOpening(W2DSavedCitySession *s, const char *install)
         put_word(p->state + 0x181,s->map.army_count);
     }
     refresh_side_armies(s,side);
-    s->player->turn_dialog = W2D_COMPUTER_PLANNING;
+    const uint8_t *home=p->state+0x189+20*side;
+    p->standing_cursor.x=w2d_savedWord(home);
+    p->standing_cursor.y=w2d_savedWord(home+2);
+    p->turn_dialog = W2D_COMPUTER_PLANNING;
     return 1;
 }
 

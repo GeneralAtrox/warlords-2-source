@@ -96,13 +96,7 @@ static int next_neutral_dispatch(W2DSavedCitySession *s, W2DNeutralOrder *order,
         int posture=plan->bytes[0x56+i];
         if (new_cities && posture!=1) continue;
         if (posture==1) {
-            W2DPoint at=s->game.movement_cities[i].position;
-            for (int j=0; j<s->map.army_count; ++j) {
-                W2DPoint pos=s->map.armies[j].position;
-                if (pos.x>=at.x && pos.x<=at.x+1 && pos.y>=at.y && pos.y<=at.y+1) return -1;
-            }
-            plan->bytes[0x11e+i]=(plan->bytes[0x11e+i]&0xcf)|4;
-            plan->bytes[0x182+i]=plan->bytes[0x1e6+i]=0;
+            if (!w2d_arrangeNewComputerGarrison(s,(int16_t)i)) return -1;
             plan->bytes[0x56+i]=3;
         } else if (posture!=3 && posture!=4) return -1;
         if (!w2d_findNearbyNeutralCities(s,(int16_t)i,NULL,NULL)) {

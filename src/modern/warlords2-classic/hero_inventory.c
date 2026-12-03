@@ -1,5 +1,6 @@
 #include "hero_inventory.h"
 #include "new_world.h"
+#include "quests.h"
 #include <stddef.h>
 
 static W2cSelectedArmy *owned_hero(W2cTurn *t, int index)
@@ -32,6 +33,7 @@ int w2c_pickUpHeroItem(W2cTurn *t, int hero, int index)
     item->carrier = (int16_t)hero;
     if (index < 8)
         t->world_map->overlay[army_square(a)] &= (uint8_t)~0x40;
+    w2c_checkQuest(t, W2C_QUEST_TAKE_ITEM, hero, index);
     return 1;
 }
 

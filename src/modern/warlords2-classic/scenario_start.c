@@ -189,8 +189,12 @@ static void connect_combat(void)
         computer.personality[side] = word(scenario + 0xc0 + 2 * side);
         computer.quest_active[side] = word(scenario + 0x1103 + 12 * side);
         computer.quest_type[side] = word(scenario + 0x1105 + 12 * side);
+        computer.quest_hero[side] = word(scenario + 0x1107 + 12 * side);
         computer.quest_target[side] = word(scenario + 0x1109 + 12 * side);
+        computer.quest_goal[side] = word(scenario + 0x110b + 12 * side);
+        computer.quest_progress[side] = word(scenario + 0x110d + 12 * side);
     }
+    computer.quest_game_ended = word(scenario + 0x15b);
 }
 
 static int setup_computers(const char *army_path)
@@ -755,7 +759,7 @@ static void command_loop(void)
 int main(int argc, char **argv)
 {
     if (argc < 4 || (strcmp(argv[3], "1.02") && strcmp(argv[3], "1.02a") && strcmp(argv[3], "1.11"))) {
-        fputs("Usage: W2START scenario-prefix|save-file armytype.dat 1.02|1.02a|1.11 [slot 1-4] [--seed N] "
+        fputs("Usage: W2START scenario-prefix|save-file armytype.dat 1.02|1.02a|1.11 [slot 1-4] [--seed N] [--quests] "
               "[--play] [--resume]"
 #ifdef _WIN32
               " [--board|--console]"
@@ -766,6 +770,7 @@ int main(int argc, char **argv)
     }
     int play = 0, saved = 0;
     uint16_t seed = 1;
+    int enable_quests = 0;
 #ifdef _WIN32
     int board_mode = 0;
 #endif
@@ -782,6 +787,8 @@ int main(int argc, char **argv)
 #endif
         else if (!strcmp(argv[i], "--resume"))
             saved = play = 1;
+        else if (!strcmp(argv[i], "--quests"))
+            enable_quests = 1;
         else if (!strcmp(argv[i], "--seed") && i + 1 < argc) {
             char *tail;
             errno = 0;
@@ -822,6 +829,8 @@ int main(int argc, char **argv)
                !read_scenario_file(argv[1], ".RD", overlay, CELLS * sizeof(*overlay)) ||
                !read_item_file(argv[1]))
         return 1;
+    if (enable_quests)
+        scenario[0x11e] |= 1;
     if (!connect_scenario(strcmp(argv[3], "1.11") == 0, strcmp(argv[3], "1.02") != 0, saved, argv[2])) {
         fputs("Unsupported Classic scenario or save.\n", stderr);
         return 1;

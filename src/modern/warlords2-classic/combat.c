@@ -1,5 +1,6 @@
 #include "combat.h"
 #include "hero_inventory.h"
+#include "quests.h"
 #include <string.h>
 
 int w2c_combatTerrainClass(const W2cMovement *movement, W2cPoint p)
@@ -121,7 +122,7 @@ int w2c_prepareLandBattle(W2cTurn *t, W2cBattle *b, int city)
     if (city < 0 && (terrain == 2 || terrain == 3 || terrain == 10))
         return 0;
     if (!s->leader || s->movement->search->hidden_map || defender == side ||
-        (defender >= 8 && (city < 0 || defender != 15)) || t->computer->quest_active[side])
+        (defender >= 8 && (city < 0 || defender != 15)))
         return 0;
     memset(b, 0, sizeof(*b));
     int multiple = s->multiple;
@@ -362,7 +363,7 @@ void w2c_addHeroExperience(W2cHeroBattleRecords *heroes, const W2cSelectedArmy *
     *record = (uint8_t)((*record & 3) | ((amount < 60 ? amount : 60) << 2));
 }
 
-static void w2c_recordBattleHistory(W2cTurn *t, int side, uint8_t priority, int detail, int city, const char *name)
+void w2c_recordBattleHistory(W2cTurn *t, int side, uint8_t priority, int detail, int city, const char *name)
 {
     W2cHeroBattleRecords *heroes = t->computer->combat->heroes;
     uint8_t *event = heroes->history[side];
@@ -587,6 +588,7 @@ static int fight_land(W2cTurn *t, int city, int human, int entry_cost)
     }
     if (combat->attacker_won)
         w2c_checkRegularMedals(t, &battle);
+    w2c_checkBattleQuest(t, &battle, defender);
     if (!human) {
         w2c_refreshMapOwners(w);
         if (t->service)

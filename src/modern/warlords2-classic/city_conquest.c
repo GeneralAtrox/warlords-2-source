@@ -1,4 +1,5 @@
 #include "city_conquest.h"
+#include "quests.h"
 
 static int16_t pillage_value(const W2cTurn *t, int type)
 {
@@ -60,9 +61,8 @@ static void change_diplomacy(W2cTurn *t, int side, int faces, int extra)
     t->diplomacy_score[side] = (int16_t)((uint16_t)t->diplomacy_score[side] + (uint16_t)penalty);
 }
 
-static int w2c_pillageCity(W2cTurn *t, int city, int side)
+static int w2c_pillageCity(W2cTurn *t, int city, int side, int16_t gold)
 {
-    int16_t gold = w2c_cityPillageValue(t, city);
     if (!gold)
         return 0;
     pay_loot(t, side, gold);
@@ -73,9 +73,8 @@ static int w2c_pillageCity(W2cTurn *t, int city, int side)
     return 1;
 }
 
-static int w2c_sackCity(W2cTurn *t, int city, int side)
+static int w2c_sackCity(W2cTurn *t, int city, int side, int16_t gold)
 {
-    int16_t gold = w2c_citySackValue(t, city);
     if (!gold)
         return 0;
     W2cCityProduction *q = &t->production[city];
@@ -103,12 +102,21 @@ int w2c_finishConquest(W2cTurn *t, int city, W2cConquest decision)
     int side = t->world->selection->movement->search->current_side;
     if (!combat->capture_pending || combat->last_city != city || combat->cities[city].owner != side)
         return 0;
-    if ((decision == W2C_PILLAGE && !w2c_pillageCity(t, city, side)) ||
-        (decision == W2C_SACK && !w2c_sackCity(t, city, side)) ||
+    int16_t gold = 0;
+    if (decision == W2C_PILLAGE)
+        gold = w2c_cityPillageValue(t, city);
+    else if (decision == W2C_SACK)
+        gold = w2c_citySackValue(t, city);
+    if ((decision == W2C_PILLAGE && !w2c_pillageCity(t, city, side, gold)) ||
+        (decision == W2C_SACK && !w2c_sackCity(t, city, side, gold)) ||
         (decision == W2C_RAZE && !w2c_razeCity(t, city, side)) || decision < W2C_OCCUPY ||
         decision > W2C_RAZE)
         return 0;
     combat->capture_pending = 0;
     t->stop_after_computer = 0;
+    if (decision == W2C_PILLAGE || decision == W2C_SACK)
+        w2c_checkQuest(t, W2C_QUEST_PILLAGE, city, gold);
+    else
+        w2c_checkQuest(t, decision == W2C_RAZE ? W2C_QUEST_RAZED : W2C_QUEST_OCCUPIED, city, 0);
     return 1;
 }

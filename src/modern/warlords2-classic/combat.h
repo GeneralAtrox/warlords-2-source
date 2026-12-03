@@ -10,7 +10,7 @@ typedef struct {
     int8_t type, grade, strength, wounds, alive;
 } W2cFighter;
 
-typedef struct {
+typedef struct W2cBattle {
     W2cFighter attackers[W2C_ATTACKERS], defenders[W2C_DEFENDERS];
     int16_t attacker_count, defender_count, death_count, empty_battle;
     uint8_t death_order[W2C_ATTACKERS + W2C_DEFENDERS]; /* 1 attacker, 0 defender. */
@@ -38,6 +38,7 @@ typedef struct W2cHeroBattleRecords {
 void w2c_readHeroBattleRecords(W2cHeroBattleRecords *heroes, const uint8_t scenario[12001]);
 void w2c_addHeroExperience(W2cHeroBattleRecords *heroes, const W2cSelectedArmy *army, int16_t points);
 void w2c_addArmyStrength(W2cSelectedArmy *army, int8_t amount);
+void w2c_recordBattleHistory(W2cTurn *turn, int side, uint8_t priority, int detail, int city, const char *name);
 
 int w2c_combatTerrainClass(const W2cMovement *movement, W2cPoint tile);
 int w2c_prepareLandBattle(W2cTurn *turn, W2cBattle *battle, int city);

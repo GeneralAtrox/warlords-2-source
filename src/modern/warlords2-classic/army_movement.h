@@ -33,7 +33,7 @@ typedef struct W2cArmyWorld {
     W2cSelectedArmy *tile_armies[8];
     int16_t sea_change;
     W2cPoint encounter;
-    const W2cSite *sites;
+    W2cSite *sites;
     int16_t site_count;
     uint32_t (*event)(struct W2cArmyWorld *, W2cMoveEvent, W2cPoint);
     int16_t player_level; /* The error-sound branch reads the side's level directly. */

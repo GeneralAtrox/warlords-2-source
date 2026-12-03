@@ -639,19 +639,19 @@ warlords2-classic	1.02	484e:0cc7	diplomacy_flag_pending	diplomacy_flag_pending	C
 warlords2-classic	1.02	484e:0db3	diplomacy_apply				688
 warlords2-classic	1.02	484e:1063	diplomacy_score_update			w2c_scoreDiplomacy	346
 warlords2-classic	1.02	484e:11bd	diplomacy_init	diplomacy_init	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_diplomacyInit	165
-warlords2-classic	1.02	4976:0000	auto_ui_temple				283
+warlords2-classic	1.02	4976:0000	auto_ui_temple			w2c_canRequestTempleQuest	283
 warlords2-classic	1.02	4976:011b	FUN_4976_011b				23
 warlords2-classic	1.02	4976:0132	FUN_4976_0132				53
 warlords2-classic	1.02	4976:0167	auto_ui_no_quest				441
 warlords2-classic	1.02	4976:0320	auto_ui_quest_pillage_gold				2615
 warlords2-classic	1.02	4976:0d65	FUN_4976_0d65				21
-warlords2-classic	1.02	4976:0d7a	quest_assign				1944
+warlords2-classic	1.02	4976:0d7a	quest_assign			w2c_assignTempleQuest	1944
 warlords2-classic	1.02	4976:1520	FUN_4976_1520				238
 warlords2-classic	1.02	4976:160e	auto_ui_quest_reward_allies				651
 warlords2-classic	1.02	4976:18a1	FUN_4976_18a1				104
-warlords2-classic	1.02	4976:1909	quest_choose_reward				761
-warlords2-classic	1.02	4976:1c02	quest_give_reward				483
-warlords2-classic	1.02	4976:1ded	quest_check				2359
+warlords2-classic	1.02	4976:1909	quest_choose_reward			w2c_chooseQuestReward	761
+warlords2-classic	1.02	4976:1c02	quest_give_reward			w2c_giveQuestReward	483
+warlords2-classic	1.02	4976:1ded	quest_check			w2c_checkQuest	2359
 warlords2-classic	1.02	4bed:0000	random_map_load_params				284
 warlords2-classic	1.02	4bed:011c	random_map_generate				153
 warlords2-classic	1.02	4bed:01b5	FUN_4bed_01b5				74
@@ -2234,19 +2234,19 @@ warlords2-classic	1.02a	480c:0cc7	diplomacy_flag_pending	diplomacy_flag_pending	
 warlords2-classic	1.02a	480c:0db3	FUN_480c_0db3				688
 warlords2-classic	1.02a	480c:1063	diplomacy_score_update	diplomacy_score_update	upstream label	w2c_scoreDiplomacy	346
 warlords2-classic	1.02a	480c:11bd	diplomacy_init	diplomacy_init	upstream label	w2c_diplomacyInit	165
-warlords2-classic	1.02a	4934:0000	FUN_4934_0000				283
+warlords2-classic	1.02a	4934:0000	FUN_4934_0000			w2c_canRequestTempleQuest	283
 warlords2-classic	1.02a	4934:011b	FUN_4934_011b				23
 warlords2-classic	1.02a	4934:0132	FUN_4934_0132				53
 warlords2-classic	1.02a	4934:0167	FUN_4934_0167				441
 warlords2-classic	1.02a	4934:0320	FUN_4934_0320				2615
 warlords2-classic	1.02a	4934:0d65	FUN_4934_0d65				21
-warlords2-classic	1.02a	4934:0d7a	FUN_4934_0d7a				1944
+warlords2-classic	1.02a	4934:0d7a	FUN_4934_0d7a			w2c_assignTempleQuest	1944
 warlords2-classic	1.02a	4934:1520	FUN_4934_1520				238
 warlords2-classic	1.02a	4934:160e	FUN_4934_160e				653
 warlords2-classic	1.02a	4934:18a3	FUN_4934_18a3				104
-warlords2-classic	1.02a	4934:190b	FUN_4934_190b				761
-warlords2-classic	1.02a	4934:1c04	FUN_4934_1c04				493
-warlords2-classic	1.02a	4934:1df9	FUN_4934_1df9				2359
+warlords2-classic	1.02a	4934:190b	FUN_4934_190b			w2c_chooseQuestReward	761
+warlords2-classic	1.02a	4934:1c04	FUN_4934_1c04			w2c_giveQuestReward	493
+warlords2-classic	1.02a	4934:1df9	FUN_4934_1df9			w2c_checkQuest	2359
 warlords2-classic	1.02a	4bab:0000	FUN_4bab_0000				284
 warlords2-classic	1.02a	4bab:011c	random_map_generate	random_map_generate	upstream label		153
 warlords2-classic	1.02a	4bab:01b5	FUN_4bab_01b5				74
@@ -3848,20 +3848,20 @@ warlords2-classic	1.11	49aa:0cc7	diplomacy_flag_pending	diplomacy_flag_pending	u
 warlords2-classic	1.11	49aa:0db3	FUN_49aa_0db3				688
 warlords2-classic	1.11	49aa:1063	diplomacy_score_update	diplomacy_score_update	upstream label	w2c_scoreDiplomacy	346
 warlords2-classic	1.11	49aa:11bd	diplomacy_init	diplomacy_init	upstream label	w2c_diplomacyInit	165
-warlords2-classic	1.11	4ad2:0000	FUN_4ad2_0000				283
+warlords2-classic	1.11	4ad2:0000	FUN_4ad2_0000			w2c_canRequestTempleQuest	283
 warlords2-classic	1.11	4ad2:011b	FUN_4ad2_011b				23
 warlords2-classic	1.11	4ad2:0132	FUN_4ad2_0132				53
 warlords2-classic	1.11	4ad2:0167	FUN_4ad2_0167				443
 warlords2-classic	1.11	4ad2:0322	FUN_4ad2_0322				2632
 warlords2-classic	1.11	4ad2:0d80	FUN_4ad2_0d80				23
-warlords2-classic	1.11	4ad2:0d97	FUN_4ad2_0d97				2111
+warlords2-classic	1.11	4ad2:0d97	FUN_4ad2_0d97			w2c_assignTempleQuest	2111
 warlords2-classic	1.11	4ad2:165e	FUN_4ad2_165e				240
 warlords2-classic	1.11	4ad2:174e	FUN_4ad2_174e				657
 warlords2-classic	1.11	4ad2:19e7	FUN_4ad2_19e7				108
-warlords2-classic	1.11	4ad2:1a53	FUN_4ad2_1a53				816
+warlords2-classic	1.11	4ad2:1a53	FUN_4ad2_1a53			w2c_chooseQuestReward	816
 warlords2-classic	1.11	4ad2:1d88	FUN_4ad2_1d88				186
-warlords2-classic	1.11	4ad2:1e42	FUN_4ad2_1e42				555
-warlords2-classic	1.11	4ad2:2075	FUN_4ad2_2075				2374
+warlords2-classic	1.11	4ad2:1e42	FUN_4ad2_1e42			w2c_giveQuestReward	555
+warlords2-classic	1.11	4ad2:2075	FUN_4ad2_2075			w2c_checkQuest	2374
 warlords2-classic	1.11	4d70:0000	FUN_4d70_0000				284
 warlords2-classic	1.11	4d70:011c	random_map_generate	random_map_generate	upstream label		153
 warlords2-classic	1.11	4d70:01b5	FUN_4d70_01b5				74

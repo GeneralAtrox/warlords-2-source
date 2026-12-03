@@ -12,6 +12,7 @@
 #include "groups.h"
 #include "hero_inventory.h"
 #include "new_world.h"
+#include "quests.h"
 #include "sites.h"
 
 enum { SIZE_PX = W2C_VIEW_SIZE * W2C_TILE_PIXELS };
@@ -19,7 +20,7 @@ typedef struct {
     W2cTurn *turn;
     W2cBoardGraphics graphics;
     W2cPoint center;
-    char last_action[64];
+    char last_action[112];
     HWND status;
     HMENU city_menu, hero_menu, group_menu;
     const W2cBoardNames *names;
@@ -35,7 +36,8 @@ static int clamp(int position, int low, int high)
 }
 
 enum { NEXT = 1, MOVE, ALL, DEFEND, END_TURN, OCCUPY, PILLAGE, SACK, RAZE, SLOT1, SLOT4 = SLOT1 + 3, STOP, DELIVERY, LOCAL };
-enum { BLESS = LOCAL + 1, JOIN_GROUPS, SPLIT_GROUPS, SELECT_GROUP, TOGGLE_ARMY = SELECT_GROUP + 8, GROUP_END = TOGGLE_ARMY + 8 };
+enum { BLESS = LOCAL + 1, REQUEST_QUEST, QUEST_REPORT, JOIN_GROUPS, SPLIT_GROUPS, SELECT_GROUP,
+       TOGGLE_ARMY = SELECT_GROUP + 8, GROUP_END = TOGGLE_ARMY + 8 };
 enum { HERO_COMMAND = 100, TAKE_ITEM = 22, PLANT_STANDARD = 2 * TAKE_ITEM, HERO_ACTIONS = PLANT_STANDARD + 1 };
 
 static void refresh_city_menu(Board *b)
@@ -197,6 +199,10 @@ static void redraw(HWND window, Board *board)
         prompt = " | Computer battle awaits resolution";
     else if (t->computer && t->computer->combat && t->computer->combat->capture_pending)
         prompt = " | Choose city action from Orders";
+    int quest_notice = t->computer && rules->current_side >= 0 && rules->current_side < 8 ?
+                       t->computer->quest_notice[rules->current_side] : 0;
+    if (!*prompt && quest_notice && !strstr(board->last_action, "Quest"))
+        prompt = quest_notice > 0 ? " | Quest reward granted" : " | Quest failed";
     snprintf(status, sizeof(status), "Warlords II Classic | Round %u | Side %d | Map %d,%d%s%s%s",
              (unsigned)t->round, rules->current_side, board->center.x, board->center.y, selected,
              board->last_action, prompt);
@@ -206,8 +212,11 @@ static void redraw(HWND window, Board *board)
     }
     refresh_city_menu(board);
     refresh_hero_menu(board);
-    unsigned temple = w2c_selectedTemple(t) >= 0 ? MF_ENABLED : MF_GRAYED;
-    EnableMenuItem(GetSubMenu(GetMenu(window), 0), BLESS, MF_BYCOMMAND | temple);
+    HMENU orders = GetSubMenu(GetMenu(window), 0);
+    EnableMenuItem(orders, BLESS, MF_BYCOMMAND | (w2c_selectedTemple(t) >= 0 ? MF_ENABLED : MF_GRAYED));
+    EnableMenuItem(orders, REQUEST_QUEST, MF_BYCOMMAND | (w2c_canRequestTempleQuest(t) ? MF_ENABLED : MF_GRAYED));
+    int quest = w2c_hasActiveQuest(t) || quest_notice;
+    EnableMenuItem(orders, QUEST_REPORT, MF_BYCOMMAND | (quest ? MF_ENABLED : MF_GRAYED));
     SetWindowTextA(window, status);
     SetWindowTextA(board->status, status + strlen("Warlords II Classic | "));
 
@@ -256,6 +265,73 @@ static void order_group(W2cTurn *t, unsigned command)
     else if (command >= SELECT_GROUP)
         w2c_selectGroupPortrait(t, &panel, command - SELECT_GROUP);
     t->world->selection->preview.count = 0;
+}
+
+static void report_quest(Board *board)
+{
+    W2cTurn *t = board->turn;
+    const W2cSearch *map = t->world->selection->movement->search;
+    const W2cComputer *ai = t->computer;
+    int side = map->current_side;
+    if (!ai || side < 0 || side >= 8)
+        return;
+    if (!w2c_hasActiveQuest(t)) {
+        if (ai->quest_notice[side] < 0)
+            snprintf(board->last_action, sizeof(board->last_action), " | Quest failed");
+        else if (ai->quest_notice[side] > 0) {
+            char description[64] = "Reward awarded";
+            int amount = ai->quest_reward_value[side];
+            switch (ai->quest_reward_type[side]) {
+            case W2C_QUEST_REWARD_ITEM:
+                if (t->economy.items && amount >= 0 && amount < 22)
+                    snprintf(description, sizeof(description), "Received %.20s", t->economy.items[amount].name);
+                break;
+            case W2C_QUEST_REWARD_SITE:
+                if (amount >= 0 && amount < t->world->site_count) {
+                    W2cPoint p = t->world->sites[amount].position;
+                    snprintf(description, sizeof(description), "Revealed site at %d,%d", p.x, p.y);
+                }
+                break;
+            case W2C_QUEST_REWARD_GOLD:
+                snprintf(description, sizeof(description), "Received %d gold", amount);
+                break;
+            case W2C_QUEST_REWARD_ARMIES:
+                snprintf(description, sizeof(description), "Received %d allies", amount);
+                break;
+            }
+            snprintf(board->last_action, sizeof(board->last_action), " | Quest completed. %s", description);
+        }
+        return;
+    }
+    int target = ai->quest_target[side], goal = ai->quest_goal[side];
+    int progress = ai->quest_progress[side], hero = ai->quest_hero[side];
+    char description[80] = "See the temple for your objective";
+    switch (ai->quest_type[side]) {
+    case W2C_QUEST_HERO:
+        snprintf(description, sizeof(description), "Defeat hero %d", target);
+        break;
+    case W2C_QUEST_ITEM:
+        if (target >= 0 && target < 22 && t->economy.items)
+            snprintf(description, sizeof(description), "Recover %.20s", t->economy.items[target].name);
+        break;
+    case W2C_QUEST_UNIT:
+        if (target >= 0 && target < 29)
+            snprintf(description, sizeof(description), "Defeat a unit of type %s", board->names->unit[target]);
+        break;
+    case W2C_QUEST_ARMIES:
+        snprintf(description, sizeof(description), "Defeat %d armies of side %d (%d defeated)", goal, target, progress);
+        break;
+    case W2C_QUEST_OCCUPY:
+    case W2C_QUEST_RAZE:
+        if (target >= 0 && target < map->city_count)
+            snprintf(description, sizeof(description), "%s %s",
+                     ai->quest_type[side] == W2C_QUEST_RAZE ? "Raze" : "Occupy", board->names->city[target]);
+        break;
+    case W2C_QUEST_GOLD:
+        snprintf(description, sizeof(description), "Pillage %d gold (%d collected)", goal, progress);
+        break;
+    }
+    snprintf(board->last_action, sizeof(board->last_action), " | Quest for hero %d: %s", hero, description);
 }
 
 static void order(Board *board, unsigned command)
@@ -343,6 +419,17 @@ static void order(Board *board, unsigned command)
         }
         break;
     }
+    case REQUEST_QUEST:
+        if (w2c_canRequestTempleQuest(t)) {
+            if (w2c_assignTempleQuest(t, 0))
+                report_quest(board);
+            else
+                snprintf(board->last_action, sizeof(board->last_action), " | No quest available at this temple");
+        }
+        break;
+    case QUEST_REPORT:
+        report_quest(board);
+        break;
     case END_TURN:
         board->city = -1;
         w2c_endTurn(t);
@@ -521,6 +608,8 @@ int w2c_playBoardWindow(W2cTurn *turn, const char *army_file, const W2cBoardName
     for (unsigned i = 0; i < sizeof(names) / sizeof(names[0]); ++i)
         AppendMenuA(menu, MF_STRING, i + 1, names[i]);
     AppendMenuA(menu, MF_GRAYED, BLESS, "Bless at temple");
+    AppendMenuA(menu, MF_GRAYED, REQUEST_QUEST, "Request a temple quest");
+    AppendMenuA(menu, MF_GRAYED, QUEST_REPORT, "Current quest");
     b->city_menu = CreatePopupMenu();
     AppendMenuA(bar, MF_POPUP, (UINT_PTR)b->city_menu, "&City");
     b->hero_menu = CreatePopupMenu();

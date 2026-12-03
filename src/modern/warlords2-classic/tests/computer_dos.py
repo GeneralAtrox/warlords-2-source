@@ -35,7 +35,10 @@ class Computer(ct.Structure):
                 ("cards", (U8 * 103) * 8), ("rng", ct.POINTER(Random)), ("grades", ct.POINTER(ct.c_int8)),
                 ("records", ct.POINTER(U8)), ("defence", ct.POINTER(U8)), ("quest_active", WORD*8),
                 ("quest_type",WORD*8), ("quest_target",WORD*8), ("last_army",Point), ("target",Point),
-                ("encounter",WORD), ("attacker",WORD), ("combat",ct.c_void_p)]
+                ("encounter",WORD), ("attacker",WORD), ("combat",ct.c_void_p),
+                ("quest_hero", WORD * 8), ("quest_goal", WORD * 8), ("quest_progress", WORD * 8),
+                ("quest_game_ended", WORD), ("quest_notice", WORD * 8), ("quest_reward_type", WORD * 8),
+                ("quest_reward_value", WORD * 8), ("quest_battle_hero", WORD)]
 
 
 class CityBattle(Exception):

@@ -34,7 +34,7 @@ static int play_fixture(W2cSearchEdition edition)
     W2cCityProduction queues[3] = {0};
     static const W2cItem items[22] = {{"Gold ring", 7, 3, 3, 2}};
     const W2cCity cities[] = {{{40, 40}, 2}, {{45, 42}, 5}, {{74, 25}, 5}};
-    const W2cSite sites[] = {{{65, 52}, 1, 0, 0}, {{66, 52}, 0, 1, 4}, {{67, 52}, 0, 1, 32}};
+    W2cSite sites[] = {{{65, 52}, 1, 0, 0}, {{66, 52}, 0, 1, 4}, {{67, 52}, 0, 1, 32}};
     static W2cTurn turn;
     W2cArmyWorld world;
     W2cSelection selection;

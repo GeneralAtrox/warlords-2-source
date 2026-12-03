@@ -1,5 +1,6 @@
 #include "new_world.h"
 #include "computer.h"
+#include "quests.h"
 #include "turn.h"
 #include "search.h"
 #include "production.h"
@@ -144,6 +145,7 @@ void w2c_turnLoop(W2cTurn *turn)
             w2c_fortifyStationaryArmies(turn);
             w2c_applyIncome(turn);
             w2c_resetArmyOrderFlags(turn);
+            w2c_checkQuest(turn, W2C_QUEST_VALIDATE, 0, 0);
             turn->service(turn, W2C_HUMAN_TURN, rules->current_side);
             W2cPoint whole_map = {-1, -1};
             w2c_sinkUnsupportedArmies(turn, whole_map);

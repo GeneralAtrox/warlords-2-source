@@ -6,6 +6,7 @@
 #include "computer.h"
 #include "combat.h"
 #include "city_conquest.h"
+#include <ctype.h>
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -485,7 +486,7 @@ static void show_battle(void)
 static void command_loop(void)
 {
     char line[128];
-    puts("Commands: armies, cities, move ARMY X Y, build CITY SLOT, end, quit.");
+    puts("Commands: armies, cities, move ARMY X Y, step ARMY DIRECTION, build CITY SLOT, end, quit.");
     for (;;) {
         if (computer.encounter_result) {
             int id = computer.encounter_army;
@@ -541,6 +542,34 @@ static void command_loop(void)
         }
         int index, x, y;
         char tail;
+        char direction[4];
+        if (sscanf(line, "step %d %3s %c", &index, direction, &tail) == 2) {
+            static const char *const directions[8] = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
+            for (char *letter = direction; *letter; ++letter)
+                *letter = (char)toupper((unsigned char)*letter);
+            int dir = 0;
+            while (dir < 8 && strcmp(direction, directions[dir]))
+                ++dir;
+            if (dir == 8 || index < 0 || index >= world.army_count ||
+                armies[index].owner != rules.current_side || !in_map(armies[index].position, 0)) {
+                puts("Use step ARMY N|NE|E|SE|S|SW|W|NW with an active army.");
+                continue;
+            }
+            W2cPoint point = armies[index].position;
+            int ground = movement.map.classes[(uint8_t)tiles[(unsigned)point.y * W2C_MAP_WIDTH + point.x]];
+            if (ground == 2 || ground == 3) {
+                puts("Group selection at sea is unavailable.");
+                continue;
+            }
+            w2c_selectArmyGroup(&turn, &armies[index]);
+            int members = world.group_count;
+            unsigned previous = combat.battle_number;
+            int result = w2c_stepSelectedGroup(&turn, (uint8_t)dir);
+            printf("Group of %d stepped %s (result %d).\n", members, directions[dir], result);
+            if (combat.battle_number != previous)
+                show_battle();
+            continue;
+        }
         if (sscanf(line, "move %d %d %d %c", &index, &x, &y, &tail) == 3) {
             W2cPoint p;
             p.x = (int16_t)x;
@@ -580,7 +609,7 @@ static void command_loop(void)
                            cities[i].position.y, production[i].current, production[i].remaining);
             continue;
         }
-        puts("Use armies, cities, move ARMY X Y, build CITY SLOT, end or quit.");
+        puts("Use armies, cities, move ARMY X Y, step ARMY DIRECTION, build CITY SLOT, end or quit.");
     }
 }
 

@@ -88,8 +88,21 @@ class Original:
                 rec, = [r for r in records if r["symbol"] == "_" + name and r["static_image_file_offset"]]
                 donor = (builds / "deluxe-dos-2.2.4-gog/W2GEO.EXE").read_bytes()
                 donor_offset = int(rec["static_image_file_offset"], 16)
-                assert donor[donor_offset:donor_offset + size] == body
-                assert raw.count(body) == donor.count(body) == 1
+                donor_body = donor[donor_offset:donor_offset + size]
+                if name == "fg_loadpcx":
+                    assert hashlib.sha256(donor).hexdigest() == "3dec316283604768825e9a502b90d8a8f830bf4ea2f53b75c72999ce39d2c27e"
+                    # Only the DGROUP addresses for the scanline and input buffer move.
+                    rebased = bytearray(donor_body)
+                    deltas = set()
+                    for field in (0x28, 0x32, 0x3b):
+                        target, = struct.unpack_from("<H", body, field)
+                        source, = struct.unpack_from("<H", donor_body, field)
+                        deltas.add((target - source) & 0xffff)
+                        struct.pack_into("<H", rebased, field, target)
+                    assert len(deltas) == 1 and rebased == body
+                else:
+                    assert donor_body == body
+                assert raw.count(body) == donor.count(donor_body) == 1
 
         # Replace only external input/output boundaries. All movement code, CRC code
         # and palette arithmetic, as well as the real sqrt/conversion helpers, run.

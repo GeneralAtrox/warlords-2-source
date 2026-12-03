@@ -25,6 +25,7 @@ int16_t w2d_moveSavedArmy(W2DSavedCitySession *session, int16_t x, int16_t y);
 /* -1 for an unavailable engagement, 0 for a lost battle and 1 for a victory. */
 int16_t w2d_attackSelectedSquare(W2DSavedCitySession *session, int16_t x, int16_t y);
 int w2d_finishLocalConquest(W2DSavedCitySession *session, W2DConquestChoice choice);
+void w2d_countCitiesBySide(const W2DCityRecord *cities, int16_t count, int16_t totals[8]);
 int w2d_endSavedTurn(W2DSavedCitySession *session);
 int w2d_beginSavedTurn(W2DSavedCitySession *session);
 #endif

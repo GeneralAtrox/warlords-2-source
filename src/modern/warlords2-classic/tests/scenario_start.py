@@ -69,6 +69,15 @@ def run(native, dos, dosbox, install, save=None):
                                  ["end","end","end","move 8 101 78","end"],
                                  [f"Army 8 {result} the field battle at 101,78. Attacker losses {lost}, defender losses {killed}.",
                                   "Round 21, side 4, gold"]))
+            for seed, result, lost, killed in ((1,"won",2,5),(2,"lost",3,2),(42,"won",1,5)):
+                orders = ["end","end","end","step 8 e"]
+                required = ["Group of 3 stepped E (result 3).",
+                            f"Army 8 {result} the field battle at 101,78. Attacker losses {lost}, defender losses {killed}."]
+                if seed == 42:
+                    orders += ["step 8 w","step 8 e"]*7
+                    required += ["Group of 2 stepped W (result 0).","Group of 2 stepped W (result 2)."]
+                sessions.append(("ROUND.SAV",save,["--resume","--seed",str(seed)],
+                                 orders+["end"],required+["Round 21, side 4, gold"]))
         for n, (short, base, args, commands, checks) in enumerate(sessions):
             for v, version in enumerate(("1.02", "1.02a", "1.11")):
                 inp = f"I{n}{v}.TXT"

@@ -378,3 +378,18 @@ python src/modern/warlords2-classic/tests/computer_field_dos.py `
   "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2" `
   "C:/Games/Warlords II Classic"
 ```
+
+## Directional orders for army groups
+
+`step ARMY DIRECTION` selects an army and the living friendly units on that square with the same nonzero group number. The eight directions are N, NE, E, SE, S, SW, W and NW. The command takes one step, fights on hostile contact and clears the survivors' planned destinations. A group that spends its available movement is marked done and deselected. `move ARMY X Y` retains its single-army behavior. The console currently starts a group order on land.
+
+The WC97 Round A save carries group number 1 in byte 17 of armies 8, 10 and 35. From round 20, end three turns, then enter `step 8 E`. The Elephants and two Spiders leave Sydney together to attack the five units at (101,78). Seed 1 leaves one attacker alive. Seed 2 eliminates all three attackers and two defenders. Seed 42 leaves the Elephants and one Spider alive. Those two can continue moving together until the Spider has no movement left. [Directional orders](play.c) · [Original group comparison](tests/field_combat_dos.py) · [Console sessions](tests/scenario_start.py)
+
+The recovered keyboard entry takes a direction at `BP+6`, which its decompiler prototype omitted. Its calls reveal the coordinates, human movement dispatcher, combat results 3 and 5, and final destination cleanup. The comparison executes the keyboard routine and the original group selector. It checks the actual roster order, individual casualties, each army's movement and flags, complete map and economy state, RNG, and the next human turn in 1.02, 1.02a and 1.11. For seed 42 it also runs the survivors until the game deselects the exhausted group. Warlords III's movement source corroborates the shared group-movement terminology. [Original signatures and per-release addresses](name-map.tsv) · [Warlords III movement](https://github.com/GeneralAtrox/warlords-3-darklords-rising-source/blob/3752fc74c82e56526333277f5e3837ada87b5bf2/src/versions/0.10b/War3/move.cpp#L206)
+
+```powershell
+$research = "C:/Projects/Warlords 3 Darklords Rising Source/ResearchFiles/Warlords 2"
+python src/modern/warlords2-classic/tests/field_combat_dos.py `
+  build/classic-native/src/modern/warlords2-classic/Release/warlords2_classic_compare.dll `
+  $research "C:/Games/Warlords II Classic" "$research/references/tournament/A14T20S4.SAV" --group
+```

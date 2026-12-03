@@ -70,6 +70,10 @@ static void show_tutorial(void *context, int page)
 
 static int start_world(const char *install, W2DScenario *s, W2DSavedCitySession *session, uint32_t clock_seconds)
 {
+    if (!w2d_initializeScenarioStrategy(s,clock_seconds)) {
+        fputs("Unable to allocate the players' strategy records.\n",stderr);
+        return 0;
+    }
     uint8_t *pool = NULL;
     size_t length = 0;
     FILE *f = w2d_openScenarioItemPool(install,s);
@@ -112,7 +116,7 @@ static int start_world(const char *install, W2DScenario *s, W2DSavedCitySession 
             }
             printf("Starting armies: %d. First side: %d (%.20s), %d %s.\n",
                    count,side,(char *)s->state + 20*side,owned,owned == 1 ? "army" : "armies");
-            if (w2d_openScenarioSession(s,armies,position,clock_seconds,session)) {
+            if (w2d_openScenarioSession(s,armies,position,session)) {
                 session->player->tutorial_page = show_tutorial;
                 session->player->tutorial_context = (void *)install;
                 printf("Turn %d, side %d, %d gold. Use begin to enter this player's turn.\n",
@@ -171,7 +175,7 @@ static int new_scenario(const char *install, const char *folder, W2DSavedCitySes
         w2d_freeScenario(&s);
         return accepted ? 0 : 1;
     }
-    puts("Choose the local players. Commands: sides, human ID, off ID, start, quit.");
+    puts("Choose the local players. Commands: sides, human ID, computer ID, off ID, start, quit.");
     for (;;) {
         for (int i = 0; i < 8; ++i) {
             if (!w2d_savedWord(s.state + 0x137 + 2 * i)) continue;
@@ -197,12 +201,14 @@ static int new_scenario(const char *install, const char *folder, W2DSavedCitySes
             return ok ? 0 : 1;
         }
         if (fields == 2 && side >= 0 && side < 8 && w2d_savedWord(s.state + 0x137 + 2 * side) &&
-            (!strcmp(cmd, "human") || !strcmp(cmd, "off"))) {
+            (!strcmp(cmd, "human") || !strcmp(cmd, "computer") || !strcmp(cmd, "off"))) {
             s.state[0xc0 + 2 * side] = !strcmp(cmd, "off") ? 3 : 2;
             s.state[0xc1 + 2 * side] = 0;
-            if (!strcmp(cmd, "human"))
-                s.state[0xd0 + 2 * side] = s.state[0xd1 + 2 * side] = 0;
-        } else puts("Use sides, human ID, off ID, start or quit.");
+            if (strcmp(cmd, "off")) {
+                s.state[0xd0 + 2 * side] = !strcmp(cmd,"computer");
+                s.state[0xd1 + 2 * side] = 0;
+            }
+        } else puts("Use sides, human ID, computer ID, off ID, start or quit.");
     }
     w2d_freeScenario(&s);
     return 0;
@@ -257,6 +263,16 @@ int main(int argc, char **argv)
             *t = (char)tolower((unsigned char)*t);
         if (!strcmp(command, "quit"))
             break;
+        if (s.player && s.player->turn_dialog >= W2D_COMPUTER_OPENING) {
+            if (!strcmp(command,"armies")) list_armies(&s);
+            else if (!strcmp(command,"cities")) list_cities(&s);
+            else if (s.player->turn_dialog == W2D_COMPUTER_OPENING && !strcmp(command,"begin")) {
+                if (w2d_beginComputerOpening(&s,install))
+                    printf("Turn %d, computer side %d, %d gold. Army planning reached.\n",s.turn,s.world.side,s.game.gold[s.world.side]);
+                else puts("Computer turn is waiting for its starting hero data.");
+            } else puts("Computer-controlled side. Use armies, cities or quit.");
+            continue;
+        }
         if (s.world.active) {
             int choice = 0;
             while (choice < 4 && strcmp(command,conquest_choices[choice])) ++choice;
@@ -368,7 +384,15 @@ int main(int argc, char **argv)
             w2d_cityProductionInput(&s.production, 9, 9, 0);
             city_info(&s);
         } else if (!strcmp(command, "end")) {
-            if (w2d_endSavedTurn(&s)) {
+            if (install ? w2d_endScenarioTurn(&s) : w2d_endSavedTurn(&s)) {
+                if (s.player->turn_dialog == W2D_COMPUTER_OPENING) {
+                    if (w2d_beginComputerOpening(&s,install)) {
+                        printf("Turn %d, computer side %d, %d gold. Army planning reached.\n",
+                               s.turn,s.world.side,s.game.gold[s.world.side]);
+                        list_armies(&s);
+                    } else puts("Computer turn is waiting for its starting hero data.");
+                    continue;
+                }
                 printf("Turn %d, side %d, %d gold. Reached the next player's start-of-turn dialog.\n",
                        s.turn, s.world.side, s.game.gold[s.world.side]);
                 at_turn_dialog = 1;

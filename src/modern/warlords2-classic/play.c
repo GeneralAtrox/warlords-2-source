@@ -173,3 +173,73 @@ void w2c_stackMovementMode(W2cTurn *turn)
     } else
         s->preview.affordable = s->preview.count = s->preview.cursor = 0;
 }
+
+
+/* Human route command. A spent group is marked done and deselected. The tutorial
+ * also records the first adjacent foreign city and the first hero on a site. */
+int w2c_moveHumanSelection(W2cTurn *t, W2cPoint destination)
+{
+    W2cArmyWorld *w = t->world;
+    W2cSelection *s = w->selection;
+    if (!s->leader || destination.x < 0 || destination.y < 0 ||
+        destination.x >= W2C_MAP_WIDTH || destination.y >= W2C_MAP_HEIGHT)
+        return 0;
+    if (!destination.x && !destination.y && s->mouse_position) {
+        W2cPoint mouse;
+        s->mouse_position(s, &mouse);
+        destination.x = s->viewport.x + (mouse.x - 16) / 40;
+        destination.y = s->viewport.y + (mouse.y - 30) / 40;
+    }
+    int result = w2c_moveStack(w, destination, 0);
+    W2cSelectedArmy *a = s->leader;
+    if (a->destination.x == a->position.x && a->destination.y == a->position.y)
+        a->destination.x = a->destination.y = -1;
+    if (result == 2) {
+        if (s->multiple) {
+            for (int i = 0; i < 8; ++i)
+                if (s->armies[i])
+                    s->armies[i]->flags |= 64;
+        } else
+            a->flags |= 64;
+        s->leader = NULL;
+    } else if (t->tutorial) {
+        if (!(t->tutorial_flags & 16))
+            for (uint8_t i = 0; i < 8; ++i) {
+                W2cPoint adjacent = a->position;
+                if (!w2c_lordsCurmv0(&adjacent, i))
+                    continue;
+                int city = w2c_getCityAt(t, adjacent);
+                if (city >= 0 && s->movement->search->cities[city].owner != s->movement->search->current_side) {
+                    t->tutorial_flags |= 16;
+                    break;
+                }
+            }
+        if (a->type == 28) {
+            unsigned square = (unsigned)a->position.y * W2C_MAP_WIDTH + a->position.x;
+            if (s->movement->map.classes[(uint8_t)w->tiles[square]] == 11)
+                t->tutorial_flags |= 128;
+        }
+    }
+    return result;
+}
+
+int w2c_stepSelectedGroup(W2cTurn *t, uint8_t direction)
+{
+    W2cSelection *s = t->world->selection;
+    if (!s->leader || direction >= 8)
+        return 0;
+    W2cPoint destination = s->leader->position;
+    w2c_lordsCurmv0(&destination, direction);
+    int result = w2c_moveHumanSelection(t, destination);
+    if (result == 3)
+        w2c_attackHostileArmy(t);
+    else if (result == 5)
+        w2c_attackNeutralCity(t);
+    if (s->multiple)
+        for (int i = 0; i < 8; ++i)
+            if (s->armies[i])
+                s->armies[i]->destination.x = s->armies[i]->destination.y = -1;
+    if (s->leader)
+        s->leader->destination.x = s->leader->destination.y = -1;
+    return result;
+}

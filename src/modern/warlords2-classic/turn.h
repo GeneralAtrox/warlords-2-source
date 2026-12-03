@@ -82,6 +82,8 @@ void w2c_clearSingleArmyGroups(W2cTurn *turn);
 int16_t w2c_heroDoubleMoveItems(W2cTurn *turn, int16_t army_index);
 void w2c_resetMovement(W2cTurn *turn);
 void w2c_scoreDiplomacy(W2cTurn *turn);
+int w2c_moveHumanSelection(W2cTurn *turn, W2cPoint destination);
+int w2c_stepSelectedGroup(W2cTurn *turn, uint8_t direction);
 void w2c_endTurn(W2cTurn *turn);
 void w2c_resetArmyOrderFlags(W2cTurn *turn);
 void w2c_turnLoop(W2cTurn *turn);

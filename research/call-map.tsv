@@ -147,6 +147,9 @@ warlords2-classic	1.02	w2c_marchComputerStack	1a8b:0001	1a8b:0129	w2c_enterOrAtt
 warlords2-classic	1.02	w2c_marchComputerStack	1a8b:0001	1a8b:01b5	w2c_siteAt	828e:04b5	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_marchComputerStack	1a8b:0001	1a8b:0210	w2c_fightComputerFieldArmy	1a8b:0476	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_markRichSites	66d4:091e	66d4:0984	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_moveHumanSelection	1c8c:01fd	1c8c:0271	w2c_moveStack	1a8b:0c4f	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_moveHumanSelection	1c8c:01fd	1c8c:02d1	w2c_gameTurn	8065:225b	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_moveHumanSelection	1c8c:01fd	1c8c:034e	w2c_getCityAt	828e:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_moveStack	1a8b:0c4f	1a8b:0c79	w2c_setMoveData	1555:1868	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_moveStack	1a8b:0c4f	1a8b:0c87	w2c_testMovement	1555:000a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_moveStack	1a8b:0c4f	1a8b:0ccd	w2c_projectRoute	1c8c:0963	UNCONDITIONAL_CALL
@@ -284,6 +287,9 @@ warlords2-classic	1.02	w2c_startNewWorld	79fa:0000	79fa:013a	w2c_startAI	63f5:00
 warlords2-classic	1.02	w2c_startNewWorld	79fa:0000	79fa:013f	w2c_setupGarrisons	6bd8:00cc	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_startNewWorld	79fa:0000	79fa:027a	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_startNewWorld	79fa:0000	79fa:02c4	w2c_diplomacyInit	484e:11bd	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_stepSelectedGroup	1c8c:041f	1c8c:0443	w2c_lordsCurmv0	1a8b:0b4d	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_stepSelectedGroup	1c8c:041f	1c8c:0452	w2c_moveHumanSelection	1c8c:01fd	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_stepSelectedGroup	1c8c:041f	1c8c:046a	w2c_attackHumanLand	67cc:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_stopMissingStandardVectors	7563:0bd9	7563:0bf4	w2c_standardPlantedAt	7563:0b47	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_testMovement	1555:000a	1555:0060	w2c_setMoveMemory	1555:02f2	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_testMovement	1555:000a	1555:008f	w2c_checkStore	1555:1508	UNCONDITIONAL_CALL
@@ -461,6 +467,9 @@ warlords2-classic	1.02a	w2c_marchComputerStack	1a96:000d	1a96:0135	w2c_enterOrAt
 warlords2-classic	1.02a	w2c_marchComputerStack	1a96:000d	1a96:01c1	w2c_siteAt	8287:04b5	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_marchComputerStack	1a96:000d	1a96:021c	w2c_fightComputerFieldArmy	1a96:0482	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_markRichSites	6697:091e	6697:0984	w2c_dice	7ec3:02bf	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_moveHumanSelection	1c98:01f9	1c98:026d	w2c_moveStack	1a96:0c5b	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_moveHumanSelection	1c98:01f9	1c98:02cd	w2c_gameTurn	805e:225b	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_moveHumanSelection	1c98:01f9	1c98:034a	w2c_getCityAt	8287:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_moveStack	1a96:0c5b	1a96:0c85	w2c_setMoveData	1555:1868	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_moveStack	1a96:0c5b	1a96:0c93	w2c_testMovement	1555:000a	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_moveStack	1a96:0c5b	1a96:0cd9	w2c_projectRoute	1c98:095f	UNCONDITIONAL_CALL
@@ -599,6 +608,9 @@ warlords2-classic	1.02a	w2c_startNewWorld	79e9:0000	79e9:0199	w2c_startAI	63b8:0
 warlords2-classic	1.02a	w2c_startNewWorld	79e9:0000	79e9:019e	w2c_setupGarrisons	6ba3:00cc	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_startNewWorld	79e9:0000	79e9:02d9	w2c_dice	7ec3:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_startNewWorld	79e9:0000	79e9:0323	w2c_diplomacyInit	480c:11bd	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_stepSelectedGroup	1c98:041b	1c98:043f	w2c_lordsCurmv0	1a96:0b59	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_stepSelectedGroup	1c98:041b	1c98:044e	w2c_moveHumanSelection	1c98:01f9	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_stepSelectedGroup	1c98:041b	1c98:0466	w2c_attackHumanLand	678f:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_stopMissingStandardVectors	7539:0bd9	7539:0bf4	w2c_standardPlantedAt	7539:0b47	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_testMovement	1555:000a	1555:0060	w2c_setMoveMemory	1555:02f2	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_testMovement	1555:000a	1555:008f	w2c_checkStore	1555:1508	UNCONDITIONAL_CALL
@@ -780,6 +792,9 @@ warlords2-classic	1.11	w2c_marchComputerStack	1b54:000d	1b54:0107	w2c_getCityAt	
 warlords2-classic	1.11	w2c_marchComputerStack	1b54:000d	1b54:0229	w2c_siteAt	8637:04b5	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_marchComputerStack	1b54:000d	1b54:0284	w2c_fightComputerFieldArmy	1b54:04ea	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_markRichSites	6920:0972	6920:09d8	w2c_dice	8217:02bf	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_moveHumanSelection	1d78:0205	1d78:0279	w2c_moveStack	1b54:0e87	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_moveHumanSelection	1d78:0205	1d78:02d9	w2c_gameTurn	840c:2276	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_moveHumanSelection	1d78:0205	1d78:0356	w2c_getCityAt	8637:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_moveStack	1b54:0e87	1b54:0eb1	w2c_setMoveData	1592:189d	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_moveStack	1b54:0e87	1b54:0ebf	w2c_testMovement	1592:0004	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_moveStack	1b54:0e87	1b54:0f05	w2c_projectRoute	1d78:098b	UNCONDITIONAL_CALL
@@ -921,6 +936,9 @@ warlords2-classic	1.11	w2c_startNewWorld	7d29:0000	7d29:019e	w2c_startAI	6629:00
 warlords2-classic	1.11	w2c_startNewWorld	7d29:0000	7d29:01a3	w2c_setupGarrisons	6e5b:00cc	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_startNewWorld	7d29:0000	7d29:02de	w2c_dice	8217:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_startNewWorld	7d29:0000	7d29:0328	w2c_diplomacyInit	49aa:11bd	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_stepSelectedGroup	1d78:0427	1d78:044b	w2c_lordsCurmv0	1b54:0d85	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_stepSelectedGroup	1d78:0427	1d78:045a	w2c_moveHumanSelection	1d78:0205	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_stepSelectedGroup	1d78:0427	1d78:0472	w2c_attackHumanLand	6a39:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_stopMissingStandardVectors	7803:0bee	7803:0c09	w2c_standardPlantedAt	7803:0b5c	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_testMovement	1592:0004	1592:005a	w2c_setMoveMemory	1592:02ef	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_testMovement	1592:0004	1592:0089	w2c_checkStore	1592:153d	UNCONDITIONAL_CALL
@@ -999,6 +1017,9 @@ warlords2-deluxe	2.2	w2d_razeCityMap	a3b2:00e9	a3b2:00f7	w2d_getCityAt	8197:047e
 warlords2-deluxe	2.2	w2d_recruitCityArmy	9e6e:0ce5	9e6e:0d0a	w2d_findCityProductionSlot	9cde:0000	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	w2d_recruitCityArmy	9e6e:0ce5	9e6e:0d1e	w2d_prepareNewArmy	7661:0518	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	w2d_relocateSelectedArmies	6e3f:0724	6e3f:07cc	w2d_clearVacatedArmyTile	7661:01b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_resetComputerPlan	7538:0919	7538:0a68	w2d_setComputerDifficulty	7538:0e22	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_resetComputerPlan	7538:0919	7538:0a8b	w2d_setComputerDifficulty	7538:0e22	Original DOS relative CALL
+warlords2-deluxe	2.2	w2d_resetComputerPlans	6503:065d	6503:0689	w2d_resetComputerPlan	7538:0919	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	w2d_resetLegal	988c:15a8	988c:16b1	w2d_resetCity	988c:16fc	Original DOS relative CALL
 warlords2-deluxe	2.2	w2d_resetLegal	988c:15a8	988c:16e2	w2d_resetCity	988c:16fc	Original DOS relative CALL
 warlords2-deluxe	2.2	w2d_runFight	8316:0966	8316:09ef	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
@@ -1010,6 +1031,15 @@ warlords2-deluxe	2.2	w2d_sendPillageOrder	1748:21ec	1748:2204	w2d_xDice	1b9c:067
 warlords2-deluxe	2.2	w2d_sendRazeOrder	1748:231b	1748:2339	w2d_xDice	1b9c:067b	Original DOS far CALL
 warlords2-deluxe	2.2	w2d_sendRazeOrder	1748:231b	1748:234c	w2d_xDice	1b9c:067b	Original DOS far CALL
 warlords2-deluxe	2.2	w2d_sendSackOrder	1748:2282	1748:229a	w2d_xDice	1b9c:067b	Original DOS far CALL
+warlords2-deluxe	2.2	w2d_setComputerDifficulty	7538:0e22	7538:0e59	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setComputerDifficulty	7538:0e22	7538:0e6f	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setComputerDifficulty	7538:0e22	7538:0e85	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setComputerDifficulty	7538:0e22	7538:0f49	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setComputerDifficulty	7538:0e22	7538:0f5f	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setComputerDifficulty	7538:0e22	7538:0f75	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setComputerDifficulty	7538:0e22	7538:1034	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setComputerDifficulty	7538:0e22	7538:104a	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2	w2d_setComputerDifficulty	7538:0e22	7538:1060	w2d_xDice	1b9c:067b	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2	w2d_setLegal	988c:133f	988c:1371	w2d_resetLegal	988c:15a8	Original DOS relative CALL
 warlords2-deluxe	2.2	w2d_setMoveMemory	988c:0449	988c:0464	w2d_clearStorePaths	988c:0469	Original DOS relative CALL
 warlords2-deluxe	2.2	w2d_setScenarioTurnOrder	9158:2565	9158:25b7	w2d_scenarioDice	1dd4:02bf	Original DOS far CALL with overlay fixup
@@ -1111,6 +1141,9 @@ warlords2-deluxe	2.2.3	w2d_razeCityMap	a3fa:00e9	a3fa:00f7	w2d_getCityAt	81df:04
 warlords2-deluxe	2.2.3	w2d_recruitCityArmy	9eb6:0ce5	9eb6:0d0a	w2d_findCityProductionSlot	9d26:0000	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	w2d_recruitCityArmy	9eb6:0ce5	9eb6:0d1e	w2d_prepareNewArmy	76a9:0518	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	w2d_relocateSelectedArmies	6e87:0724	6e87:07cc	w2d_clearVacatedArmyTile	76a9:01b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_resetComputerPlan	7580:0919	7580:0a68	w2d_setComputerDifficulty	7580:0e22	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_resetComputerPlan	7580:0919	7580:0a8b	w2d_setComputerDifficulty	7580:0e22	Original DOS relative CALL
+warlords2-deluxe	2.2.3	w2d_resetComputerPlans	654b:065d	654b:0689	w2d_resetComputerPlan	7580:0919	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	w2d_resetLegal	98d4:15a8	98d4:16b1	w2d_resetCity	98d4:16fc	Original DOS relative CALL
 warlords2-deluxe	2.2.3	w2d_resetLegal	98d4:15a8	98d4:16e2	w2d_resetCity	98d4:16fc	Original DOS relative CALL
 warlords2-deluxe	2.2.3	w2d_runFight	835e:0966	835e:09ef	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
@@ -1122,6 +1155,15 @@ warlords2-deluxe	2.2.3	w2d_sendPillageOrder	1762:21e9	1762:2201	w2d_xDice	1bb7:0
 warlords2-deluxe	2.2.3	w2d_sendRazeOrder	1762:2318	1762:2336	w2d_xDice	1bb7:0676	Original DOS far CALL
 warlords2-deluxe	2.2.3	w2d_sendRazeOrder	1762:2318	1762:2349	w2d_xDice	1bb7:0676	Original DOS far CALL
 warlords2-deluxe	2.2.3	w2d_sendSackOrder	1762:227f	1762:2297	w2d_xDice	1bb7:0676	Original DOS far CALL
+warlords2-deluxe	2.2.3	w2d_setComputerDifficulty	7580:0e22	7580:0e59	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setComputerDifficulty	7580:0e22	7580:0e6f	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setComputerDifficulty	7580:0e22	7580:0e85	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setComputerDifficulty	7580:0e22	7580:0f49	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setComputerDifficulty	7580:0e22	7580:0f5f	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setComputerDifficulty	7580:0e22	7580:0f75	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setComputerDifficulty	7580:0e22	7580:1034	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setComputerDifficulty	7580:0e22	7580:104a	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.3	w2d_setComputerDifficulty	7580:0e22	7580:1060	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.3	w2d_setLegal	98d4:133f	98d4:1371	w2d_resetLegal	98d4:15a8	Original DOS relative CALL
 warlords2-deluxe	2.2.3	w2d_setMoveMemory	98d4:0449	98d4:0464	w2d_clearStorePaths	98d4:0469	Original DOS relative CALL
 warlords2-deluxe	2.2.3	w2d_setScenarioTurnOrder	91a0:2565	91a0:25b7	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
@@ -1223,6 +1265,9 @@ warlords2-deluxe	2.2.4	w2d_razeCityMap	a3fc:00e9	a3fc:00f7	w2d_getCityAt	81e1:04
 warlords2-deluxe	2.2.4	w2d_recruitCityArmy	9eb8:0ce5	9eb8:0d0a	w2d_findCityProductionSlot	9d28:0000	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	w2d_recruitCityArmy	9eb8:0ce5	9eb8:0d1e	w2d_prepareNewArmy	76ab:0518	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	w2d_relocateSelectedArmies	6e89:0724	6e89:07cc	w2d_clearVacatedArmyTile	76ab:01b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_resetComputerPlan	7582:0919	7582:0a68	w2d_setComputerDifficulty	7582:0e22	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_resetComputerPlan	7582:0919	7582:0a8b	w2d_setComputerDifficulty	7582:0e22	Original DOS relative CALL
+warlords2-deluxe	2.2.4	w2d_resetComputerPlans	654d:065d	654d:0689	w2d_resetComputerPlan	7582:0919	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	w2d_resetLegal	98d6:15a8	98d6:16b1	w2d_resetCity	98d6:16fc	Original DOS relative CALL
 warlords2-deluxe	2.2.4	w2d_resetLegal	98d6:15a8	98d6:16e2	w2d_resetCity	98d6:16fc	Original DOS relative CALL
 warlords2-deluxe	2.2.4	w2d_runFight	8360:0966	8360:09ef	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
@@ -1234,6 +1279,15 @@ warlords2-deluxe	2.2.4	w2d_sendPillageOrder	1762:21e9	1762:2201	w2d_xDice	1bb7:0
 warlords2-deluxe	2.2.4	w2d_sendRazeOrder	1762:2318	1762:2336	w2d_xDice	1bb7:0676	Original DOS far CALL
 warlords2-deluxe	2.2.4	w2d_sendRazeOrder	1762:2318	1762:2349	w2d_xDice	1bb7:0676	Original DOS far CALL
 warlords2-deluxe	2.2.4	w2d_sendSackOrder	1762:227f	1762:2297	w2d_xDice	1bb7:0676	Original DOS far CALL
+warlords2-deluxe	2.2.4	w2d_setComputerDifficulty	7582:0e22	7582:0e59	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setComputerDifficulty	7582:0e22	7582:0e6f	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setComputerDifficulty	7582:0e22	7582:0e85	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setComputerDifficulty	7582:0e22	7582:0f49	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setComputerDifficulty	7582:0e22	7582:0f5f	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setComputerDifficulty	7582:0e22	7582:0f75	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setComputerDifficulty	7582:0e22	7582:1034	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setComputerDifficulty	7582:0e22	7582:104a	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4	w2d_setComputerDifficulty	7582:0e22	7582:1060	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4	w2d_setLegal	98d6:133f	98d6:1371	w2d_resetLegal	98d6:15a8	Original DOS relative CALL
 warlords2-deluxe	2.2.4	w2d_setMoveMemory	98d6:0449	98d6:0464	w2d_clearStorePaths	98d6:0469	Original DOS relative CALL
 warlords2-deluxe	2.2.4	w2d_setScenarioTurnOrder	91a2:2565	91a2:25b7	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
@@ -1335,6 +1389,9 @@ warlords2-deluxe	2.2.4-fast-pc	w2d_razeCityMap	a3fc:00e9	a3fc:00f7	w2d_getCityAt
 warlords2-deluxe	2.2.4-fast-pc	w2d_recruitCityArmy	9eb8:0ce5	9eb8:0d0a	w2d_findCityProductionSlot	9d28:0000	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	w2d_recruitCityArmy	9eb8:0ce5	9eb8:0d1e	w2d_prepareNewArmy	76ab:0518	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	w2d_relocateSelectedArmies	6e89:0724	6e89:07cc	w2d_clearVacatedArmyTile	76ab:01b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_resetComputerPlan	7582:0919	7582:0a68	w2d_setComputerDifficulty	7582:0e22	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_resetComputerPlan	7582:0919	7582:0a8b	w2d_setComputerDifficulty	7582:0e22	Original DOS relative CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_resetComputerPlans	654d:065d	654d:0689	w2d_resetComputerPlan	7582:0919	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	w2d_resetLegal	98d6:15a8	98d6:16b1	w2d_resetCity	98d6:16fc	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_resetLegal	98d6:15a8	98d6:16e2	w2d_resetCity	98d6:16fc	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_runFight	8360:0966	8360:09ef	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
@@ -1346,6 +1403,15 @@ warlords2-deluxe	2.2.4-fast-pc	w2d_sendPillageOrder	1762:21e9	1762:2201	w2d_xDic
 warlords2-deluxe	2.2.4-fast-pc	w2d_sendRazeOrder	1762:2318	1762:2336	w2d_xDice	1bb7:0676	Original DOS far CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_sendRazeOrder	1762:2318	1762:2349	w2d_xDice	1bb7:0676	Original DOS far CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_sendSackOrder	1762:227f	1762:2297	w2d_xDice	1bb7:0676	Original DOS far CALL
+warlords2-deluxe	2.2.4-fast-pc	w2d_setComputerDifficulty	7582:0e22	7582:0e59	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setComputerDifficulty	7582:0e22	7582:0e6f	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setComputerDifficulty	7582:0e22	7582:0e85	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setComputerDifficulty	7582:0e22	7582:0f49	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setComputerDifficulty	7582:0e22	7582:0f5f	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setComputerDifficulty	7582:0e22	7582:0f75	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setComputerDifficulty	7582:0e22	7582:1034	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setComputerDifficulty	7582:0e22	7582:104a	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.4-fast-pc	w2d_setComputerDifficulty	7582:0e22	7582:1060	w2d_xDice	1bb7:0676	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.4-fast-pc	w2d_setLegal	98d6:133f	98d6:1371	w2d_resetLegal	98d6:15a8	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_setMoveMemory	98d6:0449	98d6:0464	w2d_clearStorePaths	98d6:0469	Original DOS relative CALL
 warlords2-deluxe	2.2.4-fast-pc	w2d_setScenarioTurnOrder	91a2:2565	91a2:25b7	w2d_scenarioDice	1def:02ba	Original DOS far CALL with overlay fixup
@@ -1447,6 +1513,9 @@ warlords2-deluxe	2.2.5-demo	w2d_razeCityMap	a2d4:00e9	a2d4:00f7	w2d_getCityAt	80
 warlords2-deluxe	2.2.5-demo	w2d_recruitCityArmy	9d90:0ce5	9d90:0d0a	w2d_findCityProductionSlot	9c00:0000	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	w2d_recruitCityArmy	9d90:0ce5	9d90:0d1e	w2d_prepareNewArmy	7695:0518	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	w2d_relocateSelectedArmies	6e73:0724	6e73:07cc	w2d_clearVacatedArmyTile	7695:01b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_resetComputerPlan	756c:0919	756c:0a68	w2d_setComputerDifficulty	756c:0e22	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_resetComputerPlan	756c:0919	756c:0a8b	w2d_setComputerDifficulty	756c:0e22	Original DOS relative CALL
+warlords2-deluxe	2.2.5-demo	w2d_resetComputerPlans	6537:065d	6537:0689	w2d_resetComputerPlan	756c:0919	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	w2d_resetLegal	97ae:15a8	97ae:16b1	w2d_resetCity	97ae:16fc	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	w2d_resetLegal	97ae:15a8	97ae:16e2	w2d_resetCity	97ae:16fc	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	w2d_runFight	825a:0966	825a:09ef	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
@@ -1458,6 +1527,15 @@ warlords2-deluxe	2.2.5-demo	w2d_sendPillageOrder	1605:2186	1605:219e	w2d_xDice	1
 warlords2-deluxe	2.2.5-demo	w2d_sendRazeOrder	1605:22b5	1605:22d3	w2d_xDice	1a53:0683	Original DOS far CALL
 warlords2-deluxe	2.2.5-demo	w2d_sendRazeOrder	1605:22b5	1605:22e6	w2d_xDice	1a53:0683	Original DOS far CALL
 warlords2-deluxe	2.2.5-demo	w2d_sendSackOrder	1605:221c	1605:2234	w2d_xDice	1a53:0683	Original DOS far CALL
+warlords2-deluxe	2.2.5-demo	w2d_setComputerDifficulty	756c:0e22	756c:0e59	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setComputerDifficulty	756c:0e22	756c:0e6f	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setComputerDifficulty	756c:0e22	756c:0e85	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setComputerDifficulty	756c:0e22	756c:0f49	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setComputerDifficulty	756c:0e22	756c:0f5f	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setComputerDifficulty	756c:0e22	756c:0f75	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setComputerDifficulty	756c:0e22	756c:1034	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setComputerDifficulty	756c:0e22	756c:104a	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.5-demo	w2d_setComputerDifficulty	756c:0e22	756c:1060	w2d_xDice	1a53:0683	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.5-demo	w2d_setLegal	97ae:133f	97ae:1371	w2d_resetLegal	97ae:15a8	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	w2d_setMoveMemory	97ae:0449	97ae:0464	w2d_clearStorePaths	97ae:0469	Original DOS relative CALL
 warlords2-deluxe	2.2.5-demo	w2d_setScenarioTurnOrder	909c:2458	909c:24aa	w2d_scenarioDice	1c8c:02b7	Original DOS far CALL with overlay fixup
@@ -1559,6 +1637,9 @@ warlords2-deluxe	2.2.6	w2d_razeCityMap	a427:00e9	a427:00f7	w2d_getCityAt	820d:04
 warlords2-deluxe	2.2.6	w2d_recruitCityArmy	9ee3:0ce5	9ee3:0d0a	w2d_findCityProductionSlot	9d53:0000	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	w2d_recruitCityArmy	9ee3:0ce5	9ee3:0d1e	w2d_prepareNewArmy	76d4:0518	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	w2d_relocateSelectedArmies	6eb2:0724	6eb2:07cc	w2d_clearVacatedArmyTile	76d4:01b8	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_resetComputerPlan	75ab:0919	75ab:0a68	w2d_setComputerDifficulty	75ab:0e22	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_resetComputerPlan	75ab:0919	75ab:0a8b	w2d_setComputerDifficulty	75ab:0e22	Original DOS relative CALL
+warlords2-deluxe	2.2.6	w2d_resetComputerPlans	6576:065d	6576:0689	w2d_resetComputerPlan	75ab:0919	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	w2d_resetLegal	9901:15a8	9901:16b1	w2d_resetCity	9901:16fc	Original DOS relative CALL
 warlords2-deluxe	2.2.6	w2d_resetLegal	9901:15a8	9901:16e2	w2d_resetCity	9901:16fc	Original DOS relative CALL
 warlords2-deluxe	2.2.6	w2d_runFight	838b:0966	838b:09ef	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
@@ -1570,6 +1651,15 @@ warlords2-deluxe	2.2.6	w2d_sendPillageOrder	1605:21e7	1605:21ff	w2d_xDice	1a59:0
 warlords2-deluxe	2.2.6	w2d_sendRazeOrder	1605:2316	1605:2334	w2d_xDice	1a59:0684	Original DOS far CALL
 warlords2-deluxe	2.2.6	w2d_sendRazeOrder	1605:2316	1605:2347	w2d_xDice	1a59:0684	Original DOS far CALL
 warlords2-deluxe	2.2.6	w2d_sendSackOrder	1605:227d	1605:2295	w2d_xDice	1a59:0684	Original DOS far CALL
+warlords2-deluxe	2.2.6	w2d_setComputerDifficulty	75ab:0e22	75ab:0e59	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setComputerDifficulty	75ab:0e22	75ab:0e6f	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setComputerDifficulty	75ab:0e22	75ab:0e85	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setComputerDifficulty	75ab:0e22	75ab:0f49	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setComputerDifficulty	75ab:0e22	75ab:0f5f	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setComputerDifficulty	75ab:0e22	75ab:0f75	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setComputerDifficulty	75ab:0e22	75ab:1034	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setComputerDifficulty	75ab:0e22	75ab:104a	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
+warlords2-deluxe	2.2.6	w2d_setComputerDifficulty	75ab:0e22	75ab:1060	w2d_xDice	1a59:0684	Original DOS far CALL with overlay fixup
 warlords2-deluxe	2.2.6	w2d_setLegal	9901:133f	9901:1371	w2d_resetLegal	9901:15a8	Original DOS relative CALL
 warlords2-deluxe	2.2.6	w2d_setMoveMemory	9901:0449	9901:0464	w2d_clearStorePaths	9901:0469	Original DOS relative CALL
 warlords2-deluxe	2.2.6	w2d_setScenarioTurnOrder	91cd:2565	91cd:25b7	w2d_scenarioDice	1c92:02b8	Original DOS far CALL with overlay fixup

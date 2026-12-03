@@ -54,7 +54,7 @@ def field_formations(d, lib, r, records):
     print(f"{d.version}: 75 field formations matched on open ground, forest and hills.",flush=True)
 
 
-def check(d, lib, path, pool, saved, types, seed):
+def check(d, lib, path, pool, saved, types, seed, group=False):
     r, world, rng, random_address = restore_save(
         d.version, lib, d, d.binary, d.folder, path, pool, types, saved[86501:103973], seed)
     d.ai = Computer()
@@ -126,23 +126,67 @@ def check(d, lib, path, pool, saved, types, seed):
     targets = [i for i,a in enumerate(r.armies) if (a.position.x,a.position.y,a.owner)==(101,78,4)]
     assert targets == [56,88,139,144,180]
     pointer = struct.pack("<HH", d.pool_off+22*8,d.pool_seg)
-    r.s.leader = ct.pointer(unit)
-    for j in range(8):
-        r.s.armies[j] = ct.pointer(unit) if j==0 else None
-    d.cpu.mem_write(d.leader,pointer)
-    d.cpu.mem_write(d.slots,pointer+bytes(28))
-    d.run("stackMovementMode")
-    lib.w2c_stackMovementMode(ct.byref(r.turn))
-    assert d.run("moveStack",101,78,1,instruction_limit=20000000) == lib.w2c_moveStack(ct.byref(r.world),Point(101,78),1) == 3
-    snapshot("contact")
-    if seed == 42:
-        field_formations(d,lib,r,records)
-    d.run("humanAttack",101,78,instruction_limit=20000000)
-    assert lib.w2c_attackHostileArmy(ct.byref(r.turn))
-    snapshot("battle")
-    assert (combat.army,combat.city,combat.capture_pending,d.menu_entries)==(8,-1,0,0)
-    assert combat.won == (seed==42)
-    assert (combat.attacker_losses,combat.defender_losses)==((0,5) if combat.won else (1,2))
+    if group:
+        assert [r.armies[i].reserved for i in (8,10,35)] == [1,1,1]
+        # The inferred keyboard prototype takes a direction word at BP+6. The game
+        # passes addresses of both coordinates to the same recovered direction routine.
+        keyboard = {"1.02":(0x1c8c,0x041f),"1.02a":(0x1c98,0x041b),"1.11":(0x1d78,0x0427)}
+        seg, ip = keyboard[d.version]
+        d.entries["keyboardStep"] = seg-0x1000,ip
+        d.alias("issueMove","keyboardStep",1)
+        for i in (2,6,7,8,10,11,12,13):
+            d.omit("issueMove",i)
+        d.run("selectHuman",d.pool_off+22*8,d.pool_seg,instruction_limit=12000000)
+        lib.w2c_selectArmyGroup(ct.byref(r.turn),ct.byref(unit))
+        def selection():
+            indices = [((ct.addressof(a.contents)-ct.addressof(r.armies))//ct.sizeof(unit))
+                       for a in r.s.armies if a]
+            pointers = [struct.unpack("<HH",d.cpu.mem_read(d.slots+4*j,4)) for j in range(8)]
+            assert indices == [(offset-d.pool_off)//22 for offset,seg in pointers if seg], (indices,pointers)
+            assert r.world.group_count == d.word(d.groups)
+            return indices
+        assert set(selection())=={8,10,35}
+        snapshot("selected existing group")
+        d.run("keyboardStep",2,instruction_limit=24000000)
+        assert lib.w2c_stepSelectedGroup(ct.byref(r.turn),2)==3
+        selection()
+        snapshot("keyboard field battle")
+        assert (combat.attacker_losses,combat.defender_losses)=={1:(2,5),2:(3,2),42:(1,5)}[seed]
+        assert all(r.armies[i].destination.x==-1 and r.armies[i].destination.y==-1
+                   for i in (8,10,35) if r.armies[i].owner==2)
+        if seed == 42:
+            for j in range(14):
+                d.run("selectHuman",d.pool_off+22*8,d.pool_seg,instruction_limit=12000000)
+                lib.w2c_selectArmyGroup(ct.byref(r.turn),ct.byref(unit))
+                assert set(selection())=={8,10}
+                direction=6 if j%2==0 else 2
+                d.run("keyboardStep",direction,instruction_limit=24000000)
+                result=lib.w2c_stepSelectedGroup(ct.byref(r.turn),direction)
+                snapshot("surviving group step "+str(j))
+                if result==2:
+                    assert not r.s.leader and not any(d.cpu.mem_read(d.leader,4))
+                    assert r.armies[8].flags & r.armies[10].flags & 64
+                    break
+            else:
+                raise AssertionError("The surviving group never ran out of movement")
+    else:
+        r.s.leader = ct.pointer(unit)
+        for j in range(8):
+            r.s.armies[j] = ct.pointer(unit) if j==0 else None
+        d.cpu.mem_write(d.leader,pointer)
+        d.cpu.mem_write(d.slots,pointer+bytes(28))
+        d.run("stackMovementMode")
+        lib.w2c_stackMovementMode(ct.byref(r.turn))
+        assert d.run("moveStack",101,78,1,instruction_limit=20000000) == lib.w2c_moveStack(ct.byref(r.world),Point(101,78),1) == 3
+        snapshot("contact")
+        if seed == 42:
+            field_formations(d,lib,r,records)
+        d.run("humanAttack",101,78,instruction_limit=20000000)
+        assert lib.w2c_attackHostileArmy(ct.byref(r.turn))
+        snapshot("battle")
+        assert (combat.army,combat.city,combat.capture_pending,d.menu_entries)==(8,-1,0,0)
+        assert combat.won == (seed==42)
+        assert (combat.attacker_losses,combat.defender_losses)==((0,5) if combat.won else (1,2))
     end_turn(21,4)
     print(f"{d.version} WC97 seed {seed}: {combat.attacker_losses} attackers and {combat.defender_losses} defenders lost; next human side 4 matched.", flush=True)
 
@@ -152,6 +196,7 @@ if __name__ == "__main__":
     for name in ("library","research","install","save"):
         parser.add_argument(name,type=Path)
     parser.add_argument("--edition",choices=VERSIONS,action="append")
+    parser.add_argument("--group",action="store_true",help="Test the original keyboard group order")
     args = parser.parse_args()
     if not __debug__:
         raise SystemExit("Run without -O to enable comparisons")
@@ -166,6 +211,6 @@ if __name__ == "__main__":
             folder,digest = VERSIONS[edition]
             binary = (args.research/"references/local-builds"/folder/"WARLORD2.EXE").read_bytes()
             assert hashlib.sha256(binary).hexdigest()==digest
-            for seed in (1,42):
+            for seed in ((1,2,42) if args.group else (1,42)):
                 d = HumanDOS(binary,edition,args.research/"decompilation"/("classic-"+edition),args.install)
-                check(d,lib,path,pool,saved,types,seed)
+                check(d,lib,path,pool,saved,types,seed,args.group)

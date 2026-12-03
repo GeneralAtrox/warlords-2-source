@@ -265,7 +265,7 @@ def read_saved_banks(lib,research,edition,path):
     finally:lib.w2d_freeSavedCitySession(ct.byref(s))
     if edition=='2.2.5-demo':return
     # Run the actual local loader from its file-open success branch through its
-    # first four reads. DOS filesystem and progress drawing are the boundaries.
+    # road, visibility, history, strategy and route reads. EMS and file I/O are supplied.
     class SaveReader(Gameplay):
         def io_callback(self,*_):
             # The shared SAGE file reader receives the actual save handle below.
@@ -276,9 +276,7 @@ def read_saved_banks(lib,research,edition,path):
     seg,off=[int(v,16) for v in item['ghidra_entry'].split(':')]
     d.entries['loadSave']=(seg-4096,off)
     d.entries['readBanks']=(seg-4096,off+0x193)
-    addr=d.location('loadSave',0x21c)
-    assert d.cpu.mem_read(addr,3)==b'\x68\x40\x44'
-    d.cpu.mem_write(addr,b'\xcb')
+    from verify_strategic import complete_save_reader, PLAN_BASE, PLAN_BYTES
     assert d.cpu.mem_read(d.location('readBanks'),2)==b'\x80\x3e'
     ds=d.cpu.reg_read(UC_X86_REG_DS)*16
     d.cpu.mem_write(ds+d.word(d.location('readBanks',2)),b'\x00')
@@ -296,8 +294,12 @@ def read_saved_banks(lib,research,edition,path):
         pos+=size
     d.patch_call('loadSave',0x1b2,read)
     d.patch_call('loadSave',0x204,lambda *_:None)
+    complete_save_reader(d,ds)
     d.run('readBanks')
-    assert [n for _,n in reads]==[2,84,12003,56944]
+    assert [n for _,n in reads]==[2,84,12003,56944,17472,17472,4,8634,4,2972]+[1068]*8+[1200]
+    assert pos==125335
+    assert d.cpu.mem_read(PLAN_BASE,8*PLAN_BYTES)==data[115591:115591+8*PLAN_BYTES]
+    assert d.cpu.mem_read(reads[-1][0],1200)==data[pos-1200:pos]
     assert d.cpu.mem_read(reads[2][0],12003)==gs and d.cpu.mem_read(reads[3][0],56944)==bank
 
 def first_case(oracle):

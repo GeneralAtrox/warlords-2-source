@@ -37,7 +37,7 @@ int16_t w2d_attackSelectedSquare(W2DSavedCitySession *s, int16_t x, int16_t y)
     W2DPoint target;
     target.x = x;
     target.y = y;
-    if (w2d_resolveLocalBattle(&p->orders,(int16_t)result,NULL,NULL,&s->game,p->state,target,1) < 0) return -1;
+    if (w2d_resolveLocalBattle(&p->orders,(int16_t)result,NULL,NULL,&s->game,p->state,p->plans,target,1) < 0) return -1;
     if (w2d_moveSavedArmy(s,x,y) != result) return -1;
     W2DBattle *b = &p->last_battle;
     memset(b,0,sizeof(*b));
@@ -49,7 +49,7 @@ int16_t w2d_attackSelectedSquare(W2DSavedCitySession *s, int16_t x, int16_t y)
     for (int i = 0; i < 6; ++i) s->game.camera[i] = w2d_savedWord(p->state + 0x175 + 2*i);
     W2DFieldRoster roster;
     memset(&roster,0,sizeof(roster));
-    int16_t won = w2d_resolveLocalBattle(&p->orders,(int16_t)result,b,&roster,&s->game,p->state,target,0);
+    int16_t won = w2d_resolveLocalBattle(&p->orders,(int16_t)result,b,&roster,&s->game,p->state,p->plans,target,0);
     if (won < 0) return -1;
     p->seed = b->seed;
     for (int i = 0; i < 6; ++i) write_word(p->state + 0x175 + 2*i,s->game.camera[i]);

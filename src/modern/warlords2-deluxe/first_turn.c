@@ -24,7 +24,7 @@ void w2d_xInitDice(uint32_t *state, uint32_t clock_seconds)
 }
 
 int w2d_openScenarioSession(const W2DScenario *scenario, const W2DArmy *armies,
-                            const W2DScenarioPosition *pos, uint32_t clock_seconds, W2DSavedCitySession *s)
+                            const W2DScenarioPosition *pos, W2DSavedCitySession *s)
 {
     memset(s,0,sizeof(*s));
     s->player = calloc(1,sizeof(*s->player));
@@ -39,7 +39,12 @@ int w2d_openScenarioSession(const W2DScenario *scenario, const W2DArmy *armies,
         w2d_freeSavedCitySession(s);
         return 0;
     }
-    w2d_xInitDice(&s->player->seed,clock_seconds);
+    s->player->plans = scenario->plans ? copy_bank(scenario->plans,8*sizeof(*scenario->plans)) : NULL;
+    if (!s->player->plans) {
+        w2d_freeSavedCitySession(s);
+        return 0;
+    }
+    s->player->seed = scenario->runtime_seed;
     if (!w2d_bindArmySet(s,scenario->units) || !w2d_enterFirstSide(s)) {
         w2d_freeSavedCitySession(s);
         return 0;
@@ -51,7 +56,7 @@ static int offer_starting_hero(W2DSavedCitySession *s, FILE *names)
 {
     W2DSavedPlayer *p = s->player;
     int side = s->world.side;
-    if (!p || p->turn_dialog != 1 || s->turn != 1 || !names || w2d_savedWord(p->state + 0x15d)) return 0;
+    if (!p || (p->turn_dialog != 1 && p->turn_dialog != W2D_COMPUTER_OPENING) || s->turn != 1 || !names || w2d_savedWord(p->state + 0x15d)) return 0;
     const uint8_t *home = p->state + 0x189 + 20*side;
     int city = w2d_getCityAt(s->game.movement_cities,s->game.city_count,w2d_savedWord(home),w2d_savedWord(home+2));
     if (city < 0 || s->game.cities[city].bytes[21] != side) return 0;
@@ -76,8 +81,10 @@ static int offer_starting_hero(W2DSavedCitySession *s, FILE *names)
     memcpy(p->hero_name,name,len+1);
     p->hero_female = sex != '0';
     p->hero_city = (int16_t)city;
-    p->turn_dialog = 2;
-    w2d_tutorialPage(s,W2D_TUTORIAL_HERO,1);
+    if (p->turn_dialog == 1) {
+        p->turn_dialog = 2;
+        w2d_tutorialPage(s,W2D_TUTORIAL_HERO,1);
+    }
     return 1;
 }
 
@@ -139,6 +146,25 @@ static int recruit_starting_hero(W2DSavedCitySession *s)
     put16(news + 7 + 2*item,0);
     memcpy(news + 11 + 16*item,p->hero_name,length);
     return 1;
+}
+
+int w2d_recruitComputerOpeningHero(W2DSavedCitySession *s, const char *install)
+{
+    W2DSavedPlayer *p = s->player;
+    if (!p || p->turn_dialog != W2D_COMPUTER_OPENING || s->turn != 1) return 0;
+    if (w2d_savedWord(p->state+0x15d)) return 1;
+    uint32_t seed = p->seed;
+    char prior_name[sizeof(p->hero_name)];
+    memcpy(prior_name,p->hero_name,sizeof(prior_name));
+    int16_t prior_city = p->hero_city;
+    uint8_t prior_sex = p->hero_female;
+    if (!w2d_offerInstalledStartingHero(s,install)) return 0;
+    if (recruit_starting_hero(s)) return 1;
+    p->seed = seed;
+    memcpy(p->hero_name,prior_name,sizeof(prior_name));
+    p->hero_city = prior_city;
+    p->hero_female = prior_sex;
+    return 0;
 }
 
 int w2d_answerStartingHero(W2DSavedCitySession *s, int accepted)

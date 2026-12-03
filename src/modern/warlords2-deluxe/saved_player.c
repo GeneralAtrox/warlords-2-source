@@ -12,6 +12,7 @@ void w2d_freeSavedPlayer(W2DSavedPlayer *p)
         free(p->finder.frame);
         free(p->roads);
         free(p->visibility);
+        free(p->plans);
         free(p->state);
         free(p);
     }

@@ -68,6 +68,24 @@ int w2d_bindLocalPosition(W2DSavedCitySession *s, const char prefix[8])
     return 1;
 }
 
+/* After visibility, DOS reads two length-prefixed history files. The low word
+ * of each 32-bit length is the file reader's 16-bit count. */
+static int read_saved_plans(FILE *fp, W2DSavedPlayer *player)
+{
+    uint8_t length[4];
+    for (int i=0; i<2; ++i) {
+        if (fread(length,1,4,fp) != 4 || fseek(fp,(long)(uint16_t)w2d_savedWord(length),SEEK_CUR)) return 0;
+    }
+    W2DComputerPlan *plans = malloc(8*sizeof(*plans));
+    if (!plans) return -1;
+    if (fread(plans,sizeof(*plans),8,fp) != 8) {
+        free(plans);
+        return 0;
+    }
+    player->plans=plans;
+    return 1;
+}
+
 int w2d_readSavedCitySession(FILE *fp, W2DSavedCitySession *s)
 {
     uint8_t header[86];
@@ -98,7 +116,7 @@ int w2d_readSavedCitySession(FILE *fp, W2DSavedCitySession *s)
         if (fread(s->player->visibility,1,17472u,fp) != 17472u) {
             free(s->player->visibility);
             s->player->visibility = NULL;
-        }
+        } else if (read_saved_plans(fp,s->player) < 0) goto invalid;
     }
     if (!w2d_bindLocalPosition(s, (const char *)header + 2)) goto invalid;
     return 1;

@@ -1,4 +1,5 @@
 #include "saved_player.h"
+#include "first_turn.h"
 #include "deluxe.h"
 #include <string.h>
 
@@ -6,6 +7,15 @@ static void put_word(uint8_t *p, int val)
 {
     p[0] = (uint8_t)val;
     p[1] = (uint8_t)((uint16_t)val >> 8);
+}
+
+void w2d_countCitiesBySide(const W2DCityRecord *cities, int16_t count, int16_t totals[8])
+{
+    memset(totals,0,8*sizeof(*totals));
+    for (int i = 0; i < count; ++i) {
+        unsigned owner = cities[i].bytes[21];
+        if (owner < 8) ++totals[owner];
+    }
 }
 
 static void prepare_capital(W2DSavedCitySession *s, int side)
@@ -203,7 +213,7 @@ static void finish_local_diplomacy(W2DSavedCitySession *s, int side)
     }
 }
 
-int w2d_endSavedTurn(W2DSavedCitySession *s)
+static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
 {
     W2DSavedPlayer *p = s->player;
     if (!p || !p->ready || !p->visibility || p->turn_dialog)
@@ -214,12 +224,8 @@ int w2d_endSavedTurn(W2DSavedCitySession *s)
     if (cursor < 0 || cursor > 8 || (cursor == 8 && !wrap) || w2d_savedWord(g + 0x15b) ||
         w2d_savedWord(g + 0x2ee1) || w2d_savedWord(g + 0x124) || w2d_savedWord(g + 0x11e))
         return 0;
-    int counts[8] = {0};
-    for (int i = 0; i < s->game.city_count; ++i) {
-        unsigned owner = s->game.cities[i].bytes[21];
-        if (owner < 8)
-            ++counts[owner];
-    }
+    int16_t counts[8];
+    w2d_countCitiesBySide(s->game.cities,s->game.city_count,counts);
     for (int i = 0; i < 8; ++i) {
         if (w2d_savedWord(g + 0x137 + 2 * i)) {
             if (!counts[i]) return 0;
@@ -245,7 +251,8 @@ int w2d_endSavedTurn(W2DSavedCitySession *s)
             break;
         next = -1;
     }
-    if (next < 0 || s->levels[next] || (new_round && computers))
+    if (next < 0 || (new_round && computers) ||
+        (s->levels[next] && (!allow_computer || s->levels[next] != 1 || s->turn != 1 || new_round)))
         return 0;
     if (new_round && w2d_savedWord(g + 0x11a) > 1) {
         for (int i = 0; i < s->game.city_count; ++i) {
@@ -263,6 +270,17 @@ int w2d_endSavedTurn(W2DSavedCitySession *s)
         W2DPoint at = p->ruins[i].position;
         if (at.x < 0 || at.x >= 112 || at.y < 0 || at.y >= 156)
             return 0;
+    }
+    if (s->levels[next]) {
+        /* Only fresh computer capitals without an active production timer or
+           incoming vectors are covered by this opening. */
+        for (int i = 0; i < s->game.city_count; ++i) {
+            const uint8_t *city = s->game.cities[i].bytes;
+            if (city[21] == next && ((int8_t)city[45] > 0 || w2d_savedWord(city+49))) return 0;
+        }
+        for (int i = 0; i < s->map.army_count; ++i)
+            if (s->map.armies[i].owner == next &&
+                (s->map.armies[i].position.x < 0 || s->map.armies[i].type == 28)) return 0;
     }
     finish_local_diplomacy(s,side);
     if (new_round) {
@@ -287,7 +305,32 @@ int w2d_endSavedTurn(W2DSavedCitySession *s)
     put_word(g + 0x118, wrap);
     put_word(g + 0x173, cursor);
     s->production.strength_bonus = w2d_savedWord(g + 0xf0 + 2 * next);
-    prepare_human_turn(s);
+    if (s->levels[next]) {
+        prepare_side_map(s,next);
+        put_word(g+0x159,w2d_savedWord(g+0x147+2*next));
+        p->turn_dialog = W2D_COMPUTER_OPENING;
+    } else prepare_human_turn(s);
+    return 1;
+}
+
+int w2d_endSavedTurn(W2DSavedCitySession *s)
+{
+    return end_local_turn(s,0);
+}
+
+int w2d_endScenarioTurn(W2DSavedCitySession *s)
+{
+    return end_local_turn(s,1);
+}
+
+int w2d_beginComputerOpening(W2DSavedCitySession *s, const char *install)
+{
+    if (!install || !s->player || s->player->turn_dialog != W2D_COMPUTER_OPENING ||
+        !w2d_recruitComputerOpeningHero(s,install)) return 0;
+    int side = s->world.side;
+    apply_treasury(s,side);
+    refresh_side_armies(s,side);
+    s->player->turn_dialog = W2D_COMPUTER_PLANNING;
     return 1;
 }
 

@@ -70,6 +70,7 @@ class WorldOracle(ScenarioOracle):
             self.configure_scenario(s,options,seed)
             d.cpu.mem_write(self.option_addr,bytes(options))
             assert lib.w2d_acceptScenarioSides(ct.byref(s),options)
+            self.prepare_strategy(lib,s)
             path = Path('SCENARIO')/s.prefix.decode()/(s.item_prefix.decode()+'.ITM')
             localfile=self.install/path
             if not localfile.is_file(): localfile=self.install/path.as_posix().lower()
@@ -95,6 +96,9 @@ class WorldOracle(ScenarioOracle):
             return True
         finally:
             lib.w2d_freeScenario(ct.byref(s))
+
+    def prepare_strategy(self,lib,scenario):
+        pass
 
     def before_original(self):
         pass

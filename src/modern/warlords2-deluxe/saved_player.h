@@ -2,6 +2,9 @@
 #define WARLORDS2_DELUXE_SAVED_PLAYER_H
 #include "saved_city.h"
 #include "orders.h"
+#include "strategy.h"
+
+enum { W2D_COMPUTER_OPENING = 4, W2D_COMPUTER_PLANNING = 5 };
 
 typedef struct W2DSavedPlayer {
     uint8_t *state, *roads, *visibility;
@@ -21,12 +24,14 @@ typedef struct W2DSavedPlayer {
     int16_t production_costs[29];
     W2DBattle last_battle;
     int tutorial_city_victory_seen;
+    W2DComputerPlan *plans;
 } W2DSavedPlayer;
 
 int16_t w2d_savedWord(const uint8_t *data);
 void w2d_freeSavedPlayer(W2DSavedPlayer *player);
 int w2d_bindLocalPosition(W2DSavedCitySession *session, const char prefix[8]);
 int w2d_bindArmySet(W2DSavedCitySession *session, const uint8_t records[29][62]);
+int w2d_recruitComputerOpeningHero(W2DSavedCitySession *s, const char *install);
 int w2d_enterFirstSide(W2DSavedCitySession *session);
 int w2d_buildArmyMovementAttributes(const uint8_t records[29][62], uint8_t attributes[29][6]);
 int16_t w2d_countHeroFlightItems(const uint8_t *game_state, int16_t army_index);

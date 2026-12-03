@@ -1,4 +1,5 @@
 #include "assault.h"
+#include "strategy.h"
 #include "combat_internal.h"
 #include <string.h>
 
@@ -325,7 +326,7 @@ void w2d_recordBattleCasualties(uint8_t *game, const W2DArmy *army_base,
 
 static int16_t resolve_battle(W2DArmyOrders *orders, int16_t result, W2DBattle *battle,
                            W2DFieldRoster *r, W2DAssaultState *s, uint8_t *game_state,
-                           W2DPoint target, int check_only)
+                           W2DComputerPlan *plans, W2DPoint target, int check_only)
 {
     W2DArmyMap *map = orders->map;
     if ((result != 3 && result != 5) || !map->selected || !s->cities || !s->movement_cities || !s->units ||
@@ -412,6 +413,7 @@ static int16_t resolve_battle(W2DArmyOrders *orders, int16_t result, W2DBattle *
     prepare_side(&battle->defenders,def,s->units,nd,ground,(int16_t)((db < s->bonus_cap ? db : s->bonus_cap) + a.enemy));
     if (city_battle) s->cities[index].bytes[CITY_VISITED] |= (uint8_t)(1u << side);
     int16_t won = w2d_runFight(battle);
+    if (plans) w2d_recordStrategicBattle(plans,battle,r,NULL,NULL);
     if (game_state) w2d_recordBattleCasualties(game_state,map->armies,battle,r,s->medal_excluded,NULL,NULL);
     if (opening_hero && battle->attackers.alive[0])
         w2d_awardHeroExperience(game_state,att[0],2);
@@ -434,12 +436,12 @@ int16_t w2d_resolveCityAssault(W2DArmyOrders *orders, int16_t result, W2DBattle 
                                W2DFieldRoster *roster, W2DAssaultState *state)
 {
     if (result != 5) return -1;
-    return resolve_battle(orders,result,battle,roster,state,NULL,orders->encounter,0);
+    return resolve_battle(orders,result,battle,roster,state,NULL,NULL,orders->encounter,0);
 }
 
 int16_t w2d_resolveLocalBattle(W2DArmyOrders *orders, int16_t result, W2DBattle *battle,
                                     W2DFieldRoster *roster, W2DAssaultState *state, uint8_t *game_state,
-                                    W2DPoint target, int check_only)
+                                    W2DComputerPlan *plans, W2DPoint target, int check_only)
 {
-    return resolve_battle(orders,result,battle,roster,state,game_state,target,check_only);
+    return resolve_battle(orders,result,battle,roster,state,game_state,plans,target,check_only);
 }

@@ -344,8 +344,8 @@ warlords2-classic	1.02	1b62:0e9b	FUN_1b62_0e9b				5
 warlords2-classic	1.02	1b62:0ea0	auto_ui_armies_sunk				1031
 warlords2-classic	1.02	1c8c:0007	FUN_1c8c_0007			w2c_setSelectedArmyDestination	400
 warlords2-classic	1.02	1c8c:0197	auto_str_move_mouse_to_drag				84
-warlords2-classic	1.02	1c8c:01fd	auto_tutorial_hook_2				546
-warlords2-classic	1.02	1c8c:041f	FUN_1c8c_041f				165
+warlords2-classic	1.02	1c8c:01fd	auto_tutorial_hook_2			w2c_moveHumanSelection	546
+warlords2-classic	1.02	1c8c:041f	FUN_1c8c_041f			w2c_stepSelectedGroup	165
 warlords2-classic	1.02	1c8c:04c4	FUN_1c8c_04c4				101
 warlords2-classic	1.02	1c8c:0529	stack_movement_mode			w2c_stackMovementMode	721
 warlords2-classic	1.02	1c8c:07fa	FUN_1c8c_07fa				280
@@ -1936,8 +1936,8 @@ warlords2-classic	1.02a	1b6e:0e97	FUN_1b6e_0e97				5
 warlords2-classic	1.02a	1b6e:0e9c	FUN_1b6e_0e9c				1031
 warlords2-classic	1.02a	1c98:0003	FUN_1c98_0003			w2c_setSelectedArmyDestination	400
 warlords2-classic	1.02a	1c98:0193	FUN_1c98_0193				84
-warlords2-classic	1.02a	1c98:01f9	FUN_1c98_01f9				546
-warlords2-classic	1.02a	1c98:041b	FUN_1c98_041b				165
+warlords2-classic	1.02a	1c98:01f9	FUN_1c98_01f9			w2c_moveHumanSelection	546
+warlords2-classic	1.02a	1c98:041b	FUN_1c98_041b			w2c_stepSelectedGroup	165
 warlords2-classic	1.02a	1c98:04c0	FUN_1c98_04c0				101
 warlords2-classic	1.02a	1c98:0525	FUN_1c98_0525			w2c_stackMovementMode	721
 warlords2-classic	1.02a	1c98:07f6	FUN_1c98_07f6				280
@@ -3548,8 +3548,8 @@ warlords2-classic	1.11	1c4e:0ea3	FUN_1c4e_0ea3				5
 warlords2-classic	1.11	1c4e:0ea8	FUN_1c4e_0ea8				1031
 warlords2-classic	1.11	1d78:000f	FUN_1d78_000f			w2c_setSelectedArmyDestination	400
 warlords2-classic	1.11	1d78:019f	FUN_1d78_019f				84
-warlords2-classic	1.11	1d78:0205	FUN_1d78_0205				546
-warlords2-classic	1.11	1d78:0427	FUN_1d78_0427				165
+warlords2-classic	1.11	1d78:0205	FUN_1d78_0205			w2c_moveHumanSelection	546
+warlords2-classic	1.11	1d78:0427	FUN_1d78_0427			w2c_stepSelectedGroup	165
 warlords2-classic	1.11	1d78:04cc	FUN_1d78_04cc				101
 warlords2-classic	1.11	1d78:0531	FUN_1d78_0531			w2c_stackMovementMode	753
 warlords2-classic	1.11	1d78:0822	FUN_1d78_0822				280
@@ -5683,7 +5683,7 @@ warlords2-deluxe	2.2	2d0b:00f8	FUN_2d0b_00f8				38
 warlords2-deluxe	2.2	2d0b:011e	FUN_2d0b_011e				34
 warlords2-deluxe	2.2	2d1f:0000	FUN_2d1f_0000				100
 warlords2-deluxe	2.2	2d28:0008	FUN_2d28_0008				13
-warlords2-deluxe	2.2	2d29:0005	thunk_FUN_2d29_000b				2
+warlords2-deluxe	2.2	2d29:0005	thunk_FUN_2d29_000b			w2d_fg_loadpcx	2
 warlords2-deluxe	2.2	2d29:000b	FUN_2d29_000b				207
 warlords2-deluxe	2.2	2d29:00db	FUN_2d29_00db				12
 warlords2-deluxe	2.2	2d29:00e7	FUN_2d29_00e7				137
@@ -5975,7 +5975,7 @@ warlords2-deluxe	2.2	6503:056a	FUN_6503_056a				76
 warlords2-deluxe	2.2	6503:05b6	FUN_6503_05b6				63
 warlords2-deluxe	2.2	6503:05f5	FUN_6503_05f5				5
 warlords2-deluxe	2.2	6503:05fa	FUN_6503_05fa				99
-warlords2-deluxe	2.2	6503:065d	FUN_6503_065d				60
+warlords2-deluxe	2.2	6503:065d	FUN_6503_065d			w2d_resetComputerPlans	60
 warlords2-deluxe	2.2	6503:0699	FUN_6503_0699				35
 warlords2-deluxe	2.2	6503:06bc	FUN_6503_06bc				28
 warlords2-deluxe	2.2	6503:06d8	FUN_6503_06d8				133
@@ -5983,7 +5983,7 @@ warlords2-deluxe	2.2	6503:075d	FUN_6503_075d				276
 warlords2-deluxe	2.2	6503:0907	FUN_6503_0907				196
 warlords2-deluxe	2.2	6503:09cb	FUN_6503_09cb				185
 warlords2-deluxe	2.2	6503:0a84	FUN_6503_0a84				46
-warlords2-deluxe	2.2	6503:0ab2	FUN_6503_0ab2				340
+warlords2-deluxe	2.2	6503:0ab2	FUN_6503_0ab2			w2d_recordStrategicBattle	340
 warlords2-deluxe	2.2	6503:0c06	FUN_6503_0c06				211
 warlords2-deluxe	2.2	6503:0cd9	FUN_6503_0cd9				164
 warlords2-deluxe	2.2	6503:0d7d	FUN_6503_0d7d				204
@@ -6134,13 +6134,13 @@ warlords2-deluxe	2.2	7359:1ca7	FUN_7359_1ca7				165
 warlords2-deluxe	2.2	7359:1d4c	FUN_7359_1d4c				138
 warlords2-deluxe	2.2	7538:0000	FUN_7538_0000				466
 warlords2-deluxe	2.2	7538:01d2	FUN_7538_01d2				1642
-warlords2-deluxe	2.2	7538:0919	FUN_7538_0919				537
+warlords2-deluxe	2.2	7538:0919	FUN_7538_0919			w2d_resetComputerPlan	537
 warlords2-deluxe	2.2	7538:0b32	FUN_7538_0b32				188
 warlords2-deluxe	2.2	7538:0bee	FUN_7538_0bee				232
 warlords2-deluxe	2.2	7538:0cd6	FUN_7538_0cd6				68
 warlords2-deluxe	2.2	7538:0d1a	FUN_7538_0d1a				139
 warlords2-deluxe	2.2	7538:0da5	FUN_7538_0da5				125
-warlords2-deluxe	2.2	7538:0e22	FUN_7538_0e22				750
+warlords2-deluxe	2.2	7538:0e22	FUN_7538_0e22			w2d_setComputerDifficulty	750
 warlords2-deluxe	2.2	7538:1110	FUN_7538_1110				356
 warlords2-deluxe	2.2	7661:0000	FUN_7661_0000				42
 warlords2-deluxe	2.2	7661:002a	FUN_7661_002a				34
@@ -6327,7 +6327,7 @@ warlords2-deluxe	2.2	8150:042c	FUN_8150_042c				37
 warlords2-deluxe	2.2	8197:0000	FUN_8197_0000			w2d_rebuildOccupancy	743
 warlords2-deluxe	2.2	8197:02e7	FUN_8197_02e7				181
 warlords2-deluxe	2.2	8197:039c	FUN_8197_039c				140
-warlords2-deluxe	2.2	8197:0428	FUN_8197_0428				86
+warlords2-deluxe	2.2	8197:0428	FUN_8197_0428			w2d_countCitiesBySide	86
 warlords2-deluxe	2.2	8197:047e	FUN_8197_047e			w2d_getCityAt	115
 warlords2-deluxe	2.2	8197:04f1	FUN_8197_04f1			w2d_getRuinAt	71
 warlords2-deluxe	2.2	8197:0538	FUN_8197_0538				209
@@ -8117,7 +8117,7 @@ warlords2-deluxe	2.2.3	2d27:00f6	FUN_2d27_00f6				38
 warlords2-deluxe	2.2.3	2d27:011c	FUN_2d27_011c				34
 warlords2-deluxe	2.2.3	2d3a:000e	FUN_2d3a_000e				100
 warlords2-deluxe	2.2.3	2d44:0006	FUN_2d44_0006				13
-warlords2-deluxe	2.2.3	2d45:0003	thunk_FUN_2d45_0009				2
+warlords2-deluxe	2.2.3	2d45:0003	thunk_FUN_2d45_0009			w2d_fg_loadpcx	2
 warlords2-deluxe	2.2.3	2d45:0009	FUN_2d45_0009				207
 warlords2-deluxe	2.2.3	2d45:00d9	FUN_2d45_00d9				12
 warlords2-deluxe	2.2.3	2d45:00e5	FUN_2d45_00e5				137
@@ -8413,7 +8413,7 @@ warlords2-deluxe	2.2.3	654b:056a	FUN_654b_056a				76
 warlords2-deluxe	2.2.3	654b:05b6	FUN_654b_05b6				63
 warlords2-deluxe	2.2.3	654b:05f5	FUN_654b_05f5				5
 warlords2-deluxe	2.2.3	654b:05fa	FUN_654b_05fa				99
-warlords2-deluxe	2.2.3	654b:065d	FUN_654b_065d				60
+warlords2-deluxe	2.2.3	654b:065d	FUN_654b_065d			w2d_resetComputerPlans	60
 warlords2-deluxe	2.2.3	654b:0699	FUN_654b_0699				35
 warlords2-deluxe	2.2.3	654b:06bc	FUN_654b_06bc				28
 warlords2-deluxe	2.2.3	654b:06d8	FUN_654b_06d8				133
@@ -8421,7 +8421,7 @@ warlords2-deluxe	2.2.3	654b:075d	FUN_654b_075d				276
 warlords2-deluxe	2.2.3	654b:0907	FUN_654b_0907				196
 warlords2-deluxe	2.2.3	654b:09cb	FUN_654b_09cb				185
 warlords2-deluxe	2.2.3	654b:0a84	FUN_654b_0a84				46
-warlords2-deluxe	2.2.3	654b:0ab2	FUN_654b_0ab2				340
+warlords2-deluxe	2.2.3	654b:0ab2	FUN_654b_0ab2			w2d_recordStrategicBattle	340
 warlords2-deluxe	2.2.3	654b:0c06	FUN_654b_0c06				211
 warlords2-deluxe	2.2.3	654b:0cd9	FUN_654b_0cd9				164
 warlords2-deluxe	2.2.3	654b:0d7d	FUN_654b_0d7d				204
@@ -8578,13 +8578,13 @@ warlords2-deluxe	2.2.3	73a1:1ca7	FUN_73a1_1ca7				165
 warlords2-deluxe	2.2.3	73a1:1d4c	FUN_73a1_1d4c				138
 warlords2-deluxe	2.2.3	7580:0000	FUN_7580_0000				466
 warlords2-deluxe	2.2.3	7580:01d2	FUN_7580_01d2				1642
-warlords2-deluxe	2.2.3	7580:0919	FUN_7580_0919				537
+warlords2-deluxe	2.2.3	7580:0919	FUN_7580_0919			w2d_resetComputerPlan	537
 warlords2-deluxe	2.2.3	7580:0b32	FUN_7580_0b32				188
 warlords2-deluxe	2.2.3	7580:0bee	FUN_7580_0bee				232
 warlords2-deluxe	2.2.3	7580:0cd6	FUN_7580_0cd6				68
 warlords2-deluxe	2.2.3	7580:0d1a	FUN_7580_0d1a				139
 warlords2-deluxe	2.2.3	7580:0da5	FUN_7580_0da5				125
-warlords2-deluxe	2.2.3	7580:0e22	FUN_7580_0e22				750
+warlords2-deluxe	2.2.3	7580:0e22	FUN_7580_0e22			w2d_setComputerDifficulty	750
 warlords2-deluxe	2.2.3	7580:1110	FUN_7580_1110				356
 warlords2-deluxe	2.2.3	76a9:0000	FUN_76a9_0000				42
 warlords2-deluxe	2.2.3	76a9:002a	FUN_76a9_002a				34
@@ -8771,7 +8771,7 @@ warlords2-deluxe	2.2.3	8198:042c	FUN_8198_042c				37
 warlords2-deluxe	2.2.3	81df:0000	FUN_81df_0000			w2d_rebuildOccupancy	743
 warlords2-deluxe	2.2.3	81df:02e7	FUN_81df_02e7				181
 warlords2-deluxe	2.2.3	81df:039c	FUN_81df_039c				140
-warlords2-deluxe	2.2.3	81df:0428	FUN_81df_0428				86
+warlords2-deluxe	2.2.3	81df:0428	FUN_81df_0428			w2d_countCitiesBySide	86
 warlords2-deluxe	2.2.3	81df:047e	FUN_81df_047e			w2d_getCityAt	115
 warlords2-deluxe	2.2.3	81df:04f1	FUN_81df_04f1			w2d_getRuinAt	71
 warlords2-deluxe	2.2.3	81df:0538	FUN_81df_0538				209
@@ -10574,7 +10574,7 @@ warlords2-deluxe	2.2.4	2d27:00f6	FUN_2d27_00f6				38
 warlords2-deluxe	2.2.4	2d27:011c	FUN_2d27_011c				34
 warlords2-deluxe	2.2.4	2d3a:000e	FUN_2d3a_000e				100
 warlords2-deluxe	2.2.4	2d44:0006	FUN_2d44_0006				13
-warlords2-deluxe	2.2.4	2d45:0003	thunk_FUN_2d45_0009				2
+warlords2-deluxe	2.2.4	2d45:0003	thunk_FUN_2d45_0009			w2d_fg_loadpcx	2
 warlords2-deluxe	2.2.4	2d45:0009	FUN_2d45_0009				207
 warlords2-deluxe	2.2.4	2d45:00d9	FUN_2d45_00d9				12
 warlords2-deluxe	2.2.4	2d45:00e5	FUN_2d45_00e5				137
@@ -10869,7 +10869,7 @@ warlords2-deluxe	2.2.4	654d:056a	FUN_654d_056a				76
 warlords2-deluxe	2.2.4	654d:05b6	FUN_654d_05b6				63
 warlords2-deluxe	2.2.4	654d:05f5	FUN_654d_05f5				5
 warlords2-deluxe	2.2.4	654d:05fa	FUN_654d_05fa				99
-warlords2-deluxe	2.2.4	654d:065d	FUN_654d_065d				60
+warlords2-deluxe	2.2.4	654d:065d	FUN_654d_065d			w2d_resetComputerPlans	60
 warlords2-deluxe	2.2.4	654d:0699	FUN_654d_0699				35
 warlords2-deluxe	2.2.4	654d:06bc	FUN_654d_06bc				28
 warlords2-deluxe	2.2.4	654d:06d8	FUN_654d_06d8				133
@@ -10877,7 +10877,7 @@ warlords2-deluxe	2.2.4	654d:075d	FUN_654d_075d				276
 warlords2-deluxe	2.2.4	654d:0907	FUN_654d_0907				196
 warlords2-deluxe	2.2.4	654d:09cb	FUN_654d_09cb				185
 warlords2-deluxe	2.2.4	654d:0a84	FUN_654d_0a84				46
-warlords2-deluxe	2.2.4	654d:0ab2	FUN_654d_0ab2				340
+warlords2-deluxe	2.2.4	654d:0ab2	FUN_654d_0ab2			w2d_recordStrategicBattle	340
 warlords2-deluxe	2.2.4	654d:0c06	FUN_654d_0c06				211
 warlords2-deluxe	2.2.4	654d:0cd9	FUN_654d_0cd9				164
 warlords2-deluxe	2.2.4	654d:0d7d	FUN_654d_0d7d				204
@@ -11034,13 +11034,13 @@ warlords2-deluxe	2.2.4	73a3:1ca7	FUN_73a3_1ca7				165
 warlords2-deluxe	2.2.4	73a3:1d4c	FUN_73a3_1d4c				138
 warlords2-deluxe	2.2.4	7582:0000	FUN_7582_0000				466
 warlords2-deluxe	2.2.4	7582:01d2	FUN_7582_01d2				1642
-warlords2-deluxe	2.2.4	7582:0919	FUN_7582_0919				537
+warlords2-deluxe	2.2.4	7582:0919	FUN_7582_0919			w2d_resetComputerPlan	537
 warlords2-deluxe	2.2.4	7582:0b32	FUN_7582_0b32				188
 warlords2-deluxe	2.2.4	7582:0bee	FUN_7582_0bee				232
 warlords2-deluxe	2.2.4	7582:0cd6	FUN_7582_0cd6				68
 warlords2-deluxe	2.2.4	7582:0d1a	FUN_7582_0d1a				139
 warlords2-deluxe	2.2.4	7582:0da5	FUN_7582_0da5				125
-warlords2-deluxe	2.2.4	7582:0e22	FUN_7582_0e22				750
+warlords2-deluxe	2.2.4	7582:0e22	FUN_7582_0e22			w2d_setComputerDifficulty	750
 warlords2-deluxe	2.2.4	7582:1110	FUN_7582_1110				356
 warlords2-deluxe	2.2.4	76ab:0000	FUN_76ab_0000				42
 warlords2-deluxe	2.2.4	76ab:002a	FUN_76ab_002a				34
@@ -11228,7 +11228,7 @@ warlords2-deluxe	2.2.4	819a:042c	FUN_819a_042c				37
 warlords2-deluxe	2.2.4	81e1:0000	FUN_81e1_0000			w2d_rebuildOccupancy	743
 warlords2-deluxe	2.2.4	81e1:02e7	FUN_81e1_02e7				181
 warlords2-deluxe	2.2.4	81e1:039c	FUN_81e1_039c				140
-warlords2-deluxe	2.2.4	81e1:0428	FUN_81e1_0428				86
+warlords2-deluxe	2.2.4	81e1:0428	FUN_81e1_0428			w2d_countCitiesBySide	86
 warlords2-deluxe	2.2.4	81e1:047e	FUN_81e1_047e			w2d_getCityAt	115
 warlords2-deluxe	2.2.4	81e1:04f1	FUN_81e1_04f1			w2d_getRuinAt	71
 warlords2-deluxe	2.2.4	81e1:0538	FUN_81e1_0538				209
@@ -13057,7 +13057,7 @@ warlords2-deluxe	2.2.4-fast-pc	2d27:00f6	FUN_2d27_00f6				38
 warlords2-deluxe	2.2.4-fast-pc	2d27:011c	FUN_2d27_011c				34
 warlords2-deluxe	2.2.4-fast-pc	2d3a:000e	FUN_2d3a_000e				100
 warlords2-deluxe	2.2.4-fast-pc	2d44:0006	FUN_2d44_0006				13
-warlords2-deluxe	2.2.4-fast-pc	2d45:0003	thunk_FUN_2d45_0009				2
+warlords2-deluxe	2.2.4-fast-pc	2d45:0003	thunk_FUN_2d45_0009			w2d_fg_loadpcx	2
 warlords2-deluxe	2.2.4-fast-pc	2d45:0009	FUN_2d45_0009				207
 warlords2-deluxe	2.2.4-fast-pc	2d45:00d9	FUN_2d45_00d9				12
 warlords2-deluxe	2.2.4-fast-pc	2d45:00e5	FUN_2d45_00e5				137
@@ -13352,7 +13352,7 @@ warlords2-deluxe	2.2.4-fast-pc	654d:056a	FUN_654d_056a				76
 warlords2-deluxe	2.2.4-fast-pc	654d:05b6	FUN_654d_05b6				63
 warlords2-deluxe	2.2.4-fast-pc	654d:05f5	FUN_654d_05f5				5
 warlords2-deluxe	2.2.4-fast-pc	654d:05fa	FUN_654d_05fa				99
-warlords2-deluxe	2.2.4-fast-pc	654d:065d	FUN_654d_065d				60
+warlords2-deluxe	2.2.4-fast-pc	654d:065d	FUN_654d_065d			w2d_resetComputerPlans	60
 warlords2-deluxe	2.2.4-fast-pc	654d:0699	FUN_654d_0699				35
 warlords2-deluxe	2.2.4-fast-pc	654d:06bc	FUN_654d_06bc				28
 warlords2-deluxe	2.2.4-fast-pc	654d:06d8	FUN_654d_06d8				133
@@ -13360,7 +13360,7 @@ warlords2-deluxe	2.2.4-fast-pc	654d:075d	FUN_654d_075d				276
 warlords2-deluxe	2.2.4-fast-pc	654d:0907	FUN_654d_0907				196
 warlords2-deluxe	2.2.4-fast-pc	654d:09cb	FUN_654d_09cb				185
 warlords2-deluxe	2.2.4-fast-pc	654d:0a84	FUN_654d_0a84				46
-warlords2-deluxe	2.2.4-fast-pc	654d:0ab2	FUN_654d_0ab2				340
+warlords2-deluxe	2.2.4-fast-pc	654d:0ab2	FUN_654d_0ab2			w2d_recordStrategicBattle	340
 warlords2-deluxe	2.2.4-fast-pc	654d:0c06	FUN_654d_0c06				211
 warlords2-deluxe	2.2.4-fast-pc	654d:0cd9	FUN_654d_0cd9				164
 warlords2-deluxe	2.2.4-fast-pc	654d:0d7d	FUN_654d_0d7d				204
@@ -13516,13 +13516,13 @@ warlords2-deluxe	2.2.4-fast-pc	73a3:1ca7	FUN_73a3_1ca7				165
 warlords2-deluxe	2.2.4-fast-pc	73a3:1d4c	FUN_73a3_1d4c				138
 warlords2-deluxe	2.2.4-fast-pc	7582:0000	FUN_7582_0000				466
 warlords2-deluxe	2.2.4-fast-pc	7582:01d2	FUN_7582_01d2				1642
-warlords2-deluxe	2.2.4-fast-pc	7582:0919	FUN_7582_0919				537
+warlords2-deluxe	2.2.4-fast-pc	7582:0919	FUN_7582_0919			w2d_resetComputerPlan	537
 warlords2-deluxe	2.2.4-fast-pc	7582:0b32	FUN_7582_0b32				188
 warlords2-deluxe	2.2.4-fast-pc	7582:0bee	FUN_7582_0bee				232
 warlords2-deluxe	2.2.4-fast-pc	7582:0cd6	FUN_7582_0cd6				68
 warlords2-deluxe	2.2.4-fast-pc	7582:0d1a	FUN_7582_0d1a				139
 warlords2-deluxe	2.2.4-fast-pc	7582:0da5	FUN_7582_0da5				125
-warlords2-deluxe	2.2.4-fast-pc	7582:0e22	FUN_7582_0e22				750
+warlords2-deluxe	2.2.4-fast-pc	7582:0e22	FUN_7582_0e22			w2d_setComputerDifficulty	750
 warlords2-deluxe	2.2.4-fast-pc	7582:1110	FUN_7582_1110				356
 warlords2-deluxe	2.2.4-fast-pc	76ab:0000	FUN_76ab_0000				42
 warlords2-deluxe	2.2.4-fast-pc	76ab:002a	FUN_76ab_002a				34
@@ -13709,7 +13709,7 @@ warlords2-deluxe	2.2.4-fast-pc	819a:042c	FUN_819a_042c				37
 warlords2-deluxe	2.2.4-fast-pc	81e1:0000	FUN_81e1_0000			w2d_rebuildOccupancy	743
 warlords2-deluxe	2.2.4-fast-pc	81e1:02e7	FUN_81e1_02e7				181
 warlords2-deluxe	2.2.4-fast-pc	81e1:039c	FUN_81e1_039c				140
-warlords2-deluxe	2.2.4-fast-pc	81e1:0428	FUN_81e1_0428				86
+warlords2-deluxe	2.2.4-fast-pc	81e1:0428	FUN_81e1_0428			w2d_countCitiesBySide	86
 warlords2-deluxe	2.2.4-fast-pc	81e1:047e	FUN_81e1_047e			w2d_getCityAt	115
 warlords2-deluxe	2.2.4-fast-pc	81e1:04f1	FUN_81e1_04f1			w2d_getRuinAt	71
 warlords2-deluxe	2.2.4-fast-pc	81e1:0538	FUN_81e1_0538				209
@@ -15474,7 +15474,7 @@ warlords2-deluxe	2.2.5-demo	2bc4:00f4	FUN_2bc4_00f4				38
 warlords2-deluxe	2.2.5-demo	2bc4:011a	FUN_2bc4_011a				34
 warlords2-deluxe	2.2.5-demo	2bd7:000c	FUN_2bd7_000c				100
 warlords2-deluxe	2.2.5-demo	2be1:0004	FUN_2be1_0004				13
-warlords2-deluxe	2.2.5-demo	2be2:0001	thunk_FUN_2be2_0007				2
+warlords2-deluxe	2.2.5-demo	2be2:0001	thunk_FUN_2be2_0007			w2d_fg_loadpcx	2
 warlords2-deluxe	2.2.5-demo	2be2:0007	FUN_2be2_0007				207
 warlords2-deluxe	2.2.5-demo	2be2:00d7	FUN_2be2_00d7				12
 warlords2-deluxe	2.2.5-demo	2be2:00e3	FUN_2be2_00e3				137
@@ -15801,7 +15801,7 @@ warlords2-deluxe	2.2.5-demo	6537:056a	FUN_6537_056a				76
 warlords2-deluxe	2.2.5-demo	6537:05b6	FUN_6537_05b6				63
 warlords2-deluxe	2.2.5-demo	6537:05f5	FUN_6537_05f5				5
 warlords2-deluxe	2.2.5-demo	6537:05fa	FUN_6537_05fa				99
-warlords2-deluxe	2.2.5-demo	6537:065d	FUN_6537_065d				60
+warlords2-deluxe	2.2.5-demo	6537:065d	FUN_6537_065d			w2d_resetComputerPlans	60
 warlords2-deluxe	2.2.5-demo	6537:0699	FUN_6537_0699				35
 warlords2-deluxe	2.2.5-demo	6537:06bc	FUN_6537_06bc				28
 warlords2-deluxe	2.2.5-demo	6537:06d8	FUN_6537_06d8				133
@@ -15809,7 +15809,7 @@ warlords2-deluxe	2.2.5-demo	6537:075d	FUN_6537_075d				276
 warlords2-deluxe	2.2.5-demo	6537:0907	FUN_6537_0907				196
 warlords2-deluxe	2.2.5-demo	6537:09cb	FUN_6537_09cb				185
 warlords2-deluxe	2.2.5-demo	6537:0a84	FUN_6537_0a84				46
-warlords2-deluxe	2.2.5-demo	6537:0ab2	FUN_6537_0ab2				340
+warlords2-deluxe	2.2.5-demo	6537:0ab2	FUN_6537_0ab2			w2d_recordStrategicBattle	340
 warlords2-deluxe	2.2.5-demo	6537:0c06	FUN_6537_0c06				211
 warlords2-deluxe	2.2.5-demo	6537:0cd9	FUN_6537_0cd9				164
 warlords2-deluxe	2.2.5-demo	6537:0d7d	FUN_6537_0d7d				204
@@ -15960,13 +15960,13 @@ warlords2-deluxe	2.2.5-demo	738d:1ca7	FUN_738d_1ca7				165
 warlords2-deluxe	2.2.5-demo	738d:1d4c	FUN_738d_1d4c				138
 warlords2-deluxe	2.2.5-demo	756c:0000	FUN_756c_0000				466
 warlords2-deluxe	2.2.5-demo	756c:01d2	FUN_756c_01d2				1642
-warlords2-deluxe	2.2.5-demo	756c:0919	FUN_756c_0919				537
+warlords2-deluxe	2.2.5-demo	756c:0919	FUN_756c_0919			w2d_resetComputerPlan	537
 warlords2-deluxe	2.2.5-demo	756c:0b32	FUN_756c_0b32				188
 warlords2-deluxe	2.2.5-demo	756c:0bee	FUN_756c_0bee				232
 warlords2-deluxe	2.2.5-demo	756c:0cd6	FUN_756c_0cd6				68
 warlords2-deluxe	2.2.5-demo	756c:0d1a	FUN_756c_0d1a				139
 warlords2-deluxe	2.2.5-demo	756c:0da5	FUN_756c_0da5				125
-warlords2-deluxe	2.2.5-demo	756c:0e22	FUN_756c_0e22				750
+warlords2-deluxe	2.2.5-demo	756c:0e22	FUN_756c_0e22			w2d_setComputerDifficulty	750
 warlords2-deluxe	2.2.5-demo	756c:1110	FUN_756c_1110				356
 warlords2-deluxe	2.2.5-demo	7695:0000	FUN_7695_0000				42
 warlords2-deluxe	2.2.5-demo	7695:002a	FUN_7695_002a				34
@@ -16145,7 +16145,7 @@ warlords2-deluxe	2.2.5-demo	8095:042c	FUN_8095_042c				37
 warlords2-deluxe	2.2.5-demo	80dc:0000	FUN_80dc_0000			w2d_rebuildOccupancy	743
 warlords2-deluxe	2.2.5-demo	80dc:02e7	FUN_80dc_02e7				179
 warlords2-deluxe	2.2.5-demo	80dc:039a	FUN_80dc_039a				138
-warlords2-deluxe	2.2.5-demo	80dc:0424	FUN_80dc_0424				86
+warlords2-deluxe	2.2.5-demo	80dc:0424	FUN_80dc_0424			w2d_countCitiesBySide	86
 warlords2-deluxe	2.2.5-demo	80dc:047a	FUN_80dc_047a			w2d_getCityAt	115
 warlords2-deluxe	2.2.5-demo	80dc:04ed	FUN_80dc_04ed			w2d_getRuinAt	71
 warlords2-deluxe	2.2.5-demo	80dc:0534	FUN_80dc_0534				209
@@ -17908,7 +17908,7 @@ warlords2-deluxe	2.2.6	2bca:00f4	FUN_2bca_00f4				38
 warlords2-deluxe	2.2.6	2bca:011a	FUN_2bca_011a				34
 warlords2-deluxe	2.2.6	2bdd:000c	FUN_2bdd_000c				100
 warlords2-deluxe	2.2.6	2be7:0004	FUN_2be7_0004				13
-warlords2-deluxe	2.2.6	2be8:0001	thunk_FUN_2be8_0007				2
+warlords2-deluxe	2.2.6	2be8:0001	thunk_FUN_2be8_0007			w2d_fg_loadpcx	2
 warlords2-deluxe	2.2.6	2be8:0007	FUN_2be8_0007				207
 warlords2-deluxe	2.2.6	2be8:00d7	FUN_2be8_00d7				12
 warlords2-deluxe	2.2.6	2be8:00e3	FUN_2be8_00e3				137
@@ -18230,7 +18230,7 @@ warlords2-deluxe	2.2.6	6576:056a	FUN_6576_056a				76
 warlords2-deluxe	2.2.6	6576:05b6	FUN_6576_05b6				63
 warlords2-deluxe	2.2.6	6576:05f5	FUN_6576_05f5				5
 warlords2-deluxe	2.2.6	6576:05fa	FUN_6576_05fa				99
-warlords2-deluxe	2.2.6	6576:065d	FUN_6576_065d				60
+warlords2-deluxe	2.2.6	6576:065d	FUN_6576_065d			w2d_resetComputerPlans	60
 warlords2-deluxe	2.2.6	6576:0699	FUN_6576_0699				35
 warlords2-deluxe	2.2.6	6576:06bc	FUN_6576_06bc				28
 warlords2-deluxe	2.2.6	6576:06d8	FUN_6576_06d8				133
@@ -18238,7 +18238,7 @@ warlords2-deluxe	2.2.6	6576:075d	FUN_6576_075d				276
 warlords2-deluxe	2.2.6	6576:0907	FUN_6576_0907				196
 warlords2-deluxe	2.2.6	6576:09cb	FUN_6576_09cb				185
 warlords2-deluxe	2.2.6	6576:0a84	FUN_6576_0a84				46
-warlords2-deluxe	2.2.6	6576:0ab2	FUN_6576_0ab2				340
+warlords2-deluxe	2.2.6	6576:0ab2	FUN_6576_0ab2			w2d_recordStrategicBattle	340
 warlords2-deluxe	2.2.6	6576:0c06	FUN_6576_0c06				211
 warlords2-deluxe	2.2.6	6576:0cd9	FUN_6576_0cd9				164
 warlords2-deluxe	2.2.6	6576:0d7d	FUN_6576_0d7d				204
@@ -18389,13 +18389,13 @@ warlords2-deluxe	2.2.6	73cc:1ca7	FUN_73cc_1ca7				165
 warlords2-deluxe	2.2.6	73cc:1d4c	FUN_73cc_1d4c				138
 warlords2-deluxe	2.2.6	75ab:0000	FUN_75ab_0000				466
 warlords2-deluxe	2.2.6	75ab:01d2	FUN_75ab_01d2				1642
-warlords2-deluxe	2.2.6	75ab:0919	FUN_75ab_0919				537
+warlords2-deluxe	2.2.6	75ab:0919	FUN_75ab_0919			w2d_resetComputerPlan	537
 warlords2-deluxe	2.2.6	75ab:0b32	FUN_75ab_0b32				188
 warlords2-deluxe	2.2.6	75ab:0bee	FUN_75ab_0bee				232
 warlords2-deluxe	2.2.6	75ab:0cd6	FUN_75ab_0cd6				68
 warlords2-deluxe	2.2.6	75ab:0d1a	FUN_75ab_0d1a				139
 warlords2-deluxe	2.2.6	75ab:0da5	FUN_75ab_0da5				125
-warlords2-deluxe	2.2.6	75ab:0e22	FUN_75ab_0e22				750
+warlords2-deluxe	2.2.6	75ab:0e22	FUN_75ab_0e22			w2d_setComputerDifficulty	750
 warlords2-deluxe	2.2.6	75ab:1110	FUN_75ab_1110				356
 warlords2-deluxe	2.2.6	76d4:0000	FUN_76d4_0000				42
 warlords2-deluxe	2.2.6	76d4:002a	FUN_76d4_002a				34
@@ -18583,7 +18583,7 @@ warlords2-deluxe	2.2.6	81c6:042c	FUN_81c6_042c				37
 warlords2-deluxe	2.2.6	820d:0000	FUN_820d_0000			w2d_rebuildOccupancy	743
 warlords2-deluxe	2.2.6	820d:02e7	FUN_820d_02e7				179
 warlords2-deluxe	2.2.6	820d:039a	FUN_820d_039a				138
-warlords2-deluxe	2.2.6	820d:0424	FUN_820d_0424				86
+warlords2-deluxe	2.2.6	820d:0424	FUN_820d_0424			w2d_countCitiesBySide	86
 warlords2-deluxe	2.2.6	820d:047a	FUN_820d_047a			w2d_getCityAt	115
 warlords2-deluxe	2.2.6	820d:04ed	FUN_820d_04ed			w2d_getRuinAt	71
 warlords2-deluxe	2.2.6	820d:0534	FUN_820d_0534				209

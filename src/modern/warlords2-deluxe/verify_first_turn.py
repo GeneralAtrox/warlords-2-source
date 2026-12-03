@@ -15,6 +15,7 @@ from verify_production import SavedSession, setup_library
 from verify_scenario_garrisons import GarrisonOracle, Position, Scenario, far, read_rows
 from verify_tutorial import TutorialTrace, verify_welcome
 from verify_local_battle import LocalCombat
+from verify_strategic import StrategicOpening
 
 
 class Opening(GarrisonOracle):
@@ -24,6 +25,7 @@ class Opening(GarrisonOracle):
         self.rows=read_rows(research/'decompilation'/('deluxe-'+edition)/'functions.tsv')
         d=self.d
         self.clock_seconds=clock_seconds
+        self.computer_side=False
         assert d.entries['xInitDice']==(d.entries['xDice'][0],d.entries['xDice'][1]+133)
         assert far(d,'xInitDice',23)==d.entries['srand']
         assert far(d,'xInitDice',11)==(0,0x31c6)
@@ -34,6 +36,7 @@ class Opening(GarrisonOracle):
             cpu.reg_write(UC_X86_REG_DX,clock_seconds>>16)
         d.patch_call('xInitDice',11,clock)
         d.run('xInitDice')
+        self.strategy=StrategicOpening(self)
         self.session=SavedSession()
         self.tutorial=None
         self.flat=(research/'decompilation'/('deluxe-'+edition)/'flat-analysis.exe').read_bytes()
@@ -48,7 +51,8 @@ class Opening(GarrisonOracle):
         pos=super().finish_world(lib,s,armies,seed)
         self.prefix=s.prefix
         self.army_set_bytes=ct.string_at(s.units,1798)
-        if not lib.w2d_openScenarioSession(ct.byref(s),armies,ct.byref(pos),self.clock_seconds,ct.byref(self.session)):
+        self.strategy.compare(s.plans)
+        if not lib.w2d_openScenarioSession(ct.byref(s),armies,ct.byref(pos),ct.byref(self.session)):
             # The console stops at a tutorial, CPU opening side or unsupported map boundary.
             assert not self.session.player
             return
@@ -61,10 +65,13 @@ class Opening(GarrisonOracle):
         super().configure_scenario(s,options,seed)
         # Let the next active side play locally, as selecting 'human 1' in Setup does.
         if s.prefix==b'ERYTHEA':
-            for field,value in ((0xc2,2),(0xd2,0)):
+            for field,value in ((0xc2,2),(0xd2,int(self.computer_side))):
                 buf=struct.pack('<H',value)
                 self.d.cpu.mem_write(self.gs+field,buf)
                 ct.memmove(ct.addressof(s.state.contents)+field,buf,2)
+
+    def prepare_strategy(self, lib, scenario):
+        assert lib.w2d_initializeScenarioStrategy(ct.byref(scenario),self.clock_seconds)
 
     def same(self):
         d,s,p=self.d,self.session,self.player
@@ -78,6 +85,7 @@ class Opening(GarrisonOracle):
             observed=d.cpu.mem_read(original,len(actual))
             assert observed==actual,(tag,[(hex(i),a,b) for i,(a,b) in enumerate(zip(observed,actual)) if a!=b][:18])
         assert p.seed==struct.unpack('<I',d.cpu.mem_read(self.ds+d.word(d.location('rand',6)),4))[0]
+        self.strategy.compare(p.plans)
         if self.tutorial: self.tutorial.compare()
 
     def resume_to_banner(self):
@@ -237,7 +245,7 @@ def main():
                     ('beginScenarioWorld',[S,BYTES,ct.c_size_t,seed,BYTES]),('completeScenarioWorld',[S,BYTES,ct.POINTER(Position),seed]),
                     ('readScenarioRoutes',[ct.c_char_p,S,BYTES]),('findNearestCityInRegion',[S,Point,ct.c_uint]),
                     ('chooseGarrisonProduction',[BYTES,ct.c_int,BYTES,ct.c_int]),('buildArmyMovementAttributes',[BYTES,BYTES]),
-                    ('openScenarioSession',[S,BYTES,ct.POINTER(Position),ct.c_uint32,session]),('offerInstalledStartingHero',[session,ct.c_char_p]),
+                    ('initializeScenarioStrategy',[S,ct.c_uint32]),('openScenarioSession',[S,BYTES,ct.POINTER(Position),session]),('offerInstalledStartingHero',[session,ct.c_char_p]),
                     ('answerStartingHero',[session,ct.c_int]),('setOfferedHeroName',[session,ct.c_char_p])]:
         getattr(lib,'w2d_'+n).argtypes=types
     lib.w2d_endSavedTurn.argtypes=[session]
@@ -264,8 +272,9 @@ def main():
         assert sum('verify_first_turn.py' in r['comparison'] for r in coverage)==15
         assert sum('verify_tutorial.py' in r['comparison'] for r in coverage)==8
         assert sum('verify_local_battle.py' in r['comparison'] for r in coverage)==5
+        assert sum('verify_computer_turn.py' in r['comparison'] for r in coverage)==4
         ranges=[r for r in coverage if any(name in r['comparison'] for name in
-                ('verify_first_turn.py','verify_tutorial.py','verify_local_battle.py'))]
+                ('verify_first_turn.py','verify_tutorial.py','verify_local_battle.py','verify_computer_turn.py','verify_strategic.py'))]
         for r in ranges:
             addr=int(r['original_file_offset'],16)
             assert addr==int(index[r['full_routine_entry']]['input_file_offset'],16)
@@ -306,7 +315,23 @@ def main():
                             battle.tutorial_attack(choice)
                 except Exception as exc: raise AssertionError((version,name,accepted)) from exc
                 finally: lib.w2d_freeSavedCitySession(ct.byref(o.session))
-            else: checked.append(name)
+            else:
+                checked.append(name)
+                if name=='ERYTHEA':
+                    from verify_computer_turn import computer_opening
+                    for clock in (1,0x51f12345):
+                        o=Opening(args.research,version,install,lib,clock)
+                        o.computer_side=True
+                        assert o.compare_world(lib,i,catalog[84*i:84*i+84],0)
+                        try:
+                            o.resume_to_banner()
+                            o.offer()
+                            o.answer(True)
+                            o.play_order()
+                            computer_opening(o)
+                            if clock==1: o.strategy.compare_reset_inputs()
+                        finally: lib.w2d_freeSavedCitySession(ct.byref(o.session))
+                    print(version,'both Erythea computer handoffs matched',flush=True)
         assert checked,(version,guarded)
         print(f'{version}: {len(checked)} first human starts with both hero decisions matched; '
               f'{len(guarded)} guarded scenarios {guarded}.',flush=True)

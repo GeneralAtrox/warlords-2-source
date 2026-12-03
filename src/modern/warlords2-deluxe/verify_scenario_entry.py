@@ -58,12 +58,17 @@ def main():
                 'World turn 1: 12 rich sites, 8 placed items.',
                 'Side 0  Mirea  defence 2  unit 1 (1 turn)  unit 4 (2 turns)  unit 10 (2 turns)',
                 'Starting armies: 80. First side: 0 (Sirians), 1 army.',
-                'Turn 1, side 0, 230 gold.', 'Sir Nick offers to join you at Mirea.',
+                'Turn 1, side 0, 230 gold.', 'Sir Accolon offers to join you at Mirea.',
                 'slot 1  unit 1  1 phase (producing)', 'Side 0 is ready for orders.',
                 '80  unit 28  (86,8)  movement 16  strength 5', 'Army 80 selected at (86,8).',
                 'Army 80 at (85,8), movement 0.', 'Turn 1, side 1, 101 gold.',
-                'Naraga offers to join you at Trogaar.', '66  Trogaar', 'Side 1 is ready for orders.'))
+                'Nick the Fierce offers to join you at Trogaar.', '66  Trogaar', 'Side 1 is ready for orders.'))
     print('Erythea catalog, opening hero, capital production, army movement and second local side passed.')
+    result=play(args,[str(index),'computer 1','sides','start','begin','accept','done','army 80','move 85 8','end','armies','quit'])
+    check_text(result,['Stone Giants         computer','Sir Accolon offers to join you at Mirea.',
+                       'Army 80 at (85,8), movement 0.','Turn 1, computer side 1, 101 gold. Army planning reached.',
+                       '13  unit 22  (48,121)  movement 14','81  unit 28  (48,121)  movement 18'])
+    print('A human Erythea turn passed to the Stone Giants, who recruited their hero and readied their armies.')
     def lesson(name):
         lines=(install/'SCENARIO/TUTORIA'/(name+'.GFX')).read_bytes().splitlines()
         return '\n'.join(line.split(b'|')[1].decode('cp437') for line in lines if line.startswith((b'#C',b'#L')))

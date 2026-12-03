@@ -31,6 +31,8 @@ Use your local Deluxe installation. Choose a scenario by number, or append its d
 & build/native/src/modern/warlords2-deluxe/Release/w2dplay.exe --new 'C:/Games/GOG Galaxy/Games/Warlords 2' ERYTHEA
 ```
 
+For a computer opponent in Erythea, enter `computer 1` during setup. After the Sirians end their turn, the Stone Giants recruit their opening hero, collect income and refresh their armies. The current Deluxe build reaches their strategy planning step.
+
 To try two human sides in Erythea, enter `human 0` and `human 1`, then `start`. The scenario starts with 80 armies and the Sirians go first. Enter `begin` for the opening hero offer. You can enter `name NAME` before choosing `accept` or `decline`. In the capital, use `build SLOT` to choose production and `done` to return to army orders. Use `armies`, `army ID` and `move X Y` to select and move an army. Enter `end` and then `begin` for the next human side. To play the tutorial opening, choose `TUTORIA` in place of `ERYTHEA`. Enter `begin`, answer the hero offer and close the capital with `done`. Enter `army 6`, `move 50 70` and `attack 50 69` after accepting the hero offer to fight for Zekond. The tutorial displays its original guidance and the available city decisions. [Deluxe scenario setup](src/modern/warlords2-deluxe/README.md)
 
 ## Open a Deluxe save

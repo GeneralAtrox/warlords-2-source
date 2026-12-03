@@ -1,6 +1,7 @@
 #include "scenario.h"
 #include "saved_player.h"
 #include "tutorial.h"
+#include "first_turn.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -182,11 +183,21 @@ void w2d_resetScenarioCities(uint8_t *state)
     }
 }
 
+int w2d_initializeScenarioStrategy(W2DScenario *s, uint32_t clock_seconds)
+{
+    if (!s->plans) s->plans = calloc(8,sizeof(*s->plans));
+    if (!s->plans) return 0;
+    w2d_xInitDice(&s->runtime_seed,clock_seconds);
+    w2d_resetComputerPlans(s->plans,s->state,&s->runtime_seed);
+    return 1;
+}
+
 void w2d_freeScenario(W2DScenario *s)
 {
     free(s->state);
     free(s->tiles);
     free(s->roads);
+    free(s->plans);
     memset(s, 0, sizeof(*s));
 }
 

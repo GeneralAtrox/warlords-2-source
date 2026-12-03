@@ -23,7 +23,7 @@ class SavedPlayer(ct.Structure):
               ("ready",ct.c_int),("dialog",ct.c_int),
               ('hero_move',ct.c_uint8),('hero_strength',ct.c_uint8),('female',ct.c_uint8),('city',I16),('name',ct.c_char*20),
               ('tutorial_page',ct.CFUNCTYPE(None,ct.c_void_p,ct.c_int)),('tutorial_context',ct.c_void_p),
-              ('battle_units',Bonuses*29),('production_costs',I16*29),('last_battle',Battle),('seen_city_victory',ct.c_int)]
+              ('battle_units',Bonuses*29),('production_costs',I16*29),('last_battle',Battle),('seen_city_victory',ct.c_int),('plans',ct.c_void_p)]
 
 
 def entry(d, rows, name, off, size):
@@ -254,7 +254,9 @@ def main():
                 assert (o.s.map.selected.contents.position.x,o.s.map.selected.contents.position.y)==(55,78)
                 battle=LocalCombat(o)
                 lost=battle.field_attack(seed)
-                if seed==34: battle.statistics_cases()
+                if seed==34:
+                    battle.statistics_cases()
+                    battle.strategic_statistics_cases()
                 print(ed,'tournament field '+('victory' if seed else 'defeat'),lost,'casualties matched',flush=True)
             finally: lib.w2d_freeSavedCitySession(ct.byref(o.s))
 

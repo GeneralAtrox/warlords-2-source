@@ -9,6 +9,7 @@ from verify_assaults import far
 from verify_originals import U8, I16, BYTES
 from verify_combat import Combat, Battle, Roster, PA
 from verify_originals import STACK
+from verify_strategic import compare_saved_plans, install_saved_plans, PLAN_BASE, PLAN_BYTES
 from verify_production import SavedSession
 
 
@@ -29,9 +30,9 @@ class LocalCombat:
         d.cpu.mem_write(lookup,struct.pack('<HH',0x4000,STACK>>4))
         assert struct.unpack('<10h',d.cpu.mem_read(opening.ds+d.word(d.location('stage',0xae8+2-0x8d)),20))==(0,0,0,0,1,1,1,2,2,3)
         # The selected army, descriptors, dice, strength, upkeep and outcome run in
-        # the original game. Painting, sound, the battle flyover and modal wait are services.
+        # the original game. The strategy observer runs on the persistent side banks. Presentation services stay headless.
         quiet=lambda *_:None
-        for label,offsets in [('unitdef',(5,0x46)),('manager',(0x1c4,0x31c,0x326,0x32c,0x338,0x4c5,0x521,0x547,0x54c)),
+        for label,offsets in [('unitdef',(5,0x46)),('manager',(0x1c4,0x326,0x32c,0x338,0x4c5,0x521,0x547,0x54c)),
                               ('apply',(0x326,0x384,0x396,0x487,0x493,0x5ec)),('menu',(0xa1,0x167,0x173,0x18f,0x238)),
                               ('chooseOccupy',(3,0xe)),('victoryEvent',(0x7c9-0x694,0x7d3-0x694))]:
             for delta in offsets: d.patch_call(label,delta,quiet)
@@ -40,6 +41,8 @@ class LocalCombat:
         # Skip the pixel-only caption writes but execute both random wording choices
         # and the original tutorial page gate after painting.
         d.cpu.mem_write(d.location('menu',0x17b),b'\xe9'+struct.pack('<h',0x1ee-0x17e))
+        d.entries['observeBattle']=far(d,'manager',0x31c)
+        if hasattr(opening,'payload'): install_saved_plans(opening)
         self.packets=[]
         self.link_packets()
         self.battle_messages=[]
@@ -140,6 +143,10 @@ class LocalCombat:
         for table in tables:
             base=0x1163+80*int.from_bytes(table[:2],'little')
             assert table[2:]==g[base:base+80]
+        compare_saved_plans(o)
+        changes=[b for tag,b in self.packets if tag==0x2d]
+        assert len(changes)==1 and int.from_bytes(changes[0][:2],'little')==4
+        assert changes[0][2:]==ct.string_at(o.player.plans+1068*4+0x3bc,112)
         assert not s.world.active
         return len(lost)
 
@@ -200,6 +207,44 @@ class LocalCombat:
                     assert bytes(state)==d.cpu.mem_read(o.gs,12003)
                     assert sent==[body for tag,body in self.packets if tag==0x2c]
                     assert len(sent)==2
+
+    def strategic_statistics_cases(self):
+        o=self.opening
+        d=o.d
+        emit=ct.CFUNCTYPE(None,ct.c_void_p,I16,BYTES)
+        fn=o.lib.w2d_recordStrategicBattle
+        fn.argtypes=[BYTES,ct.POINTER(Battle),ct.POINTER(Roster),emit,ct.c_void_p]
+        ref=bytes([255])*8*PLAN_BYTES
+        units=(Army*4)()
+        roster=Roster()
+        units[0].owner=3
+        roster.attackers[0]=ct.pointer(units[0])
+        for i,kind in enumerate((28,12,28)):
+            units[i+1].kind=kind
+            roster.defenders[i]=ct.pointer(units[i+1])
+        for i in range(4): d.cpu.mem_write(o.c.armies+22*i,bytes(units[i]))
+        d.cpu.mem_write(STACK+0x5000,b''.join(o.c.ptr(i) for i in range(1,4)))
+        d.cpu.mem_write(STACK+0x5010,o.c.ptr(0))
+        for side in (0,7,15):
+            for tile_class in (0,10):
+                for count,alive in ((0,()),(3,(0,0,0)),(3,(1,0,1)),(3,(1,1,1))):
+                    battle=Battle()
+                    battle.defender_side,roster.tile_class=side,tile_class
+                    battle.defenders.count=count
+                    for i,a in enumerate(alive): battle.defenders.alive[i]=a
+                    self.core.stage(battle,3)
+                    d.cpu.mem_write(d.map_base,bytes((0,side)))
+                    d.cpu.mem_write(o.gs+0x710,bytes([tile_class]))
+                    d.cpu.mem_write(PLAN_BASE,ref)
+                    rebuilt=(U8*len(ref)).from_buffer_copy(ref)
+                    self.packets.clear()
+                    d.run('observeBattle',0,0,0x5000,STACK>>4,0x5010,STACK>>4)
+                    sent=[]
+                    callback=emit(lambda _,n,p: sent.append(struct.pack('<h',n)+ct.string_at(p,112)))
+                    fn(rebuilt,ct.byref(battle),ct.byref(roster),callback,None)
+                    assert bytes(rebuilt)==d.cpu.mem_read(PLAN_BASE,len(ref)),(side,tile_class,alive)
+                    assert sent==[b for tag,b in self.packets if tag==0x2d]
+                    assert len(sent)==int(side!=15)
 
     def hero_helpers(self):
         o=self.opening

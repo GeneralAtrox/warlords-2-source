@@ -5,6 +5,8 @@
 typedef struct {
     uint8_t en_route[100];
     int16_t origin, army, target;
+    int16_t candidates[8];
+    uint8_t candidate_count;
 } W2DNeutralOrder;
 
 int16_t w2d_nearestPlayerArmyDistance(const W2DSavedCitySession *session, W2DPoint from, int16_t owner);

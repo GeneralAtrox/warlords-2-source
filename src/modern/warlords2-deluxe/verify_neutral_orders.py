@@ -9,7 +9,8 @@ from verify_production import SavedSession
 
 
 class NeutralOrder(ct.Structure):
-    _fields_=[('en_route',ct.c_uint8*100),('origin',I16),('army',I16),('target',I16)]
+    _fields_=[('en_route',ct.c_uint8*100),('origin',I16),('army',I16),('target',I16),
+              ('candidates',I16*8),('candidate_count',ct.c_uint8)]
 
 
 def neutral_entries(d):

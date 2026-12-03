@@ -5975,7 +5975,7 @@ warlords2-deluxe	2.2	6503:0699	FUN_6503_0699				35
 warlords2-deluxe	2.2	6503:06bc	FUN_6503_06bc				28
 warlords2-deluxe	2.2	6503:06d8	FUN_6503_06d8				133
 warlords2-deluxe	2.2	6503:075d	FUN_6503_075d				276
-warlords2-deluxe	2.2	6503:0907	FUN_6503_0907				196
+warlords2-deluxe	2.2	6503:0907	FUN_6503_0907			w2d_restoreAssaultRally	196
 warlords2-deluxe	2.2	6503:09cb	FUN_6503_09cb				185
 warlords2-deluxe	2.2	6503:0a84	FUN_6503_0a84				46
 warlords2-deluxe	2.2	6503:0ab2	FUN_6503_0ab2			w2d_recordStrategicBattle	340
@@ -5984,20 +5984,20 @@ warlords2-deluxe	2.2	6503:0cd9	FUN_6503_0cd9				164
 warlords2-deluxe	2.2	6503:0d7d	FUN_6503_0d7d				204
 warlords2-deluxe	2.2	6503:0e49	FUN_6503_0e49				5
 warlords2-deluxe	2.2	6503:0e4e	FUN_6503_0e4e				5
-warlords2-deluxe	2.2	65ea:0000	FUN_65ea_0000			consider_early_assault	518
-warlords2-deluxe	2.2	65ea:0206	FUN_65ea_0206				612
-warlords2-deluxe	2.2	65ea:046a	FUN_65ea_046a				244
-warlords2-deluxe	2.2	65ea:055e	FUN_65ea_055e				196
-warlords2-deluxe	2.2	65ea:0622	FUN_65ea_0622				369
-warlords2-deluxe	2.2	65ea:0793	FUN_65ea_0793				367
+warlords2-deluxe	2.2	65ea:0000	FUN_65ea_0000			w2d_considerNewAssault	518
+warlords2-deluxe	2.2	65ea:0206	FUN_65ea_0206			choose_assault_rally	612
+warlords2-deluxe	2.2	65ea:046a	FUN_65ea_046a			rank_assault_targets	244
+warlords2-deluxe	2.2	65ea:055e	FUN_65ea_055e			find_rival_stronghold	196
+warlords2-deluxe	2.2	65ea:0622	FUN_65ea_0622			measure_assault_routes	369
+warlords2-deluxe	2.2	65ea:0793	FUN_65ea_0793			roll_assault_policy	367
 warlords2-deluxe	2.2	65ea:0902	FUN_65ea_0902				72
 warlords2-deluxe	2.2	65ea:094a	FUN_65ea_094a				165
 warlords2-deluxe	2.2	65ea:09ef	FUN_65ea_09ef			w2d_resetAssaultPlanSlot	272
-warlords2-deluxe	2.2	65ea:0aff	FUN_65ea_0aff				188
+warlords2-deluxe	2.2	65ea:0aff	FUN_65ea_0aff			count_rival_neighbors	188
 warlords2-deluxe	2.2	65ea:0bbb	FUN_65ea_0bbb				121
-warlords2-deluxe	2.2	65ea:0c34	FUN_65ea_0c34				164
-warlords2-deluxe	2.2	65ea:0cd8	FUN_65ea_0cd8				692
-warlords2-deluxe	2.2	65ea:0f8e	FUN_65ea_0f8e			consider_early_assault	2418
+warlords2-deluxe	2.2	65ea:0c34	FUN_65ea_0c34			w2d_assignAssaultProduction	164
+warlords2-deluxe	2.2	65ea:0cd8	FUN_65ea_0cd8			w2d_assignAssaultProduction	692
+warlords2-deluxe	2.2	65ea:0f8e	FUN_65ea_0f8e			rank_assault_rivals	2418
 warlords2-deluxe	2.2	677b:0000	FUN_677b_0000				229
 warlords2-deluxe	2.2	677b:00e5	FUN_677b_00e5				150
 warlords2-deluxe	2.2	677b:017b	FUN_677b_017b				145
@@ -6067,7 +6067,7 @@ warlords2-deluxe	2.2	6f7b:00da	FUN_6f7b_00da				368
 warlords2-deluxe	2.2	6f7b:024a	FUN_6f7b_024a			w2d_findNearbyNeutralCities	271
 warlords2-deluxe	2.2	6f7b:0359	FUN_6f7b_0359				190
 warlords2-deluxe	2.2	6f7b:0417	FUN_6f7b_0417				867
-warlords2-deluxe	2.2	6f7b:077a	FUN_6f7b_077a				206
+warlords2-deluxe	2.2	6f7b:077a	FUN_6f7b_077a			dispatch_neutral_candidate	206
 warlords2-deluxe	2.2	6f7b:0a18	FUN_6f7b_0a18			w2d_findUnassignedNeutralCity	86
 warlords2-deluxe	2.2	6f7b:0a6e	FUN_6f7b_0a6e				202
 warlords2-deluxe	2.2	6f7b:0b38	FUN_6f7b_0b38			w2d_nearestPlayerArmyDistance	223
@@ -6128,7 +6128,7 @@ warlords2-deluxe	2.2	7359:1ac6	FUN_7359_1ac6				481
 warlords2-deluxe	2.2	7359:1ca7	FUN_7359_1ca7				165
 warlords2-deluxe	2.2	7359:1d4c	FUN_7359_1d4c				138
 warlords2-deluxe	2.2	7538:0000	FUN_7538_0000				466
-warlords2-deluxe	2.2	7538:01d2	FUN_7538_01d2				1642
+warlords2-deluxe	2.2	7538:01d2	FUN_7538_01d2			w2d_rateComputerProduction	1642
 warlords2-deluxe	2.2	7538:0919	FUN_7538_0919			w2d_resetComputerPlan	537
 warlords2-deluxe	2.2	7538:0b32	FUN_7538_0b32			w2d_markFlyerProduction	188
 warlords2-deluxe	2.2	7538:0bee	FUN_7538_0bee				232
@@ -8413,7 +8413,7 @@ warlords2-deluxe	2.2.3	654b:0699	FUN_654b_0699				35
 warlords2-deluxe	2.2.3	654b:06bc	FUN_654b_06bc				28
 warlords2-deluxe	2.2.3	654b:06d8	FUN_654b_06d8				133
 warlords2-deluxe	2.2.3	654b:075d	FUN_654b_075d				276
-warlords2-deluxe	2.2.3	654b:0907	FUN_654b_0907				196
+warlords2-deluxe	2.2.3	654b:0907	FUN_654b_0907			w2d_restoreAssaultRally	196
 warlords2-deluxe	2.2.3	654b:09cb	FUN_654b_09cb				185
 warlords2-deluxe	2.2.3	654b:0a84	FUN_654b_0a84				46
 warlords2-deluxe	2.2.3	654b:0ab2	FUN_654b_0ab2			w2d_recordStrategicBattle	340
@@ -8422,20 +8422,20 @@ warlords2-deluxe	2.2.3	654b:0cd9	FUN_654b_0cd9				164
 warlords2-deluxe	2.2.3	654b:0d7d	FUN_654b_0d7d				204
 warlords2-deluxe	2.2.3	654b:0e49	FUN_654b_0e49				5
 warlords2-deluxe	2.2.3	654b:0e4e	FUN_654b_0e4e				5
-warlords2-deluxe	2.2.3	6632:0000	FUN_6632_0000			consider_early_assault	518
-warlords2-deluxe	2.2.3	6632:0206	FUN_6632_0206				612
-warlords2-deluxe	2.2.3	6632:046a	FUN_6632_046a				244
-warlords2-deluxe	2.2.3	6632:055e	FUN_6632_055e				196
-warlords2-deluxe	2.2.3	6632:0622	FUN_6632_0622				369
-warlords2-deluxe	2.2.3	6632:0793	FUN_6632_0793				367
+warlords2-deluxe	2.2.3	6632:0000	FUN_6632_0000			w2d_considerNewAssault	518
+warlords2-deluxe	2.2.3	6632:0206	FUN_6632_0206			choose_assault_rally	612
+warlords2-deluxe	2.2.3	6632:046a	FUN_6632_046a			rank_assault_targets	244
+warlords2-deluxe	2.2.3	6632:055e	FUN_6632_055e			find_rival_stronghold	196
+warlords2-deluxe	2.2.3	6632:0622	FUN_6632_0622			measure_assault_routes	369
+warlords2-deluxe	2.2.3	6632:0793	FUN_6632_0793			roll_assault_policy	367
 warlords2-deluxe	2.2.3	6632:0902	FUN_6632_0902				72
 warlords2-deluxe	2.2.3	6632:094a	FUN_6632_094a				165
 warlords2-deluxe	2.2.3	6632:09ef	FUN_6632_09ef			w2d_resetAssaultPlanSlot	272
-warlords2-deluxe	2.2.3	6632:0aff	FUN_6632_0aff				188
+warlords2-deluxe	2.2.3	6632:0aff	FUN_6632_0aff			count_rival_neighbors	188
 warlords2-deluxe	2.2.3	6632:0bbb	FUN_6632_0bbb				121
-warlords2-deluxe	2.2.3	6632:0c34	FUN_6632_0c34				164
-warlords2-deluxe	2.2.3	6632:0cd8	FUN_6632_0cd8				692
-warlords2-deluxe	2.2.3	6632:0f8e	FUN_6632_0f8e			consider_early_assault	2418
+warlords2-deluxe	2.2.3	6632:0c34	FUN_6632_0c34			w2d_assignAssaultProduction	164
+warlords2-deluxe	2.2.3	6632:0cd8	FUN_6632_0cd8			w2d_assignAssaultProduction	692
+warlords2-deluxe	2.2.3	6632:0f8e	FUN_6632_0f8e			rank_assault_rivals	2418
 warlords2-deluxe	2.2.3	67c3:0000	FUN_67c3_0000				229
 warlords2-deluxe	2.2.3	67c3:00e5	FUN_67c3_00e5				150
 warlords2-deluxe	2.2.3	67c3:017b	FUN_67c3_017b				145
@@ -8505,7 +8505,7 @@ warlords2-deluxe	2.2.3	6fc3:00da	FUN_6fc3_00da				368
 warlords2-deluxe	2.2.3	6fc3:024a	FUN_6fc3_024a			w2d_findNearbyNeutralCities	271
 warlords2-deluxe	2.2.3	6fc3:0359	FUN_6fc3_0359				21
 warlords2-deluxe	2.2.3	6fc3:0417	FUN_6fc3_0417				867
-warlords2-deluxe	2.2.3	6fc3:077a	FUN_6fc3_077a				670
+warlords2-deluxe	2.2.3	6fc3:077a	FUN_6fc3_077a			dispatch_neutral_candidate	670
 warlords2-deluxe	2.2.3	6fc3:0a18	FUN_6fc3_0a18			w2d_findUnassignedNeutralCity	86
 warlords2-deluxe	2.2.3	6fc3:0a6e	FUN_6fc3_0a6e				202
 warlords2-deluxe	2.2.3	6fc3:0b38	FUN_6fc3_0b38			w2d_nearestPlayerArmyDistance	223
@@ -8572,7 +8572,7 @@ warlords2-deluxe	2.2.3	73a1:1ac6	FUN_73a1_1ac6				481
 warlords2-deluxe	2.2.3	73a1:1ca7	FUN_73a1_1ca7				165
 warlords2-deluxe	2.2.3	73a1:1d4c	FUN_73a1_1d4c				138
 warlords2-deluxe	2.2.3	7580:0000	FUN_7580_0000				466
-warlords2-deluxe	2.2.3	7580:01d2	FUN_7580_01d2				1642
+warlords2-deluxe	2.2.3	7580:01d2	FUN_7580_01d2			w2d_rateComputerProduction	1642
 warlords2-deluxe	2.2.3	7580:0919	FUN_7580_0919			w2d_resetComputerPlan	537
 warlords2-deluxe	2.2.3	7580:0b32	FUN_7580_0b32			w2d_markFlyerProduction	188
 warlords2-deluxe	2.2.3	7580:0bee	FUN_7580_0bee				232
@@ -10869,7 +10869,7 @@ warlords2-deluxe	2.2.4	654d:0699	FUN_654d_0699				35
 warlords2-deluxe	2.2.4	654d:06bc	FUN_654d_06bc				28
 warlords2-deluxe	2.2.4	654d:06d8	FUN_654d_06d8				133
 warlords2-deluxe	2.2.4	654d:075d	FUN_654d_075d				276
-warlords2-deluxe	2.2.4	654d:0907	FUN_654d_0907				196
+warlords2-deluxe	2.2.4	654d:0907	FUN_654d_0907			w2d_restoreAssaultRally	196
 warlords2-deluxe	2.2.4	654d:09cb	FUN_654d_09cb				185
 warlords2-deluxe	2.2.4	654d:0a84	FUN_654d_0a84				46
 warlords2-deluxe	2.2.4	654d:0ab2	FUN_654d_0ab2			w2d_recordStrategicBattle	340
@@ -10878,20 +10878,20 @@ warlords2-deluxe	2.2.4	654d:0cd9	FUN_654d_0cd9				164
 warlords2-deluxe	2.2.4	654d:0d7d	FUN_654d_0d7d				204
 warlords2-deluxe	2.2.4	654d:0e49	FUN_654d_0e49				5
 warlords2-deluxe	2.2.4	654d:0e4e	FUN_654d_0e4e				5
-warlords2-deluxe	2.2.4	6634:0000	FUN_6634_0000			consider_early_assault	518
-warlords2-deluxe	2.2.4	6634:0206	FUN_6634_0206				612
-warlords2-deluxe	2.2.4	6634:046a	FUN_6634_046a				244
-warlords2-deluxe	2.2.4	6634:055e	FUN_6634_055e				196
-warlords2-deluxe	2.2.4	6634:0622	FUN_6634_0622				369
-warlords2-deluxe	2.2.4	6634:0793	FUN_6634_0793				367
+warlords2-deluxe	2.2.4	6634:0000	FUN_6634_0000			w2d_considerNewAssault	518
+warlords2-deluxe	2.2.4	6634:0206	FUN_6634_0206			choose_assault_rally	612
+warlords2-deluxe	2.2.4	6634:046a	FUN_6634_046a			rank_assault_targets	244
+warlords2-deluxe	2.2.4	6634:055e	FUN_6634_055e			find_rival_stronghold	196
+warlords2-deluxe	2.2.4	6634:0622	FUN_6634_0622			measure_assault_routes	369
+warlords2-deluxe	2.2.4	6634:0793	FUN_6634_0793			roll_assault_policy	367
 warlords2-deluxe	2.2.4	6634:0902	FUN_6634_0902				72
 warlords2-deluxe	2.2.4	6634:094a	FUN_6634_094a				165
 warlords2-deluxe	2.2.4	6634:09ef	FUN_6634_09ef			w2d_resetAssaultPlanSlot	272
-warlords2-deluxe	2.2.4	6634:0aff	FUN_6634_0aff				188
+warlords2-deluxe	2.2.4	6634:0aff	FUN_6634_0aff			count_rival_neighbors	188
 warlords2-deluxe	2.2.4	6634:0bbb	FUN_6634_0bbb				121
-warlords2-deluxe	2.2.4	6634:0c34	FUN_6634_0c34				164
-warlords2-deluxe	2.2.4	6634:0cd8	FUN_6634_0cd8				692
-warlords2-deluxe	2.2.4	6634:0f8e	FUN_6634_0f8e			consider_early_assault	2418
+warlords2-deluxe	2.2.4	6634:0c34	FUN_6634_0c34			w2d_assignAssaultProduction	164
+warlords2-deluxe	2.2.4	6634:0cd8	FUN_6634_0cd8			w2d_assignAssaultProduction	692
+warlords2-deluxe	2.2.4	6634:0f8e	FUN_6634_0f8e			rank_assault_rivals	2418
 warlords2-deluxe	2.2.4	67c5:0000	FUN_67c5_0000				229
 warlords2-deluxe	2.2.4	67c5:00e5	FUN_67c5_00e5				150
 warlords2-deluxe	2.2.4	67c5:017b	FUN_67c5_017b				145
@@ -10962,7 +10962,7 @@ warlords2-deluxe	2.2.4	6fc5:024a	FUN_6fc5_024a			w2d_findNearbyNeutralCities	271
 warlords2-deluxe	2.2.4	6fc5:0359	FUN_6fc5_0359				21
 warlords2-deluxe	2.2.4	6fc5:03b8	caseD_1				95
 warlords2-deluxe	2.2.4	6fc5:0417	FUN_6fc5_0417				867
-warlords2-deluxe	2.2.4	6fc5:077a	FUN_6fc5_077a				670
+warlords2-deluxe	2.2.4	6fc5:077a	FUN_6fc5_077a			dispatch_neutral_candidate	670
 warlords2-deluxe	2.2.4	6fc5:0a18	FUN_6fc5_0a18			w2d_findUnassignedNeutralCity	86
 warlords2-deluxe	2.2.4	6fc5:0a6e	FUN_6fc5_0a6e				202
 warlords2-deluxe	2.2.4	6fc5:0b38	FUN_6fc5_0b38			w2d_nearestPlayerArmyDistance	223
@@ -11028,7 +11028,7 @@ warlords2-deluxe	2.2.4	73a3:1ac6	FUN_73a3_1ac6				481
 warlords2-deluxe	2.2.4	73a3:1ca7	FUN_73a3_1ca7				165
 warlords2-deluxe	2.2.4	73a3:1d4c	FUN_73a3_1d4c				138
 warlords2-deluxe	2.2.4	7582:0000	FUN_7582_0000				466
-warlords2-deluxe	2.2.4	7582:01d2	FUN_7582_01d2				1642
+warlords2-deluxe	2.2.4	7582:01d2	FUN_7582_01d2			w2d_rateComputerProduction	1642
 warlords2-deluxe	2.2.4	7582:0919	FUN_7582_0919			w2d_resetComputerPlan	537
 warlords2-deluxe	2.2.4	7582:0b32	FUN_7582_0b32			w2d_markFlyerProduction	188
 warlords2-deluxe	2.2.4	7582:0bee	FUN_7582_0bee				232
@@ -13352,7 +13352,7 @@ warlords2-deluxe	2.2.4-fast-pc	654d:0699	FUN_654d_0699				35
 warlords2-deluxe	2.2.4-fast-pc	654d:06bc	FUN_654d_06bc				28
 warlords2-deluxe	2.2.4-fast-pc	654d:06d8	FUN_654d_06d8				133
 warlords2-deluxe	2.2.4-fast-pc	654d:075d	FUN_654d_075d				276
-warlords2-deluxe	2.2.4-fast-pc	654d:0907	FUN_654d_0907				196
+warlords2-deluxe	2.2.4-fast-pc	654d:0907	FUN_654d_0907			w2d_restoreAssaultRally	196
 warlords2-deluxe	2.2.4-fast-pc	654d:09cb	FUN_654d_09cb				185
 warlords2-deluxe	2.2.4-fast-pc	654d:0a84	FUN_654d_0a84				46
 warlords2-deluxe	2.2.4-fast-pc	654d:0ab2	FUN_654d_0ab2			w2d_recordStrategicBattle	340
@@ -13361,20 +13361,20 @@ warlords2-deluxe	2.2.4-fast-pc	654d:0cd9	FUN_654d_0cd9				164
 warlords2-deluxe	2.2.4-fast-pc	654d:0d7d	FUN_654d_0d7d				204
 warlords2-deluxe	2.2.4-fast-pc	654d:0e49	FUN_654d_0e49				5
 warlords2-deluxe	2.2.4-fast-pc	654d:0e4e	FUN_654d_0e4e				5
-warlords2-deluxe	2.2.4-fast-pc	6634:0000	FUN_6634_0000			consider_early_assault	518
-warlords2-deluxe	2.2.4-fast-pc	6634:0206	FUN_6634_0206				612
-warlords2-deluxe	2.2.4-fast-pc	6634:046a	FUN_6634_046a				244
-warlords2-deluxe	2.2.4-fast-pc	6634:055e	FUN_6634_055e				196
-warlords2-deluxe	2.2.4-fast-pc	6634:0622	FUN_6634_0622				369
-warlords2-deluxe	2.2.4-fast-pc	6634:0793	FUN_6634_0793				367
+warlords2-deluxe	2.2.4-fast-pc	6634:0000	FUN_6634_0000			w2d_considerNewAssault	518
+warlords2-deluxe	2.2.4-fast-pc	6634:0206	FUN_6634_0206			choose_assault_rally	612
+warlords2-deluxe	2.2.4-fast-pc	6634:046a	FUN_6634_046a			rank_assault_targets	244
+warlords2-deluxe	2.2.4-fast-pc	6634:055e	FUN_6634_055e			find_rival_stronghold	196
+warlords2-deluxe	2.2.4-fast-pc	6634:0622	FUN_6634_0622			measure_assault_routes	369
+warlords2-deluxe	2.2.4-fast-pc	6634:0793	FUN_6634_0793			roll_assault_policy	367
 warlords2-deluxe	2.2.4-fast-pc	6634:0902	FUN_6634_0902				72
 warlords2-deluxe	2.2.4-fast-pc	6634:094a	FUN_6634_094a				165
 warlords2-deluxe	2.2.4-fast-pc	6634:09ef	FUN_6634_09ef			w2d_resetAssaultPlanSlot	272
-warlords2-deluxe	2.2.4-fast-pc	6634:0aff	FUN_6634_0aff				188
+warlords2-deluxe	2.2.4-fast-pc	6634:0aff	FUN_6634_0aff			count_rival_neighbors	188
 warlords2-deluxe	2.2.4-fast-pc	6634:0bbb	FUN_6634_0bbb				121
-warlords2-deluxe	2.2.4-fast-pc	6634:0c34	FUN_6634_0c34				164
-warlords2-deluxe	2.2.4-fast-pc	6634:0cd8	FUN_6634_0cd8				692
-warlords2-deluxe	2.2.4-fast-pc	6634:0f8e	FUN_6634_0f8e			consider_early_assault	2418
+warlords2-deluxe	2.2.4-fast-pc	6634:0c34	FUN_6634_0c34			w2d_assignAssaultProduction	164
+warlords2-deluxe	2.2.4-fast-pc	6634:0cd8	FUN_6634_0cd8			w2d_assignAssaultProduction	692
+warlords2-deluxe	2.2.4-fast-pc	6634:0f8e	FUN_6634_0f8e			rank_assault_rivals	2418
 warlords2-deluxe	2.2.4-fast-pc	67c5:0000	FUN_67c5_0000				229
 warlords2-deluxe	2.2.4-fast-pc	67c5:00e5	FUN_67c5_00e5				150
 warlords2-deluxe	2.2.4-fast-pc	67c5:017b	FUN_67c5_017b				145
@@ -13444,7 +13444,7 @@ warlords2-deluxe	2.2.4-fast-pc	6fc5:00da	FUN_6fc5_00da				368
 warlords2-deluxe	2.2.4-fast-pc	6fc5:024a	FUN_6fc5_024a			w2d_findNearbyNeutralCities	271
 warlords2-deluxe	2.2.4-fast-pc	6fc5:0359	FUN_6fc5_0359				21
 warlords2-deluxe	2.2.4-fast-pc	6fc5:0417	FUN_6fc5_0417				867
-warlords2-deluxe	2.2.4-fast-pc	6fc5:077a	FUN_6fc5_077a				670
+warlords2-deluxe	2.2.4-fast-pc	6fc5:077a	FUN_6fc5_077a			dispatch_neutral_candidate	670
 warlords2-deluxe	2.2.4-fast-pc	6fc5:0a18	FUN_6fc5_0a18			w2d_findUnassignedNeutralCity	86
 warlords2-deluxe	2.2.4-fast-pc	6fc5:0a6e	FUN_6fc5_0a6e				202
 warlords2-deluxe	2.2.4-fast-pc	6fc5:0b38	FUN_6fc5_0b38			w2d_nearestPlayerArmyDistance	223
@@ -13510,7 +13510,7 @@ warlords2-deluxe	2.2.4-fast-pc	73a3:1ac6	FUN_73a3_1ac6				481
 warlords2-deluxe	2.2.4-fast-pc	73a3:1ca7	FUN_73a3_1ca7				165
 warlords2-deluxe	2.2.4-fast-pc	73a3:1d4c	FUN_73a3_1d4c				138
 warlords2-deluxe	2.2.4-fast-pc	7582:0000	FUN_7582_0000				466
-warlords2-deluxe	2.2.4-fast-pc	7582:01d2	FUN_7582_01d2				1642
+warlords2-deluxe	2.2.4-fast-pc	7582:01d2	FUN_7582_01d2			w2d_rateComputerProduction	1642
 warlords2-deluxe	2.2.4-fast-pc	7582:0919	FUN_7582_0919			w2d_resetComputerPlan	537
 warlords2-deluxe	2.2.4-fast-pc	7582:0b32	FUN_7582_0b32			w2d_markFlyerProduction	188
 warlords2-deluxe	2.2.4-fast-pc	7582:0bee	FUN_7582_0bee				232
@@ -15801,7 +15801,7 @@ warlords2-deluxe	2.2.5-demo	6537:0699	FUN_6537_0699				35
 warlords2-deluxe	2.2.5-demo	6537:06bc	FUN_6537_06bc				28
 warlords2-deluxe	2.2.5-demo	6537:06d8	FUN_6537_06d8				133
 warlords2-deluxe	2.2.5-demo	6537:075d	FUN_6537_075d				276
-warlords2-deluxe	2.2.5-demo	6537:0907	FUN_6537_0907				196
+warlords2-deluxe	2.2.5-demo	6537:0907	FUN_6537_0907			w2d_restoreAssaultRally	196
 warlords2-deluxe	2.2.5-demo	6537:09cb	FUN_6537_09cb				185
 warlords2-deluxe	2.2.5-demo	6537:0a84	FUN_6537_0a84				46
 warlords2-deluxe	2.2.5-demo	6537:0ab2	FUN_6537_0ab2			w2d_recordStrategicBattle	340
@@ -15810,20 +15810,20 @@ warlords2-deluxe	2.2.5-demo	6537:0cd9	FUN_6537_0cd9				164
 warlords2-deluxe	2.2.5-demo	6537:0d7d	FUN_6537_0d7d				204
 warlords2-deluxe	2.2.5-demo	6537:0e49	FUN_6537_0e49				5
 warlords2-deluxe	2.2.5-demo	6537:0e4e	FUN_6537_0e4e				5
-warlords2-deluxe	2.2.5-demo	661e:0000	FUN_661e_0000			consider_early_assault	518
-warlords2-deluxe	2.2.5-demo	661e:0206	FUN_661e_0206				612
-warlords2-deluxe	2.2.5-demo	661e:046a	FUN_661e_046a				244
-warlords2-deluxe	2.2.5-demo	661e:055e	FUN_661e_055e				196
-warlords2-deluxe	2.2.5-demo	661e:0622	FUN_661e_0622				369
-warlords2-deluxe	2.2.5-demo	661e:0793	FUN_661e_0793				367
+warlords2-deluxe	2.2.5-demo	661e:0000	FUN_661e_0000			w2d_considerNewAssault	518
+warlords2-deluxe	2.2.5-demo	661e:0206	FUN_661e_0206			choose_assault_rally	612
+warlords2-deluxe	2.2.5-demo	661e:046a	FUN_661e_046a			rank_assault_targets	244
+warlords2-deluxe	2.2.5-demo	661e:055e	FUN_661e_055e			find_rival_stronghold	196
+warlords2-deluxe	2.2.5-demo	661e:0622	FUN_661e_0622			measure_assault_routes	369
+warlords2-deluxe	2.2.5-demo	661e:0793	FUN_661e_0793			roll_assault_policy	367
 warlords2-deluxe	2.2.5-demo	661e:0902	FUN_661e_0902				72
 warlords2-deluxe	2.2.5-demo	661e:094a	FUN_661e_094a				165
 warlords2-deluxe	2.2.5-demo	661e:09ef	FUN_661e_09ef			w2d_resetAssaultPlanSlot	272
-warlords2-deluxe	2.2.5-demo	661e:0aff	FUN_661e_0aff				188
+warlords2-deluxe	2.2.5-demo	661e:0aff	FUN_661e_0aff			count_rival_neighbors	188
 warlords2-deluxe	2.2.5-demo	661e:0bbb	FUN_661e_0bbb				121
-warlords2-deluxe	2.2.5-demo	661e:0c34	FUN_661e_0c34				164
-warlords2-deluxe	2.2.5-demo	661e:0cd8	FUN_661e_0cd8				692
-warlords2-deluxe	2.2.5-demo	661e:0f8e	FUN_661e_0f8e			consider_early_assault	2418
+warlords2-deluxe	2.2.5-demo	661e:0c34	FUN_661e_0c34			w2d_assignAssaultProduction	164
+warlords2-deluxe	2.2.5-demo	661e:0cd8	FUN_661e_0cd8			w2d_assignAssaultProduction	692
+warlords2-deluxe	2.2.5-demo	661e:0f8e	FUN_661e_0f8e			rank_assault_rivals	2418
 warlords2-deluxe	2.2.5-demo	67af:0000	FUN_67af_0000				229
 warlords2-deluxe	2.2.5-demo	67af:00e5	FUN_67af_00e5				150
 warlords2-deluxe	2.2.5-demo	67af:017b	FUN_67af_017b				145
@@ -15893,7 +15893,7 @@ warlords2-deluxe	2.2.5-demo	6faf:00da	FUN_6faf_00da				368
 warlords2-deluxe	2.2.5-demo	6faf:024a	FUN_6faf_024a			w2d_findNearbyNeutralCities	271
 warlords2-deluxe	2.2.5-demo	6faf:0359	FUN_6faf_0359				190
 warlords2-deluxe	2.2.5-demo	6faf:0417	FUN_6faf_0417				867
-warlords2-deluxe	2.2.5-demo	6faf:077a	FUN_6faf_077a				670
+warlords2-deluxe	2.2.5-demo	6faf:077a	FUN_6faf_077a			dispatch_neutral_candidate	670
 warlords2-deluxe	2.2.5-demo	6faf:0a18	FUN_6faf_0a18			w2d_findUnassignedNeutralCity	86
 warlords2-deluxe	2.2.5-demo	6faf:0a6e	FUN_6faf_0a6e				202
 warlords2-deluxe	2.2.5-demo	6faf:0b38	FUN_6faf_0b38			w2d_nearestPlayerArmyDistance	223
@@ -15954,7 +15954,7 @@ warlords2-deluxe	2.2.5-demo	738d:1ac6	FUN_738d_1ac6				481
 warlords2-deluxe	2.2.5-demo	738d:1ca7	FUN_738d_1ca7				165
 warlords2-deluxe	2.2.5-demo	738d:1d4c	FUN_738d_1d4c				138
 warlords2-deluxe	2.2.5-demo	756c:0000	FUN_756c_0000				466
-warlords2-deluxe	2.2.5-demo	756c:01d2	FUN_756c_01d2				1642
+warlords2-deluxe	2.2.5-demo	756c:01d2	FUN_756c_01d2			w2d_rateComputerProduction	1642
 warlords2-deluxe	2.2.5-demo	756c:0919	FUN_756c_0919			w2d_resetComputerPlan	537
 warlords2-deluxe	2.2.5-demo	756c:0b32	FUN_756c_0b32			w2d_markFlyerProduction	188
 warlords2-deluxe	2.2.5-demo	756c:0bee	FUN_756c_0bee				232
@@ -18230,7 +18230,7 @@ warlords2-deluxe	2.2.6	6576:0699	FUN_6576_0699				35
 warlords2-deluxe	2.2.6	6576:06bc	FUN_6576_06bc				28
 warlords2-deluxe	2.2.6	6576:06d8	FUN_6576_06d8				133
 warlords2-deluxe	2.2.6	6576:075d	FUN_6576_075d				276
-warlords2-deluxe	2.2.6	6576:0907	FUN_6576_0907				196
+warlords2-deluxe	2.2.6	6576:0907	FUN_6576_0907			w2d_restoreAssaultRally	196
 warlords2-deluxe	2.2.6	6576:09cb	FUN_6576_09cb				185
 warlords2-deluxe	2.2.6	6576:0a84	FUN_6576_0a84				46
 warlords2-deluxe	2.2.6	6576:0ab2	FUN_6576_0ab2			w2d_recordStrategicBattle	340
@@ -18239,20 +18239,20 @@ warlords2-deluxe	2.2.6	6576:0cd9	FUN_6576_0cd9				164
 warlords2-deluxe	2.2.6	6576:0d7d	FUN_6576_0d7d				204
 warlords2-deluxe	2.2.6	6576:0e49	FUN_6576_0e49				5
 warlords2-deluxe	2.2.6	6576:0e4e	FUN_6576_0e4e				5
-warlords2-deluxe	2.2.6	665d:0000	FUN_665d_0000			consider_early_assault	518
-warlords2-deluxe	2.2.6	665d:0206	FUN_665d_0206				612
-warlords2-deluxe	2.2.6	665d:046a	FUN_665d_046a				244
-warlords2-deluxe	2.2.6	665d:055e	FUN_665d_055e				196
-warlords2-deluxe	2.2.6	665d:0622	FUN_665d_0622				369
-warlords2-deluxe	2.2.6	665d:0793	FUN_665d_0793				367
+warlords2-deluxe	2.2.6	665d:0000	FUN_665d_0000			w2d_considerNewAssault	518
+warlords2-deluxe	2.2.6	665d:0206	FUN_665d_0206			choose_assault_rally	612
+warlords2-deluxe	2.2.6	665d:046a	FUN_665d_046a			rank_assault_targets	244
+warlords2-deluxe	2.2.6	665d:055e	FUN_665d_055e			find_rival_stronghold	196
+warlords2-deluxe	2.2.6	665d:0622	FUN_665d_0622			measure_assault_routes	369
+warlords2-deluxe	2.2.6	665d:0793	FUN_665d_0793			roll_assault_policy	367
 warlords2-deluxe	2.2.6	665d:0902	FUN_665d_0902				72
 warlords2-deluxe	2.2.6	665d:094a	FUN_665d_094a				165
 warlords2-deluxe	2.2.6	665d:09ef	FUN_665d_09ef			w2d_resetAssaultPlanSlot	272
-warlords2-deluxe	2.2.6	665d:0aff	FUN_665d_0aff				188
+warlords2-deluxe	2.2.6	665d:0aff	FUN_665d_0aff			count_rival_neighbors	188
 warlords2-deluxe	2.2.6	665d:0bbb	FUN_665d_0bbb				121
-warlords2-deluxe	2.2.6	665d:0c34	FUN_665d_0c34				164
-warlords2-deluxe	2.2.6	665d:0cd8	FUN_665d_0cd8				692
-warlords2-deluxe	2.2.6	665d:0f8e	FUN_665d_0f8e			consider_early_assault	2418
+warlords2-deluxe	2.2.6	665d:0c34	FUN_665d_0c34			w2d_assignAssaultProduction	164
+warlords2-deluxe	2.2.6	665d:0cd8	FUN_665d_0cd8			w2d_assignAssaultProduction	692
+warlords2-deluxe	2.2.6	665d:0f8e	FUN_665d_0f8e			rank_assault_rivals	2418
 warlords2-deluxe	2.2.6	67ee:0000	FUN_67ee_0000				229
 warlords2-deluxe	2.2.6	67ee:00e5	FUN_67ee_00e5				150
 warlords2-deluxe	2.2.6	67ee:017b	FUN_67ee_017b				145
@@ -18322,7 +18322,7 @@ warlords2-deluxe	2.2.6	6fee:00da	FUN_6fee_00da				23
 warlords2-deluxe	2.2.6	6fee:024a	FUN_6fee_024a			w2d_findNearbyNeutralCities	271
 warlords2-deluxe	2.2.6	6fee:0359	FUN_6fee_0359				190
 warlords2-deluxe	2.2.6	6fee:0417	FUN_6fee_0417				867
-warlords2-deluxe	2.2.6	6fee:077a	FUN_6fee_077a				670
+warlords2-deluxe	2.2.6	6fee:077a	FUN_6fee_077a			dispatch_neutral_candidate	670
 warlords2-deluxe	2.2.6	6fee:0a18	FUN_6fee_0a18			w2d_findUnassignedNeutralCity	86
 warlords2-deluxe	2.2.6	6fee:0a6e	FUN_6fee_0a6e				202
 warlords2-deluxe	2.2.6	6fee:0b38	FUN_6fee_0b38			w2d_nearestPlayerArmyDistance	223
@@ -18383,7 +18383,7 @@ warlords2-deluxe	2.2.6	73cc:1ac6	FUN_73cc_1ac6				481
 warlords2-deluxe	2.2.6	73cc:1ca7	FUN_73cc_1ca7				165
 warlords2-deluxe	2.2.6	73cc:1d4c	FUN_73cc_1d4c				138
 warlords2-deluxe	2.2.6	75ab:0000	FUN_75ab_0000				466
-warlords2-deluxe	2.2.6	75ab:01d2	FUN_75ab_01d2				1642
+warlords2-deluxe	2.2.6	75ab:01d2	FUN_75ab_01d2			w2d_rateComputerProduction	1642
 warlords2-deluxe	2.2.6	75ab:0919	FUN_75ab_0919			w2d_resetComputerPlan	537
 warlords2-deluxe	2.2.6	75ab:0b32	FUN_75ab_0b32			w2d_markFlyerProduction	188
 warlords2-deluxe	2.2.6	75ab:0bee	FUN_75ab_0bee				232

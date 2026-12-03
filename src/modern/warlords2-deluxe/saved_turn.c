@@ -1,4 +1,5 @@
 #include "saved_player.h"
+#include "computer_assault.h"
 #include "first_turn.h"
 #include "deluxe.h"
 #include <string.h>
@@ -310,7 +311,8 @@ static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
         }
     }
     /* The visible-map computer close skips the outgoing human visibility update. */
-    if (!computer_finished) {
+    if (computer_finished) w2d_restoreAssaultRally(s);
+    else {
         for (unsigned i = 0; i < 17472u; ++i)
             if (p->roads[i] & 32)
                 p->visibility[i] |= (uint8_t)(1u << side);

@@ -69,17 +69,22 @@ int16_t w2d_findNearbyNeutralCities(const W2DSavedCitySession *s, int16_t origin
 
 /* On the path with no active assault groups the production pass still evaluates
    the strongest eight cities and clears the previous special-production marks. */
-static void rate_unassigned_cities(W2DSavedCitySession *s, uint8_t *plan)
+void w2d_rateComputerProduction(W2DSavedCitySession *s, int active_assault)
 {
     int best[8]={0};
-    int side=s->world.side, cities=w2d_savedWord(plan+2);
+    int side=s->world.side;
+    uint8_t *plan=s->player->plans[side].bytes;
+    int cities=w2d_savedWord(plan+2);
     int advantage=w2d_savedWord(s->player->state+0xf0+2*side);
     memset(plan+0x3a,0,8);
     for (int i=s->game.city_count; i-- > 0;) {
         const W2DCityRecord *city=s->game.cities+i;
         if (city->bytes[21]!=side) continue;
         plan[0x11e+i]&=0x37;
-        if (plan[0x56+i]==7) { plan[0x56+i]=8; continue; }
+        if (plan[0x56+i]==7) {
+            if (!active_assault) plan[0x56+i]=8;
+            continue;
+        }
         int type=w2d_bestCityProductionType(city,3,s->player->attributes,advantage);
         if (type<0) continue;
         int slot=w2d_findCityProductionSlot(city,(int16_t)type);
@@ -230,7 +235,7 @@ int w2d_processStandingArmyOrders(W2DSavedCitySession *s)
         int groups=w2d_savedWord(plan->bytes+0x24a);
         if (groups<0 || groups>4) return 0;
         for (int j=0; j<groups; ++j) if (w2d_savedWord(plan->bytes+0x24c+0x5c*j)) return 0;
-        rate_unassigned_cities(s,plan->bytes);
+        w2d_rateComputerProduction(s,0);
     }
     for (int i=s->map.army_count; i-- > 0;) {
         W2DArmy *army=s->map.armies+i;
@@ -270,23 +275,25 @@ static void write_word(uint8_t *p, unsigned n)
     p[1]=(uint8_t)(n>>8);
 }
 
-/* The formation table keeps zero defenders on the first corner when a city
-   has up to two ordinary units. Larger rosters use separate placement rules. */
+/* Two ordinary units fit on the main square in any supported posture.
+   Neutral dispatch cities place up to eight there before using another corner. */
 typedef struct {
     int count;
-    int16_t units[2];
+    int16_t units[8];
 } W2DSmallGarrison;
 
 static int collect_small_garrison(const W2DSavedCitySession *s, int city, W2DSmallGarrison *garrison)
 {
     W2DPoint at=s->game.movement_cities[city].position;
+    int posture=s->player->plans[s->world.side].bytes[0x56+city];
+    int capacity=(posture==2 || posture==3) ? 8 : 2;
     garrison->count=0;
     for (int i=s->map.army_count; i-- > 0;) {
         const W2DArmy *army=s->map.armies+i;
         if (army->position.x<at.x || army->position.x>at.x+1 ||
             army->position.y<at.y || army->position.y>at.y+1) continue;
         int task=army->bytes14to17[0]&15;
-        if (garrison->count==2 || army->owner!=s->world.side ||
+        if (garrison->count==capacity || army->owner!=s->world.side ||
             army->type<0 || army->type>=28 || task>1) return 0;
         garrison->units[garrison->count++]=(int16_t)i;
     }
@@ -371,7 +378,7 @@ int w2d_evaluateComputerCities(W2DSavedCitySession *s)
     W2DSmallGarrison garrisons[100];
     for (int i=0; i<s->game.city_count; ++i) {
         if (s->game.cities[i].bytes[21]==side && !(p[0x11e+i]&4)) {
-            if (p[0xba+i]>=8 || p[0x56+i]>5 || w2d_savedWord(player->state+0x128) ||
+            if (p[0xba+i]>=8 || (p[0x56+i]>5 && p[0x56+i]!=8) || w2d_savedWord(player->state+0x128) ||
                 !collect_small_garrison(s,i,&garrisons[i])) return 0;
         }
         for (int j=0; j<4; ++j) {

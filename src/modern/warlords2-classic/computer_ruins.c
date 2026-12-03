@@ -3,6 +3,7 @@
 #include "computer.h"
 #include "groups.h"
 #include "production.h"
+#include "quests.h"
 #include "search.h"
 #include <string.h>
 
@@ -524,6 +525,45 @@ int w2c_findScoutAssault(W2cTurn *turn, int index, W2cPoint nearby)
     return w2c_estimateComputerCityAttack(turn, city) >= threshold ? city : -1;
 }
 
+static int visit_scout_temple(W2cTurn *turn, W2cSelectedArmy *army, W2cPoint nearby)
+{
+    W2cArmyWorld *world = turn->world;
+    int site = w2c_siteAt(world, nearby);
+    uint16_t tile = world->tiles[square(nearby)];
+    int owner = (tile >> 8) & 15;
+    if (site < 0 || world->sites[site].type != 1 || (owner != 15 && owner != army->owner))
+        return 0;
+    int temple = 0;
+    for (int i = 0; i < site; ++i)
+        temple += world->sites[i].type == 1;
+    if (temple >= 4 || (army->flags & (2U << temple)))
+        return 0;
+
+    army->orders = (army->orders & 0xf0) | 4;
+    army->vector &= 1;
+    army->flags &= (uint16_t)~0xa0U;
+    if (w2c_marchComputerStack(turn, nearby, 0) == 1)
+        return 0;
+    if (army->position.x == nearby.x && army->position.y == nearby.y) {
+        if (army->movement_points > 0) {
+            world->selection->leader = army;
+            if (army->type != 28 || !(tile & 0x4000))
+                w2c_blessArmiesAtTemple(turn, (int16_t)site);
+            if (army->type == 28) {
+                if (turn->hide_sites && !turn->computer->quest_active[army->owner])
+                    w2c_assignTempleQuest(turn, 1);
+                army->flags &= (uint16_t)~0x40U;
+            }
+        }
+    } else if (army->flags & 0x1000) {
+        army->flags |= (uint16_t)(2U << temple);
+    }
+    army->flags |= 0x20;
+    army->orders &= 0xf0;
+    army->vector &= 1;
+    return 1;
+}
+
 static void send_ruin_scout(W2cTurn *turn, int index, int city)
 {
     W2cArmyWorld *world = turn->world;
@@ -543,27 +583,8 @@ static void send_ruin_scout(W2cTurn *turn, int index, int city)
             return;
         }
     }
-    if (priority == 2 && frontier) {
-        int site = w2c_siteAt(world, nearby);
-        int owner = (world->tiles[square(nearby)] >> 8) & 15;
-        if (site >= 0 && world->sites[site].type == 1 && (owner == 15 || owner == army->owner)) {
-            int temple = 0;
-            for (int i = 0; i < site; ++i)
-                temple += world->sites[i].type == 1;
-            if (temple >= 4 || (army->flags & (2U << temple)))
-                goto frontier_move;
-            int result = w2c_marchComputerStack(turn, nearby, 0);
-            if (result != 1) {
-                if (army->position.x == nearby.x && army->position.y == nearby.y && army->movement_points > 0) {
-                    selection->leader = army;
-                    w2c_blessArmiesAtTemple(turn, (int16_t)site);
-                }
-                army->flags |= 0x20;
-                goto finish_order;
-            }
-        }
-    }
-frontier_move:
+    if (priority == 2 && frontier && visit_scout_temple(turn, army, nearby))
+        goto finish_order;
     selection->leader = army;
     int rejected = 1;
     int found = frontier || (turn->unit_traits[6 * army->type] && find_hidden_city(turn, army->position, &destination));

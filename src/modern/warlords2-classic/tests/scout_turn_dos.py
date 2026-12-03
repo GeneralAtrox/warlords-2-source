@@ -9,7 +9,7 @@ from unicorn import UC_HOOK_CODE
 from unicorn.x86_const import UC_X86_REG_SP
 import struct
 
-from army_movement_dos import Event
+from army_movement_dos import Event, Site
 from combat_dos import Combat, HeroBattleRecords
 from compare_dos import Cache, Move, Point, STACK, VERSIONS, WORD
 from computer_dos import Computer, ComputerDOS
@@ -24,6 +24,24 @@ from turn_dos import Item, PT
 PHASE = {"1.02": "5ad0:0284", "1.02a": "5a90:0291", "1.11": "5c85:0284"}
 ESTIMATE = {"1.02": "623c:15c5", "1.02a": "61ff:15cc", "1.11": "6470:15cc"}
 ARBITRATION = {"1.02": "6087:1348", "1.02a": "604a:1348", "1.11": "628c:15d8"}
+
+
+def restore_scout_temple(dos, worker):
+    dos.alias("scoutSite", worker, 2)
+    dos.alias("visitScoutSite", "scoutSite", 6)
+    dos.alias("scoutHeroSite", "scoutSite", 5)
+    dos.alias("scoutBlessing", "visitScoutSite", 1)
+    dos.alias("scoutBlessingExperience", "scoutBlessing", 4)
+    dos.alias("scoutSiteAt", "scoutSite", 0)
+    dos.alias("scoutTempleMask", "scoutSite", 1)
+    dos.alias("scoutTempleIndex", "scoutTempleMask", 0)
+    for name in ("scoutSite", "scoutSiteAt", "scoutTempleMask", "scoutTempleIndex", "scoutBlessing",
+                 "scoutBlessingExperience"):
+        dos.load(name)
+    dos.load("scoutHeroSite", 0x182F if dos.version == "1.02a" else None)
+    dos.load("visitScoutSite", 0x1AB)
+    for index in (5, 6, 7, 8, 10, 11):
+        dos.omit("scoutBlessing", index)
 
 
 def compare(lib, binary, edition, analysis, install):
@@ -44,17 +62,21 @@ def compare(lib, binary, edition, analysis, install):
     for name in ("searchPhase", "scout", "selectScout", "worker", "scanScout", "moveScout", "hiddenCities",
                  "cityScout", "siteScout", "selectForMove", "revealScout", "pickupScout", "visibleNearArmy", "heroFlightItems"):
         dos.load(name)
+    restore_scout_temple(dos, "worker")
     # Remove presentation after the original selection and march, while keeping state and RNG paths.
     for idx in range(4, len(dos.edges_from("selectForMove"))):
         dos.omit("selectForMove", idx)
-    for idx in (2, 11 if edition == "1.11" else 7):
-        dos.omit("marchComputerStack", idx)
+    march_calls = len(dos.edges_from("marchComputerStack"))
+    dos.alias("markScoutMoved", "marchComputerStack", march_calls - 2)
+    dos.load("markScoutMoved")
+    dos.omit("markScoutMoved", 0)
+    dos.omit("marchComputerStack", march_calls - 1)
     rng_state = prepare(dos, binary, analysis)
     scenario = install / "ERYTHEA/ERYTHEA.SCN"
     side = 2
     trace = deque(maxlen=20)
     dos.cpu.hook_add(UC_HOOK_CODE, lambda _, pc, *_args: trace.append(hex(pc)))
-    for case in range(4):
+    for case in range(10):
         r = Round(dos, scenario, "shipped")
         ai, rng = Computer(), Random(77 + case)
         ai.rng, r.turn.computer = ct.pointer(rng), ct.addressof(ai)
@@ -94,8 +116,35 @@ def compare(lib, binary, edition, analysis, install):
             army.home_city, army.experience, army.strength = 0, 0, 5 if i > 2 else 3
             r.tiles[army.position.y * 112 + army.position.x] = 0x1207
             overlay[army.position.y * 112 + army.position.x] = 32
+        if case >= 4:
+            x = 33 if case in (5, 9) else 32
+            r.world.sites = (Site * 1)(Site(Point(x, 30), 1))
+            r.world.site_count = 1
+            r.armies[0].points = 2 if case in (5, 6, 9) else 3
+            if case == 6:
+                r.armies[0].flags |= 2
+            r.tiles[30 * 112 + x] = 0x0F09
+            overlay[30 * 112 + x] = 32
+            dos.cpu.mem_write(dos.map_data + 0x80F, struct.pack("<hhh20xB", 1, x, 30, 1))
+        if case in (7, 8):
+            combat, heroes = Combat(), HeroBattleRecords()
+            combat.heroes, ai.combat = ct.pointer(heroes), ct.addressof(combat)
+            r.armies[0].type = 28
+            ai.player[side].role[0] = 4
+            r.write_word(0x11E, 0)
+            dos.cpu.mem_write(dos.map_data + 0x5E3, bytes(heroes.advancement))
+            if case == 8:
+                r.tiles[30 * 112 + x] |= 0x4000
         r.strength[side * 29 + 19], r.strength[side * 29 + 28] = 5, 9
         landscape, weights = (U8 * CELLS)(*([17] * CELLS)), (WORD * CELLS)()
+        if case == 9:
+            flight[19] = r.traits[6 * 19] = 0
+            r.classes[8] = 3
+            r.tiles[30 * 112 + 32] = 0x0F08
+            landscape[:] = bytes(CELLS)
+            for column in range(30, 34):
+                landscape[column * 156 + 30] = 17
+            landscape[32 * 156 + 30] = 25
         costs, cache, move = (WORD * 12)(*([1] * 12)), Cache(), Move()
         r.sys.cache, r.sys.terrain, r.sys.weights, r.sys.map.cost = ct.pointer(cache), landscape, weights, costs
         r.sys.ready = 1
@@ -127,7 +176,7 @@ def compare(lib, binary, edition, analysis, install):
             return 0xFFFFFFFF if event == 8 else 0
 
         r.world.event = Event(reveal)
-        for phase in range(2 if case >= 2 else 1):
+        for phase in range(2 if case in (2, 3) else 1):
             if phase:
                 r.turn.round += 1
                 r.write_word(0x135, r.turn.round)
@@ -151,7 +200,13 @@ def compare(lib, binary, edition, analysis, install):
             assert dos.cpu.mem_read(dos.visible, CELLS) == bytes(overlay), (label, "visibility")
             assert dos.cpu.mem_read(dos.tile_base, 2 * CELLS) == bytes(r.tiles), (label, "map")
             assert dos.cpu.mem_read(rng_state, 4) == bytes(rng), (label, "RNG")
-    print(edition, "six original scouting phases matched, including two consecutive moving turns", flush=True)
+            if case in (7, 8):
+                assert dos.cpu.mem_read(dos.map_data + 0x5E3, len(heroes.advancement)) == bytes(heroes.advancement)
+            if case == 9:
+                army = r.armies[0]
+                assert army.flags & 0x1002 == 0x1002 and army.strength == 3, (
+                    label, army.position.x, army.position.y, hex(army.flags), army.points, army.strength)
+    print(edition, "twelve original scouting phases matched, including ordinary and hero temple visits", flush=True)
     compare_assaults(lib, dos, scenario, install, rng_state)
 
 

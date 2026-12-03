@@ -16,6 +16,7 @@ from computer_dos import Player, equal
 from gameplay_dos import CELLS, U8
 from new_world_dos import check
 from production_dos import army_bytes
+from scout_turn_dos import restore_scout_temple
 from turn_dos import PT
 
 
@@ -53,6 +54,7 @@ class CampaignDOS(AssaultPlanDOS):
         # The scout selector also consults the display fog mask.
         self.alias("displayFogMask", "selectGroup", 8)
         self.load("displayFogMask")
+        restore_scout_temple(self, "send_ruin_scout")
         reached = []
         def on_computer(cpu, *_):
             side = self.word(self.side)

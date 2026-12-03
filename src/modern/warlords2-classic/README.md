@@ -309,7 +309,7 @@ In all three originals, army 5 starts at (51,50), reaches (41,54) with three mov
 
 This path covers ordinary garrisons and solo expeditions against passive neutrals. On hidden maps, the computer considers the neutral cities it can reach and can send extra garrison units to scout. If a neutral destination remains undiscovered, the city's production can switch to flying units. Hero orders, contested or over-capacity garrisons, late disbanding, multi-army expeditions and broader diplomacy remain partial. The save adapter restores opponent histories for human play. Resuming computer turns also requires their strategy records and region graph.
 
-The campaign replay matches five complete rounds each of Sorcery and Dragon in 1.02, 1.02a and 1.11, with side 0 under human control. It compares the computer turns and each return to the human player, including army records, city production, diplomacy, losses, strategy, random state and the persistent exploration mask for all sides. The computer loads its exploration and fills enclosed fog gaps before issuing orders. The original replay also runs the scouting selection routine through its shared return and keeps the effects of movement and capture on visibility. [Original campaign comparisons](tests/campaign_dos.py)
+The campaign replay matches six complete rounds of Sorcery and five of Dragon in 1.02, 1.02a and 1.11, with side 0 under human control. It compares the computer turns and each return to the human player, including army records, city production, diplomacy, losses, strategy, random state and the persistent exploration mask for all sides. The computer loads its exploration and fills enclosed fog gaps before issuing orders. The original replay also runs the scouting selection routine through its shared return and keeps the effects of movement and capture on visibility. [Original campaign comparisons](tests/campaign_dos.py)
 
 ```powershell
 python src/modern/warlords2-classic/tests/computer_dos.py `
@@ -660,7 +660,7 @@ The hidden-map search phase resumes existing orders on later turns. Heroes move 
 
 Heroes rank enemy cities by distance, existing orders and simulated combat odds. Scouts can suspend exploration to march on a nearby city if diplomacy and the combat estimate allow it. The original march either redirects the army or resolves the siege at the encountered city. [Original callers and editions](name-map.tsv)
 
-Across Classic 1.02, 1.02a and 1.11, the original scouting phase matches the army records, map visibility, scout counts and random state in six cases per edition. Two fixtures each advance through consecutive moving turns. The comparison also checks eight combat estimates, eight hero city choices and eight scout assault decisions per edition. [Original scouting and assault comparison](tests/scout_turn_dos.py)
+Across Classic 1.02, 1.02a and 1.11, the original scouting phase matches the army records, map visibility, scout counts and random state in twelve cases per edition. The comparison covers temple blessings for ordinary scouts and heroes, prior blessings, a partial approach and an interrupted approach after embarkation. A temple visit clears the temporary destination and order while leaving the scout eligible to explore. Two fixtures each advance through consecutive moving turns. The comparison also checks eight combat estimates, eight hero city choices and eight scout assault decisions per edition. [Original scouting and assault comparison](tests/scout_turn_dos.py)
 
 ### Computer sieges and conquest
 

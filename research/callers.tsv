@@ -190,10 +190,6 @@ warlords2-classic	1.02	558d:0000	ai_phase_diplomacy	558d:002d	558d:0917	w2c_clai
 warlords2-classic	1.02	558d:0000	ai_phase_diplomacy	558d:0042	5f19:0e04	w2c_pickAssaultOpponent	UNCONDITIONAL_CALL
 warlords2-classic	1.02	558d:0000	ai_phase_diplomacy	558d:05cd	558d:0a6e	avoid_human_conflict	UNCONDITIONAL_CALL
 warlords2-classic	1.02	558d:0000	ai_phase_diplomacy	558d:083e	563e:066d	cancel_assault	UNCONDITIONAL_CALL
-warlords2-classic	1.02	57ea:12eb	FUN_57ea_12eb	57ea:13b5	623c:0ae7	issue_city_order	UNCONDITIONAL_CALL
-warlords2-classic	1.02	57ea:12eb	FUN_57ea_12eb	57ea:13d6	1a8b:0001	w2c_marchComputerStack	UNCONDITIONAL_CALL
-warlords2-classic	1.02	57ea:12eb	FUN_57ea_12eb	57ea:147c	5ad0:15c3	w2c_visitRuinAfterMarch	UNCONDITIONAL_CALL
-warlords2-classic	1.02	57ea:12eb	FUN_57ea_12eb	57ea:1486	6536:0000	w2c_selectedTemple	UNCONDITIONAL_CALL
 warlords2-classic	1.02	57ea:1581	FUN_57ea_1581	57ea:15bb	8c07:06eb	w2c_selectArmyGroup	UNCONDITIONAL_CALL
 warlords2-classic	1.02	57ea:1581	FUN_57ea_1581	57ea:15d1	1a8b:0001	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.02	57ea:164e	FUN_57ea_164e	57ea:1721	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
@@ -693,10 +689,6 @@ warlords2-classic	1.02a	554d:0000	FUN_554d_0000	554d:002d	554d:0917	w2c_claimNea
 warlords2-classic	1.02a	554d:0000	FUN_554d_0000	554d:0042	5edc:0e04	w2c_pickAssaultOpponent	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	554d:0000	FUN_554d_0000	554d:05cd	554d:0a6e	avoid_human_conflict	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	554d:0000	FUN_554d_0000	554d:083e	55fe:066d	cancel_assault	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	57aa:12eb	FUN_57aa_12eb	57aa:13b5	61ff:0ae7	issue_city_order	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	57aa:12eb	FUN_57aa_12eb	57aa:13d6	1a96:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	57aa:12eb	FUN_57aa_12eb	57aa:147c	5a90:15e7	w2c_visitRuinAfterMarch	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	57aa:12eb	FUN_57aa_12eb	57aa:1486	64f9:0000	w2c_selectedTemple	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	57aa:1581	FUN_57aa_1581	57aa:15bb	8c11:06eb	w2c_selectArmyGroup	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	57aa:1581	FUN_57aa_1581	57aa:15d1	1a96:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	57aa:164e	FUN_57aa_164e	57aa:1721	7ec3:02bf	w2c_dice	UNCONDITIONAL_CALL
@@ -1203,10 +1195,6 @@ warlords2-classic	1.11	571a:0000	FUN_571a_0000	571a:002d	571a:0917	w2c_claimNear
 warlords2-classic	1.11	571a:0000	FUN_571a_0000	571a:0042	611e:0e04	w2c_pickAssaultOpponent	UNCONDITIONAL_CALL
 warlords2-classic	1.11	571a:0000	FUN_571a_0000	571a:05cd	571a:0a6e	avoid_human_conflict	UNCONDITIONAL_CALL
 warlords2-classic	1.11	571a:0000	FUN_571a_0000	571a:083e	57cb:066d	cancel_assault	UNCONDITIONAL_CALL
-warlords2-classic	1.11	598c:12ef	FUN_598c_12ef	598c:13b9	6470:0ae7	issue_city_order	UNCONDITIONAL_CALL
-warlords2-classic	1.11	598c:12ef	FUN_598c_12ef	598c:13da	1b54:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
-warlords2-classic	1.11	598c:12ef	FUN_598c_12ef	598c:1480	5c85:154f	w2c_visitRuinAfterMarch	UNCONDITIONAL_CALL
-warlords2-classic	1.11	598c:12ef	FUN_598c_12ef	598c:148a	6773:0000	w2c_selectedTemple	UNCONDITIONAL_CALL
 warlords2-classic	1.11	598c:1585	FUN_598c_1585	598c:15bf	8fc5:06f6	w2c_selectArmyGroup	UNCONDITIONAL_CALL
 warlords2-classic	1.11	598c:1585	FUN_598c_1585	598c:15d5	1b54:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
 warlords2-classic	1.11	598c:1652	FUN_598c_1652	598c:1725	8217:02bf	w2c_dice	UNCONDITIONAL_CALL

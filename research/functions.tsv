@@ -823,7 +823,7 @@ warlords2-classic	1.02	57ea:0b19	FUN_57ea_0b19			muster_neutral_expeditions	818
 warlords2-classic	1.02	57ea:0e4b	FUN_57ea_0e4b			w2c_scoutFromCity	251
 warlords2-classic	1.02	57ea:0f46	FUN_57ea_0f46			send_ruin_scout	354
 warlords2-classic	1.02	57ea:10a8	FUN_57ea_10a8			w2c_findScoutAssault	579
-warlords2-classic	1.02	57ea:12eb	FUN_57ea_12eb				662
+warlords2-classic	1.02	57ea:12eb	FUN_57ea_12eb			visit_scout_temple	662
 warlords2-classic	1.02	57ea:1581	FUN_57ea_1581				205
 warlords2-classic	1.02	57ea:164e	FUN_57ea_164e				305
 warlords2-classic	1.02	57ea:177f	FUN_57ea_177f			w2c_findRuinAllySearch	1068
@@ -2418,7 +2418,7 @@ warlords2-classic	1.02a	57aa:0b19	FUN_57aa_0b19			muster_neutral_expeditions	818
 warlords2-classic	1.02a	57aa:0e4b	FUN_57aa_0e4b			w2c_scoutFromCity	251
 warlords2-classic	1.02a	57aa:0f46	FUN_57aa_0f46			send_ruin_scout	354
 warlords2-classic	1.02a	57aa:10a8	FUN_57aa_10a8			w2c_findScoutAssault	579
-warlords2-classic	1.02a	57aa:12eb	FUN_57aa_12eb				662
+warlords2-classic	1.02a	57aa:12eb	FUN_57aa_12eb			visit_scout_temple	662
 warlords2-classic	1.02a	57aa:1581	FUN_57aa_1581				205
 warlords2-classic	1.02a	57aa:164e	FUN_57aa_164e				305
 warlords2-classic	1.02a	57aa:177f	FUN_57aa_177f			w2c_findRuinAllySearch	1068
@@ -4042,7 +4042,7 @@ warlords2-classic	1.11	598c:0b1b	FUN_598c_0b1b			muster_neutral_expeditions	820
 warlords2-classic	1.11	598c:0e4f	FUN_598c_0e4f			w2c_scoutFromCity	251
 warlords2-classic	1.11	598c:0f4a	FUN_598c_0f4a			send_ruin_scout	354
 warlords2-classic	1.11	598c:10ac	FUN_598c_10ac			w2c_findScoutAssault	579
-warlords2-classic	1.11	598c:12ef	FUN_598c_12ef				662
+warlords2-classic	1.11	598c:12ef	FUN_598c_12ef			visit_scout_temple	662
 warlords2-classic	1.11	598c:1585	FUN_598c_1585				205
 warlords2-classic	1.11	598c:1652	FUN_598c_1652				305
 warlords2-classic	1.11	598c:1783	FUN_598c_1783			w2c_findRuinAllySearch	1068

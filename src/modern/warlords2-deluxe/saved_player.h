@@ -35,6 +35,9 @@ typedef struct W2DSavedPlayer {
     uint8_t unit_movement[29], unit_strength[29];
     int income_exceeds_upkeep;
     int16_t unit_training_turns[29], unit_production_upkeep[29];
+    int16_t income_balance;
+    void *mission_scratch_context;
+    int (*mission_slot_one_scratch)(void *context);
 } W2DSavedPlayer;
 
 int16_t w2d_savedWord(const uint8_t *data);

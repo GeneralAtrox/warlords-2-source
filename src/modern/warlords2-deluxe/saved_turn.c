@@ -168,7 +168,8 @@ static void apply_treasury(W2DSavedCitySession *s, int side)
         }
     }
     s->player->income_exceeds_upkeep=(int16_t)(income + (int32_t)cities * bonus)>upkeep;
-    int32_t total = (int32_t)s->game.gold[side] + (int16_t)(income + (int32_t)cities * bonus - upkeep);
+    s->player->income_balance=(int16_t)(income + (int32_t)cities * bonus - upkeep);
+    int32_t total = (int32_t)s->game.gold[side] + s->player->income_balance;
     s->game.gold[side] = (int16_t)(total < 0 ? 0 : total > 30000 ? 30000 : total);
     put_word(s->player->state + 0x185 + 20 * side, s->game.gold[side]);
 }
@@ -299,9 +300,12 @@ static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
                 if (s->map.armies[i].owner == -1) --due;
             if (due) return 0;
         }
-        for (int i = 0; i < s->map.army_count; ++i)
-            if (s->map.armies[i].owner == next &&
-                (s->map.armies[i].position.x < 0 || (s->turn == 1 && s->map.armies[i].type == 28))) return 0;
+        for (int i = 0; i < s->map.army_count; ++i) {
+            const W2DArmy *army=s->map.armies+i;
+            if (army->owner!=next) continue;
+            if (army->position.x<0 && !w2d_isNewCityVector(army)) return 0;
+            if (s->turn==1 && army->type==28) return 0;
+        }
     }
     finish_local_diplomacy(s,side);
     if (new_round) {

@@ -1,6 +1,7 @@
 #include "computer_neutral.h"
 #include "computer_assault.h"
 #include "computer_cities.h"
+#include "computer_site.h"
 #include "deluxe.h"
 #include "scenario_garrison.h"
 #include <stdlib.h>
@@ -348,6 +349,30 @@ static void buy_computer_production(W2DSavedCitySession *s, int advantage)
     if (s->production.send) s->production.send(s->production.context,0x14,(int16_t)id);
 }
 
+static int order_surplus_garrison(W2DSavedCitySession *s, W2DArmy *const troops[8], int count, int target)
+{
+    W2DSavedPlayer *p=s->player;
+    const int8_t *priority=p->orders.army_priorities+29*s->world.side;
+    W2DPoint goal=w2d_nearestCityCorner(troops[0]->position,s->game.movement_cities[target].position);
+    int group=count>1 ? w2d_nextArmyMissionGroup(s,2) : 0, best=-1;
+    for (int i=0; i<count; ++i) {
+        W2DArmy *a=troops[i];
+        if (priority[a->type]>best) {
+            best=priority[a->type];
+            s->map.selected=a;
+        }
+        a->bytes14to17[0]=(a->bytes14to17[0]&0xf0)|1;
+        a->bytes14to17[1]=(a->bytes14to17[1]&1)|(uint8_t)(target<<1);
+        a->bytes14to17[3]=(uint8_t)group;
+        a->order=goal;
+        a->flags&=0xff5f;
+    }
+    int result=w2d_orderSelectedArmy(&p->orders,goal.x,goal.y,1);
+    if (result!=2 || s->map.water_change) return 0;
+    w2d_finishLocalArmyOrder(&s->map);
+    return 1;
+}
+
 static int forecast_surplus_garrisons(W2DSavedCitySession *s)
 {
     W2DSavedPlayer *p=s->player;
@@ -373,7 +398,8 @@ static int forecast_surplus_garrisons(W2DSavedCitySession *s)
         memcpy(s->map.group,troops,(size_t)count*sizeof(*troops));
         s->map.selected=troops[0];
         w2d_prepareGroupMovement(s,count);
-        int close_threat=0, worthwhile=0;
+        int close_threat=0, best_target=-1, best_turns=100, best_odds=0;
+        int movement=p->orders.group_points>2 ? p->orders.group_points-2 : 1;
         const uint8_t *neighbors=p->city_routes+6*city;
         for (int n=6; n-- > 0;) {
             int target=neighbors[n];
@@ -388,9 +414,14 @@ static int forecast_surplus_garrisons(W2DSavedCitySession *s)
             if (odds<0) return 0;
             int range=neighbors[600+n];
             if (!odds && ((count<4 && range<25) || (count<6 && range<15))) close_threat=1;
-            if (odds>=85) worthwhile=1;
+            int turns=range/movement+1;
+            if (odds>=85 && (turns<best_turns || (turns==best_turns && odds>best_odds))) {
+                best_target=target;
+                best_turns=turns;
+                best_odds=odds;
+            }
         }
-        if (worthwhile && !close_threat) return 0;
+        if (!close_threat && best_target>=0 && !order_surplus_garrison(s,troops,count,best_target)) return 0;
     }
     p->seed=seed;
     return 1;
@@ -407,7 +438,7 @@ int w2d_processComputerProduction(W2DSavedCitySession *s)
     if (groups<0 || groups>4) return 0;
     for (int group=0; group<groups; ++group)
         if (w2d_savedWord(plan+0x24c+0x5c*group)) ++active;
-    if (active>2) return 0;
+    if (active>3) return 0;
     for (int i=0; i<s->map.army_count; ++i) {
         const W2DArmy *a=s->map.armies+i;
         if (a->owner!=side || a->position.x<0) continue;

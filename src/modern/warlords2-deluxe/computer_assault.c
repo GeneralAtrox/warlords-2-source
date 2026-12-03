@@ -214,34 +214,34 @@ static int quiet_assault_rally(const W2DSavedCitySession *s, const uint8_t *reco
     int rival=w2d_savedWord(record+2), capital=capital_owner(s,side);
     if (rival<0 || rival>=8 || (capital!=side && capital!=15) || rally<0 || rally>=s->game.city_count ||
         s->game.cities[rally].bytes[21]!=side || target<0 || target>=s->game.city_count ||
-        s->game.cities[target].bytes[21]!=rival || target==w2d_savedWord(plan+0x46)) return 0;
+        s->game.cities[target].bytes[21]!=rival || target==w2d_savedWord(plan+0x46)) return -1;
     /* This branch is the first rally review, with a single goal and no field force. */
     for (int i=1; i<6; ++i)
-        if (w2d_savedWord(record+0x0e+2*i)>=0) return 0;
+        if (w2d_savedWord(record+0x0e+2*i)>=0) return -1;
     for (int i=0; i<10; ++i)
-        if (w2d_savedWord(record+0x3e+2*i)>=0) return 0;
-    int rally_neighbor=0, alternative_rally=0;
+        if (w2d_savedWord(record+0x3e+2*i)>=0) return -1;
+    int rally_neighbor=0, alternative_rally=-1;
     const uint8_t *routes=p->city_routes+6*target;
     for (int i=0; i<6; ++i) {
         int city=routes[i];
         if (city>=s->game.city_count || (plan[0x11e+city]&1)) continue;
-        if (s->game.cities[city].bytes[21]==rival) return 0;
+        if (s->game.cities[city].bytes[21]==rival) return -1;
         if (city==rally) rally_neighbor=1;
-        else if (s->game.cities[city].bytes[21]==side) {
+        else if (alternative_rally<0 && s->game.cities[city].bytes[21]==side) {
             int assigned=0;
             for (int g=0; g<w2d_savedWord(plan+0x24a); ++g) {
                 const uint8_t *other=plan+0x24c+0x5c*g;
                 if (w2d_savedWord(other) && w2d_savedWord(other+4)==city) assigned=1;
             }
-            if (!assigned) alternative_rally=1;
+            if (!assigned) alternative_rally=city;
         }
     }
-    if (!rally_neighbor && alternative_rally) return 0;
+    if (!rally_neighbor && alternative_rally>=0) rally=alternative_rally;
     routes=p->city_routes+6*rally;
     for (int i=0; i<6; ++i) {
         int city=routes[i];
         if (city<s->game.city_count && city!=target && !(plan[0x11e+city]&1) &&
-            s->game.cities[city].bytes[21]==rival) return 0;
+            s->game.cities[city].bytes[21]==rival) return -1;
     }
     /* Up to three defenders stay on the main square, leaving no assault party. */
     W2DPoint at=s->game.movement_cities[rally].position;
@@ -250,19 +250,22 @@ static int quiet_assault_rally(const W2DSavedCitySession *s, const uint8_t *reco
         const W2DArmy *army=s->map.armies+i;
         if (army->position.x<at.x || army->position.x>at.x+1 ||
             army->position.y<at.y || army->position.y>at.y+1) continue;
-        if (army->owner!=side || army->type<0 || army->type>=28 || ++defenders>3) return 0;
+        if (army->owner!=side || army->type<0 || army->type>=28 || ++defenders>3) return -1;
     }
-    return 1;
+    return rally;
 }
 
 int w2d_advanceExistingAssault(W2DSavedCitySession *s)
 {
     uint8_t *plan=s->player->plans[s->world.side].bytes;
     int groups=w2d_savedWord(plan+0x24a), active=0;
+    int rallies[4];
+    if (groups<0 || groups>4) return 0;
     for (int i=0; i<groups; ++i) {
         const uint8_t *record=plan+0x24c+0x5c*i;
         if (!w2d_savedWord(record)) continue;
-        if (!quiet_assault_rally(s,record)) return 0;
+        rallies[i]=quiet_assault_rally(s,record);
+        if (rallies[i]<0) return 0;
         ++active;
     }
     w2d_rateComputerProduction(s,active>0);
@@ -271,8 +274,9 @@ int w2d_advanceExistingAssault(W2DSavedCitySession *s)
     for (int i=0; i<groups; ++i) {
         uint8_t *record=plan+0x24c+0x5c*i;
         if (!w2d_savedWord(record)) continue;
-        int rally=w2d_savedWord(record+4);
-        plan[0x56+rally]=7;
+        int rally=rallies[i];
+        plan[0x56+w2d_savedWord(record+4)]=7;
+        store_word(record+4,rally);
         if (!w2d_arrangeNewComputerGarrison(s,(int16_t)rally)) return 0;
         store_word(record,w2d_savedWord(record)+1);
     }
@@ -347,7 +351,7 @@ static void select_assault_sources(W2DSavedCitySession *s, uint8_t *record)
         }
         int city_flags=plan[0x11e+i];
         if (rally || (flags&0x10 && !(city_flags&8)) || (flags&8 && !(city_flags&0x80)) ||
-            (!(flags&0x18) && (city_flags&0xc8))) continue;
+            (flags&0x20 && !(city_flags&0x40)) || (!(flags&0x38) && (city_flags&0xc8))) continue;
         int type=w2d_bestCityProductionType(city,3,p->attributes,advantage);
         if (type<0) continue;
         int slot=w2d_findCityProductionSlot(city,(int16_t)type);

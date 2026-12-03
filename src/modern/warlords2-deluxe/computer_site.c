@@ -38,30 +38,36 @@ int w2d_checkAlliedSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site, u
     return allies;
 }
 
-void w2d_searchAlliedSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site, int allies, uint32_t seed)
+void w2d_rewardAlliedSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site, int allies, uint32_t seed)
 {
     W2DSavedPlayer *p=s->player;
     W2DArmy *hero=s->map.armies+hero_id;
     W2DPoint at=hero->position;
     const uint8_t *ruin=p->state+0x811+31*site;
     unsigned tile=2u*(112u*at.y+at.x)+1;
-    p->seed = seed;
-    memset(s->map.group,0,sizeof(s->map.group));
-    s->map.group[0] = s->map.selected = hero;
-    hero->bytes14to17[0] &= 0xf0;
-    hero->bytes14to17[1] = (hero->bytes14to17[1] & 1) | (uint8_t)(site << 1);
-    hero->bytes14to17[3] = 0;
-    hero->flags &= 0xff5f;
-    hero->order = at;
-    w2d_prepareGroupMovement(s,1);
+    p->seed=seed;
     w2d_awardHeroExperience(p->state,hero,3);
-    s->map.tiles[tile] |= 0x40;
-    for (int i = 0; i < allies; ++i)
+    s->map.tiles[tile]|=0x40;
+    for (int i=0; i<allies; ++i)
         w2d_installAllyArmy(&s->production,at,ruin[26],p->unit_strength[ruin[26]],p->unit_movement[ruin[26]]);
-    p->state[0x181] = (uint8_t)s->map.army_count;
-    p->state[0x182] = (uint8_t)(s->map.army_count >> 8);
-    const char *name = (const char *)p->state + 0x223 + 20*hero->bytes8to11[2];
+    p->state[0x181]=(uint8_t)s->map.army_count;
+    p->state[0x182]=(uint8_t)(s->map.army_count>>8);
+    const char *name=(const char *)p->state+0x223+20*hero->bytes8to11[2];
     w2d_recordSideNews(p->state,s->world.side,6,100,site,name);
+}
+
+void w2d_searchAlliedSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site, int allies, uint32_t seed)
+{
+    W2DArmy *hero=s->map.armies+hero_id;
+    memset(s->map.group,0,sizeof(s->map.group));
+    s->map.group[0]=s->map.selected=hero;
+    hero->bytes14to17[0]&=0xf0;
+    hero->bytes14to17[1]=(hero->bytes14to17[1]&1)|(uint8_t)(site<<1);
+    hero->bytes14to17[3]=0;
+    hero->flags&=0xff5f;
+    hero->order=hero->position;
+    w2d_prepareGroupMovement(s,1);
+    w2d_rewardAlliedSite(s,hero_id,site,allies,seed);
 }
 
 int w2d_searchGoldSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site)
@@ -131,8 +137,19 @@ int w2d_searchItemSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site)
     return 1;
 }
 
-static int field_group_number(const W2DSavedCitySession *s, int first_group)
+void w2d_bindArmyMissionScratch(W2DSavedCitySession *s, int (*slot_one)(void *context), void *context)
 {
+    if (!s->player) return;
+    s->player->mission_slot_one_scratch=slot_one;
+    s->player->mission_scratch_context=context;
+}
+
+int w2d_nextArmyMissionGroup(const W2DSavedCitySession *s, int first_group)
+{
+    const W2DSavedPlayer *p=s->player;
+    /* The DOS allocator initializes slots 2 through 254 and retains the byte for slot 1. */
+    if (p->mission_slot_one_scratch)
+        first_group=p->mission_slot_one_scratch(p->mission_scratch_context) ? 2 : 1;
     uint8_t taken[256] = {0};
     for (int i = 0; i < s->map.army_count; ++i) {
         const W2DArmy *army = s->map.armies + i;
@@ -172,7 +189,7 @@ int w2d_assignHeroSiteMission(W2DSavedCitySession *s, W2DArmy *hero, int site, i
         }
     }
     const int8_t *priority = s->player->orders.army_priorities + 29*s->world.side;
-    int group = n > 1 ? field_group_number(s,first_group) : 0;
+    int group = n > 1 ? w2d_nextArmyMissionGroup(s,first_group) : 0;
     int best = -1;
     map->selected = NULL;
     for (int i = 0; i < n; ++i) {

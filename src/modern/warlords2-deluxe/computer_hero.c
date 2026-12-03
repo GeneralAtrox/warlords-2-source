@@ -373,6 +373,14 @@ static int order_multiple_computer_heroes(W2DSavedCitySession *s, W2DComputerHer
         int id=h->army[slot], home=h->city[slot];
         if (id<0) continue;
         W2DArmy *hero=s->map.armies+id;
+        int at_site=h->ruin[slot];
+        if (at_site>=0 && p->state[0x811+31*at_site+24]==5) {
+            uint32_t seed;
+            int allies=w2d_checkAlliedSite(s,(int16_t)id,(int16_t)at_site,&seed);
+            if (!allies) return 0;
+            w2d_searchAlliedSite(s,(int16_t)id,(int16_t)at_site,allies,seed);
+            w2d_finishComputerArmyOrder(&s->map);
+        }
         if (home>=0 && !w2d_arrangeNewComputerGarrison(s,(int16_t)home)) return 0;
         for (int attempt=0; attempt<10 && hero->movement>=2; ++attempt) {
             int continuing=(hero->bytes14to17[0]&15)==3;
@@ -390,16 +398,21 @@ static int order_multiple_computer_heroes(W2DSavedCitySession *s, W2DComputerHer
             }
             if (site<0 || site>=s->map.ruin_count) return 0;
             W2DPoint at=hero->position, target=s->map.ruins[site].position;
-            w2d_assignHeroSiteMission(s,hero,site,home>=0 ? 2 : 0,2);
+            w2d_assignHeroSiteMission(s,hero,site,home>=0 ? 2 : 0,at_site>=0 ? 1 : 2);
             w2d_collectDroppedHeroItems(s,(int16_t)id,at);
             int result=w2d_orderSelectedArmy(&p->orders,target.x,target.y,1);
             if (hero->position.x==target.x && hero->position.y==target.y) {
                 hero->order.x=hero->order.y=-1;
                 if (hero->movement) {
                     int kind=p->state[0x811+31*site+24];
-                    if ((kind==2 && !w2d_searchItemSite(s,(int16_t)id,(int16_t)site)) ||
-                        (kind==4 && !w2d_searchGoldSite(s,(int16_t)id,(int16_t)site)) ||
-                        (kind!=2 && kind!=4)) return 0;
+                    if (kind==5) {
+                        uint32_t seed;
+                        int allies=w2d_checkAlliedSite(s,(int16_t)id,(int16_t)site,&seed);
+                        if (!allies) return 0;
+                        w2d_rewardAlliedSite(s,(int16_t)id,(int16_t)site,allies,seed);
+                    } else if ((kind==2 && !w2d_searchItemSite(s,(int16_t)id,(int16_t)site)) ||
+                               (kind==4 && !w2d_searchGoldSite(s,(int16_t)id,(int16_t)site)) ||
+                               (kind!=2 && kind!=4)) return 0;
                 }
                 for (int i=0; i<p->orders.group_count; ++i)
                     s->map.group[i]->bytes14to17[0]&=0x80;

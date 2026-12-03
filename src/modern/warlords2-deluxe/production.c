@@ -226,9 +226,20 @@ static void advance_city_timer(W2DProduction *p, int16_t index)
     send(p, 0x14, index);
 }
 
+int w2d_isNewCityVector(const W2DArmy *army)
+{
+    return army->position.x==-1 && army->position.y==-1 && army->bytes14to17[2]==101;
+}
+
 void w2d_advanceComputerProductionTimers(W2DProduction *p)
 {
     const W2DVictory *world = p->world;
+    for (int16_t i=world->map->army_count; i-- > 0;) {
+        W2DArmy *army=world->map->armies+i;
+        if (army->owner!=world->side || !w2d_isNewCityVector(army)) continue;
+        army->bytes14to17[2]=102;
+        send(p,0x13,i);
+    }
     for (int16_t i = 0; i < world->game->city_count; ++i) {
         const uint8_t *city = world->game->cities[i].bytes;
         if (city[OWNER] != world->side || (int8_t)city[LEFT] <= 0)

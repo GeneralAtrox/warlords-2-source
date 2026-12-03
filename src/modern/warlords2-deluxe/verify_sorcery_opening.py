@@ -42,6 +42,7 @@ def compare_opening(o):
         ('prepareComputerHeroOrder', ()),
         ('orderComputerHeroToSite', ()),
         ('searchItemSite', (ct.c_int16, ct.c_int16)),
+        ('consultComputerSage', (ct.c_int16, ct.c_int16)),
     ):
         getattr(o.lib, 'w2d_' + name).argtypes = [ct.POINTER(SavedSession), *args]
 
@@ -102,6 +103,11 @@ def compare_opening(o):
             assert phases[-1] == 'Unicorn Ring result'
             assert position() == (79, 56, 1)
             assert tile(79, 56) == b'\x0c\x14' and seed() == 3693723791
+            # Import the original arrival to isolate the sage from the incomplete console route.
+            ct.memmove(player.state, bytes(d.cpu.mem_read(o.gs, 12003)), 12003)
+            ct.memmove(session.map.tiles, bytes(d.cpu.mem_read(o.tile_ptr, 34944)), 34944)
+            ct.memmove(session.map.armies, bytes(d.cpu.mem_read(roster, 22000)), 22000)
+            player.seed = seed()
             phases.append("Unicorn's Eye arrival")
 
     def original_visit_result(*_):
@@ -120,6 +126,10 @@ def compare_opening(o):
             assert phases[-1] == "Unicorn's Eye arrival"
             assert position() == (79, 56, 1) and gold(4) == 897
             assert tile(79, 56) == b'\x0c\x54' and seed() == 260785394
+            assert o.lib.w2d_consultComputerSage(ct.byref(session), 21, 2) == 1
+            assert session.game.gold[4] == gold(4) and player.seed == seed()
+            assert bytes(session.map.armies[21]) == hero()
+            assert ct.string_at(session.map.tiles, 34944) == d.cpu.mem_read(o.tile_ptr, 34944)
             phases.append("Unicorn's Eye result")
 
     def original_hero_end(*_):
@@ -201,7 +211,7 @@ def main():
                 compare_opening(original)
         finally:
             lib.w2d_freeSavedCitySession(ct.byref(original.session))
-        print(f'{edition}: original routes and Summoners banner verified. Rebuilt first arrival and item resolution matched.')
+        print(f'{edition}: original routes and Summoners banner verified. Rebuilt first arrival and both site resolvers matched.')
     if args.console:
         compare_console(args.console, args.install)
 

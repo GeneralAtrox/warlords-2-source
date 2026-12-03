@@ -529,7 +529,7 @@ static void w2c_reduceCityGarrison(W2cTurn *t, int city, int16_t *sorted, int co
     }
 }
 
-/* Hero inventory, hostile units and hidden-map search detachments use separate paths. */
+/* Hero inventory and hostile units are handled separately. */
 int w2c_positionCityGarrison(W2cTurn *t, int city, int force)
 {
     static const int8_t dx[4] = {1, 0, 0, 1}, dy[4] = {0, 0, 1, 1};
@@ -537,7 +537,7 @@ int w2c_positionCityGarrison(W2cTurn *t, int city, int force)
     const W2cSearch *map = rules(t);
     W2cPoint pos = map->cities[city].position;
     int16_t input[32], sorted[32];
-    int count = 0, orders = 0, specials = 0;
+    int count = 0, orders = 0, specials = 0, fliers = 0;
     for (int i = t->world->army_count; i-- > 0;) {
         W2cSelectedArmy *a = &t->world->armies[i];
         if (a->position.x < pos.x || a->position.x > pos.x + 1 || a->position.y < pos.y ||
@@ -548,10 +548,9 @@ int w2c_positionCityGarrison(W2cTurn *t, int city, int force)
         input[count] = (int16_t)i;
         sorted[count++] = -1;
         specials += t->unit_traits[6 * a->type + 4] != 0;
+        fliers += t->unit_traits[6 * a->type] != 0;
     }
     int later = map->edition == W2C_CLASSIC_111;
-    if (map->hidden_map && p->role[city] == 11)
-        return 0;
     int old = p->garrison[city];
     p->flags[city] = (p->flags[city] & ~0x30) | 4 | (specials ? 16 : 0);
     p->garrison[city] = (uint8_t)count;
@@ -595,6 +594,21 @@ int w2c_positionCityGarrison(W2cTurn *t, int city, int force)
         p->role[city] = 4;
     for (int k = 0; k < 4; ++k)
         t->world->tiles[tile + dy[k] * W2C_MAP_WIDTH + dx[k]] &= (uint16_t)~0x1000;
+    if (map->hidden_map && p->role[city] == 11 && p->settings[0x24 / 2] < 5) {
+        int ground = count - fliers;
+        int scouts = ground < 2 ? fliers - (2 - ground) : fliers;
+        if (t->computer->distribute_cities && w2c_gameTurn(t) < 3)
+            scouts = 1;
+        for (int i = 0; i < count && scouts > 0; ++i) {
+            int index = sorted[i];
+            if (index < 0 || !t->unit_traits[6 * t->world->armies[index].type])
+                continue;
+            ++p->settings[0x24 / 2];
+            w2c_scoutFromCity(t, index, -1);
+            sorted[i] = -1;
+            --scouts;
+        }
+    }
     int corner = 0, capacity = front;
     if (!front || p->role[city] == 2 || p->role[city] == 3) {
         corner = 1;

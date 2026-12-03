@@ -323,7 +323,7 @@ def main():
         assert sum('verify_computer_cities.py' in r['comparison'] for r in coverage)==7
         assert sum('verify_neutral_orders.py' in r['comparison'] for r in coverage)==11
         assert sum('verify_computer_handoff.py' in r['comparison'] for r in coverage)==12
-        assert sum('verify_later_turn.py' in r['comparison'] for r in coverage)==18
+        assert sum('verify_later_turn.py' in r['comparison'] for r in coverage)==19
         ranges=[r for r in coverage if any(name in r['comparison'] for name in
                 ('verify_first_turn.py','verify_tutorial.py','verify_local_battle.py','verify_computer_turn.py','verify_strategic.py','verify_computer_hero.py','verify_computer_cities.py','verify_neutral_orders.py','verify_computer_handoff.py','verify_later_turn.py'))]
         for r in ranges:

@@ -78,13 +78,53 @@ static int move_to_neutral(W2DSavedCitySession *s, W2DNeutralOrder *order, int16
     return 1;
 }
 
+static int next_neutral_dispatch(W2DSavedCitySession *s, W2DNeutralOrder *order, int start)
+{
+    int side=s->world.side;
+    const W2DComputerPlan *plan=s->player->plans+side;
+    int extra=0;
+    for (int i=0; i<8; ++i) extra+=w2d_savedWord(plan->bytes+0x40c+2*i);
+    for (int i=start; i-- > 0;) {
+        if (s->game.cities[i].bytes[21]!=side) continue;
+        int posture=plan->bytes[0x56+i];
+        if (posture==1) {
+            W2DPoint at=s->game.movement_cities[i].position;
+            for (int j=0; j<s->map.army_count; ++j) {
+                W2DPoint pos=s->map.armies[j].position;
+                if (pos.x>=at.x && pos.x<=at.x+1 && pos.y>=at.y && pos.y<=at.y+1) return -1;
+            }
+            continue;
+        }
+        if (posture!=3 && posture!=4) return -1;
+        if (!w2d_findNearbyNeutralCities(s,(int16_t)i,NULL,NULL)) continue;
+        W2DPoint at=s->game.movement_cities[i].position;
+        int distance=w2d_nearestPlayerArmyDistance(s,at,-1);
+        int reserve=(distance<5 ? 2 : 0)+(distance<15)+(w2d_savedWord(plan->bytes+0x48) ? 2 : 0);
+        reserve+=extra<2 ? extra : 2;
+        int army=-1;
+        for (int j=s->map.army_count; j-- > 0;) {
+            W2DArmy *a=s->map.armies+j;
+            if (a->owner!=side || (a->bytes14to17[0]&0x7f) || (a->flags&0x40) ||
+                a->position.x!=at.x || a->position.y!=at.y) continue;
+            if (reserve) { --reserve; continue; }
+            if (army>=0 || (int8_t)a->byte6<=0 || a->type<0 || a->type>=28) return -1;
+            army=j;
+        }
+        if (army>=0) {
+            order->army=(int16_t)army;
+            order->origin=(int16_t)i;
+            return move_to_neutral(s,order,(int16_t)i) ? 1 : -1;
+        }
+    }
+    return 0;
+}
+
 int w2d_beginNeutralCityOrder(W2DSavedCitySession *s, W2DNeutralOrder *order)
 {
     W2DSavedPlayer *p=s->player;
     if (!p || p->turn_dialog!=W2D_COMPUTER_NEUTRAL_ORDERS ||
         w2d_savedWord(p->state+0x11a) || w2d_savedWord(p->state+0x124)) return 0;
-    int side=s->world.side, city=-1, army=-1;
-    const W2DComputerPlan *plan=p->plans+side;
+    int side=s->world.side;
     memset(order,0,sizeof(*order));
     for (int i=s->map.army_count; i-- > 0;) {
         W2DArmy *a=s->map.armies+i;
@@ -92,31 +132,7 @@ int w2d_beginNeutralCityOrder(W2DSavedCitySession *s, W2DNeutralOrder *order)
         if (a->owner==side && (a->bytes14to17[0]&15)==1 && destination<s->game.city_count)
             ++order->en_route[destination];
     }
-    int extra=0;
-    for (int i=0; i<8; ++i) extra+=w2d_savedWord(plan->bytes+0x40c+2*i);
-    for (int i=s->game.city_count; i-- > 0;) {
-        if (s->game.cities[i].bytes[21]!=side) continue;
-        int posture=plan->bytes[0x56+i];
-        if (posture!=3 && posture!=4) return 0;
-        if (!w2d_findNearbyNeutralCities(s,(int16_t)i,NULL,NULL)) continue;
-        W2DPoint at=s->game.movement_cities[i].position;
-        int distance=w2d_nearestPlayerArmyDistance(s,at,-1);
-        int reserve=(distance<5 ? 2 : 0)+(distance<15)+(w2d_savedWord(plan->bytes+0x48) ? 2 : 0);
-        reserve+=extra<2 ? extra : 2;
-        for (int j=s->map.army_count; j-- > 0;) {
-            W2DArmy *a=s->map.armies+j;
-            if (a->owner!=side || (a->bytes14to17[0]&0x7f) || (a->flags&0x40) ||
-                a->position.x!=at.x || a->position.y!=at.y) continue;
-            if (reserve) { --reserve; continue; }
-            if (army>=0 || (int8_t)a->byte6<=0 || a->type<0 || a->type>=28) return 0;
-            army=j;
-            city=i;
-        }
-    }
-    if (army<0) return 0;
-    order->army=(int16_t)army;
-    order->origin=(int16_t)city;
-    return move_to_neutral(s,order,(int16_t)city);
+    return next_neutral_dispatch(s,order,s->game.city_count)>0;
 }
 
 int w2d_fightNeutralCity(W2DSavedCitySession *s, const W2DNeutralOrder *order)
@@ -168,6 +184,16 @@ int w2d_finishNeutralCityOrders(W2DSavedCitySession *s, const W2DNeutralOrder *o
 {
     W2DSavedPlayer *p=s->player;
     if (!p || p->turn_dialog!=W2D_COMPUTER_NEUTRAL_MOVED) return 0;
+    W2DNeutralOrder pending=*order;
+    for (;;) {
+        int next=next_neutral_dispatch(s,&pending,pending.origin);
+        if (next<0) return 0;
+        if (!next) break;
+        while (p->turn_dialog==W2D_COMPUTER_NEUTRAL_BATTLE) {
+            if (w2d_fightNeutralCity(s,&pending)<0 || !w2d_continueNeutralOrder(s,&pending)) return 0;
+        }
+        if (p->turn_dialog!=W2D_COMPUTER_NEUTRAL_MOVED) return 0;
+    }
     int16_t side=s->world.side;
     W2DComputerPlan *plan=p->plans+side;
     for (int i=0; i<s->game.city_count; ++i) {
@@ -187,7 +213,7 @@ int w2d_finishNeutralCityOrders(W2DSavedCitySession *s, const W2DNeutralOrder *o
             plan->bytes[0x11e+i]=(plan->bytes[0x11e+i]&0xcf)|4;
             plan->bytes[0x182+i]=plan->bytes[0x1e6+i]=0;
         }
-        plan->bytes[0x56+i]=w2d_findUnassignedNeutralCity(s,(int16_t)i,order->en_route)==255 ? 4 : 3;
+        plan->bytes[0x56+i]=w2d_findUnassignedNeutralCity(s,(int16_t)i,pending.en_route)==255 ? 4 : 3;
     }
     p->turn_dialog=W2D_COMPUTER_POST_NEUTRAL;
     return 1;

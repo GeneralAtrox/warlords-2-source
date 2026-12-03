@@ -67,7 +67,8 @@ def main():
     result=play(args,[str(index),'computer 1','sides','start','begin','accept','done','army 80','move 85 8','end',
                       'begin','accept','build 2','done','army 15','move 41 86','armies','end'] +
                      ['begin','decline','done','end']*5 +
-                     ['begin','end','begin','army 15','move 40 86','city 47','quit'])
+                     ['begin','end','begin','army 15','move 40 86','city 47','end'] +
+                     ['begin','end']*6 + ['begin','army 15','quit'])
     check_text(result,['Stone Giants         computer','Sir Accolon offers to join you at Mirea.',
                        'Army 80 at (85,8), movement 0.','Turn 1, computer side 1, 101 gold.',
                        'Computer hero 81 ordered to Ussyrus Stone. Now at (47,110), movement 0.',
@@ -84,8 +85,10 @@ def main():
                        'Trogaar is training unit 9 (1 turn remaining).', 'Wayrith is training unit 0 (1 turn remaining).',
                        'Point Haar is training unit 0 (2 turns remaining).', '82  unit 20  (54,115)',
                        '83  unit 20  (54,115)', 'Turn 2, side 2, 200 gold.', 'Side 2 is ready for orders.',
-                       'Army 15 selected at (41,86).','Army 15 at (40,86), movement 18.','47  Khazraine'])
-    print('Erythea completed two Stone Giant turns, captured Wayrith and Point Haar, and accepted Dwarven orders after each.')
+                       'Army 15 selected at (41,86).','Army 15 at (40,86), movement 18.','47  Khazraine',
+                       'Turn 3, computer side 1, 222 gold.', 'continued toward Guresh Ruins. Now at (66,109), movement 6.',
+                       'Turn 3, side 2,', 'Side 2 is ready for orders.', 'Army 15 selected at (40,86).'])
+    print('Erythea completed three Stone Giants turns and accepted Dwarven orders after each.')
     def lesson(name):
         lines=(install/'SCENARIO/TUTORIA'/(name+'.GFX')).read_bytes().splitlines()
         return '\n'.join(line.split(b'|')[1].decode('cp437') for line in lines if line.startswith((b'#C',b'#L')))

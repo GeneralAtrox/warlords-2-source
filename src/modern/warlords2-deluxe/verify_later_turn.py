@@ -112,6 +112,25 @@ def third_computer_opening(o):
         assert [(s.map.armies[i].owner,s.map.armies[i].kind) for i in (21,84)]==[(1,0),(1,9)]
         o.same()
         visited.append('planner')
+    def neutral(*_):
+        order=NeutralOrder()
+        assert o.lib.w2d_beginNeutralCityOrder(ct.byref(s),ct.byref(order))
+        assert (order.army,order.origin,order.target)==(84,66,65)
+        battles=[]
+        while o.player.dialog==12:
+            battles.append(order.target)
+            assert o.lib.w2d_fightNeutralCity(ct.byref(s),ct.byref(order))==1
+            assert o.lib.w2d_continueNeutralOrder(ct.byref(s),ct.byref(order))
+        assert battles==[65,62]
+        assert o.lib.w2d_finishNeutralCityOrders(ct.byref(s),ct.byref(order))
+        assert [i for i in range(s.game.n) if s.game.cities[i].data[21]==1]==[54,58,62,64,65,66]
+        o.same()
+        visited.append('neutral')
+    def banner(*_):
+        assert o.lib.w2d_endScenarioTurn(ct.byref(s))
+        assert s.world.side==2 and s.turn==3 and o.player.dialog==1
+        o.same()
+        visited.append('banner')
     with ExitStack() as o.computer_checks:
         o.watch_computer(d.location('computerMain'),computer)
         o.watch_computer(d.location('armyAI'),planner)
@@ -126,9 +145,12 @@ def third_computer_opening(o):
         o.watch_computer(d.location('armyAI',0x121),strategy_step('orderComputerHeroToSite',7))
         o.watch_computer(d.location('armyAI',0x258),strategy_step('processStandingArmyOrders',10))
         o.watch_computer(d.location('armyAI',0x2b5),strategy_step('evaluateComputerCities',11))
+        o.watch_computer(d.location('armyAI',0x2e7),neutral)
+        o.watch_computer(d.location('armyAI',0x424),strategy_step('processComputerProduction',16))
+        o.watch_computer(d.location('humanStart',0x2d7),banner)
         d.run('endTurn',instruction_limit=65000000)
     assert visited==['computer','planner','prepareComputerHeroOrder','orderComputerHeroToSite',
-                     'processStandingArmyOrders','evaluateComputerCities']
+                     'processStandingArmyOrders','evaluateComputerCities','neutral','processComputerProduction','banner']
 
 
 def verify_second_strategy(o,cleared):

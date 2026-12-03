@@ -112,8 +112,12 @@ static void run_computer_opening(W2DSavedCitySession *s, const char *install)
         W2DSavedPlayer *p=s->player;
         int hero=p->computer_heroes.army[0], site=p->computer_heroes.site;
         W2DArmy *a=s->map.armies+hero;
-        printf("Computer hero %d ordered to %.20s. Now at (%d,%d), movement %d.\n",
-               hero,(const char *)p->state+0x815+31*site,a->position.x,a->position.y,a->movement);
+        if (site>=0)
+            printf("Computer hero %d ordered to %.20s. Now at (%d,%d), movement %d.\n",
+                   hero,(const char *)p->state+0x815+31*site,a->position.x,a->position.y,a->movement);
+        else
+            printf("Computer hero %d continued toward %.20s. Now at (%d,%d), movement %d.\n",
+                   hero,(const char *)p->state+0x815+31*(a->bytes14to17[1]>>1),a->position.x,a->position.y,a->movement);
         if (p->turn_dialog==W2D_COMPUTER_SITE_ARRIVAL) puts("Computer turn reached the site search.");
         if (p->turn_dialog==W2D_COMPUTER_MOVE_RESULT) puts("Computer turn reached an unresolved movement result.");
         if (p->turn_dialog==W2D_COMPUTER_HERO_ORDERED) {

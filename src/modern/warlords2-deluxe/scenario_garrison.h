@@ -12,6 +12,7 @@ typedef struct {
 } W2DScenarioPosition;
 
 int w2d_completeScenarioWorld(W2DScenario *s, W2DArmy *armies, W2DScenarioPosition *pos, uint32_t *seed);
+int w2d_bestCityProductionType(const W2DCityRecord *city, int mode, const uint8_t traits[29][6], int advantage);
 int w2d_chooseGarrisonProduction(W2DCityRecord *city, int mode, const uint8_t traits[29][6], int advantage);
 int w2d_findNearestCityInRegion(const W2DScenario *s, W2DPoint origin, unsigned region);
 void w2d_setInitialDiplomacy(uint8_t *state);

@@ -63,7 +63,7 @@ class WorldOracle(ScenarioOracle):
             d.cpu.mem_write(self.option_addr,self.defaults)
             local = ct.c_uint32(seed)
             d.cpu.mem_write(self.rng,struct.pack('<I',seed))
-            sentinel = bytes((i*13+17)&255 for i in range(22000))
+            sentinel = self.initial_army_bytes()
             armies = (U8*22000).from_buffer_copy(sentinel)
             d.cpu.mem_write(self.tile_ptr+34944,sentinel)
             options=(U8*11).from_buffer_copy(self.defaults)
@@ -96,6 +96,9 @@ class WorldOracle(ScenarioOracle):
             return True
         finally:
             lib.w2d_freeScenario(ct.byref(s))
+
+    def initial_army_bytes(self):
+        return bytes((i*13+17)&255 for i in range(22000))
 
     def prepare_strategy(self,lib,scenario):
         pass

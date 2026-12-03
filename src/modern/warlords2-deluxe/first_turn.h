@@ -10,5 +10,7 @@ int w2d_offerInstalledStartingHero(W2DSavedCitySession *session, const char *ins
 int w2d_endScenarioTurn(W2DSavedCitySession *session);
 int w2d_beginComputerOpening(W2DSavedCitySession *session, const char *install);
 int w2d_setOfferedHeroName(W2DSavedCitySession *session, const char *name);
+void w2d_recordSideNews(uint8_t *state, int16_t side, int8_t priority, int16_t detail,
+                        int16_t location, const char *name);
 int w2d_answerStartingHero(W2DSavedCitySession *session, int accepted);
 #endif

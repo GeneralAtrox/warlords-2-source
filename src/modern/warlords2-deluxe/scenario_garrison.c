@@ -104,14 +104,14 @@ static void assign_regions(W2DScenario *s, uint32_t *seed)
     }
 }
 
-int w2d_chooseGarrisonProduction(W2DCityRecord *city, int mode, const uint8_t traits[29][6], int advantage)
+int w2d_bestCityProductionType(const W2DCityRecord *city, int mode, const uint8_t traits[29][6], int advantage)
 {
     static const int time_weight[] = {0,10,10,5,5,5,10};
     static const int strength_weight[] = {0,4,10,10,10,10,1};
     static const int move_weight[] = {0,1,1,1,1,1,10};
-    uint8_t *c = city->bytes;
+    const uint8_t *c = city->bytes;
     int best = -1, best_score = 0;
-    if (mode < 0 || mode > 6) return 0;
+    if (mode < 0 || mode > 6) return -1;
     for (int slot = 4; slot-- > 0;) {
         int type = (int8_t)c[22+slot];
         if (type < 0 || type >= 29 || (mode == 4 && !traits[type][0])) continue;
@@ -127,6 +127,13 @@ int w2d_chooseGarrisonProduction(W2DCityRecord *city, int mode, const uint8_t tr
             best = type;
         }
     }
+    return best;
+}
+
+int w2d_chooseGarrisonProduction(W2DCityRecord *city, int mode, const uint8_t traits[29][6], int advantage)
+{
+    uint8_t *c=city->bytes;
+    int best=w2d_bestCityProductionType(city,mode,traits,advantage);
     if (best >= 0) {
         int slot = w2d_findCityProductionSlot(city,(int16_t)best);
         c[44] = (uint8_t)best;

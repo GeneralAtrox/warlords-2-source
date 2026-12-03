@@ -49,7 +49,7 @@ def trace_neutral(o,visited):
     missing={(label,offset) for label,offsets in traced_sites.items() for offset in offsets}
     for label,offset in tuple(missing):
         site=d.location(label,offset)
-        d.cpu.hook_add(UC_HOOK_CODE,lambda *_,key=(label,offset):missing.discard(key),begin=site,end=site)
+        o.watch_computer(site,lambda *_,key=(label,offset):missing.discard(key))
     requested=NeutralOrder()
     o.neutral_order=requested
     clock=[0]
@@ -70,7 +70,7 @@ def trace_neutral(o,visited):
         o.start_attack_packets=len(o.local_packets)
         visited.append('neutral_order')
     stop=d.location('neutralAttack')
-    d.cpu.hook_add(UC_HOOK_CODE,before_battle,begin=stop,end=stop)
+    o.watch_computer(stop,before_battle)
     after=d.location('neutralMove',0x19f)
     def after_battle(*_):
         if 'neutral_battle' in visited: return
@@ -87,7 +87,7 @@ def trace_neutral(o,visited):
         arriving=s.map.armies[requested.army]
         assert struct.unpack('<2h',packets[7][1])==(arriving.position.x,arriving.position.y)
         visited.append('neutral_battle')
-    d.cpu.hook_add(UC_HOOK_CODE,after_battle,begin=after,end=after)
+    o.watch_computer(after,after_battle)
     final=d.location('armyAI',0x2e7)
     def second_order(*_):
         fn=o.lib.w2d_continueNeutralOrder
@@ -102,15 +102,15 @@ def trace_neutral(o,visited):
         o.same()
         assert not s.map.selected
         visited.append('neutral_end')
-    d.cpu.hook_add(UC_HOOK_CODE,second_order,begin=final,end=final)
+    o.watch_computer(final,second_order)
     # An exhausted army and two small owned garrisons leave the intervening
     # reserve and assault passes without a state change.
     for offset in (0x310,0x380,0x3a9,0x3d2,0x3fb):
         at=d.location('armyAI',offset)
-        d.cpu.hook_add(UC_HOOK_CODE,lambda *_:o.same(),begin=at,end=at)
+        o.watch_computer(at,lambda *_:o.same())
     sent=[]
     start=d.location('armyAI',0x3fb)
-    d.cpu.hook_add(UC_HOOK_CODE,lambda *_:sent.append(len(o.local_packets)),begin=start,end=start)
+    o.watch_computer(start,lambda *_:sent.append(len(o.local_packets)))
     def after_production(*_):
         from verify_production import SEND
         reported=[]
@@ -128,13 +128,13 @@ def trace_neutral(o,visited):
         o.same()
         visited.append('production')
     at=d.location('armyAI',0x424)
-    d.cpu.hook_add(UC_HOOK_CODE,after_production,begin=at,end=at)
+    o.watch_computer(at,after_production)
     final=d.location('armyAI',0x44d)
     def after_vectors(*_):
         o.same()
         assert not missing,(o.edition,missing)
         visited.append('vectors')
-    d.cpu.hook_add(UC_HOOK_CODE,after_vectors,begin=final,end=final)
+    o.watch_computer(final,after_vectors)
     d.cpu.mem_write(final,b'\xbc\x04\xfe\xea'+struct.pack('<HH',0,END>>4))
 
 def direct_neutral_checks(o):

@@ -65,7 +65,9 @@ def main():
                 'Nick the Fierce offers to join you at Trogaar.', '66  Trogaar', 'Side 1 is ready for orders.'))
     print('Erythea catalog, opening hero, capital production, army movement and second local side passed.')
     result=play(args,[str(index),'computer 1','sides','start','begin','accept','done','army 80','move 85 8','end',
-                      'begin','accept','build 2','done','army 15','move 41 86','armies','quit'])
+                      'begin','accept','build 2','done','army 15','move 41 86','armies','end'] +
+                     ['begin','decline','done','end']*5 +
+                     ['begin','end','begin','army 15','move 40 86','city 47','quit'])
     check_text(result,['Stone Giants         computer','Sir Accolon offers to join you at Mirea.',
                        'Army 80 at (85,8), movement 0.','Turn 1, computer side 1, 101 gold.',
                        'Computer hero 81 ordered to Ussyrus Stone. Now at (47,110), movement 0.',
@@ -75,8 +77,15 @@ def main():
                        '13  unit 22  (62,112)  movement 0','81  unit 28  (47,110)  movement 0',
                        'Turn 1, side 2, 177 gold.', 'Steve the Dwarf offers to join you at Khazraine.',
                        '47  Khazraine','slot 2  unit 9  3 phases (producing)','Side 2 is ready for orders.',
-                       'Army 15 selected at (42,86).','Army 15 at (41,86), movement 0.'])
-    print('The Stone Giants captured Wayrith, ordered production and returned control to the Dwarves, who trained a unit and moved their hero.')
+                       'Army 15 selected at (42,86).','Army 15 at (41,86), movement 0.',
+                       'Turn 2, side 0, 256 gold.', 'Turn 2, computer side 1, 147 gold.',
+                       'ordered to Guresh Ruins. Now at (54,115), movement 4.',
+                       '3 friendly, 7 enemy, 70 neutral.', 'Army 13 ordered to Brillia. At (73,100) with 0 movement.',
+                       'Trogaar is training unit 9 (1 turn remaining).', 'Wayrith is training unit 0 (1 turn remaining).',
+                       'Point Haar is training unit 0 (2 turns remaining).', '82  unit 20  (54,115)',
+                       '83  unit 20  (54,115)', 'Turn 2, side 2, 200 gold.', 'Side 2 is ready for orders.',
+                       'Army 15 selected at (41,86).','Army 15 at (40,86), movement 18.','47  Khazraine'])
+    print('Erythea completed two Stone Giant turns, captured Wayrith and Point Haar, and accepted Dwarven orders after each.')
     def lesson(name):
         lines=(install/'SCENARIO/TUTORIA'/(name+'.GFX')).read_bytes().splitlines()
         return '\n'.join(line.split(b'|')[1].decode('cp437') for line in lines if line.startswith((b'#C',b'#L')))

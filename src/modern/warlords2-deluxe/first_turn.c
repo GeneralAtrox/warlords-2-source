@@ -105,6 +105,23 @@ int w2d_setOfferedHeroName(W2DSavedCitySession *s, const char *name)
     return 1;
 }
 
+void w2d_recordSideNews(uint8_t *state, int16_t side, int8_t priority, int16_t detail,
+                        int16_t location, const char *name)
+{
+    uint8_t *news = state + 0x13e3 + 43*side;
+    int item = news[0];
+    if (item < 2) ++news[0];
+    else {
+        item = (int8_t)news[1] <= (int8_t)news[2];
+        if ((int8_t)news[1+item] <= priority) return;
+    }
+    news[1+item] = (uint8_t)priority;
+    put16(news + 3 + 2*item,detail);
+    put16(news + 7 + 2*item,location);
+    if (!name) name="";
+    memcpy(news + 11 + 16*item,name,strlen(name)+1);
+}
+
 static int recruit_starting_hero(W2DSavedCitySession *s)
 {
     W2DSavedPlayer *p = s->player;
@@ -135,17 +152,7 @@ static int recruit_starting_hero(W2DSavedCitySession *s)
     put16(g + 0x181,s->map.army_count);
     g[0xcff + 29*side] = 3;
     put16(g + 0xd00 + 29*side,id);
-    uint8_t *news = g + 0x13e3 + 43*side;
-    int item = news[0];
-    if (item < 2) ++news[0];
-    else {
-        item = (int8_t)news[1] <= (int8_t)news[2];
-        if ((int8_t)news[1+item] <= 0) return 1;
-    }
-    news[1+item] = 0;
-    put16(news + 3 + 2*item,city);
-    put16(news + 7 + 2*item,0);
-    memcpy(news + 11 + 16*item,p->hero_name,length);
+    w2d_recordSideNews(g, side, 0, city, 0, p->hero_name);
     return 1;
 }
 

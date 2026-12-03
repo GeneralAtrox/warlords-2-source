@@ -32,9 +32,12 @@ typedef struct W2DSavedPlayer {
     W2DComputerHeroes computer_heroes;
     W2DPoint standing_cursor;
     uint8_t city_routes[1200];
+    uint8_t unit_movement[29], unit_strength[29];
+    int income_exceeds_upkeep;
 } W2DSavedPlayer;
 
 int16_t w2d_savedWord(const uint8_t *data);
+int w2d_selectArmyGroup(W2DSavedCitySession *session, int16_t index);
 void w2d_prepareGroupMovement(W2DSavedCitySession *session, int count);
 void w2d_freeSavedPlayer(W2DSavedPlayer *player);
 int w2d_bindLocalPosition(W2DSavedCitySession *session, const char prefix[8]);

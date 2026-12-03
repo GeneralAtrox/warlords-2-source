@@ -202,6 +202,22 @@ void w2d_rebuildOccupancy(W2DProduction *p)
             map->tiles[i] &= 0xdf;
 }
 
+static void advance_city_timer(W2DProduction *p, int16_t index)
+{
+    --p->world->game->cities[index].bytes[LEFT];
+    send(p, 0x14, index);
+}
+
+void w2d_advanceComputerProductionTimers(W2DProduction *p)
+{
+    const W2DVictory *world = p->world;
+    for (int16_t i = 0; i < world->game->city_count; ++i) {
+        const uint8_t *city = world->game->cities[i].bytes;
+        if (city[OWNER] == world->side && (int8_t)city[LEFT] > 1)
+            advance_city_timer(p, i);
+    }
+}
+
 int16_t w2d_runLocalCityProduction(W2DProduction *p, int16_t game_turn)
 {
     W2DVictory *v = p->world;
@@ -242,8 +258,7 @@ int16_t w2d_runLocalCityProduction(W2DProduction *p, int16_t game_turn)
         W2DCityRecord *city = &g->cities[i];
         if (city->bytes[OWNER] != v->side || (int8_t)city->bytes[LEFT] <= 0)
             continue;
-        --city->bytes[LEFT];
-        send(p, 0x14, i);
+        advance_city_timer(p, i);
         if (city->bytes[LEFT] == 0 && g->gold[v->side] > 0) {
             W2DPoint at;
             if (w2d_findOpenCitySquare(m, city->bytes, &at)) {

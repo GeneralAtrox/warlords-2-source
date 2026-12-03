@@ -33,7 +33,7 @@ def trace_cities(o,visited):
         assert tuple(o.player.cursor)==struct.unpack('<hh',d.cpu.mem_read(addr,4)),(tuple(o.player.cursor),d.cpu.mem_read(addr,4))
         visited.append('standing')
     post=d.location('armyAI',0x258)
-    d.cpu.hook_add(UC_HOOK_CODE,after_standing,begin=post,end=post)
+    o.watch_computer(post,after_standing)
     def after_evaluation(*_):
         fn=o.lib.w2d_evaluateComputerCities
         fn.argtypes=[ct.POINTER(SavedSession)]
@@ -43,7 +43,7 @@ def trace_cities(o,visited):
         assert struct.unpack('<4h',ct.string_at(plan,8))==(1,1,7,72)
         visited.append('cities')
     end=d.location('armyAI',0x2b5)
-    d.cpu.hook_add(UC_HOOK_CODE,after_evaluation,begin=end,end=end)
+    o.watch_computer(end,after_evaluation)
     from verify_neutral_orders import trace_neutral
     trace_neutral(o,visited)
 

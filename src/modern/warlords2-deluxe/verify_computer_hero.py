@@ -29,19 +29,19 @@ def trace_computer_hero(o,visited):
         assert original[0]==81 and original[6]==66
         for i in (6,12,18): assert original[i]==o.player.computer_heroes[i]
         visited.append('hero')
-    d.cpu.hook_add(UC_HOOK_CODE,ready,begin=at,end=at)
+    o.watch_computer(at,ready)
     o.lib.w2d_orderComputerHeroToSite.argtypes=[ct.POINTER(SavedSession)]
     after_choice=d.location('heroAI',0x346)
     def remember_targets(cpu,*_):
         work=STACK+cpu.reg_read(UC_X86_REG_BP)-0x4c
         o.chosen_targets=struct.unpack('<8h',cpu.mem_read(work+48,16))
-    d.cpu.hook_add(UC_HOOK_CODE,remember_targets,begin=after_choice,end=after_choice)
+    o.watch_computer(after_choice,remember_targets)
     original_steps=[]
     for event,label in ((1,'relocateSelectedArmies'),(2,'finishArmyMoveTile')):
         at=d.location(label)
         def step(*_,event=event):
             if 'hero' in visited: original_steps.append((event,*struct.unpack('<2h',d.args(4))))
-        d.cpu.hook_add(UC_HOOK_CODE,step,begin=at,end=at)
+        o.watch_computer(at,step)
     rebuilt_steps=[]
     o.lib.w2d_relocateSelectedArmies.argtypes=[ct.POINTER(ArmyMap),I16,I16]
     o.lib.w2d_finishArmyMoveTile.argtypes=[ct.POINTER(ArmyMap),I16,I16]
@@ -72,7 +72,7 @@ def trace_computer_hero(o,visited):
         assert tuple(o.player.computer_heroes[24:])==o.chosen_targets
         assert o.player.computer_heroes[26]==30 and o.player.computer_heroes[27]==11
         visited.append('ordered')
-    d.cpu.hook_add(UC_HOOK_CODE,ordered,begin=final,end=final)
+    o.watch_computer(final,ordered)
     from verify_computer_cities import trace_cities
     trace_cities(o,visited)
 

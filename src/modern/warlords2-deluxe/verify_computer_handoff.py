@@ -60,11 +60,11 @@ def trace_return(o,visited,original_end):
     def closing(*_):
         close_calls.append(d.word(o.gs+0x110))
     close=d.location('closeComputer')
-    d.cpu.hook_add(UC_HOOK_CODE,closing,begin=close,end=close)
+    o.watch_computer(close,closing)
     def before(*_):
         marks['packets']=len(o.local_packets)
         marks['reputation']=d.word(o.gs+0x10e3+2*s.world.side)
-    d.cpu.hook_add(UC_HOOK_CODE,before,begin=final,end=final)
+    o.watch_computer(final,before)
     def diplomacy(*_):
         penalties=[struct.unpack('<2h',body) for code,body in o.local_packets[marks['packets']:] if code==0x1e]
         assert len(penalties)==6 and all(side==1 and 11<=amount<=20 for side,amount in penalties)
@@ -72,7 +72,7 @@ def trace_return(o,visited,original_end):
         marks['packets']=len(o.local_packets)
         visited.append('diplomacy')
     after=d.location('armyAI',0x467)
-    d.cpu.hook_add(UC_HOOK_CODE,diplomacy,begin=after,end=after)
+    o.watch_computer(after,diplomacy)
     def strategy(*_):
         packets=o.local_packets[marks['packets']:]
         assert [code for code,_ in packets]==[0x2a]+[0x2b]*6
@@ -86,7 +86,7 @@ def trace_return(o,visited,original_end):
         marks['packets']=len(o.local_packets)
         visited.append('strategy-sent')
     after=d.location('armyAI',0x488)
-    d.cpu.hook_add(UC_HOOK_CODE,strategy,begin=after,end=after)
+    o.watch_computer(after,strategy)
     human=d.location('humanStart')
     def human_start(*_):
         assert d.word(o.gs+0x110)==2 and d.word(o.gs+0x173)==3
@@ -94,7 +94,7 @@ def trace_return(o,visited,original_end):
         assert close_calls and close_calls[0]==1
         assert d.cpu.mem_read(o.map_callback,4)!=bytes(4)
         visited.append('human')
-    d.cpu.hook_add(UC_HOOK_CODE,human_start,begin=human,end=human)
+    o.watch_computer(human,human_start)
     def banner(*_):
         assert o.lib.w2d_endScenarioTurn(ct.byref(s)) and p.dialog==1
         assert s.world.side==2 and s.turn==1 and not s.map.selected and not any(s.map.group)
@@ -102,4 +102,4 @@ def trace_return(o,visited,original_end):
         o.same()
         visited.append('banner')
     after=human+0x2d7
-    d.cpu.hook_add(UC_HOOK_CODE,banner,begin=after,end=after)
+    o.watch_computer(after,banner)

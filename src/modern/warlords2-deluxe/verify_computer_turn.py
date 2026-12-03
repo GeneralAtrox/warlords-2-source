@@ -1,5 +1,6 @@
 """Follow a local Erythea end-turn through the first computer's opening actions."""
 import ctypes as ct
+from contextlib import ExitStack
 import os
 import struct
 from unicorn import UC_HOOK_CODE
@@ -11,6 +12,11 @@ from verify_production import SavedSession
 
 
 def computer_opening(o):
+    with ExitStack() as o.computer_checks:
+        compare_computer_opening(o)
+
+
+def compare_computer_opening(o):
     d,s=o.d,o.session
     demo=o.edition=='2.2.5-demo'
     entry(d,o.rows,'endTurn',0x2a49 if demo else 0x2b14,304)
@@ -45,7 +51,7 @@ def computer_opening(o):
         install_local_packets(o)
         d.cpu.ctl_flush_tb()
     before=d.location('endTurn')
-    d.cpu.hook_add(UC_HOOK_CODE,connect_receivers,begin=before,end=before)
+    o.watch_computer(before,connect_receivers)
     progress=[]
     def allow(cpu,*_):
         progress.append(struct.unpack('<h',d.args(2))[0])
@@ -63,7 +69,7 @@ def computer_opening(o):
         assert d.word(o.gs+0x10e3)==s.world.penalties[0]==o.outgoing_reputation+sum(n for _,n in penalties)
         o.same()
         visited.append('computer')
-    d.cpu.hook_add(UC_HOOK_CODE,entered,begin=d.location('computerMain'),end=d.location('computerMain'))
+    o.watch_computer(d.location('computerMain'),entered)
     from verify_computer_hero import trace_computer_hero
     at=d.location('armyAI')
     assert d.cpu.mem_read(at,3)==b'\x55\x8b\xec'
@@ -79,7 +85,7 @@ def computer_opening(o):
         assert o.player.dialog==5
         o.same()
         visited.append('planner')
-    d.cpu.hook_add(UC_HOOK_CODE,reached,begin=at,end=at)
+    o.watch_computer(at,reached)
     d.cpu.ctl_flush_tb()
     d.run('endTurn',instruction_limit=35000000)
     expected=['computer','planner','hero','ordered','standing','cities','neutral_order','neutral_battle','neutral_end','production','vectors']

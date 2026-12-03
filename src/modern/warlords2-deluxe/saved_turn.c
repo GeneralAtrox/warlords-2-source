@@ -166,6 +166,7 @@ static void apply_treasury(W2DSavedCitySession *s, int side)
             }
         }
     }
+    s->player->income_exceeds_upkeep=(int16_t)(income + (int32_t)cities * bonus)>upkeep;
     int32_t total = (int32_t)s->game.gold[side] + (int16_t)(income + (int32_t)cities * bonus - upkeep);
     s->game.gold[side] = (int16_t)(total < 0 ? 0 : total > 30000 ? 30000 : total);
     put_word(s->player->state + 0x185 + 20 * side, s->game.gold[side]);
@@ -258,8 +259,8 @@ static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
             break;
         next = -1;
     }
-    if (next < 0 || (new_round && computers) || (computer_finished && s->levels[next]) ||
-        (s->levels[next] && (!allow_computer || s->levels[next] != 1 || s->turn != 1 || new_round)))
+    if (next < 0 || (new_round && computers && !allow_computer) || (computer_finished && s->levels[next]) ||
+        (s->levels[next] && (!allow_computer || s->levels[next] != 1 || new_round)))
         return 0;
     if (new_round && w2d_savedWord(g + 0x11a) > 1) {
         for (int i = 0; i < s->game.city_count; ++i) {
@@ -279,15 +280,17 @@ static int end_local_turn(W2DSavedCitySession *s, int allow_computer)
             return 0;
     }
     if (s->levels[next]) {
-        /* Only fresh computer capitals without an active production timer or
-           incoming vectors are covered by this opening. */
+        /* The first capital is idle. Later timers can advance while ordinary
+           land armies remain on the map and no recruitment or vector is due. */
         for (int i = 0; i < s->game.city_count; ++i) {
             const uint8_t *city = s->game.cities[i].bytes;
-            if (city[21] == next && ((int8_t)city[45] > 0 || w2d_savedWord(city+49))) return 0;
+            if (city[21] != next) continue;
+            if (w2d_savedWord(city + 49) || (s->turn == 1 ? (int8_t)city[45] > 0 : city[45] == 1))
+                return 0;
         }
         for (int i = 0; i < s->map.army_count; ++i)
             if (s->map.armies[i].owner == next &&
-                (s->map.armies[i].position.x < 0 || s->map.armies[i].type == 28)) return 0;
+                (s->map.armies[i].position.x < 0 || (s->turn == 1 && s->map.armies[i].type == 28))) return 0;
     }
     finish_local_diplomacy(s,side);
     if (new_round) {
@@ -333,22 +336,9 @@ int w2d_endScenarioTurn(W2DSavedCitySession *s)
     return end_local_turn(s,1);
 }
 
-int w2d_beginComputerOpening(W2DSavedCitySession *s, const char *install)
-{
-    if (!install || !s->player || s->player->turn_dialog != W2D_COMPUTER_OPENING ||
-        !w2d_recruitComputerOpeningHero(s,install)) return 0;
-    int side = s->world.side;
-    apply_treasury(s,side);
-    refresh_side_armies(s,side);
-    s->player->turn_dialog = W2D_COMPUTER_PLANNING;
-    return 1;
-}
-
-int w2d_beginSavedTurn(W2DSavedCitySession *s)
+static int no_later_hero_event(W2DSavedCitySession *s, uint32_t *seed)
 {
     W2DSavedPlayer *p = s->player;
-    if (!p || !p->turn_dialog || s->turn <= 1 || w2d_savedWord(p->state + 0x15d))
-        return 0;
     int side = s->world.side, heroes = 0, owned_heroes = 0, cities = 0;
     for (int i = 0; i < s->game.city_count; ++i)
         if (s->game.cities[i].bytes[21] == side)
@@ -369,15 +359,43 @@ int w2d_beginSavedTurn(W2DSavedCitySession *s)
             (level == 2 && experience > 59))
             return 0;
     }
-    uint32_t seed = p->seed;
     if (heroes < 40 && owned_heroes < (cities > 39 ? 6 : 5)) {
         int minimum = owned_heroes ? 1000 : 300;
         /* The saved file omits the running process's random seed. An affordable
            offer depends on that seed; leave the dialog open in those positions. */
         if (s->game.gold[side] > minimum)
             return 0;
-        w2d_xDice(&seed, 1, owned_heroes ? 600 : 400, (int16_t)minimum);
+        w2d_xDice(seed, 1, owned_heroes ? 600 : 400, (int16_t)minimum);
     }
+    return 1;
+}
+
+int w2d_beginComputerOpening(W2DSavedCitySession *s, const char *install)
+{
+    W2DSavedPlayer *p = s->player;
+    if (!install || !p || p->turn_dialog != W2D_COMPUTER_OPENING) return 0;
+    if (s->turn == 1) {
+        if (!w2d_recruitComputerOpeningHero(s,install)) return 0;
+    } else {
+        uint32_t seed = p->seed;
+        if (w2d_savedWord(p->state + 0x15d) || !no_later_hero_event(s,&seed)) return 0;
+        p->seed = seed;
+    }
+    int side = s->world.side;
+    apply_treasury(s,side);
+    if (s->turn > 1) w2d_advanceComputerProductionTimers(&s->production);
+    refresh_side_armies(s,side);
+    s->player->turn_dialog = W2D_COMPUTER_PLANNING;
+    return 1;
+}
+
+int w2d_beginSavedTurn(W2DSavedCitySession *s)
+{
+    W2DSavedPlayer *p = s->player;
+    if (!p || !p->turn_dialog || s->turn <= 1 || w2d_savedWord(p->state + 0x15d))
+        return 0;
+    uint32_t seed = p->seed;
+    if (!no_later_hero_event(s,&seed)) return 0;
     if (w2d_runLocalCityProduction(&s->production, s->turn) < 0)
         return 0;
     p->seed = seed;

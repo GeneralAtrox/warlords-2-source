@@ -93,6 +93,8 @@ int w2d_bindArmySet(W2DSavedCitySession *s, const uint8_t records[29][62])
         unit->ability = w2d_savedWord(record + 52);
         p->production_costs[id] = w2d_savedWord(record + 30);
         s->game.medal_excluded[id] = submitted[id][4];
+        p->unit_movement[id] = record[28];
+        p->unit_strength[id] = record[22];
         if (id == 28) {
             p->hero_movement = records[i][28];
             p->hero_strength = records[i][22];
@@ -211,9 +213,9 @@ void w2d_prepareGroupMovement(W2DSavedCitySession *s, int n)
                                 : 0;
 }
 
-int w2d_selectSavedArmy(W2DSavedCitySession *s, int16_t index)
+int w2d_selectArmyGroup(W2DSavedCitySession *s, int16_t index)
 {
-    if (!s->player || !s->player->ready || s->player->turn_dialog || index < 0 ||
+    if (!s->player || !s->player->ready || index < 0 ||
         index >= s->map.army_count)
         return 0;
     W2DArmyMap *m = &s->map;
@@ -270,6 +272,12 @@ int w2d_selectSavedArmy(W2DSavedCitySession *s, int16_t index)
         }
         m->group[j] = group[i];
     }
+    return 1;
+}
+
+int w2d_selectSavedArmy(W2DSavedCitySession *s, int16_t index)
+{
+    if (!s->player || s->player->turn_dialog || !w2d_selectArmyGroup(s,index)) return 0;
     w2d_tutorialPage(s,W2D_TUTORIAL_MOVE,8);
     w2d_tutorialArmyPosition(s);
     return 1;

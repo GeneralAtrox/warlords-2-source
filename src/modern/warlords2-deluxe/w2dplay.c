@@ -93,15 +93,16 @@ static void run_neutral_army_orders(W2DSavedCitySession *s)
     for (int i=s->game.city_count; i-- > 0;) {
         const uint8_t *city=s->game.cities[i].bytes;
         if (city[21]==s->world.side && city[45])
-            printf("%.16s is training unit %d (%d turns remaining).\n",
-                   (const char *)city+4,(int8_t)city[44],city[45]);
+            printf("%.16s is training unit %d (%d turn%s remaining).\n",
+                   (const char *)city+4,(int8_t)city[44],city[45],city[45]==1 ? "" : "s");
     }
 }
 
 static void run_computer_opening(W2DSavedCitySession *s, const char *install)
 {
     if (!w2d_beginComputerOpening(s,install)) {
-        puts("Computer turn is waiting for its starting hero data.");
+        puts(s->turn==1 ? "Computer turn is waiting for its starting hero data." :
+                         "Computer turn reached a hero or production decision.");
         return;
     }
     printf("Turn %d, computer side %d, %d gold.\n",s->turn,s->world.side,s->game.gold[s->world.side]);

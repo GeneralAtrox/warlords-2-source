@@ -48,6 +48,10 @@ class Opening(GarrisonOracle):
             self.stack=bytes(cpu.mem_read(STACK,65536))
         d.cpu.hook_add(UC_HOOK_CODE,remember,begin=at,end=at)
 
+    def watch_computer(self, address, callback):
+        hook=self.d.cpu.hook_add(UC_HOOK_CODE,callback,begin=address,end=address)
+        self.computer_checks.callback(self.d.cpu.hook_del,hook)
+
     def finish_world(self,lib,s,armies,seed):
         pos=super().finish_world(lib,s,armies,seed)
         self.prefix=s.prefix
@@ -319,8 +323,9 @@ def main():
         assert sum('verify_computer_cities.py' in r['comparison'] for r in coverage)==7
         assert sum('verify_neutral_orders.py' in r['comparison'] for r in coverage)==11
         assert sum('verify_computer_handoff.py' in r['comparison'] for r in coverage)==12
+        assert sum('verify_later_turn.py' in r['comparison'] for r in coverage)==18
         ranges=[r for r in coverage if any(name in r['comparison'] for name in
-                ('verify_first_turn.py','verify_tutorial.py','verify_local_battle.py','verify_computer_turn.py','verify_strategic.py','verify_computer_hero.py','verify_computer_cities.py','verify_neutral_orders.py','verify_computer_handoff.py'))]
+                ('verify_first_turn.py','verify_tutorial.py','verify_local_battle.py','verify_computer_turn.py','verify_strategic.py','verify_computer_hero.py','verify_computer_cities.py','verify_neutral_orders.py','verify_computer_handoff.py','verify_later_turn.py'))]
         for r in ranges:
             addr=int(r['original_file_offset'],16)
             assert addr==int(index[r['full_routine_entry']]['input_file_offset'],16)
@@ -365,10 +370,13 @@ def main():
                 checked.append(name)
                 if name=='ERYTHEA':
                     from verify_computer_turn import computer_opening
-                    for clock,returning in ((1,False),(1,True),(0x51f12345,True)):
+                    for clock,returning,cleared in ((1,False,False),(1,True,True),(1,True,False),(0x51f12345,True,False)):
                         o=Opening(args.research,version,install,lib,clock)
                         o.computer_side=True
                         o.return_to_human=returning
+                        if cleared:
+                            # Match the public scenario entry, which allocates a cleared army bank.
+                            o.initial_army_bytes=lambda: bytes(22000)
                         assert o.compare_world(lib,i,catalog[84*i:84*i+84],0)
                         try:
                             o.resume_to_banner()
@@ -383,6 +391,9 @@ def main():
                                 o.choose_second_production()
                                 assert o.session.map.armies[15].kind==28 and o.session.map.armies[15].owner==2
                                 o.play_order((41,86))
+                                if clock==1:
+                                    from verify_later_turn import second_erythea_turn
+                                    second_erythea_turn(o,cleared)
                             else:
                                 from verify_computer_hero import direct_hero_checks
                                 from verify_computer_cities import direct_city_checks
@@ -392,7 +403,7 @@ def main():
                                 direct_hero_checks(o)
                                 o.strategy.compare_reset_inputs()
                         finally: lib.w2d_freeSavedCitySession(ct.byref(o.session))
-                    print(version,'both Erythea computer handoffs matched',flush=True)
+                    print(version,'first-turn clocks, second-turn return to the Dwarves and alternate roster guard matched',flush=True)
         assert checked,(version,guarded)
         print(f'{version}: {len(checked)} first human starts with both hero decisions matched; '
               f'{len(guarded)} guarded scenarios {guarded}.',flush=True)

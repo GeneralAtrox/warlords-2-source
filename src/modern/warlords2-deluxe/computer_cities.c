@@ -1,4 +1,8 @@
 #include "computer_cities.h"
+#include "computer_neutral.h"
+#include "scenario_garrison.h"
+#include "deluxe.h"
+#include <string.h>
 #include <stdlib.h>
 
 static int terrain_at(const W2DSavedCitySession *s, W2DPoint point)
@@ -63,25 +67,65 @@ int16_t w2d_findNearbyNeutralCities(const W2DSavedCitySession *s, int16_t origin
     return total;
 }
 
+/* On the path with no active assault groups the production pass still evaluates
+   the strongest eight cities and clears the previous special-production marks. */
+static void rate_unassigned_cities(W2DSavedCitySession *s, uint8_t *plan)
+{
+    int best[8]={0};
+    int side=s->world.side, cities=w2d_savedWord(plan+2);
+    int advantage=w2d_savedWord(s->player->state+0xf0+2*side);
+    memset(plan+0x3a,0,8);
+    for (int i=s->game.city_count; i-- > 0;) {
+        const W2DCityRecord *city=s->game.cities+i;
+        if (city->bytes[21]!=side) continue;
+        plan[0x11e+i]&=0x37;
+        if (plan[0x56+i]==7) { plan[0x56+i]=8; continue; }
+        int type=w2d_bestCityProductionType(city,3,s->player->attributes,advantage);
+        if (type<0) continue;
+        int slot=w2d_findCityProductionSlot(city,(int16_t)type);
+        int score=(int8_t)city->bytes[30+slot]+(s->player->attributes[type][5]==1 ? 2 : 0);
+        if ((cities>=9 && score<4) || (cities>=5 && score<3)) continue;
+        int lowest=0;
+        for (int j=1; j<8; ++j) if (best[j]<best[lowest]) lowest=j;
+        if (score>best[lowest]) best[lowest]=score;
+    }
+    int threshold=4;
+    for (int j=0; j<8; ++j) if (best[j] && best[j]<threshold) threshold=best[j];
+    plan[0x3a]=(uint8_t)threshold;
+}
+
 int w2d_processStandingArmyOrders(W2DSavedCitySession *s)
 {
     W2DSavedPlayer *player=s->player;
     if (!player || player->turn_dialog!=W2D_COMPUTER_HERO_ORDERED) return 0;
     int16_t side=s->world.side;
-    const W2DComputerPlan *plan=player->plans+side;
+    W2DComputerPlan *plan=player->plans+side;
     /* Fog searches, marked explorers, pending assault groups, standing
        destinations and an idle field unit each invoke additional handlers. */
-    if (w2d_savedWord(player->state+0x124) || w2d_savedWord(plan->bytes)) return 0;
+    if (w2d_savedWord(player->state+0x124)) return 0;
     for (int i=0; i<s->map.army_count; ++i) {
         const W2DArmy *army=s->map.armies+i;
         if (army->owner!=side || army->position.x==-1) continue;
         if (army->flags&0x100) return 0;
         if (army->position.x>=0 && (army->flags&1) && !(army->flags&0x40) &&
-            army->order.x>=0 && army->movement>=2) return 0;
+            army->order.x>=0 && army->movement>=2) {
+            int city=army->bytes14to17[1]>>1;
+            if ((army->bytes14to17[0]&15)!=1 || !(army->flags&0x80) || army->bytes14to17[3] ||
+                city>=s->game.city_count || city==w2d_savedWord(plan->bytes+0x46) ||
+                terrain_at(s,s->game.movement_cities[city].position)!=10 ||
+                s->game.cities[city].bytes[21]!=15 || w2d_savedWord(player->state+0x11e)) return 0;
+            continue;
+        }
         if (army->movement>=(int8_t)army->byte6 && terrain_at(s,army->position)!=10) {
             int task=army->bytes14to17[0]&15;
             if (task==1 || (!(army->flags&0x20) && task==0)) return 0;
         }
+    }
+    if (w2d_savedWord(plan->bytes)) {
+        int groups=w2d_savedWord(plan->bytes+0x24a);
+        if (groups<0 || groups>4) return 0;
+        for (int j=0; j<groups; ++j) if (w2d_savedWord(plan->bytes+0x24c+0x5c*j)) return 0;
+        rate_unassigned_cities(s,plan->bytes);
     }
     for (int i=s->map.army_count; i-- > 0;) {
         W2DArmy *army=s->map.armies+i;
@@ -90,8 +134,23 @@ int w2d_processStandingArmyOrders(W2DSavedCitySession *s)
         if (army->movement<2) army->flags|=0x200;
     }
     int16_t army;
-    while ((army=w2d_findNextStandingArmy(&s->map,side,&player->standing_cursor))>=0)
-        s->map.armies[army].flags|=0x200;
+    while ((army=w2d_findNextStandingArmy(&s->map,side,&player->standing_cursor))>=0) {
+        W2DArmy *unit=s->map.armies+army;
+        unit->flags|=0x200;
+        if (unit->order.x<0 || unit->movement<2) continue;
+        if (!w2d_selectArmyGroup(s,army)) return 0;
+        int result=w2d_orderSelectedArmy(&player->orders,unit->order.x,unit->order.y,1);
+        if (result==5 && !s->map.water_change) {
+            W2DNeutralOrder order;
+            order.target=unit->bytes14to17[1]>>1;
+            player->turn_dialog=W2D_COMPUTER_NEUTRAL_BATTLE;
+            if (w2d_fightNeutralCity(s,&order)<0) return 0;
+        } else if (result!=2) {
+            player->turn_dialog=W2D_COMPUTER_MOVE_RESULT;
+            return 0;
+        }
+        w2d_finishLocalArmyOrder(&s->map);
+    }
     player->turn_dialog=W2D_COMPUTER_STANDING_ORDERS;
     return 1;
 }
@@ -102,6 +161,51 @@ static void write_word(uint8_t *p, unsigned n)
     p[1]=(uint8_t)(n>>8);
 }
 
+/* A newly taken or empty friendly city has at most one ordinary defender on
+   this path. Larger formations and veteran city reserves have other handlers. */
+static int small_garrison(const W2DSavedCitySession *s, int city, int *unit)
+{
+    W2DPoint at=s->game.movement_cities[city].position;
+    *unit=-1;
+    for (int j=s->map.army_count; j-- > 0;) {
+        const W2DArmy *army=s->map.armies+j;
+        if (army->position.x<at.x || army->position.x>at.x+1 ||
+            army->position.y<at.y || army->position.y>at.y+1) continue;
+        if (*unit>=0 || army->owner!=s->world.side || army->type<0 || army->type>=28 ||
+            (army->bytes14to17[0]&15)) return 0;
+        *unit=j;
+    }
+    return 1;
+}
+
+static void arrange_small_garrison(W2DSavedCitySession *s, int city, int unit)
+{
+    uint8_t *p=s->player->plans[s->world.side].bytes;
+    W2DPoint at=s->game.movement_cities[city].position;
+    W2DArmy *army=unit>=0 ? s->map.armies+unit : NULL;
+    int count=army!=NULL;
+    int old_count=p[0x182+city];
+    p[0x182+city]=(uint8_t)count;
+    p[0x11e+city]=(p[0x11e+city]&0xcf)|4;
+    if (army && s->player->attributes[army->type][4]) p[0x11e+city]|=0x10;
+    unsigned last_tile=2u*((at.y+1)*112u+at.x+1)+1;
+    if (count==old_count && s->player->income_exceeds_upkeep &&
+        w2d_xDice(&s->player->seed,1,6,-1) && !(s->map.tiles[last_tile]&0x10)) return;
+    p[0x1e6+city]=0;
+    p[0x56+city]=4;
+    for (int y=at.y; y<=at.y+1; ++y)
+        for (int x=at.x; x<=at.x+1; ++x) s->map.tiles[2u*(112u*y+x)+1]&=0xef;
+    if (army) {
+        army->position=at;
+        army->order.x=army->order.y=-1;
+        army->bytes14to17[0]&=0x8f;
+        army->bytes14to17[2]=(uint8_t)city;
+        army->bytes14to17[3]=0;
+        army->flags&=0xffbf;
+        s->map.tiles[2u*(112u*at.y+at.x)+1]|=0x10;
+    }
+}
+
 int w2d_evaluateComputerCities(W2DSavedCitySession *s)
 {
     W2DSavedPlayer *player=s->player;
@@ -109,8 +213,14 @@ int w2d_evaluateComputerCities(W2DSavedCitySession *s)
     int side=s->world.side;
     W2DComputerPlan *plan=player->plans+side;
     uint8_t *p=plan->bytes;
+    int16_t units[100];
     for (int i=0; i<s->game.city_count; ++i) {
-        if (s->game.cities[i].bytes[21]==side && !(p[0x11e+i]&4)) return 0;
+        if (s->game.cities[i].bytes[21]==side && !(p[0x11e+i]&4)) {
+            int unit;
+            if (p[0xba+i]>=8 || p[0x56+i]>5 || w2d_savedWord(player->state+0x128) ||
+                !small_garrison(s,i,&unit)) return 0;
+            units[i]=(int16_t)unit;
+        }
         for (int j=0; j<4; ++j) {
             int type=(int8_t)s->game.cities[i].bytes[22+j];
             if (type < -1 || type>=29) return 0;
@@ -145,6 +255,9 @@ int w2d_evaluateComputerCities(W2DSavedCitySession *s)
         }
         write_word(p,(unsigned)w2d_savedWord(p)+1u);
     }
+    for (int i=s->game.city_count; i-- > 0;)
+        if (s->game.cities[i].bytes[21]==side && !(p[0x11e+i]&4))
+            arrange_small_garrison(s,i,units[i]);
     player->turn_dialog=W2D_COMPUTER_NEUTRAL_ORDERS;
     return 1;
 }

@@ -10,6 +10,7 @@
  * --key presses Space at the given time (headless only). */
 
 #include "opening.h"
+#include "w2_music.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -92,6 +93,15 @@ int main(int argc, char **argv)
         return 1;
     }
     if (key_at >= 0) w2_screenQueueKey(screen, ' ', key_at);
+    if (headless) {
+        char path[600];
+        W2Song song;
+        snprintf(path, sizeof(path), "%s/START/RANIM.XMI", install);
+        if (w2_songLoadXmi(&song, path)) {
+            printf("opening music: %zu events, %.1f s\n", song.count, song.ticks / 120.0);
+            w2_songFree(&song);
+        } else printf("opening music: cannot read %s\n", path);
+    }
     Report report = {screen, shots};
     W2cOpeningHooks hooks = {on_stage, &report};
     W2cOpeningResult result = w2c_playOpening(screen, install, &hooks);

@@ -1,5 +1,6 @@
 #include "opening.h"
 #include "map_picture.h"
+#include "w2_music.h"
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -253,6 +254,16 @@ W2cOpeningResult w2c_playOpening(W2Screen *screen, const char *install, const W2
     Opening o = {screen, install, hooks, W2C_OPENING_FINISHED, {{0}}};
     size_t chime_count = 0;
     uint8_t *chime = load_chime(install, &chime_count);
+    /* 0xbdf1 picks the Sound Canvas version (R) for a General MIDI synthesizer;
+     * it starts with the first frame and is cut when the opening ends. */
+    char music_path[600];
+    W2Song song;
+    W2Music *music = NULL;
+    snprintf(music_path, sizeof(music_path), "%s/START/RANIM.XMI", install);
+    if (w2_songLoadXmi(&song, music_path)) {
+        if (!w2_screenHeadless(screen)) music = w2_musicPlay(&song, 0);
+        w2_songFree(&song);
+    }
     uint8_t *clean = malloc((size_t)TITLE_W * TITLE_H);
     memset(w2_screenPixels(screen), 0, W2_SCREEN_WIDTH * W2_SCREEN_HEIGHT);
     w2_screenSetPalette(screen, (const uint8_t (*)[3])o.black);
@@ -277,6 +288,7 @@ W2cOpeningResult w2c_playOpening(W2Screen *screen, const char *install, const W2
         w2_screenPresent(screen);
     }
     w2_screenSetPalette(screen, (const uint8_t (*)[3])o.black);
+    w2_musicStop(music);
     w2_screenStopSample(screen);
     free(chime);
     free(clean);

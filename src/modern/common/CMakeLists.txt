@@ -1,5 +1,5 @@
 # The platform layer shared by Classic and Deluxe.
-add_library(warlords2_common STATIC w2_screen.c)
+add_library(warlords2_common STATIC w2_screen.c w2_music.c)
 target_include_directories(warlords2_common PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 if(WIN32)
     target_link_libraries(warlords2_common PUBLIC user32 gdi32 winmm)

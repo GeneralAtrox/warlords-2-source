@@ -73,15 +73,13 @@ static const char *find_install(const char *given, char *buffer, size_t size)
 }
 
 static const char usage[] =
-    "Usage: WAR2 [INSTALL] [SAVE] [--headless] [--no-opening] [--shots DIR] [--key MS] [--input SCRIPT]
-";
+    "Usage: WAR2 [INSTALL] [SAVE] [--headless] [--no-opening] [--shots DIR] [--key MS] [--input SCRIPT]\n";
 
 static int start_screen(W2Screen *screen, const char *install, W2cScript *script, int headless)
 {
     static W2cUi ui;
     if (!w2c_uiOpen(&ui, screen, install)) {
-        fprintf(stderr, "Cannot read the start screen's data in %s.
-", install);
+        fprintf(stderr, "Cannot read the start screen's data in %s.\n", install);
         return 1;
     }
     ui.tick = w2c_scriptTick;
@@ -89,8 +87,7 @@ static int start_screen(W2Screen *screen, const char *install, W2cScript *script
     ui.stop_ms = (script->last_ms > w2_screenMillis(screen) ? script->last_ms : w2_screenMillis(screen)) + 500;
     W2cStartResult result = w2c_runStartScreen(&ui, !headless);
     static const char *outcome[] = {"quit", "closed", "a data file is missing"};
-    printf("start screen %s at %.1f ms
-", outcome[result], w2_screenMillis(screen));
+    printf("start screen %s at %.1f ms\n", outcome[result], w2_screenMillis(screen));
     w2c_uiClose(&ui);
     return result == W2C_START_MISSING;
 }
@@ -116,14 +113,12 @@ int main(int argc, char **argv)
     char buffer[600];
     const char *install = find_install(given, buffer, sizeof(buffer));
     if (!has_game(install)) {
-        fprintf(stderr, "No Warlords II Classic installation at %s (START\SSG.PCK is missing).
-", install);
+        fprintf(stderr, "No Warlords II Classic installation at %s (START\\SSG.PCK is missing).\n", install);
         return 1;
     }
     W2Screen *screen = w2_screenOpen("Warlords II", headless);
     if (!screen) {
-        fprintf(stderr, "Cannot open the game window.
-");
+        fprintf(stderr, "Cannot open the game window.\n");
         return 1;
     }
     W2cScript script;
@@ -133,8 +128,7 @@ int main(int argc, char **argv)
     }
     if (key_at >= 0) w2_screenQueueKey(screen, ' ', key_at);
     /* WAR2.BAT runs START.EXE only when no saved game is named. */
-    if (save) printf("Loading %s is not rebuilt yet; showing the start screen.
-", save);
+    if (save) printf("Loading %s is not rebuilt yet; showing the start screen.\n", save);
     W2cOpeningResult result = W2C_OPENING_SKIPPED;
     if (opening && !save) {
         if (headless) {
@@ -142,18 +136,15 @@ int main(int argc, char **argv)
             W2Song song;
             snprintf(path, sizeof(path), "%s/START/RANIM.XMI", install);
             if (w2_songLoadXmi(&song, path)) {
-                printf("opening music: %zu events, %.1f s
-", song.count, song.ticks / 120.0);
+                printf("opening music: %zu events, %.1f s\n", song.count, song.ticks / 120.0);
                 w2_songFree(&song);
-            } else printf("opening music: cannot read %s
-", path);
+            } else printf("opening music: cannot read %s\n", path);
         }
         Report report = {screen, shots};
         W2cOpeningHooks hooks = {on_stage, &report};
         result = w2c_playOpening(screen, install, &hooks);
         static const char *outcome[] = {"finished", "skipped", "window closed", "a START file is missing"};
-        printf("opening %s at %.1f ms
-", outcome[result], w2_screenMillis(screen));
+        printf("opening %s at %.1f ms\n", outcome[result], w2_screenMillis(screen));
     }
     int status = result == W2C_OPENING_MISSING;
     if (result != W2C_OPENING_CLOSED && !status) status = start_screen(screen, install, &script, headless);

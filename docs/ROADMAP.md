@@ -45,16 +45,24 @@ tables, music, sound, cursors, help and all six scenarios. Its location is in `L
    drop-downs and runs them with the mouse (hold on a title, release on an item) and the keyboard
    (Alt keys, F1/Ins, arrows, Enter, Esc, item keys that flash their title). Frames match the
    original's pixel for pixel. Not yet used on the map screen. Spec: [start screen](STARTSCREEN.md).
-4. **Start screen and new game.** The start screen with its music and advisor greeting; New game;
-   choice of the six scenarios or a random map; the eight side rows (Human, Computer, Not used,
-   Enhanced, Observe); the side set-up dialog (name, hero); difficulty and the ten options; Start.
-   The game-state part of Start is rebuilt. **The start screen itself is done** (background, four
-   buttons, Erythea's name and picture, music, the Game menu's greyed items, Quit), matching the
-   original pixel for pixel. New Scenario, Load Game, Random Map, Begin, right-button help and the
-   advisor greeting only report what they would open. Spec: [front end](FRONTEND.md),
-   [start screen](STARTSCREEN.md).
+4. **Start screen and new game.** **Done up to the first turn, matching the original pixel for
+   pixel:** the start screen (background, four buttons, the chosen scenario's name and picture,
+   music, the Game menu's greyed items, Quit); New Scenario's chooser (list, arrows, crystal-ball
+   details, OK, Cancel); the Random Map panel (four terrain sliders and their "?" buttons, terrain
+   type, allies); Begin's "Creating the strategic map" scroll with its progress bar; the player setup
+   screen (eight sides cycling Human, Knight, Lord, Warlord, Off; presets, I am the Greatest, Recall
+   Options, Random Characters, difficulty rating, quote, Begin, Main Menu); Game Options (ten options,
+   three presets); Setup Side (name typing, leader list and description). Mouse and keyboard as in the
+   original. The setup screen's Begin hands the choices over in `W2cNewGame` (`new_game.h`) and stops
+   where the first turn's game screen would start. Not rebuilt: Load Game, generating a random map
+   (`RANDOM\*`, step 10), the Tutorial's text page, right-button help, the advisor and the start-game
+   music cue. Spec: [front end](FRONTEND.md), [start screen](STARTSCREEN.md),
+   [new game](NEWGAME.md).
 5. **The dialog kit** behind steps 3, 4 and every later screen: fonts and text, buttons, message
-   boxes, list pickers, dialog open and close. Not rebuilt.
+   boxes, list pickers, dialog open and close. Partly rebuilt for the new-game screens (dialog open,
+   close and partial redraw with the background kept, the Enter button's frame, bevels, text input,
+   lines); each lives in that screen's files (`chooser.c`, `dialog_draw.c`, `setup_draw.c`,
+   `text_input.c`) and is not yet one shared kit. Message boxes and list pickers are not rebuilt.
 6. **A whole match with computer players, on any scenario.** Today's computer players are rebuilt for
    the openings of single scenarios. Missing: the rest of their decisions, the remaining battle and
    siege cases, heroes, quests, ruins and temples, diplomacy, elimination, and the victory and defeat

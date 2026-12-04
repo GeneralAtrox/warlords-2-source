@@ -9,6 +9,8 @@ Area/status are decided from evidence, in this order:
               calls one of those (one level only).
   3. open     everything else.
 A leaf calls only rebuilt functions or skip routines; an unresolved (blank) callee site is never a leaf.
+Set-aside rows (status "set aside", a rebuild agent could not express or check them; the notes say why) are
+kept the same way and come after the open rows.
 Done rows (status done, hand-written notes) are read back from the existing queue and kept; a row whose
 function has since been compiled is marked done too. Columns entry_1.02a / entry_1.11 give the matched entry in
 the other editions (classic-edition-matches.tsv); the run also writes research/rebuilt-names.tsv, which names
@@ -69,6 +71,8 @@ SKIP_OVERRIDE = {
     '7ecb:0a7c': 'DOS clock read (gettime)',
 }
 
+
+ASIDE = 'set aside'
 
 def tsv(name):
     with open(os.path.join(RES, name), encoding='utf-8', newline='') as f:
@@ -208,6 +212,8 @@ def main():
         f['area'], f['status'], f['why'] = 'game rules', OPEN, ''
         if e in done:
             f['status'], f['area'], f['why'] = 'done', prev[e]['area'], prev[e]['notes']
+        elif e in prev and prev[e]['status'] == ASIDE:
+            f['status'], f['area'], f['why'] = ASIDE, prev[e]['area'], prev[e]['notes']
         elif seg in SKIP_SEGS:
             f['status'], f['why'] = SKIP, SKIP_SEGS[seg]
             f['area'] = 'sound' if sound else 'DOS/runtime'
@@ -269,7 +275,8 @@ def main():
                       key=lambda e: (info[e]['unbuilt'], info[e]['size'], e))
     reserved = sorted((e for e in rest if info[e]['status'] == RESERVED), key=lambda e: (info[e]['unbuilt'], info[e]['size'], e))
     skips = sorted((e for e in rest if info[e]['status'] == SKIP), key=lambda e: (info[e]['seg'], e))
-    order = pilots + done_rest + open_leaf + open_non + reserved + skips
+    aside = sorted((e for e in rest if info[e]['status'] == ASIDE), key=lambda e: (info[e]['seg'], e))
+    order = pilots + done_rest + open_leaf + open_non + aside + reserved + skips
 
     editions = edition_entries(allfuncs)
     write_rebuilt_names(RES, rebuilt_names(RES, editions, done_names))

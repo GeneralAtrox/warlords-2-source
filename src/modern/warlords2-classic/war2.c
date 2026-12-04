@@ -30,7 +30,7 @@ static void on_stage(void *context, int stage, double ms)
     Report *r = context;
     static const char *names[] = {"", "logo shown", "logo cleared", "picture shown", "title landed",
                                   "sparkles done", "credits done", "black"};
-    printf("stage %d %-14s %8.1f ms\n", stage, names[stage], ms);
+    printf("stage %d %-14s %8.1f ms\n", stage, stage < 8 ? names[stage] : "credit page", ms);
     if (r->shots) {
         char path[600];
         snprintf(path, sizeof(path), "%s/stage%d.bmp", r->shots, stage);

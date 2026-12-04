@@ -18,7 +18,8 @@ typedef enum {
 typedef struct {
     /* Called at the end of each stage with its number (1 = logo shown,
      * 2 = logo cleared, 3 = picture shown, 4 = title landed, 5 = sparkles
-     * done, 6 = credits done, 7 = black). May be NULL. */
+     * done, 6 = credits done, 7 = black; 10 to 16 = each credit page shown, just
+     * before it is cleared). May be NULL. */
     void (*stage)(void *context, int stage, double ms);
     void *context;
 } W2cOpeningHooks;

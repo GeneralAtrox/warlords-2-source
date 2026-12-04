@@ -1,4 +1,5 @@
 #include "opening.h"
+#include "font.h"
 #include "map_picture.h"
 #include "w2_music.h"
 #include <math.h>
@@ -232,6 +233,46 @@ static int sparkles(Opening *o, const uint8_t *clean)
     return ok;
 }
 
+/* 0x5cb4 called for each page in 0x5aec..0x5b38: text over the picture at
+ * (80,260) for 60 ticks, then the picture back for 5. */
+static int credits(Opening *o)
+{
+    static const char *pages[] = {"DESIGN", "ART", "DEVEL", "MUSIC", "ASSIST", "TESTING", "TESTING2"};
+    W2cFont heading, text;
+    uint8_t *bg = malloc((size_t)TITLE_W * TITLE_H);
+    int ok = bg != NULL;
+    int fonts = ok && w2c_loadFont(&heading, o->install, "CHANCE36");
+    if (fonts && !w2c_loadFont(&text, o->install, "CHANCE17")) {
+        w2c_freeFont(&heading);
+        fonts = 0;
+    }
+    if (!fonts) o->result = W2C_OPENING_MISSING;
+    ok = ok && fonts;
+    uint8_t *screen = w2_screenPixels(o->screen);
+    if (ok) get_rows(o->screen, 260, bg, TITLE_H);
+    for (int i = 0; ok && i < 7; ++i) {
+        char path[600];
+        snprintf(path, sizeof(path), "%s/START/%s.GFX", o->install, pages[i]);
+        if (!w2c_drawTextPage(path, &heading, &text, screen, W2_SCREEN_WIDTH, W2_SCREEN_HEIGHT, 80, 260)) {
+            o->result = W2C_OPENING_MISSING;
+            ok = 0;
+            break;
+        }
+        w2_screenPresent(o->screen);
+        ok = delay_ticks(o, 60);
+        if (ok && o->hooks && o->hooks->stage) o->hooks->stage(o->hooks->context, 10 + i, w2_screenMillis(o->screen));
+        put_rows(o->screen, 260, bg, TITLE_H);
+        w2_screenPresent(o->screen);
+        ok = ok && delay_ticks(o, 5);
+    }
+    if (fonts) {
+        w2c_freeFont(&heading);
+        w2c_freeFont(&text);
+    }
+    free(bg);
+    return ok;
+}
+
 static uint8_t *load_chime(const char *install, size_t *count)
 {
     char path[600];
@@ -280,8 +321,7 @@ W2cOpeningResult w2c_playOpening(W2Screen *screen, const char *install, const W2
         stage(&o, 4);
     }
     if (ok && (ok = sparkles(&o, clean)) != 0) stage(&o, 5);
-    /* The seven credit pages need the CHANCE fonts, not rebuilt yet. */
-    if (ok) stage(&o, 6);
+    if (ok && (ok = credits(&o)) != 0) stage(&o, 6);
     if (ok && (ok = show(&o, "BLACK.PCK", NULL)) != 0) stage(&o, 7);
     if (o.result != W2C_OPENING_FINISHED) {
         memset(w2_screenPixels(screen), 0, W2_SCREEN_WIDTH * W2_SCREEN_HEIGHT);

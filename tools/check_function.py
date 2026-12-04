@@ -24,6 +24,9 @@ The original is found through research/functions.tsv (edition, entry, compiled_n
              The checker puts a guarded buffer from GENERATOR in its argument arena, stores its
              offset:segment at LOCATION, and compares both the buffer and the pointer afterwards.
              Any buffer may take overlays seeded separately: bytes(0xa560,0..8) +0xbc:words(16,-1..1)
+             g@LOCATION=handle(GENERATOR): the global holds a memory handle to a block from GENERATOR;
+             handle() holds 0. The 1d28 memory manager is modelled (check_hooks.py): mem_lock returns the
+             block, C takes ptr(g) for the block or cell(g) for the pointer that stands for the handle.
   dos_args   comma-separated words pushed for the original (cdecl, first argument lowest):
              a plain value is one word, far(b) or far(b+N) pushes offset then segment, long(v) two words.
              Blank: inputs in order (integers as words, buffers as far pointers).
@@ -34,6 +37,9 @@ The original is found through research/functions.tsv (edition, entry, compiled_n
   setup      optional: fpu (route the x87 emulator interrupts), limit=N (instructions per call)
   entries    optional: 1.02=SSSS:OOOO 1.02a=... when research/functions.tsv has no compiled_name yet
   notes      free text
+  originals  optional: `;`-separated callees that run as the ORIGINAL code, `PROTOTYPE @ PLACE`, PLACE a label
+             or 1.02=SSSS:OOOO|1.11=... The C calls them with W2C_CALL (block_hooks.h); the checker runs the
+             original on the same blocks (check_hooks.py says how memory outside the blocks is compared).
 
 The C function gets each global as a pointer to a block with the original byte layout. Every buffer and
 global is compared byte for byte after the call (buffers with guard bytes on both sides), and so is the
@@ -57,6 +63,7 @@ import random
 import sys
 from pathlib import Path
 
+import check_hooks as hooks
 from check_values import (ARENA, ARENA_END, GUARD, ROOT, Block, FarPointer, Ref, SpecError, generate, norm,
                           parse_prototype, split)
 from unicorn import UC_HOOK_INTR, UC_HOOK_MEM_WRITE
@@ -88,10 +95,15 @@ class Checker:
         if "fpu" in self.setup:
             install_distance(self.dos, self.binary)
         self.foreign_int, self.fpu_sp, self.globals, self.stray = None, None, [], []
+        self.bridging, self.callee_sp, self.bridge_problem, self.blocks = False, None, None, []
+        self.limit = int(self.setup.get("limit", 2000000))
         self.dos.cpu.hook_add(UC_HOOK_INTR, self.interrupt)
         self.dos.cpu.hook_add(UC_HOOK_MEM_WRITE, self.memory_write)
-        self.function = getattr(ct.CDLL(str(Path(library).resolve())), self.symbol)
+        self.lib = ct.CDLL(str(Path(library).resolve()))
+        self.function = getattr(self.lib, self.symbol)
         self.function.argtypes, self.function.restype = self.params, self.result[0]
+        self.memory = hooks.MemoryModel(self)
+        self.callees = [hooks.Callee(self, text) for text in split(spec.get("originals"), ";")]
 
     def label_entries(self):
         names = dict(self.dos.entries)
@@ -142,6 +154,38 @@ class Checker:
             except (ValueError, StopIteration):
                 pass  # Resident code is already in the image.
 
+    def callee_entry(self, place):
+        places = dict((p.split("=", 1) if "=" in p else ("", p)) for p in place.split("|"))
+        text = places.get(self.edition, places.get(""))
+        if text is None:
+            raise SpecError(f"no {self.edition} place for an original callee in '{place}'")
+        if ":" in text:
+            seg, off = (int(v, 16) for v in text.split(":"))
+            return seg - 0x1000, off
+        if text.removeprefix("w2c_") not in self.names:
+            raise SpecError(f"unknown original callee '{text}'")
+        return self.names[text.removeprefix("w2c_")]
+
+    def all_blocks(self):
+        return self.blocks + self.memory.allocs
+
+    def resolve(self, address):
+        return hooks.resolve(self.all_blocks(), address)
+
+    def lookup(self, seg, off):
+        return hooks.lookup(self.all_blocks(), seg, off)
+
+    def sync_to_dos(self):
+        problem = next(filter(None, (far.sync(self.resolve) for far in self.far)), None)
+        for block in self.all_blocks():
+            block.write(self.dos.cpu)
+        return problem
+
+    def sync_from_dos(self):
+        for block in self.all_blocks():
+            ct.memmove(block.c, bytes(self.dos.cpu.mem_read(block.start, len(block.c))), len(block.c))
+        return next(filter(None, (far.back(self.lookup) for far in self.far)), None)
+
     def location(self, text):
         places = dict((p.split("=", 1) if "=" in p else ("", p)) for p in text.split("|"))
         if places.get(self.edition, places.get("")) is None:
@@ -168,6 +212,8 @@ class Checker:
         raise SpecError(f"unknown location '{text}'")
 
     def interrupt(self, cpu, number, data):
+        if self.memory.clock_read(self, cpu, number):
+            return
         if "fpu" in self.setup and 0x34 <= number <= 0x3d:
             self.fpu_sp = cpu.reg_read(UC_X86_REG_SP)  # The emulator's own work is not the function's.
             return
@@ -175,8 +221,12 @@ class Checker:
         cpu.emu_stop()
 
     def memory_write(self, cpu, access, address, size, value, data):
-        if 16 * STACK <= address < 16 * STACK + 0x10000 or ARENA <= address < ARENA_END:
+        if self.bridging or 16 * STACK <= address < 16 * STACK + 0x10000 or ARENA <= address < ARENA_END:
             return
+        if self.callee_sp is not None:  # An original callee's writes are compared with the rebuilt side's.
+            if cpu.reg_read(UC_X86_REG_SP) <= self.callee_sp:
+                return
+            self.callee_sp = None
         if self.fpu_sp is not None:
             if cpu.reg_read(UC_X86_REG_SP) < self.fpu_sp:
                 return
@@ -187,6 +237,7 @@ class Checker:
     def make_case(self, rng, edge):
         values, blocks, self.globals, self.stray, arena = {}, [], [], [], ARENA
         self.far, self.global_names = [], set()
+        self.memory.reset()
         for item in split(self.spec.get("inputs"), ";"):
             name, _, gen = item.partition("=")
             value = generate(gen, rng, edge, self.install)
@@ -200,20 +251,25 @@ class Checker:
             name, _, place = head.partition("@")
             name, gen = name.strip(), gen.strip()
             self.global_names.add(name)
-            if gen.startswith("farptr(") and gen.endswith(")"):
-                far = FarPointer(name, self.location(place.strip()), generate(gen[7:-1], rng, None, self.install),
-                                 arena)
+            if gen.startswith(("farptr(", "handle(")) and gen.endswith(")"):
+                inner, where = gen[7:-1].strip(), self.location(place.strip())
+                data = generate(inner, rng, None, self.install) if inner or gen[0] == "f" else None
+                if gen[0] == "f":
+                    far = FarPointer(name, where, data, arena)
+                else:
+                    far, self.memory.strict = hooks.HandleSlot(self.memory, name, where, data, arena), True
                 arena += (len(far.target.c) + 15) & ~15
                 if arena > ARENA_END:
                     raise SpecError("argument buffers do not fit in the arena")
                 self.far.append(far)
                 self.globals.append(far.slot)
-                blocks.append(far.target)
+                blocks += [far.target] if data is not None else []
                 values[name] = far.target
                 continue
             block = Block(name, *self.location(place.strip()), generate(gen, rng, None, self.install), False)
             self.globals.append(block)
             values[name] = block
+        self.memory.arena = arena
         return values, blocks + self.globals
 
     def arguments(self, values):
@@ -250,37 +306,50 @@ class Checker:
         words, c_args = self.arguments(values)
         shown = " ".join(f"{k}={v}" if not isinstance(v, Block) else f"{k}={bytes(v.c)[GUARD:GUARD + 12].hex()}"
                          for k, v in values.items() if k not in self.global_names)
+        cpu, self.blocks = self.dos.cpu, blocks
         for block in blocks:
-            block.write(self.dos.cpu)
-        self.foreign_int = None
+            block.write(cpu)
+        before = hooks.snapshot(cpu) if self.callees else None
+        self.foreign_int = self.callee_sp = self.bridge_problem = None
         try:
-            self.dos.run("self", *words, instruction_limit=int(self.setup.get("limit", 2000000)))
+            self.dos.run("self", *words, instruction_limit=self.limit)
         except AssertionError:
-            return shown, ("original used INT %02xh, not checkable" % self.foreign_int if self.foreign_int
-                           is not None else "original did not return (instruction limit or stack)")
-        ax, dx = (self.dos.cpu.reg_read(r) for r in (UC_X86_REG_AX, UC_X86_REG_DX))
+            return shown, self.memory.problem or (
+                "original used INT %02xh, not checkable" % self.foreign_int if self.foreign_int is not None
+                else "original did not return (instruction limit or stack)")
+        ax, dx = (cpu.reg_read(r) for r in (UC_X86_REG_AX, UC_X86_REG_DX))
         if self.stray:
             at = self.stray[0] - 16 * self.dos.ds
             where = f"ds:0x{at:04x}" if 0 <= at < 0x10000 else f"linear 0x{self.stray[0]:05x}"
             return shown, f"original wrote undeclared memory at {where}; list it in globals"
+        after = hooks.snapshot(cpu) if before else None
+        if before:  # The rebuilt side's original callees start from the same memory.
+            cpu.mem_write(0, before)
+        self.memory.phase, self.memory.clock = "c", 0
         try:
             result = self.function(*c_args)
         except OSError as error:
             return shown, f"rebuilt C crashed: {error}"
+        problem = self.bridge_problem or self.memory.problem
+        rebuilt = hooks.snapshot(cpu) if before else None
+        if before:
+            cpu.mem_write(0, after)
         for far in self.far:
-            problem = far.sync()
-            if problem:
-                return shown, problem
+            problem = problem or far.sync(self.resolve)
+        released, freed_problem = self.memory.finish()
+        problem = problem or freed_problem
+        if problem:
+            return shown, problem
         if self.result[0] is not None:
             original = norm(ax | (dx << 16), self.result)
-            rebuilt = norm(int(getattr(result, "value", result)), self.result)
-            if original != rebuilt:
-                return shown, f"original returns {original} rebuilt returns {rebuilt}"
-        for block in blocks:
-            difference = block.first_difference(self.dos.cpu)
+            rebuilt_result = norm(int(getattr(result, "value", result)), self.result)
+            if original != rebuilt_result:
+                return shown, f"original returns {original} rebuilt returns {rebuilt_result}"
+        for block in self.all_blocks():
+            difference = None if block.name in released else block.first_difference(cpu)
             if difference:
                 return shown, difference
-        return shown, None
+        return shown, (hooks.memory_difference(after, rebuilt, self.all_blocks()) if before else None)
 
     def check(self, cases, seed):
         rng = random.Random(seed)

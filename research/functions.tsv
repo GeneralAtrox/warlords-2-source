@@ -878,9 +878,9 @@ warlords2-classic	1.02	5db9:04c0	FUN_5db9_04c0			w2c_doNothingAt5db9	5
 warlords2-classic	1.02	5db9:04c5	auto_str_no_room_ai_memory				84
 warlords2-classic	1.02	5db9:0519	FUN_5db9_0519			w2c_initComputerPlayers	83
 warlords2-classic	1.02	5db9:056c	FUN_5db9_056c				77
-warlords2-classic	1.02	5db9:05b9	FUN_5db9_05b9				45
+warlords2-classic	1.02	5db9:05b9	FUN_5db9_05b9			w2c_unlockSideBlock	45
 warlords2-classic	1.02	5db9:05e6	auto_str_no_room_ai_data				87
-warlords2-classic	1.02	5db9:063d	FUN_5db9_063d				25
+warlords2-classic	1.02	5db9:063d	FUN_5db9_063d			w2c_unlockSharedBlock	25
 warlords2-classic	1.02	5db9:0656	FUN_5db9_0656				126
 warlords2-classic	1.02	5db9:06d4	ai_production			w2c_computerProduction	369
 warlords2-classic	1.02	5db9:085f	ai_vectoring			w2c_vectorPlanProduction	186
@@ -889,7 +889,7 @@ warlords2-classic	1.02	5db9:09ab	is_computer_turn	is_computer_turn	Community han
 warlords2-classic	1.02	5db9:09d7	ai_record_battle			w2c_recordDefenderBattle	283
 warlords2-classic	1.02	5db9:0af2	ai_rebuilding				223
 warlords2-classic	1.02	5db9:0bd1	ai_buy_production_type				178
-warlords2-classic	1.02	5db9:0c83	ai_city_for_type				298
+warlords2-classic	1.02	5db9:0c83	ai_city_for_type			w2c_aiCityForType	298
 warlords2-classic	1.02	5db9:0dc9	ai_debug_log			w2c_aiDebugLog	5
 warlords2-classic	1.02	5e97:0000	FUN_5e97_0000			w2c_computerConquest	128
 warlords2-classic	1.02	5e97:0080	ai_sage_visit				781
@@ -951,7 +951,7 @@ warlords2-classic	1.02	623c:1626	FUN_623c_1626			w2c_armyTileTotals	136
 warlords2-classic	1.02	623c:16ae	FUN_623c_16ae			w2c_visibleNearArmy	94
 warlords2-classic	1.02	623c:170c	FUN_623c_170c				101
 warlords2-classic	1.02	623c:1771	FUN_623c_1771			rerouteCityAssault	224
-warlords2-classic	1.02	623c:1851	FUN_623c_1851				52
+warlords2-classic	1.02	623c:1851	FUN_623c_1851			w2c_rescanLeaderAlternate	52
 warlords2-classic	1.02	623c:1885	FUN_623c_1885			chooseAlternateCity	456
 warlords2-classic	1.02	623c:1a4d	FUN_623c_1a4d			w2c_armySlotForPlan	156
 warlords2-classic	1.02	623c:1ae9	FUN_623c_1ae9			w2c_replacementProductionSlot	136
@@ -1113,8 +1113,8 @@ warlords2-classic	1.02	6ef3:093d	FUN_6ef3_093d				10
 warlords2-classic	1.02	6ef3:0947	FUN_6ef3_0947				45
 warlords2-classic	1.02	6f8c:0000	city_production_turn			w2c_doSideProduction	1725
 warlords2-classic	1.02	6f8c:06bd	FUN_6f8c_06bd				51
-warlords2-classic	1.02	6f8c:076d	FUN_6f8c_076d				102
-warlords2-classic	1.02	6f8c:07d3	FUN_6f8c_07d3				18
+warlords2-classic	1.02	6f8c:076d	FUN_6f8c_076d			w2c_openRecordBuffer	102
+warlords2-classic	1.02	6f8c:07d3	FUN_6f8c_07d3			w2c_releaseRecordBuffer	18
 warlords2-classic	1.02	6f8c:07e5	FUN_6f8c_07e5				32
 warlords2-classic	1.02	6f8c:0805	FUN_6f8c_0805				105
 warlords2-classic	1.02	6f8c:086e	FUN_6f8c_086e				453
@@ -1153,7 +1153,7 @@ warlords2-classic	1.02	7087:0eca	FUN_7087_0eca				25
 warlords2-classic	1.02	7087:0ee3	ui_buy_production_type				559
 warlords2-classic	1.02	7087:1112	FUN_7087_1112				22
 warlords2-classic	1.02	7087:1128	armytype_lock				186
-warlords2-classic	1.02	7087:11e2	armytype_unlock				18
+warlords2-classic	1.02	7087:11e2	armytype_unlock			w2c_armytypeUnlock	18
 warlords2-classic	1.02	7087:11f4	FUN_7087_11f4				165
 warlords2-classic	1.02	7087:1299	buy_production_type			w2c_buyProductionType	246
 warlords2-classic	1.02	7087:138f	armytype_get_stats_price				157

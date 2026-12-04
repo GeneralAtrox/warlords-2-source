@@ -106,7 +106,8 @@ class Original:
         assert image[guard:guard + 2] == bytes.fromhex("833e")
         self.ready = self.ds * 16 + struct.unpack_from("<H", image, guard + 2)[0]
         self.lock = callee(clear + 8)
-        unlock = callee(clear + 0x92)
+        unlock = self.unlock = callee(clear + 0x92)
+        self.lock_hook = None  # tools/check_hooks.py answers mem_lock itself when it sets this.
         # Keep the DOS distance dispatcher. Supply its indirect callback as the game would.
         dispatcher = callee(entry("setStorePath") + 0x6c)
         indirect = dispatcher + 15
@@ -120,7 +121,9 @@ class Original:
             self.cpu.hook_add(UC_HOOK_CODE, self.service, begin=address, end=address)
 
     def service(self, cpu, address, size, user_data):
-        if address == self.lock:
+        if address == self.lock and self.lock_hook:
+            self.lock_hook(cpu)
+        elif address == self.lock:
             cpu.reg_write(UC_X86_REG_AX, START)
             cpu.reg_write(UC_X86_REG_DX, CACHE)
         else:

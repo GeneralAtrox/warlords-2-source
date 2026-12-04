@@ -109,16 +109,28 @@ class FarPointer:
         self.base = ct.addressof(self.target.c) + GUARD
         self.cell = ct.c_void_p(self.base)
 
-    def sync(self):
-        """Store the C cell in the slot's C copy; return a problem when it points outside the buffer."""
+    def sync(self, resolve=None):
+        """Store the C cell in the slot's C copy. A pointer outside the buffer may point into another block the
+        checker knows (resolve gives its segment and offset); anything else is a problem."""
         value = self.cell.value or 0
         if value == 0:
             self.slot.c[:] = bytes(4)
             return None
         delta = value - self.base
-        if not -GUARD <= delta <= self.target.size + GUARD:
+        place = (self.target.seg, GUARD + delta) if -GUARD <= delta <= self.target.size + GUARD else None
+        place = place or (resolve(value) if resolve else None)
+        if place is None:
             return f"rebuilt {self.slot.name} moved {delta:+d} bytes, outside {self.target.name}"
-        self.slot.c[:] = struct.pack("<HH", (GUARD + delta) & 0xffff, self.target.seg)
+        self.slot.c[:] = struct.pack("<HH", place[1] & 0xffff, place[0])
+        return None
+
+    def back(self, lookup):
+        """After an original callee ran on the blocks: the C cell follows the slot (lookup: seg, off -> C address)."""
+        off, seg = struct.unpack("<HH", bytes(self.slot.c))
+        address = None if (off, seg) == (0, 0) else lookup(seg, off)
+        if address is None and (off, seg) != (0, 0):
+            return f"original callee left {self.slot.name} at {seg:04x}:{off:04x}, outside every block"
+        self.cell.value = address
         return None
 
 

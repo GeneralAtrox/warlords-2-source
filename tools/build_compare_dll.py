@@ -40,7 +40,7 @@ def main():
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     files = " ".join(f'"{s}"' for s in sources())
-    msvc(f'cl /nologo /c /O2 /MD /W3 /std:c11 /D_CRT_SECURE_NO_WARNINGS /I"{SOURCE}" {files}', out, args.vcvars)
+    msvc(f'cl /nologo /c /O2 /MD /W3 /std:c11 /D_CRT_SECURE_NO_WARNINGS /DW2C_COMPARE /I"{SOURCE}" {files}', out, args.vcvars)
     objects = sorted(out.glob("*.obj"))
     listing = msvc("dumpbin /nologo /symbols " + " ".join(f'"{o.name}"' for o in objects), out, args.vcvars)
     exports = sorted({m.group(1) for m in re.finditer(r"SECT\w+\s+notype \(\)\s+External\s+\|\s+(w2c_\w+)", listing)})

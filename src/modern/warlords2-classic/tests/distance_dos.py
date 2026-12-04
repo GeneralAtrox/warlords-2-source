@@ -32,7 +32,8 @@ def install_distance(dos, binary):
     handler_ip = struct.unpack_from("<H", image, loop - 39)[0]
     handler_cs = struct.unpack_from("<H", image, loop - 34)[0]
     def dispatch_interrupt(cpu, number, user_data):
-        assert 0x34 <= number <= 0x3d, hex(number)
+        if not 0x34 <= number <= 0x3d:
+            return  # Not the coprocessor's: tools/check_function.py answers or stops on it.
         flags = cpu.reg_read(UC_X86_REG_EFLAGS)
         sp = (cpu.reg_read(UC_X86_REG_SP) - 6) & 0xffff
         frame = struct.pack("<3H", cpu.reg_read(UC_X86_REG_IP), cpu.reg_read(UC_X86_REG_CS), flags & 0xffff)

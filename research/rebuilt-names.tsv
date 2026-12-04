@@ -46,8 +46,11 @@ warlords2-classic	1.02	59bf:0ccd	w2c_emptyFunction59bf0ccd
 warlords2-classic	1.02	59bf:0cd2	w2c_emptyStub59bf
 warlords2-classic	1.02	5db9:0481	w2c_setSideTypesFromFlag
 warlords2-classic	1.02	5db9:04c0	w2c_doNothingAt5db9
+warlords2-classic	1.02	5db9:05b9	w2c_unlockSideBlock
+warlords2-classic	1.02	5db9:063d	w2c_unlockSharedBlock
 warlords2-classic	1.02	5db9:0919	w2c_bestHeroCity
 warlords2-classic	1.02	5db9:09ab	w2c_isComputerTurn
+warlords2-classic	1.02	5db9:0c83	w2c_aiCityForType
 warlords2-classic	1.02	5db9:0dc9	w2c_aiDebugLog
 warlords2-classic	1.02	5f19:07f8	w2c_activeRecordWithKeyExists
 warlords2-classic	1.02	6087:0427	w2c_assignPlansAtTile
@@ -59,10 +62,14 @@ warlords2-classic	1.02	6087:1a3d	w2c_movePlansToEmptySides
 warlords2-classic	1.02	623c:0d88	w2c_stepCellsTowardLimits
 warlords2-classic	1.02	623c:14d3	w2c_markStackArmyPointers
 warlords2-classic	1.02	623c:1626	w2c_armyTileTotals
+warlords2-classic	1.02	623c:1851	w2c_rescanLeaderAlternate
 warlords2-classic	1.02	63f5:0034	w2c_emptyStub63f5
 warlords2-classic	1.02	63fa:0886	w2c_cityApplyPillage
 warlords2-classic	1.02	63fa:0941	w2c_cityApplySack
 warlords2-classic	1.02	66d4:0b36	w2c_orderTargetTile
+warlords2-classic	1.02	6f8c:076d	w2c_openRecordBuffer
+warlords2-classic	1.02	6f8c:07d3	w2c_releaseRecordBuffer
+warlords2-classic	1.02	7087:11e2	w2c_armytypeUnlock
 warlords2-classic	1.02	7563:1a9b	w2c_randomMagicalType
 warlords2-classic	1.02	8c07:09e7	w2c_sideHasArmyInReach
 warlords2-classic	1.02	8c07:0af0	w2c_sideHasArmyInReachAlt

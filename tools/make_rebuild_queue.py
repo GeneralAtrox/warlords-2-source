@@ -8,7 +8,8 @@ Area/status are decided from evidence, in this order:
   2. reserved (front end): FRONTEND.md addresses, UI/sound segments, UI-ish labels, and any function that
               calls one of those (one level only).
   3. open     everything else.
-A leaf calls only rebuilt functions or skip routines; an unresolved (blank) callee site is never a leaf.
+A leaf (ready row) has nothing in blocked_by: every callee is one the checker can run for it, as
+tools/queue_ready.py defines; an unresolved (blank) callee site is never a leaf.
 Set-aside rows (status "set aside", a rebuild agent could not express or check them; the notes say why) are
 kept the same way and come after the open rows.
 Done rows (status done, hand-written notes) are read back from the existing queue and kept; a row whose
@@ -29,6 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from queue_extra import (FAMILY, REBUILT_AS, edition_entries, entry_label, previous_queue, rebuilt_names,
                          write_rebuilt_names)
 from queue_groups import groups, write_footprints
+from queue_ready import blockers, needs_dos, reopen, top_blockers
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, 'research')
@@ -212,6 +214,8 @@ def main():
         f['area'], f['status'], f['why'] = 'game rules', OPEN, ''
         if e in done:
             f['status'], f['area'], f['why'] = 'done', prev[e]['area'], prev[e]['notes']
+        elif e in prev and reopen(e, prev[e], ASIDE):
+            (f['status'], f['why']), f['area'] = reopen(e, prev[e], ASIDE), prev[e]['area']
         elif e in prev and prev[e]['status'] == ASIDE:
             f['status'], f['area'], f['why'] = ASIDE, prev[e]['area'], prev[e]['notes']
         elif seg in SKIP_SEGS:
@@ -245,15 +249,13 @@ def main():
             hit = next(c for c in callees[e] if c in r0)
             f['status'], f['why'], f['area'] = RESERVED, 'calls front-end routine ' + hit, 'front-end/UI'
 
-    def skip_or_rebuilt(c):
-        return c in rebuilt or (c in info and info[c]['status'] == SKIP)
-
+    dos = needs_dos(info, callees, SKIP)
     for e, f in info.items():
         cs = callees.get(e, [])
-        unb = {c for c in cs if c and not skip_or_rebuilt(c)}
         unres = sum(1 for c in cs if not c)
-        f['unbuilt'] = len(unb) + unres
-        f['leaf'] = f['unbuilt'] == 0
+        f['blocked'] = blockers(e, callees, info, rebuilt, SKIP, dos)
+        f['unbuilt'] = len(f['blocked']) - (unres > 0) + unres
+        f['leaf'] = not f['blocked']
         f['callers'] = len(callers.get(e, ()))
         f['deluxe'] = 'yes' if e in deluxe else 'no'
         f['callee_list'] = sorted({c for c in cs if c})
@@ -290,7 +292,7 @@ def main():
     group_of.update(g2), shared.update(s2), gsize.update(size2)
 
     cols = ['rank', 'pilot', 'edition', 'entry', 'entry_1.02a', 'entry_1.11', 'label', 'bytes', 'leaf',
-            'unbuilt_callees', 'callers', 'also_in_deluxe', 'area', 'status', 'group', 'writes_shared',
+            'unbuilt_callees', 'blocked_by', 'callers', 'also_in_deluxe', 'area', 'status', 'group', 'writes_shared',
             'far_globals', 'notes']
     rows = []
     for i, e in enumerate(order, 1):
@@ -303,12 +305,12 @@ def main():
             notes = PILOTS[e]
         else:
             notes = f['why']
-            if f['proto']:
+            if f['proto'] and 'proto: ' not in notes:
                 notes = (notes + '; ' if notes else '') + 'proto: ' + f['proto']
         label, notes = entry_label(e, f['label'], notes)
         alt = editions.get(e, {})
         rows.append([i, 'yes' if e in PILOTS else '', EDITION, e, alt.get('1.02a', ''), alt.get('1.11', ''), label,
-                     f['size'], 'yes' if f['leaf'] else 'no', f['unbuilt'], f['callers'], f['deluxe'], f['area'],
+                     f['size'], 'yes' if f['leaf'] else 'no', f['unbuilt'], ' '.join(f['blocked']), f['callers'], f['deluxe'], f['area'],
                      f['status'], group_of[e], ' '.join(shared[e]),
                      ' '.join('0x%04x' % d for d in sorted(foot[e][1])), notes])
     with open(out_path, 'w', encoding='utf-8', newline='') as fh:
@@ -322,9 +324,12 @@ def main():
     lsz = [v for k, v in gsize.items() if k[0] == 'G']
     print('groups (open and done rows)', len(lsz), 'with 2+ functions', sum(1 for v in lsz if v > 1),
           'largest', max(lsz), 'shared regions', nhubs)
-    nxt = [r for r in rows if r[13] == OPEN][:100]
+    nxt = [r for r in rows if r[14] == OPEN][:100]
     print('next 100 open: leaves', sum(1 for r in nxt if r[8] == 'yes'), 'with far-pointer globals',
-          sum(1 for r in nxt if r[16]), 'with a group of 2+', sum(1 for r in nxt if gsize[r[14]] > 1))
+          sum(1 for r in nxt if r[17]), 'with a group of 2+', sum(1 for r in nxt if gsize[r[15]] > 1))
+    opened = [f for f in info.values() if f['status'] == OPEN]
+    print('open', len(opened), 'ready', sum(1 for f in opened if f['leaf']), 'set aside', tot(ASIDE),
+          'blocked by:', ', '.join(f'{b} {n}' for b, n in top_blockers(f['blocked'] for f in opened)))
 
 
 def dump_candidates(info, rebuilt, path):

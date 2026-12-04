@@ -35,16 +35,24 @@ tables, music, sound, cursors, help and all six scenarios. Its location is in `L
 2. **Boot.** A native start-up that takes the installation folder and loads what the original loads
    before the first screen: text and file-name tables (`STRING.DAT`, `ERROR.DAT`, `FILE.DAT`), screen
    layout (`AREA.DAT`, `BUTTON.DAT`, `JOIN.DAT`), palettes, fonts, mouse cursors (`UDB\UDB.CUR`), save
-   and map slot names. Not rebuilt.
+   and map slot names. **Partly done:** the string, file-name and layout tables, `SCENARIO.DAT`,
+   `OPTIONS.DAT`, the slot lists, `STANDARD.PAL`, the three fonts and the arrow cursor (`STAND.PCK`)
+   are read (`ui_data.c`, `ui_kit.c`). `UDB\UDB.CUR` is not.
 3. **The game screen and its menu bar.** Classic has no separate title program: it opens on the
    640 by 480 game screen with the menu bar (SSG, Game, Order, Report, Hero, View, History, Turn), and
    that bar is the main menu. The current window uses standard Windows menus and a 9 by 9 map, not the
-   original screen. Needs the original drawing of the bar, the mouse cursor, and keyboard and mouse
-   handling through the original hot-spot tables. Not rebuilt.
+   original screen. **Bar done on the start screen:** `WAR2.exe` draws the original bar and its
+   drop-downs and runs them with the mouse (hold on a title, release on an item) and the keyboard
+   (Alt keys, F1/Ins, arrows, Enter, Esc, item keys that flash their title). Frames match the
+   original's pixel for pixel. Not yet used on the map screen. Spec: [start screen](STARTSCREEN.md).
 4. **Start screen and new game.** The start screen with its music and advisor greeting; New game;
    choice of the six scenarios or a random map; the eight side rows (Human, Computer, Not used,
    Enhanced, Observe); the side set-up dialog (name, hero); difficulty and the ten options; Start.
-   The game-state part of Start is rebuilt; the screens are not. Spec: [front end](FRONTEND.md).
+   The game-state part of Start is rebuilt. **The start screen itself is done** (background, four
+   buttons, Erythea's name and picture, music, the Game menu's greyed items, Quit), matching the
+   original pixel for pixel. New Scenario, Load Game, Random Map, Begin, right-button help and the
+   advisor greeting only report what they would open. Spec: [front end](FRONTEND.md),
+   [start screen](STARTSCREEN.md).
 5. **The dialog kit** behind steps 3, 4 and every later screen: fonts and text, buttons, message
    boxes, list pickers, dialog open and close. Not rebuilt.
 6. **A whole match with computer players, on any scenario.** Today's computer players are rebuilt for

@@ -11,6 +11,9 @@ if(BUILD_TESTING AND CMAKE_SYSTEM_NAME STREQUAL "DOS" AND NOT CMAKE_CROSSCOMPILI
   set(CMAKE_CROSSCOMPILING_EMULATOR
       "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/run_dos_test.py")
 endif()
+if(NOT CMAKE_SYSTEM_NAME STREQUAL "DOS")
+  add_subdirectory(src/modern/common)
+endif()
 foreach(module IN ITEMS warlords2-classic warlords2-deluxe)
   add_subdirectory(src/modern/${module})
   if(CMAKE_SYSTEM_NAME STREQUAL "DOS" AND CMAKE_GENERATOR MATCHES "^Ninja")

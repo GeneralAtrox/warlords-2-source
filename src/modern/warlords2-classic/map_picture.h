@@ -29,5 +29,7 @@ int w2c_readPaletteFile(FILE *file, int16_t components[3][16]);
 int w2c_setGamePalette(const char *install, int terrain, int mode,
                        void (*set_color)(void *, int, uint8_t, uint8_t, uint8_t), void *context);
 int w2c_loadMapPalette(W2cMapPalette *palette, const char *install, int terrain);
+/* A 16-entry .PAL file as VGA DAC values (0-63), entry for entry. */
+int w2c_loadPaletteFile(const char *path, uint8_t rgb[16][3]);
 
 #endif

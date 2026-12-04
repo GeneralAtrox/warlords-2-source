@@ -172,3 +172,16 @@ int w2c_loadMapPalette(W2cMapPalette *palette, const char *install, int terrain)
 {
     return w2c_setGamePalette(install, terrain, 1, store_color, palette);
 }
+
+int w2c_loadPaletteFile(const char *path, uint8_t rgb[16][3])
+{
+    FILE *file = fopen(path, "rb");
+    if (!file) return 0;
+    int16_t components[3][16];
+    int ok = w2c_readPaletteFile(file, components);
+    fclose(file);
+    if (!ok) return 0;
+    for (int i = 0; i < 16; ++i)
+        for (int c = 0; c < 3; ++c) rgb[i][c] = palette_channel(components[c][i]);
+    return 1;
+}

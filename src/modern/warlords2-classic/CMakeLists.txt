@@ -13,6 +13,13 @@ if(WIN32)
 endif()
 set_target_properties(warlords2_classic_start PROPERTIES OUTPUT_NAME W2START)
 
+if(NOT CMAKE_SYSTEM_NAME STREQUAL "DOS")
+    # The Windows program for Classic, starting with the original opening.
+    add_executable(warlords2_classic_game war2.c opening.c)
+    target_link_libraries(warlords2_classic_game PRIVATE warlords2_classic_core warlords2_common)
+    set_target_properties(warlords2_classic_game PROPERTIES OUTPUT_NAME WAR2)
+endif()
+
 if(BUILD_TESTING)
     add_executable(warlords2_classic_groups_test tests/groups_test.c)
     target_link_libraries(warlords2_classic_groups_test PRIVATE warlords2_classic_core)

@@ -20,11 +20,17 @@ The original is found through research/functions.tsv (edition, entry, compiled_n
              segment), ref:FUNC+0xN (the data-segment word operand at that code byte), or
              segref:FUNC+0xN:0xOFF (segment taken from the code). Prefix EDITION= and join with | for
              edition-specific places: 1.02=ds:0x10|1.11=ds:0x12
+             g@LOCATION=farptr(GENERATOR): the global is a far pointer (offset word, then segment word).
+             The checker puts a guarded buffer from GENERATOR in its argument arena, stores its
+             offset:segment at LOCATION, and compares both the buffer and the pointer afterwards.
+             Any buffer may take overlays seeded separately: bytes(0xa560,0..8) +0xbc:words(16,-1..1)
   dos_args   comma-separated words pushed for the original (cdecl, first argument lowest):
              a plain value is one word, far(b) or far(b+N) pushes offset then segment, long(v) two words.
              Blank: inputs in order (integers as words, buffers as far pointers).
   c_args     comma-separated C arguments: values, ptr(b+N) for a pointer, pt(x,y) for a W2cPoint.
              Blank: inputs in order (buffers as pointers). Globals reach C only through ptr(g).
+             A far-pointer global g: ptr(g+N) points into the buffer it points at, cell(g) points at a
+             C pointer variable that holds the buffer's address (far(g+N) works in dos_args too).
   setup      optional: fpu (route the x87 emulator interrupts), limit=N (instructions per call)
   entries    optional: 1.02=SSSS:OOOO 1.02a=... when research/functions.tsv has no compiled_name yet
   notes      free text
@@ -33,131 +39,34 @@ The C function gets each global as a pointer to a block with the original byte l
 global is compared byte for byte after the call (buffers with guard bytes on both sides), and so is the
 return value (AL, AX or DX:AX by the C return type). A write by the original outside the stack and the
 declared blocks is reported as a difference, since the spec must then list that global.
+
+Far-pointer globals follow the same rule: rebuilt C takes what the original reaches through the pointer.
+A function that only reads or writes through it takes the data pointer, `const uint8_t *workspace` with
+ptr(g), the way every other global is passed. A function that reads, moves or stores the pointer itself
+takes `uint8_t **workspace` with cell(g); after the call the C pointer is turned back into offset:segment
+(same segment, offset moved by the same number of bytes) and compared with the original's 4 bytes. NULL is
+0000:0000. A rebuilt pointer outside the buffer and its guards is a difference. Not supported: a pointer
+to another segment the original loads itself, far pointers stored inside the pointed-to buffer (pointer to
+pointer), huge-pointer normalisation (an offset carried into the segment) and buffers over 64 KB.
 """
 import argparse
 import csv
 import ctypes as ct
 import hashlib
 import random
-import re
-import struct
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src/modern/warlords2-classic/tests"))
-from unicorn import UC_HOOK_INTR, UC_HOOK_MEM_WRITE  # noqa: E402
-from unicorn.x86_const import UC_X86_REG_AX, UC_X86_REG_DX, UC_X86_REG_SP  # noqa: E402
-from compare_dos import Original, Point, STACK, VERSIONS  # noqa: E402
-from overlay_dos import load_overlay  # noqa: E402
-from distance_dos import install_distance  # noqa: E402
+from check_values import (ARENA, ARENA_END, GUARD, ROOT, Block, FarPointer, Ref, SpecError, generate, norm,
+                          parse_prototype, split)
+from unicorn import UC_HOOK_INTR, UC_HOOK_MEM_WRITE
+from unicorn.x86_const import UC_X86_REG_AX, UC_X86_REG_DX, UC_X86_REG_SP
+from compare_dos import Original, Point, STACK, VERSIONS
+from overlay_dos import load_overlay
+from distance_dos import install_distance
 
 SPECS = ROOT / "research/check-specs.tsv"
 FUNCTIONS = ROOT / "research/functions.tsv"
-ARENA, ARENA_END, GUARD = 0xA0000, 0xF0000, 16  # Argument buffers live above the stack and STOP.
-FILL = bytes([0xa7]) * GUARD
-# C type -> (ctypes type, width of the original's result: AL, AX or DX:AX). DOS int is 16 bits.
-TYPES = {"void": (None, 0), "char": (ct.c_int8, 8), "signed char": (ct.c_int8, 8), "int8_t": (ct.c_int8, 8),
-         "unsigned char": (ct.c_uint8, 8), "uint8_t": (ct.c_uint8, 8), "short": (ct.c_int16, 16),
-         "int16_t": (ct.c_int16, 16), "unsigned short": (ct.c_uint16, 16), "uint16_t": (ct.c_uint16, 16),
-         "int": (ct.c_int, 16), "unsigned": (ct.c_uint, 16), "unsigned int": (ct.c_uint, 16),
-         "long": (ct.c_long, 32), "int32_t": (ct.c_int32, 32), "unsigned long": (ct.c_ulong, 32),
-         "uint32_t": (ct.c_uint32, 32)}
-
-
-class SpecError(Exception):
-    pass
-
-
-def norm(value, kind):
-    ctype, bits = kind
-    value &= (1 << bits) - 1
-    return value - (1 << bits) if ctype(-1).value < 0 and value >> (bits - 1) else value
-
-
-def c_type(decl):
-    decl = re.sub(r"\bconst\b", "", decl).strip()
-    if "*" in decl or "[" in decl:
-        return ct.c_void_p, 32
-    if re.search(r"\bW2cPoint\b", decl):
-        return Point, 32
-    words = decl.split()
-    for n in (len(words), len(words) - 1):
-        if " ".join(words[:n]) in TYPES:
-            return TYPES[" ".join(words[:n])]
-    raise SpecError(f"unsupported C type in '{decl}'")
-
-
-def parse_prototype(text):
-    m = re.fullmatch(r"\s*(.+?)\s*\b(\w+)\s*\((.*)\)\s*;?\s*", text)
-    if not m:
-        raise SpecError(f"cannot read prototype '{text}'")
-    result, symbol, params = m.groups()
-    if "*" in result:
-        raise SpecError("pointer results are not supported")
-    params = [p for p in params.split(",") if p.strip() not in ("", "void")]
-    return symbol, c_type(result), [c_type(p)[0] for p in params]
-
-
-class Ref:
-    def __init__(self, block, offset=0):
-        self.block, self.offset = block, offset
-
-    def __add__(self, n):
-        return Ref(self.block, self.offset + n)
-
-
-class Block(Ref):
-    """One buffer or global: original memory at seg:off and a C copy with the same bytes."""
-
-    def __init__(self, name, seg, off, data, guard):
-        super().__init__(self)
-        self.name, self.seg, self.off, self.size, self.guard = name, seg, off, len(data), guard
-        pad = FILL if guard else b""
-        self.c = (ct.c_uint8 * (len(data) + 2 * len(pad))).from_buffer_copy(pad + bytes(data) + pad)
-        self.start = 16 * seg + off - len(pad)
-
-    def write(self, cpu):
-        cpu.mem_write(self.start, bytes(self.c))
-
-    def first_difference(self, cpu):
-        dos, c = bytes(cpu.mem_read(self.start, len(self.c))), bytes(self.c)
-        lead = GUARD if self.guard else 0
-        for i, (a, b) in enumerate(zip(dos, c)):
-            if a != b:
-                where = f"{self.name}[{i - lead}]" if 0 <= i - lead < self.size else f"{self.name} guard {i - lead}"
-                return f"{where} original 0x{a:02x} rebuilt 0x{b:02x}"
-        return None
-
-
-def generate(text, rng, edge, install):
-    m = re.fullmatch(r"(\w+)\((.*)\)", text.strip())
-    if not m:
-        raise SpecError(f"cannot read generator '{text}'")
-    kind, body = m.groups()
-    if kind == "int":
-        lo, hi = (int(v, 0) for v in body.split(".."))
-        return (lo, hi)[edge] if edge is not None else rng.randint(lo, hi)
-    if kind == "pick":
-        values = [int(v, 0) for v in body.split(",")]
-        return values[edge * (len(values) - 1)] if edge is not None else rng.choice(values)
-    if kind == "fixed":
-        return bytes.fromhex(body)
-    if kind == "file":
-        path, off, n = body.split(",")
-        return (install / path.strip()).read_bytes()[int(off, 0):int(off, 0) + int(n, 0)]
-    count, _, span = body.partition(",")
-    lo, hi = (int(v, 0) for v in span.split("..")) if span else ((0, 255) if kind == "bytes" else (-32768, 32767))
-    values = [rng.randint(lo, hi) for _ in range(int(count, 0))]
-    if kind == "bytes":
-        return bytes(v & 255 for v in values)
-    if kind == "words":
-        return b"".join(struct.pack("<H", v & 0xffff) for v in values)
-    raise SpecError(f"unknown generator '{kind}'")
-
-
-def split(text, sep):
-    return [part.strip() for part in (text or "").split(sep) if part.strip()]
 
 
 class Checker:
@@ -277,6 +186,7 @@ class Checker:
 
     def make_case(self, rng, edge):
         values, blocks, self.globals, self.stray, arena = {}, [], [], [], ARENA
+        self.far, self.global_names = [], set()
         for item in split(self.spec.get("inputs"), ";"):
             name, _, gen = item.partition("=")
             value = generate(gen, rng, edge, self.install)
@@ -288,9 +198,22 @@ class Checker:
         for item in split(self.spec.get("globals"), ";"):
             head, _, gen = item.rpartition("=")  # Edition-specific places contain '=' too.
             name, _, place = head.partition("@")
-            block = Block(name.strip(), *self.location(place.strip()), generate(gen, rng, None, self.install), False)
+            name, gen = name.strip(), gen.strip()
+            self.global_names.add(name)
+            if gen.startswith("farptr(") and gen.endswith(")"):
+                far = FarPointer(name, self.location(place.strip()), generate(gen[7:-1], rng, None, self.install),
+                                 arena)
+                arena += (len(far.target.c) + 15) & ~15
+                if arena > ARENA_END:
+                    raise SpecError("argument buffers do not fit in the arena")
+                self.far.append(far)
+                self.globals.append(far.slot)
+                blocks.append(far.target)
+                values[name] = far.target
+                continue
+            block = Block(name, *self.location(place.strip()), generate(gen, rng, None, self.install), False)
             self.globals.append(block)
-            values[name.strip()] = block
+            values[name] = block
         return values, blocks + self.globals
 
     def arguments(self, values):
@@ -301,8 +224,12 @@ class Checker:
         def ptr(ref):
             lead = GUARD if ref.block.guard else 0
             return ct.c_void_p(ct.addressof(ref.block.c) + lead + ref.offset)
-        env = {"__builtins__": {}, "far": far, "long": long, "ptr": ptr, "pt": Point, **values}
-        inputs = [v for v in values.values() if not (isinstance(v, Block) and not v.guard)]
+        def cell(ref):
+            if ref.block.far is None:
+                raise SpecError(f"cell({ref.block.name}): not a farptr global")
+            return ct.c_void_p(ct.addressof(ref.block.far.cell))
+        env = {"__builtins__": {}, "far": far, "long": long, "ptr": ptr, "cell": cell, "pt": Point, **values}
+        inputs = [v for k, v in values.items() if k not in self.global_names]
         if self.spec.get("dos_args", "").strip():
             raw = eval("(" + self.spec["dos_args"] + ",)", env)
         else:
@@ -322,7 +249,7 @@ class Checker:
         values, blocks = self.make_case(rng, edge)
         words, c_args = self.arguments(values)
         shown = " ".join(f"{k}={v}" if not isinstance(v, Block) else f"{k}={bytes(v.c)[GUARD:GUARD + 12].hex()}"
-                         for k, v in values.items() if not (isinstance(v, Block) and not v.guard))
+                         for k, v in values.items() if k not in self.global_names)
         for block in blocks:
             block.write(self.dos.cpu)
         self.foreign_int = None
@@ -340,6 +267,10 @@ class Checker:
             result = self.function(*c_args)
         except OSError as error:
             return shown, f"rebuilt C crashed: {error}"
+        for far in self.far:
+            problem = far.sync()
+            if problem:
+                return shown, problem
         if self.result[0] is not None:
             original = norm(ax | (dx << 16), self.result)
             rebuilt = norm(int(getattr(result, "value", result)), self.result)

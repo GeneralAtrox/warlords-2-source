@@ -1,0 +1,88 @@
+# Plan: a Warlords II a person can play from start to finish
+
+The finish line, Classic first: launch the Windows program, see the original start screen with its
+music, pick a scenario and players on the game's own screens, play a whole match against computer
+opponents to victory or defeat with the original sound and music, saving and loading on the way,
+without a crash. Deluxe follows on the same code. Direction and its source: [owner's direction](USER_FEEDBACK.md).
+
+## Where it stands (2026-12-04)
+
+About 300 of Classic's 1,600 original functions and 224 of Deluxe's 2,400 are rebuilt. Almost all of
+them are game rules: movement, route search, turn order, production, economy, start-up of a scenario,
+battles, parts of the computer players. None are the front end.
+
+- **Classic** (`W2START.exe`): opens one scenario or save from the command line into a Windows map
+  window (nine by nine squares, standard Windows menus). A person can move armies, give group orders,
+  manage city production, fight the tutorial battles and end turns. Computer players act only where
+  their code has been rebuilt; a whole match cannot be played.
+- **Deluxe** (`w2dplay.exe`): typed commands in a console, with an optional map window.
+
+## Blocker only the owner can clear
+
+**There is no Warlords II Classic installation on any machine.** Only the three Classic program files
+(1.02, 1.02a, 1.11) are in the research collection. The pictures, fonts, scenarios, menus' text and
+layout files, music and sound that the front end needs are missing, so no Classic screen can be shown
+or checked. The GOG copy is Deluxe, whose front-end files are in a different format (`*.FGI`, `PCX`).
+Either a Classic installation is copied in, or Deluxe goes first. See `LOCATIONS.md` (local only).
+
+## Gap list, in order
+
+1. **Boot.** A native start-up that takes the installation folder and loads what the original loads
+   before the first screen: text and file-name tables (`STRING.DAT`, `ERROR.DAT`, `FILE.DAT`), screen
+   layout (`AREA.DAT`, `BUTTON.DAT`, `JOIN.DAT`), palettes, fonts, mouse cursors (`UDB\UDB.CUR`), save
+   and map slot names. Not rebuilt.
+2. **The game screen and its menu bar.** Classic has no separate title program: it opens on the
+   640 by 480 game screen with the menu bar (SSG, Game, Order, Report, Hero, View, History, Turn), and
+   that bar is the main menu. The current window uses standard Windows menus and a 9 by 9 map, not the
+   original screen. Needs the original drawing of the bar, the mouse cursor, and keyboard and mouse
+   handling through the original hot-spot tables. Not rebuilt.
+3. **Start screen and new game.** The start screen with its music and advisor greeting; New game;
+   choice of the six scenarios or a random map; the eight side rows (Human, Computer, Not used,
+   Enhanced, Observe); the side set-up dialog (name, hero); difficulty and the ten options; Start.
+   The game-state part of Start is rebuilt; the screens are not. Spec: [front end](FRONTEND.md).
+4. **The dialog kit** behind steps 2, 3 and every later screen: fonts and text, buttons, message
+   boxes, list pickers, dialog open and close. Not rebuilt.
+5. **A whole match with computer players, on any scenario.** Today's computer players are rebuilt for
+   the openings of single scenarios. Missing: the rest of their decisions, the remaining battle and
+   siege cases, heroes, quests, ruins and temples, diplomacy, elimination, and the victory and defeat
+   screens. Measured by: six computer sides play any shipped scenario to an end without a crash.
+6. **The other game screens**: city, army, hero, reports, history, battle, through the dialog kit.
+7. **Music and sound.** None rebuilt. The original plays XMIDI music (`SOUND\*.XMI`, by cue from
+   `FILE.DAT`) through MIDPAK and 8-bit samples (`SOUND\*.8SN`) through DIGPAK. Windows needs an XMIDI
+   player and sample playback.
+8. **Save and load from the game's own screens.** Saves can be read (`--resume`); nothing writes one.
+   The Game menu's Save game and Load game with the ten named slots (`SAVEINFO.DAT`) are not rebuilt.
+9. **Random maps** (`RANDOM\RANDOM.*`). Not rebuilt.
+
+Housekeeping, done as files are touched: ten Classic and seven Deluxe source files are over 400 lines
+(`computer_armies.c` is 1,858). The Python checking scripts (about 21,800 lines) stay as they are for
+now; no new ones are added.
+
+## Stopped until the front end passes
+
+Turn-by-turn exact replays of single scenarios (Erythea, Sorcery, Dragon) and new Deluxe gameplay code.
+The unreviewed Deluxe city-delivery work and three other rescued Deluxe changes are kept on local
+branches `claude/deluxe-production-rescue` and `claude/rescue-*`, not merged into `main`.
+
+## How Classic and Deluxe will share code
+
+`research/classic-deluxe-matches.tsv` has 462 rows, but that is 78 Classic functions matched in each
+of six Deluxe releases, and they are all DOS plumbing: start-up code, file reading, string routines,
+the MIDPAK and DIGPAK music and sound drivers, one rectangle copy. No game rule and no screen is
+byte-identical between the two games. A Windows rebuild replaces that plumbing anyway, so sharing
+works at two other levels:
+
+1. **One platform layer for both** (new `src/modern/common`): window, 640 by 480 frame and palette,
+   keyboard and mouse events, case-insensitive file lookup in an installation, XMIDI music, sample
+   playback, save-file reading and writing. Built for Classic's front end first and used by Deluxe
+   from the start, so a fix lands once.
+2. **Game rules that behave the same.** Deluxe grew out of Classic; movement, route search, turn order
+   and production exist in both trees. Where the existing comparisons show the same results for both
+   games, the Deluxe copy is replaced by the Classic function plus an edition switch, one family at a
+   time, each move proven by one comparison run against the originals before and after. Movement and
+   route search first.
+
+## How each step is proven
+
+One comparison against the original DOS program per playable change, then a short checklist for the
+owner to try. No new per-function test programs or one-off verifier and tracing scripts.

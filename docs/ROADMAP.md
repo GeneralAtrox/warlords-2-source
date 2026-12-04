@@ -28,9 +28,10 @@ tables, music, sound, cursors, help and all six scenarios. Its location is in `L
    (only when no save is named on the command line). It shows the SSG logo, the start picture with
    sparkles and its lettering, and the credits (`START\*.PCK`, `START\*.GFX`, `LOGO.PAL`,
    `SCREEN0.PAL`) to its own music (`START\MANIM.XMI`, `RANIM.XMI`, `SANIM.XMI` for MT-32, Sound Canvas
-   and speaker) and a chime (`DING0.SND`). Spec: [opening](OPENING.md). **Started:** `WAR2.exe` plays
-   the logo, picture, title and sparkles with the chime and the original skip keys. Missing: the
-   seven credit pages (need the `CHANCE` font reader) and the music (needs the XMIDI player, gap 8).
+   and speaker) and a chime (`DING0.SND`). Spec: [opening](OPENING.md). **Done, pending the owner's look and listen:** `WAR2.exe` plays the
+   whole opening (logo, picture, title, sparkles, chime, seven credit pages, the music) in about
+   44 s, with the original skip keys. Each still frame matches an independent decode of the original
+   files pixel for pixel; whether the music sounds right through Windows' synthesizer is not checked.
 2. **Boot.** A native start-up that takes the installation folder and loads what the original loads
    before the first screen: text and file-name tables (`STRING.DAT`, `ERROR.DAT`, `FILE.DAT`), screen
    layout (`AREA.DAT`, `BUTTON.DAT`, `JOIN.DAT`), palettes, fonts, mouse cursors (`UDB\UDB.CUR`), save

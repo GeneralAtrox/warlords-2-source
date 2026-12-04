@@ -11,17 +11,27 @@
 
 enum { W2C_FONT_GLYPHS = 96 };
 
+enum { W2C_FONT_VARIANTS = 4 };
+
 typedef struct {
     int count, first, height;
     int sheet_width;
     uint8_t width[W2C_FONT_GLYPHS], advance[W2C_FONT_GLYPHS];
     int16_t x[W2C_FONT_GLYPHS], y[W2C_FONT_GLYPHS];
-    uint8_t *pixels;          /* sheet, one byte per pixel */
+    int variants, variant_height, current;
+    uint16_t colors[W2C_FONT_VARIANTS][3];  /* body, edge, key of each variant */
+    uint8_t *pixels;          /* sheet, one byte per pixel, every stored variant */
+    uint8_t *mask;            /* 1 where the sheet as loaded is not the key 3 */
 } W2cFont;
 
 /* NAME without extension, e.g. "CHANCE36", from the installation root. */
 int w2c_loadFont(W2cFont *font, const char *install, const char *name);
 void w2c_freeFont(W2cFont *font);
+/* WARLORD2.EXE 78a8:06ae: picks the variant whose colours are (body, edge,
+ * key); if none has them, the last variant is recoloured from the first
+ * (7893:0861: pixels equal to the first variant's body, then edge, then key
+ * take the new colours) and is used from then on. */
+void w2c_fontColors(W2cFont *font, int body, int edge, int key);
 int w2c_textWidth(const W2cFont *font, const char *text, int length);
 /* Draws with y at the top of the cell; returns the x after the text. */
 int w2c_drawText(const W2cFont *font, uint8_t *pixels, int width, int height, int x, int y,

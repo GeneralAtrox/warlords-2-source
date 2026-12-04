@@ -1,62 +1,35 @@
-#include "w2_screen.h"
+#include "w2_screen_internal.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-#ifdef _WIN32
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
-#include <mmsystem.h>
-#endif
-
-enum { KEY_QUEUE = 64 };
-
-typedef struct {
-    int key;
-    double at;
-} QueuedKey;
-
-struct W2Screen {
-    uint8_t pixels[W2_SCREEN_WIDTH * W2_SCREEN_HEIGHT];
-    uint8_t palette[16][3];
-    int headless;
-    double virtual_ms;
-    QueuedKey keys[KEY_QUEUE];
-    int key_count;
-    int closed;
-    uint8_t *wave;
-#ifdef _WIN32
-    HWND window;
-    LARGE_INTEGER start, frequency;
-    struct {
-        BITMAPINFOHEADER header;
-        RGBQUAD colors[16];
-    } bitmap;
-#endif
-};
-
-static void push_key(W2Screen *s, int key, double at)
-{
-    if (s->key_count < KEY_QUEUE) {
-        s->keys[s->key_count].key = key;
-        s->keys[s->key_count].at = at;
-        ++s->key_count;
-    }
-}
+/* The window, clock and picture of w2_screen.h; input queue, samples and
+ * bitmaps are in w2_screen_media.c. */
 
 #ifdef _WIN32
-static void paint(W2Screen *s, HDC dc)
+/* Where the 4:3 picture sits in the client area: scaled to the limiting
+ * side, with black bars on the rest. */
+static void picture_rect(W2Screen *s, int *x, int *y, int *w, int *h)
 {
     RECT client;
     GetClientRect(s->window, &client);
     int cw = client.right, ch = client.bottom;
-    /* Keep the whole 4:3 picture: scale to the limiting side, bar the rest. */
-    int w = cw, h = cw * 3 / 4;
-    if (h > ch) {
-        h = ch;
-        w = ch * 4 / 3;
+    *w = cw;
+    *h = cw * 3 / 4;
+    if (*h > ch) {
+        *h = ch;
+        *w = ch * 4 / 3;
     }
-    int x = (cw - w) / 2, y = (ch - h) / 2;
+    *x = (cw - *w) / 2;
+    *y = (ch - *h) / 2;
+}
+
+static void paint(W2Screen *s, HDC dc)
+{
+    RECT client;
+    GetClientRect(s->window, &client);
+    int cw = client.right, ch = client.bottom, x, y, w, h;
+    picture_rect(s, &x, &y, &w, &h);
     HBRUSH black = (HBRUSH)GetStockObject(BLACK_BRUSH);
     RECT bars[4] = {{0, 0, cw, y}, {0, y + h, cw, ch}, {0, y, x, y + h}, {x + w, y, cw, y + h}};
     for (int i = 0; i < 4; ++i) FillRect(dc, &bars[i], black);
@@ -70,13 +43,77 @@ static void paint(W2Screen *s, HDC dc)
                   (BITMAPINFO *)&s->bitmap, DIB_RGB_COLORS, SRCCOPY);
 }
 
+/* Client coordinates to the 640 by 480 picture, clamped to its edges. */
+static void to_picture(W2Screen *s, LPARAM lparam, int *px, int *py)
+{
+    int x, y, w, h, cx = (short)LOWORD(lparam), cy = (short)HIWORD(lparam);
+    picture_rect(s, &x, &y, &w, &h);
+    *px = w > 0 ? (cx - x) * W2_SCREEN_WIDTH / w : 0;
+    *py = h > 0 ? (cy - y) * W2_SCREEN_HEIGHT / h : 0;
+    if (*px < 0) *px = 0;
+    if (*px >= W2_SCREEN_WIDTH) *px = W2_SCREEN_WIDTH - 1;
+    if (*py < 0) *py = 0;
+    if (*py >= W2_SCREEN_HEIGHT) *py = W2_SCREEN_HEIGHT - 1;
+}
+
+static void push_input(W2Screen *s, W2EventType type, int key)
+{
+    W2Event e = {type, key, s->mouse_x, s->mouse_y};
+    w2_screenPush(s, &e, 0);
+}
+
+/* Keys with no character get the BIOS code 0x100 | scan code. */
+static int is_extended(WPARAM vk)
+{
+    return (vk >= VK_F1 && vk <= VK_F12) || (vk >= VK_PRIOR && vk <= VK_DOWN) || vk == VK_INSERT ||
+           vk == VK_DELETE;
+}
+
+static LRESULT mouse_message(W2Screen *s, HWND window, UINT message, LPARAM lparam)
+{
+    to_picture(s, lparam, &s->mouse_x, &s->mouse_y);
+    switch (message) {
+    case WM_LBUTTONDOWN: SetCapture(window); push_input(s, W2_EVENT_LEFT_DOWN, 0); break;
+    case WM_LBUTTONUP: ReleaseCapture(); push_input(s, W2_EVENT_LEFT_UP, 0); break;
+    case WM_RBUTTONDOWN: SetCapture(window); push_input(s, W2_EVENT_RIGHT_DOWN, 0); break;
+    case WM_RBUTTONUP: ReleaseCapture(); push_input(s, W2_EVENT_RIGHT_UP, 0); break;
+    default: break;
+    }
+    return 0;
+}
+
 static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
     W2Screen *s = (W2Screen *)GetWindowLongPtrA(window, GWLP_USERDATA);
+    int scan = (int)(lparam >> 16) & 0xff;
     switch (message) {
     case WM_CHAR:
-        if (s) push_key(s, (int)wparam, 0);
+        if (s) push_input(s, W2_EVENT_KEY, (int)wparam);
         return 0;
+    case WM_KEYDOWN:
+        if (s && is_extended(wparam)) push_input(s, W2_EVENT_KEY, 0x100 | scan);
+        return 0;
+    case WM_SYSKEYDOWN:
+        if (wparam == VK_F4) break;
+        if (s && wparam != VK_MENU) push_input(s, W2_EVENT_KEY, 0x100 | scan);
+        return 0;
+    case WM_SYSCHAR:
+    case WM_SYSKEYUP:
+        if (wparam == VK_F4) break;
+        return 0;
+    case WM_MOUSEMOVE:
+    case WM_LBUTTONDOWN:
+    case WM_LBUTTONUP:
+    case WM_RBUTTONDOWN:
+    case WM_RBUTTONUP:
+        return s ? mouse_message(s, window, message, lparam) : 0;
+    case WM_SETCURSOR:
+        /* The game draws its own cursor over the picture. */
+        if (LOWORD(lparam) == HTCLIENT) {
+            SetCursor(NULL);
+            return TRUE;
+        }
+        break;
     case WM_PAINT: {
         PAINTSTRUCT ps;
         HDC dc = BeginPaint(window, &ps);
@@ -90,11 +127,12 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
         if (s) s->closed = 1;
         return 0;
     default:
-        return DefWindowProcA(window, message, wparam, lparam);
+        break;
     }
+    return DefWindowProcA(window, message, wparam, lparam);
 }
 
-static void pump(W2Screen *s)
+void w2_screenPump(W2Screen *s)
 {
     MSG msg;
     while (PeekMessageA(&msg, NULL, 0, 0, PM_REMOVE)) {
@@ -127,6 +165,8 @@ static int open_window(W2Screen *s, const char *title)
     ShowWindow(s->window, SW_SHOW);
     return 1;
 }
+#else
+void w2_screenPump(W2Screen *s) { (void)s; }
 #endif
 
 W2Screen *w2_screenOpen(const char *title, int headless)
@@ -189,7 +229,7 @@ void w2_screenPresent(W2Screen *s)
         HDC dc = GetDC(s->window);
         paint(s, dc);
         ReleaseDC(s->window, dc);
-        pump(s);
+        w2_screenPump(s);
     }
 #else
     (void)s;
@@ -216,98 +256,11 @@ void w2_screenWaitUntil(W2Screen *s, double ms)
     }
 #ifdef _WIN32
     for (;;) {
-        pump(s);
+        w2_screenPump(s);
         double left = ms - w2_screenMillis(s);
         if (left <= 0 || s->closed) return;
         if (left > 2) Sleep((DWORD)(left - 1));
         else Sleep(0);
     }
 #endif
-}
-
-int w2_screenNextKey(W2Screen *s)
-{
-    if (s->closed) return W2_KEY_CLOSED;
-#ifdef _WIN32
-    if (!s->headless) pump(s);
-    if (s->closed) return W2_KEY_CLOSED;
-#endif
-    double now = w2_screenMillis(s);
-    if (!s->key_count || s->keys[0].at > now) return W2_KEY_NONE;
-    int key = s->keys[0].key;
-    memmove(s->keys, s->keys + 1, (size_t)--s->key_count * sizeof(s->keys[0]));
-    return key;
-}
-
-void w2_screenQueueKey(W2Screen *s, int key, double at_ms)
-{
-    if (s->headless) push_key(s, key, at_ms);
-}
-
-void w2_screenStopSample(W2Screen *s)
-{
-#ifdef _WIN32
-    if (s->wave) PlaySoundA(NULL, NULL, 0);
-#endif
-    free(s->wave);
-    s->wave = NULL;
-}
-
-static void put32(uint8_t *p, uint32_t v)
-{
-    for (int i = 0; i < 4; ++i) p[i] = (uint8_t)(v >> (8 * i));
-}
-
-int w2_screenPlaySample(W2Screen *s, const uint8_t *samples, size_t count, int rate)
-{
-    if (s->headless || !count || rate <= 0) return 0;
-    w2_screenStopSample(s);
-    s->wave = malloc(44 + count);
-    if (!s->wave) return 0;
-    uint8_t *w = s->wave;
-    memcpy(w, "RIFF", 4);
-    put32(w + 4, (uint32_t)(36 + count));
-    memcpy(w + 8, "WAVEfmt ", 8);
-    put32(w + 16, 16);
-    put32(w + 20, 1 | 1u << 16);           /* PCM, mono */
-    put32(w + 24, (uint32_t)rate);
-    put32(w + 28, (uint32_t)rate);          /* bytes per second */
-    put32(w + 32, 1 | 8u << 16);           /* block align 1, 8 bits */
-    memcpy(w + 36, "data", 4);
-    put32(w + 40, (uint32_t)count);
-    memcpy(w + 44, samples, count);
-#ifdef _WIN32
-    return PlaySoundA((LPCSTR)s->wave, NULL, SND_MEMORY | SND_ASYNC | SND_NODEFAULT) != 0;
-#else
-    return 0;
-#endif
-}
-
-int w2_screenSaveBitmap(W2Screen *s, const char *path)
-{
-    FILE *f = fopen(path, "wb");
-    if (!f) return 0;
-    const uint32_t row = W2_SCREEN_WIDTH / 2, data = row * W2_SCREEN_HEIGHT, offset = 14 + 40 + 64;
-    uint8_t head[14 + 40] = {'B', 'M'};
-    put32(head + 2, offset + data);
-    put32(head + 10, offset);
-    put32(head + 14, 40);
-    put32(head + 18, W2_SCREEN_WIDTH);
-    put32(head + 22, W2_SCREEN_HEIGHT);
-    head[26] = 1;
-    head[28] = 4;
-    put32(head + 46, 16);
-    fwrite(head, 1, sizeof(head), f);
-    for (int i = 0; i < 16; ++i) {
-        uint8_t c[4] = {(uint8_t)(s->palette[i][2] * 255 / 63), (uint8_t)(s->palette[i][1] * 255 / 63),
-                        (uint8_t)(s->palette[i][0] * 255 / 63), 0};
-        fwrite(c, 1, 4, f);
-    }
-    uint8_t line[W2_SCREEN_WIDTH / 2];
-    for (int y = W2_SCREEN_HEIGHT - 1; y >= 0; --y) {
-        const uint8_t *p = s->pixels + (size_t)y * W2_SCREEN_WIDTH;
-        for (int x = 0; x < W2_SCREEN_WIDTH; x += 2) line[x / 2] = (uint8_t)(p[x] << 4 | (p[x + 1] & 15));
-        fwrite(line, 1, sizeof(line), f);
-    }
-    return fclose(f) == 0;
 }

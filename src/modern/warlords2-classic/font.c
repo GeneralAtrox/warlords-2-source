@@ -9,12 +9,14 @@ enum { KEY = 3 };
 void w2c_freeFont(W2cFont *font)
 {
     free(font->pixels);
+    free(font->mask);
     memset(font, 0, sizeof(*font));
 }
 
 static int read_info(W2cFont *font, const char *path, int *rows)
 {
     uint8_t d[512];
+    int variants;
     FILE *f = fopen(path, "rb");
     if (!f) return 0;
     size_t n = fread(d, 1, sizeof(d), f);
@@ -28,7 +30,14 @@ static int read_info(W2cFont *font, const char *path, int *rows)
     if (!font->count || font->count > W2C_FONT_GLYPHS || n < 11 + 2 * (size_t)font->count) return 0;
     memcpy(font->width, d + 11, (size_t)font->count);
     memcpy(font->advance, d + 11 + font->count, (size_t)font->count);
-    return 1;
+    variants = d[9] << 8 | d[10];
+    if (variants > W2C_FONT_VARIANTS) variants = W2C_FONT_VARIANTS;
+    for (int v = 0; v < variants && n >= 11 + 2 * (size_t)font->count + 6 * (size_t)(v + 1); ++v) {
+        const uint8_t *p = d + 11 + 2 * font->count + 6 * v;
+        for (int k = 0; k < 3; ++k) font->colors[v][k] = (uint16_t)(p[2 * k] << 8 | p[2 * k + 1]);
+        font->variants = v + 1;
+    }
+    return font->variants > 0;
 }
 
 int w2c_loadFont(W2cFont *font, const char *install, const char *name)
@@ -45,19 +54,25 @@ int w2c_loadFont(W2cFont *font, const char *install, const char *name)
         w2c_releasePicture(&sheet);
         return 0;
     }
-    /* Only the first colour variant is used: keep its rows. */
-    int h = font->height * rows;
-    font->pixels = malloc((size_t)sheet.width * h);
-    if (!font->pixels) {
+    /* Keep every variant the sheet stores (CHANCE36 stores one of two). */
+    font->variant_height = font->height * rows;
+    if (font->variants > sheet.height / font->variant_height)
+        font->variants = sheet.height / font->variant_height;
+    int all = font->variant_height * font->variants, h = font->variant_height;
+    font->pixels = malloc((size_t)sheet.width * all);
+    font->mask = malloc((size_t)sheet.width * all);
+    if (!font->pixels || !font->mask) {
+        w2c_freeFont(font);
         w2c_releasePicture(&sheet);
         return 0;
     }
-    for (int y = 0; y < h; ++y)
+    for (int y = 0; y < all; ++y)
         for (int x = 0; x < sheet.width; ++x) {
             size_t at = (size_t)y * sheet.stride + (size_t)x / 8;
             int v = 0;
             for (int p = 0; p < 4; ++p) v |= ((sheet.planes[p][at] >> (7 - x % 8)) & 1) << p;
             font->pixels[(size_t)y * sheet.width + x] = (uint8_t)v;
+            font->mask[(size_t)y * sheet.width + x] = v != KEY;
         }
     w2c_releasePicture(&sheet);
     /* 0x9bc3: cells rounded up to 8 pixels, a new row when the sheet is full. */
@@ -77,6 +92,31 @@ int w2c_loadFont(W2cFont *font, const char *install, const char *name)
         return 0;
     }
     return 1;
+}
+
+static void recolor(W2cFont *font, int from, int to)
+{
+    size_t n = (size_t)font->variant_height * font->sheet_width;
+    uint8_t *last = font->pixels + (size_t)(font->variants - 1) * n;
+    for (size_t i = 0; i < n; ++i)
+        if (font->pixels[i] == from) last[i] = (uint8_t)to;
+}
+
+void w2c_fontColors(W2cFont *font, int body, int edge, int key)
+{
+    int want[3] = {body, edge, key};
+    for (int v = 0; v < font->variants; ++v)
+        if (font->colors[v][0] == body && font->colors[v][1] == edge && font->colors[v][2] == key) {
+            font->current = v;
+            return;
+        }
+    int last = font->variants - 1;
+    for (int k = 0; k < 3; ++k)
+        if (font->colors[last][k] != want[k]) {
+            font->colors[last][k] = (uint16_t)want[k];
+            recolor(font, font->colors[0][k], want[k]);
+        }
+    font->current = last;
 }
 
 /* 0xa4e2: characters outside the font draw as its first glyph (space). */
@@ -101,10 +141,12 @@ int w2c_drawText(const W2cFont *font, uint8_t *pixels, int width, int height, in
         for (int r = 0; r < font->height; ++r) {
             int yy = y + r;
             if (yy < 0 || yy >= height) continue;
-            const uint8_t *src = font->pixels + (size_t)(font->y[i] + r) * font->sheet_width + font->x[i];
+            size_t at = (size_t)(font->current * font->variant_height + font->y[i] + r) * font->sheet_width +
+                        (size_t)font->x[i];
+            const uint8_t *src = font->pixels + at, *mask = font->mask + at;
             for (int k = 0; k < font->width[i]; ++k) {
                 int xx = x + k;
-                if (src[k] != KEY && xx >= 0 && xx < width) pixels[(size_t)yy * width + xx] = src[k];
+                if (mask[k] && xx >= 0 && xx < width) pixels[(size_t)yy * width + xx] = src[k];
             }
         }
         x += font->advance[i];

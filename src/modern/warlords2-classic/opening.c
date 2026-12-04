@@ -1,5 +1,6 @@
 #include "opening.h"
 #include "map_picture.h"
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -84,8 +85,8 @@ static int stopped(Opening *o)
 /* 0x5be5: spin until the BIOS tick count has advanced by n. */
 static int delay_ticks(Opening *o, int n)
 {
-    double now = w2_screenMillis(o->screen);
-    long tick = (long)(now / TICK_MS);
+    /* A clock reading on a tick edge belongs to that tick, not the one before. */
+    long tick = (long)floor(w2_screenMillis(o->screen) / TICK_MS + 1e-6);
     double until = (tick + n) * TICK_MS;
     while (w2_screenMillis(o->screen) < until) {
         if (stopped(o)) return 0;
@@ -180,8 +181,12 @@ static int title(Opening *o, uint8_t *clean)
         ok = retrace_and_20ms(o);
     }
     for (int s = 6; ok && s <= 30; s += 6) {
+        /* The uncovered six rows get their background back and the lettering
+         * is laid over clean background one step lower. */
+        memcpy(buffer, bg + (size_t)s * TITLE_W, (size_t)TITLE_W * TITLE_H);
+        masked(buffer, TITLE_W, 0, 0, text, TITLE_W, 0, 0, TITLE_W, TITLE_H);
         put_rows(o->screen, s - 6, bg + (size_t)(s - 6) * TITLE_W, 6);
-        masked(w2_screenPixels(o->screen), W2_SCREEN_WIDTH, TITLE_X, s, text, TITLE_W, 0, 0, TITLE_W, TITLE_H);
+        put_rows(o->screen, s, buffer, TITLE_H);
         w2_screenPresent(o->screen);
         ok = retrace_and_20ms(o);
     }

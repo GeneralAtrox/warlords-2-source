@@ -14,6 +14,8 @@ Each address is a segmented Ghidra address in the corresponding edition's analys
 | [Calls](calls.tsv) | Calls from the analysis export, including unresolved sites where the export records them |
 | [Calls within the compiled modules](call-map.tsv) | Direct calls between reconstructed routines |
 | [Callers still to reconstruct](callers.tsv) | Unported game routines that call a recovered function |
+| [Check specs](check-specs.tsv) | One row per rebuilt function that `tools/check_function.py` runs against the original on generated inputs (syntax in the tool's docstring) |
+| [Rebuild queue](rebuild-queue.tsv) | Every Classic 1.02 function not yet rebuilt, leaves first, with front-end and runtime rows marked; regenerate with `tools/make_rebuild_queue.py` |
 
 A generated address label or a name from a community listing is a starting point for investigation. The per-module name maps record which names were verified through symbols, Warlords III source, runtime behavior or original instructions. A blank compiled-name column means that entry has no corresponding reconstructed C function in this build. Function-entry counts are per edition and include repeated code.
 

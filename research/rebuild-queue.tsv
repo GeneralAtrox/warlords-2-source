@@ -1,0 +1,1298 @@
+rank	pilot	edition	entry	label	bytes	leaf	unbuilt_callees	callers	also_in_deluxe	area	status	notes
+1	yes	1.02	4c49:0fed	FUN_4c49_0fed	41	yes	0	4	no	game rules	open	args: x1,y1,x2,y2 int(-20..200); globals: none; returns max(abs(x1-x2), abs(y1-y2)) (Chebyshev distance)
+2	yes	1.02	4c49:1016	FUN_4c49_1016	52	yes	0	1	no	game rules	open	args: x int(-2..115), y int(-2..160) with 0, 0x6f, 0x9b over-sampled; globals: none; returns 3/0/1/2 for the left/top/right/bottom map edge else 0xffff
+3	yes	1.02	1b62:0024	FUN_1b62_0024	32	yes	0	3	no	game rules	open	args: type int(0..20) with 15 over-sampled; globals: none; returns an army-type record offset (0x60b + 0x1d*type, 0x6f3 for 15)
+4	yes	1.02	623c:0d88	FUN_623c_0d88	33	yes	0	1	no	game rules	open	args: lim_x,lim_y int(-5..160); buffers: two int16 cells x,y seeded -5..160; increments each cell by 1 while below its limit; globals: none
+5	yes	1.02	4bed:0470	FUN_4bed_0470	62	yes	0	10	no	game rules	open	args: none; buffers: two int16 cells x,y seeded -50..250; clamps x to 0..0x6f and y to 0..0x9b in place; globals: none
+6	yes	1.02	1b62:0906	FUN_1b62_0906	34	yes	0	0	no	game rules	open	args: buffer 8 bytes (two words then a signed byte at +5), seed words 0 about half the time; returns 0xff if both words are 0 else the sign-extended byte at +5; globals: none
+7	yes	1.02	5db9:09ab	is_computer_turn	44	yes	0	13	no	game rules	open	args: none; globals: 0x0110:2 (current side 0..7) read, 0xd0:16 (8 side-type words, 1 = computer) read, 0x0836:2 (DGROUP flag) read; returns 0/1
+8	yes	1.02	6087:0600	FUN_6087_0600	60	yes	0	1	no	game rules	open	args: site int(-1..40); globals: 0x080f:2 (site count 0..30) read, 0x0829:930 (site records, 0x1f bytes, byte +0 type, 1 counts) read; returns count of type-1 sites below site (max 4) or -1
+9	yes	1.02	5db9:0481	FUN_5db9_0481	63	yes	0	0	no	game rules	open	args: flag int(-2..2); globals: 0x0137:16 (8 words, any zero/nonzero mix) read, 0xd0:16 (8 side-type words) read/written; writes (flag != 0) at the highest index whose 0x137 word is nonzero
+10	yes	1.02	1550:002e	FUN_1550_002e	44	yes	0	0	no	game rules	open	args: src buffer and dst buffer (byte buffers sized count*(5+stride)), count int(1..8), unused int, src_stride,dst_stride int(0..6); copies count 5-byte records (2 words + 1 byte); return value is stray AX, compare the dst buffer only; globals: none
+11	yes	1.02	623c:1626	FUN_623c_1626	136	yes	0	1	no	game rules	open	args: x int(0..111), y int(0..155); buffers: three int16 outputs (zeroed then counted); globals: 0x0181:2 (army count 0..60) read, 0x8880:1320 (army records 0x16 bytes: x +0, y +2, type +4, strength +8) read; seed some records onto (x,y)
+12	yes	1.02	1b62:0044	FUN_1b62_0044	57	yes	0	4	no	game rules	open	args: off int, seg int (0x2e1d or other); pointer-pair argument for an army record; globals: 0x0181:2 (army count 0..60) read; returns the index k whose record address 0x8880 + 0x16*k equals off (seg 0x2e1d), else 0; in C this is an army-record pointer compare
+13	yes	1.02	1b62:064c	FUN_1b62_064c	115	yes	0	0	no	game rules	open	args: x int(0..111), y int(0..155), type int(0..30 or 100); globals: 0x0181:2 (army count 0..60) read, 0x8880:1320 (army records: x +0, y +2, type byte +4) read; returns 1 for the first army on (x,y) that has the given type (100 = any) or whose type is not 5/8/9, else 0
+14	yes	1.02	1b62:0928	FUN_1b62_0928	166	yes	0	0	no	game rules	open	args: buffer int16[8] of army indices (valid 0..59 first, 0xffff trailing); globals: 0x8880:1320 (army records, type byte +4) read; sorts the buffer in place, descending by army type byte
+15	yes	1.02	1b62:024e	FUN_1b62_024e	148	yes	0	0	no	game rules	open	args: buffer int16[2] x,y; globals: 0x0181:2 (army count 0..60) read, 0x8880:1320 (army x/y words) read, map flag bytes y*0xe0+x*2+1 (map terrain-word array 156 rows x 224 bytes) written (&= 0xef) when no army is on the tile; returns the lowest matching army record offset or 0
+16	yes	1.02	5132:006b	FUN_5132_006b	48	yes	0	1	no	game rules	open	args: none; globals: 0x0185:142 (8 side records, 0x14 stride, one word each) written, 0x3d84:4 rand seed and 0x2678:1 dice_seeded (DGROUP) read/written via the rebuilt dice(); seed both identically in the oracle
+17	yes	1.02	513d:1104	random_city_value	109	yes	0	1	no	game rules	open	args: city int(0..99); globals: 0x157d:6500 (city records, 65 bytes each, byte +0x15 compared with 0x0f) read, 0x02d6,0x02d8,0x02da,0x02de:2 each (DGROUP option words) read, 0x3d84:4 rand seed (DGROUP) via rebuilt dice(); returns 0..9
+18	yes	1.02	7563:1a9b	random_magical_type	107	yes	0	3	no	game rules	open	args: none; globals: 0x0668:168 (28 records of 6 bytes, byte +0 nonzero = available; data seg 451b, a static table not a pointer) read, 0x3d84:4 rand seed (DGROUP) via rebuilt dice(); returns an available index (0x19 if none)
+19	yes	1.02	1a8b:0b9a	FUN_1a8b_0b9a	181	yes	0	0	no	game rules	open	args: x int(0..111), y int(0..155), buffer int16[9] output, unused int; globals: 0x2b26:38 (DGROUP direction delta words, y table then x table) read, 0x0710:256 (DGROUP terrain-type table) read, map flag bytes y*0x70+x (112 x 156) and map terrain bytes y*0xe0+x*2 (156 rows x 224) read; returns 1
+20	yes	1.02	513d:09b3	FUN_513d_09b3	196	yes	0	1	no	game rules	open	args: buffer int16[2] x,y (0..110, 0..154), type int(0..11); globals: map words y*0xe0+x*2 (156 rows x 224 bytes), a 2x2 block of tile words written (terrain byte 0x62+2*type, or 0x80+2*(type-6) for type 6+, then +1, +0x10, +0x11; flag bytes zeroed); compare the whole map array after
+21	yes	1.02	513d:05e3	FUN_513d_05e3	166	yes	0	1	no	game rules	open	args: none; globals: map terrain bytes y*0xe0+x*2 (156 rows x 224 bytes, seed some 0x60 tiles) read, 0x157b:2 (city count) and 0x157d:6500 (city records: x +0, y +2, byte +0x14 random, byte +0x15 = 0x0f) written, 0x3d84:4 rand seed (DGROUP) via rebuilt dice()
+22	yes	1.02	57ea:1c9d	FUN_57ea_1c9d	155	yes	0	1	no	game rules	open	args: army int(0..59), x int(0..111), y int(0..155); buffers: three int16 (state seeded 0 or 2, then x and y outputs); globals: 0x8880:1320 (army records, flag word +0xc bit 0x1000) read, map flag bytes y*0x70+x (112 x 156, bit 0x20) read
+23	yes	1.02	6087:056d	FUN_6087_056d	147	yes	0	1	no	game rules	open	args: x int(0..111), y int(0..155); buffer int16 output; calls the rebuilt site_at; globals: 0x0710:256 (DGROUP terrain-type table) read, 0x0829:930 (site records, 0x1f bytes, byte +0 type) read, map terrain bytes y*0xe0+x*2 and flag bytes y*0x70+x (+bit 0x40) read; returns site index or -1
+24	yes	1.02	6087:1736	FUN_6087_1736	165	yes	0	1	no	game rules	open	args: record int(0..30); calls the rebuilt visibleNearArmy and city_at; globals: 0xcff:930 (records 0x1d bytes: flag byte +0 == 1, x word +3, y word +5) read, 0x0110:2 (current side) read, 0x157d:6500 (city records, owner byte +0x15) read, 0x0710:256 (DGROUP terrain table) and map terrain bytes read; returns 0/1
+25	yes	1.02	4e47:0099	FUN_4e47_0099	28	yes	0	1	no	game rules	open	RELAXED (global far pointer): globals: 451b:002a (far pointer, 4 bytes) to a random-map workspace block >= 0x1f56 bytes; reads words +0x1f54 and +0x1f52; returns (word1f54 <= word1f52); the checker must supply the pointed-to block
+26	yes	1.02	5311:0a7f	FUN_5311_0a7f	81	yes	0	1	no	game rules	open	RELAXED (global far pointer): args: x int(0..111), y int(0..155); globals: 451b:002a (far pointer) to a workspace block of 0xa560 bytes, tile bytes at +0x6120 + y*0x70 + x read; returns 1 if the tile is 4, 5 or 7
+27	yes	1.02	4c49:117d	FUN_4c49_117d	120	yes	0	1	no	game rules	open	RELAXED (global far pointer): args: x int(-1..112), y int(-1..156); globals: 451b:002a (far pointer) to a workspace block of 0xa560 bytes: 8 neighbour deltas (word pairs, stride 4) at +0xbc seeded -1..1, tiles at +0x6120 + y*0x70 + x; returns 1 if any in-range neighbour tile is 7
+28	yes	1.02	4c49:11f5	terrain_near	123	yes	0	9	no	game rules	open	RELAXED (global far pointer): args: x int(-1..112), y int(-1..156), type int(0..11); globals: 451b:002a (far pointer) to a workspace block of 0xa560 bytes: 8 neighbour deltas (word pairs, stride 4) at +0xbc seeded -1..1, tiles at +0x6120 + y*0x70 + x; returns 1 if any in-range neighbour tile equals type (hand label terrain_near)
+29	yes	1.02	4fef:0d4f	FUN_4fef_0d4f	124	yes	0	1	no	game rules	open	RELAXED (global far pointer): args: x int(-1..112), y int(-1..156); globals: 451b:002a (far pointer) to a workspace block of 0xa560 bytes: 8 neighbour deltas at +0xbc seeded -1..1, tiles at +0x6120 + y*0x70 + x; returns an 8-bit mask of neighbours that are tile 4 or off the map
+30	yes	1.02	4fef:0dcb	FUN_4fef_0dcb	124	yes	0	1	no	game rules	open	RELAXED (global far pointer): args: x int(-1..112), y int(-1..156); globals: 451b:002a (far pointer) to a workspace block of 0xa560 bytes: 8 neighbour deltas at +0xbc seeded -1..1, tiles at +0x6120 + y*0x70 + x; returns an 8-bit mask of neighbours that are tile 6 or off the map
+31		1.02	7087:11e2	armytype_unlock	18	yes	0	12	no	game rules	open	
+32		1.02	6f8c:07d3	FUN_6f8c_07d3	18	yes	0	7	no	game rules	open	
+33		1.02	6f8c:076d	FUN_6f8c_076d	102	yes	0	6	no	game rules	open	
+34		1.02	5db9:063d	FUN_5db9_063d	25	yes	0	5	no	game rules	open	
+35		1.02	623c:14d3	FUN_623c_14d3	242	yes	0	5	no	game rules	open	
+36		1.02	1555:1b2e	FUN_1555_1b2e	18	yes	0	4	no	game rules	open	
+37		1.02	1555:1b0a	FUN_1555_1b0a	36	yes	0	4	no	game rules	open	
+38		1.02	5db9:05b9	FUN_5db9_05b9	45	yes	0	4	no	game rules	open	
+39		1.02	6087:0427	FUN_6087_0427	326	yes	0	3	no	game rules	open	
+40		1.02	5f19:07f8	FUN_5f19_07f8	70	yes	0	2	no	game rules	open	
+41		1.02	4c49:104a	FUN_4c49_104a	115	yes	0	2	no	game rules	open	
+42		1.02	4fef:0c9d	FUN_4fef_0c9d	178	yes	0	2	no	game rules	open	
+43		1.02	63fa:0886	city_apply_pillage	187	yes	0	2	no	game rules	open	proto: void city_apply_pillage(int city)
+44		1.02	63fa:0941	city_apply_sack	200	yes	0	2	no	game rules	open	proto: void city_apply_sack(int city)
+45		1.02	66d4:0b36	FUN_66d4_0b36	227	yes	0	2	no	game rules	open	
+46		1.02	1b62:0a03	FUN_1b62_0a03	731	yes	0	2	no	game rules	open	
+47		1.02	1b62:0e9b	FUN_1b62_0e9b	5	yes	0	1	no	game rules	open	
+48		1.02	59bf:0cc3	FUN_59bf_0cc3	5	yes	0	1	no	game rules	open	
+49		1.02	5db9:0dc9	ai_debug_log	5	yes	0	1	no	game rules	open	
+50		1.02	63f5:0034	FUN_63f5_0034	5	yes	0	1	no	game rules	open	
+51		1.02	6f8c:0cfd	FUN_6f8c_0cfd	5	yes	0	1	no	game rules	open	
+52		1.02	6f8c:0d48	FUN_6f8c_0d48	7	yes	0	1	no	game rules	open	
+53		1.02	623c:1851	FUN_623c_1851	52	yes	0	1	no	game rules	open	
+54		1.02	6f8c:0cbf	FUN_6f8c_0cbf	60	yes	0	1	no	game rules	open	
+55		1.02	4bed:036b	FUN_4bed_036b	63	yes	0	1	no	game rules	open	
+56		1.02	67cc:2065	advisor_simulate_wins	67	yes	0	1	no	game rules	open	
+57		1.02	5132:0014	FUN_5132_0014	87	yes	0	1	no	game rules	open	
+58		1.02	4e47:001f	FUN_4e47_001f	122	yes	0	1	no	game rules	open	
+59		1.02	4fef:0ee3	FUN_4fef_0ee3	143	yes	0	1	no	game rules	open	
+60		1.02	5db9:0919	ai_hero_city	146	yes	0	1	no	game rules	open	
+61		1.02	4fef:0e47	FUN_4fef_0e47	156	yes	0	1	no	game rules	open	
+62		1.02	540d:0103	auto_file_x_sgn	161	yes	0	1	no	game rules	open	
+63		1.02	513d:028c	FUN_513d_028c	165	yes	0	1	no	game rules	open	
+64		1.02	5311:0ad0	FUN_5311_0ad0	182	yes	0	1	no	game rules	open	
+65		1.02	4c49:10bd	FUN_4c49_10bd	192	yes	0	1	no	game rules	open	
+66		1.02	57ea:1581	FUN_57ea_1581	205	yes	0	1	no	game rules	open	
+67		1.02	4c49:0206	FUN_4c49_0206	243	yes	0	1	no	game rules	open	
+68		1.02	6087:1a3d	FUN_6087_1a3d	247	yes	0	1	no	game rules	open	
+69		1.02	540d:0000	auto_file_current_sgn	259	yes	0	1	no	game rules	open	
+70		1.02	8c07:09e7	FUN_8c07_09e7	265	yes	0	1	no	game rules	open	
+71		1.02	513d:1c1d	FUN_513d_1c1d	268	yes	0	1	no	game rules	open	
+72		1.02	5db9:0c83	ai_city_for_type	298	yes	0	1	no	game rules	open	
+73		1.02	5e97:038d	FUN_5e97_038d	301	yes	0	1	no	game rules	open	
+74		1.02	513d:1468	FUN_513d_1468	437	yes	0	1	no	game rules	open	
+75		1.02	484e:0aed	diplomatic_rating	458	yes	0	1	no	game rules	open	
+76		1.02	558d:0000	ai_phase_diplomacy	2129	yes	0	1	no	game rules	open	
+77		1.02	59bf:0cc8	FUN_59bf_0cc8	5	yes	0	0	no	game rules	open	
+78		1.02	59bf:0ccd	FUN_59bf_0ccd	5	yes	0	0	no	game rules	open	
+79		1.02	59bf:0cd2	FUN_59bf_0cd2	5	yes	0	0	no	game rules	open	
+80		1.02	5db9:04c0	FUN_5db9_04c0	5	yes	0	0	no	game rules	open	
+81		1.02	8c07:0af0	FUN_8c07_0af0	236	yes	0	0	no	game rules	open	
+82		1.02	4fef:005c	FUN_4fef_005c	10	no	1	1	no	game rules	open	
+83		1.02	6f8c:0d39	FUN_6f8c_0d39	15	no	1	1	no	game rules	open	
+84		1.02	828e:07f0	FUN_828e_07f0	22	no	1	0	no	game rules	open	
+85		1.02	1b62:09ec	FUN_1b62_09ec	23	no	1	7	no	game rules	open	
+86		1.02	1a8b:0acc	map_distance	24	no	1	39	no	game rules	open	proto: int map_distance(int x1, int y1, int x2, int y2)
+87		1.02	828e:0899	FUN_828e_0899	26	no	1	1	no	game rules	open	
+88		1.02	828e:08b3	FUN_828e_08b3	26	no	1	1	no	game rules	open	
+89		1.02	4d71:098c	FUN_4d71_098c	27	no	1	1	no	game rules	open	
+90		1.02	1b62:09ce	FUN_1b62_09ce	30	no	1	1	no	game rules	open	
+91		1.02	6087:063c	FUN_6087_063c	33	no	1	2	no	game rules	open	
+92		1.02	4bed:0449	FUN_4bed_0449	39	no	1	1	no	game rules	open	
+93		1.02	4fc9:0000	random_map_marshes	41	no	1	1	no	game rules	open	
+94		1.02	4d71:0962	FUN_4d71_0962	42	no	1	1	no	game rules	open	
+95		1.02	67cc:04f7	FUN_67cc_04f7	43	no	1	1	no	game rules	open	
+96		1.02	828e:07bf	FUN_828e_07bf	49	no	1	1	no	game rules	open	
+97		1.02	828e:0806	FUN_828e_0806	49	no	1	2	no	game rules	open	
+98		1.02	828e:0837	FUN_828e_0837	49	no	1	1	no	game rules	open	
+99		1.02	828e:0868	FUN_828e_0868	49	no	1	2	no	game rules	open	
+100		1.02	5db9:056c	FUN_5db9_056c	77	no	1	4	no	game rules	open	
+101		1.02	5311:0565	FUN_5311_0565	79	no	1	1	no	game rules	open	
+102		1.02	5311:0f4b	FUN_5311_0f4b	86	no	1	1	no	game rules	open	
+103		1.02	4fef:0f72	FUN_4fef_0f72	143	no	1	0	no	game rules	open	
+104		1.02	5ca7:00ca	FUN_5ca7_00ca	148	no	1	1	no	game rules	open	
+105		1.02	57ea:0981	FUN_57ea_0981	189	no	1	1	no	game rules	open	
+106		1.02	5ca7:0000	FUN_5ca7_0000	202	no	1	1	no	game rules	open	
+107		1.02	4f5f:04d6	FUN_4f5f_04d6	216	no	1	1	no	game rules	open	
+108		1.02	4f5f:05ae	FUN_4f5f_05ae	216	no	1	1	no	game rules	open	
+109		1.02	513d:1b3f	random_add_production	222	no	1	1	no	game rules	open	
+110		1.02	4d71:03af	FUN_4d71_03af	230	no	1	1	no	game rules	open	
+111		1.02	4d71:0495	FUN_4d71_0495	230	no	1	1	no	game rules	open	
+112		1.02	623c:12c9	FUN_623c_12c9	233	no	1	5	no	game rules	open	
+113		1.02	57ea:1bab	FUN_57ea_1bab	242	no	1	1	no	game rules	open	
+114		1.02	7563:0579	hero_check_promotions	249	no	1	2	no	game rules	open	
+115		1.02	4bed:04ae	FUN_4bed_04ae	257	no	1	2	no	game rules	open	
+116		1.02	623c:13b2	ai_collect_stack	289	no	1	7	no	game rules	open	proto: int ai_collect_stack(int x, int y, int *out, int order_hi, int order_lo, int min_moves)
+117		1.02	5311:0e22	FUN_5311_0e22	297	no	1	1	no	game rules	open	
+118		1.02	57ea:164e	FUN_57ea_164e	305	no	1	1	no	game rules	open	
+119		1.02	6536:1610	sage_build_offer_list	331	no	1	2	no	game rules	open	
+120		1.02	4d71:057b	random_map_link_nodes	341	no	1	1	no	game rules	open	
+121		1.02	5311:08f6	FUN_5311_08f6	393	no	1	1	no	game rules	open	
+122		1.02	5311:03c3	FUN_5311_03c3	418	no	1	1	no	game rules	open	
+123		1.02	7563:031b	hero_recruit	470	no	1	2	no	game rules	open	
+124		1.02	4fef:0a4b	FUN_4fef_0a4b	594	no	1	0	no	game rules	open	
+125		1.02	6087:17db	FUN_6087_17db	594	no	1	1	no	game rules	open	
+126		1.02	513d:0a77	FUN_513d_0a77	617	no	1	1	no	game rules	open	
+127		1.02	513d:1171	random_map_city_economy	759	no	1	1	no	game rules	open	proto: void random_map_city_economy(int city, int value)
+128		1.02	4e47:03d9	FUN_4e47_03d9	776	no	1	1	no	game rules	open	
+129		1.02	5ad0:11a6	ai_send_hero_party	1053	no	1	2	no	game rules	open	proto: int ai_send_hero_party(int *stack)
+130		1.02	6f8c:0caf	FUN_6f8c_0caf	16	no	2	1	no	game rules	open	
+131		1.02	4fef:0000	FUN_4fef_0000	20	no	2	1	no	game rules	open	
+132		1.02	7563:0301	FUN_7563_0301	26	no	2	1	no	game rules	open	
+133		1.02	6f8c:07e5	FUN_6f8c_07e5	32	no	2	1	no	game rules	open	
+134		1.02	4c49:0daa	FUN_4c49_0daa	38	no	2	1	no	game rules	open	
+135		1.02	513d:0000	FUN_513d_0000	58	no	2	1	no	game rules	open	
+136		1.02	7087:14f4	FUN_7087_14f4	80	no	2	8	no	game rules	open	
+137		1.02	4d71:0884	FUN_4d71_0884	111	no	2	1	no	game rules	open	
+138		1.02	4d71:08f3	FUN_4d71_08f3	111	no	2	1	no	game rules	open	
+139		1.02	4d71:033a	FUN_4d71_033a	117	no	2	3	no	game rules	open	
+140		1.02	5db9:0656	FUN_5db9_0656	126	no	2	13	no	game rules	open	
+141		1.02	7087:142c	armytype_get_stats	128	no	2	1	no	game rules	open	
+142		1.02	5311:0165	FUN_5311_0165	145	no	2	1	no	game rules	open	
+143		1.02	5311:0b86	FUN_5311_0b86	150	no	2	1	no	game rules	open	
+144		1.02	7087:138f	armytype_get_stats_price	157	no	2	2	no	game rules	open	
+145		1.02	5ad0:10e3	ai_phase_specials	195	no	2	1	no	game rules	open	
+146		1.02	5db9:0af2	ai_rebuilding	223	no	2	1	no	game rules	open	
+147		1.02	4fc9:0029	FUN_4fc9_0029	225	no	2	2	no	game rules	open	
+148		1.02	6087:11f8	FUN_6087_11f8	336	no	2	1	no	game rules	open	
+149		1.02	6087:0b75	FUN_6087_0b75	382	no	2	1	no	game rules	open	
+150		1.02	4c49:0087	FUN_4c49_0087	383	no	2	1	no	game rules	open	
+151		1.02	5ad0:0458	ai_phase_move_explore	421	no	2	1	no	game rules	open	
+152		1.02	4c49:0867	FUN_4c49_0867	423	no	2	1	no	game rules	open	
+153		1.02	5311:01f6	FUN_5311_01f6	449	no	2	1	no	game rules	open	
+154		1.02	7563:0000	hero_offer_check	508	no	2	2	no	game rules	open	
+155		1.02	513d:003a	auto_str_03d_is_inhabited_by	594	no	2	1	no	game rules	open	
+156		1.02	513d:0689	FUN_513d_0689	615	no	2	1	no	game rules	open	
+157		1.02	4c49:05c7	FUN_4c49_05c7	672	no	2	1	no	game rules	open	
+158		1.02	513d:0331	FUN_513d_0331	690	no	2	1	no	game rules	open	
+159		1.02	4d71:002e	random_map_smooth_highlands	780	no	2	2	no	game rules	open	
+160		1.02	4e47:00b5	FUN_4e47_00b5	804	no	2	1	no	game rules	open	
+161		1.02	5311:05b4	FUN_5311_05b4	834	no	2	1	no	game rules	open	
+162		1.02	4eb7:060c	FUN_4eb7_060c	1123	no	2	2	no	game rules	open	
+163		1.02	5132:0000	FUN_5132_0000	20	no	3	1	no	game rules	open	
+164		1.02	59bf:0c92	FUN_59bf_0c92	49	no	3	0	no	game rules	open	
+165		1.02	5db9:0bd1	ai_buy_production_type	178	no	3	1	no	game rules	open	
+166		1.02	4c49:0ce7	FUN_4c49_0ce7	195	no	3	2	no	game rules	open	
+167		1.02	4fc9:010a	random_map_one_marsh	315	no	3	1	no	game rules	open	
+168		1.02	6087:0cf3	auto_str_quest_city_going_dist	521	no	3	1	no	game rules	open	
+169		1.02	4f5f:0044	random_map_walk_line	1170	no	3	1	no	game rules	open	proto: void random_map_walk_line(int kind)
+170		1.02	513d:161d	random_map_city_production	1314	no	3	1	no	game rules	open	proto: void random_map_city_production(int city, int value)
+171		1.02	4eb7:005d	FUN_4eb7_005d	1455	no	3	2	no	game rules	open	
+172		1.02	4e47:0000	random_map_forests	31	no	4	1	no	game rules	open	
+173		1.02	4f5f:0000	FUN_4f5f_0000	68	no	4	1	no	game rules	open	
+174		1.02	623c:0da9	save_ai_data	86	no	4	1	no	game rules	open	
+175		1.02	4eb7:0000	FUN_4eb7_0000	93	no	5	1	no	game rules	open	
+176		1.02	4c49:0a0e	FUN_4c49_0a0e	254	no	5	2	no	game rules	open	
+177		1.02	5311:0000	FUN_5311_0000	357	no	5	1	no	game rules	open	
+178		1.02	4c49:0b0e	FUN_4c49_0b0e	473	no	5	1	no	game rules	open	
+179		1.02	4d71:09a7	FUN_4d71_09a7	922	no	5	4	no	game rules	open	
+180		1.02	4fef:0464	FUN_4fef_0464	1511	no	5	0	no	game rules	open	
+181		1.02	513d:0ce0	random_map_cities	1060	no	6	1	no	game rules	open	
+182		1.02	4c49:0000	FUN_4c49_0000	135	no	7	1	no	game rules	open	
+183		1.02	4fef:0014	FUN_4fef_0014	72	no	8	1	no	game rules	open	
+184		1.02	4bed:011c	random_map_generate	153	no	13	1	no	game rules	open	
+185		1.02	21e2:0007	FUN_21b5_02d7	1	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 21e2
+186		1.02	2372:13e9	FUN_2372_13e9	1	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+187		1.02	17be:0b0a	FUN_17be_0b0a	2	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 17be
+188		1.02	17be:07f3	caseD_2	3	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 17be
+189		1.02	18a9:01f4	FUN_18a9_01f4	5	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+190		1.02	79de:004f	FUN_79de_004f	5	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 79de
+191		1.02	7dda:0cf7	FUN_7dda_0cf7	5	yes	0	0	no	sound	front-end — reserved	UI/start-up segment 7dda
+192		1.02	7dda:0cfc	FUN_7dda_0cfc	5	yes	0	1	no	sound	front-end — reserved	UI/start-up segment 7dda
+193		1.02	7ecb:0a16	FUN_7ecb_0a16	5	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7ecb
+194		1.02	22bf:0004	FUN_229d_0224	6	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 22bf
+195		1.02	255e:040b	music_is_loaded	7	yes	0	2	no	sound	front-end — reserved	UI/start-up segment 255e
+196		1.02	22bf:0b2a	FUN_22bf_0b2a	8	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 22bf
+197		1.02	54f6:08bf	FUN_54f6_08bf	8	yes	0	5	no	front-end/UI	front-end — reserved	UI/start-up segment 54f6
+198		1.02	251d:0080	FUN_251d_0080	10	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 251d
+199		1.02	89e0:0000	FUN_8961_07f0	10	yes	0	2	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+200		1.02	177b:0015	FUN_177b_0015	11	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 177b
+201		1.02	255e:02a0	FUN_255e_02a0	11	yes	0	1	no	sound	front-end — reserved	UI/start-up segment 255e
+202		1.02	7dda:0b53	FUN_7dda_0b53	12	yes	0	0	no	sound	front-end — reserved	UI/start-up segment 7dda
+203		1.02	7dda:0ceb	FUN_7dda_0ceb	12	yes	0	0	no	sound	front-end — reserved	UI/start-up segment 7dda
+204		1.02	18a9:01e7	FUN_18a9_01e7	13	yes	0	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+205		1.02	1e68:003a	FUN_1e68_003a	13	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 1e68
+206		1.02	255e:0775	music_enable	13	yes	0	1	no	sound	front-end — reserved	UI/start-up segment 255e
+207		1.02	1e68:000a	FUN_1e68_000a	14	yes	0	3	no	front-end/UI	front-end — reserved	UI/start-up segment 1e68
+208		1.02	8611:0e59	FUN_8611_0e59	15	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 8611
+209		1.02	152a:0251	FUN_152a_0251	17	yes	0	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+210		1.02	22bf:029b	FUN_22bf_029b	17	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 22bf
+211		1.02	1e68:0047	FUN_1e68_0047	18	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 1e68
+212		1.02	24b0:01f0	FUN_24b0_01f0	18	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 24b0
+213		1.02	2133:001e	FUN_2133_001e	19	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 2133
+214		1.02	17be:0430	FUN_17be_0430	20	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 17be
+215		1.02	2012:09cf	FUN_2012_09cf	20	yes	0	5	no	front-end/UI	front-end — reserved	UI/start-up segment 2012
+216		1.02	1ecc:0337	FUN_1ecc_0337	21	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 1ecc
+217		1.02	7ecb:01dc	FUN_7ecb_01dc	21	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7ecb
+218		1.02	2012:0306	FUN_2012_0306	22	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 2012
+219		1.02	21e2:0a78	FUN_21e2_0a78	22	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 21e2
+220		1.02	22bf:0abd	FUN_22bf_0abd	23	yes	0	3	no	front-end/UI	front-end — reserved	UI/start-up segment 22bf
+221		1.02	7ae8:0198	FUN_7ae8_0198	23	yes	0	3	no	front-end/UI	front-end — reserved	UI/start-up segment 7ae8
+222		1.02	2012:09e3	FUN_2012_09e3	24	yes	0	2	no	front-end/UI	front-end — reserved	UI/start-up segment 2012
+223		1.02	22bf:0af4	FUN_22bf_0af4	24	yes	0	13	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+224		1.02	1997:05f1	FUN_1997_05f1	25	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 1997
+225		1.02	18a9:01cd	FUN_18a9_01cd	26	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+226		1.02	255e:04a8	music_playing	27	yes	0	4	no	sound	front-end — reserved	UI/start-up segment 255e
+227		1.02	255e:075a	sample_playing	27	yes	0	2	no	sound	front-end — reserved	UI/start-up segment 255e
+228		1.02	177b:0020	FUN_177b_0020	29	yes	0	5	no	front-end/UI	front-end — reserved	UI/start-up segment 177b
+229		1.02	7721:0e25	FUN_7721_0e25	29	yes	0	3	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+230		1.02	7721:0e42	FUN_7721_0e42	29	yes	0	3	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+231		1.02	7204:1de4	FUN_7204_1de4	30	yes	0	2	no	front-end/UI	front-end — reserved	UI/start-up segment 7204
+232		1.02	255e:07ea	FUN_255e_07ea	31	yes	0	4	no	sound	front-end — reserved	UI/start-up segment 255e
+233		1.02	6d51:1225	FUN_6d51_1225	31	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+234		1.02	7ecb:0356	dice_seed	31	yes	0	2	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+235		1.02	216d:000e	FUN_216d_000e	32	yes	0	30	no	front-end/UI	front-end — reserved	UI/start-up segment 216d
+236		1.02	216d:0062	FUN_216d_0062	32	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 216d
+237		1.02	22bf:0ad4	FUN_22bf_0ad4	32	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 22bf
+238		1.02	22bf:000a	FUN_22bf_000a	33	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 22bf
+239		1.02	22bf:096c	FUN_22bf_096c	33	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 22bf
+240		1.02	24d0:0002	FUN_24d0_0002	33	yes	0	50	no	front-end/UI	front-end — reserved	UI/start-up segment 24d0
+241		1.02	54f6:093a	FUN_54f6_093a	33	yes	0	3	no	front-end/UI	front-end — reserved	UI/start-up segment 54f6
+242		1.02	1e68:0018	FUN_1e68_0018	34	yes	0	11	no	front-end/UI	front-end — reserved	UI/start-up segment 1e68
+243		1.02	216d:018f	FUN_216d_018f	34	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 216d
+244		1.02	24b0:00f3	FUN_24b0_00f3	34	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 24b0
+245		1.02	24b0:0115	FUN_24b0_0115	34	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 24b0
+246		1.02	24b0:0137	FUN_24b0_0137	34	yes	0	3	no	front-end/UI	front-end — reserved	UI/start-up segment 24b0
+247		1.02	2133:038a	FUN_2133_038a	36	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 2133
+248		1.02	5c52:0247	FUN_5c52_0247	36	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 5c52
+249		1.02	7ae8:0341	FUN_7ae8_0341	36	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7ae8
+250		1.02	21e2:0b99	FUN_21e2_0b99	37	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 21e2
+251		1.02	2372:0295	FUN_2372_0295	40	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+252		1.02	255e:07c1	FUN_255e_07c1	41	yes	0	2	no	sound	front-end — reserved	UI/start-up segment 255e
+253		1.02	78a8:0b1c	FUN_78a8_0b1c	43	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 78a8
+254		1.02	78a8:0b47	FUN_78a8_0b47	43	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 78a8
+255		1.02	78a8:0b72	FUN_78a8_0b72	43	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 78a8
+256		1.02	6d51:10bf	FUN_6d51_10bf	44	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+257		1.02	17be:0037	FUN_17be_0037	45	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 17be
+258		1.02	8cc6:022c	FUN_8cc6_022c	45	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 8cc6
+259		1.02	1e68:024a	copyPictureRowsByBytes	46	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 1e68
+260		1.02	2012:02d8	FUN_2012_02d8	46	yes	0	2	no	front-end/UI	front-end — reserved	UI/start-up segment 2012
+261		1.02	54f6:08c7	FUN_54f6_08c7	47	yes	0	2	no	front-end/UI	front-end — reserved	UI/start-up segment 54f6
+262		1.02	1e68:021a	copyPictureRowsByWords	48	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 1e68
+263		1.02	545c:047b	auto_file_udb_cur_2	49	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 545c
+264		1.02	1e68:01e8	copyPictureRowsByDwords	50	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 1e68
+265		1.02	229d:01f2	FUN_229d_01f2	50	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 229d
+266		1.02	7bab:1241	FUN_7bab_1241	50	yes	0	2	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+267		1.02	18a9:03f5	FUN_18a9_03f5	51	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+268		1.02	78a8:0b9d	FUN_78a8_0b9d	51	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 78a8
+269		1.02	216d:002e	FUN_216d_002e	52	yes	0	68	yes	front-end/UI	front-end — reserved	listed in FRONTEND.md
+270		1.02	17be:0001	FUN_17be_0001	54	yes	0	2	no	front-end/UI	front-end — reserved	UI/start-up segment 17be
+271		1.02	216d:0082	FUN_216d_0082	54	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 216d
+272		1.02	251d:0099	FUN_251d_0099	54	yes	0	3	no	front-end/UI	front-end — reserved	UI/start-up segment 251d
+273		1.02	7b20:01f3	FUN_7b20_01f3	54	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7b20
+274		1.02	7ecb:09e0	FUN_7ecb_09e0	54	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7ecb
+275		1.02	177b:03f8	FUN_177b_03f8	57	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 177b
+276		1.02	6d51:10eb	FUN_6d51_10eb	59	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+277		1.02	6d51:1126	FUN_6d51_1126	59	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+278		1.02	6d51:1161	FUN_6d51_1161	59	yes	0	2	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+279		1.02	6d51:119c	FUN_6d51_119c	59	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+280		1.02	7ecb:08e9	FUN_7ecb_08e9	59	yes	0	4	no	front-end/UI	front-end — reserved	UI/start-up segment 7ecb
+281		1.02	1a4c:030c	auto_str_conv_lu_maxblock_lu	60	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 1a4c
+282		1.02	89e0:0567	FUN_89e0_0567	60	yes	0	2	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+283		1.02	2012:0005	FUN_2012_0005	62	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 2012
+284		1.02	1a4c:0348	auto_str_conv_lu_maxblock_lu_2	64	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 1a4c
+285		1.02	24b0:0159	FUN_24b0_0159	64	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 24b0
+286		1.02	255e:061e	FUN_255e_061e	64	yes	0	1	no	sound	front-end — reserved	UI/start-up segment 255e
+287		1.02	22bf:0903	FUN_22bf_0903	65	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 22bf
+288		1.02	8611:1931	FUN_8611_1931	65	yes	0	3	no	front-end/UI	front-end — reserved	UI/start-up segment 8611
+289		1.02	17be:0444	FUN_17be_0444	66	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 17be
+290		1.02	18a9:03b3	FUN_18a9_03b3	66	yes	0	15	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+291		1.02	18a9:0511	FUN_18a9_0511	67	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+292		1.02	24b0:0199	FUN_24b0_0199	68	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 24b0
+293		1.02	54f6:08f6	FUN_54f6_08f6	68	yes	0	4	no	front-end/UI	front-end — reserved	UI/start-up segment 54f6
+294		1.02	18a9:05ab	FUN_18a9_05ab	69	yes	0	2	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+295		1.02	2372:0002	FUN_2372_0002	69	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+296		1.02	177b:0079	FUN_177b_0079	72	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 177b
+297		1.02	2372:0c50	FUN_2372_0c50	72	yes	0	2	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+298		1.02	24b0:000a	FUN_24b0_000a	75	yes	0	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+299		1.02	18a9:07ed	FUN_18a9_07ed	76	yes	0	6	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+300		1.02	18a9:0839	FUN_18a9_0839	76	yes	0	4	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+301		1.02	216d:0143	FUN_216d_0143	76	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 216d
+302		1.02	216d:01b1	FUN_216d_01b1	76	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 216d
+303		1.02	6d51:11d7	FUN_6d51_11d7	78	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+304		1.02	21e2:0ae3	FUN_21e2_0ae3	80	yes	0	3	no	front-end/UI	front-end — reserved	UI/start-up segment 21e2
+305		1.02	1c8c:0912	FUN_1c8c_0912	81	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 1c8c
+306		1.02	229d:000e	FUN_229d_000e	82	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 229d
+307		1.02	22bf:08b1	FUN_22bf_08b1	82	yes	0	5	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+308		1.02	18a9:0554	FUN_18a9_0554	87	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+309		1.02	78a8:0bd0	FUN_78a8_0bd0	87	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 78a8
+310		1.02	7ecb:0000	FUN_7ecb_0000	88	yes	0	9	no	front-end/UI	front-end — reserved	UI/start-up segment 7ecb
+311		1.02	177b:00c1	FUN_177b_00c1	94	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 177b
+312		1.02	545c:04ac	auto_file_udb_dat	95	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 545c
+313		1.02	7bab:21c1	FUN_7bab_21c1	104	yes	0	2	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+314		1.02	8611:0ccf	FUN_8611_0ccf	106	yes	0	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+315		1.02	18a9:0428	FUN_18a9_0428	107	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+316		1.02	18a9:0345	FUN_18a9_0345	110	yes	0	2	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+317		1.02	545c:050b	auto_file_udb_dat_2	110	yes	0	2	no	front-end/UI	front-end — reserved	UI/start-up segment 545c
+318		1.02	1e68:0174	FUN_1e68_0174	116	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 1e68
+319		1.02	2012:0187	FUN_2012_0187	119	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 2012
+320		1.02	1997:06bb	FUN_1997_06bb	122	yes	0	11	no	front-end/UI	front-end — reserved	UI/start-up segment 1997
+321		1.02	545c:0579	auto_file_udb_dat_3	122	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 545c
+322		1.02	18a9:0273	FUN_18a9_0273	126	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+323		1.02	18a9:0493	FUN_18a9_0493	126	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+324		1.02	229d:0164	FUN_229d_0164	142	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 229d
+325		1.02	2372:0f9f	FUN_2372_0f9f	142	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+326		1.02	2372:0ce7	FUN_2372_0ce7	145	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+327		1.02	8611:0dc7	FUN_8611_0dc7	146	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 8611
+328		1.02	2372:0e17	FUN_2372_0e17	148	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+329		1.02	834b:2bb6	FUN_834b_2bb6	148	yes	0	3	no	front-end/UI	front-end — reserved	UI/start-up segment 834b
+330		1.02	1e68:0059	FUN_1e68_0059	154	yes	0	2	no	front-end/UI	front-end — reserved	UI/start-up segment 1e68
+331		1.02	2372:0d78	FUN_2372_0d78	159	yes	0	0	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+332		1.02	2372:0ef8	FUN_2372_0ef8	167	yes	0	3	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+333		1.02	2372:1286	FUN_2372_1286	169	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+334		1.02	1997:060a	FUN_1997_060a	177	yes	0	11	no	front-end/UI	front-end — reserved	UI/start-up segment 1997
+335		1.02	7ecb:020d	FUN_7ecb_020d	178	yes	0	3	no	front-end/UI	front-end — reserved	UI/start-up segment 7ecb
+336		1.02	7721:0d61	FUN_7721_0d61	196	yes	0	2	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+337		1.02	255e:032f	music_load_xmi	220	yes	0	1	no	sound	front-end — reserved	listed in FRONTEND.md
+338		1.02	7ecb:052f	string_lookup	251	yes	0	3	no	front-end/UI	front-end — reserved	UI/start-up segment 7ecb; proto: char* string_lookup(int table, int group, int index)
+339		1.02	255e:04e9	sample_load	309	yes	0	6	no	sound	front-end — reserved	UI/start-up segment 255e
+340		1.02	8611:15ff	FUN_8611_15ff	330	yes	0	7	no	front-end/UI	front-end — reserved	UI/start-up segment 8611
+341		1.02	7ecb:03a0	load_string_files	336	yes	0	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+342		1.02	216d:02d8	FUN_216d_02d8	427	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 216d
+343		1.02	6d51:132f	FUN_6d51_132f	487	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+344		1.02	255e:0005	sound_init	667	yes	0	1	no	sound	front-end — reserved	listed in FRONTEND.md
+345		1.02	89e0:1b9c	FUN_89e0_1b9c	671	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+346		1.02	78a8:0839	FUN_78a8_0839	739	yes	0	1	no	front-end/UI	front-end — reserved	UI/start-up segment 78a8
+347		1.02	7204:206f	FUN_7204_206f	9	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7204
+348		1.02	7b4c:0351	FUN_7b4c_0351	9	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7b4c
+349		1.02	7b4c:035a	FUN_7b4c_035a	9	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7b4c
+350		1.02	7b4c:0373	FUN_7b4c_0373	9	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7b4c
+351		1.02	6ef3:093d	FUN_6ef3_093d	10	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6ef3
+352		1.02	7bab:0cf4	FUN_7bab_0cf4	10	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+353		1.02	828e:0af3	FUN_828e_0af3	10	no	1	15	no	front-end/UI	front-end — reserved	calls front-end routine 177b:003d
+354		1.02	1ec0:0002	FUN_1ea3_01d2	12	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 1ec0
+355		1.02	22bf:0a29	FUN_22bf_0a29	13	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 22bf
+356		1.02	6ef3:02d7	FUN_6ef3_02d7	13	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6ef3
+357		1.02	7bab:0edb	FUN_7bab_0edb	13	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+358		1.02	1997:033c	FUN_1997_033c	14	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 1997
+359		1.02	8065:0ec9	FUN_8065_0ec9	14	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+360		1.02	8065:0ef4	FUN_8065_0ef4	14	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+361		1.02	8065:1463	FUN_8065_1463	14	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+362		1.02	1b62:075a	FUN_1b62_075a	16	no	1	0	no	front-end/UI	front-end — reserved	calls front-end routine 8065:0000
+363		1.02	1ec0:0036	FUN_1ec0_0036	16	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 1ec0
+364		1.02	1ec0:0046	FUN_1ec0_0046	16	no	1	2	no	front-end/UI	front-end — reserved	UI/start-up segment 1ec0
+365		1.02	7b4c:0363	FUN_7b4c_0363	16	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7b4c
+366		1.02	1ec0:0056	FUN_1ec0_0056	17	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 1ec0
+367		1.02	8065:1452	FUN_8065_1452	17	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+368		1.02	8611:0042	FUN_8611_0042	17	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8611
+369		1.02	2012:02c6	FUN_2012_02c6	18	no	1	3	no	front-end/UI	front-end — reserved	UI/start-up segment 2012
+370		1.02	67cc:2262	FUN_67cc_2262	18	no	1	0	no	front-end/UI	front-end — reserved	calls front-end routine 8065:011f
+371		1.02	7f77:05e3	FUN_7f77_05e3	18	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+372		1.02	1ec0:0082	FUN_1ec0_0082	21	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 1ec0
+373		1.02	1ec0:0097	FUN_1ec0_0097	21	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 1ec0
+374		1.02	7ecb:04f0	get_string	21	no	1	72	no	front-end/UI	front-end — reserved	listed in FRONTEND.md; proto: char* get_string(int group, int index)
+375		1.02	7ecb:0505	get_file_string	21	no	1	45	no	front-end/UI	front-end — reserved	listed in FRONTEND.md; proto: char* get_file_string(int group, int index)
+376		1.02	7ecb:051a	get_error_string	21	no	1	9	no	front-end/UI	front-end — reserved	UI/start-up segment 7ecb; proto: char* get_error_string(int group, int index)
+377		1.02	7204:033b	FUN_7204_033b	22	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7204
+378		1.02	7204:0351	FUN_7204_0351	22	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7204
+379		1.02	7204:0367	FUN_7204_0367	22	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7204
+380		1.02	7204:037d	FUN_7204_037d	22	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7204
+381		1.02	7204:0393	FUN_7204_0393	22	no	1	4	no	front-end/UI	front-end — reserved	UI/start-up segment 7204
+382		1.02	7ecb:00bf	FUN_7ecb_00bf	23	no	1	38	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+383		1.02	7ecb:012b	FUN_7ecb_012b	23	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7ecb
+384		1.02	177b:005f	FUN_177b_005f	26	no	1	6	no	front-end/UI	front-end — reserved	UI/start-up segment 177b
+385		1.02	67cc:16b3	FUN_67cc_16b3	26	no	1	4	no	front-end/UI	front-end — reserved	calls front-end routine 8065:11d1
+386		1.02	7dda:0b5f	sound_chord	26	no	1	10	no	sound	front-end — reserved	UI/start-up segment 7dda
+387		1.02	7dda:0b79	sound_ding	26	no	1	2	no	sound	front-end — reserved	UI/start-up segment 7dda
+388		1.02	21b5:0003	FUN_21b5_0003	27	no	1	4	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+389		1.02	21b5:001e	FUN_21b5_001e	27	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 21b5
+390		1.02	7721:0a09	FUN_7721_0a09	28	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+391		1.02	7ecb:0142	FUN_7ecb_0142	28	no	1	5	no	front-end/UI	front-end — reserved	UI/start-up segment 7ecb
+392		1.02	7ecb:01f1	FUN_7ecb_01f1	28	no	1	5	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+393		1.02	8065:0ed7	FUN_8065_0ed7	29	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+394		1.02	22bf:086a	FUN_22bf_086a	30	no	1	2	no	front-end/UI	front-end — reserved	UI/start-up segment 22bf
+395		1.02	22bf:0b0c	FUN_22bf_0b0c	30	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 22bf
+396		1.02	484e:02ec	FUN_484e_02ec	33	no	1	1	no	front-end/UI	front-end — reserved	calls front-end routine 18a9:066e
+397		1.02	66d4:0f0c	FUN_66d4_0f0c	33	no	1	2	no	front-end/UI	front-end — reserved	calls front-end routine 18a9:066e
+398		1.02	7bab:10c7	FUN_7bab_10c7	33	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+399		1.02	177b:003d	FUN_177b_003d	34	no	1	5	no	front-end/UI	front-end — reserved	UI/start-up segment 177b
+400		1.02	216d:00b8	FUN_216d_00b8	34	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 216d
+401		1.02	7204:204d	FUN_7204_204d	34	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7204
+402		1.02	2133:0095	FUN_2133_0095	35	no	1	5	no	front-end/UI	front-end — reserved	UI/start-up segment 2133
+403		1.02	5db9:045e	FUN_5db9_045e	35	no	1	1	no	front-end/UI	front-end — reserved	calls front-end routine 64d2:0000
+404		1.02	255e:0736	sample_wait	36	no	1	5	no	sound	front-end — reserved	UI/start-up segment 255e
+405		1.02	21e2:0a53	FUN_21e2_0a53	37	no	1	2	no	front-end/UI	front-end — reserved	UI/start-up segment 21e2
+406		1.02	255e:0466	music_stop	38	no	1	4	no	sound	front-end — reserved	UI/start-up segment 255e
+407		1.02	1ec0:000e	FUN_1ec0_000e	40	no	1	2	no	front-end/UI	front-end — reserved	UI/start-up segment 1ec0
+408		1.02	22bf:0944	FUN_22bf_0944	40	no	1	3	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+409		1.02	7dda:0181	sound_casualty	40	no	1	1	no	sound	front-end — reserved	UI/start-up segment 7dda; proto: void sound_casualty(int defender)
+410		1.02	21e2:0a8e	FUN_21e2_0a8e	42	no	1	11	no	front-end/UI	front-end — reserved	UI/start-up segment 21e2
+411		1.02	1997:003a	FUN_1997_003a	44	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 1997
+412		1.02	2133:0031	FUN_2133_0031	45	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 2133
+413		1.02	6ef3:0947	FUN_6ef3_0947	45	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6ef3
+414		1.02	2012:0232	FUN_2012_0232	47	no	1	5	no	front-end/UI	front-end — reserved	UI/start-up segment 2012
+415		1.02	540d:03ae	FUN_540d_03ae	47	no	1	2	no	front-end/UI	front-end — reserved	calls front-end routine 18a9:066e
+416		1.02	545c:03f8	FUN_545c_03f8	47	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 545c
+417		1.02	63fa:043a	FUN_63fa_043a	49	no	1	1	no	front-end/UI	front-end — reserved	calls front-end routine 7204:0000
+418		1.02	7087:0033	FUN_7087_0033	49	no	1	0	no	front-end/UI	front-end — reserved	calls front-end routine 7204:0000
+419		1.02	2372:11fd	FUN_2372_11fd	50	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+420		1.02	2012:01fe	FUN_2012_01fe	52	no	1	18	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+421		1.02	2133:005e	FUN_2133_005e	55	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 2133
+422		1.02	24d0:0065	FUN_24d0_0065	56	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 24d0
+423		1.02	6d51:0cfa	FUN_6d51_0cfa	57	no	1	2	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+424		1.02	7204:2013	auto_str_this_city	58	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7204
+425		1.02	1997:0066	FUN_1997_0066	60	no	1	2	no	front-end/UI	front-end — reserved	UI/start-up segment 1997
+426		1.02	7ae8:029c	FUN_7ae8_029c	60	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7ae8
+427		1.02	255e:06f7	sample_finish	63	no	1	2	no	sound	front-end — reserved	UI/start-up segment 255e
+428		1.02	5c52:005a	FUN_5c52_005a	63	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 5c52
+429		1.02	177b:0161	FUN_177b_0161	64	no	1	2	no	front-end/UI	front-end — reserved	UI/start-up segment 177b
+430		1.02	177b:011f	FUN_177b_011f	66	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 177b
+431		1.02	24d0:0497	FUN_24d0_0497	66	no	1	8	no	front-end/UI	front-end — reserved	UI/start-up segment 24d0
+432		1.02	7715:006a	FUN_7715_006a	66	no	1	1	no	front-end/UI	front-end — reserved	calls front-end routine 7bab:21c1
+433		1.02	22bf:07a5	FUN_22bf_07a5	67	no	1	149	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+434		1.02	1ecc:0009	FUN_1ecc_0009	73	no	1	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+435		1.02	229d:0060	FUN_229d_0060	73	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 229d
+436		1.02	545c:0101	FUN_545c_0101	73	no	1	3	no	front-end/UI	front-end — reserved	UI/start-up segment 545c
+437		1.02	7ecb:0995	FUN_7ecb_0995	75	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7ecb
+438		1.02	1719:000a	FUN_1719_000a	77	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 1719
+439		1.02	2372:0eab	FUN_2372_0eab	77	no	1	3	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+440		1.02	7bab:223b	auto_file_options_dat	78	no	1	2	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+441		1.02	7bab:2289	auto_file_options_dat_2	78	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+442		1.02	7f77:0dff	auto_file_terrain_dat	78	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+443		1.02	2372:0c98	FUN_2372_0c98	79	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+444		1.02	8611:0565	FUN_8611_0565	79	no	1	4	no	front-end/UI	front-end — reserved	UI/start-up segment 8611
+445		1.02	7ae8:0000	FUN_7ae8_0000	82	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7ae8
+446		1.02	18a9:0702	FUN_18a9_0702	84	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+447		1.02	1c8c:0197	auto_str_move_mouse_to_drag	84	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 1c8c
+448		1.02	545c:0427	auto_file_udb_cur	84	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 545c
+449		1.02	5db9:04c5	auto_str_no_room_ai_memory	84	no	1	4	no	front-end/UI	front-end — reserved	calls front-end routine 79de:0000
+450		1.02	1997:059c	FUN_1997_059c	85	no	1	8	no	front-end/UI	front-end — reserved	UI/start-up segment 1997
+451		1.02	5db9:05e6	auto_str_no_room_ai_data	87	no	1	5	no	front-end/UI	front-end — reserved	calls front-end routine 79de:0000
+452		1.02	78a8:0000	FUN_78a8_0000	89	no	1	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+453		1.02	2012:0975	FUN_2012_0975	90	no	1	17	no	front-end/UI	front-end — reserved	UI/start-up segment 2012
+454		1.02	5c52:0000	FUN_5c52_0000	90	no	1	3	no	front-end/UI	front-end — reserved	UI/start-up segment 5c52
+455		1.02	484e:09d4	FUN_484e_09d4	93	no	1	2	no	front-end/UI	front-end — reserved	calls front-end routine 18a9:066e
+456		1.02	7f77:06c8	auto_file_scenario_dat	93	no	1	5	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+457		1.02	8611:07f4	FUN_8611_07f4	94	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 8611
+458		1.02	649c:0000	FUN_649c_0000	97	no	1	1	no	front-end/UI	front-end — reserved	calls front-end routine 7b4c:0088
+459		1.02	6a89:1475	FUN_6a89_1475	97	no	1	1	no	front-end/UI	front-end — reserved	calls front-end routine 740d:032a
+460		1.02	7087:0064	FUN_7087_0064	100	no	1	0	no	front-end/UI	front-end — reserved	calls front-end routine 7204:0000
+461		1.02	216d:00da	FUN_216d_00da	105	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 216d
+462		1.02	5ca7:10a1	FUN_5ca7_10a1	105	no	1	5	no	front-end/UI	front-end — reserved	calls front-end routine 8611:006c
+463		1.02	78a8:063e	FUN_78a8_063e	112	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 78a8
+464		1.02	6c1b:0cad	FUN_6c1b_0cad	113	no	1	2	no	front-end/UI	front-end — reserved	UI/start-up segment 6c1b
+465		1.02	7ecb:0924	FUN_7ecb_0924	113	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7ecb
+466		1.02	24d0:0425	FUN_24d0_0425	114	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 24d0
+467		1.02	7563:120c	FUN_7563_120c	114	no	1	3	no	front-end/UI	front-end — reserved	calls front-end routine 18a9:066e
+468		1.02	7f77:0e4d	auto_file_terrain_dat_2	121	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+469		1.02	18a9:05f0	FUN_18a9_05f0	126	no	1	4	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+470		1.02	89e0:1f51	FUN_89e0_1f51	129	no	1	5	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+471		1.02	1ecc:02b3	auto_str_palloc_out_of_hdrs	132	no	1	2	no	front-end/UI	front-end — reserved	UI/start-up segment 1ecc
+472		1.02	6c1b:0c27	FUN_6c1b_0c27	134	no	1	2	no	front-end/UI	front-end — reserved	UI/start-up segment 6c1b
+473		1.02	6a89:1067	FUN_6a89_1067	147	no	1	5	no	front-end/UI	front-end — reserved	calls front-end routine 18a9:066e
+474		1.02	18a9:066e	FUN_18a9_066e	148	no	1	45	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+475		1.02	255e:065e	sample_play	153	no	1	9	no	sound	front-end — reserved	UI/start-up segment 255e
+476		1.02	1b62:06bf	auto_str_it_contains_heroes	155	no	1	0	no	front-end/UI	front-end — reserved	calls front-end routine 7b4c:0088
+477		1.02	22bf:098d	FUN_22bf_098d	156	no	1	3	no	front-end/UI	front-end — reserved	UI/start-up segment 22bf
+478		1.02	21e2:0401	FUN_21e2_0401	169	no	1	5	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+479		1.02	21e2:04aa	FUN_21e2_04aa	169	no	1	3	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+480		1.02	5c52:0099	FUN_5c52_0099	171	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 5c52
+481		1.02	89e0:1425	FUN_89e0_1425	174	no	1	5	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+482		1.02	21e2:07e7	FUN_21e2_07e7	175	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 21e2
+483		1.02	21e2:0896	FUN_21e2_0896	175	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 21e2
+484		1.02	7ecb:062a	FUN_7ecb_062a	180	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7ecb
+485		1.02	6d51:1009	auto_file_current_hst_2	182	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+486		1.02	7087:1128	armytype_lock	186	no	1	12	no	front-end/UI	front-end — reserved	calls front-end routine 7ecb:0505
+487		1.02	7f77:0a86	FUN_7f77_0a86	186	no	1	6	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+488		1.02	229d:00a9	FUN_229d_00a9	187	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 229d
+489		1.02	740d:1486	FUN_740d_1486	188	no	1	2	no	front-end/UI	front-end — reserved	UI/start-up segment 740d
+490		1.02	513d:08f0	FUN_513d_08f0	195	no	1	1	no	front-end/UI	front-end — reserved	calls front-end routine 216d:000e
+491		1.02	152a:017f	blitMaskedMapCell	210	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 152a
+492		1.02	7721:0f4c	auto_file_saveinfo_dat_2	221	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+493		1.02	7721:1116	auto_file_mapinfo_dat_2	221	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+494		1.02	7bab:20dc	FUN_7bab_20dc	229	no	1	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+495		1.02	7721:0e5f	auto_file_saveinfo_dat	237	no	1	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+496		1.02	7721:1029	auto_file_mapinfo_dat	237	no	1	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+497		1.02	7ae8:01af	FUN_7ae8_01af	237	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7ae8
+498		1.02	7563:0c67	load_hero_name	245	no	1	2	no	front-end/UI	front-end — reserved	calls front-end routine 7ecb:0505
+499		1.02	8611:0629	FUN_8611_0629	250	no	1	10	no	front-end/UI	front-end — reserved	UI/start-up segment 8611
+500		1.02	7bab:1ae4	FUN_7bab_1ae4	256	no	1	5	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+501		1.02	8065:0418	FUN_8065_0418	257	no	1	2	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+502		1.02	5c52:0144	FUN_5c52_0144	259	no	1	4	no	front-end/UI	front-end — reserved	UI/start-up segment 5c52
+503		1.02	1ecc:005c	FUN_1ecc_005c	266	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 1ecc
+504		1.02	7204:1f06	FUN_7204_1f06	269	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7204
+505		1.02	740d:131a	FUN_740d_131a	364	no	1	2	no	front-end/UI	front-end — reserved	UI/start-up segment 740d
+506		1.02	6d51:1516	auto_ui_history_events	398	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+507		1.02	89e0:1a07	auto_ui_army_bonus_text	405	no	1	2	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+508		1.02	834b:2a11	auto_file_mapcolor_dat	421	no	1	3	no	front-end/UI	front-end — reserved	UI/start-up segment 834b
+509		1.02	21e2:0008	auto_str_font_can_t_create	495	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 21e2
+510		1.02	1f00:019c	FUN_1f00_019c	517	no	1	0	no	front-end/UI	front-end — reserved	UI/start-up segment 1f00
+511		1.02	4c49:0dd0	FUN_4c49_0dd0	541	no	1	6	no	front-end/UI	front-end — reserved	calls front-end routine 216d:000e
+512		1.02	78a8:03ea	FUN_78a8_03ea	596	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 78a8
+513		1.02	79fa:02cd	auto_file_area_dat	669	no	1	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+514		1.02	6ef3:02fb	FUN_6ef3_02fb	733	no	1	2	no	front-end/UI	front-end — reserved	UI/start-up segment 6ef3
+515		1.02	1f00:0884	FUN_1f00_0884	969	no	1	1	no	front-end/UI	front-end — reserved	UI/start-up segment 1f00
+516		1.02	251d:008a	FUN_251d_008a	15	no	2	6	no	front-end/UI	front-end — reserved	UI/start-up segment 251d
+517		1.02	545c:02fb	FUN_545c_02fb	15	no	2	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+518		1.02	7f77:0b90	FUN_7f77_0b90	16	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+519		1.02	18a9:0885	FUN_18a9_0885	17	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+520		1.02	7721:0072	FUN_7721_0072	18	no	2	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+521		1.02	7f77:0b7e	FUN_7f77_0b7e	18	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+522		1.02	4976:0d65	FUN_4976_0d65	21	no	2	1	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:069c
+523		1.02	67cc:2050	FUN_67cc_2050	21	no	2	1	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:069c
+524		1.02	6d51:0d33	FUN_6d51_0d33	22	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+525		1.02	7087:1112	FUN_7087_1112	22	no	2	1	no	front-end/UI	front-end — reserved	calls front-end routine 7087:09da
+526		1.02	89e0:1ed3	FUN_89e0_1ed3	22	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+527		1.02	89e0:1ee9	FUN_89e0_1ee9	22	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+528		1.02	484e:030d	FUN_484e_030d	23	no	2	1	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:069c
+529		1.02	484e:0a31	FUN_484e_0a31	23	no	2	1	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:069c
+530		1.02	4976:011b	FUN_4976_011b	23	no	2	1	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:069c
+531		1.02	6d51:0d49	FUN_6d51_0d49	23	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+532		1.02	6ef3:02e4	FUN_6ef3_02e4	23	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6ef3
+533		1.02	545c:00e9	FUN_545c_00e9	24	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 545c
+534		1.02	255e:0782	music_disable	25	no	2	1	no	sound	front-end — reserved	UI/start-up segment 255e
+535		1.02	7087:0eca	FUN_7087_0eca	25	no	2	1	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:069c
+536		1.02	8065:0f26	FUN_8065_0f26	25	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+537		1.02	1ec0:0067	FUN_1ec0_0067	27	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 1ec0
+538		1.02	7f77:0661	FUN_7f77_0661	27	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+539		1.02	7f77:0571	FUN_7f77_0571	28	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+540		1.02	545c:0053	FUN_545c_0053	31	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 545c
+541		1.02	7563:12af	FUN_7563_12af	31	no	2	1	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:069c
+542		1.02	7721:1832	FUN_7721_1832	32	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+543		1.02	796c:018b	FUN_796c_018b	32	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 796c
+544		1.02	7721:0a25	FUN_7721_0a25	33	no	2	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+545		1.02	7721:11f3	auto_file_rmaptemp_dat	33	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+546		1.02	8065:104e	auto_file_hmouse_gfx	33	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+547		1.02	6a89:10fa	FUN_6a89_10fa	34	no	2	1	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:069c
+548		1.02	8065:0f02	FUN_8065_0f02	36	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+549		1.02	89e0:1eaf	FUN_89e0_1eaf	36	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+550		1.02	1709:0000	FUN_1709_0000	37	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 1709
+551		1.02	89e0:1eff	FUN_89e0_1eff	39	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+552		1.02	7ecb:0103	FUN_7ecb_0103	40	no	2	13	no	front-end/UI	front-end — reserved	UI/start-up segment 7ecb
+553		1.02	8961:01ff	FUN_8961_01ff	40	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8961
+554		1.02	7b4c:037c	FUN_7b4c_037c	42	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7b4c
+555		1.02	828e:0afd	FUN_828e_0afd	42	no	2	2	no	front-end/UI	front-end — reserved	calls front-end routine 177b:0020
+556		1.02	828e:0b27	FUN_828e_0b27	42	no	2	2	no	front-end/UI	front-end — reserved	calls front-end routine 177b:0020
+557		1.02	21e2:0ab8	FUN_21e2_0ab8	43	no	2	3	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+558		1.02	649c:00d3	FUN_649c_00d3	43	no	2	0	no	front-end/UI	front-end — reserved	calls front-end routine 8065:0000
+559		1.02	7563:12ce	FUN_7563_12ce	43	no	2	1	no	front-end/UI	front-end — reserved	calls front-end routine 7b4c:03a6
+560		1.02	7f77:060f	FUN_7f77_060f	43	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+561		1.02	89e0:1f26	FUN_89e0_1f26	43	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+562		1.02	21b5:0039	FUN_21b5_0039	44	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 21b5
+563		1.02	7ecb:00d6	FUN_7ecb_00d6	45	no	2	60	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+564		1.02	6a35:04f6	FUN_6a35_04f6	46	no	2	2	no	front-end/UI	front-end — reserved	UI/start-up segment 6a35
+565		1.02	6c1b:0b2d	FUN_6c1b_0b2d	46	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6c1b
+566		1.02	7bab:1273	FUN_7bab_1273	47	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+567		1.02	6a35:04c5	FUN_6a35_04c5	49	no	2	3	no	front-end/UI	front-end — reserved	UI/start-up segment 6a35
+568		1.02	7bab:1694	FUN_7bab_1694	50	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+569		1.02	4976:0132	FUN_4976_0132	53	no	2	1	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:069c
+570		1.02	64d2:0508	toggle_side_enhanced	55	no	2	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+571		1.02	64d2:053f	toggle_side_observe	55	no	2	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+572		1.02	545c:0072	FUN_545c_0072	56	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 545c
+573		1.02	796c:0286	FUN_796c_0286	56	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 796c
+574		1.02	64d2:04cc	FUN_64d2_04cc	60	no	2	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+575		1.02	545c:00aa	FUN_545c_00aa	63	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 545c
+576		1.02	89e0:16c5	FUN_89e0_16c5	63	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+577		1.02	18a9:012c	FUN_18a9_012c	66	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+578		1.02	796c:02be	FUN_796c_02be	67	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 796c
+579		1.02	7f77:0953	FUN_7f77_0953	67	no	2	2	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+580		1.02	89e0:1704	FUN_89e0_1704	67	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+581		1.02	18a9:0189	FUN_18a9_0189	68	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+582		1.02	7bab:1650	FUN_7bab_1650	68	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+583		1.02	6a89:116a	FUN_6a89_116a	69	no	2	1	no	front-end/UI	front-end — reserved	calls front-end routine 6a89:0e4a
+584		1.02	796c:023e	FUN_796c_023e	72	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 796c
+585		1.02	796c:01f5	FUN_796c_01f5	73	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 796c
+586		1.02	21b5:01a9	FUN_21b5_01a9	75	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 21b5
+587		1.02	7b4c:02c7	FUN_7b4c_02c7	75	no	2	3	no	front-end/UI	front-end — reserved	UI/start-up segment 7b4c
+588		1.02	7f77:067c	FUN_7f77_067c	76	no	2	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+589		1.02	7bab:1fd7	FUN_7bab_1fd7	77	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+590		1.02	22bf:0757	FUN_22bf_0757	78	no	2	147	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+591		1.02	6a89:111c	FUN_6a89_111c	78	no	2	1	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:069c
+592		1.02	8065:0a9d	FUN_8065_0a9d	78	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+593		1.02	216d:0288	FUN_216d_0288	80	no	2	22	no	front-end/UI	front-end — reserved	UI/start-up segment 216d
+594		1.02	8065:0aeb	FUN_8065_0aeb	80	no	2	6	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+595		1.02	540d:0486	auto_file_current_sgn_3	81	no	2	1	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:069c
+596		1.02	7bab:1ed1	FUN_7bab_1ed1	82	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+597		1.02	18a9:02f1	FUN_18a9_02f1	84	no	2	2	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+598		1.02	255e:0412	music_play	84	no	2	2	no	sound	front-end — reserved	listed in FRONTEND.md
+599		1.02	7f77:058d	FUN_7f77_058d	86	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+600		1.02	89e0:166f	FUN_89e0_166f	86	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+601		1.02	7721:093b	auto_ui_save_game	90	no	2	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+602		1.02	1a4c:0388	auto_str_out_of_memory_at	93	no	2	0	no	front-end/UI	front-end — reserved	UI/start-up segment 1a4c
+603		1.02	8065:0a10	FUN_8065_0a10	94	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+604		1.02	8611:0860	FUN_8611_0860	94	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8611
+605		1.02	1997:034a	FUN_1997_034a	95	no	2	27	no	front-end/UI	front-end — reserved	UI/start-up segment 1997
+606		1.02	2012:0261	FUN_2012_0261	101	no	2	0	no	front-end/UI	front-end — reserved	UI/start-up segment 2012
+607		1.02	8065:0fe9	FUN_8065_0fe9	101	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+608		1.02	7721:019d	auto_ui_new_game	102	no	2	0	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+609		1.02	7bab:1f23	FUN_7bab_1f23	103	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+610		1.02	7721:026b	auto_ui_load_game	104	no	2	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+611		1.02	7721:128a	auto_ui_load_map	104	no	2	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+612		1.02	4fef:10cf	auto_file_random_scn	110	no	2	0	no	front-end/UI	front-end — reserved	calls front-end routine 7ecb:0505
+613		1.02	8611:05b4	FUN_8611_05b4	117	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8611
+614		1.02	7721:1214	auto_ui_save_map	118	no	2	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+615		1.02	22bf:0224	FUN_22bf_0224	119	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 22bf
+616		1.02	740d:10e1	FUN_740d_10e1	119	no	2	7	no	front-end/UI	front-end — reserved	UI/start-up segment 740d
+617		1.02	740d:1158	FUN_740d_1158	119	no	2	2	no	front-end/UI	front-end — reserved	UI/start-up segment 740d
+618		1.02	2372:0a5d	FUN_2372_0a5d	123	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+619		1.02	7ecb:015e	FUN_7ecb_015e	126	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7ecb
+620		1.02	22bf:07e8	FUN_22bf_07e8	130	no	2	2	no	front-end/UI	front-end — reserved	UI/start-up segment 22bf
+621		1.02	7bab:15cd	FUN_7bab_15cd	131	no	2	3	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+622		1.02	2372:0bcb	FUN_2372_0bcb	133	no	2	2	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+623		1.02	216d:01fd	FUN_216d_01fd	139	no	2	16	no	front-end/UI	front-end — reserved	UI/start-up segment 216d
+624		1.02	7bab:2051	FUN_7bab_2051	139	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+625		1.02	8065:106f	FUN_8065_106f	140	no	2	0	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+626		1.02	834b:1f5f	draw_map_figure	142	no	2	7	no	front-end/UI	front-end — reserved	UI/start-up segment 834b; proto: void draw_map_figure(int x, int y, int figure)
+627		1.02	2012:03b7	FUN_2012_03b7	150	no	2	0	no	front-end/UI	front-end — reserved	UI/start-up segment 2012
+628		1.02	2012:031c	FUN_2012_031c	153	no	2	0	no	front-end/UI	front-end — reserved	UI/start-up segment 2012
+629		1.02	21b5:010a	FUN_21b5_010a	159	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 21b5
+630		1.02	4bed:03aa	FUN_4bed_03aa	159	no	2	22	no	front-end/UI	front-end — reserved	calls front-end routine 24d0:0002
+631		1.02	828e:099e	FUN_828e_099e	161	no	2	4	no	front-end/UI	front-end — reserved	calls front-end routine 2012:0bb7
+632		1.02	8065:0f3f	FUN_8065_0f3f	168	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+633		1.02	8961:05ec	FUN_8961_05ec	172	no	2	3	no	front-end/UI	front-end — reserved	UI/start-up segment 8961
+634		1.02	828e:0a3f	FUN_828e_0a3f	180	no	2	3	no	front-end/UI	front-end — reserved	calls front-end routine 24d0:0002
+635		1.02	8611:0723	FUN_8611_0723	193	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8611
+636		1.02	828e:06fd	FUN_828e_06fd	194	no	2	1	no	front-end/UI	front-end — reserved	calls front-end routine 8611:15ff
+637		1.02	8065:0e04	FUN_8065_0e04	197	no	2	2	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+638		1.02	740d:0bad	FUN_740d_0bad	198	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 740d
+639		1.02	4fef:1001	auto_file_x_scn	206	no	2	1	no	front-end/UI	front-end — reserved	calls front-end routine 7f77:06c8
+640		1.02	64d2:0067	FUN_64d2_0067	208	no	2	5	no	front-end/UI	front-end — reserved	UI/start-up segment 64d2
+641		1.02	796c:0301	FUN_796c_0301	216	no	2	6	no	front-end/UI	front-end — reserved	UI/start-up segment 796c
+642		1.02	54f6:070b	FUN_54f6_070b	217	no	2	19	no	front-end/UI	front-end — reserved	UI/start-up segment 54f6
+643		1.02	54f6:07e4	FUN_54f6_07e4	219	no	2	12	no	front-end/UI	front-end — reserved	UI/start-up segment 54f6
+644		1.02	2372:111b	FUN_2372_111b	226	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+645		1.02	21b5:01f4	FUN_21b5_01f4	227	no	2	2	no	front-end/UI	front-end — reserved	UI/start-up segment 21b5
+646		1.02	6a89:11af	FUN_6a89_11af	229	no	2	1	no	front-end/UI	front-end — reserved	calls front-end routine 6a89:0e4a
+647		1.02	6a89:1294	FUN_6a89_1294	229	no	2	1	no	front-end/UI	front-end — reserved	calls front-end routine 6a89:0e4a
+648		1.02	89e0:157d	FUN_89e0_157d	242	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+649		1.02	7bab:0323	load_scenario_map	243	no	2	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+650		1.02	6a89:1379	FUN_6a89_1379	252	no	2	1	no	front-end/UI	front-end — reserved	calls front-end routine 6a89:0e4a
+651		1.02	8611:0238	FUN_8611_0238	253	no	2	2	no	front-end/UI	front-end — reserved	UI/start-up segment 8611
+652		1.02	740d:0fd7	auto_str_blessings_quests	266	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 740d
+653		1.02	7dda:0bc5	sound_options_load	294	no	2	1	no	sound	front-end — reserved	listed in FRONTEND.md
+654		1.02	1b62:076a	FUN_1b62_076a	329	no	2	0	no	front-end/UI	front-end — reserved	calls front-end routine 8065:0000
+655		1.02	1ecc:0166	auto_str_palloc_no_hdr	333	no	2	1	no	front-end/UI	front-end — reserved	UI/start-up segment 1ecc
+656		1.02	78a8:06ae	FUN_78a8_06ae	395	no	2	79	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+657		1.02	2012:07cc	FUN_2012_07cc	425	no	2	5	no	front-end/UI	front-end — reserved	UI/start-up segment 2012
+658		1.02	2012:0f08	drawPictureVerticalLine	657	no	2	11	no	front-end/UI	front-end — reserved	UI/start-up segment 2012
+659		1.02	1f00:0c4d	blitMaskedEgaRectangle	838	no	2	0	no	front-end/UI	front-end — reserved	UI/start-up segment 1f00
+660		1.02	2012:0bb7	FUN_2012_0bb7	849	no	2	12	no	front-end/UI	front-end — reserved	UI/start-up segment 2012
+661		1.02	2012:044f	FUN_2012_044f	893	no	2	3	no	front-end/UI	front-end — reserved	UI/start-up segment 2012
+662		1.02	7bab:2229	FUN_7bab_2229	18	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+663		1.02	18a9:025f	FUN_18a9_025f	20	no	3	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+664		1.02	7f77:05f5	FUN_7f77_05f5	26	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+665		1.02	6d51:09cf	FUN_6d51_09cf	28	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+666		1.02	66d4:0f4e	auto_file_hitem_gfx	30	no	3	1	no	front-end/UI	front-end — reserved	calls front-end routine 7ecb:0505
+667		1.02	7bab:16c6	FUN_7bab_16c6	36	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+668		1.02	6536:0bcf	FUN_6536_0bcf	38	no	3	1	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:069c
+669		1.02	7f77:063a	FUN_7f77_063a	39	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+670		1.02	7bab:2024	FUN_7bab_2024	45	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+671		1.02	7563:127e	FUN_7563_127e	49	no	3	1	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:069c
+672		1.02	740d:11cf	FUN_740d_11cf	50	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 740d
+673		1.02	7dda:023d	sound_splash	50	no	3	3	no	sound	front-end — reserved	UI/start-up segment 7dda
+674		1.02	7dda:0b93	sound_turn	50	no	3	1	no	sound	front-end — reserved	UI/start-up segment 7dda
+675		1.02	64d2:0034	FUN_64d2_0034	51	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 64d2
+676		1.02	6536:1434	FUN_6536_1434	59	no	3	0	no	front-end/UI	front-end — reserved	calls front-end routine 7f77:0000
+677		1.02	63fa:03fe	city_occupy	60	no	3	1	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:069c
+678		1.02	7f77:0b40	FUN_7f77_0b40	62	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+679		1.02	17be:03ef	FUN_17be_03ef	65	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 17be
+680		1.02	24d0:0023	FUN_24d0_0023	66	no	3	0	no	front-end/UI	front-end — reserved	UI/start-up segment 24d0
+681		1.02	2133:02fe	FUN_2133_02fe	70	no	3	16	no	front-end/UI	front-end — reserved	UI/start-up segment 2133
+682		1.02	2133:0344	FUN_2133_0344	70	no	3	10	no	front-end/UI	front-end — reserved	UI/start-up segment 2133
+683		1.02	7bab:1e8a	FUN_7bab_1e8a	71	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+684		1.02	7087:08e4	ui_city_dialog_map	74	no	3	3	no	front-end/UI	front-end — reserved	UI-style label
+685		1.02	7bab:1f8a	FUN_7bab_1f8a	77	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+686		1.02	540d:0432	FUN_540d_0432	84	no	3	2	no	front-end/UI	front-end — reserved	calls front-end routine 216d:002e
+687		1.02	540d:03dd	FUN_540d_03dd	85	no	3	1	no	front-end/UI	front-end — reserved	calls front-end routine 216d:002e
+688		1.02	24d0:009d	FUN_24d0_009d	91	no	3	6	no	front-end/UI	front-end — reserved	UI/start-up segment 24d0
+689		1.02	7f77:0c81	FUN_7f77_0c81	92	no	3	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+690		1.02	7f77:0512	FUN_7f77_0512	95	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+691		1.02	8065:131b	FUN_8065_131b	99	no	3	2	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+692		1.02	21e2:0b33	FUN_21e2_0b33	102	no	3	2	no	front-end/UI	front-end — reserved	UI/start-up segment 21e2
+693		1.02	21e2:0983	FUN_21e2_0983	103	no	3	0	no	front-end/UI	front-end — reserved	UI/start-up segment 21e2
+694		1.02	7f77:0cdd	FUN_7f77_0cdd	104	no	3	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+695		1.02	21e2:09ea	FUN_21e2_09ea	105	no	3	0	no	front-end/UI	front-end — reserved	UI/start-up segment 21e2
+696		1.02	6536:1964	FUN_6536_1964	105	no	3	1	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:069c
+697		1.02	6ef3:026c	FUN_6ef3_026c	107	no	3	6	no	front-end/UI	front-end — reserved	UI/start-up segment 6ef3
+698		1.02	7f77:0c11	FUN_7f77_0c11	112	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+699		1.02	7f77:0ba0	FUN_7f77_0ba0	113	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+700		1.02	649c:0061	FUN_649c_0061	114	no	3	0	no	front-end/UI	front-end — reserved	calls front-end routine 8065:0000
+701		1.02	7721:0000	FUN_7721_0000	114	no	3	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+702		1.02	7721:0995	auto_ui_save_game_2	116	no	3	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+703		1.02	251d:0009	FUN_251d_0009	119	no	3	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+704		1.02	1997:0129	FUN_1997_0129	128	no	3	34	no	front-end/UI	front-end — reserved	UI/start-up segment 1997
+705		1.02	1997:00a2	FUN_1997_00a2	135	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 1997
+706		1.02	1555:13e4	andTrackIt	136	no	3	1	no	front-end/UI	front-end — reserved	calls front-end routine 8611:006c
+707		1.02	6f8c:0a33	FUN_6f8c_0a33	138	no	3	1	no	front-end/UI	front-end — reserved	calls front-end routine 18a9:05f0
+708		1.02	6d51:084e	FUN_6d51_084e	148	no	3	3	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+709		1.02	89e0:0c9c	FUN_89e0_0c9c	148	no	3	0	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+710		1.02	89e0:1747	auto_str_select_armies_when_present_2	160	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+711		1.02	59bf:0cd7	FUN_59bf_0cd7	164	no	3	0	no	front-end/UI	front-end — reserved	calls front-end routine 5c52:0000
+712		1.02	21b5:0065	FUN_21b5_0065	165	no	3	3	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+713		1.02	2372:0047	FUN_2372_0047	169	no	3	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+714		1.02	6c1b:10ac	FUN_6c1b_10ac	178	no	3	4	no	front-end/UI	front-end — reserved	UI/start-up segment 6c1b
+715		1.02	8611:0bf7	FUN_8611_0bf7	216	no	3	7	no	front-end/UI	front-end — reserved	UI/start-up segment 8611
+716		1.02	6536:186e	FUN_6536_186e	246	no	3	1	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:069c
+717		1.02	7087:0638	ui_vector_help	246	no	3	3	no	front-end/UI	front-end — reserved	UI-style label; proto: void ui_vector_help(int which)
+718		1.02	7f77:0725	FUN_7f77_0725	246	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+719		1.02	6c1b:0620	FUN_6c1b_0620	259	no	3	10	no	front-end/UI	front-end — reserved	UI/start-up segment 6c1b
+720		1.02	7204:1e02	FUN_7204_1e02	260	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7204
+721		1.02	7087:0dae	FUN_7087_0dae	284	no	3	3	no	front-end/UI	front-end — reserved	calls front-end routine 18a9:066e
+722		1.02	2012:0043	FUN_2012_0043	314	no	3	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+723		1.02	7204:1c35	FUN_7204_1c35	431	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7204
+724		1.02	2012:09fb	auto_str_plane_handle_not_allocated	438	no	3	3	no	front-end/UI	front-end — reserved	UI/start-up segment 2012
+725		1.02	89e0:0ad9	auto_str_select_armies_when_present	443	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+726		1.02	4fef:027c	auto_file_random_map	488	no	3	0	no	front-end/UI	front-end — reserved	calls front-end routine 7ecb:0505
+727		1.02	5c52:026b	caseD_3	525	no	3	0	no	front-end/UI	front-end — reserved	UI/start-up segment 5c52
+728		1.02	8065:18ab	eliminate_sides	578	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+729		1.02	79fa:056a	auto_str_join_data_not_found	608	no	3	41	no	front-end/UI	front-end — reserved	UI/start-up segment 79fa
+730		1.02	21e2:0553	FUN_21e2_0553	660	no	3	2	no	front-end/UI	front-end — reserved	UI/start-up segment 21e2
+731		1.02	484e:0db3	diplomacy_apply	688	no	3	2	no	front-end/UI	front-end — reserved	calls front-end routine 7ecb:04f0
+732		1.02	8065:0b3b	FUN_8065_0b3b	713	no	3	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+733		1.02	4fef:113d	auto_file_random_sgn	729	no	3	0	no	front-end/UI	front-end — reserved	calls front-end routine 7ecb:0505
+734		1.02	484e:0a48	FUN_484e_0a48	33	no	4	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+735		1.02	545c:0032	FUN_545c_0032	33	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 545c
+736		1.02	66d4:0f2d	FUN_66d4_0f2d	33	no	4	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+737		1.02	7563:1a7a	FUN_7563_1a7a	33	no	4	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+738		1.02	796c:01d4	FUN_796c_01d4	33	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 796c
+739		1.02	484e:0324	FUN_484e_0324	34	no	4	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+740		1.02	8cc6:092f	FUN_8cc6_092f	35	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8cc6
+741		1.02	6d51:08e2	FUN_6d51_08e2	38	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+742		1.02	7bab:12a2	FUN_7bab_12a2	40	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+743		1.02	796c:01ab	FUN_796c_01ab	41	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 796c
+744		1.02	8065:2046	FUN_8065_2046	46	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+745		1.02	8065:0a6e	FUN_8065_0a6e	47	no	4	3	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+746		1.02	6f8c:06bd	FUN_6f8c_06bd	51	no	4	1	no	front-end/UI	front-end — reserved	calls front-end routine 7f77:081d
+747		1.02	64d2:0000	FUN_64d2_0000	52	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 64d2
+748		1.02	6c1b:0bbd	FUN_6c1b_0bbd	52	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6c1b
+749		1.02	6f8c:0af5	FUN_6f8c_0af5	52	no	4	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+750		1.02	6c1b:0bf1	FUN_6c1b_0bf1	54	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6c1b
+751		1.02	2372:0428	FUN_2372_0428	55	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+752		1.02	7dda:0206	sound_war	55	no	4	1	no	sound	front-end — reserved	UI/start-up segment 7dda
+753		1.02	6f8c:0abd	FUN_6f8c_0abd	56	no	4	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+754		1.02	6536:15d5	FUN_6536_15d5	59	no	4	3	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+755		1.02	8065:16f5	FUN_8065_16f5	61	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+756		1.02	8065:2004	FUN_8065_2004	66	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+757		1.02	8611:0000	auto_str_can_t_allocate_os	66	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8611
+758		1.02	6536:17c9	FUN_6536_17c9	73	no	4	2	no	front-end/UI	front-end — reserved	calls front-end routine 78a8:06ae
+759		1.02	4bed:01b5	FUN_4bed_01b5	74	no	4	5	no	front-end/UI	front-end — reserved	calls front-end routine 24d0:0002
+760		1.02	1b62:08b3	FUN_1b62_08b3	83	no	4	4	no	front-end/UI	front-end — reserved	calls front-end routine 8611:006c
+761		1.02	2372:122f	FUN_2372_122f	87	no	4	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+762		1.02	7204:02e1	auto_tutorial_hook_4	90	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7204
+763		1.02	6536:1812	FUN_6536_1812	92	no	4	1	no	front-end/UI	front-end — reserved	calls front-end routine 79fa:056a
+764		1.02	7dda:01a9	sound_dramatic	93	no	4	2	no	sound	front-end — reserved	UI/start-up segment 7dda; proto: void sound_dramatic(int orch)
+765		1.02	7087:0978	FUN_7087_0978	98	no	4	1	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:0000
+766		1.02	2372:09f9	FUN_2372_09f9	100	no	4	2	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+767		1.02	623c:170c	FUN_623c_170c	101	no	4	4	no	front-end/UI	front-end — reserved	calls front-end routine 8611:006c
+768		1.02	4976:18a1	FUN_4976_18a1	104	no	4	1	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:069c
+769		1.02	6a89:0de1	FUN_6a89_0de1	105	no	4	0	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:0000
+770		1.02	54f6:069c	FUN_54f6_069c	111	no	4	58	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+771		1.02	89e0:1e3b	FUN_89e0_1e3b	116	no	4	0	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+772		1.02	6c1b:0fc2	FUN_6c1b_0fc2	117	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6c1b
+773		1.02	6c1b:1037	FUN_6c1b_1037	117	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6c1b
+774		1.02	8065:1e4e	FUN_8065_1e4e	127	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+775		1.02	89e0:14fd	FUN_89e0_14fd	128	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+776		1.02	484e:0a69	FUN_484e_0a69	132	no	4	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+777		1.02	18a9:0756	FUN_18a9_0756	151	no	4	3	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+778		1.02	17be:0e26	FUN_17be_0e26	152	no	4	2	no	front-end/UI	front-end — reserved	UI/start-up segment 17be
+779		1.02	7087:11f4	FUN_7087_11f4	165	no	4	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:0af4
+780		1.02	1997:027e	FUN_1997_027e	190	no	4	15	no	front-end/UI	front-end — reserved	UI/start-up segment 1997
+781		1.02	5c52:0478	FUN_5c52_0478	190	no	4	2	no	front-end/UI	front-end — reserved	UI/start-up segment 5c52
+782		1.02	22bf:02ac	FUN_22bf_02ac	195	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 22bf
+783		1.02	6a35:0094	FUN_6a35_0094	204	no	4	2	no	front-end/UI	front-end — reserved	UI/start-up segment 6a35
+784		1.02	828e:08cd	FUN_828e_08cd	209	no	4	5	no	front-end/UI	front-end — reserved	calls front-end routine 216d:002e
+785		1.02	1997:01a9	FUN_1997_01a9	213	no	4	0	no	front-end/UI	front-end — reserved	UI/start-up segment 1997
+786		1.02	54bd:0000	auto_file_warlord2_hlp	223	no	4	0	no	front-end/UI	front-end — reserved	UI/start-up segment 54bd
+787		1.02	2372:102d	FUN_2372_102d	238	no	4	5	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+788		1.02	2372:0ad8	FUN_2372_0ad8	243	no	4	2	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+789		1.02	540d:01a4	auto_file_current_sgn_2	307	no	4	0	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:0000
+790		1.02	7f77:081d	FUN_7f77_081d	310	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+791		1.02	7ae8:0052	FUN_7ae8_0052	326	no	4	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+792		1.02	89e0:05a3	FUN_89e0_05a3	362	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+793		1.02	6c1b:11dc	auto_ui_army_info	366	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6c1b
+794		1.02	7bab:1d0f	FUN_7bab_1d0f	379	no	4	2	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+795		1.02	4d71:06d2	random_map_draw_ridges	434	no	4	1	no	front-end/UI	front-end — reserved	UI-style label
+796		1.02	7087:072e	ui_vector_map_click	438	no	4	1	no	front-end/UI	front-end — reserved	UI-style label; proto: void ui_vector_map_click(int x, int y, int button)
+797		1.02	8961:0000	auto_str_cannot_allocate_vbox_savebm	511	no	4	5	no	front-end/UI	front-end — reserved	UI/start-up segment 8961
+798		1.02	21e2:01f7	FUN_21e2_01f7	522	no	4	3	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+799		1.02	7087:0ee3	ui_buy_production_type	559	no	4	1	no	front-end/UI	front-end — reserved	UI-style label
+800		1.02	834b:158d	FUN_834b_158d	650	no	4	2	no	front-end/UI	front-end — reserved	UI/start-up segment 834b
+801		1.02	6d51:0d60	auto_file_current_hst	681	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+802		1.02	8065:1aed	end_game_check	865	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+803		1.02	8065:0519	FUN_8065_0519	1041	no	4	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+804		1.02	18a9:0896	FUN_18a9_0896	1155	no	4	2	no	front-end/UI	front-end — reserved	UI/start-up segment 18a9
+805		1.02	89e0:14d3	FUN_89e0_14d3	42	no	5	1	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+806		1.02	6c1b:0b5b	FUN_6c1b_0b5b	47	no	5	0	no	front-end/UI	front-end — reserved	UI/start-up segment 6c1b
+807		1.02	6ef3:0000	FUN_6ef3_0000	48	no	5	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6ef3
+808		1.02	6c1b:0b8a	FUN_6c1b_0b8a	51	no	5	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6c1b
+809		1.02	6d51:09eb	FUN_6d51_09eb	54	no	5	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+810		1.02	484e:0000	FUN_484e_0000	57	no	5	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+811		1.02	2372:045f	FUN_2372_045f	60	no	5	1	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+812		1.02	484e:0346	FUN_484e_0346	60	no	5	2	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+813		1.02	7b4c:0312	FUN_7b4c_0312	63	no	5	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7b4c
+814		1.02	7204:1a9b	city_dialog_draw_map	85	no	5	5	no	front-end/UI	front-end — reserved	UI/start-up segment 7204
+815		1.02	7b4c:0088	FUN_7b4c_0088	90	no	5	5	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+816		1.02	7ecb:0058	FUN_7ecb_0058	103	no	5	4	no	front-end/UI	front-end — reserved	UI/start-up segment 7ecb
+817		1.02	7721:0203	FUN_7721_0203	104	no	5	0	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+818		1.02	649c:00fe	FUN_649c_00fe	109	no	5	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+819		1.02	7f77:02bf	auto_ui_random_world	115	no	5	2	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+820		1.02	7b4c:0000	FUN_7b4c_0000	136	no	5	3	no	front-end/UI	front-end — reserved	UI/start-up segment 7b4c
+821		1.02	8065:1291	FUN_8065_1291	138	no	5	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+822		1.02	6a35:0000	FUN_6a35_0000	148	no	5	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6a35
+823		1.02	7bab:0ee8	FUN_7bab_0ee8	160	no	5	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+824		1.02	7721:13c2	auto_ui_save_map_2	161	no	5	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+825		1.02	1771:0001	FUN_1771_0001	169	no	5	1	no	front-end/UI	front-end — reserved	UI/start-up segment 1771
+826		1.02	796c:0000	FUN_796c_0000	178	no	5	5	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+827		1.02	67cc:1a41	FUN_67cc_1a41	190	no	5	1	no	front-end/UI	front-end — reserved	calls front-end routine 8961:0227
+828		1.02	6d51:0908	FUN_6d51_0908	199	no	5	2	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+829		1.02	540d:02d7	auto_str_type_the_new_message	215	no	5	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+830		1.02	545c:030a	FUN_545c_030a	238	no	5	2	no	front-end/UI	front-end — reserved	UI/start-up segment 545c
+831		1.02	7563:01fc	hero_brings_allies	261	no	5	1	no	front-end/UI	front-end — reserved	calls front-end routine 834b:0000
+832		1.02	7721:0084	auto_ui_version	281	no	5	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+833		1.02	7b4c:01ad	FUN_7b4c_01ad	281	no	5	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7b4c
+834		1.02	4bed:0000	random_map_load_params	284	no	5	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+835		1.02	7bab:16ea	FUN_7bab_16ea	289	no	5	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+836		1.02	7087:050e	ui_vector_button	298	no	5	1	no	front-end/UI	front-end — reserved	UI-style label; proto: void ui_vector_button(int n)
+837		1.02	834b:2200	FUN_834b_2200	299	no	5	10	no	front-end/UI	front-end — reserved	UI/start-up segment 834b
+838		1.02	6d51:18da	FUN_6d51_18da	309	no	5	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+839		1.02	7bab:0f88	auto_file_quotes_dat	319	no	5	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+840		1.02	24d0:02e5	FUN_24d0_02e5	320	no	5	11	no	front-end/UI	front-end — reserved	UI/start-up segment 24d0
+841		1.02	8961:0698	FUN_8961_0698	323	no	5	3	no	front-end/UI	front-end — reserved	UI/start-up segment 8961
+842		1.02	8611:006c	FUN_8611_006c	458	no	5	25	no	front-end/UI	front-end — reserved	UI/start-up segment 8611
+843		1.02	5311:0c1c	FUN_5311_0c1c	518	no	5	1	no	front-end/UI	front-end — reserved	calls front-end routine 8611:006c
+844		1.02	834b:1fed	FUN_834b_1fed	531	no	5	2	no	front-end/UI	front-end — reserved	UI/start-up segment 834b
+845		1.02	66d4:0c50	auto_ui_items_list	700	no	5	1	no	front-end/UI	front-end — reserved	UI-style label
+846		1.02	6a35:0160	FUN_6a35_0160	700	no	5	2	no	front-end/UI	front-end — reserved	UI/start-up segment 6a35
+847		1.02	4c49:02f9	FUN_4c49_02f9	718	no	5	1	no	front-end/UI	front-end — reserved	calls front-end routine 216d:000e
+848		1.02	7721:0a46	save_game	795	no	5	3	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+849		1.02	7204:03a9	city_dialog_buttons	821	no	5	7	no	front-end/UI	front-end — reserved	UI/start-up segment 7204
+850		1.02	740d:0c73	FUN_740d_0c73	867	no	5	2	no	front-end/UI	front-end — reserved	UI/start-up segment 740d
+851		1.02	4d71:0000	random_map_highlands	46	no	6	1	no	front-end/UI	front-end — reserved	calls front-end routine 4d71:06d2
+852		1.02	66d4:0c21	FUN_66d4_0c21	47	no	6	0	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+853		1.02	545c:0000	FUN_545c_0000	50	no	6	0	no	front-end/UI	front-end — reserved	UI/start-up segment 545c
+854		1.02	796c:00b2	FUN_796c_00b2	65	no	6	1	no	front-end/UI	front-end — reserved	UI/start-up segment 796c
+855		1.02	8065:1fbd	FUN_8065_1fbd	71	no	6	2	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+856		1.02	79de:0000	auto_str_fatal_error	79	no	6	14	no	front-end/UI	front-end — reserved	UI/start-up segment 79de
+857		1.02	8c07:0341	FUN_8c07_0341	82	no	6	0	no	front-end/UI	front-end — reserved	calls front-end routine 177b:003d
+858		1.02	8065:1f68	FUN_8065_1f68	85	no	6	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+859		1.02	6536:0bf5	FUN_6536_0bf5	91	no	6	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+860		1.02	6f8c:0b29	FUN_6f8c_0b29	104	no	6	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+861		1.02	8065:168d	FUN_8065_168d	104	no	6	10	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+862		1.02	6f8c:0805	FUN_6f8c_0805	105	no	6	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+863		1.02	7ae8:02d8	FUN_7ae8_02d8	105	no	6	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+864		1.02	6536:175b	FUN_6536_175b	110	no	6	2	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:0000
+865		1.02	6f8c:0b91	FUN_6f8c_0b91	110	no	6	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+866		1.02	7087:021d	FUN_7087_021d	110	no	6	0	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+867		1.02	6c1b:115e	FUN_6c1b_115e	126	no	6	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6c1b
+868		1.02	255e:02ab	sound_poll	132	no	6	2	no	sound	front-end — reserved	listed in FRONTEND.md
+869		1.02	6536:0c50	sage_offer_map	134	no	6	1	no	front-end/UI	front-end — reserved	UI-style label; proto: void sage_offer_map(void)
+870		1.02	6a35:041c	FUN_6a35_041c	169	no	6	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6a35
+871		1.02	7721:1463	auto_file_save_any_dat_2	170	no	6	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+872		1.02	64d2:0576	auto_file_options_snd	185	no	6	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+873		1.02	2372:132f	FUN_2372_132f	186	no	6	3	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+874		1.02	7b4c:00e2	FUN_7b4c_00e2	203	no	6	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7b4c
+875		1.02	7721:150d	auto_ui_resign	251	no	6	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+876		1.02	740d:1201	FUN_740d_1201	281	no	6	9	no	front-end/UI	front-end — reserved	UI/start-up segment 740d
+877		1.02	7bab:1be6	FUN_7bab_1be6	297	no	6	4	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+878		1.02	7204:1afa	FUN_7204_1afa	303	no	6	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7204
+879		1.02	7bab:10e8	random_map_setup	345	no	6	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+880		1.02	7dda:0000	music_cue	385	no	6	16	no	sound	front-end — reserved	listed in FRONTEND.md; proto: void music_cue(int cue)
+881		1.02	6f8c:086e	FUN_6f8c_086e	453	no	6	5	no	front-end/UI	front-end — reserved	calls front-end routine 54f6:07e4
+882		1.02	8611:08be	FUN_8611_08be	825	no	6	16	no	front-end/UI	front-end — reserved	UI/start-up segment 8611
+883		1.02	2372:049b	FUN_2372_049b	872	no	6	2	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+884		1.02	834b:0ed7	FUN_834b_0ed7	1020	no	6	2	no	front-end/UI	front-end — reserved	UI/start-up segment 834b
+885		1.02	8065:011f	FUN_8065_011f	85	no	7	28	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+886		1.02	1a4c:02b5	auto_str_warlords_c_strategic_studies	87	no	7	6	no	front-end/UI	front-end — reserved	UI/start-up segment 1a4c
+887		1.02	18a9:01f9	FUN_18a9_01f9	102	no	7	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+888		1.02	8065:1160	FUN_8065_1160	113	no	7	7	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+889		1.02	796c:00f3	FUN_796c_00f3	152	no	7	6	no	front-end/UI	front-end — reserved	UI/start-up segment 796c
+890		1.02	8065:1ecd	FUN_8065_1ecd	155	no	7	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+891		1.02	6536:0b1a	sage_gem	181	no	7	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+892		1.02	7f77:0d45	FUN_7f77_0d45	186	no	7	6	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+893		1.02	8065:11d1	FUN_8065_11d1	192	no	7	7	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+894		1.02	8065:092a	auto_err_error_cannot_open_file	230	no	7	4	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+895		1.02	7f77:0996	FUN_7f77_0996	240	no	7	6	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+896		1.02	6c1b:0000	FUN_6c1b_0000	249	no	7	0	no	front-end/UI	front-end — reserved	UI/start-up segment 6c1b
+897		1.02	54bd:00df	auto_str_user_defined_button	317	no	7	1	no	front-end/UI	front-end — reserved	UI/start-up segment 54bd
+898		1.02	7bab:0bab	difficulty_rating	329	no	7	7	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+899		1.02	54e0:0000	FUN_54e0_0000	334	no	7	1	no	front-end/UI	front-end — reserved	UI/start-up segment 54e0
+900		1.02	7bab:0a4e	FUN_7bab_0a4e	349	no	7	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7bab
+901		1.02	1a0a:02be	FUN_1a0a_02be	365	no	7	1	no	front-end/UI	front-end — reserved	UI/start-up segment 1a0a
+902		1.02	7f77:011e	FUN_7f77_011e	417	no	7	6	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+903		1.02	1997:03a9	auto_file_files_any_pck	499	no	7	5	no	front-end/UI	front-end — reserved	UI/start-up segment 1997
+904		1.02	7bab:0416	FUN_7bab_0416	542	no	7	8	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+905		1.02	1b62:0405	auto_tutorial_hook	583	no	7	1	no	front-end/UI	front-end — reserved	UI-style label
+906		1.02	8065:0174	FUN_8065_0174	676	no	7	27	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+907		1.02	1a0a:0005	FUN_1a0a_0005	697	no	7	3	no	front-end/UI	front-end — reserved	UI/start-up segment 1a0a
+908		1.02	834b:12d3	FUN_834b_12d3	698	no	7	1	no	front-end/UI	front-end — reserved	UI/start-up segment 834b
+909		1.02	5e97:0080	ai_sage_visit	781	no	7	1	no	front-end/UI	front-end — reserved	calls front-end routine 834b:2200; proto: void ai_sage_visit(int site)
+910		1.02	7563:12f9	auto_ui_hero_emerges_2	857	no	7	1	no	front-end/UI	front-end — reserved	UI-style label
+911		1.02	8065:10fb	FUN_8065_10fb	101	no	8	14	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+912		1.02	6d51:0000	FUN_6d51_0000	150	no	8	0	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+913		1.02	7721:12f2	auto_file_rmaptemp_dat_2	208	no	8	0	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+914		1.02	8065:137e	auto_ui_setting_up_game	212	no	8	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+915		1.02	2372:0803	FUN_2372_0803	502	no	8	1	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+916		1.02	7dda:0d01	advisor_subtitles	509	no	8	1	no	sound	front-end — reserved	listed in FRONTEND.md
+917		1.02	89e0:070d	FUN_89e0_070d	515	no	8	2	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+918		1.02	67cc:1836	FUN_67cc_1836	523	no	8	2	no	front-end/UI	front-end — reserved	calls front-end routine 8961:0227
+919		1.02	8065:1471	FUN_8065_1471	540	no	8	6	no	front-end/UI	front-end — reserved	UI/start-up segment 8065
+920		1.02	6a89:0e4a	auto_ui_fighting_order	541	no	8	5	no	front-end/UI	front-end — reserved	UI-style label
+921		1.02	7721:1608	auto_ui_resign_2	554	no	8	1	no	front-end/UI	front-end — reserved	UI/start-up segment 7721
+922		1.02	7b4c:03a6	FUN_7b4c_03a6	555	no	8	5	no	front-end/UI	front-end — reserved	UI/start-up segment 7b4c
+923		1.02	177b:01a1	FUN_177b_01a1	599	no	8	1	no	front-end/UI	front-end — reserved	UI/start-up segment 177b
+924		1.02	78a8:0059	auto_file_x_fnt	913	no	8	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+925		1.02	1f00:03a1	copyPictureRectangle	1251	no	8	0	no	front-end/UI	front-end — reserved	UI/start-up segment 1f00
+926		1.02	834b:04d3	FUN_834b_04d3	273	no	9	12	no	front-end/UI	front-end — reserved	UI/start-up segment 834b
+927		1.02	6c1b:0d1e	FUN_6c1b_0d1e	338	no	9	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6c1b
+928		1.02	6c1b:0e70	FUN_6c1b_0e70	338	no	9	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6c1b
+929		1.02	4bed:01ff	random_map_progress	364	no	9	9	no	front-end/UI	front-end — reserved	calls front-end routine 216d:002e
+930		1.02	740d:0a1c	FUN_740d_0a1c	401	no	9	1	no	front-end/UI	front-end — reserved	UI/start-up segment 740d
+931		1.02	545c:014a	auto_str_menu_shortcuts	433	no	9	3	no	front-end/UI	front-end — reserved	UI/start-up segment 545c
+932		1.02	22bf:002b	auto_str_cannot_allocate_savebm	505	no	9	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+933		1.02	6d51:16ba	FUN_6d51_16ba	544	no	9	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+934		1.02	2133:00b8	FUN_2133_00b8	582	no	9	5	no	front-end/UI	front-end — reserved	UI/start-up segment 2133
+935		1.02	4976:160e	auto_ui_quest_reward_allies	651	no	9	1	no	front-end/UI	front-end — reserved	UI-style label
+936		1.02	64d2:0137	ui_side_setup_list	917	no	9	5	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+937		1.02	8961:0227	FUN_8961_0227	965	no	9	5	no	front-end/UI	front-end — reserved	UI/start-up segment 8961
+938		1.02	8cc6:0952	draw_turn_strip	1082	no	9	6	no	front-end/UI	front-end — reserved	UI/start-up segment 8cc6
+939		1.02	79de:0054	auto_file_stand_pck	337	no	10	1	no	front-end/UI	front-end — reserved	UI/start-up segment 79de
+940		1.02	7f77:0332	auto_ui_random_map_terrain	480	no	10	6	no	front-end/UI	front-end — reserved	UI/start-up segment 7f77
+941		1.02	7563:0672	hero_promote	597	no	10	1	no	front-end/UI	front-end — reserved	calls front-end routine 7dda:0000
+942		1.02	63fa:0508	auto_ui_pillage_sack_raze	712	no	10	2	no	front-end/UI	front-end — reserved	UI-style label
+943		1.02	7204:0000	city_dialog_show	737	no	10	15	no	front-end/UI	front-end — reserved	UI/start-up segment 7204; proto: void city_dialog_show(int mode, int x, int y)
+944		1.02	834b:05e4	FUN_834b_05e4	763	no	10	2	no	front-end/UI	front-end — reserved	UI/start-up segment 834b
+945		1.02	7563:1652	auto_ui_hero_levels	1056	no	10	0	no	front-end/UI	front-end — reserved	UI-style label
+946		1.02	6536:0aa0	sage_visit	122	no	11	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+947		1.02	7f77:0000	FUN_7f77_0000	286	no	11	9	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+948		1.02	6536:0cd6	reveal_map_area	431	no	11	2	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5; proto: void reveal_map_area(int x, int y)
+949		1.02	7ecb:06de	auto_ui_quit_game	487	no	11	2	no	front-end/UI	front-end — reserved	UI/start-up segment 7ecb
+950		1.02	24d0:00f8	FUN_24d0_00f8	493	no	11	1	no	front-end/UI	front-end — reserved	UI/start-up segment 24d0
+951		1.02	6ef3:0030	auto_ui_reports_menu	562	no	11	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6ef3
+952		1.02	834b:2785	FUN_834b_2785	652	no	11	2	no	front-end/UI	front-end — reserved	UI/start-up segment 834b
+953		1.02	63fa:0000	city_capture_dialog	671	no	11	1	no	front-end/UI	front-end — reserved	calls front-end routine 7ecb:04f0
+954		1.02	6c1b:0724	auto_ui_army_info_labels_2	1033	no	11	7	no	front-end/UI	front-end — reserved	UI/start-up segment 6c1b
+955		1.02	4976:1520	FUN_4976_1520	238	no	12	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+956		1.02	67cc:1f19	military_advisor	311	no	12	1	no	front-end/UI	front-end — reserved	calls front-end routine 22bf:07a5
+957		1.02	6536:146f	auto_ui_sage_greeting	358	no	12	1	no	front-end/UI	front-end — reserved	UI-style label
+958		1.02	2372:00f0	FUN_2372_00f0	389	no	12	2	no	front-end/UI	front-end — reserved	UI/start-up segment 2372
+959		1.02	89e0:0356	FUN_89e0_0356	529	no	12	16	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+960		1.02	6ef3:05ff	FUN_6ef3_05ff	830	no	12	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6ef3
+961		1.02	5db9:0000	ai_turn	902	no	12	1	no	front-end/UI	front-end — reserved	calls front-end routine 8cc6:0952
+962		1.02	22bf:036f	auto_str_cannot_allocate_mouse_temp	1000	no	12	2	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+963		1.02	6d51:034a	FUN_6d51_034a	1284	no	12	1	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+964		1.02	484e:0382	auto_ui_diplomacy_state	1618	no	12	2	no	front-end/UI	front-end — reserved	UI-style label
+965		1.02	7721:02d3	auto_ui_load_game_2	321	no	13	0	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+966		1.02	4976:0167	auto_ui_no_quest	441	no	13	1	no	front-end/UI	front-end — reserved	UI-style label
+967		1.02	6d51:0a21	auto_ui_triumphs	729	no	13	2	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+968		1.02	740d:032a	ui_army_type_info	764	no	13	4	no	front-end/UI	front-end — reserved	UI/start-up segment 740d
+969		1.02	7bab:12ca	auto_ui_difficulty_affecting	769	no	13	3	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+970		1.02	7bab:0634	FUN_7bab_0634	1050	no	13	5	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+971		1.02	89e0:0e85	FUN_89e0_0e85	1440	no	13	5	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+972		1.02	834b:08df	draw_vector_map	1528	no	13	2	no	front-end/UI	front-end — reserved	UI/start-up segment 834b; proto: void draw_vector_map(int* rect, int city, int filter) # filter -1: room for one more, n: for n more, -2: all
+973		1.02	18a9:000e	FUN_18a9_000e	270	no	14	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+974		1.02	89e0:1fd2	auto_ui_army_bonus	644	no	14	5	no	front-end/UI	front-end — reserved	UI/start-up segment 89e0
+975		1.02	484e:0039	ui_diplomatic_ratings	691	no	14	1	no	front-end/UI	front-end — reserved	UI-style label
+976		1.02	740d:0000	FUN_740d_0000	790	no	14	1	no	front-end/UI	front-end — reserved	UI/start-up segment 740d
+977		1.02	7087:09da	auto_ui_build_production	980	no	14	3	no	front-end/UI	front-end — reserved	UI-style label
+978		1.02	6536:0e85	sage_offer_knowledge	1121	no	14	0	no	front-end/UI	front-end — reserved	UI-style label; proto: void sage_offer_knowledge(int choice)
+979		1.02	8065:0000	game_screen_start	287	no	15	21	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+980		1.02	7bab:180b	auto_str_setup_side	729	no	15	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+981		1.02	7721:0414	auto_file_save_any_dat	1319	no	15	2	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+982		1.02	834b:1817	draw_vector_map_all	1864	no	15	2	no	front-end/UI	front-end — reserved	UI/start-up segment 834b; proto: void draw_vector_map_all(int* rect, int city) # See All
+983		1.02	6c1b:00f9	auto_ui_army_info_labels	1319	no	16	4	no	front-end/UI	front-end — reserved	UI/start-up segment 6c1b
+984		1.02	4976:0320	auto_ui_quest_pillage_gold	2615	no	16	1	no	front-end/UI	front-end — reserved	UI-style label
+985		1.02	1a4c:000b	main	533	no	17	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+986		1.02	740d:0626	ui_army_info	1014	no	17	3	no	front-end/UI	front-end — reserved	UI/start-up segment 740d
+987		1.02	54f6:0000	FUN_54f6_0000	1692	no	18	48	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+988		1.02	7dda:026f	advisor_speak	1928	no	18	5	no	sound	front-end — reserved	listed in FRONTEND.md; proto: void advisor_speak(int what)
+989		1.02	7563:0d5c	auto_ui_hero_emerges	1200	no	19	1	no	front-end/UI	front-end — reserved	UI-style label
+990		1.02	8cc6:0259	FUN_8cc6_0259	612	no	20	1	no	front-end/UI	front-end — reserved	UI/start-up segment 8cc6
+991		1.02	6d51:0096	auto_ui_history_lines	692	no	20	3	no	front-end/UI	front-end — reserved	UI/start-up segment 6d51
+992		1.02	834b:0000	FUN_834b_0000	1235	no	21	21	no	front-end/UI	front-end — reserved	UI/start-up segment 834b
+993		1.02	7bab:0000	auto_ui_options_menu	404	no	22	9	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+994		1.02	834b:232b	auto_ui_creating_strategic_map	1114	no	23	2	no	front-end/UI	front-end — reserved	UI/start-up segment 834b
+995		1.02	1726:0009	FUN_1726_0009	1145	no	23	1	no	front-end/UI	front-end — reserved	listed in FRONTEND.md
+996		1.02	7204:06de	auto_ui_city_info	4329	no	23	5	no	front-end/UI	front-end — reserved	UI/start-up segment 7204
+997		1.02	17be:04d8	FUN_17be_04d8	1575	no	140	3	no	front-end/UI	front-end — reserved	UI/start-up segment 17be
+998		1.02	1000:0000	_start	343	no	9	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+999		1.02	1000:0157	_cleanup	19	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1000		1.02	1000:016a	_checknull	1	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1001		1.02	1000:016b	_terminate	18	no	1	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1002		1.02	1000:017d	__save_vectors	67	no	5	1	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1003		1.02	1000:01c0	__restorezero	45	no	4	1	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1004		1.02	1000:01ed	__run_startup_procs	68	no	2	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1005		1.02	1000:0231	__run_exit_procs	65	no	2	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1006		1.02	1000:0272	__error_display	8	no	1	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1007		1.02	1000:027a	abort	59	no	1	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: void abort(void)
+1008		1.02	1000:02b5	_SoundStatus	6	no	1	3	no	sound	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1009		1.02	1000:02bb	_MassageAudio	19	no	1	1	no	sound	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1010		1.02	1000:02ce	_DigPlay2	19	no	1	1	yes	sound	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1011		1.02	1000:02e1	_DigPlayLoop	19	no	1	0	yes	sound	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1012		1.02	1000:0391	sound_driver_present	86	no	1	1	yes	sound	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1013		1.02	1000:03f5	digpak_load_driver	176	no	2	1	no	sound	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1014		1.02	1000:04a5	digpak_unload_driver	42	no	2	1	no	sound	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1015		1.02	1000:0543	_mfclose	24	no	1	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int dos_close(int handle)
+1016		1.02	1000:055b	_mfpos	18	no	1	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: long dos_tell(int handle)
+1017		1.02	1000:056d	_mfseek	31	no	1	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: long dos_seek(int handle, long pos)
+1018		1.02	1000:058c	_mfread	106	no	1	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int dos_read_huge(void *buf, long count, int handle)
+1019		1.02	1000:05f6	_mfwrite	106	no	1	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int dos_write_huge(void *buf, long count, int handle)
+1020		1.02	1000:0660	_fload	151	no	7	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: void* dos_load_file(char *name, long *size)
+1021		1.02	1000:06f7	_floadpara	185	no	7	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1022		1.02	1000:07ea	FUN_1000_07ea	6	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1023		1.02	1000:07f0	_farcat	33	yes	0	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1024		1.02	1000:0811	_fmalloc	52	no	1	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: void* dos_alloc(long bytes)
+1025		1.02	1000:0845	_ffree	24	no	1	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int dos_free(void *block)
+1026		1.02	1000:085d	_writeln	41	no	2	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: void bios_puts(char *s)
+1027		1.02	1000:0894	_SetTimerInterruptVector	46	yes	0	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1028		1.02	1000:08c2	_mdelete	28	no	1	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int dos_delete(char *name)
+1029		1.02	1000:08de	_farlen	26	yes	0	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1030		1.02	1000:08f8	_ucase	56	yes	0	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: char* strupr(char *s)
+1031		1.02	1000:0930	_farcompare	46	yes	0	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1032		1.02	1000:095e	_ifexists	36	no	2	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int file_exists(char *name)
+1033		1.02	1000:0a43	_tcolor	47	yes	0	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1034		1.02	1000:0a72	_TextCursor	21	no	1	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: void bios_set_cursor(int col, int row)
+1035		1.02	1000:0a87	_farmov	24	yes	0	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: void asm_memcpy(void *dst, void *src, unsigned n)
+1036		1.02	1000:0a9f	_AddFar	63	yes	0	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1037		1.02	1000:0ade	_CurrentPath	56	no	2	1	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int get_cwd(char *buf)
+1038		1.02	1000:0b16	_LoadPath	126	yes	0	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int get_exe_dir(char *buf)
+1039		1.02	1000:0b94	_ChangeDirectory	86	no	2	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int change_dir(char *path)
+1040		1.02	1000:0c4e	_PlaySequence	15	no	1	1	no	sound	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1041		1.02	1000:0c5d	_SegueSequence	18	no	1	0	yes	sound	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1042		1.02	1000:0c6f	_RegisterXmidi	28	no	1	1	yes	sound	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1043		1.02	1000:0c8b	midpak_stop	6	no	1	1	no	sound	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1044		1.02	1000:0cfd	midpak_070c	6	no	1	1	no	sound	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1045		1.02	1000:0d1b	_RegisterXmidiFile	18	no	1	0	yes	sound	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1046		1.02	1000:0d3b	midpak_load_driver	176	no	2	1	no	sound	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1047		1.02	1000:0deb	midpak_unload_driver	42	no	2	1	no	sound	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1048		1.02	1000:0e15	midpak_0710	33	no	1	1	no	sound	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1049		1.02	1000:0e4d	__ovr_error	30	no	1	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1050		1.02	1000:10bf	FUN_1000_10bf	4	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1051		1.02	1000:10c3	__fpu_limit	154	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1052		1.02	1000:115d	__trim_zeros	35	yes	0	1	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1053		1.02	1000:1180	__realcvt	405	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1054		1.02	1000:1315	FUN_1000_1315	5	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1055		1.02	1000:131a	__scantod	779	no	10	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1056		1.02	1000:1625	__scanpop	8	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1057		1.02	1000:162d	__scanrslt	125	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1058		1.02	1000:16aa	FUN_1000_16aa	5	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1059		1.02	1000:16af	__xcvt	48	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1060		1.02	1000:18bb	__fpe_handler	175	no	4	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1061		1.02	1000:196c	__pow10_near	201	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1062		1.02	1000:1a35	__pow10	11	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1063		1.02	1000:1a40	matherr	42	yes	0	1	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1064		1.02	1000:1a6a	sqrt	68	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1065		1.02	1000:1aae	__matherr_raise	169	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1066		1.02	1000:1b57	__ftol	44	yes	0	5	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1067		1.02	1000:1b83	atexit	45	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1068		1.02	1000:1bb6	biostime	19	no	1	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1069		1.02	1000:1bcf	_bios_timeofday	33	no	1	7	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1070		1.02	1000:1bf0	clock	73	no	2	3	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1071		1.02	1000:1c39	getdate	27	no	1	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1072		1.02	1000:1c54	gettime	27	no	1	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1073		1.02	1000:1c6f	FUN_1000_1c6f	1	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1074		1.02	1000:1c70	__exit	87	no	1	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1075		1.02	1000:1cc7	exit	15	yes	0	3	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: void exit(int status)
+1076		1.02	1000:1cd6	__exit	18	yes	0	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: void _exit(int status)
+1077		1.02	1000:1d02	__F_SCOPY	28	yes	0	36	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1078		1.02	1000:1d1e	_getdate	19	no	1	1	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1079		1.02	1000:1d31	_gettime	19	no	1	1	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1080		1.02	1000:1d44	__F_LDIV	7	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1081		1.02	1000:1d53	__F_LMOD	8	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1082		1.02	1000:1d61	__long_divmod	145	yes	0	2	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1083		1.02	1000:1df2	__F_LXLSH	33	yes	0	1	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1084		1.02	1000:1e13	__F_PADD	77	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1085		1.02	1000:1e79	__F_SPUSH	33	yes	0	53	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1086		1.02	1000:1e9a	__IOERROR	57	yes	0	6	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1087		1.02	1000:1ed3	__DOSERROR	18	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1088		1.02	1000:1ee5	_isatty	17	no	1	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1089		1.02	1000:1ef6	__LONGTOA	130	yes	0	5	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1090		1.02	1000:1f78	__UTOA	32	yes	0	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1091		1.02	1000:1f98	_lseek	41	no	1	5	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: long lseek(int handle, long offset, int whence)
+1092		1.02	1000:1fc1	__N_LXMUL	23	yes	0	3	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1093		1.02	1000:1fd8	__N_PCMP	33	yes	0	2	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1094		1.02	1000:2030	__scanner	20	yes	0	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1095		1.02	1000:2044	__scan_next_arg	27	yes	0	1	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1096		1.02	1000:205f	__scanner_body	870	no	9	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1097		1.02	1000:2524	__scan_digit	43	yes	0	1	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1098		1.02	1000:254f	__scantol	418	no	8	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1099		1.02	1000:26f1	_segread	32	yes	0	1	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1100		1.02	1000:2711	_setdate	21	no	1	1	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1101		1.02	1000:2726	_settime	21	no	1	1	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1102		1.02	1000:27f5	stime	64	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1103		1.02	1000:2835	time	88	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1104		1.02	1000:288d	tolower	44	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int tolower(int c)
+1105		1.02	1000:28b9	toupper	44	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int toupper(int c)
+1106		1.02	1000:28e5	__put_hex_word	7	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1107		1.02	1000:28ec	__put_hex_byte	9	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1108		1.02	1000:28f5	__put_hex_digit	8	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1109		1.02	1000:28fd	__vprinter	26	yes	0	4	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1110		1.02	1000:2917	__vp_strlen	13	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1111		1.02	1000:2924	__vp_putc	9	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1112		1.02	1000:292d	__vp_flush	52	no	1	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1113		1.02	1000:2961	__vprinter_body	1071	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1114		1.02	1000:2dc0	__screen_offset	37	yes	0	4	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1115		1.02	1000:2de5	__vram_copy	122	yes	0	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1116		1.02	1000:2e5f	bioskey	37	no	1	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int bioskey(int cmd)
+1117		1.02	1000:2e84	__cputn	292	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1118		1.02	1000:2fd2	__rom_strcmp	45	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1119		1.02	1000:2fff	__ega_installed	14	yes	0	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1120		1.02	1000:300d	__video_int	139	no	9	7	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1121		1.02	1000:30b5	__crtinit	194	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1122		1.02	1000:31a2	__heap_release_last	99	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1123		1.02	1000:3205	__heap_join_free	113	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1124		1.02	1000:3276	__heap_unlink	41	yes	0	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1125		1.02	1000:329f	__heap_link	55	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1126		1.02	1000:32d6	free	41	yes	0	4	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: void free(void *p)
+1127		1.02	1000:32ff	__heap_create	100	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1128		1.02	1000:3363	__heap_extend	90	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1129		1.02	1000:33bd	__heap_split	35	yes	0	1	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1130		1.02	1000:33e0	malloc	10	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: void* malloc(unsigned size)
+1131		1.02	1000:33ea	farmalloc	125	yes	0	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: void* farmalloc(unsigned long size)
+1132		1.02	1000:3467	__heap_grow_copy	124	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1133		1.02	1000:34e3	__heap_shrink	100	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1134		1.02	1000:3547	realloc	123	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1135		1.02	1000:35c8	__brk	118	yes	0	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1136		1.02	1000:363e	brk	63	yes	0	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1137		1.02	1000:367d	__sbrk	139	yes	0	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1138		1.02	1000:3708	getch	25	no	1	6	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int getch(void)
+1139		1.02	1000:3766	gettext	86	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1140		1.02	1000:37bc	puttext	86	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1141		1.02	1000:3812	int86	49	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1142		1.02	1000:3843	int86x	153	no	1	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1143		1.02	1000:38dc	kbhit	18	no	1	4	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int kbhit(void)
+1144		1.02	1000:38ee	movetext	157	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1145		1.02	1000:398b	putch	23	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1146		1.02	1000:39a2	__realcvt	4	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1147		1.02	1000:39a6	__scantod	4	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1148		1.02	1000:39aa	__scanrslt	4	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1149		1.02	1000:39ae	__scanpop	4	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1150		1.02	1000:39b2	__screen_rowcol	56	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1151		1.02	1000:39ea	__advance_cursor	52	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1152		1.02	1000:3a1e	__bios_text_write	202	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1153		1.02	1000:3ae8	__text_write	60	yes	0	3	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1154		1.02	1000:3b24	__window_check	85	yes	0	3	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1155		1.02	1000:3b79	__blank_cells	34	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1156		1.02	1000:3b9b	__scroll	364	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1157		1.02	1000:3e32	_setblock	28	no	1	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1158		1.02	1000:3ea6	__wherexy	10	yes	0	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1159		1.02	1000:3ed2	atol	117	yes	0	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: long atol(char *s)
+1160		1.02	1000:3f47	_atoi	17	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int atoi(char *s)
+1161		1.02	1000:3f58	fflush	203	yes	0	5	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1162		1.02	1000:4025	flushall	66	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1163		1.02	1000:4067	fprintf	28	yes	0	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1164		1.02	1000:4083	__ftell_adjust	130	yes	0	2	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1165		1.02	1000:4105	fseek	128	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1166		1.02	1000:4185	_ftell	224	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1167		1.02	1000:4265	getenv	112	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: char* getenv(char *name)
+1168		1.02	1000:42d5	itoa	43	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: char* itoa(int value, char *buf, int radix)
+1169		1.02	1000:4300	ultoa	29	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1170		1.02	1000:431d	ltoa	40	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1171		1.02	1000:4345	_memcpy	36	yes	0	7	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: void* memcpy(void *dst, void *src, unsigned n)
+1172		1.02	1000:4369	_setmem	36	yes	0	1	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: void setmem(void *dst, unsigned n, char c)
+1173		1.02	1000:438d	_memset	31	yes	0	1	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: void* memset(void *dst, int c, unsigned n)
+1174		1.02	1000:43ac	printf	27	yes	0	16	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int printf(char *fmt, ...)
+1175		1.02	1000:43c7	__fputc	28	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1176		1.02	1000:43e3	fputc	399	yes	0	4	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1177		1.02	1000:4578	putchar	20	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1178		1.02	1000:458c	__fputn	510	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1179		1.02	1000:478f	puts	88	yes	0	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int puts(char *s)
+1180		1.02	1000:47e7	setvbuf	282	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1181		1.02	1000:4904	__strputn	64	yes	0	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1182		1.02	1000:4944	sprintf	34	yes	0	102	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int sprintf(char *buf, char *fmt, ...)
+1183		1.02	1000:4966	vsprintf	33	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1184		1.02	1000:4987	__sgetc	40	yes	0	0	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1185		1.02	1000:49af	__sungetc	11	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1186		1.02	1000:49ba	sscanf	35	yes	0	6	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int sscanf(char *buf, char *fmt, ...)
+1187		1.02	1000:49dd	vsscanf	36	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1188		1.02	1000:4a01	_strcat	63	yes	0	5	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: char* strcat(char *dst, char *src)
+1189		1.02	1000:4a40	_strcmp	48	yes	0	5	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: int strcmp(char *a, char *b)
+1190		1.02	1000:4a70	_strcpy	41	yes	0	58	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: char* strcpy(char *dst, char *src)
+1191		1.02	1000:4a99	_strlen	31	yes	0	13	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: unsigned strlen(char *s)
+1192		1.02	1000:4ab8	_strncpy	49	yes	0	1	yes	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000); proto: char* strncpy(char *dst, char *src, unsigned n)
+1193		1.02	1000:4ae9	dostounix	298	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1194		1.02	1000:4c13	unixtodos	516	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1195		1.02	1000:4e17	tzset	494	yes	0	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1196		1.02	1000:5005	__isDST	223	yes	0	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1197		1.02	1000:50e4	___write	337	yes	0	2	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1198		1.02	1000:5235	__write	60	no	1	3	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1199		1.02	1000:5271	__xfflush	56	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland runtime / SSG asm helpers / sound-driver wrappers (resident segment 1000)
+1200		1.02	170b:0006	open	52	no	2	54	no	DOS/runtime	replaced natively — skip	game file I/O wrapper (INT 21h); proto: int open(char *name, int mode)
+1201		1.02	170b:003a	close	20	no	1	54	no	DOS/runtime	replaced natively — skip	game file I/O wrapper (INT 21h); proto: int close(int fd)
+1202		1.02	170b:004e	write	31	no	1	15	no	DOS/runtime	replaced natively — skip	game file I/O wrapper (INT 21h); proto: int write(int fd, void *buf, unsigned len)
+1203		1.02	170b:006d	read	31	no	1	47	no	DOS/runtime	replaced natively — skip	game file I/O wrapper (INT 21h); proto: int read(int fd, void *buf, unsigned len)
+1204		1.02	170b:008c	FUN_170b_008c	29	no	1	2	no	DOS/runtime	replaced natively — skip	game file I/O wrapper (INT 21h)
+1205		1.02	170b:00a9	filelength	65	no	3	13	no	DOS/runtime	replaced natively — skip	game file I/O wrapper (INT 21h); proto: long filelength(int fd)
+1206		1.02	1d28:000e	FUN_1d28_000e	229	no	4	1	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1207		1.02	1d28:00f3	FUN_1d28_00f3	44	no	2	1	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1208		1.02	1d28:011f	mem_alloc	181	no	1	23	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1209		1.02	1d28:01d5	FUN_1d28_01d5	94	no	1	20	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1210		1.02	1d28:0244	FUN_1d28_0244	56	yes	0	3	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1211		1.02	1d28:027c	FUN_1d28_027c	73	yes	0	0	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1212		1.02	1d28:02c5	FUN_1d28_02c5	10	yes	0	2	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1213		1.02	1d28:02cf	FUN_1d28_02cf	446	yes	0	2	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1214		1.02	1d28:048e	FUN_1d28_048e	123	yes	0	9	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1215		1.02	1d28:050d	FUN_1d28_050d	47	yes	0	20	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1216		1.02	1d28:053c	FUN_1d28_053c	140	yes	0	2	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1217		1.02	1d28:05c8	FUN_1d28_05c8	69	yes	0	1	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1218		1.02	1d28:060d	FUN_1d28_060d	127	yes	0	6	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1219		1.02	1d28:068c	FUN_1d28_068c	14	yes	0	3	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1220		1.02	1d28:069a	mem_lock	193	no	3	79	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1221		1.02	1d28:075d	FUN_1d28_075d	27	yes	0	3	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1222		1.02	1d28:0778	FUN_1d28_0778	48	yes	0	0	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1223		1.02	1d28:07a9	mem_unlock	91	no	1	66	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1224		1.02	1d28:0805	FUN_1d28_0805	157	yes	0	3	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1225		1.02	1d28:08a3	FUN_1d28_08a3	401	yes	0	1	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1226		1.02	1d28:0a38	FUN_1d28_0a38	76	yes	0	0	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1227		1.02	1d28:0a84	FUN_1d28_0a84	260	no	1	1	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1228		1.02	1d28:0b89	FUN_1d28_0b89	34	yes	0	1	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1229		1.02	1d28:0bab	FUN_1d28_0bab	26	yes	0	1	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1230		1.02	1d28:0be7	FUN_1d28_0be7	73	yes	0	2	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1231		1.02	1d28:1314	FUN_1d28_1314	50	yes	0	0	no	DOS/runtime	replaced natively — skip	memory handle manager (alloc/lock, EMS/DOS)
+1232		1.02	1e8f:0018	_setIntr	16	no	2	3	yes	DOS/runtime	replaced natively — skip	DOS vector / timer wrapper
+1233		1.02	1e8f:004b	FUN_1e8f_004b	37	yes	0	1	no	DOS/runtime	replaced natively — skip	DOS vector / timer wrapper
+1234		1.02	1e8f:0070	FUN_1e8f_0070	34	no	1	1	no	DOS/runtime	replaced natively — skip	DOS vector / timer wrapper
+1235		1.02	1e8f:0093	FUN_1e8f_0093	51	yes	0	1	no	DOS/runtime	replaced natively — skip	DOS vector / timer wrapper
+1236		1.02	1e8f:00c6	FUN_1e8f_00c6	47	no	2	1	no	DOS/runtime	replaced natively — skip	DOS vector / timer wrapper
+1237		1.02	1e8f:00f8	FUN_1e8f_00f8	38	yes	0	1	no	DOS/runtime	replaced natively — skip	DOS vector / timer wrapper
+1238		1.02	1e8f:011e	FUN_1e8f_011e	34	no	1	1	no	DOS/runtime	replaced natively — skip	DOS vector / timer wrapper
+1239		1.02	1ea3:0000	FUN_1ea3_0000	83	no	1	1	no	DOS/runtime	replaced natively — skip	memory and video detection (INT 12h/10h, VGA ports)
+1240		1.02	1ea3:008c	FUN_1ea3_008c	296	no	3	1	no	DOS/runtime	replaced natively — skip	memory and video detection (INT 12h/10h, VGA ports)
+1241		1.02	1ea3:01b8	FUN_1ea3_01b8	26	yes	0	1	no	DOS/runtime	replaced natively — skip	memory and video detection (INT 12h/10h, VGA ports)
+1242		1.02	2553:000d	FUN_2553_000d	12	no	1	2	no	DOS/runtime	replaced natively — skip	BIOS/VGA wrapper
+1243		1.02	2553:0019	FUN_2553_0019	22	yes	0	0	no	DOS/runtime	replaced natively — skip	BIOS/VGA wrapper
+1244		1.02	2553:004d	FUN_2553_004d	23	no	1	0	no	DOS/runtime	replaced natively — skip	BIOS/VGA wrapper
+1245		1.02	2553:0064	FUN_2553_0064	66	yes	0	0	no	DOS/runtime	replaced natively — skip	BIOS/VGA wrapper
+1246		1.02	25de:0144	FUN_25de_0144	83	no	4	1	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1247		1.02	25de:0197	FUN_25de_0197	34	no	2	0	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1248		1.02	25de:04f8	FUN_25de_04f8	102	no	1	0	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1249		1.02	25de:055e	FUN_25de_055e	74	yes	0	1	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1250		1.02	25de:05a8	FUN_25de_05a8	122	no	1	2	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1251		1.02	25de:0623	FUN_25de_0623	24	no	1	1	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1252		1.02	25de:063b	FUN_25de_063b	59	yes	0	1	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1253		1.02	25de:0676	FUN_25de_0676	63	yes	0	1	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1254		1.02	25de:06b5	FUN_25de_06b5	51	yes	0	2	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1255		1.02	25de:06e8	FUN_25de_06e8	81	yes	0	2	yes	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1256		1.02	25de:0739	FUN_25de_0739	30	yes	0	2	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1257		1.02	25de:0757	FUN_25de_0757	12	yes	0	2	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1258		1.02	25de:0763	FUN_25de_0763	38	yes	0	2	yes	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1259		1.02	25de:0789	FUN_25de_0789	28	yes	0	2	yes	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1260		1.02	25de:07a5	FUN_25de_07a5	12	yes	0	4	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1261		1.02	25de:07b1	FUN_25de_07b1	24	yes	0	1	yes	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1262		1.02	25de:07ff	FUN_25de_07ff	151	yes	0	0	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1263		1.02	25de:0897	FUN_25de_0897	88	no	1	0	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1264		1.02	25de:08ef	FUN_25de_08ef	224	yes	0	1	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1265		1.02	25de:0ab9	FUN_25de_0ab9	282	yes	0	1	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1266		1.02	25de:0d8f	FUN_25de_0d8f	176	no	10	1	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1267		1.02	25de:0e41	FUN_25de_0e41	99	no	3	1	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1268		1.02	25de:0ea6	FUN_25de_0ea6	43	no	1	0	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1269		1.02	25de:0ed1	FUN_25de_0ed1	432	no	10	1	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1270		1.02	25de:1081	FUN_25de_1081	215	no	2	1	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1271		1.02	25de:1159	FUN_25de_1159	84	no	2	0	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1272		1.02	25de:11ad	FUN_25de_11ad	171	no	2	1	no	DOS/runtime	replaced natively — skip	overlay manager (EMS/XMS)
+1273		1.02	2704:0012	FUN_2704_0012	132	yes	0	3	no	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1274		1.02	2704:00f3	FUN_2704_00f3	463	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1275		1.02	2704:02bd	FUN_2704_02bd	234	yes	0	2	no	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1276		1.02	2704:0353	FUN_2704_0353	225	yes	0	2	yes	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1277		1.02	2704:048a	FUN_2704_048a	973	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1278		1.02	2704:0dc1	FUN_2704_0dc1	24	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1279		1.02	2704:0e3d	FUN_2704_0e3d	22	yes	0	2	yes	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1280		1.02	2704:0e53	FUN_2704_0e53	24	yes	0	3	no	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1281		1.02	2704:0e6b	FUN_2704_0e6b	28	yes	0	1	yes	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1282		1.02	2704:0e87	FUN_2704_0e87	29	yes	0	2	yes	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1283		1.02	2704:0eba	FUN_2704_0eba	29	yes	0	1	yes	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1284		1.02	2704:1446	FUN_2704_1446	264	yes	0	1	yes	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1285		1.02	2704:154e	FUN_2704_154e	237	yes	0	1	yes	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1286		1.02	2704:1b5d	FUN_2704_1b5d	57	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1287		1.02	2704:1b96	FUN_2704_1b96	87	yes	0	1	no	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1288		1.02	2704:1eb8	FUN_2704_1eb8	47	yes	0	1	yes	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1289		1.02	2704:1ee7	FUN_2704_1ee7	203	yes	0	0	yes	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1290		1.02	2704:1fb2	FUN_2704_1fb2	30	yes	0	1	yes	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1291		1.02	2704:1fd0	FUN_2704_1fd0	204	yes	0	0	no	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1292		1.02	2704:2714	FUN_2704_2714	99	no	1	6	no	DOS/runtime	replaced natively — skip	Borland floating-point emulation library
+1293		1.02	297c:02f0	FUN_297c_02f0	22	yes	0	1	yes	DOS/runtime	replaced natively — skip	Borland runtime
+1294		1.02	297c:0306	FUN_297c_0306	170	no	1	0	no	DOS/runtime	replaced natively — skip	Borland runtime
+1295		1.02	7ecb:0375	FUN_7ecb_0375	43	yes	0	1	no	DOS/runtime	replaced natively — skip	file-exists wrapper (open/close)
+1296		1.02	7ecb:0a1b	FUN_7ecb_0a1b	97	yes	0	11	no	DOS/runtime	replaced natively — skip	heap setup (mem_alloc of 150000 bytes)
+1297		1.02	7ecb:0a7c	FUN_7ecb_0a7c	46	yes	0	5	no	DOS/runtime	replaced natively — skip	DOS clock read (gettime)

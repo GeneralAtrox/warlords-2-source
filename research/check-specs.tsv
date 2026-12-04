@@ -1,0 +1,7 @@
+name	prototype	inputs	globals	dos_args	c_args	setup	entries	notes
+w2c_rand	int16_t w2c_rand(W2cRandom *r)		state@ref:rand+0x6=bytes(4)		ptr(state)			Borland rand(); the 32-bit state is the data-segment long rand reads at code byte 6.
+w2c_srand	void w2c_srand(W2cRandom *r, uint16_t seed)	seed=int(0..65535)	state@ref:rand+0x6=bytes(4)	seed	ptr(state), seed			Borland srand().
+w2c_dice	int16_t w2c_dice(W2cRandom *r, int16_t count, int16_t faces, int16_t adjustment)	count=int(0..4); faces=pick(0,1,3,4,6,10,20,100,32767); adjustment=int(-3..3)	state@ref:rand+0x6=bytes(4); ready@ref:dice+0x15=fixed(0100)	count, faces, adjustment	ptr(state), count, faces, adjustment	fpu		ready is the seeded flag dice tests first; 1 skips its own clock seeding.
+w2c_lordsCurmv0	int w2c_lordsCurmv0(W2cPoint *point, uint8_t direction)	p=words(2,-200..300); direction=int(0..8)		far(p), far(p+2), direction	ptr(p), direction			The original takes separate far pointers to x and y.
+w2c_cityProductionCount	int16_t w2c_cityProductionCount(const W2cCityProduction *city)	city=int(0..79)	cities@segref:cityProductionCount+0x12:0x157d=bytes(5200)	city	ptr(cities + 22 + 65 * city)			City records (65 bytes) in the far scenario segment the code loads into ES at byte 0x11; production starts at record byte 22.
+w2c_cityComputeDefence	int16_t w2c_cityComputeDefence(const W2cCityProduction *city)	city=int(0..79)	cities@segref:cityProductionCount+0x12:0x157d=bytes(5200)	city	ptr(cities + 22 + 65 * city)			Calls cityProductionCount.

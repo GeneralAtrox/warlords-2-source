@@ -1,83 +1,129 @@
 #include "start_screen.h"
+#include "chooser.h"
+#include "setup_screen.h"
 #include "map_picture.h"
 #include "menu_bar.h"
+#include "random_panel.h"
 #include "w2_music.h"
 #include <ctype.h>
 #include <stdio.h>
 #include <string.h>
 
-/* WARLORD2.EXE 1.02a: 7f6f:011e (buttons and menus), 7f77 (the panel),
- * 18ac:000f (event loop), 17c0:0064 (keys). */
+/* WARLORD2.EXE 1.02a: 7f6f:0000 (the screen), 0332 and 02bf (the panel),
+ * 011e (buttons and menus), 05f5 (Random Map), 18ac:000f (event loop),
+ * 17c0:0064 (keys). */
 
 enum {
     SCREEN_START = 1,
     NEW_SCENARIO = 100, LOAD_GAME = 101, RANDOM_MAP = 102, BEGIN = 103,
+    FIRST_PANEL_BUTTON = 104, LAST_PANEL_BUTTON = 113,
     QUIT_KEY = 17, ALT_LOAD_GAME = 0x126, ALT_LOAD_MAP = 0x12c,
     CMD_SETTINGS = 498, CMD_NEW_GAME = 500, CMD_SAVE_GAME = 501, CMD_LOAD_GAME = 502,
     CMD_SAVE_MAP = 503, CMD_LOAD_MAP = 504, CMD_QUIT = 505,
-    STARTUP_GROUP = 66, SCENARIO_PICTURE = 2
+    STARTUP_GROUP = 66, SCENARIO_PICTURE = 2, RANDOM_TITLE_GROUP = 0
 };
 
 typedef struct {
     W2cUi *ui;
     W2cMenuBar bar;
     int saved_games, saved_maps;
-    W2cScenario scenario;
+    W2cNewGame *game;
+    int result;             /* set by a handler that ends the screen, else -1 */
 } Start;
 
-/* The scenario the screen opens on: Erythea, the one 1.02a names at start. */
-static int find_scenario(Start *s)
+static int same_name(const char *a, const char *b)
 {
-    for (int i = 0; w2c_readScenario(s->ui->install, i, &s->scenario); ++i) {
-        int same = 1;
-        for (const char *a = s->scenario.folder, *b = "Erythea"; same && (*a || *b); ++a, ++b)
-            same = toupper((unsigned char)*a) == toupper((unsigned char)*b);
-        if (same) return 1;
-    }
-    return 0;
+    for (; *a || *b; ++a, ++b)
+        if (toupper((unsigned char)*a) != toupper((unsigned char)*b)) return 0;
+    return 1;
 }
 
-/* 7f77: the dark panel, the scenario's description and its picture. */
-static int draw_panel(Start *s)
+/* 7f6f:0000, once (DS 2a30): the scenario the screen opens on is Erythea,
+ * the one 1.02a names at start, or the first record. */
+static int first_scenario(Start *s)
+{
+    W2cNewGame *game = s->game;
+    if (game->record.folder[0]) return 1;
+    w2c_randomMapDefaults(&game->random);
+    for (int i = 0; w2c_readScenario(s->ui->install, i, &game->record); ++i)
+        if (same_name(game->record.folder, "Erythea")) {
+            game->scenario = i;
+            return 1;
+        }
+    game->scenario = 0;
+    return w2c_readScenario(s->ui->install, 0, &game->record);
+}
+
+/* 7f6f:0332: the scenario's picture, or the random map's panel. */
+static int draw_panel(Start *s, int part)
 {
     W2cUi *ui = s->ui;
-    snprintf(ui->scenario_folder, sizeof(ui->scenario_folder), "%s", s->scenario.picture);
-    w2c_uiFill(ui, 336, 166, 248, 28, 3);
-    w2c_uiTextCentred(ui, w2c_uiFont(ui, W2C_FONT_CHANCE17, 15, 0, 3), 460, 172, s->scenario.description);
+    if (s->game->random_map) {
+        w2c_randomPanelDraw(ui, &s->game->random, part);
+        return 1;
+    }
+    if (strcmp(ui->scenario_folder, s->game->record.picture)) {
+        w2c_freeImage(&ui->pictures[SCENARIO_PICTURE]);
+        snprintf(ui->scenario_folder, sizeof(ui->scenario_folder), "%s", s->game->record.picture);
+    }
     const W2cImage *picture = w2c_uiPicture(ui, SCENARIO_PICTURE);
     if (!picture) return 0;
     w2c_uiBlit(ui, picture, 0, 0, 264, 225, 328, 200);
     return 1;
 }
 
-static int draw(Start *s)
+/* 7f6f:02bf: the dark title box with the description or "A Random World". */
+static void draw_title(Start *s)
 {
     W2cUi *ui = s->ui;
-    char path[600];
-    uint8_t rgb[16][3];
-    w2c_installPath(path, sizeof(path), ui->install, "STANDARD.PAL");
-    if (!w2c_loadPaletteFile(path, rgb) || !w2c_uiUseScreen(ui, SCREEN_START) || !find_scenario(s)) return 0;
-    w2_screenSetPalette(ui->screen, (const uint8_t (*)[3])rgb);
-    /* The bar is drawn while every menu is still enabled, so its titles
-     * stay black after the menus are turned off below. */
-    w2c_menuBuild(&s->bar, ui);
-    w2c_menuDrawBar(&s->bar, ui);
-    w2c_uiFill(ui, 437, 0, 202, 17, 15);
-    if (!w2c_uiDrawQuarters(ui, STARTUP_GROUP, 17) || !draw_panel(s)) return 0;
+    const char *text = s->game->random_map ? w2c_string(&ui->strings, RANDOM_TITLE_GROUP, 0)
+                                           : s->game->record.description;
+    w2c_uiFill(ui, 336, 166, 248, 28, 3);
+    if (text) w2c_uiTextCentred(ui, w2c_uiFont(ui, W2C_FONT_CHANCE17, 15, 0, 3), 460, 172, text);
+}
 
+/* 7f6f:011e: button looks and the menus. */
+static void set_buttons(Start *s)
+{
+    W2cUi *ui = s->ui;
     s->saved_games = w2c_countSavedGames(ui->install);
     s->saved_maps = w2c_countSavedMaps(ui->install);
     w2c_uiSetLook(ui, NEW_SCENARIO, 1);
     w2c_uiSetLook(ui, BEGIN, 1);
     w2c_uiSetLook(ui, LOAD_GAME, s->saved_games ? 1 : 2);
-    w2c_uiSetLook(ui, RANDOM_MAP, 1);
-    for (int id = 104; id <= 113; ++id) w2c_uiHide(ui, id);
+    w2c_uiSetLook(ui, RANDOM_MAP, s->game->random_map ? 2 : 1);
+    if (s->game->random_map) w2c_randomPanelButtons(ui, &s->game->random);
+    else w2c_randomPanelHide(ui);
 
     w2c_menuEnable(&s->bar, -1, 0);
     w2c_menuEnableCommand(&s->bar, CMD_LOAD_GAME, s->saved_games != 0);
     w2c_menuEnableCommand(&s->bar, CMD_LOAD_MAP, s->saved_maps != 0);
     w2c_menuEnableCommand(&s->bar, CMD_QUIT, 1);
     ui->dirty = 1;
+}
+
+/* 7f6f:0000(full). full = 1 (first showing, the setup screen's Main Menu)
+ * draws the palette and background too; full = 0 (after the chooser) only
+ * the panel, title, buttons and menus. The bar is never redrawn here: it
+ * keeps what the program's start (or the setup screen) drew. */
+static int draw(Start *s, int full)
+{
+    W2cUi *ui = s->ui;
+    if (!first_scenario(s)) return 0;
+    if (!strcmp(s->game->record.scenario, "random")) s->game->random_map = 1;
+    if (full) {
+        char path[600];
+        uint8_t rgb[16][3];
+        w2c_installPath(path, sizeof(path), ui->install, "STANDARD.PAL");
+        if (!w2c_loadPaletteFile(path, rgb)) return 0;
+        w2_screenSetPalette(ui->screen, (const uint8_t (*)[3])rgb);
+    }
+    w2c_uiFill(ui, 437, 0, 202, 17, 15);    /* 8cd0:0998 */
+    if (!w2c_uiUseScreen(ui, SCREEN_START)) return 0;
+    if (full && !w2c_uiDrawQuarters(ui, STARTUP_GROUP, 17)) return 0;
+    if (!draw_panel(s, W2C_PANEL_ALL)) return 0;
+    draw_title(s);
+    set_buttons(s);
     return 1;
 }
 
@@ -89,14 +135,47 @@ static void stub(Start *s, int button, const char *what)
     if (button) w2c_uiSetLook(s->ui, button, 1);
 }
 
-static void act(Start *s, int id)
+/* What a new-game screen's ending means here. The chooser's OK and Cancel
+ * end in 7f6f:0000(0) (full 0); Main Menu in 7f6f:0000(1) (1.02a
+ * 7ba0:0ee0). full -1: nothing is redrawn. */
+static void finish(Start *s, W2cScreenResult r, int full)
+{
+    switch (r) {
+    case W2C_SCREEN_START_GAME: s->result = W2C_START_GAME; break;
+    case W2C_SCREEN_QUIT: s->result = W2C_START_QUIT; break;
+    case W2C_SCREEN_CLOSED: s->result = W2C_START_CLOSED; break;
+    case W2C_SCREEN_MISSING: s->result = W2C_START_MISSING; break;
+    case W2C_SCREEN_MAIN_MENU: full = 1; /* fall through */
+    default:
+        if (full >= 0 && !draw(s, full)) s->result = W2C_START_MISSING;
+        break;
+    }
+}
+
+static void act(Start *s, int id, int x)
 {
     switch (id) {
-    case NEW_SCENARIO: stub(s, id, "New Scenario: would open the scenario chooser (7f77:0725)"); break;
+    case NEW_SCENARIO:                      /* 058d: the button stays pressed under the dialog */
+        finish(s, w2c_runChooser(s->ui, &s->bar, s->game), 0);
+        break;
     case LOAD_GAME: stub(s, id, "Load Game: would open the saved game list"); break;
-    case RANDOM_MAP: stub(s, id, "Random Map: would switch to random map settings"); break;
-    case BEGIN: stub(s, id, "Begin: would create the strategic map and start the game"); break;
-    default: break;
+    case RANDOM_MAP:                        /* 05f5 */
+        s->game->random_map = 1;
+        draw_panel(s, W2C_PANEL_ALL);
+        draw_title(s);
+        set_buttons(s);
+        break;
+    case BEGIN:                             /* 060f */
+        w2c_uiSetLook(s->ui, id, 1);
+        finish(s, w2c_runNewGameSetup(s->ui, &s->bar, s->game), -1);
+        break;
+    default:
+        if (id >= FIRST_PANEL_BUTTON && id <= LAST_PANEL_BUTTON) {
+            int part = w2c_randomPanelAct(s->ui, &s->game->random, id, x);
+            if (part > -2) draw_panel(s, part);
+            set_buttons(s);
+        }
+        break;
     }
 }
 
@@ -108,7 +187,7 @@ static int key(Start *s, int k)
     if (k >= 'A' && k <= 'Z') return 0;
     if (k == 13 && begin && begin->look == 1) {
         w2c_uiSetLook(s->ui, BEGIN, 0);
-        act(s, BEGIN);
+        act(s, BEGIN, 0);
     } else if (k == ALT_LOAD_GAME && s->saved_games) stub(s, 0, "Load game: would open the saved game list");
     else if (k == ALT_LOAD_MAP && s->saved_maps) stub(s, 0, "Load map: would open the saved map list");
     else w2c_uiDing(s->ui);
@@ -120,6 +199,7 @@ static W2cStartResult run(Start *s)
     W2cUi *ui = s->ui;
     W2Event e;
     for (;;) {
+        if (s->result >= 0) return (W2cStartResult)s->result;
         W2EventType type = w2c_uiNextEvent(ui, &e);
         int k = 0, x = e.x, y = e.y;
         switch (type) {
@@ -138,7 +218,7 @@ static W2cStartResult run(Start *s)
             } else w2c_uiPress(ui, w2c_uiButtonAt(ui, x, y));
             break;
         case W2_EVENT_LEFT_UP:
-            if (ui->held >= 0) act(s, w2c_uiRelease(ui));
+            if (ui->held >= 0) act(s, w2c_uiRelease(ui), x);
             break;
         case W2_EVENT_RIGHT_DOWN:
             if (ui->held < 0) stub(s, 0, "Right button: would show help for what is under the mouse");
@@ -164,12 +244,18 @@ static W2Music *start_music(W2cUi *ui, W2Song *song)
     return w2_musicPlay(song, 1);
 }
 
-W2cStartResult w2c_runStartScreen(W2cUi *ui, int music)
+W2cStartResult w2c_runStartScreen(W2cUi *ui, W2cNewGame *game, int music)
 {
     Start s;
     memset(&s, 0, sizeof(s));
     s.ui = ui;
-    if (!draw(&s)) {
+    s.game = game;
+    s.result = -1;
+    /* The program's start draws the bar while every menu is still enabled,
+     * so its titles stay black after 7f6f:011e turns the menus off. */
+    w2c_menuBuild(&s.bar, ui);
+    w2c_menuDrawBar(&s.bar, ui);
+    if (!draw(&s, 1)) {
         w2c_menuFree(&s.bar);
         return W2C_START_MISSING;
     }

@@ -21,7 +21,6 @@ typedef struct {
     int variants, variant_height, current;
     uint16_t colors[W2C_FONT_VARIANTS][3];  /* body, edge, key of each variant */
     uint8_t *pixels;          /* sheet, one byte per pixel, every stored variant */
-    uint8_t *mask;            /* 1 where the sheet as loaded is not the key 3 */
 } W2cFont;
 
 /* NAME without extension, e.g. "CHANCE36", from the installation root. */

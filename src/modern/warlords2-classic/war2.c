@@ -4,20 +4,23 @@
  * rebuilt so far.
  *
  *   WAR2 [INSTALL] [SAVE] [--headless] [--no-opening] [--shots DIR]
- *        [--key MS] [--input SCRIPT]
+ *        [--key MS] [--input SCRIPT] [--seed N] [--quote N] [--dialog SPEC]
  *
  * INSTALL is the Classic installation folder; without it the program uses
  * W2_CLASSIC_INSTALL, then its own folder. --headless runs on a virtual clock
  * with no window and ends half a second after the last scripted step,
  * --shots saves a BMP at the end of each opening stage and for each "shot"
  * step, --key presses Space at the given time and --input queues the steps
- * script.h describes. */
+ * script.h describes. --seed fixes the dice (otherwise seeded from the clock,
+ * as the original seeds them) and --quote picks the setup screen's quote. */
 
+#include "game_dialogs.h"
 #include "opening.h"
 #include "script.h"
 #include "start_screen.h"
 #include "w2_music.h"
 #include <stdio.h>
+#include <time.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -73,9 +76,30 @@ static const char *find_install(const char *given, char *buffer, size_t size)
 }
 
 static const char usage[] =
-    "Usage: WAR2 [INSTALL] [SAVE] [--headless] [--no-opening] [--shots DIR] [--key MS] [--input SCRIPT]\n";
+    "Usage: WAR2 [INSTALL] [SAVE] [--headless] [--no-opening] [--shots DIR] [--key MS] [--input SCRIPT]\n"
+    "            [--seed N] [--quote N]\n";
 
-static int start_screen(W2Screen *screen, const char *install, W2cScript *script, int headless)
+/* Where the first turn's game screen will start (8065:0000), not rebuilt
+ * yet: the choices are reported instead. */
+static void report_new_game(const W2cNewGame *game)
+{
+    static const char *const level[] = {"Knight", "Lord", "Warlord", "not playing"};
+    printf("new game: %s (%s)%s\n", game->record.name, game->record.folder,
+           game->random_map ? ", random map" : "");
+    for (int i = 0; i < W2C_SIDES; ++i) {
+        const W2cSideChoice *side = &game->sides[i];
+        if (!side->in_play) continue;
+        printf("  side %d %-20s %s %s, leader %d\n", i, side->name,
+               side->controller == W2C_HUMAN ? "human" : "computer",
+               side->controller == W2C_HUMAN ? "" : level[side->level & 3], side->leader);
+    }
+    printf("  options");
+    for (int i = 0; i < W2C_GAME_OPTIONS; ++i) printf(" %d", game->options[i]);
+    printf("\nThe game screen (8065:0000) is not rebuilt yet; stopping here.\n");
+}
+
+static int start_screen(W2Screen *screen, const char *install, W2cScript *script, int headless,
+                        W2cNewGame *game, const char *dialog)
 {
     static W2cUi ui;
     if (!w2c_uiOpen(&ui, screen, install)) {
@@ -85,24 +109,36 @@ static int start_screen(W2Screen *screen, const char *install, W2cScript *script
     ui.tick = w2c_scriptTick;
     ui.tick_context = script;
     ui.stop_ms = (script->last_ms > w2_screenMillis(screen) ? script->last_ms : w2_screenMillis(screen)) + 500;
-    W2cStartResult result = w2c_runStartScreen(&ui, !headless);
-    static const char *outcome[] = {"quit", "closed", "a data file is missing"};
+    if (dialog) {
+        W2cScreenResult r = w2c_dialogProof(&ui, game, dialog);
+        w2c_uiClose(&ui);
+        return r == W2C_SCREEN_MISSING;
+    }
+    W2cStartResult result = w2c_runStartScreen(&ui, game, !headless);
+    static const char *outcome[] = {"quit", "closed", "a data file is missing", "left for a new game"};
     printf("start screen %s at %.1f ms\n", outcome[result], w2_screenMillis(screen));
+    if (result == W2C_START_GAME) report_new_game(game);
     w2c_uiClose(&ui);
     return result == W2C_START_MISSING;
 }
 
 int main(int argc, char **argv)
 {
-    const char *given = NULL, *save = NULL, *shots = NULL, *input = NULL;
+    const char *given = NULL, *save = NULL, *shots = NULL, *input = NULL, *dialog = NULL;
     int headless = 0, opening = 1;
     double key_at = -1;
+    static W2cNewGame game;
+    long seed = -1;
+    game.quote = -1;
     for (int i = 1; i < argc; ++i) {
         if (!strcmp(argv[i], "--headless")) headless = 1;
         else if (!strcmp(argv[i], "--no-opening")) opening = 0;
         else if (!strcmp(argv[i], "--shots") && i + 1 < argc) shots = argv[++i];
         else if (!strcmp(argv[i], "--key") && i + 1 < argc) key_at = atof(argv[++i]);
         else if (!strcmp(argv[i], "--input") && i + 1 < argc) input = argv[++i];
+        else if (!strcmp(argv[i], "--seed") && i + 1 < argc) seed = atol(argv[++i]);
+        else if (!strcmp(argv[i], "--quote") && i + 1 < argc) game.quote = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--dialog") && i + 1 < argc) dialog = argv[++i];
         else if (argv[i][0] != '-' && !given) given = argv[i];
         else if (argv[i][0] != '-' && !save) save = argv[i];
         else {
@@ -116,6 +152,7 @@ int main(int argc, char **argv)
         fprintf(stderr, "No Warlords II Classic installation at %s (START\\SSG.PCK is missing).\n", install);
         return 1;
     }
+    w2c_srand(&game.random_state, (uint16_t)(seed >= 0 ? seed : (long)time(NULL)));
     W2Screen *screen = w2_screenOpen("Warlords II", headless);
     if (!screen) {
         fprintf(stderr, "Cannot open the game window.\n");
@@ -147,7 +184,7 @@ int main(int argc, char **argv)
         printf("opening %s at %.1f ms\n", outcome[result], w2_screenMillis(screen));
     }
     int status = result == W2C_OPENING_MISSING;
-    if (result != W2C_OPENING_CLOSED && !status) status = start_screen(screen, install, &script, headless);
+    if (result != W2C_OPENING_CLOSED && !status) status = start_screen(screen, install, &script, headless, &game, dialog);
     w2_screenClose(screen);
     return status;
 }

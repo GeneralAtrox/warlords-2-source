@@ -15,7 +15,8 @@ set_target_properties(warlords2_classic_start PROPERTIES OUTPUT_NAME W2START)
 
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "DOS")
     # The Windows program for Classic, starting with the original opening.
-    add_executable(warlords2_classic_game war2.c opening.c font.c ui_data.c ui_kit.c menu_bar.c menu_table.c start_screen.c script.c)
+    add_executable(warlords2_classic_game war2.c opening.c font.c ui_data.c ui_kit.c menu_bar.c menu_table.c start_screen.c script.c chooser.c setup_screen.c game_dialogs.c new_game.c
+        random_panel.c creating_map.c setup_draw.c scenario_load.c options_dialog.c side_dialog.c text_input.c dialog_draw.c)
     target_link_libraries(warlords2_classic_game PRIVATE warlords2_classic_core warlords2_common)
     set_target_properties(warlords2_classic_game PROPERTIES OUTPUT_NAME WAR2)
 endif()

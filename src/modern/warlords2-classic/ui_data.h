@@ -68,7 +68,7 @@ const W2cAreaSet *w2c_screenAreas(const W2cUiData *data, int screen);
 /* One 84-byte SCENARIO.DAT record. */
 typedef struct {
     char name[21], folder[9], description[31], scenario[9], picture[9];
-    int unknown_3a, map_width, map_height, sides;
+    int unknown_3a, cities, ruins, players;  /* the chooser shows the last three */
 } W2cScenario;
 
 /* Returns 0 past the last record. */

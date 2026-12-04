@@ -4,12 +4,10 @@
 #include <stdlib.h>
 #include <string.h>
 
-enum { KEY = 3 };
 
 void w2c_freeFont(W2cFont *font)
 {
     free(font->pixels);
-    free(font->mask);
     memset(font, 0, sizeof(*font));
 }
 
@@ -60,8 +58,7 @@ int w2c_loadFont(W2cFont *font, const char *install, const char *name)
         font->variants = sheet.height / font->variant_height;
     int all = font->variant_height * font->variants, h = font->variant_height;
     font->pixels = malloc((size_t)sheet.width * all);
-    font->mask = malloc((size_t)sheet.width * all);
-    if (!font->pixels || !font->mask) {
+    if (!font->pixels) {
         w2c_freeFont(font);
         w2c_releasePicture(&sheet);
         return 0;
@@ -72,7 +69,6 @@ int w2c_loadFont(W2cFont *font, const char *install, const char *name)
             int v = 0;
             for (int p = 0; p < 4; ++p) v |= ((sheet.planes[p][at] >> (7 - x % 8)) & 1) << p;
             font->pixels[(size_t)y * sheet.width + x] = (uint8_t)v;
-            font->mask[(size_t)y * sheet.width + x] = v != KEY;
         }
     w2c_releasePicture(&sheet);
     /* 0x9bc3: cells rounded up to 8 pixels, a new row when the sheet is full. */
@@ -143,10 +139,13 @@ int w2c_drawText(const W2cFont *font, uint8_t *pixels, int width, int height, in
             if (yy < 0 || yy >= height) continue;
             size_t at = (size_t)(font->current * font->variant_height + font->y[i] + r) * font->sheet_width +
                         (size_t)font->x[i];
-            const uint8_t *src = font->pixels + at, *mask = font->mask + at;
+            /* The key is tested on the variant as it is now: a recoloured
+             * variant takes its pixels from the first, fringe included. */
+            const uint8_t *src = font->pixels + at;
+            int key = font->colors[font->current][2];
             for (int k = 0; k < font->width[i]; ++k) {
                 int xx = x + k;
-                if (mask[k] && xx >= 0 && xx < width) pixels[(size_t)yy * width + xx] = src[k];
+                if (src[k] != key && xx >= 0 && xx < width) pixels[(size_t)yy * width + xx] = src[k];
             }
         }
         x += font->advance[i];

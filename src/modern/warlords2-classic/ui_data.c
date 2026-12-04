@@ -188,9 +188,9 @@ int w2c_readScenario(const char *install, int index, W2cScenario *s)
         s->unknown_3a = u16(r + 0x3a);
         field(s->scenario, r + 0x3c, 8);
         field(s->picture, r + 0x44, 8);
-        s->map_width = u16(r + 0x4c);
-        s->map_height = u16(r + 0x4e);
-        s->sides = u16(r + 0x50);
+        s->cities = u16(r + 0x4c);
+        s->ruins = u16(r + 0x4e);
+        s->players = u16(r + 0x50);
     }
     free(p);
     return ok;

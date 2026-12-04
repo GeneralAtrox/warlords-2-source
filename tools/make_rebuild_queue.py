@@ -9,11 +9,24 @@ Area/status are decided from evidence, in this order:
               calls one of those (one level only).
   3. open     everything else.
 A leaf calls only rebuilt functions or skip routines; an unresolved (blank) callee site is never a leaf.
+Done rows (status done, hand-written notes) are read back from the existing queue and kept; a row whose
+function has since been compiled is marked done too. Columns entry_1.02a / entry_1.11 give the matched entry in
+the other editions (classic-edition-matches.tsv); the run also writes research/rebuilt-names.tsv, which names
+every done function at those entries so that tools/verify_maps.py --write records them in functions.tsv for
+check_function.py. `group` joins functions that write the same global data (tools/queue_groups.py explains
+how); writes_shared lists written regions too widely shared to group on; far_globals lists far-pointer
+globals the function loads. A label that Ghidra named from another image address becomes FUN_<entry>.
+After a change run this script, then tools/verify_maps.py --write, then this script again.
 The pilot list is hand-picked (PILOTS below) after reading each decompile; --candidates dumps the
 auto-filtered candidates with their decompiled bodies for that review.
 """
 import csv, os, re, sys
 from collections import defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from queue_extra import (FAMILY, REBUILT_AS, edition_entries, entry_label, previous_queue, rebuilt_names,
+                         write_rebuilt_names)
+from queue_groups import groups, write_footprints
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, 'research')
@@ -21,7 +34,7 @@ W2 = os.environ.get('W2_RESEARCH', r'C:\Projects\Warlords 3 Darklords Rising Sou
 GHIDRA_C = os.path.join(W2, 'decompilation', 'classic-1.02', 'functions')
 LABELS = os.path.join(W2, 'references', 'jstrand-classic', 'tools', 'ghidra', 'war2_labels.txt')
 AUTO_LABELS = os.path.join(os.path.dirname(LABELS), 'war2_auto_labels.txt')
-FAMILY, EDITION = 'warlords2-classic', '1.02'
+EDITION = '1.02'
 SKIP = 'replaced natively \u2014 skip'
 RESERVED = 'front-end \u2014 reserved'
 OPEN = 'open'
@@ -136,14 +149,26 @@ PILOTS = {
     '4fef:0d4f': 'RELAXED (global far pointer): args: x int(-1..112), y int(-1..156); globals: 451b:002a (far pointer) to a workspace block of 0xa560 bytes: 8 neighbour deltas at +0xbc seeded -1..1, tiles at +0x6120 + y*0x70 + x; returns an 8-bit mask of neighbours that are tile 4 or off the map',
     '4fef:0dcb': 'RELAXED (global far pointer): args: x int(-1..112), y int(-1..156); globals: 451b:002a (far pointer) to a workspace block of 0xa560 bytes: 8 neighbour deltas at +0xbc seeded -1..1, tiles at +0x6120 + y*0x70 + x; returns an 8-bit mask of neighbours that are tile 6 or off the map',
 }
+for _e, _t in PILOTS.items():
+    PILOTS[_e] = _t.replace('451b:002a (far pointer', 'data address 451b:002a, not code (far pointer')
 PILOT_ORDER = list(PILOTS)
 
 
 def main():
     cand_path = sys.argv[sys.argv.index('--candidates') + 1] if '--candidates' in sys.argv else None
-    funcs = [r for r in tsv('functions.tsv') if r['family'] == FAMILY and r['edition'] == EDITION]
-    byentry = {r['entry']: r for r in funcs}
-    rebuilt = {r['entry'] for r in funcs if r['compiled_name']}
+    allfuncs = tsv('functions.tsv')
+    funcs = [r for r in allfuncs if r['family'] == FAMILY and r['edition'] == EDITION]
+    out_path = os.path.join(RES, 'rebuild-queue.tsv')
+    prev = previous_queue(out_path)
+    compiled = {r['entry']: r['compiled_name'] for r in funcs if r['compiled_name']}
+    # Done rows keep their hand-written notes. A queue row whose function has since been compiled is done too.
+    done = {e for e, r in prev.items() if r['status'] == 'done'} | {e for e in compiled if e in prev}
+    done_names = {}
+    for e in done:
+        m = REBUILT_AS.search(prev[e]['notes'])
+        if m or e in compiled:
+            done_names[e] = m.group(1) if m else compiled[e]
+    rebuilt = set(compiled) | done
     calls = [r for r in tsv('calls.tsv') if r['family'] == FAMILY and r['edition'] == EDITION]
     deluxe = {r['baseline_address'] for r in tsv('classic-deluxe-matches.tsv')}
     donor = {}
@@ -165,7 +190,7 @@ def main():
     info = {}
     for r in funcs:
         e = r['entry']
-        if r['compiled_name']:
+        if e in compiled and e not in done:
             continue
         seg, off = e.split(':')
         label = r['evidence_label'] or labels.get(e) or auto_labels.get(e) or r['listing_label'] or ''
@@ -181,7 +206,9 @@ def main():
         seg = f['seg']
         sound = seg in SOUND_SEGS or bool(SOUND_RE.search(f['names']))
         f['area'], f['status'], f['why'] = 'game rules', OPEN, ''
-        if seg in SKIP_SEGS:
+        if e in done:
+            f['status'], f['area'], f['why'] = 'done', prev[e]['area'], prev[e]['notes']
+        elif seg in SKIP_SEGS:
             f['status'], f['why'] = SKIP, SKIP_SEGS[seg]
             f['area'] = 'sound' if sound else 'DOS/runtime'
         elif e in SKIP_OVERRIDE:
@@ -230,38 +257,67 @@ def main():
         dump_candidates(info, rebuilt, cand_path)
 
     for e in PILOT_ORDER:
-        if e not in info or info[e]['status'] != OPEN or not info[e]['leaf'] or not 20 <= info[e]['size'] <= 200:
+        if e not in done and (e not in info or info[e]['status'] != OPEN or not info[e]['leaf'] or not 20 <= info[e]['size'] <= 200):
             sys.exit('pilot %s is not an open leaf of 20-200 bytes' % e)
-    pilots = list(PILOT_ORDER)
+    pilots = [e for e in PILOT_ORDER if e in info]
     rest = [e for e in info if e not in set(pilots)]
+    done_rest = sorted((e for e in rest if e in done), key=lambda e: int(prev[e]['rank']))
+    rest = [e for e in rest if e not in done]
     open_leaf = sorted((e for e in rest if info[e]['status'] == OPEN and info[e]['leaf']),
                        key=lambda e: (-info[e]['callers'], info[e]['size'], e))
     open_non = sorted((e for e in rest if info[e]['status'] == OPEN and not info[e]['leaf']),
                       key=lambda e: (info[e]['unbuilt'], info[e]['size'], e))
     reserved = sorted((e for e in rest if info[e]['status'] == RESERVED), key=lambda e: (info[e]['unbuilt'], info[e]['size'], e))
     skips = sorted((e for e in rest if info[e]['status'] == SKIP), key=lambda e: (info[e]['seg'], e))
-    order = pilots + open_leaf + open_non + reserved + skips
+    order = pilots + done_rest + open_leaf + open_non + reserved + skips
 
-    out_path = os.path.join(RES, 'rebuild-queue.tsv')
-    cols = ['rank', 'pilot', 'edition', 'entry', 'label', 'bytes', 'leaf', 'unbuilt_callees', 'callers',
-            'also_in_deluxe', 'area', 'status', 'notes']
+    editions = edition_entries(allfuncs)
+    write_rebuilt_names(RES, rebuilt_names(RES, editions, done_names))
+    image = os.path.join(W2, 'references', 'local-builds', 'classic-dos-1.02', 'WARLORD2.EXE')
+    foot = write_footprints(W2, 'classic-1.02', image, order)
+    # Groups: rows that can be rebuilt now (open, done) and front-end/skip rows are grouped separately.
+    live = [e for e in order if info[e]['status'] in (OPEN, 'done')]
+    other = [e for e in order if e not in set(live)]
+    group_of, shared, gsize, nhubs = groups({e: foot[e][0] for e in live}, live)
+    g2, s2, size2, _ = groups({e: foot[e][0] for e in other}, other, 'R')
+    group_of.update(g2), shared.update(s2), gsize.update(size2)
+
+    cols = ['rank', 'pilot', 'edition', 'entry', 'entry_1.02a', 'entry_1.11', 'label', 'bytes', 'leaf',
+            'unbuilt_callees', 'callers', 'also_in_deluxe', 'area', 'status', 'group', 'writes_shared',
+            'far_globals', 'notes']
+    rows = []
+    for i, e in enumerate(order, 1):
+        f = info[e]
+        if e in done:
+            notes = prev[e]['notes']
+            if e in compiled and not REBUILT_AS.search(notes):
+                notes += ('; ' if notes else '') + 'rebuilt as ' + compiled[e]
+        elif e in PILOTS:
+            notes = PILOTS[e]
+        else:
+            notes = f['why']
+            if f['proto']:
+                notes = (notes + '; ' if notes else '') + 'proto: ' + f['proto']
+        label, notes = entry_label(e, f['label'], notes)
+        alt = editions.get(e, {})
+        rows.append([i, 'yes' if e in PILOTS else '', EDITION, e, alt.get('1.02a', ''), alt.get('1.11', ''), label,
+                     f['size'], 'yes' if f['leaf'] else 'no', f['unbuilt'], f['callers'], f['deluxe'], f['area'],
+                     f['status'], group_of[e], ' '.join(shared[e]),
+                     ' '.join('0x%04x' % d for d in sorted(foot[e][1])), notes])
     with open(out_path, 'w', encoding='utf-8', newline='') as fh:
         w = csv.writer(fh, delimiter='\t', lineterminator='\n')
         w.writerow(cols)
-        for i, e in enumerate(order, 1):
-            f = info[e]
-            if e in PILOTS:
-                notes = PILOTS[e]
-            else:
-                notes = f['why']
-                if f['proto']:
-                    notes = (notes + '; ' if notes else '') + 'proto: ' + f['proto']
-            w.writerow([i, 'yes' if e in PILOTS else '', EDITION, e, f['label'], f['size'], 'yes' if f['leaf'] else 'no',
-                        f['unbuilt'], f['callers'], f['deluxe'], f['area'], f['status'], notes])
+        w.writerows(rows)
     tot = lambda s: sum(1 for f in info.values() if f['status'] == s)
     print('rows', len(order), 'leaves', sum(1 for f in info.values() if f['leaf']),
           'open', tot(OPEN), 'open leaves', sum(1 for f in info.values() if f['leaf'] and f['status'] == OPEN),
-          'reserved', tot(RESERVED), 'skip', tot(SKIP), 'pilots', len(pilots))
+          'reserved', tot(RESERVED), 'skip', tot(SKIP), 'done', len(done))
+    lsz = [v for k, v in gsize.items() if k[0] == 'G']
+    print('groups (open and done rows)', len(lsz), 'with 2+ functions', sum(1 for v in lsz if v > 1),
+          'largest', max(lsz), 'shared regions', nhubs)
+    nxt = [r for r in rows if r[13] == OPEN][:100]
+    print('next 100 open: leaves', sum(1 for r in nxt if r[8] == 'yes'), 'with far-pointer globals',
+          sum(1 for r in nxt if r[16]), 'with a group of 2+', sum(1 for r in nxt if gsize[r[14]] > 1))
 
 
 def dump_candidates(info, rebuilt, path):

@@ -61,13 +61,14 @@ import argparse
 import csv
 import ctypes as ct
 import hashlib
+import multiprocessing
 import random
 import sys
 from pathlib import Path
 
 import check_hooks as hooks
 from check_values import (ARENA, ARENA_END, GUARD, ROOT, Block, FarPointer, Ref, SpecError, generate, norm,
-                          parse_prototype, split)
+                          parse_prototype, split, transfer)
 from unicorn import UcError
 from unicorn.x86_const import UC_X86_REG_AX, UC_X86_REG_DX
 from compare_dos import Original, Point, STACK, VERSIONS
@@ -180,13 +181,11 @@ class Checker:
 
     def sync_to_dos(self):
         problem = next(filter(None, (far.sync(self.resolve) for far in self.far)), None)
-        for block in self.all_blocks():
-            block.write(self.dos.cpu)
+        transfer(self.dos.cpu, self.all_blocks(), True)
         return problem
 
     def sync_from_dos(self):
-        for block in self.all_blocks():
-            ct.memmove(block.c, bytes(self.dos.cpu.mem_read(block.start, len(block.c))), len(block.c))
+        transfer(self.dos.cpu, self.all_blocks(), False)
         return next(filter(None, (far.back(self.lookup) for far in self.far)), None)
 
     def location(self, text):
@@ -293,10 +292,7 @@ class Checker:
         before = hooks.snapshot(cpu) if self.callees else None
         context = cpu.context_save() if before else None
         self.foreign_int = self.callee_sp = self.bridge_problem = None
-        self.call_sps, self.c_calls = [], 0
-        for hook in self.active:  # Left by a case that stopped inside an original callee.
-            cpu.hook_del(hook)
-        self.active = []
+        self.call_sps, self.c_calls, self.active = [], 0, []
         try:
             self.dos.run("self", *words, instruction_limit=self.limit)
         except (AssertionError, UcError) as error:
@@ -315,10 +311,13 @@ class Checker:
             cpu.context_restore(context)  # The same registers, x87 stack and control word too.
         self.memory.phase = "c"
         self.machine.dos.reset()
+        self.machine.watch(False)
         try:
             result = self.function(*c_args)
         except OSError as error:
             return shown, f"rebuilt C crashed: {error}"
+        finally:
+            self.machine.watch(True)
         problem = self.bridge_problem or self.memory.problem
         rebuilt = hooks.snapshot(cpu) if before else None
         if before:
@@ -340,10 +339,13 @@ class Checker:
                 return shown, difference
         return shown, (hooks.memory_difference(after, rebuilt, self.all_blocks()) if before else None)
 
-    def check(self, cases, seed):
+    def check(self, cases, seed, part=0, parts=1):
         rng = random.Random(seed)
         for k in range(cases):
             edge = k if k < 2 else None
+            if k % parts != part:  # Another job's case: make it only to keep the random sequence.
+                self.make_case(rng, edge)
+                continue
             shown, problem = self.run_case(rng, edge)
             if problem:
                 return f"differs: case {k} input {shown or '(globals only)'}: {problem}"
@@ -359,12 +361,23 @@ def load_spec(name):
     raise SpecError(f"{name} has no row in {SPECS.relative_to(ROOT)}")
 
 
+def run_parts(spec, edition, args, part=None):
+    if part is None and args.jobs > 1:  # Each job checks every Nth case; the verdict names the first difference.
+        with multiprocessing.Pool(args.jobs) as pool:
+            parts = pool.starmap(run_parts, [(spec, edition, args, k) for k in range(args.jobs)])
+        return min((v for v in parts if v.startswith("differs")), key=lambda v: int(v.split()[2]),
+                   default=f"matches ({args.cases} cases)")
+    checker = Checker(spec, edition, args.research, args.install, args.library, args.c_symbol)
+    return checker.check(args.cases, args.seed, part or 0, args.jobs)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("name")
     parser.add_argument("--edition", default="1.02", choices=[*VERSIONS, "all"])
     parser.add_argument("--cases", type=int, default=200)
     parser.add_argument("--seed", type=int, default=1)
+    parser.add_argument("--jobs", type=int, default=1, help="processes, each running every Nth case on its own machine")
     parser.add_argument("--c-symbol", help="call this C function instead of the spec's (for a negative check)")
     parser.add_argument("--research", type=Path, required=True)
     parser.add_argument("--install", type=Path, required=True)
@@ -374,8 +387,7 @@ def main():
     for edition in (VERSIONS if args.edition == "all" else [args.edition]):
         try:
             spec = load_spec(args.name)
-            checker = Checker(spec, edition, args.research, args.install, args.library, args.c_symbol)
-            verdict = checker.check(args.cases, args.seed)
+            verdict = run_parts(spec, edition, args)
         except SpecError as error:
             print(f"{args.name} {edition} cannot be checked: {error}")
             return 2

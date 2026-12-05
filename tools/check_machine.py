@@ -28,17 +28,60 @@ retf`) with a global `drv@ds:0xOFF=fixed(0000009f)` when the call only draws or 
 DOS and BIOS services reached inside original callees: check_dos.py.
 """
 import csv
+import ctypes as ct
 import struct
 
 from unicorn import UC_HOOK_CODE, UC_HOOK_INTR, UC_HOOK_MEM_WRITE, UcError
-from unicorn.x86_const import UC_X86_REG_CS, UC_X86_REG_IP, UC_X86_REG_SP, UC_X86_REG_SS
+from unicorn.x86_const import (UC_X86_REG_AX, UC_X86_REG_CS, UC_X86_REG_DS, UC_X86_REG_DX, UC_X86_REG_IP,
+                               UC_X86_REG_SP, UC_X86_REG_SS)
 
 from check_dos import DosModel, describe
-from check_values import ARENA, ARENA_END
+from check_values import ARENA, ARENA_END, UCLIB
 from compare_dos import STACK
 from overlay_dos import load_overlay
 
 MEMORY, NOOP = 1 << 20, 0x9f00
+ENTRY = (UC_X86_REG_CS, UC_X86_REG_IP, UC_X86_REG_DS, UC_X86_REG_SS, UC_X86_REG_SP)
+EXIT = (UC_X86_REG_CS, UC_X86_REG_IP, UC_X86_REG_SP, UC_X86_REG_AX, UC_X86_REG_DX)
+
+
+class Registers:
+    """Unicorn's batch register calls on fixed ctypes arrays. The binding's reg_read/reg_write and mem_write cost
+    about 5 us each in Python; a check of a function that makes tens of thousands of original-callee calls per
+    case spent most of its time there (w2c_redrawWholeMiniMap: 87,360 calls of 11-35 instructions per case)."""
+
+    def __init__(self, cpu, ids):
+        self.uch, self.ids = cpu._uch, (ct.c_int * len(ids))(*ids)
+        self.values = [ct.c_uint64() for _ in ids]
+        self.pointers = (ct.c_void_p * len(ids))(*[ct.addressof(v) for v in self.values])
+
+    def write(self, values):
+        for cell, value in zip(self.values, values):
+            cell.value = value
+        assert not UCLIB.uc_reg_write_batch(self.uch, self.ids, self.pointers, len(self.values))
+
+    def read(self):
+        assert not UCLIB.uc_reg_read_batch(self.uch, self.ids, self.pointers, len(self.values))
+        return [cell.value for cell in self.values]
+
+
+def run_far(cpu, cs, ip, ds, ss, sp, stack, until, limit, cache={}):
+    """Run CS:IP with DS, SS:SP and `stack` (bytes) at SS:SP until linear `until`; (CS, IP, SP, AX, DX) after."""
+    if UCLIB is None:
+        cpu.mem_write(16 * ss + sp, stack)
+        for reg, value in zip(ENTRY, (cs, ip, ds, ss, sp)):
+            cpu.reg_write(reg, value)
+        cpu.emu_start(16 * cs + ip, until, count=limit)
+        return [cpu.reg_read(reg) for reg in EXIT]
+    if cpu not in cache:
+        cache[cpu] = Registers(cpu, ENTRY), Registers(cpu, EXIT)
+    entry, exit_ = cache[cpu]
+    assert not UCLIB.uc_mem_write(cpu._uch, 16 * ss + sp, stack, len(stack))
+    entry.write((cs, ip, ds, ss, sp))
+    error = UCLIB.uc_emu_start(cpu._uch, 16 * cs + ip, until, 0, limit)
+    if error:
+        raise UcError(error)
+    return exit_.read()
 
 
 class Machine:
@@ -48,7 +91,8 @@ class Machine:
         self.stubs = self.read_overlays()
         self.dos = DosModel(checker)
         self.cpu.hook_add(UC_HOOK_INTR, self.interrupt)
-        self.cpu.hook_add(UC_HOOK_MEM_WRITE, self.memory_write)
+        self.write_hooks = []
+        self.watch(True)
         self.cpu.mem_write(16 * NOOP, bytes.fromhex("31c0cb"))
         self.cpu.hook_add(UC_HOOK_CODE, self.null_call, begin=0, end=0)
 
@@ -127,13 +171,37 @@ class Machine:
         if number == 0x3f and self.overlay_call(cpu):
             return
         if "fpu" in ck.setup and 0x34 <= number <= 0x3d:
-            self.fpu_sp = cpu.reg_read(UC_X86_REG_SP)
-            self.site = 16 * cpu.reg_read(UC_X86_REG_CS) + cpu.reg_read(UC_X86_REG_IP) - 2
+            self.fpu_sp, self.site = self.interrupted(cpu, number)
             return
         if self.inside_callee(cpu) and self.dos.answer(cpu, number):
             return
         ck.foreign_int = self.dos.problem or describe(cpu, number)
         cpu.emu_stop()
+
+    def interrupted(self, cpu, number):
+        """(SP before the interrupt, linear address of its CD nn) for an x87 emulator interrupt. distance_dos.py's
+        hook may already have entered the handler (pushed IP, CS, FLAGS and set CS:IP to it); then the
+        interrupted CS:IP is that frame's, not the registers'."""
+        sp = cpu.reg_read(UC_X86_REG_SP)
+        site = 16 * cpu.reg_read(UC_X86_REG_CS) + cpu.reg_read(UC_X86_REG_IP) - 2
+        if bytes(cpu.mem_read(site, 2)) == bytes((0xcd, number)):
+            return sp, site
+        ip, cs = struct.unpack("<HH", cpu.mem_read(16 * cpu.reg_read(UC_X86_REG_SS) + sp, 4))
+        assert cpu.mem_read(16 * cs + ip - 2, 2) == bytes((0xcd, number)), "x87 interrupt site not found"
+        return sp + 6, 16 * cs + ip - 2
+
+    def watch(self, on):
+        """The memory-write hooks on or off. Off while the rebuilt C runs: its callees' writes are compared after
+        the run, not watched, and a Python call per guest write made those runs several times slower. The hooks
+        leave out the stack segment and the argument arena, whose writes memory_write ignores anyway."""
+        if on and not self.write_hooks:
+            self.fpu_sp = None
+            for begin, end in ((0, 16 * STACK - 1), (16 * STACK + 0x10000, ARENA - 1), (ARENA_END, MEMORY - 1)):
+                self.write_hooks.append(self.cpu.hook_add(UC_HOOK_MEM_WRITE, self.memory_write, begin=begin, end=end))
+        elif not on:
+            for hook in self.write_hooks:
+                self.cpu.hook_del(hook)
+            self.write_hooks = []
 
     def memory_write(self, cpu, access, address, size, value, data):
         ck = self.ck

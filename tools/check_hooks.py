@@ -29,9 +29,9 @@ Callee runs one original function for the rebuilt C through the hook W2C_CALLEE_
   blocks must end the same on both sides. The rebuilt side's k-th callee call runs at the stack position of the
   original's k-th call (made by the function itself, not nested in another callee), so a callee that reads stack
   it never wrote (uninitialised locals, an index out of its arrays) sees the same bytes on both sides; a call
-  beyond the original's count runs at the default position. Inside an original callee (on either side) the DOS and BIOS services
-  in check_dos.py are answered the same way on both sides; any other interrupt, and any made by the function
-  itself, is not checkable.
+  beyond the original's count runs at the default position. Inside an original callee (on either side) the DOS
+  and BIOS services in check_dos.py are answered the same way on both sides; any other interrupt, and any made
+  by the function itself, is not checkable.
 """
 import csv
 import ctypes as ct
@@ -43,6 +43,7 @@ from unicorn.x86_const import (UC_X86_REG_AX, UC_X86_REG_CS, UC_X86_REG_DS, UC_X
                                UC_X86_REG_SP, UC_X86_REG_SS)
 
 from check_values import ARENA, ARENA_END, GUARD, ROOT, TYPES, Block, SpecError, c_type, norm, parse_prototype
+from check_machine import run_far
 from compare_dos import STACK, START, STOP
 
 HSEG, SCRATCH, MEMORY, LOOSE = 0x9e00, 0x9c00, 1 << 20, 0xf000
@@ -248,16 +249,13 @@ def memory_difference(original, rebuilt, blocks):
 
 
 def run_at(dos, name, words, limit, sp):
-    """compare_dos.Original.run with the callee's return address at STACK:sp."""
-    cpu, (cs, ip) = dos.cpu, dos.entries[name]
-    stack = [0, STOP] + [word & 0xffff for word in words]
-    cpu.mem_write(16 * STACK + sp, struct.pack(f"<{len(stack)}H", *stack))
-    for reg, value in ((UC_X86_REG_CS, cs), (UC_X86_REG_IP, ip), (UC_X86_REG_DS, dos.ds), (UC_X86_REG_SS, STACK),
-                       (UC_X86_REG_SP, sp)):
-        cpu.reg_write(reg, value)
-    cpu.emu_start(16 * cs + ip, 16 * STOP, count=limit)
-    assert (cpu.reg_read(UC_X86_REG_CS), cpu.reg_read(UC_X86_REG_IP)) == (STOP, 0)
-    assert cpu.reg_read(UC_X86_REG_SP) == sp + 4
+    """compare_dos.Original.run with the callee's return address at STACK:sp; (AX, DX) after."""
+    (cs, ip), stack = dos.entries[name], [0, STOP] + [word & 0xffff for word in words]
+    cs_, ip_, sp_, ax, dx = run_far(dos.cpu, cs, ip, dos.ds, STACK, sp, struct.pack(f"<{len(stack)}H", *stack),
+                                    16 * STOP, limit)
+    assert (cs_, ip_) == (STOP, 0)
+    assert sp_ == sp + 4
+    return ax, dx
 
 
 class Callee:
@@ -293,13 +291,18 @@ class Callee:
                 ck.call_sps.append(sp)  # A call by the function itself, not one nested in a callee.
             ck.callee_sp = sp if ck.callee_sp is None else max(ck.callee_sp, sp)
             ip, cs = struct.unpack("<HH", cpu.mem_read(16 * cpu.reg_read(UC_X86_REG_SS) + sp, 4))
-            hook = []
-            def returned(cpu, *_):
-                if cpu.reg_read(UC_X86_REG_SP) == sp + 4:
-                    ck.active.remove(hook[0])
-                    cpu.hook_del(hook[0])
-            hook.append(cpu.hook_add(UC_HOOK_CODE, returned, begin=16 * cs + ip, end=16 * cs + ip))
-            ck.active.append(hook[0])
+            ck.active.append((sp + 4, 16 * cs + ip))
+            # One lasting hook per return address: adding and removing code hooks during a run flushes Unicorn's
+            # translated code, which made long runs many times slower (a hook per call did).
+            known = ck.__dict__.setdefault("return_hooks", set())
+            if 16 * cs + ip not in known:
+                known.add(16 * cs + ip)
+                cpu.hook_add(UC_HOOK_CODE, self.returned, begin=16 * cs + ip, end=16 * cs + ip)
+
+    def returned(self, cpu, address, *_):
+        ck, frame = self.checker, (cpu.reg_read(UC_X86_REG_SP), address)
+        if not ck.bridging and frame in ck.active:
+            ck.active.remove(frame)
 
     def call(self, *args):
         ck, cpu = self.checker, self.checker.dos.cpu
@@ -323,7 +326,7 @@ class Callee:
         ck.bridging, ck.foreign_int = True, None
         try:
             k, ck.c_calls = ck.c_calls, ck.c_calls + 1
-            run_at(ck.dos, self.name, words, ck.limit, ck.call_sps[k] if k < len(ck.call_sps) else 0xfe00)
+            ax, dx = run_at(ck.dos, self.name, words, ck.limit, ck.call_sps[k] if k < len(ck.call_sps) else 0xfe00)
         except (AssertionError, UcError) as error:
             ck.foreign_int = ck.machine.fault(error) or ck.foreign_int
             problem = problem or ck.memory.problem or (
@@ -331,7 +334,8 @@ class Callee:
                 else f"original {self.symbol} did not return (instruction limit or stack)")
         finally:
             ck.bridging = False
-        ax, dx = (cpu.reg_read(r) for r in (UC_X86_REG_AX, UC_X86_REG_DX))
+        if problem:
+            ax, dx = (cpu.reg_read(r) for r in (UC_X86_REG_AX, UC_X86_REG_DX))
         problem = problem or ck.sync_from_dos()
         for value, at, size in scratch:
             ct.memmove(value, bytes(cpu.mem_read(16 * SCRATCH + at, size)), size)

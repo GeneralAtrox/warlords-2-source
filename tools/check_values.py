@@ -10,6 +10,11 @@ import struct
 import sys
 from pathlib import Path
 
+try:  # Unicorn's C entry points: copying a block straight from or into its C buffer, without Python copies.
+    from unicorn.unicorn_py3.unicorn import uclib as UCLIB
+except ImportError:
+    UCLIB = None
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src/modern/warlords2-classic/tests"))
 from compare_dos import Point  # noqa: E402
@@ -83,7 +88,19 @@ class Block(Ref):
         self.start = 16 * seg + off - len(pad)
 
     def write(self, cpu):
-        cpu.mem_write(self.start, bytes(self.c))
+        if UCLIB is None or UCLIB.uc_mem_write(cpu._uch, self.start, self.raw(2), len(self.c)):
+            cpu.mem_write(self.start, bytes(self.c))
+
+    def raw(self, k):
+        """The C buffer as Unicorn's uc_mem_read/uc_mem_write argument k expects it."""
+        if getattr(self, "_raw", None) is None:
+            self._raw = ct.cast(self.c, UCLIB.uc_mem_write.argtypes[k])
+        return self._raw
+
+    def read(self, cpu):
+        """The C copy becomes the original's memory (after an original callee ran on it)."""
+        if UCLIB is None or UCLIB.uc_mem_read(cpu._uch, self.start, self.raw(2), len(self.c)):
+            ct.memmove(self.c, bytes(cpu.mem_read(self.start, len(self.c))), len(self.c))
 
     def first_difference(self, cpu):
         dos, c = bytes(cpu.mem_read(self.start, len(self.c))), bytes(self.c)
@@ -93,6 +110,23 @@ class Block(Ref):
                 where = f"{self.name}[{i - lead}]" if 0 <= i - lead < self.size else f"{self.name} guard {i - lead}"
                 return f"{where} original 0x{a:02x} rebuilt 0x{b:02x}"
         return None
+
+
+def transfer(cpu, blocks, to_cpu, plans={}):
+    """Copy every block's C buffer into the original's memory (to_cpu) or back. A check whose rebuilt C calls
+    original callees tens of thousands of times per case does this around each call, so the Unicorn calls are
+    made straight on cached pointers: about 1 us a block instead of 7."""
+    if UCLIB is None:
+        for block in blocks:
+            block.write(cpu) if to_cpu else block.read(cpu)
+        return
+    key = tuple(map(id, blocks))
+    if key not in plans:
+        plans.clear()  # One case's blocks at a time; the ids of a finished case's blocks may be reused.
+        plans[key] = [(block, block.start, block.raw(2), len(block.c)) for block in blocks]
+    call, uch = (UCLIB.uc_mem_write if to_cpu else UCLIB.uc_mem_read), cpu._uch
+    for block, start, raw, size in plans[key]:
+        assert not call(uch, start, raw, size)
 
 
 class FarPointer:

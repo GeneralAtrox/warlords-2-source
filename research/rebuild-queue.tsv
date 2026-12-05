@@ -87,25 +87,25 @@ rank	pilot	edition	entry	entry_1.02a	entry_1.11	label	bytes	leaf	unbuilt_callees
 86		1.02	4fef:0a4b			FUN_4fef_0a4b	594	yes	0		0	no	game rules	done	G020	far@0x3f8a s0160:0x0000+66	0x3f8a	rebuilt as w2c_randomMapSettleTerrainFlags (round 3 agent q, 2026-12-05); Random-map pass: each flagged tile takes its neighbour mask; a negative workspace byte rolls 1d10 for map byte/tile 7, else the flag becomes byte+1; then 1d10+10 tiles of flag 2 become 0x11 and 1d10+10 of flag 1 become 0x10
 87		1.02	1a8b:0acc			map_distance	24	no	1	unresolved call x1	39	no	game rules	done	G081			rebuilt as w2c_mapDistance (round 3 agent p, 2026-12-05); Stub: far-calls the pointer at ds:0x69b8 (set by start-up to 2012:1199, lordsDistance) with the same four arguments; lordsDistance runs as an original callee.
 88		1.02	4bed:03aa			FUN_4bed_03aa	159	no	2	FUN_24d0_0002 FUN_24d0_0065	22	no	front-end/UI	done	G082		0x3f8a	rebuilt as w2c_drawMiniMapCell (round 3 agent p, 2026-12-05); Draws map cell (x,y) as a 2x2 mini-map block at (2x+400, 2y+30) when ds:0x26c2 is set; colour from the colour block (ds:0x3f8a) by terrain; 24d0:0002 (set colour) and 24d0:0065 (plot) run as original callees.
-89		1.02	4d71:033a			FUN_4d71_033a	117	yes	0		3	no	game rules	open	G083	far@0x3f8a	0x3f8a	
-90		1.02	4c49:0ce7			FUN_4c49_0ce7	195	yes	0		2	no	game rules	open	G084	far@0x3f8a	0x3f8a	
+89		1.02	4d71:033a			FUN_4d71_033a	117	yes	0		3	no	game rules	done	G083	far@0x3f8a	0x3f8a	rebuilt as w2c_markTilesNearTerrain6 (ChatGPT drafting trial, retry, 2026-12-05); GPT retry fixed the spec
+90		1.02	4c49:0ce7			FUN_4c49_0ce7	195	yes	0		2	no	game rules	done	G084	far@0x3f8a	0x3f8a	rebuilt as w2c_convertTile2NearTypes5To7 (ChatGPT drafting trial, retry, 2026-12-05); GPT retry
 91		1.02	4fc9:0029			FUN_4fc9_0029	225	yes	0		2	no	game rules	open	G085	far@0x3f8a	0x3f8a	
-92		1.02	6536:1610			sage_build_offer_list	331	yes	0		2	no	game rules	open	G086			
+92		1.02	6536:1610			sage_build_offer_list	331	yes	0		2	no	game rules	done	G086			rebuilt as w2c_sageBuildOfferList (ChatGPT drafting trial, sonnet fix, 2026-12-05); spec only: FPU patch recipe
 93		1.02	4d71:002e			random_map_smooth_highlands	780	yes	0		2	no	game rules	open	G087	far@0x3f8a	0x3f8a	
 94		1.02	5ad0:11a6			ai_send_hero_party	1053	yes	0		2	no	game rules	open	G088	far@0x40ee	0x40ee 0x5e62	proto: int ai_send_hero_party(int *stack)
 95		1.02	4eb7:060c			FUN_4eb7_060c	1123	yes	0		2	no	game rules	open	G089	far@0x3f8a	0x3f8a	
 96		1.02	4bed:0449			FUN_4bed_0449	39	yes	0		1	no	game rules	open	G090			
-97		1.02	5311:0565			FUN_5311_0565	79	yes	0		1	no	game rules	open	G091			
-98		1.02	5311:0f4b			FUN_5311_0f4b	86	yes	0		1	no	game rules	open	G092			
-99		1.02	57ea:0981			FUN_57ea_0981	189	yes	0		1	no	game rules	open	G093			
+97		1.02	5311:0565			FUN_5311_0565	79	yes	0		1	no	game rules	done	G091			rebuilt as w2c_nearestListedPointDistance (ChatGPT drafting trial, sonnet fix, 2026-12-05); spec only: FPU patch recipe
+98		1.02	5311:0f4b			FUN_5311_0f4b	86	yes	0		1	no	game rules	done	G092			rebuilt as w2c_markNearbyLocations (ChatGPT drafting trial, sonnet fix, 2026-12-05); spec only: FPU patch recipe
+99		1.02	57ea:0981			FUN_57ea_0981	189	yes	0		1	no	game rules	done	G093			rebuilt as w2c_nearestTerrainClassTenDistance (ChatGPT drafting trial, retry, 2026-12-05); GPT retry (and FPU recipe not needed)
 100		1.02	4f5f:04d6			FUN_4f5f_04d6	216	yes	0		1	no	game rules	open	G094	far@0x3f8a	0x3f8a	
-101		1.02	4f5f:05ae			FUN_4f5f_05ae	216	yes	0		1	no	game rules	open	G095	far@0x3f8a	0x3f8a	
+101		1.02	4f5f:05ae			FUN_4f5f_05ae	216	yes	0		1	no	game rules	done	G095	far@0x3f8a	0x3f8a	rebuilt as w2c_expandTerrainFive (ChatGPT drafting trial, sonnet fix, 2026-12-05); spec only: NUL bytes removed from the drv literal
 102		1.02	4d71:03af			FUN_4d71_03af	230	yes	0		1	no	game rules	open	G096	far@0x3f8a	0x3f8a	
 103		1.02	4d71:0495			FUN_4d71_0495	230	yes	0		1	no	game rules	open	G097	far@0x3f8a	0x3f8a	
 104		1.02	57ea:1bab			FUN_57ea_1bab	242	yes	0		1	no	game rules	open	G098			
-105		1.02	5311:0e22			FUN_5311_0e22	297	yes	0		1	no	game rules	open	G099			
+105		1.02	5311:0e22			FUN_5311_0e22	297	yes	0		1	no	game rules	done	G099			rebuilt as w2c_pickDistantSitePair (ChatGPT drafting trial, sonnet fix, 2026-12-05); spec only: FPU patch sites declared pre-patched (checker artifact); GPT C unchanged
 106		1.02	57ea:164e			FUN_57ea_164e	305	yes	0		1	no	game rules	open	G100	far@0x40ee	0x40ee	
-107		1.02	6087:11f8			FUN_6087_11f8	336	yes	0		1	no	game rules	open	G101			
+107		1.02	6087:11f8			FUN_6087_11f8	336	yes	0		1	no	game rules	done	G101			rebuilt as w2c_findNearestVisibleArmyTarget (ChatGPT drafting trial, first, 2026-12-05); passed first time
 108		1.02	6087:0b75			FUN_6087_0b75	382	yes	0		1	no	game rules	open	G102		0x40ee 0x5e62	
 109		1.02	4c49:0087			FUN_4c49_0087	383	yes	0		1	no	game rules	open	G103	far@0x3f8a	0x3f8a	
 110		1.02	5311:08f6			FUN_5311_08f6	393	yes	0		1	no	game rules	open	G104			

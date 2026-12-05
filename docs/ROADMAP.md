@@ -107,3 +107,33 @@ works at two other levels:
 
 One comparison against the original DOS program per playable change, then a short checklist for the
 owner to try. No new per-function test programs or one-off verifier and tracing scripts.
+
+## The decompilation bar (the Warlords III standard)
+
+The user, 2026-12-05: "complete the decompilation to the same standard as Warlords 3". Warlords III's
+reconstruction holds its code to these points, adapted here to a DOS game with no original source:
+
+1. **Every game function is rebuilt in C.** Each indexed 1.02 entry that is game code (not the Borland
+   runtime and memory manager, which are replaced natively) has a C function named in `research/functions.tsv`.
+2. **Every rebuilt function is proven against the original.** The shared checker (`tools/check_function.py`)
+   runs it beside the original 1.02 code and every row in `research/check-specs.tsv` matches. Where 1.02a or
+   1.11 has the same function, it matches there too.
+3. **Every function has a name with evidence.** No `FUN_` labels: each name cites a symbol, a community
+   label confirmed by the code, or the behaviour the checker proved.
+4. **The call graph is complete.** Every call, including calls through stored pointers, resolves to a
+   function (`research/calls.tsv` has no unresolved targets).
+5. **The game plays from the rebuilt code.** The finish line at the top of this page, on the launcher's path.
+
+How far Classic 1.02 is from it (2026-12-05, from `research/functions.tsv` and `research/rebuild-queue.tsv`):
+
+| Point | Now | Total |
+|---|---|---|
+| 1. Game functions with C | 384 (296 from earlier work on the turn model, 88 in block form) | 1,293 (1,593 entries less 300 runtime) |
+| 2. Proven by the checker | 88 (9 more being rechecked) | 1,293 |
+| 3. Named (evidence or community label) | about 600 | 1,593 |
+| 4. Unresolved call targets | 1,141 call records, all nine releases | 0 |
+| 5. Playable | start screen to Begin | a whole match |
+
+Of the 1,293, 812 are front-end and sound routines (rebuilt as native screens, not one by one), and the
+296 older turn-model functions still need block-form versions before the checker can prove them.
+Deluxe (six releases, about 2,440 entries each, 224 with C) follows Classic on the shared code.

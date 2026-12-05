@@ -239,3 +239,6 @@ entry	old_name	block_name	proof
 6087:0efc	w2c_chooseComputerHeroGoal	w2c_chooseComputerHeroGoalBlock	full
 6087:0fda	w2c_findComputerRuin	w2c_findComputerRuinBlock	full
 6087:1348	w2c_findHeroEnemyCity	w2c_findHeroEnemyCityBlock	full
+1555:000a	w2c_testMovement	w2c_testMovementBlock	full
+67cc:0a6b	w2c_applyBattleOutcome	w2c_applyBattleOutcomeBlock	full
+79fa:07ca	w2c_setupCapitals	w2c_setupCapitalsBlock	full

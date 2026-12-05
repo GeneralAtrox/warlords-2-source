@@ -23,7 +23,13 @@ overlay is resident from its first call to the end of the check.
 Null far calls. Start-up code sets far pointers the game later calls (the graphics driver's entries, for one);
 in the checker they hold 0, and a call through one would run the program's start at 1000:0000. Reaching linear
 0 stops the case, naming the return address. A spec may point such a pointer at NOOP (9f00:0000, `xor ax,ax;
-retf`; c4f0:0000 for Deluxe) with a global `drv@ds:0xOFF=fixed(0000009f)` when the call only draws or plays and its result is unused.
+retf`; c4f0:0000 for Deluxe, the same in all six releases) with a global `drv@ds:0xOFF=noop()` (the layout's NOOP, so a
+Classic row also runs on Deluxe; fixed(0000009f) is Classic's) when the call only draws or plays and its result is
+unused.
+
+Deluxe only (check_deluxe.Drivers): INT 64h and INT 66h answer "no driver", port reads a safe value.
+
+Registers. Each case starts with fixed general registers (fresh_registers), so no case depends on the one before.
 
 DOS and BIOS services reached inside original callees: check_dos.py.
 """
@@ -32,8 +38,9 @@ import ctypes as ct
 import struct
 
 from unicorn import UC_HOOK_CODE, UC_HOOK_INTR, UC_HOOK_MEM_WRITE, UcError
-from unicorn.x86_const import (UC_X86_REG_AX, UC_X86_REG_CS, UC_X86_REG_DS, UC_X86_REG_DX, UC_X86_REG_IP,
-                               UC_X86_REG_SP, UC_X86_REG_SS)
+from unicorn.x86_const import (UC_X86_REG_AX, UC_X86_REG_BP, UC_X86_REG_BX, UC_X86_REG_CS, UC_X86_REG_CX,
+                               UC_X86_REG_DI, UC_X86_REG_DS, UC_X86_REG_DX, UC_X86_REG_EFLAGS, UC_X86_REG_ES,
+                               UC_X86_REG_IP, UC_X86_REG_SI, UC_X86_REG_SP, UC_X86_REG_SS)
 
 from check_dos import DosModel, describe
 from check_values import LAYOUT, UCLIB
@@ -89,11 +96,27 @@ class Machine:
         self.patches, self.fpu_sp, self.site = {}, None, -1
         self.stubs = self.read_overlays()
         self.dos = DosModel(checker)
+        self.drivers = checker.drivers(self.cpu)
         self.cpu.hook_add(UC_HOOK_INTR, self.interrupt)
         self.write_hooks = []
         self.watch(True)
         self.cpu.mem_write(16 * LAYOUT.noop, bytes.fromhex("31c0cb"))
         self.cpu.hook_add(UC_HOOK_CODE, self.null_call, begin=0, end=0)
+
+    def reset(self):
+        self.dos.reset()
+        if self.drivers is not None:
+            self.drivers.reset()
+
+    def fresh_registers(self):
+        """Fixed registers at each case's entry: AX, BX, CX, DX, SI, DI and BP 0, ES the data segment, flags 0002h
+        (interrupts off, direction up). An original that reads a register it never set (DX on some paths of
+        applyBattleOutcome, 67cc:1aff) then sees the same value in every case, whatever ran before."""
+        for reg in (UC_X86_REG_AX, UC_X86_REG_BX, UC_X86_REG_CX, UC_X86_REG_DX, UC_X86_REG_SI, UC_X86_REG_DI,
+                    UC_X86_REG_BP):
+            self.cpu.reg_write(reg, 0)
+        self.cpu.reg_write(UC_X86_REG_ES, self.ck.dos.ds)
+        self.cpu.reg_write(UC_X86_REG_EFLAGS, 0x0002)
 
     def null_call(self, cpu, *_):
         sp = 16 * cpu.reg_read(UC_X86_REG_SS) + cpu.reg_read(UC_X86_REG_SP)
@@ -172,6 +195,8 @@ class Machine:
         if "fpu" in ck.setup and 0x34 <= number <= 0x3d:
             self.fpu_sp, self.site = self.interrupted(cpu, number)
             return
+        if self.drivers is not None and self.drivers.answer(cpu, number):
+            return
         if self.inside_callee(cpu) and self.dos.answer(cpu, number):
             return
         ck.foreign_int = self.dos.problem or describe(cpu, number)
@@ -220,5 +245,7 @@ class Machine:
             if inside_fpu:
                 return
             self.fpu_sp = None
+        if address >= LAYOUT.arena_end and ck.memory.mapped_at(address):  # A mapped EMS page is its block.
+            return
         if not any(b.start <= address < b.start + len(b.c) for b in ck.globals):
             ck.stray.append(address)

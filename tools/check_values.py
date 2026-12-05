@@ -28,16 +28,16 @@ class Layout:
     below 80000h; Deluxe's analysis image, with every overlay placed, runs to about B1000h, so a Deluxe check moves
     them above it (check_editions.py) and has a smaller arena. Modules read LAYOUT's fields when they run."""
 
-    def __init__(self, stack, stop, scratch, hseg, noop, arena, arena_end):
+    def __init__(self, stack, stop, scratch, hseg, noop, arena, arena_end, frame=None):
         self.stack, self.stop, self.scratch, self.hseg, self.noop = stack, stop, scratch, hseg, noop
-        self.arena, self.arena_end = arena, arena_end
+        self.arena, self.arena_end, self.frame = arena, arena_end, frame
 
     def use(self, other):
         self.__dict__.update(other.__dict__)
 
 
 CLASSIC_LAYOUT = Layout(0x8000, 0x9000, 0x9c00, 0x9e00, 0x9f00, 0xA0000, 0xF0000)
-DELUXE_LAYOUT = Layout(0xB200, 0xC200, 0xC300, 0xC400, 0xC4F0, 0xC5000, 0xF0000)
+DELUXE_LAYOUT = Layout(0xB200, 0xC200, 0xC300, 0xC400, 0xC4F0, 0xC5000, 0xF0000, frame=0xF0000)  # EMS page frame.
 LAYOUT = Layout(**CLASSIC_LAYOUT.__dict__)  # The layout of the edition being checked (Checker sets it).
 FILL = bytes([0xa7]) * GUARD
 # C type -> (ctypes type, width of the original's result: AL, AX or DX:AX). DOS int is 16 bits.
@@ -215,6 +215,8 @@ def generate_one(text, rng, edge, install):
         return values[edge * (len(values) - 1)] if edge is not None else rng.choice(values)
     if kind == "fixed":
         return bytes.fromhex(body)
+    if kind == "noop" and not body.strip():  # A far pointer to the checker's NOOP (9f00:0000, Deluxe c4f0:0000).
+        return struct.pack("<HH", 0, LAYOUT.noop)
     if kind == "file":
         path, off, n = body.split(",")
         return (install / path.strip()).read_bytes()[int(off, 0):int(off, 0) + int(n, 0)]

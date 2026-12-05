@@ -29,6 +29,8 @@ The original is found through research/functions.tsv (edition, entry, compiled_n
              g@LOCATION=handle(GENERATOR): the global holds a memory handle to a block from GENERATOR;
              handle() holds 0. The 1d28 memory manager is modelled (check_hooks.py): mem_lock returns the
              block, C takes ptr(g) for the block or cell(g) for the pointer that stands for the handle.
+             Deluxe's EMS manager likewise (check_deluxe.py): a word handle, mapped into the F000:0000 frame.
+             g@LOCATION=noop(): a far pointer to the checker's NOOP routine (check_machine.py).
   dos_args   comma-separated words pushed for the original (cdecl, first argument lowest):
              a plain value is one word, far(b) or far(b+N) pushes offset then segment, long(v) two words.
              Blank: inputs in order (integers as words, buffers as far pointers).
@@ -92,11 +94,12 @@ class Checker:
         self.bridging, self.callee_sp, self.bridge_problem, self.blocks = False, None, None, []
         self.call_sps, self.c_calls, self.active = [], 0, []
         self.limit = int(self.setup.get("limit", 2000000))
+        self.drivers = editions.drivers(self)
         self.machine = Machine(self)
         self.lib = ct.CDLL(str(Path(library).resolve()))
         self.function = getattr(self.lib, self.symbol)
         self.function.argtypes, self.function.restype = self.params, self.result[0]
-        self.memory = hooks.MemoryModel(self)
+        self.memory = editions.memory_model(self)
         self.callees = [hooks.Callee(self, text) for text in split(spec.get("originals"), ";")]
 
     def load_code(self, entry):
@@ -161,7 +164,7 @@ class Checker:
         values, blocks, self.globals, self.stray, arena = {}, [], [], [], LAYOUT.arena
         self.far, self.global_names = [], set()
         self.memory.reset()
-        self.machine.dos.reset()
+        self.machine.reset()
         for item in split(self.spec.get("inputs"), ";"):
             name, _, gen = item.partition("=")
             value = generate(gen, rng, edge, self.install)
@@ -233,6 +236,7 @@ class Checker:
         cpu, self.blocks = self.dos.cpu, blocks
         for block in blocks:
             block.write(cpu)
+        self.machine.fresh_registers()  # Nothing carries over from the previous case.
         before = hooks.snapshot(cpu) if self.callees else None
         context = cpu.context_save() if before else None
         self.foreign_int = self.callee_sp = self.bridge_problem = None
@@ -245,6 +249,7 @@ class Checker:
                 f"original used {self.foreign_int}, not checkable" if self.foreign_int is not None
                 else "original did not return (instruction limit or stack)")
         ax, dx = (cpu.reg_read(r) for r in (UC_X86_REG_AX, UC_X86_REG_DX))
+        self.memory.settle(cpu)  # Mapped EMS pages back to their blocks (Deluxe).
         if self.stray:
             at = self.stray[0] - 16 * self.dos.ds
             where = f"ds:0x{at:04x}" if 0 <= at < 0x10000 else f"linear 0x{self.stray[0]:05x}"
@@ -254,7 +259,8 @@ class Checker:
             self.machine.restore(self.machine.carry(before))
             cpu.context_restore(context)  # The same registers, x87 stack and control word too.
         self.memory.phase = "c"
-        self.machine.dos.reset()
+        self.memory.restart()
+        self.machine.reset()
         self.machine.watch(False)
         try:
             result = self.function(*c_args)

@@ -4,7 +4,9 @@ link, without CMake (for MAGNUS).
 Usage: python tools/build_compare_dll.py OUTPUT_DIR [--family classic|deluxe] [--vcvars PATH_TO_vcvars64.bat]
 Compiles the sources CMakeLists.txt lists for the warlords2_classic_compare target (Deluxe: the
 warlords2_deluxe_objects library, which holds the block-form pilot_dx.c) and exports every defined external
-w2c_ or w2d_ function (a .def file made from dumpbin /symbols), as WINDOWS_EXPORT_ALL_SYMBOLS does.
+w2c_ or w2d_ function (a .def file made from dumpbin /symbols), as WINDOWS_EXPORT_ALL_SYMBOLS does. File lists go
+to cl and link through @ response files and to dumpbin in batches, so a long source list does not overflow the
+command line (cmd.exe stops at 8191 characters).
 """
 import argparse
 import os
@@ -46,15 +48,17 @@ def main():
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     files, name = " ".join(f'"{s}"' for s in sources(args.family)), f"warlords2_{args.family}_compare"
-    msvc(f'cl /nologo /c /O2 /MD /W3 /std:c11 /D_CRT_SECURE_NO_WARNINGS /DW2C_COMPARE /I"{TREES[args.family]}" {files}',
+    (out / "sources.rsp").write_text(files + "\n", encoding="utf-8")
+    msvc(f'cl /nologo /c /O2 /MD /W3 /std:c11 /D_CRT_SECURE_NO_WARNINGS /DW2C_COMPARE /I"{TREES[args.family]}" @sources.rsp',
          out, args.vcvars)
     objects = sorted(out.glob("*.obj"))
-    listing = msvc("dumpbin /nologo /symbols " + " ".join(f'"{o.name}"' for o in objects), out, args.vcvars)
+    listing = "".join(msvc("dumpbin /nologo /symbols " + " ".join(f'"{o.name}"' for o in objects[i:i + 40]), out,
+                           args.vcvars) for i in range(0, len(objects), 40))
     exports = sorted({m.group(1) for m in re.finditer(r"SECT\w+\s+notype \(\)\s+External\s+\|\s+(w2[cd]_\w+)", listing)})
     (out / f"{name}.def").write_text("EXPORTS\n" + "".join(f"    {e}\n" for e in exports))
-    msvc(f"link /nologo /DLL /DEF:{name}.def /OUT:{name}.dll "
-         + " ".join(f'"{o.name}"' for o in objects), out, args.vcvars)
-    for o in objects:
+    (out / "objects.rsp").write_text("\n".join(f'"{o.name}"' for o in objects) + "\n", encoding="utf-8")
+    msvc(f"link /nologo /DLL /DEF:{name}.def /OUT:{name}.dll @objects.rsp", out, args.vcvars)
+    for o in [*objects, out / "sources.rsp", out / "objects.rsp"]:
         o.unlink()
     print(f"{out / (name + '.dll')}: {len(exports)} functions exported")
 

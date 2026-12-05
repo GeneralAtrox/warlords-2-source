@@ -17,7 +17,8 @@ MemoryModel answers the 1d28 memory-manager calls game code makes, in the origin
     must list it). With none declared, mem_lock answers one shared block at abs:10000:0x20 (linear 0xf0020, the
     BIOS ROM area, which no code or overlay occupies; it was abs:8000:0x20 inside the overlays' segments until
     2026-12-05, where a callee's writes through it could overwrite overlay code).
-  Deluxe has no model: its checks have no memory manager entries and refuse handle() globals.
+  Deluxe's EMS manager is modelled the same way by check_deluxe.DeluxeMemory (a subclass): word handles, a
+  page frame at F000:0000.
   Not modelled: the other 1d28 routines (resize, EMS, file swap, compaction), which game code outside the
   front end does not call.
 
@@ -82,23 +83,23 @@ class HandleSlot:
 
     def __init__(self, model, name, place, data, arena):
         if not model.entries:
-            raise SpecError("handle() globals need the Classic 1d28 memory manager")
+            raise SpecError("handle() globals need a modelled memory manager")
         self.model = model
         self.target = Block(name, arena >> 4, GUARD, data or b"", True)
         self.target.far = self
         self.value = model.add(self.target) if data is not None else (0, 0)
-        self.slot = Block(name + " handle", *place, struct.pack("<HH", *self.value), False)
+        self.slot = Block(name + " handle", *place, model.pack(self.value), False)
         self.cell = ct.c_void_p(ct.addressof(self.target.c) + GUARD if data is not None else None)
 
     def sync(self, resolve=None):
         value = self.model.handle_of(self.cell.value)
         if value is None:
             return f"rebuilt {self.slot.name} holds a pointer that is not the start of a handle's block"
-        self.slot.c[:] = struct.pack("<HH", *value)
+        self.slot.c[:] = self.model.pack(value)
         return None
 
     def back(self, lookup):
-        value = struct.unpack("<HH", bytes(self.slot.c))
+        value = self.model.unpack(bytes(self.slot.c))
         block = self.model.handles.get(value)
         if value != (0, 0) and block is None:
             return f"original callee left {self.slot.name} at an unknown handle"
@@ -110,9 +111,6 @@ class MemoryModel:
     def __init__(self, checker):
         dos, cpu = checker.dos, checker.dos.cpu
         self.entries = {}
-        if dos.lock is None:  # Deluxe: the 1d28 manager is Classic's; handle() globals are refused.
-            self.reset()
-            return
         self.entries = manager_entries(checker.edition, dos.lock)
         if self.entries["unlock"] != dos.unlock:
             raise SpecError("mem_unlock is not where compare_dos.py found it")
@@ -121,13 +119,35 @@ class MemoryModel:
         dos.lock_hook = self.on_lock
         for name, handler in (("alloc", self.on_alloc), ("free", self.on_free), ("unlock", self.on_unlock)):
             cpu.hook_add(UC_HOOK_CODE, handler, begin=self.entries[name], end=self.entries[name])
+        self.c_hooks(checker)
+        self.reset()
+
+    def c_hooks(self, checker):
         self.c_alloc = ct.CFUNCTYPE(ct.c_void_p, ct.c_uint32)(self.c_allocate)
         self.c_free = ct.CFUNCTYPE(None, ct.c_void_p)(self.c_release)
         setter = getattr(checker.lib, "w2c_blockHooks", None)
         if setter is not None:
             setter.argtypes, setter.restype = [type(self.c_alloc), type(self.c_free)], None
             setter(self.c_alloc, self.c_free)
-        self.reset()
+
+    # A handle global's bytes, and the page frame of a manager that has one (check_deluxe.py); none in Classic.
+    def pack(self, value):
+        return struct.pack("<HH", *value)
+
+    def unpack(self, data):
+        return struct.unpack("<HH", data)
+
+    def settle(self, cpu):
+        pass
+
+    def enter(self, cpu):
+        pass
+
+    def restart(self):
+        pass
+
+    def mapped_at(self, address):
+        return False
 
     def reset(self):
         self.handles, self.allocs, self.arena, self.strict, self.spare = {}, [], LAYOUT.arena_end, False, []
@@ -162,9 +182,10 @@ class MemoryModel:
         if self.strict and value not in self.handles:
             self.fail(cpu, f"original unlocks handle {value[1]:04x}:{value[0]:04x}, not a handle global in the spec")
 
-    def on_alloc(self, cpu, *_):
-        low, high, _flags = arguments(cpu, 3)
-        size = low | high << 16
+    def on_alloc(self, cpu, *_, size=None):
+        if size is None:
+            low, high, _flags = arguments(cpu, 3)
+            size = low | high << 16
         if self.phase == "dos":
             block = Block(f"allocation {len(self.allocs)}", self.arena >> 4, GUARD, bytes(size), True)
             self.arena += (len(block.c) + 15) & ~15
@@ -244,8 +265,9 @@ def snapshot(cpu):
 def memory_difference(original, rebuilt, blocks):
     """First byte outside the stack, the arena, the scratch area and the blocks where the two runs differ."""
     stack, scratch = 16 * LAYOUT.stack, 16 * LAYOUT.scratch
+    frame = [(LAYOUT.frame, LAYOUT.frame + 0x10000)] if LAYOUT.frame else []  # Deluxe's EMS page frame.
     skip = sorted([(stack, stack + 0x10000), (scratch, scratch + 0x1000), (LAYOUT.arena, LAYOUT.arena_end)]
-                  + [(b.start, b.start + len(b.c)) for b in blocks])
+                  + frame + [(b.start, b.start + len(b.c)) for b in blocks])
     at = 0
     for lo, hi in skip + [(MEMORY, MEMORY)]:
         if at < lo and original[at:lo] != rebuilt[at:lo]:
@@ -331,6 +353,7 @@ class Callee:
                 place, at = (LAYOUT.scratch, at), at + 16
             words += [place[1] & 0xffff, place[0]]
         problem = ck.sync_to_dos()
+        ck.memory.enter(cpu)
         ck.bridging, ck.foreign_int = True, None
         try:
             k, ck.c_calls = ck.c_calls, ck.c_calls + 1
@@ -342,6 +365,7 @@ class Callee:
                 else f"original {self.symbol} did not return (instruction limit or stack)")
         finally:
             ck.bridging = False
+            ck.memory.settle(cpu)
         if problem:
             ax, dx = (cpu.reg_read(r) for r in (UC_X86_REG_AX, UC_X86_REG_DX))
         problem = problem or ck.sync_from_dos()

@@ -14,8 +14,9 @@ calls rewritten to the instructions the emulator patches in on first use. It is 
 DGROUP input.json gives, as src/modern/warlords2-deluxe/verify_originals.py does; x87 instructions run on
 Unicorn's FPU (control word 037Fh), so `setup fpu` is ignored and an emulator interrupt left in the code stops the
 case. The image runs to about B1000h, so the checker's stack, STOP, scratch, NOOP and argument arena move above it
-(check_values.DELUXE_LAYOUT; the arena is AC000h bytes). Not modelled for Deluxe: the 1d28 memory manager
-(handle() globals are refused) and calls.tsv-driven overlay loading (nothing is left to load).
+(check_values.DELUXE_LAYOUT; the arena is 2B000h bytes, the EMS page frame F0000h-FFFFFh). Deluxe's EMS memory
+manager, the sound and network drivers and port I/O: check_deluxe.py. Not needed for Deluxe: calls.tsv-driven
+overlay loading (nothing is left to load).
 
 The function's entry in a Deluxe edition, first found of: the spec's entries column (EDITION=SSSS:OOOO); the
 research/functions.tsv row of that edition whose compiled_name is the spec's name; for a Classic row (w2c_), the
@@ -39,6 +40,8 @@ import struct
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_16
 from unicorn.x86_const import UC_X86_REG_AX, UC_X86_REG_CS, UC_X86_REG_FPCW, UC_X86_REG_IP, UC_X86_REG_SP
 
+import check_deluxe
+import check_hooks
 from check_machine import run_far
 from check_values import CLASSIC_LAYOUT, DELUXE_LAYOUT, LAYOUT, ROOT, SpecError, split
 from compare_dos import Original, VERSIONS
@@ -113,6 +116,15 @@ def open_original(ck, research):
         raise SpecError(f"Deluxe {ck.edition} executable or analysis image hash mismatch")
     ck.dos = DeluxeOriginal(flat, int(info["dgroup"], 16))
     ck.setup.pop("fpu", None)
+
+
+def memory_model(ck):
+    return check_deluxe.DeluxeMemory(ck) if family(ck.edition) == "deluxe" else check_hooks.MemoryModel(ck)
+
+
+def drivers(ck):
+    """A function making the Deluxe driver and port model for a CPU; Classic has none (returns None)."""
+    return check_deluxe.Drivers if family(ck.edition) == "deluxe" else (lambda cpu: None)
 
 
 def label_entries(ck):

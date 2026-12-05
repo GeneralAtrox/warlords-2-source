@@ -662,7 +662,7 @@ warlords2-classic	1.02	4bed:0449	FUN_4bed_0449				39
 warlords2-classic	1.02	4bed:0470	FUN_4bed_0470			w2c_clampMapPoint	62
 warlords2-classic	1.02	4bed:04ae	FUN_4bed_04ae			w2c_wanderMapPoint	257
 warlords2-classic	1.02	4c49:0000	FUN_4c49_0000				135
-warlords2-classic	1.02	4c49:0087	FUN_4c49_0087				383
+warlords2-classic	1.02	4c49:0087	FUN_4c49_0087			w2c_setPlayerMapCoordinates	383
 warlords2-classic	1.02	4c49:0206	FUN_4c49_0206			w2c_mapWorkspaceOrderCornerPairs	243
 warlords2-classic	1.02	4c49:02f9	FUN_4c49_02f9				718
 warlords2-classic	1.02	4c49:05c7	FUN_4c49_05c7				672
@@ -679,10 +679,10 @@ warlords2-classic	1.02	4c49:10bd	FUN_4c49_10bd			w2c_mapWorkspaceShoreTile	192
 warlords2-classic	1.02	4c49:117d	FUN_4c49_117d			w2c_mapWorkspaceNeighbourIsTile7	120
 warlords2-classic	1.02	4c49:11f5	terrain_near			w2c_terrainNear	123
 warlords2-classic	1.02	4d71:0000	random_map_highlands				46
-warlords2-classic	1.02	4d71:002e	random_map_smooth_highlands				780
+warlords2-classic	1.02	4d71:002e	random_map_smooth_highlands			w2c_randomMapSmoothHighlands	780
 warlords2-classic	1.02	4d71:033a	FUN_4d71_033a			w2c_markTilesNearTerrain6	117
-warlords2-classic	1.02	4d71:03af	FUN_4d71_03af				230
-warlords2-classic	1.02	4d71:0495	FUN_4d71_0495				230
+warlords2-classic	1.02	4d71:03af	FUN_4d71_03af			w2c_randomMapSeedTileFive	230
+warlords2-classic	1.02	4d71:0495	FUN_4d71_0495			w2c_scatterSeedTilesOnLand	230
 warlords2-classic	1.02	4d71:057b	random_map_link_nodes			w2c_linkRandomMapNodes	341
 warlords2-classic	1.02	4d71:06d2	random_map_draw_ridges				434
 warlords2-classic	1.02	4d71:0884	FUN_4d71_0884				111
@@ -693,17 +693,17 @@ warlords2-classic	1.02	4d71:09a7	FUN_4d71_09a7				922
 warlords2-classic	1.02	4e47:0000	random_map_forests				31
 warlords2-classic	1.02	4e47:001f	FUN_4e47_001f			w2c_mapWorkspaceSetLandTarget	122
 warlords2-classic	1.02	4e47:0099	FUN_4e47_0099			w2c_mapWorkspaceCountReached	28
-warlords2-classic	1.02	4e47:00b5	FUN_4e47_00b5				804
-warlords2-classic	1.02	4e47:03d9	FUN_4e47_03d9				776
+warlords2-classic	1.02	4e47:00b5	FUN_4e47_00b5			w2c_randomMapGrowTileFourPatch	804
+warlords2-classic	1.02	4e47:03d9	FUN_4e47_03d9			w2c_fillTerrainFourGaps	776
 warlords2-classic	1.02	4eb7:0000	FUN_4eb7_0000				93
 warlords2-classic	1.02	4eb7:005d	FUN_4eb7_005d				1455
-warlords2-classic	1.02	4eb7:060c	FUN_4eb7_060c				1123
+warlords2-classic	1.02	4eb7:060c	FUN_4eb7_060c			w2c_smoothMapTerrain	1123
 warlords2-classic	1.02	4f5f:0000	FUN_4f5f_0000				68
 warlords2-classic	1.02	4f5f:0044	random_map_walk_line				1170
-warlords2-classic	1.02	4f5f:04d6	FUN_4f5f_04d6				216
+warlords2-classic	1.02	4f5f:04d6	FUN_4f5f_04d6			w2c_randomMapSmoothTileFiveToSix	216
 warlords2-classic	1.02	4f5f:05ae	FUN_4f5f_05ae			w2c_expandTerrainFive	216
 warlords2-classic	1.02	4fc9:0000	random_map_marshes				41
-warlords2-classic	1.02	4fc9:0029	FUN_4fc9_0029				225
+warlords2-classic	1.02	4fc9:0029	FUN_4fc9_0029			w2c_scatterTerrainAroundPoint	225
 warlords2-classic	1.02	4fc9:010a	random_map_one_marsh				315
 warlords2-classic	1.02	4fef:0000	FUN_4fef_0000				20
 warlords2-classic	1.02	4fef:0014	FUN_4fef_0014				72
@@ -726,7 +726,7 @@ warlords2-classic	1.02	5132:006b	FUN_5132_006b			w2c_rollSideStartValues	48
 warlords2-classic	1.02	513d:0000	FUN_513d_0000				58
 warlords2-classic	1.02	513d:003a	auto_str_03d_is_inhabited_by				594
 warlords2-classic	1.02	513d:028c	FUN_513d_028c			w2c_collectCityTopLeftTiles	165
-warlords2-classic	1.02	513d:0331	FUN_513d_0331				690
+warlords2-classic	1.02	513d:0331	FUN_513d_0331			w2c_placeRandomCitySite	690
 warlords2-classic	1.02	513d:05e3	FUN_513d_05e3			w2c_registerCityTilesFromMap	166
 warlords2-classic	1.02	513d:0689	FUN_513d_0689				615
 warlords2-classic	1.02	513d:08f0	FUN_513d_08f0				195
@@ -742,10 +742,10 @@ warlords2-classic	1.02	513d:1c1d	FUN_513d_1c1d			w2c_grantCapitalUnitType	268
 warlords2-classic	1.02	5311:0000	FUN_5311_0000				357
 warlords2-classic	1.02	5311:0165	FUN_5311_0165				145
 warlords2-classic	1.02	5311:01f6	FUN_5311_01f6				449
-warlords2-classic	1.02	5311:03c3	FUN_5311_03c3				418
+warlords2-classic	1.02	5311:03c3	FUN_5311_03c3			w2c_pickFarthestSiteIndex	418
 warlords2-classic	1.02	5311:0565	FUN_5311_0565			w2c_nearestListedPointDistance	79
 warlords2-classic	1.02	5311:05b4	FUN_5311_05b4				834
-warlords2-classic	1.02	5311:08f6	FUN_5311_08f6				393
+warlords2-classic	1.02	5311:08f6	FUN_5311_08f6			w2c_pickSpacedCityCandidate	393
 warlords2-classic	1.02	5311:0a7f	FUN_5311_0a7f			w2c_mapWorkspaceTileIs457	81
 warlords2-classic	1.02	5311:0ad0	FUN_5311_0ad0			w2c_randomNearbyTileIs457	182
 warlords2-classic	1.02	5311:0b86	FUN_5311_0b86				150
@@ -825,9 +825,9 @@ warlords2-classic	1.02	57ea:0f46	FUN_57ea_0f46			send_ruin_scout	354
 warlords2-classic	1.02	57ea:10a8	FUN_57ea_10a8			w2c_findScoutAssault	579
 warlords2-classic	1.02	57ea:12eb	FUN_57ea_12eb			visit_scout_temple	662
 warlords2-classic	1.02	57ea:1581	FUN_57ea_1581				205
-warlords2-classic	1.02	57ea:164e	FUN_57ea_164e				305
+warlords2-classic	1.02	57ea:164e	FUN_57ea_164e			w2c_pickNearbyCitySite	305
 warlords2-classic	1.02	57ea:177f	FUN_57ea_177f			w2c_findRuinAllySearch	1068
-warlords2-classic	1.02	57ea:1bab	FUN_57ea_1bab				242
+warlords2-classic	1.02	57ea:1bab	FUN_57ea_1bab			w2c_markTargetNearFlaggedTile	242
 warlords2-classic	1.02	57ea:1c9d	FUN_57ea_1c9d			w2c_findFlaggedNeighbour	155
 warlords2-classic	1.02	59bf:0000	ai_phase_evaluate			w2c_evaluateComputerCities	435
 warlords2-classic	1.02	59bf:01b3	FUN_59bf_01b3			w2c_reviewAssaultSuppliers	1682

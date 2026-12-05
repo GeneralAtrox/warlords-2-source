@@ -100,227 +100,227 @@ rank	pilot	edition	entry	entry_1.02a	entry_1.11	label	bytes	leaf	unbuilt_callees
 99		1.02	558d:0000			ai_phase_diplomacy	2129	yes	0		1	no	game rules	done	G093		0x40ee	rebuilt as w2c_aiDiplomacyPhase (checker widening, 2026-12-05); was set aside in round 3, 2026-12-05: Checker cannot run the original callees: pickAssaultOpponent (5f19:0e04) calls game_turn through an overlay stub that executes INT 3Fh (overlay not resident) on every path, the original's own cancelAssault call (563e:066d) hits the same stub, and claimNearbyRegion's first floating-point code patches itself (CD 3x to 9B) so the rebuilt side then runs a stale translation. Case with 0x11c = 0 only agrees. AI diplomacy phase (relations bits at 0x153b, enemy pick, per-side tallies); C drafted, needs overlay 5f19/563e resident or pick and cancel rebuilt in block form
 100		1.02	67cc:2065			advisor_simulate_wins	67	yes	0		1	no	game rules	done	G094			rebuilt as w2c_advisorSimulateWins (checker widening, 2026-12-05); was set aside in round 3, 2026-12-05: The original callee auto_ui_being_attacked (67cc:124a) is the whole front-end fight and calls INT 21h; the checker stops on case 0. It also always returns the null far pointer, so the original reads the interrupt-table word at 0000:0006, which has no native meaning. C written but unverified. Runs the attack 19 times and returns half the count of runs where the word +6 of the returned pointer is positive.
 101		1.02	7563:0000			hero_offer_check	508	yes	0		2	no	game rules	done	G033			rebuilt as w2c_heroOfferCheck (checker widening, 2026-12-05); was set aside in round 3, 2026-12-05: Checker artefact, not a C difference: the function and 600 cases match except the first case that rolls dice. With an original callee in the spec the checker also compares memory outside the blocks; the original's first dice call patches the x87 emulator stubs (linear 0x1b5d..0x1b6f) and the rebuilt side, restored from the snapshot, runs a stale translation cache and never repatches. Fix in the checker: flush the translation cache after restoring the snapshot. Rows ...Start and ...Blocked match 600 cases. Compare-build rolls through the original dice (W2C_ROLL in pilot_r.h) so the rest can be checked. Decides whether the current side is offered a hero: turn 1 at the start point, else needs under 40 hero armies (type 0x1c), fewer own than 5 (6 with 40+ cities), gold at least dice(1,400,300) (1,600,1000 if it has one), dice(1,30)<=6; picks the dice(1,city count)-th city, via ai_hero_city for a computer side. Calls game_turn, city_at, countCitiesOwned as original callees.
-102		1.02	4fc9:0029			FUN_4fc9_0029	225	yes	0		2	no	game rules	open	G095	far@0x3f8a	0x3f8a	
-103		1.02	4d71:002e			random_map_smooth_highlands	780	yes	0		2	no	game rules	open	G096	far@0x3f8a	0x3f8a	
-104		1.02	5ad0:11a6			ai_send_hero_party	1053	yes	0		2	no	game rules	open	G097	far@0x40ee	0x40ee 0x5e62	proto: int ai_send_hero_party(int *stack)
-105		1.02	4eb7:060c			FUN_4eb7_060c	1123	yes	0		2	no	game rules	open	G098	far@0x3f8a	0x3f8a	
-106		1.02	4bed:0449			FUN_4bed_0449	39	yes	0		1	no	game rules	open	G099			
-107		1.02	4f5f:04d6			FUN_4f5f_04d6	216	yes	0		1	no	game rules	open	G100	far@0x3f8a	0x3f8a	
-108		1.02	4d71:03af			FUN_4d71_03af	230	yes	0		1	no	game rules	open	G101	far@0x3f8a	0x3f8a	
-109		1.02	4d71:0495			FUN_4d71_0495	230	yes	0		1	no	game rules	open	G102	far@0x3f8a	0x3f8a	
-110		1.02	57ea:1bab			FUN_57ea_1bab	242	yes	0		1	no	game rules	open	G103			
-111		1.02	57ea:164e			FUN_57ea_164e	305	yes	0		1	no	game rules	open	G104	far@0x40ee	0x40ee	
-112		1.02	6087:0b75			FUN_6087_0b75	382	yes	0		1	no	game rules	open	G105		0x40ee 0x5e62	
-113		1.02	4c49:0087			FUN_4c49_0087	383	yes	0		1	no	game rules	open	G106	far@0x3f8a	0x3f8a	
-114		1.02	5311:08f6			FUN_5311_08f6	393	yes	0		1	no	game rules	open	G107			
-115		1.02	5311:03c3			FUN_5311_03c3	418	yes	0		1	no	game rules	open	G108			
-116		1.02	513d:0331			FUN_513d_0331	690	yes	0		1	no	game rules	open	G021	far@0x3f8a s0168:0x157d+113	0x3f8a	
-117		1.02	4e47:03d9			FUN_4e47_03d9	776	yes	0		1	no	game rules	open	G109	far@0x3f8a	0x3f8a	
-118		1.02	4e47:00b5			FUN_4e47_00b5	804	yes	0		1	no	game rules	open	G110	far@0x3f8a	0x3f8a	
-119		1.02	4fef:005c			FUN_4fef_005c	10	no	1	400f:001f@400f:001f	1	no	game rules	open	G111			
-120		1.02	6f8c:0d39			FUN_6f8c_0d39	15	no	1	FUN_6f8c_0cbf	1	no	game rules	open	G112			
-121		1.02	5132:0000			FUN_5132_0000	20	no	1	FUN_513d_0689	1	no	game rules	open	G113			
-122		1.02	828e:07f0			FUN_828e_07f0	22	no	1	FUN_828e_08cd	0	no	game rules	open	G114			
-123		1.02	828e:0899			FUN_828e_0899	26	no	1	FUN_828e_08cd	1	no	game rules	open	G115			
-124		1.02	828e:08b3			FUN_828e_08b3	26	no	1	FUN_828e_099e	1	no	game rules	open	G116			
-125		1.02	4d71:098c			FUN_4d71_098c	27	no	1	FUN_4d71_09a7	1	no	game rules	open	G117			
-126		1.02	4fc9:0000			random_map_marshes	41	no	1	random_map_one_marsh@4fc9:010a	1	no	game rules	open	G118			
-127		1.02	4d71:0962			FUN_4d71_0962	42	no	1	FUN_4d71_09a7	1	no	game rules	open	G119			
-128		1.02	67cc:04f7			FUN_67cc_04f7	43	no	1	city_capture_dialog@63fa:0000	1	no	game rules	open	G120			
-129		1.02	59bf:0c92			FUN_59bf_0c92	49	no	1	FUN_5db9_056c	0	no	game rules	open	G093			
-130		1.02	828e:07bf			FUN_828e_07bf	49	no	1	FUN_828e_08cd	1	no	game rules	open	G121			
-131		1.02	828e:0806			FUN_828e_0806	49	no	1	FUN_828e_08cd	2	no	game rules	open	G122			
-132		1.02	828e:0837			FUN_828e_0837	49	no	1	FUN_828e_099e	1	no	game rules	open	G123			
-133		1.02	828e:0868			FUN_828e_0868	49	no	1	FUN_828e_099e	2	no	game rules	open	G124			
-134		1.02	513d:0000			FUN_513d_0000	58	no	1	FUN_513d_0331	1	no	game rules	open	G021		0x3f8a	
-135		1.02	5db9:056c			FUN_5db9_056c	77	no	1	auto_str_no_room_ai_memory@5db9:04c5	4	no	game rules	open	G093			
-136		1.02	7087:14f4			FUN_7087_14f4	80	no	1	armytype_lock@7087:1128	8	no	game rules	open	G125		0x447c	
-137		1.02	4d71:0884			FUN_4d71_0884	111	no	1	FUN_4d71_09a7	1	no	game rules	open	G126			
-138		1.02	4d71:08f3			FUN_4d71_08f3	111	no	1	FUN_4d71_09a7	1	no	game rules	open	G127			
-139		1.02	5db9:0656			FUN_5db9_0656	126	no	1	auto_str_no_room_ai_data@5db9:05e6	13	no	game rules	open	G128		0x40ea	
-140		1.02	7087:142c			armytype_get_stats	128	no	1	armytype_lock@7087:1128	1	no	game rules	open	G129		0x447c	
-141		1.02	5ca7:00ca			FUN_5ca7_00ca	148	no	1	FUN_5ca7_10a1	1	no	game rules	open	G130			
-142		1.02	5311:0b86			FUN_5311_0b86	150	no	1	FUN_5311_0c1c	1	no	game rules	open	G131			
-143		1.02	7087:138f			armytype_get_stats_price	157	no	1	armytype_lock@7087:1128	2	no	game rules	open	G129		0x447c	
-144		1.02	5ad0:10e3			ai_phase_specials	195	no	1	ai_send_hero_party@5ad0:11a6	1	no	game rules	open	G132	far@0x40ee	0x40ee	
-145		1.02	5ca7:0000			FUN_5ca7_0000	202	no	1	FUN_5ca7_10a1	1	no	game rules	open	G031			
-146		1.02	5db9:0af2			ai_rebuilding	223	no	1	ai_buy_production_type@5db9:0bd1	1	no	game rules	open	G133		0x40ee	
-147		1.02	7563:0579			hero_check_promotions	249	no	1	hero_promote@7563:0672	2	no	game rules	open	G134			
-148		1.02	4c49:0a0e			FUN_4c49_0a0e	254	no	1	FUN_4c49_0dd0	2	no	game rules	open	G135	far@0x3f8a	0x3f8a	
-149		1.02	4fc9:010a			random_map_one_marsh	315	no	1	FUN_4fc9_0029	1	no	game rules	open	G136	far@0x3f8a	0x3f8a	
-150		1.02	5ad0:0458			ai_phase_move_explore	421	no	1	ai_send_hero_party@5ad0:11a6	1	no	game rules	open	G097			
-151		1.02	4c49:0867			FUN_4c49_0867	423	no	1	FUN_4bed_0449	1	no	game rules	open	G137	far@0x3f8a	0x3f8a	
-152		1.02	5311:01f6			FUN_5311_01f6	449	no	1	FUN_5311_03c3	1	no	game rules	open	G138	far@0x3f8a s0160:0x0000+66	0x3f8a	
-153		1.02	7563:031b			hero_recruit	470	no	1	hero_brings_allies@7563:01fc	2	no	game rules	open	G033	s0160:0x0000+66		
-154		1.02	6087:0cf3			auto_str_quest_city_going_dist	521	no	1	FUN_623c_170c	1	no	game rules	open	G139		0x40ee 0x5e62	
-155		1.02	513d:003a			auto_str_03d_is_inhabited_by	594	no	1	random_map_progress@4bed:01ff	1	no	game rules	open	G140	far@0x3f8a	0x3f8a	
-156		1.02	513d:0689			FUN_513d_0689	615	no	1	FUN_513d_08f0	1	no	game rules	open	G016	far@0x3f8a s0168:0x157d+113	0x3f8a	
-157		1.02	5311:05b4			FUN_5311_05b4	834	no	1	FUN_5311_08f6	1	no	game rules	open	G020	far@0x3f8a s0160:0x0000+66	0x3f8a	
-158		1.02	4d71:09a7			FUN_4d71_09a7	922	no	1	FUN_4c49_0dd0	4	no	game rules	open	G141	far@0x3f8a	0x3f8a	
-159		1.02	513d:0ce0			random_map_cities	1060	no	1	random_map_city_production@513d:161d	1	no	game rules	open	G142			
-160		1.02	4f5f:0044			random_map_walk_line	1170	no	1	FUN_4c49_0dd0	1	no	game rules	open	G143	far@0x3f8a	0x3f8a	proto: void random_map_walk_line(int kind)
-161		1.02	4eb7:005d			FUN_4eb7_005d	1455	no	1	FUN_4c49_0dd0	2	no	game rules	open	G144	far@0x3f8a	0x3f8a	
-162		1.02	4fef:0464			FUN_4fef_0464	1511	no	1	FUN_4fc9_0029	0	no	game rules	open	G145	far@0x3f8a s0160:0x0000+66	0x3f8a	
-163		1.02	6f8c:0caf			FUN_6f8c_0caf	16	no	2	FUN_6f8c_0d39 FUN_6f8c_0d48	1	no	game rules	open	G146			
-164		1.02	4fef:0000			FUN_4fef_0000	20	no	2	4030:0054@4030:0054 FUN_4fef_005c	1	no	game rules	open	G147			
-165		1.02	7563:0301			FUN_7563_0301	26	no	2	hero_recruit@7563:031b load_hero_name@7563:0c67	1	no	game rules	open	G148			
-166		1.02	4e47:0000			random_map_forests	31	no	2	FUN_4e47_00b5 FUN_4e47_03d9	1	no	game rules	open	G149			
-167		1.02	4c49:0daa			FUN_4c49_0daa	38	no	2	FUN_4eb7_005d FUN_4eb7_060c	1	no	game rules	open	G150			
-168		1.02	4f5f:0000			FUN_4f5f_0000	68	no	2	FUN_4f5f_04d6 random_map_walk_line@4f5f:0044	1	no	game rules	open	G151		0x3f8a	
-169		1.02	5311:0165			FUN_5311_0165	145	no	2	FUN_5311_01f6 FUN_5311_05b4	1	no	game rules	open	G152			
-170		1.02	5db9:0bd1			ai_buy_production_type	178	no	2	armytype_get_stats_price@7087:138f armytype_lock@7087:1128	1	no	game rules	open	G153	far@0x40ee s0168:0x157d+113	0x40ee	
-171		1.02	4c49:0b0e			FUN_4c49_0b0e	473	no	2	FUN_4c49_0a0e FUN_4c49_0dd0	1	no	game rules	open	G154	far@0x3f8a	0x3f8a	
-172		1.02	4c49:05c7			FUN_4c49_05c7	672	no	2	FUN_4c49_0a0e FUN_4c49_0b0e	1	no	game rules	open	G155		0x3f8a	
-173		1.02	513d:161d			random_map_city_production	1314	no	2	armytype_get_stats@7087:142c armytype_lock@7087:1128	1	no	game rules	open	G156	s0168:0x157d+113	0x3f8a	proto: void random_map_city_production(int city, int value)
-174		1.02	623c:0da9			save_ai_data	86	no	3	FUN_5db9_056c auto_str_no_room_ai_data@5db9:05e6 write@170b:004e	1	no	game rules	open	G157			
-175		1.02	4eb7:0000			FUN_4eb7_0000	93	no	3	FUN_4eb7_005d FUN_4eb7_060c random_map_smooth_highlands@4d71:002e	1	no	game rules	open	G158		0x3f8a	
-176		1.02	5311:0000			FUN_5311_0000	357	no	4	FUN_4fef_0000 FUN_5311_0165 FUN_5311_0b86 random_map_progress@4bed:01ff	1	no	game rules	open	G020	far@0x3f8a s0160:0x0000+66	0x3f8a 0x3f92	
-177		1.02	4c49:0000			FUN_4c49_0000	135	no	5	FUN_4c49_0087 FUN_4c49_02f9 FUN_4c49_05c7 FUN_4c49_0867 FUN_4c49_0daa	1	no	game rules	open	G159			
-178		1.02	4fef:0014			FUN_4fef_0014	72	no	7	4014:002c@4014:002c 4090:003b@4090:003b 40f9:002f@40f9:002f 40f9:009d@40f9:009d FUN_5132_0000 random_map_cities@513d:0ce0 random_map_progress@4bed:01ff	1	no	game rules	open	G160			
-179		1.02	4bed:011c			random_map_generate	153	no	12	FUN_4c49_0000 FUN_4eb7_0000 FUN_4f5f_0000 FUN_4fef_0014 FUN_513d_0000 FUN_5311_0000 auto_file_x_scn@4fef:1001 auto_str_03d_is_inhabited_by@513d:003a random_map_forests@4e47:0000 random_map_highlands@4d71:0000 random_map_marshes@4fc9:0000 random_map_progress@4bed:01ff	1	no	game rules	open	G161			
-180		1.02	540d:0000			auto_file_current_sgn	259	no	3	close@170b:003a open@170b:0006 read@170b:006d	1	no	game rules	set aside	R001			set aside in round 2, 2026-12-04: file and C-library work (sprintf, open, read, close, strcpy, strcmp) with stack-local buffers; not a plain function the checker can run looks up a map position in the autosave sgn file and builds the file-name strings
-181		1.02	540d:0103			auto_file_x_sgn	161	no	7	FUN_1d28_01d5 FUN_1d28_050d close@170b:003a filelength@170b:00a9 open@170b:0006 read@170b:006d write@170b:004e	1	no	game rules	set aside	R002			set aside in round 2, 2026-12-04: file I/O (sprintf, open, filelength, read, write, close) plus allocator FUN_1d28_01d5/050d; copies a file in memory, checker has no file or heap model
-182		1.02	57ea:1581			FUN_57ea_1581	205	yes	0		1	no	game rules	set aside	R003		0x5e62	set aside in round 3, 2026-12-05, retried 2026-12-05 (checker widening): the C in pilot_r.c matches 100 cases (computer sides, observing off, so select_army_group and the end-of-move redraw draw nothing; spec row kept in .work/checker-t/specs-setaside.tsv), then move_stack_to's step animation (1a8b:04c8 place_stack_at_step: 251d:008a screen refresh and 22bf savebm in a clock-timed loop) divides by zero at 22bf:0250 on screen state the checker does not set up. Needs move_stack_to in block form or a modelled screen. Sets an army's target, selects its group, marches the stack and clears its flags
-183		1.02	6f8c:0cbf			FUN_6f8c_0cbf	60	yes	0		1	no	game rules	set aside	R004			set aside in round 2, 2026-12-04: not a plain function: a fragment that uses its caller's BP frame and DI (no prologue) and recurses into itself Mid-function piece of 6f8c (picks a random tile near city DI with dice(1,3,-2), retries up to 20 times until map flag 0x10 clear); needs its parent function.
-184		1.02	6f8c:0cfd			FUN_6f8c_0cfd	5	yes	0		1	no	game rules	set aside	R005			set aside in round 2, 2026-12-04, re-examined 2026-12-05: not a function. 6f8c:0cfd is inside the instructions mov dx,0x168; mov es,dx at 6f8c:0cfb (part of the fragment 6f8c:0cbf), so no far call can reach it (it is no overlay entry); the call map's one caller, 7f77:04c6, is the near call e8 84 09 to 7f77:0e4d inside its own segment. Ghidra shows an empty function
-185		1.02	6f8c:0d48			FUN_6f8c_0d48	7	yes	0		1	no	game rules	set aside	R006			set aside in round 2, 2026-12-04: 7-byte fragment: mov ax,[bp-0xc]; retf with no prologue, reads the caller's stack frame; not a function the checker can call
-186		1.02	21e2:0007			FUN_21e2_0007	1	yes	0		1	no	front-end/UI	front-end — reserved	R007			UI/start-up segment 21e2; same code as Ghidra label FUN_21b5_02d7 (another image address)
-187		1.02	2372:13e9			FUN_2372_13e9	1	yes	0		1	no	front-end/UI	front-end — reserved	R008			UI/start-up segment 2372
-188		1.02	17be:0b0a			FUN_17be_0b0a	2	yes	0		1	no	front-end/UI	front-end — reserved	R009			UI/start-up segment 17be
-189		1.02	17be:07f3			caseD_2	3	yes	0		0	no	front-end/UI	front-end — reserved	R010			UI/start-up segment 17be
-190		1.02	18a9:01f4			FUN_18a9_01f4	5	yes	0		0	no	front-end/UI	front-end — reserved	R011			UI/start-up segment 18a9
-191		1.02	79de:004f			FUN_79de_004f	5	yes	0		1	no	front-end/UI	front-end — reserved	R012			UI/start-up segment 79de
-192		1.02	7dda:0cf7			FUN_7dda_0cf7	5	yes	0		0	no	sound	front-end — reserved	R013			UI/start-up segment 7dda
-193		1.02	7dda:0cfc			FUN_7dda_0cfc	5	yes	0		1	no	sound	front-end — reserved	R014			UI/start-up segment 7dda
-194		1.02	7ecb:0a16			FUN_7ecb_0a16	5	yes	0		0	no	front-end/UI	front-end — reserved	R015			UI/start-up segment 7ecb
-195		1.02	22bf:0004			FUN_22bf_0004	6	yes	0		1	no	front-end/UI	front-end — reserved	R016			UI/start-up segment 22bf; same code as Ghidra label FUN_229d_0224 (another image address)
-196		1.02	255e:040b			music_is_loaded	7	yes	0		2	no	sound	front-end — reserved	R017			UI/start-up segment 255e
-197		1.02	22bf:0b2a			FUN_22bf_0b2a	8	yes	0		1	no	front-end/UI	front-end — reserved	R018			UI/start-up segment 22bf
-198		1.02	54f6:08bf			FUN_54f6_08bf	8	yes	0		5	no	front-end/UI	front-end — reserved	R019			UI/start-up segment 54f6
-199		1.02	89e0:0000			FUN_89e0_0000	10	yes	0		2	no	front-end/UI	front-end — reserved	R020			UI/start-up segment 89e0; same code as Ghidra label FUN_8961_07f0 (another image address)
-200		1.02	177b:0015			FUN_177b_0015	11	yes	0		0	no	front-end/UI	front-end — reserved	R021			UI/start-up segment 177b
-201		1.02	255e:02a0			FUN_255e_02a0	11	yes	0		1	no	sound	front-end — reserved	R022			UI/start-up segment 255e
-202		1.02	7dda:0b53			FUN_7dda_0b53	12	yes	0		0	no	sound	front-end — reserved	R023			UI/start-up segment 7dda
-203		1.02	7dda:0ceb			FUN_7dda_0ceb	12	yes	0		0	no	sound	front-end — reserved	R024			UI/start-up segment 7dda
-204		1.02	18a9:01e7			FUN_18a9_01e7	13	yes	0		1	no	front-end/UI	front-end — reserved	R025			listed in FRONTEND.md
-205		1.02	1e68:003a			FUN_1e68_003a	13	yes	0		1	no	front-end/UI	front-end — reserved	R026			UI/start-up segment 1e68
-206		1.02	255e:0775			music_enable	13	yes	0		1	no	sound	front-end — reserved	R027			UI/start-up segment 255e
-207		1.02	1e68:000a			FUN_1e68_000a	14	yes	0		3	no	front-end/UI	front-end — reserved	R028			UI/start-up segment 1e68
+102		1.02	4fc9:0029			FUN_4fc9_0029	225	yes	0		2	no	game rules	done	G095	far@0x3f8a	0x3f8a	rebuilt as w2c_scatterTerrainAroundPoint (round 4 agent u, 2026-12-05); 1d5+3 times offsets (x,y) by 1d3 times one of the 8 neighbour deltas (ws+0xbc), clamps, turns a tile 7 there into 8 and redraws it on the mini-map.
+103		1.02	4d71:002e			random_map_smooth_highlands	780	yes	0		2	no	game rules	done	G096	far@0x3f8a	0x3f8a	rebuilt as w2c_randomMapSmoothHighlands (round 4 agent w, 2026-12-05); smooths the random map's tile 5/6/7 terrain: 7 enclosed by 6 or 5 becomes that, 6 next to 3 becomes 7, then closes diagonal 6 pairs by dice(1,10); redraws each change
+104		1.02	4eb7:060c			FUN_4eb7_060c	1123	yes	0		2	no	game rules	done	G097	far@0x3f8a	0x3f8a	rebuilt as w2c_smoothMapTerrain (round 4 agent u, 2026-12-05); Three map-smoothing passes: 5/6/7 tiles with at least 3 of 4 side neighbours 2/3 become 2; isolated 3 (no 5/6/7 within 8 neighbours) becomes 2; diagonal water gaps get a 3 on one land corner by 1d10; each change redrawn on the mini-map (w2c_drawMiniMapCell); ws is the far pointer ds:0x3f8a, tiles at +0x6120.
+105		1.02	4f5f:04d6			FUN_4f5f_04d6	216	yes	0		1	no	game rules	done	G098	far@0x3f8a	0x3f8a	rebuilt as w2c_randomMapSmoothTileFiveToSix (round 4 agent w, 2026-12-05); turns every inner tile 5 with at least three orthogonal tile-6 neighbours into 6, redrawing each on the mini-map
+106		1.02	4d71:03af			FUN_4d71_03af	230	yes	0		1	no	game rules	done	G099	far@0x3f8a	0x3f8a	rebuilt as w2c_randomMapSeedTileFive (round 4 agent w, 2026-12-05); seeds ws+0x36 random tile-7 cells as tile 5, appending a 14-byte record (x, y, 1, 0) at +0x5dd6 counted by +0x611e, and redraws each
+107		1.02	4d71:0495			FUN_4d71_0495	230	yes	0		1	no	game rules	done	G100	far@0x3f8a	0x3f8a	rebuilt as w2c_scatterSeedTilesOnLand (round 4 agent v, 2026-12-05); Count times: rolls random map cells until one is type 7, makes it type 6, appends a 14-byte record (x, y, 2, 0) at +0x5dd6 and draws it on the mini-map.
+108		1.02	57ea:1bab			FUN_57ea_1bab	242	yes	0		1	no	game rules	done	G101			rebuilt as w2c_markTargetNearFlaggedTile (round 4 agent v, 2026-12-05); If the army is within distance 3 of (x,y) (2 when ds:0x5dfc is 2) and, for a flag-0x1000 army, (x,y) is in a port city, sets *state=1 and the outputs to (x,y) when a 3x3 neighbour has map flag 0x20.
+109		1.02	57ea:164e			FUN_57ea_164e	305	yes	0		1	no	game rules	done	G102	far@0x40ee	0x40ee	rebuilt as w2c_pickNearbyCitySite (round 4 agent u, 2026-12-05); For an army (record 0x16 from map +0x8880) picks the city whose map tile kind (table 3c04:0x710) is 10 and AI flag bit 0 set (ds:0x40ee +0x11e) with least map_distance+1d10; writes its x-1,y-1; returns 1 or 0.
+110		1.02	4c49:0087			FUN_4c49_0087	383	yes	0		1	no	game rules	done	G103	far@0x3f8a	0x3f8a	rebuilt as w2c_setPlayerMapCoordinates (round 4 agent v, 2026-12-05); Sets a player's two map points (+0x244/+0x254): copies of the start points when the player's word +0x2c is at most 2, otherwise each start point moved by -10 x the offset pair, wandered (16 faces, edge snap), marked type 7 and drawn on the mini-map.
+111		1.02	5311:08f6			FUN_5311_08f6	393	yes	0		1	no	game rules	done	G104			rebuilt as w2c_pickSpacedCityCandidate (round 4 agent u, 2026-12-05); Picks among count candidate points (words x +0, y +0x64, marked +0x12c, city distance +0x190, marked distance +0x1f4) the unmarked one at least 10 from a marked one with the best 30-cityDistance (min 0) + 1d15+1; fills the distance tables first via map_distance; returns index or -1.
+112		1.02	5311:03c3			FUN_5311_03c3	418	yes	0		1	no	game rules	done	G105			rebuilt as w2c_pickFarthestSiteIndex (round 4 agent w, 2026-12-05); picks the best of 50 candidate sites by 30 minus city distance plus dice(1,15,1) among unmarked used sites; computes city and marked-site distances (map distance), returns index or -1; args: r, sites, cityBlock
+113		1.02	513d:0331			FUN_513d_0331	690	yes	0		1	no	game rules	done	G021	far@0x3f8a s0168:0x157d+113	0x3f8a	rebuilt as w2c_placeRandomCitySite (round 4 agent u, 2026-12-05); Draws x=1d0x66+5, y=1d0x92+5 until the 2x2 block (offsets ds:0x2c4/0x2cc) is clear of tiles 2,3,5,6,10 and of tile 10 nearby, takes it at once after four tries or when tile 3 is beside it; appends x,y to the city records (3c04:0x157b count, 0x157d records), marks four tiles 10 and redraws them.
+114		1.02	4e47:03d9			FUN_4e47_03d9	776	yes	0		1	no	game rules	done	G106	far@0x3f8a	0x3f8a	rebuilt as w2c_fillTerrainFourGaps (round 4 agent v, 2026-12-05); Random-map pass: a type 7 tile with 3+ type 4 side neighbours becomes 4 (counted at +0x1f52, drawn); then diagonal type 4 pairs with type 3/5/7 on the other diagonal get one corner turned to 4 by dice(1,10) < 5. The original passes the caller's DI as dice's adjustment by accident (callerDi argument).
+115		1.02	4e47:00b5			FUN_4e47_00b5	804	yes	0		1	no	game rules	done	G107	far@0x3f8a	0x3f8a	rebuilt as w2c_randomMapGrowTileFourPatch (round 4 agent w, 2026-12-05); grows one patch of tile 4 over tile 7 on the random map: 8 arms with side branches, clamped, each change redrawn on the mini-map and counted at workspace +0x1f52; args: r, workspace, miniMapOn, terrain
+116		1.02	4e47:0000			random_map_forests	31	yes	0		1	no	game rules	open	G108			
+117		1.02	4bed:0449			FUN_4bed_0449	39	yes	0		1	no	game rules	open	G109			
+118		1.02	513d:0000			FUN_513d_0000	58	yes	0		1	no	game rules	open	G021		0x3f8a	
+119		1.02	4fc9:010a			random_map_one_marsh	315	yes	0		1	no	game rules	open	G110	far@0x3f8a	0x3f8a	
+120		1.02	5311:01f6			FUN_5311_01f6	449	yes	0		1	no	game rules	open	G111	far@0x3f8a s0160:0x0000+66	0x3f8a	
+121		1.02	5311:05b4			FUN_5311_05b4	834	yes	0		1	no	game rules	open	G020	far@0x3f8a s0160:0x0000+66	0x3f8a	
+122		1.02	4fef:0464			FUN_4fef_0464	1511	yes	0		0	no	game rules	open	G112	far@0x3f8a s0160:0x0000+66	0x3f8a	
+123		1.02	4fef:005c			FUN_4fef_005c	10	no	1	400f:001f@400f:001f	1	no	game rules	open	G113			
+124		1.02	6f8c:0d39			FUN_6f8c_0d39	15	no	1	FUN_6f8c_0cbf	1	no	game rules	open	G114			
+125		1.02	5132:0000			FUN_5132_0000	20	no	1	FUN_513d_0689	1	no	game rules	open	G115			
+126		1.02	828e:07f0			FUN_828e_07f0	22	no	1	FUN_828e_08cd	0	no	game rules	open	G116			
+127		1.02	828e:0899			FUN_828e_0899	26	no	1	FUN_828e_08cd	1	no	game rules	open	G117			
+128		1.02	828e:08b3			FUN_828e_08b3	26	no	1	FUN_828e_099e	1	no	game rules	open	G118			
+129		1.02	4d71:098c			FUN_4d71_098c	27	no	1	FUN_4d71_09a7	1	no	game rules	open	G119			
+130		1.02	4c49:0daa			FUN_4c49_0daa	38	no	1	FUN_4eb7_005d	1	no	game rules	open	G120			
+131		1.02	4fc9:0000			random_map_marshes	41	no	1	random_map_one_marsh@4fc9:010a	1	no	game rules	open	G121			
+132		1.02	4d71:0962			FUN_4d71_0962	42	no	1	FUN_4d71_09a7	1	no	game rules	open	G122			
+133		1.02	67cc:04f7			FUN_67cc_04f7	43	no	1	city_capture_dialog@63fa:0000	1	no	game rules	open	G123			
+134		1.02	59bf:0c92			FUN_59bf_0c92	49	no	1	FUN_5db9_056c	0	no	game rules	open	G093			
+135		1.02	828e:07bf			FUN_828e_07bf	49	no	1	FUN_828e_08cd	1	no	game rules	open	G124			
+136		1.02	828e:0806			FUN_828e_0806	49	no	1	FUN_828e_08cd	2	no	game rules	open	G125			
+137		1.02	828e:0837			FUN_828e_0837	49	no	1	FUN_828e_099e	1	no	game rules	open	G126			
+138		1.02	828e:0868			FUN_828e_0868	49	no	1	FUN_828e_099e	2	no	game rules	open	G127			
+139		1.02	4f5f:0000			FUN_4f5f_0000	68	no	1	random_map_walk_line@4f5f:0044	1	no	game rules	open	G128		0x3f8a	
+140		1.02	5db9:056c			FUN_5db9_056c	77	no	1	auto_str_no_room_ai_memory@5db9:04c5	4	no	game rules	open	G093			
+141		1.02	7087:14f4			FUN_7087_14f4	80	no	1	armytype_lock@7087:1128	8	no	game rules	open	G129		0x447c	
+142		1.02	4eb7:0000			FUN_4eb7_0000	93	no	1	FUN_4eb7_005d	1	no	game rules	open	G130		0x3f8a	
+143		1.02	4d71:0884			FUN_4d71_0884	111	no	1	FUN_4d71_09a7	1	no	game rules	open	G131			
+144		1.02	4d71:08f3			FUN_4d71_08f3	111	no	1	FUN_4d71_09a7	1	no	game rules	open	G132			
+145		1.02	5db9:0656			FUN_5db9_0656	126	no	1	auto_str_no_room_ai_data@5db9:05e6	13	no	game rules	open	G133		0x40ea	
+146		1.02	7087:142c			armytype_get_stats	128	no	1	armytype_lock@7087:1128	1	no	game rules	open	G134		0x447c	
+147		1.02	5ca7:00ca			FUN_5ca7_00ca	148	no	1	FUN_5ca7_10a1	1	no	game rules	open	G135			
+148		1.02	5311:0b86			FUN_5311_0b86	150	no	1	FUN_5311_0c1c	1	no	game rules	open	G136			
+149		1.02	7087:138f			armytype_get_stats_price	157	no	1	armytype_lock@7087:1128	2	no	game rules	open	G134		0x447c	
+150		1.02	5ad0:10e3			ai_phase_specials	195	no	1	ai_send_hero_party@5ad0:11a6	1	no	game rules	open	G137	far@0x40ee	0x40ee	
+151		1.02	5ca7:0000			FUN_5ca7_0000	202	no	1	FUN_5ca7_10a1	1	no	game rules	open	G031			
+152		1.02	5db9:0af2			ai_rebuilding	223	no	1	ai_buy_production_type@5db9:0bd1	1	no	game rules	open	G138		0x40ee	
+153		1.02	7563:0579			hero_check_promotions	249	no	1	hero_promote@7563:0672	2	no	game rules	open	G139			
+154		1.02	4c49:0a0e			FUN_4c49_0a0e	254	no	1	FUN_4c49_0dd0	2	no	game rules	open	G140	far@0x3f8a	0x3f8a	
+155		1.02	5ad0:0458			ai_phase_move_explore	421	no	1	ai_send_hero_party@5ad0:11a6	1	no	game rules	open	G141			
+156		1.02	4c49:0867			FUN_4c49_0867	423	no	1	FUN_4bed_0449	1	no	game rules	open	G142	far@0x3f8a	0x3f8a	
+157		1.02	7563:031b			hero_recruit	470	no	1	hero_brings_allies@7563:01fc	2	no	game rules	open	G033	s0160:0x0000+66		
+158		1.02	6087:0cf3			auto_str_quest_city_going_dist	521	no	1	FUN_623c_170c	1	no	game rules	open	G143		0x40ee 0x5e62	
+159		1.02	513d:003a			auto_str_03d_is_inhabited_by	594	no	1	random_map_progress@4bed:01ff	1	no	game rules	open	G144	far@0x3f8a	0x3f8a	
+160		1.02	513d:0689			FUN_513d_0689	615	no	1	FUN_513d_08f0	1	no	game rules	open	G016	far@0x3f8a s0168:0x157d+113	0x3f8a	
+161		1.02	4d71:09a7			FUN_4d71_09a7	922	no	1	FUN_4c49_0dd0	4	no	game rules	open	G145	far@0x3f8a	0x3f8a	
+162		1.02	513d:0ce0			random_map_cities	1060	no	1	random_map_city_production@513d:161d	1	no	game rules	open	G146			
+163		1.02	4f5f:0044			random_map_walk_line	1170	no	1	FUN_4c49_0dd0	1	no	game rules	open	G147	far@0x3f8a	0x3f8a	proto: void random_map_walk_line(int kind)
+164		1.02	4eb7:005d			FUN_4eb7_005d	1455	no	1	FUN_4c49_0dd0	2	no	game rules	open	G148	far@0x3f8a	0x3f8a	
+165		1.02	6f8c:0caf			FUN_6f8c_0caf	16	no	2	FUN_6f8c_0d39 FUN_6f8c_0d48	1	no	game rules	open	G149			
+166		1.02	4fef:0000			FUN_4fef_0000	20	no	2	4030:0054@4030:0054 FUN_4fef_005c	1	no	game rules	open	G150			
+167		1.02	7563:0301			FUN_7563_0301	26	no	2	hero_recruit@7563:031b load_hero_name@7563:0c67	1	no	game rules	open	G151			
+168		1.02	5311:0165			FUN_5311_0165	145	no	2	FUN_5311_01f6 FUN_5311_05b4	1	no	game rules	open	G152			
+169		1.02	5db9:0bd1			ai_buy_production_type	178	no	2	armytype_get_stats_price@7087:138f armytype_lock@7087:1128	1	no	game rules	open	G153	far@0x40ee s0168:0x157d+113	0x40ee	
+170		1.02	4c49:0b0e			FUN_4c49_0b0e	473	no	2	FUN_4c49_0a0e FUN_4c49_0dd0	1	no	game rules	open	G154	far@0x3f8a	0x3f8a	
+171		1.02	4c49:05c7			FUN_4c49_05c7	672	no	2	FUN_4c49_0a0e FUN_4c49_0b0e	1	no	game rules	open	G155		0x3f8a	
+172		1.02	513d:161d			random_map_city_production	1314	no	2	armytype_get_stats@7087:142c armytype_lock@7087:1128	1	no	game rules	open	G156	s0168:0x157d+113	0x3f8a	proto: void random_map_city_production(int city, int value)
+173		1.02	623c:0da9			save_ai_data	86	no	3	FUN_5db9_056c auto_str_no_room_ai_data@5db9:05e6 write@170b:004e	1	no	game rules	open	G157			
+174		1.02	4c49:0000			FUN_4c49_0000	135	no	4	FUN_4c49_02f9 FUN_4c49_05c7 FUN_4c49_0867 FUN_4c49_0daa	1	no	game rules	open	G158			
+175		1.02	5311:0000			FUN_5311_0000	357	no	4	FUN_4fef_0000 FUN_5311_0165 FUN_5311_0b86 random_map_progress@4bed:01ff	1	no	game rules	open	G020	far@0x3f8a s0160:0x0000+66	0x3f8a 0x3f92	
+176		1.02	4fef:0014			FUN_4fef_0014	72	no	7	4014:002c@4014:002c 4090:003b@4090:003b 40f9:002f@40f9:002f 40f9:009d@40f9:009d FUN_5132_0000 random_map_cities@513d:0ce0 random_map_progress@4bed:01ff	1	no	game rules	open	G159			
+177		1.02	4bed:011c			random_map_generate	153	no	12	FUN_4c49_0000 FUN_4eb7_0000 FUN_4f5f_0000 FUN_4fef_0014 FUN_513d_0000 FUN_5311_0000 auto_file_x_scn@4fef:1001 auto_str_03d_is_inhabited_by@513d:003a random_map_forests@4e47:0000 random_map_highlands@4d71:0000 random_map_marshes@4fc9:0000 random_map_progress@4bed:01ff	1	no	game rules	open	G160			
+178		1.02	540d:0000			auto_file_current_sgn	259	no	3	close@170b:003a open@170b:0006 read@170b:006d	1	no	game rules	set aside	R001			set aside in round 2, 2026-12-04: file and C-library work (sprintf, open, read, close, strcpy, strcmp) with stack-local buffers; not a plain function the checker can run looks up a map position in the autosave sgn file and builds the file-name strings
+179		1.02	540d:0103			auto_file_x_sgn	161	no	7	FUN_1d28_01d5 FUN_1d28_050d close@170b:003a filelength@170b:00a9 open@170b:0006 read@170b:006d write@170b:004e	1	no	game rules	set aside	R002			set aside in round 2, 2026-12-04: file I/O (sprintf, open, filelength, read, write, close) plus allocator FUN_1d28_01d5/050d; copies a file in memory, checker has no file or heap model
+180		1.02	57ea:1581			FUN_57ea_1581	205	yes	0		1	no	game rules	set aside	R003		0x5e62	set aside in round 3, 2026-12-05, retried 2026-12-05 (checker widening): the C in pilot_r.c matches 100 cases (computer sides, observing off, so select_army_group and the end-of-move redraw draw nothing; spec row kept in .work/checker-t/specs-setaside.tsv), then move_stack_to's step animation (1a8b:04c8 place_stack_at_step: 251d:008a screen refresh and 22bf savebm in a clock-timed loop) divides by zero at 22bf:0250 on screen state the checker does not set up. Needs move_stack_to in block form or a modelled screen. Sets an army's target, selects its group, marches the stack and clears its flags
+181		1.02	5ad0:11a6			ai_send_hero_party	1053	yes	0		2	no	game rules	set aside	R003		0x40ee 0x5e62	set aside in round 4, 2026-12-05: The march/order callees (issue_city_order 623c:0ae7 via stack_movement_mode, move_stack_to 1a8b:0001) redraw the map and load picture files; with the in-flight DOS model the original still does not return in 60M instructions (with the committed checker it stops on INT 21h). Only the no-target half is checked (spec w2c_aiSendHeroParty_noTarget, 200 cases match); scoring and the order/march tail are written from the disassembly but unchecked.; proto: int ai_send_hero_party(int *stack)
+182		1.02	6087:0b75			FUN_6087_0b75	382	yes	0		1	no	game rules	set aside	R004		0x40ee 0x5e62	set aside in round 4, 2026-12-05: reads an uninitialised stack word: it compares a byte of the AI scenario block with [bp-2], a local never written (garbage on the stack, not part of the 0x1e-byte army list buffer filled by collectStackAtTileByOrder), so a rebuild cannot match it; the rest is mapDistance, collectStackAtTileByOrder, nearestArmyDistance, gameTurn, issue_city_order, marchComputerStack
+183		1.02	6f8c:0cbf			FUN_6f8c_0cbf	60	yes	0		1	no	game rules	set aside	R005			set aside in round 2, 2026-12-04: not a plain function: a fragment that uses its caller's BP frame and DI (no prologue) and recurses into itself Mid-function piece of 6f8c (picks a random tile near city DI with dice(1,3,-2), retries up to 20 times until map flag 0x10 clear); needs its parent function.
+184		1.02	6f8c:0cfd			FUN_6f8c_0cfd	5	yes	0		1	no	game rules	set aside	R006			set aside in round 2, 2026-12-04, re-examined 2026-12-05: not a function. 6f8c:0cfd is inside the instructions mov dx,0x168; mov es,dx at 6f8c:0cfb (part of the fragment 6f8c:0cbf), so no far call can reach it (it is no overlay entry); the call map's one caller, 7f77:04c6, is the near call e8 84 09 to 7f77:0e4d inside its own segment. Ghidra shows an empty function
+185		1.02	6f8c:0d48			FUN_6f8c_0d48	7	yes	0		1	no	game rules	set aside	R007			set aside in round 2, 2026-12-04: 7-byte fragment: mov ax,[bp-0xc]; retf with no prologue, reads the caller's stack frame; not a function the checker can call
+186		1.02	21e2:0007			FUN_21e2_0007	1	yes	0		1	no	front-end/UI	front-end — reserved	R008			UI/start-up segment 21e2; same code as Ghidra label FUN_21b5_02d7 (another image address)
+187		1.02	2372:13e9			FUN_2372_13e9	1	yes	0		1	no	front-end/UI	front-end — reserved	R009			UI/start-up segment 2372
+188		1.02	17be:0b0a			FUN_17be_0b0a	2	yes	0		1	no	front-end/UI	front-end — reserved	R010			UI/start-up segment 17be
+189		1.02	17be:07f3			caseD_2	3	yes	0		0	no	front-end/UI	front-end — reserved	R011			UI/start-up segment 17be
+190		1.02	18a9:01f4			FUN_18a9_01f4	5	yes	0		0	no	front-end/UI	front-end — reserved	R012			UI/start-up segment 18a9
+191		1.02	79de:004f			FUN_79de_004f	5	yes	0		1	no	front-end/UI	front-end — reserved	R013			UI/start-up segment 79de
+192		1.02	7dda:0cf7			FUN_7dda_0cf7	5	yes	0		0	no	sound	front-end — reserved	R014			UI/start-up segment 7dda
+193		1.02	7dda:0cfc			FUN_7dda_0cfc	5	yes	0		1	no	sound	front-end — reserved	R015			UI/start-up segment 7dda
+194		1.02	7ecb:0a16			FUN_7ecb_0a16	5	yes	0		0	no	front-end/UI	front-end — reserved	R016			UI/start-up segment 7ecb
+195		1.02	22bf:0004			FUN_22bf_0004	6	yes	0		1	no	front-end/UI	front-end — reserved	R017			UI/start-up segment 22bf; same code as Ghidra label FUN_229d_0224 (another image address)
+196		1.02	255e:040b			music_is_loaded	7	yes	0		2	no	sound	front-end — reserved	R018			UI/start-up segment 255e
+197		1.02	22bf:0b2a			FUN_22bf_0b2a	8	yes	0		1	no	front-end/UI	front-end — reserved	R019			UI/start-up segment 22bf
+198		1.02	54f6:08bf			FUN_54f6_08bf	8	yes	0		5	no	front-end/UI	front-end — reserved	R020			UI/start-up segment 54f6
+199		1.02	89e0:0000			FUN_89e0_0000	10	yes	0		2	no	front-end/UI	front-end — reserved	R021			UI/start-up segment 89e0; same code as Ghidra label FUN_8961_07f0 (another image address)
+200		1.02	177b:0015			FUN_177b_0015	11	yes	0		0	no	front-end/UI	front-end — reserved	R022			UI/start-up segment 177b
+201		1.02	255e:02a0			FUN_255e_02a0	11	yes	0		1	no	sound	front-end — reserved	R023			UI/start-up segment 255e
+202		1.02	7dda:0b53			FUN_7dda_0b53	12	yes	0		0	no	sound	front-end — reserved	R024			UI/start-up segment 7dda
+203		1.02	7dda:0ceb			FUN_7dda_0ceb	12	yes	0		0	no	sound	front-end — reserved	R025			UI/start-up segment 7dda
+204		1.02	18a9:01e7			FUN_18a9_01e7	13	yes	0		1	no	front-end/UI	front-end — reserved	R026			listed in FRONTEND.md
+205		1.02	1e68:003a			FUN_1e68_003a	13	yes	0		1	no	front-end/UI	front-end — reserved	R027			UI/start-up segment 1e68
+206		1.02	255e:0775			music_enable	13	yes	0		1	no	sound	front-end — reserved	R028			UI/start-up segment 255e
+207		1.02	1e68:000a			FUN_1e68_000a	14	yes	0		3	no	front-end/UI	front-end — reserved	R029			UI/start-up segment 1e68
 208		1.02	8611:0e59			FUN_8611_0e59	15	yes	0		0	no	front-end/UI	front-end — reserved	R003			UI/start-up segment 8611
-209		1.02	152a:0251			FUN_152a_0251	17	yes	0		1	no	front-end/UI	front-end — reserved	R029			listed in FRONTEND.md
-210		1.02	22bf:029b			FUN_22bf_029b	17	yes	0		0	no	front-end/UI	front-end — reserved	R030	ds:0x355a+309		UI/start-up segment 22bf
-211		1.02	1e68:0047	1e74:0043	1f57:003f	FUN_1e68_0047	18	yes	0		1	no	front-end/UI	front-end — reserved	R031			UI/start-up segment 1e68
-212		1.02	24b0:01f0			FUN_24b0_01f0	18	yes	0		1	no	front-end/UI	front-end — reserved	R032	far@0x7049	0x7049	UI/start-up segment 24b0
-213		1.02	2133:001e			FUN_2133_001e	19	yes	0		0	no	front-end/UI	front-end — reserved	R033			UI/start-up segment 2133
-214		1.02	17be:0430	17c0:0430	1800:0440	FUN_17be_0430	20	yes	0		1	no	front-end/UI	front-end — reserved	R034			UI/start-up segment 17be
-215		1.02	2012:09cf			FUN_2012_09cf	20	yes	0		5	no	front-end/UI	front-end — reserved	R035			UI/start-up segment 2012
-216		1.02	1ecc:0337			FUN_1ecc_0337	21	yes	0		1	no	front-end/UI	front-end — reserved	R036			UI/start-up segment 1ecc
-217		1.02	2012:0306	2011:02f8	20fb:030b	FUN_2012_0306	22	yes	0		0	no	front-end/UI	front-end — reserved	R037			UI/start-up segment 2012
-218		1.02	21e2:0a78			FUN_21e2_0a78	22	yes	0		1	no	front-end/UI	front-end — reserved	R038		0x7049	UI/start-up segment 21e2
-219		1.02	22bf:0abd			FUN_22bf_0abd	23	yes	0		3	no	front-end/UI	front-end — reserved	R039			UI/start-up segment 22bf
-220		1.02	7ae8:0198			FUN_7ae8_0198	23	yes	0		3	no	front-end/UI	front-end — reserved	R040			UI/start-up segment 7ae8
-221		1.02	2012:09e3	2011:09bb	20fb:0a19	FUN_2012_09e3	24	yes	0		2	no	front-end/UI	front-end — reserved	R041			UI/start-up segment 2012
-222		1.02	22bf:0af4			FUN_22bf_0af4	24	yes	0		13	no	front-end/UI	front-end — reserved	R042			listed in FRONTEND.md
-223		1.02	1997:05f1			FUN_1997_05f1	25	yes	0		0	no	front-end/UI	front-end — reserved	R043			UI/start-up segment 1997
-224		1.02	18a9:01cd	18ac:01ce	18ef:01c4	FUN_18a9_01cd	26	yes	0		1	no	front-end/UI	front-end — reserved	R044			UI/start-up segment 18a9
-225		1.02	177b:0020	177b:0020		FUN_177b_0020	29	yes	0		5	no	front-end/UI	front-end — reserved	R045			UI/start-up segment 177b
-226		1.02	7721:0e25			FUN_7721_0e25	29	yes	0		3	no	front-end/UI	front-end — reserved	R046			UI/start-up segment 7721
-227		1.02	7721:0e42			FUN_7721_0e42	29	yes	0		3	no	front-end/UI	front-end — reserved	R047			UI/start-up segment 7721
-228		1.02	7204:1de4			FUN_7204_1de4	30	yes	0		2	no	front-end/UI	front-end — reserved	R048			UI/start-up segment 7204
-229		1.02	6d51:1225	6d1c:1225	6fd7:123d	FUN_6d51_1225	31	yes	0		1	no	front-end/UI	front-end — reserved	R049			UI/start-up segment 6d51
-230		1.02	216d:000e		2258:0008	FUN_216d_000e	32	yes	0		30	no	front-end/UI	front-end — reserved	R050			UI/start-up segment 216d
-231		1.02	216d:0062		2258:005c	FUN_216d_0062	32	yes	0		0	no	front-end/UI	front-end — reserved	R051			UI/start-up segment 216d
-232		1.02	22bf:0ad4			FUN_22bf_0ad4	32	yes	0		0	no	front-end/UI	front-end — reserved	R052			UI/start-up segment 22bf
-233		1.02	22bf:000a			FUN_22bf_000a	33	yes	0		1	no	front-end/UI	front-end — reserved	R053	ds:0x355a+309		UI/start-up segment 22bf
-234		1.02	22bf:096c			FUN_22bf_096c	33	yes	0		0	no	front-end/UI	front-end — reserved	R054			UI/start-up segment 22bf
-235		1.02	24d0:0002			FUN_24d0_0002	33	yes	0		50	no	front-end/UI	front-end — reserved	R055	far@0x7049	0x7049	UI/start-up segment 24d0
-236		1.02	54f6:093a			FUN_54f6_093a	33	yes	0		3	no	front-end/UI	front-end — reserved	R056			UI/start-up segment 54f6
-237		1.02	1e68:0018	1e74:0014	1f57:0010	FUN_1e68_0018	34	yes	0		11	no	front-end/UI	front-end — reserved	R057			UI/start-up segment 1e68
-238		1.02	216d:018f		2258:0198	FUN_216d_018f	34	yes	0		0	no	front-end/UI	front-end — reserved	R058			UI/start-up segment 216d
-239		1.02	24b0:00f3			FUN_24b0_00f3	34	yes	0		0	no	front-end/UI	front-end — reserved	R059	far@0x7049	0x7049	UI/start-up segment 24b0
-240		1.02	24b0:0115			FUN_24b0_0115	34	yes	0		0	no	front-end/UI	front-end — reserved	R060	far@0x7049	0x7049	UI/start-up segment 24b0
-241		1.02	24b0:0137			FUN_24b0_0137	34	yes	0		3	no	front-end/UI	front-end — reserved	R061	far@0x7049	0x7049	UI/start-up segment 24b0
-242		1.02	2133:038a	212f:0329		FUN_2133_038a	36	yes	0		1	no	front-end/UI	front-end — reserved	R062			UI/start-up segment 2133
-243		1.02	5c52:0247			FUN_5c52_0247	36	yes	0		1	no	front-end/UI	front-end — reserved	R063			UI/start-up segment 5c52
-244		1.02	7ae8:0341			FUN_7ae8_0341	36	yes	0		1	no	front-end/UI	front-end — reserved	R064			UI/start-up segment 7ae8
-245		1.02	2372:0295			FUN_2372_0295	40	yes	0		1	no	front-end/UI	front-end — reserved	R065			UI/start-up segment 2372
-246		1.02	78a8:0b1c			FUN_78a8_0b1c	43	yes	0		0	no	front-end/UI	front-end — reserved	R066			UI/start-up segment 78a8
-247		1.02	78a8:0b47			FUN_78a8_0b47	43	yes	0		0	no	front-end/UI	front-end — reserved	R067			UI/start-up segment 78a8
-248		1.02	78a8:0b72			FUN_78a8_0b72	43	yes	0		0	no	front-end/UI	front-end — reserved	R068			UI/start-up segment 78a8
-249		1.02	17be:0037			FUN_17be_0037	45	yes	0		1	no	front-end/UI	front-end — reserved	R069			UI/start-up segment 17be
-250		1.02	8cc6:022c			FUN_8cc6_022c	45	yes	0		0	no	front-end/UI	front-end — reserved	R070			UI/start-up segment 8cc6
-251		1.02	1e68:024a	1e74:0244	1f57:0240	copyPictureRowsByBytes	46	yes	0		0	no	front-end/UI	front-end — reserved	R071			UI/start-up segment 1e68
-252		1.02	2012:02d8			FUN_2012_02d8	46	yes	0		2	no	front-end/UI	front-end — reserved	R072			UI/start-up segment 2012
-253		1.02	54f6:08c7			FUN_54f6_08c7	47	yes	0		2	no	front-end/UI	front-end — reserved	R073			UI/start-up segment 54f6
-254		1.02	1e68:021a			copyPictureRowsByWords	48	yes	0		0	no	front-end/UI	front-end — reserved	R074			UI/start-up segment 1e68
-255		1.02	1e68:01e8			copyPictureRowsByDwords	50	yes	0		0	no	front-end/UI	front-end — reserved	R075			UI/start-up segment 1e68
-256		1.02	229d:01f2			FUN_229d_01f2	50	yes	0		0	no	front-end/UI	front-end — reserved	R076	ds:0x355a+309		UI/start-up segment 229d
-257		1.02	7bab:1241			FUN_7bab_1241	50	yes	0		2	no	front-end/UI	front-end — reserved	R077			UI/start-up segment 7bab
-258		1.02	18a9:03f5			FUN_18a9_03f5	51	yes	0		1	no	front-end/UI	front-end — reserved	R078		0x4c40	UI/start-up segment 18a9
-259		1.02	216d:002e		2258:0028	FUN_216d_002e	52	yes	0		68	yes	front-end/UI	front-end — reserved	R079			listed in FRONTEND.md
-260		1.02	17be:0001			FUN_17be_0001	54	yes	0		2	no	front-end/UI	front-end — reserved	R080			UI/start-up segment 17be
-261		1.02	216d:0082			FUN_216d_0082	54	yes	0		0	no	front-end/UI	front-end — reserved	R081			UI/start-up segment 216d
-262		1.02	7b20:01f3			FUN_7b20_01f3	54	yes	0		1	no	front-end/UI	front-end — reserved	R082			UI/start-up segment 7b20
-263		1.02	7ecb:09e0	7ec3:09e0	8217:09e0	FUN_7ecb_09e0	54	yes	0		1	no	front-end/UI	front-end — reserved	R083			UI/start-up segment 7ecb
-264		1.02	177b:03f8			FUN_177b_03f8	57	yes	0		1	no	front-end/UI	front-end — reserved	R084			UI/start-up segment 177b
-265		1.02	6d51:10eb			FUN_6d51_10eb	59	yes	0		1	no	front-end/UI	front-end — reserved	R085			UI/start-up segment 6d51
-266		1.02	6d51:1126			FUN_6d51_1126	59	yes	0		1	no	front-end/UI	front-end — reserved	R086			UI/start-up segment 6d51
-267		1.02	6d51:1161			FUN_6d51_1161	59	yes	0		2	no	front-end/UI	front-end — reserved	R087			UI/start-up segment 6d51
-268		1.02	6d51:119c			FUN_6d51_119c	59	yes	0		1	no	front-end/UI	front-end — reserved	R088			UI/start-up segment 6d51
-269		1.02	7ecb:08e9	7ec3:08e9	8217:08e9	FUN_7ecb_08e9	59	yes	0		4	no	front-end/UI	front-end — reserved	R089			UI/start-up segment 7ecb
-270		1.02	89e0:0567			FUN_89e0_0567	60	yes	0		2	no	front-end/UI	front-end — reserved	R090			UI/start-up segment 89e0
-271		1.02	2012:0005			FUN_2012_0005	62	yes	0		1	no	front-end/UI	front-end — reserved	R091			UI/start-up segment 2012
-272		1.02	24b0:0159			FUN_24b0_0159	64	yes	0		0	no	front-end/UI	front-end — reserved	R092	far@0x7049	0x7049	UI/start-up segment 24b0
-273		1.02	255e:061e			FUN_255e_061e	64	yes	0		1	no	sound	front-end — reserved	R093			UI/start-up segment 255e
-274		1.02	22bf:0903			FUN_22bf_0903	65	yes	0		0	no	front-end/UI	front-end — reserved	R094			UI/start-up segment 22bf
-275		1.02	8611:1931			FUN_8611_1931	65	yes	0		3	no	front-end/UI	front-end — reserved	R095			UI/start-up segment 8611
-276		1.02	17be:0444			FUN_17be_0444	66	yes	0		1	no	front-end/UI	front-end — reserved	R096			UI/start-up segment 17be
-277		1.02	18a9:03b3			FUN_18a9_03b3	66	yes	0		15	no	front-end/UI	front-end — reserved	R097	far@0x4c40	0x4c40	UI/start-up segment 18a9
-278		1.02	18a9:0511			FUN_18a9_0511	67	yes	0		0	no	front-end/UI	front-end — reserved	R098		0x4c40	UI/start-up segment 18a9
-279		1.02	24b0:0199			FUN_24b0_0199	68	yes	0		0	no	front-end/UI	front-end — reserved	R099	far@0x7049	0x7049	UI/start-up segment 24b0
-280		1.02	54f6:08f6			FUN_54f6_08f6	68	yes	0		4	no	front-end/UI	front-end — reserved	R100			UI/start-up segment 54f6
-281		1.02	18a9:05ab			FUN_18a9_05ab	69	yes	0		2	no	front-end/UI	front-end — reserved	R101		0x4c40	UI/start-up segment 18a9
-282		1.02	2372:0002			FUN_2372_0002	69	yes	0		1	no	front-end/UI	front-end — reserved	R102	ds:0x6f46+119		UI/start-up segment 2372
-283		1.02	177b:0079			FUN_177b_0079	72	yes	0		0	no	front-end/UI	front-end — reserved	R103			UI/start-up segment 177b
-284		1.02	2372:0c50			FUN_2372_0c50	72	yes	0		2	no	front-end/UI	front-end — reserved	R104		0x6f28	UI/start-up segment 2372
-285		1.02	24b0:000a			FUN_24b0_000a	75	yes	0		1	no	front-end/UI	front-end — reserved	R105			listed in FRONTEND.md
-286		1.02	18a9:07ed			FUN_18a9_07ed	76	yes	0		6	no	front-end/UI	front-end — reserved	R106	far@0x4c40	0x4c40	listed in FRONTEND.md
-287		1.02	18a9:0839			FUN_18a9_0839	76	yes	0		4	no	front-end/UI	front-end — reserved	R107	far@0x4c40	0x4c40	UI/start-up segment 18a9
-288		1.02	216d:0143		2258:014c	FUN_216d_0143	76	yes	0		0	no	front-end/UI	front-end — reserved	R108			UI/start-up segment 216d
-289		1.02	216d:01b1		2258:01ba	FUN_216d_01b1	76	yes	0		1	no	front-end/UI	front-end — reserved	R109			UI/start-up segment 216d
-290		1.02	6d51:11d7			FUN_6d51_11d7	78	yes	0		1	no	front-end/UI	front-end — reserved	R110			UI/start-up segment 6d51
-291		1.02	21e2:0ae3			FUN_21e2_0ae3	80	yes	0		3	no	front-end/UI	front-end — reserved	R111		0x7049	UI/start-up segment 21e2
-292		1.02	1c8c:0912			FUN_1c8c_0912	81	yes	0		1	no	front-end/UI	front-end — reserved	R112			UI/start-up segment 1c8c
-293		1.02	229d:000e			FUN_229d_000e	82	yes	0		1	no	front-end/UI	front-end — reserved	R113	ds:0x355a+309	0x6daa	UI/start-up segment 229d
-294		1.02	22bf:08b1			FUN_22bf_08b1	82	yes	0		5	no	front-end/UI	front-end — reserved	R114			listed in FRONTEND.md
-295		1.02	18a9:0554			FUN_18a9_0554	87	yes	0		0	no	front-end/UI	front-end — reserved	R115	far@0x4c40	0x4c40	UI/start-up segment 18a9
-296		1.02	177b:00c1			FUN_177b_00c1	94	yes	0		0	no	front-end/UI	front-end — reserved	R103			UI/start-up segment 177b
-297		1.02	7bab:21c1			FUN_7bab_21c1	104	yes	0		2	no	front-end/UI	front-end — reserved	R116			UI/start-up segment 7bab
+209		1.02	152a:0251			FUN_152a_0251	17	yes	0		1	no	front-end/UI	front-end — reserved	R030			listed in FRONTEND.md
+210		1.02	22bf:029b			FUN_22bf_029b	17	yes	0		0	no	front-end/UI	front-end — reserved	R031	ds:0x355a+309		UI/start-up segment 22bf
+211		1.02	1e68:0047	1e74:0043	1f57:003f	FUN_1e68_0047	18	yes	0		1	no	front-end/UI	front-end — reserved	R032			UI/start-up segment 1e68
+212		1.02	24b0:01f0			FUN_24b0_01f0	18	yes	0		1	no	front-end/UI	front-end — reserved	R033	far@0x7049	0x7049	UI/start-up segment 24b0
+213		1.02	2133:001e			FUN_2133_001e	19	yes	0		0	no	front-end/UI	front-end — reserved	R034			UI/start-up segment 2133
+214		1.02	17be:0430	17c0:0430	1800:0440	FUN_17be_0430	20	yes	0		1	no	front-end/UI	front-end — reserved	R035			UI/start-up segment 17be
+215		1.02	2012:09cf			FUN_2012_09cf	20	yes	0		5	no	front-end/UI	front-end — reserved	R036			UI/start-up segment 2012
+216		1.02	1ecc:0337			FUN_1ecc_0337	21	yes	0		1	no	front-end/UI	front-end — reserved	R037			UI/start-up segment 1ecc
+217		1.02	2012:0306	2011:02f8	20fb:030b	FUN_2012_0306	22	yes	0		0	no	front-end/UI	front-end — reserved	R038			UI/start-up segment 2012
+218		1.02	21e2:0a78			FUN_21e2_0a78	22	yes	0		1	no	front-end/UI	front-end — reserved	R039		0x7049	UI/start-up segment 21e2
+219		1.02	22bf:0abd			FUN_22bf_0abd	23	yes	0		3	no	front-end/UI	front-end — reserved	R040			UI/start-up segment 22bf
+220		1.02	7ae8:0198			FUN_7ae8_0198	23	yes	0		3	no	front-end/UI	front-end — reserved	R041			UI/start-up segment 7ae8
+221		1.02	2012:09e3	2011:09bb	20fb:0a19	FUN_2012_09e3	24	yes	0		2	no	front-end/UI	front-end — reserved	R042			UI/start-up segment 2012
+222		1.02	22bf:0af4			FUN_22bf_0af4	24	yes	0		13	no	front-end/UI	front-end — reserved	R043			listed in FRONTEND.md
+223		1.02	1997:05f1			FUN_1997_05f1	25	yes	0		0	no	front-end/UI	front-end — reserved	R044			UI/start-up segment 1997
+224		1.02	18a9:01cd	18ac:01ce	18ef:01c4	FUN_18a9_01cd	26	yes	0		1	no	front-end/UI	front-end — reserved	R045			UI/start-up segment 18a9
+225		1.02	177b:0020	177b:0020		FUN_177b_0020	29	yes	0		5	no	front-end/UI	front-end — reserved	R046			UI/start-up segment 177b
+226		1.02	7721:0e25			FUN_7721_0e25	29	yes	0		3	no	front-end/UI	front-end — reserved	R047			UI/start-up segment 7721
+227		1.02	7721:0e42			FUN_7721_0e42	29	yes	0		3	no	front-end/UI	front-end — reserved	R048			UI/start-up segment 7721
+228		1.02	7204:1de4			FUN_7204_1de4	30	yes	0		2	no	front-end/UI	front-end — reserved	R049			UI/start-up segment 7204
+229		1.02	6d51:1225	6d1c:1225	6fd7:123d	FUN_6d51_1225	31	yes	0		1	no	front-end/UI	front-end — reserved	R050			UI/start-up segment 6d51
+230		1.02	216d:000e		2258:0008	FUN_216d_000e	32	yes	0		30	no	front-end/UI	front-end — reserved	R051			UI/start-up segment 216d
+231		1.02	216d:0062		2258:005c	FUN_216d_0062	32	yes	0		0	no	front-end/UI	front-end — reserved	R052			UI/start-up segment 216d
+232		1.02	22bf:0ad4			FUN_22bf_0ad4	32	yes	0		0	no	front-end/UI	front-end — reserved	R053			UI/start-up segment 22bf
+233		1.02	22bf:000a			FUN_22bf_000a	33	yes	0		1	no	front-end/UI	front-end — reserved	R054	ds:0x355a+309		UI/start-up segment 22bf
+234		1.02	22bf:096c			FUN_22bf_096c	33	yes	0		0	no	front-end/UI	front-end — reserved	R055			UI/start-up segment 22bf
+235		1.02	24d0:0002			FUN_24d0_0002	33	yes	0		50	no	front-end/UI	front-end — reserved	R056	far@0x7049	0x7049	UI/start-up segment 24d0
+236		1.02	54f6:093a			FUN_54f6_093a	33	yes	0		3	no	front-end/UI	front-end — reserved	R057			UI/start-up segment 54f6
+237		1.02	1e68:0018	1e74:0014	1f57:0010	FUN_1e68_0018	34	yes	0		11	no	front-end/UI	front-end — reserved	R058			UI/start-up segment 1e68
+238		1.02	216d:018f		2258:0198	FUN_216d_018f	34	yes	0		0	no	front-end/UI	front-end — reserved	R059			UI/start-up segment 216d
+239		1.02	24b0:00f3			FUN_24b0_00f3	34	yes	0		0	no	front-end/UI	front-end — reserved	R060	far@0x7049	0x7049	UI/start-up segment 24b0
+240		1.02	24b0:0115			FUN_24b0_0115	34	yes	0		0	no	front-end/UI	front-end — reserved	R061	far@0x7049	0x7049	UI/start-up segment 24b0
+241		1.02	24b0:0137			FUN_24b0_0137	34	yes	0		3	no	front-end/UI	front-end — reserved	R062	far@0x7049	0x7049	UI/start-up segment 24b0
+242		1.02	2133:038a	212f:0329		FUN_2133_038a	36	yes	0		1	no	front-end/UI	front-end — reserved	R063			UI/start-up segment 2133
+243		1.02	5c52:0247			FUN_5c52_0247	36	yes	0		1	no	front-end/UI	front-end — reserved	R064			UI/start-up segment 5c52
+244		1.02	7ae8:0341			FUN_7ae8_0341	36	yes	0		1	no	front-end/UI	front-end — reserved	R065			UI/start-up segment 7ae8
+245		1.02	2372:0295			FUN_2372_0295	40	yes	0		1	no	front-end/UI	front-end — reserved	R066			UI/start-up segment 2372
+246		1.02	78a8:0b1c			FUN_78a8_0b1c	43	yes	0		0	no	front-end/UI	front-end — reserved	R067			UI/start-up segment 78a8
+247		1.02	78a8:0b47			FUN_78a8_0b47	43	yes	0		0	no	front-end/UI	front-end — reserved	R068			UI/start-up segment 78a8
+248		1.02	78a8:0b72			FUN_78a8_0b72	43	yes	0		0	no	front-end/UI	front-end — reserved	R069			UI/start-up segment 78a8
+249		1.02	17be:0037			FUN_17be_0037	45	yes	0		1	no	front-end/UI	front-end — reserved	R070			UI/start-up segment 17be
+250		1.02	8cc6:022c			FUN_8cc6_022c	45	yes	0		0	no	front-end/UI	front-end — reserved	R071			UI/start-up segment 8cc6
+251		1.02	1e68:024a	1e74:0244	1f57:0240	copyPictureRowsByBytes	46	yes	0		0	no	front-end/UI	front-end — reserved	R072			UI/start-up segment 1e68
+252		1.02	2012:02d8			FUN_2012_02d8	46	yes	0		2	no	front-end/UI	front-end — reserved	R073			UI/start-up segment 2012
+253		1.02	54f6:08c7			FUN_54f6_08c7	47	yes	0		2	no	front-end/UI	front-end — reserved	R074			UI/start-up segment 54f6
+254		1.02	1e68:021a			copyPictureRowsByWords	48	yes	0		0	no	front-end/UI	front-end — reserved	R075			UI/start-up segment 1e68
+255		1.02	1e68:01e8			copyPictureRowsByDwords	50	yes	0		0	no	front-end/UI	front-end — reserved	R076			UI/start-up segment 1e68
+256		1.02	229d:01f2			FUN_229d_01f2	50	yes	0		0	no	front-end/UI	front-end — reserved	R077	ds:0x355a+309		UI/start-up segment 229d
+257		1.02	7bab:1241			FUN_7bab_1241	50	yes	0		2	no	front-end/UI	front-end — reserved	R078			UI/start-up segment 7bab
+258		1.02	18a9:03f5			FUN_18a9_03f5	51	yes	0		1	no	front-end/UI	front-end — reserved	R079		0x4c40	UI/start-up segment 18a9
+259		1.02	216d:002e		2258:0028	FUN_216d_002e	52	yes	0		68	yes	front-end/UI	front-end — reserved	R080			listed in FRONTEND.md
+260		1.02	17be:0001			FUN_17be_0001	54	yes	0		2	no	front-end/UI	front-end — reserved	R081			UI/start-up segment 17be
+261		1.02	216d:0082			FUN_216d_0082	54	yes	0		0	no	front-end/UI	front-end — reserved	R082			UI/start-up segment 216d
+262		1.02	7b20:01f3			FUN_7b20_01f3	54	yes	0		1	no	front-end/UI	front-end — reserved	R083			UI/start-up segment 7b20
+263		1.02	7ecb:09e0	7ec3:09e0	8217:09e0	FUN_7ecb_09e0	54	yes	0		1	no	front-end/UI	front-end — reserved	R084			UI/start-up segment 7ecb
+264		1.02	177b:03f8			FUN_177b_03f8	57	yes	0		1	no	front-end/UI	front-end — reserved	R085			UI/start-up segment 177b
+265		1.02	6d51:10eb			FUN_6d51_10eb	59	yes	0		1	no	front-end/UI	front-end — reserved	R086			UI/start-up segment 6d51
+266		1.02	6d51:1126			FUN_6d51_1126	59	yes	0		1	no	front-end/UI	front-end — reserved	R087			UI/start-up segment 6d51
+267		1.02	6d51:1161			FUN_6d51_1161	59	yes	0		2	no	front-end/UI	front-end — reserved	R088			UI/start-up segment 6d51
+268		1.02	6d51:119c			FUN_6d51_119c	59	yes	0		1	no	front-end/UI	front-end — reserved	R089			UI/start-up segment 6d51
+269		1.02	7ecb:08e9	7ec3:08e9	8217:08e9	FUN_7ecb_08e9	59	yes	0		4	no	front-end/UI	front-end — reserved	R090			UI/start-up segment 7ecb
+270		1.02	89e0:0567			FUN_89e0_0567	60	yes	0		2	no	front-end/UI	front-end — reserved	R091			UI/start-up segment 89e0
+271		1.02	2012:0005			FUN_2012_0005	62	yes	0		1	no	front-end/UI	front-end — reserved	R092			UI/start-up segment 2012
+272		1.02	24b0:0159			FUN_24b0_0159	64	yes	0		0	no	front-end/UI	front-end — reserved	R093	far@0x7049	0x7049	UI/start-up segment 24b0
+273		1.02	255e:061e			FUN_255e_061e	64	yes	0		1	no	sound	front-end — reserved	R094			UI/start-up segment 255e
+274		1.02	22bf:0903			FUN_22bf_0903	65	yes	0		0	no	front-end/UI	front-end — reserved	R095			UI/start-up segment 22bf
+275		1.02	8611:1931			FUN_8611_1931	65	yes	0		3	no	front-end/UI	front-end — reserved	R096			UI/start-up segment 8611
+276		1.02	17be:0444			FUN_17be_0444	66	yes	0		1	no	front-end/UI	front-end — reserved	R097			UI/start-up segment 17be
+277		1.02	18a9:03b3			FUN_18a9_03b3	66	yes	0		15	no	front-end/UI	front-end — reserved	R098	far@0x4c40	0x4c40	UI/start-up segment 18a9
+278		1.02	18a9:0511			FUN_18a9_0511	67	yes	0		0	no	front-end/UI	front-end — reserved	R099		0x4c40	UI/start-up segment 18a9
+279		1.02	24b0:0199			FUN_24b0_0199	68	yes	0		0	no	front-end/UI	front-end — reserved	R100	far@0x7049	0x7049	UI/start-up segment 24b0
+280		1.02	54f6:08f6			FUN_54f6_08f6	68	yes	0		4	no	front-end/UI	front-end — reserved	R101			UI/start-up segment 54f6
+281		1.02	18a9:05ab			FUN_18a9_05ab	69	yes	0		2	no	front-end/UI	front-end — reserved	R102		0x4c40	UI/start-up segment 18a9
+282		1.02	2372:0002			FUN_2372_0002	69	yes	0		1	no	front-end/UI	front-end — reserved	R103	ds:0x6f46+119		UI/start-up segment 2372
+283		1.02	177b:0079			FUN_177b_0079	72	yes	0		0	no	front-end/UI	front-end — reserved	R104			UI/start-up segment 177b
+284		1.02	2372:0c50			FUN_2372_0c50	72	yes	0		2	no	front-end/UI	front-end — reserved	R105		0x6f28	UI/start-up segment 2372
+285		1.02	24b0:000a			FUN_24b0_000a	75	yes	0		1	no	front-end/UI	front-end — reserved	R106			listed in FRONTEND.md
+286		1.02	18a9:07ed			FUN_18a9_07ed	76	yes	0		6	no	front-end/UI	front-end — reserved	R107	far@0x4c40	0x4c40	listed in FRONTEND.md
+287		1.02	18a9:0839			FUN_18a9_0839	76	yes	0		4	no	front-end/UI	front-end — reserved	R108	far@0x4c40	0x4c40	UI/start-up segment 18a9
+288		1.02	216d:0143		2258:014c	FUN_216d_0143	76	yes	0		0	no	front-end/UI	front-end — reserved	R109			UI/start-up segment 216d
+289		1.02	216d:01b1		2258:01ba	FUN_216d_01b1	76	yes	0		1	no	front-end/UI	front-end — reserved	R110			UI/start-up segment 216d
+290		1.02	6d51:11d7			FUN_6d51_11d7	78	yes	0		1	no	front-end/UI	front-end — reserved	R111			UI/start-up segment 6d51
+291		1.02	21e2:0ae3			FUN_21e2_0ae3	80	yes	0		3	no	front-end/UI	front-end — reserved	R112		0x7049	UI/start-up segment 21e2
+292		1.02	1c8c:0912			FUN_1c8c_0912	81	yes	0		1	no	front-end/UI	front-end — reserved	R113			UI/start-up segment 1c8c
+293		1.02	229d:000e			FUN_229d_000e	82	yes	0		1	no	front-end/UI	front-end — reserved	R114	ds:0x355a+309	0x6daa	UI/start-up segment 229d
+294		1.02	22bf:08b1			FUN_22bf_08b1	82	yes	0		5	no	front-end/UI	front-end — reserved	R115			listed in FRONTEND.md
+295		1.02	18a9:0554			FUN_18a9_0554	87	yes	0		0	no	front-end/UI	front-end — reserved	R116	far@0x4c40	0x4c40	UI/start-up segment 18a9
+296		1.02	177b:00c1			FUN_177b_00c1	94	yes	0		0	no	front-end/UI	front-end — reserved	R104			UI/start-up segment 177b
+297		1.02	7bab:21c1			FUN_7bab_21c1	104	yes	0		2	no	front-end/UI	front-end — reserved	R117			UI/start-up segment 7bab
 298		1.02	8611:0ccf			FUN_8611_0ccf	106	yes	0		1	no	front-end/UI	front-end — reserved	R003			listed in FRONTEND.md
-299		1.02	18a9:0428			FUN_18a9_0428	107	yes	0		0	no	front-end/UI	front-end — reserved	R117	far@0x4c40	0x4c40	UI/start-up segment 18a9
-300		1.02	18a9:0345			FUN_18a9_0345	110	yes	0		2	no	front-end/UI	front-end — reserved	R118	far@0x4c40	0x4c40	UI/start-up segment 18a9
-301		1.02	6c1b:0cad			FUN_6c1b_0cad	113	yes	0		2	no	front-end/UI	front-end — reserved	R119			UI/start-up segment 6c1b
-302		1.02	1e68:0174	1e74:0170	1f57:016c	FUN_1e68_0174	116	yes	0		0	no	front-end/UI	front-end — reserved	R120			UI/start-up segment 1e68
-303		1.02	2012:0187			FUN_2012_0187	119	yes	0		1	no	front-end/UI	front-end — reserved	R121		0x34e7	UI/start-up segment 2012
-304		1.02	1997:06bb			FUN_1997_06bb	122	yes	0		11	no	front-end/UI	front-end — reserved	R122			UI/start-up segment 1997
-305		1.02	18a9:0273			FUN_18a9_0273	126	yes	0		1	no	front-end/UI	front-end — reserved	R123	far@0x4c40	0x4c40	UI/start-up segment 18a9
-306		1.02	18a9:0493			FUN_18a9_0493	126	yes	0		0	no	front-end/UI	front-end — reserved	R124	far@0x4c40	0x4c40	UI/start-up segment 18a9
-307		1.02	6c1b:0c27			FUN_6c1b_0c27	134	yes	0		2	no	front-end/UI	front-end — reserved	R125			UI/start-up segment 6c1b
-308		1.02	229d:0164			FUN_229d_0164	142	yes	0		1	no	front-end/UI	front-end — reserved	R126	ds:0x355a+309		UI/start-up segment 229d
-309		1.02	2372:0f9f			FUN_2372_0f9f	142	yes	0		1	no	front-end/UI	front-end — reserved	R127		0x6f28	UI/start-up segment 2372
-310		1.02	2372:0ce7			FUN_2372_0ce7	145	yes	0		0	no	front-end/UI	front-end — reserved	R128	far@0x6f28	0x6f28	UI/start-up segment 2372
+299		1.02	18a9:0428			FUN_18a9_0428	107	yes	0		0	no	front-end/UI	front-end — reserved	R118	far@0x4c40	0x4c40	UI/start-up segment 18a9
+300		1.02	18a9:0345			FUN_18a9_0345	110	yes	0		2	no	front-end/UI	front-end — reserved	R119	far@0x4c40	0x4c40	UI/start-up segment 18a9
+301		1.02	6c1b:0cad			FUN_6c1b_0cad	113	yes	0		2	no	front-end/UI	front-end — reserved	R120			UI/start-up segment 6c1b
+302		1.02	1e68:0174	1e74:0170	1f57:016c	FUN_1e68_0174	116	yes	0		0	no	front-end/UI	front-end — reserved	R121			UI/start-up segment 1e68
+303		1.02	2012:0187			FUN_2012_0187	119	yes	0		1	no	front-end/UI	front-end — reserved	R122		0x34e7	UI/start-up segment 2012
+304		1.02	1997:06bb			FUN_1997_06bb	122	yes	0		11	no	front-end/UI	front-end — reserved	R123			UI/start-up segment 1997
+305		1.02	18a9:0273			FUN_18a9_0273	126	yes	0		1	no	front-end/UI	front-end — reserved	R124	far@0x4c40	0x4c40	UI/start-up segment 18a9
+306		1.02	18a9:0493			FUN_18a9_0493	126	yes	0		0	no	front-end/UI	front-end — reserved	R125	far@0x4c40	0x4c40	UI/start-up segment 18a9
+307		1.02	6c1b:0c27			FUN_6c1b_0c27	134	yes	0		2	no	front-end/UI	front-end — reserved	R126			UI/start-up segment 6c1b
+308		1.02	229d:0164			FUN_229d_0164	142	yes	0		1	no	front-end/UI	front-end — reserved	R127	ds:0x355a+309		UI/start-up segment 229d
+309		1.02	2372:0f9f			FUN_2372_0f9f	142	yes	0		1	no	front-end/UI	front-end — reserved	R128		0x6f28	UI/start-up segment 2372
+310		1.02	2372:0ce7			FUN_2372_0ce7	145	yes	0		0	no	front-end/UI	front-end — reserved	R129	far@0x6f28	0x6f28	UI/start-up segment 2372
 311		1.02	8611:0dc7			FUN_8611_0dc7	146	yes	0		0	no	front-end/UI	front-end — reserved	R003			UI/start-up segment 8611
-312		1.02	2372:0e17			FUN_2372_0e17	148	yes	0		1	no	front-end/UI	front-end — reserved	R129	far@0x6f28	0x6f28	UI/start-up segment 2372
-313		1.02	1e68:0059			FUN_1e68_0059	154	yes	0		2	no	front-end/UI	front-end — reserved	R130			UI/start-up segment 1e68
-314		1.02	2372:0d78			FUN_2372_0d78	159	yes	0		0	no	front-end/UI	front-end — reserved	R131	far@0x6f28	0x6f28	UI/start-up segment 2372
-315		1.02	2372:0ef8			FUN_2372_0ef8	167	yes	0		3	no	front-end/UI	front-end — reserved	R132	far@0x6f28	0x6f28	UI/start-up segment 2372
-316		1.02	2372:1286			FUN_2372_1286	169	yes	0		1	no	front-end/UI	front-end — reserved	R133	far@0x6f28	0x6f28	UI/start-up segment 2372
-317		1.02	1997:060a			FUN_1997_060a	177	yes	0		11	no	front-end/UI	front-end — reserved	R134			UI/start-up segment 1997
-318		1.02	7ecb:052f			string_lookup	251	yes	0		3	no	front-end/UI	front-end — reserved	R135			UI/start-up segment 7ecb; proto: char* string_lookup(int table, int group, int index)
-319		1.02	8611:15ff			FUN_8611_15ff	330	yes	0		7	no	front-end/UI	front-end — reserved	R136			UI/start-up segment 8611
-320		1.02	216d:02d8			FUN_216d_02d8	427	yes	0		1	no	front-end/UI	front-end — reserved	R137	far@0x34e7 far@0x7049	0x34e7 0x7049	UI/start-up segment 216d
-321		1.02	6d51:132f	6d1c:132f		FUN_6d51_132f	487	yes	0		1	no	front-end/UI	front-end — reserved	R049			UI/start-up segment 6d51
-322		1.02	89e0:1b9c			FUN_89e0_1b9c	671	yes	0		1	no	front-end/UI	front-end — reserved	R138		0x5e62	UI/start-up segment 89e0
+312		1.02	2372:0e17			FUN_2372_0e17	148	yes	0		1	no	front-end/UI	front-end — reserved	R130	far@0x6f28	0x6f28	UI/start-up segment 2372
+313		1.02	1e68:0059			FUN_1e68_0059	154	yes	0		2	no	front-end/UI	front-end — reserved	R131			UI/start-up segment 1e68
+314		1.02	2372:0d78			FUN_2372_0d78	159	yes	0		0	no	front-end/UI	front-end — reserved	R132	far@0x6f28	0x6f28	UI/start-up segment 2372
+315		1.02	2372:0ef8			FUN_2372_0ef8	167	yes	0		3	no	front-end/UI	front-end — reserved	R133	far@0x6f28	0x6f28	UI/start-up segment 2372
+316		1.02	2372:1286			FUN_2372_1286	169	yes	0		1	no	front-end/UI	front-end — reserved	R134	far@0x6f28	0x6f28	UI/start-up segment 2372
+317		1.02	1997:060a			FUN_1997_060a	177	yes	0		11	no	front-end/UI	front-end — reserved	R135			UI/start-up segment 1997
+318		1.02	7ecb:052f			string_lookup	251	yes	0		3	no	front-end/UI	front-end — reserved	R136			UI/start-up segment 7ecb; proto: char* string_lookup(int table, int group, int index)
+319		1.02	8611:15ff			FUN_8611_15ff	330	yes	0		7	no	front-end/UI	front-end — reserved	R137			UI/start-up segment 8611
+320		1.02	216d:02d8			FUN_216d_02d8	427	yes	0		1	no	front-end/UI	front-end — reserved	R138	far@0x34e7 far@0x7049	0x34e7 0x7049	UI/start-up segment 216d
+321		1.02	6d51:132f	6d1c:132f		FUN_6d51_132f	487	yes	0		1	no	front-end/UI	front-end — reserved	R050			UI/start-up segment 6d51
+322		1.02	89e0:1b9c			FUN_89e0_1b9c	671	yes	0		1	no	front-end/UI	front-end — reserved	R003		0x5e62	UI/start-up segment 89e0
 323		1.02	6ef3:02fb			FUN_6ef3_02fb	733	yes	0		2	no	front-end/UI	front-end — reserved	R139	ds:0x440e+130		UI/start-up segment 6ef3
 324		1.02	78a8:0839			FUN_78a8_0839	739	yes	0		1	no	front-end/UI	front-end — reserved	R140			UI/start-up segment 78a8
 325		1.02	7204:206f			FUN_7204_206f	9	no	1	FUN_7204_0393	0	no	front-end/UI	front-end — reserved	R141			UI/start-up segment 7204
@@ -380,7 +380,7 @@ rank	pilot	edition	entry	entry_1.02a	entry_1.11	label	bytes	leaf	unbuilt_callees
 379		1.02	484e:02ec			FUN_484e_02ec	33	no	1	FUN_18a9_066e	1	no	front-end/UI	front-end — reserved	R195			calls front-end routine 18a9:066e
 380		1.02	66d4:0f0c			FUN_66d4_0f0c	33	no	1	FUN_18a9_066e	2	no	front-end/UI	front-end — reserved	R196			calls front-end routine 18a9:066e
 381		1.02	7bab:10c7			FUN_7bab_10c7	33	no	1	FUN_1997_0129	1	no	front-end/UI	front-end — reserved	R197			UI/start-up segment 7bab
-382		1.02	177b:003d			FUN_177b_003d	34	no	1	FUN_8611_0238	5	no	front-end/UI	front-end — reserved	R045			UI/start-up segment 177b
+382		1.02	177b:003d			FUN_177b_003d	34	no	1	FUN_8611_0238	5	no	front-end/UI	front-end — reserved	R046			UI/start-up segment 177b
 383		1.02	216d:00b8		2258:00b4	FUN_216d_00b8	34	no	1	FUN_216d_01b1	1	no	front-end/UI	front-end — reserved	R198			UI/start-up segment 216d
 384		1.02	7204:204d			FUN_7204_204d	34	no	1	FUN_7204_0393	0	no	front-end/UI	front-end — reserved	R199			UI/start-up segment 7204
 385		1.02	2133:0095			FUN_2133_0095	35	no	1	FUN_2133_00b8	5	no	front-end/UI	front-end — reserved	R200			UI/start-up segment 2133
@@ -394,323 +394,323 @@ rank	pilot	edition	entry	entry_1.02a	entry_1.11	label	bytes	leaf	unbuilt_callees
 393		1.02	21e2:0a8e			FUN_21e2_0a8e	42	no	1	FUN_21e2_0a53	11	no	front-end/UI	front-end — reserved	R208			UI/start-up segment 21e2
 394		1.02	1997:003a			FUN_1997_003a	44	no	1	FUN_1997_059c	0	no	front-end/UI	front-end — reserved	R209			UI/start-up segment 1997
 395		1.02	6d51:10bf			FUN_6d51_10bf	44	no	1	FUN_1d28_050d	1	no	front-end/UI	front-end — reserved	R210			UI/start-up segment 6d51
-396		1.02	2133:0031			FUN_2133_0031	45	no	1	FUN_2133_0095	0	no	front-end/UI	front-end — reserved	R033			UI/start-up segment 2133
+396		1.02	2133:0031			FUN_2133_0031	45	no	1	FUN_2133_0095	0	no	front-end/UI	front-end — reserved	R034			UI/start-up segment 2133
 397		1.02	6ef3:0947			FUN_6ef3_0947	45	no	1	FUN_6ef3_02fb	1	no	front-end/UI	front-end — reserved	R211			UI/start-up segment 6ef3
-398		1.02	2012:0232			FUN_2012_0232	47	no	1	auto_str_plane_handle_not_allocated@2012:09fb	5	no	front-end/UI	front-end — reserved	R212			UI/start-up segment 2012
-399		1.02	540d:03ae			FUN_540d_03ae	47	no	1	FUN_18a9_066e	2	no	front-end/UI	front-end — reserved	R213			calls front-end routine 18a9:066e
-400		1.02	545c:03f8			FUN_545c_03f8	47	no	1	auto_file_udb_dat_2@545c:050b	1	no	front-end/UI	front-end — reserved	R214			UI/start-up segment 545c
-401		1.02	63fa:043a			FUN_63fa_043a	49	no	1	city_dialog_show@7204:0000	1	no	front-end/UI	front-end — reserved	R215			calls front-end routine 7204:0000
-402		1.02	7087:0033			FUN_7087_0033	49	no	1	city_dialog_show@7204:0000	0	no	front-end/UI	front-end — reserved	R216			calls front-end routine 7204:0000
-403		1.02	78a8:0b9d	7893:0bd5	7baf:0bd5	FUN_78a8_0b9d	51	no	1	read@170b:006d	1	no	front-end/UI	front-end — reserved	R217			UI/start-up segment 78a8
-404		1.02	2012:01fe			FUN_2012_01fe	52	no	1	auto_str_plane_handle_not_allocated@2012:09fb	18	no	front-end/UI	front-end — reserved	R218		0x34e7	listed in FRONTEND.md
-405		1.02	251d:0099			FUN_251d_0099	54	no	1	puts@1000:478f	3	no	front-end/UI	front-end — reserved	R219			UI/start-up segment 251d
-406		1.02	2133:005e			FUN_2133_005e	55	no	1	FUN_2133_0095	0	no	front-end/UI	front-end — reserved	R033			UI/start-up segment 2133
-407		1.02	24d0:0065			FUN_24d0_0065	56	no	1	unresolved call x1	1	no	front-end/UI	front-end — reserved	R220		0x7049	UI/start-up segment 24d0
-408		1.02	6d51:0cfa			FUN_6d51_0cfa	57	no	1	FUN_18a9_066e	2	no	front-end/UI	front-end — reserved	R221			UI/start-up segment 6d51
-409		1.02	7204:2013			auto_str_this_city	58	no	1	FUN_7b4c_0000	1	no	front-end/UI	front-end — reserved	R222			UI/start-up segment 7204
-410		1.02	1997:0066			FUN_1997_0066	60	no	1	FUN_1997_059c	2	no	front-end/UI	front-end — reserved	R223			UI/start-up segment 1997
-411		1.02	7ae8:029c			FUN_7ae8_029c	60	no	1	FUN_78a8_06ae	1	no	front-end/UI	front-end — reserved	R224			UI/start-up segment 7ae8
-412		1.02	5c52:005a			FUN_5c52_005a	63	no	1	FUN_5c52_0144	1	no	front-end/UI	front-end — reserved	R225			UI/start-up segment 5c52
-413		1.02	177b:0161			FUN_177b_0161	64	no	1	FUN_177b_01a1	2	no	front-end/UI	front-end — reserved	R226			UI/start-up segment 177b
-414		1.02	24d0:0497			FUN_24d0_0497	66	no	1	FUN_2012_0bb7	8	no	front-end/UI	front-end — reserved	R227			UI/start-up segment 24d0
-415		1.02	22bf:07a5			FUN_22bf_07a5	67	no	1	unresolved call x1	149	no	front-end/UI	front-end — reserved	R228	ds:0x355a+309		listed in FRONTEND.md
-416		1.02	1ecc:0009			FUN_1ecc_0009	73	no	1	auto_str_palloc_out_of_hdrs@1ecc:02b3	1	no	front-end/UI	front-end — reserved	R229		0x699a	listed in FRONTEND.md
-417		1.02	229d:0060			FUN_229d_0060	73	no	1	FUN_229d_00a9	1	no	front-end/UI	front-end — reserved	R230			UI/start-up segment 229d
-418		1.02	545c:0101			FUN_545c_0101	73	no	1	FUN_18a9_066e	3	no	front-end/UI	front-end — reserved	R231			UI/start-up segment 545c
-419		1.02	7ecb:0995			FUN_7ecb_0995	75	no	1	FUN_7ecb_08e9	1	no	front-end/UI	front-end — reserved	R232			UI/start-up segment 7ecb
-420		1.02	1719:000a			FUN_1719_000a	77	no	1	unresolved call x1	1	no	front-end/UI	front-end — reserved	R233			UI/start-up segment 1719
-421		1.02	2372:0eab			FUN_2372_0eab	77	no	1	FUN_2372_0e17	3	no	front-end/UI	front-end — reserved	R234		0x6f28	UI/start-up segment 2372
-422		1.02	2372:0c98			FUN_2372_0c98	79	no	1	FUN_2372_0c50	1	no	front-end/UI	front-end — reserved	R235		0x6f28	UI/start-up segment 2372
-423		1.02	8611:0565			FUN_8611_0565	79	no	1	FUN_8611_0629	4	no	front-end/UI	front-end — reserved	R236		0x5e62	UI/start-up segment 8611
-424		1.02	7ae8:0000			FUN_7ae8_0000	82	no	1	FUN_7ae8_0198	1	no	front-end/UI	front-end — reserved	R237			UI/start-up segment 7ae8
-425		1.02	18a9:0702			FUN_18a9_0702	84	no	1	FUN_1a0a_0005	0	no	front-end/UI	front-end — reserved	R238		0x4c40	UI/start-up segment 18a9
-426		1.02	1c8c:0197			auto_str_move_mouse_to_drag	84	no	1	FUN_8611_0565	0	no	front-end/UI	front-end — reserved	R239			UI/start-up segment 1c8c
-427		1.02	5db9:04c5			auto_str_no_room_ai_memory	84	no	1	auto_str_fatal_error@79de:0000	4	no	front-end/UI	front-end — reserved	R240			calls front-end routine 79de:0000
-428		1.02	1997:059c			FUN_1997_059c	85	no	1	FUN_2012_0975	8	no	front-end/UI	front-end — reserved	R043			UI/start-up segment 1997
-429		1.02	5db9:05e6			auto_str_no_room_ai_data	87	no	1	auto_str_fatal_error@79de:0000	5	no	front-end/UI	front-end — reserved	R240			calls front-end routine 79de:0000
-430		1.02	78a8:0bd0	7893:0c08	7baf:0c08	FUN_78a8_0bd0	87	no	1	read@170b:006d	0	no	front-end/UI	front-end — reserved	R241			UI/start-up segment 78a8
-431		1.02	78a8:0000			FUN_78a8_0000	89	no	1	auto_file_x_fnt@78a8:0059	1	no	front-end/UI	front-end — reserved	R242			listed in FRONTEND.md
-432		1.02	2012:0975			FUN_2012_0975	90	no	1	auto_str_palloc_no_hdr@1ecc:0166	17	no	front-end/UI	front-end — reserved	R243			UI/start-up segment 2012
-433		1.02	5c52:0000			FUN_5c52_0000	90	no	1	FUN_5c52_0144	3	no	front-end/UI	front-end — reserved	R244			UI/start-up segment 5c52
-434		1.02	484e:09d4			FUN_484e_09d4	93	no	1	FUN_18a9_066e	2	no	front-end/UI	front-end — reserved	R245			calls front-end routine 18a9:066e
-435		1.02	8611:07f4			FUN_8611_07f4	94	no	1	FUN_8611_0629	0	no	front-end/UI	front-end — reserved	R246	s0168:0x00c0+261		UI/start-up segment 8611
-436		1.02	649c:0000			FUN_649c_0000	97	no	1	FUN_7b4c_0088	1	no	front-end/UI	front-end — reserved	R247			calls front-end routine 7b4c:0088
-437		1.02	6a89:1475			FUN_6a89_1475	97	no	1	ui_army_type_info@740d:032a	1	no	front-end/UI	front-end — reserved	R248			calls front-end routine 740d:032a
-438		1.02	7087:0064			FUN_7087_0064	100	no	1	city_dialog_show@7204:0000	0	no	front-end/UI	front-end — reserved	R249			calls front-end routine 7204:0000
-439		1.02	216d:00da			FUN_216d_00da	105	no	1	FUN_216d_002e	0	no	front-end/UI	front-end — reserved	R250			UI/start-up segment 216d
-440		1.02	5ca7:10a1			FUN_5ca7_10a1	105	no	1	FUN_8611_006c	5	no	front-end/UI	front-end — reserved	R251			calls front-end routine 8611:006c
-441		1.02	78a8:063e			FUN_78a8_063e	112	no	1	FUN_21e2_0b99	1	no	front-end/UI	front-end — reserved	R252			UI/start-up segment 78a8
-442		1.02	7ecb:0924	7ec3:0924	8217:0924	FUN_7ecb_0924	113	no	1	FUN_7ecb_08e9	1	no	front-end/UI	front-end — reserved	R253			UI/start-up segment 7ecb
-443		1.02	24d0:0425			FUN_24d0_0425	114	no	1	FUN_2012_044f	0	no	front-end/UI	front-end — reserved	R254		0x7049	UI/start-up segment 24d0
-444		1.02	7563:120c			FUN_7563_120c	114	no	1	FUN_18a9_066e	3	no	front-end/UI	front-end — reserved	R255			calls front-end routine 18a9:066e
-445		1.02	18a9:05f0			FUN_18a9_05f0	126	no	1	FUN_1a0a_0005	4	no	front-end/UI	front-end — reserved	R256	far@0x4c40	0x4c40	UI/start-up segment 18a9
-446		1.02	89e0:1f51			FUN_89e0_1f51	129	no	1	FUN_18a9_066e	5	no	front-end/UI	front-end — reserved	R257			UI/start-up segment 89e0
-447		1.02	1ecc:02b3			auto_str_palloc_out_of_hdrs	132	no	1	FUN_251d_0099	2	no	front-end/UI	front-end — reserved	R036			UI/start-up segment 1ecc
-448		1.02	6f8c:0a33			FUN_6f8c_0a33	138	no	1	FUN_18a9_05f0	1	no	front-end/UI	front-end — reserved	R258		0x4464	calls front-end routine 18a9:05f0
-449		1.02	6a89:1067			FUN_6a89_1067	147	no	1	FUN_18a9_066e	5	no	front-end/UI	front-end — reserved	R259			calls front-end routine 18a9:066e
-450		1.02	18a9:066e			FUN_18a9_066e	148	no	1	FUN_1a0a_0005	45	no	front-end/UI	front-end — reserved	R260	far@0x4c40	0x4c40	listed in FRONTEND.md
-451		1.02	834b:2bb6			FUN_834b_2bb6	148	no	1	FUN_1d28_050d	3	no	front-end/UI	front-end — reserved	R261			UI/start-up segment 834b
-452		1.02	1b62:06bf			auto_str_it_contains_heroes	155	no	1	FUN_7b4c_0088	0	no	front-end/UI	front-end — reserved	R262		0x5e62	calls front-end routine 7b4c:0088
-453		1.02	22bf:098d			FUN_22bf_098d	156	no	1	unresolved call x1	3	no	front-end/UI	front-end — reserved	R263	ds:0x355a+309		UI/start-up segment 22bf
-454		1.02	21e2:0401			FUN_21e2_0401	169	no	1	FUN_21e2_01f7	5	no	front-end/UI	front-end — reserved	R264	far@0x7049	0x7049	listed in FRONTEND.md
-455		1.02	21e2:04aa			FUN_21e2_04aa	169	no	1	FUN_21e2_01f7	3	no	front-end/UI	front-end — reserved	R265	far@0x7049	0x7049	listed in FRONTEND.md
-456		1.02	5c52:0099			FUN_5c52_0099	171	no	1	FUN_5c52_0144	1	no	front-end/UI	front-end — reserved	R266			UI/start-up segment 5c52
-457		1.02	89e0:1425			FUN_89e0_1425	174	no	1	FUN_18a9_066e	5	no	front-end/UI	front-end — reserved	R267			UI/start-up segment 89e0
-458		1.02	21e2:07e7			FUN_21e2_07e7	175	no	1	FUN_21e2_0553	0	no	front-end/UI	front-end — reserved	R268	far@0x7049	0x7049	UI/start-up segment 21e2
-459		1.02	21e2:0896			FUN_21e2_0896	175	no	1	FUN_21e2_0553	0	no	front-end/UI	front-end — reserved	R269	far@0x7049	0x7049	UI/start-up segment 21e2
-460		1.02	7f77:0a86			FUN_7f77_0a86	186	no	1	FUN_18a9_066e	6	no	front-end/UI	front-end — reserved	R270		0x5ce2	UI/start-up segment 7f77
-461		1.02	229d:00a9			FUN_229d_00a9	187	no	1	FUN_229d_000e	1	no	front-end/UI	front-end — reserved	R271			UI/start-up segment 229d
-462		1.02	740d:1486		76a9:14c9	FUN_740d_1486	188	no	1	FUN_216d_002e	2	no	front-end/UI	front-end — reserved	R272			UI/start-up segment 740d
-463		1.02	828e:06fd			FUN_828e_06fd	194	no	1	FUN_8611_15ff	1	no	front-end/UI	front-end — reserved	R273			calls front-end routine 8611:15ff
-464		1.02	513d:08f0			FUN_513d_08f0	195	no	1	FUN_216d_000e	1	no	front-end/UI	front-end — reserved	R274			calls front-end routine 216d:000e
-465		1.02	740d:0bad			FUN_740d_0bad	198	no	1	FUN_8611_08be	1	no	front-end/UI	front-end — reserved	R275			UI/start-up segment 740d
-466		1.02	152a:017f			blitMaskedMapCell	210	no	1	FUN_1e68_0018	1	no	front-end/UI	front-end — reserved	R276			UI/start-up segment 152a
-467		1.02	7ae8:01af			FUN_7ae8_01af	237	no	1	FUN_7ae8_0198	0	no	front-end/UI	front-end — reserved	R277			UI/start-up segment 7ae8
-468		1.02	8611:0629			FUN_8611_0629	250	no	1	FUN_8611_006c	10	no	front-end/UI	front-end — reserved	R278	s0168:0x00c0+261		UI/start-up segment 8611
-469		1.02	7bab:1ae4			FUN_7bab_1ae4	256	no	1	FUN_18a9_066e	5	no	front-end/UI	front-end — reserved	R279			UI/start-up segment 7bab
-470		1.02	8065:0418			FUN_8065_0418	257	no	1	FUN_18a9_066e	2	no	front-end/UI	front-end — reserved	R280			UI/start-up segment 8065
-471		1.02	5c52:0144			FUN_5c52_0144	259	no	1	FUN_5c52_0247	4	no	front-end/UI	front-end — reserved	R281	far@0x34e7	0x34e7	UI/start-up segment 5c52
-472		1.02	1ecc:005c			FUN_1ecc_005c	266	no	1	auto_str_palloc_out_of_hdrs@1ecc:02b3	1	no	front-end/UI	front-end — reserved	R229		0x699a	UI/start-up segment 1ecc
-473		1.02	7204:1f06			FUN_7204_1f06	269	no	1	FUN_7204_1e02	1	no	front-end/UI	front-end — reserved	R282	ds:0x440e+130	0x4480	UI/start-up segment 7204
-474		1.02	740d:131a		76a9:135d	FUN_740d_131a	364	no	1	FUN_216d_002e	2	no	front-end/UI	front-end — reserved	R283			UI/start-up segment 740d
-475		1.02	6d51:1516			auto_ui_history_events	398	no	1	get_string@7ecb:04f0	1	no	front-end/UI	front-end — reserved	R284			UI/start-up segment 6d51
-476		1.02	89e0:1a07			auto_ui_army_bonus_text	405	no	1	get_string@7ecb:04f0	2	no	front-end/UI	front-end — reserved	R285			UI/start-up segment 89e0
-477		1.02	1f00:019c			FUN_1f00_019c	517	no	1	FUN_1e68_0018	0	no	front-end/UI	front-end — reserved	R286	far@0x34e7	0x34e7	UI/start-up segment 1f00
-478		1.02	4c49:0dd0			FUN_4c49_0dd0	541	no	1	FUN_216d_000e	6	no	front-end/UI	front-end — reserved	R287			calls front-end routine 216d:000e
-479		1.02	1f00:0884			FUN_1f00_0884	969	no	1	FUN_1e68_0018	1	no	front-end/UI	front-end — reserved	R288	far@0x34e7	0x34e7	UI/start-up segment 1f00
-480		1.02	251d:008a			FUN_251d_008a	15	no	2	FUN_18a9_0885 FUN_22bf_02ac	6	no	front-end/UI	front-end — reserved	R289			UI/start-up segment 251d
-481		1.02	545c:02fb			FUN_545c_02fb	15	no	2	FUN_545c_030a auto_file_udb_cur@545c:0427	1	no	front-end/UI	front-end — reserved	R290			listed in FRONTEND.md
-482		1.02	7f77:0b90			FUN_7f77_0b90	16	no	2	8000:fdec@8000:fdec FUN_7f77_0953	1	no	front-end/UI	front-end — reserved	R291			UI/start-up segment 7f77
-483		1.02	18a9:0885			FUN_18a9_0885	17	no	2	FUN_18a9_0896 auto_str_cannot_allocate_mouse_temp@22bf:036f	1	no	front-end/UI	front-end — reserved	R292			UI/start-up segment 18a9
-484		1.02	7721:0072			FUN_7721_0072	18	no	2	advisor_speak@7dda:026f auto_str_warlords_c_strategic_studies@1a4c:02b5	1	no	front-end/UI	front-end — reserved	R293			listed in FRONTEND.md
-485		1.02	7f77:0b7e			FUN_7f77_0b7e	18	no	2	8000:fdec@8000:fdec FUN_7f77_0953	1	no	front-end/UI	front-end — reserved	R294			UI/start-up segment 7f77
-486		1.02	4976:0d65			FUN_4976_0d65	21	no	2	FUN_54f6_069c game_screen_start@8065:0000	1	no	front-end/UI	front-end — reserved	R295			calls front-end routine 54f6:069c
-487		1.02	67cc:2050			FUN_67cc_2050	21	no	2	FUN_54f6_069c game_screen_start@8065:0000	1	no	front-end/UI	front-end — reserved	R296			calls front-end routine 54f6:069c
-488		1.02	7ecb:01dc			FUN_7ecb_01dc	21	no	2	getch@1000:3708 kbhit@1000:38dc	0	no	front-end/UI	front-end — reserved	R297			UI/start-up segment 7ecb
-489		1.02	6d51:0d33			FUN_6d51_0d33	22	no	2	FUN_6d51_0cfa auto_ui_triumphs@6d51:0a21	1	no	front-end/UI	front-end — reserved	R298	ds:0x440e+130		UI/start-up segment 6d51
-490		1.02	7087:1112			FUN_7087_1112	22	no	2	FUN_7087_0dae auto_ui_build_production@7087:09da	1	no	front-end/UI	front-end — reserved	R299			calls front-end routine 7087:09da
-491		1.02	89e0:1ed3			FUN_89e0_1ed3	22	no	2	FUN_89e0_1f51 auto_ui_army_bonus@89e0:1fd2	1	no	front-end/UI	front-end — reserved	R300			UI/start-up segment 89e0
-492		1.02	89e0:1ee9			FUN_89e0_1ee9	22	no	2	FUN_89e0_1f51 auto_ui_army_bonus@89e0:1fd2	1	no	front-end/UI	front-end — reserved	R300			UI/start-up segment 89e0
-493		1.02	484e:030d			FUN_484e_030d	23	no	2	FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R301			calls front-end routine 54f6:069c
-494		1.02	484e:0a31			FUN_484e_0a31	23	no	2	FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R302			calls front-end routine 54f6:069c
-495		1.02	4976:011b			FUN_4976_011b	23	no	2	FUN_54f6_069c auto_ui_no_quest@4976:0167	1	no	front-end/UI	front-end — reserved	R303			calls front-end routine 54f6:069c
-496		1.02	6d51:0d49			FUN_6d51_0d49	23	no	2	FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R304			UI/start-up segment 6d51
-497		1.02	6ef3:02e4			FUN_6ef3_02e4	23	no	2	FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R305			UI/start-up segment 6ef3
-498		1.02	545c:00e9			FUN_545c_00e9	24	no	2	FUN_545c_0101 auto_str_menu_shortcuts@545c:014a	1	no	front-end/UI	front-end — reserved	R306			UI/start-up segment 545c
-499		1.02	255e:0782			music_disable	25	no	2	music_playing@255e:04a8 music_stop@255e:0466	1	no	sound	front-end — reserved	R027			UI/start-up segment 255e
-500		1.02	7087:0eca			FUN_7087_0eca	25	no	2	FUN_54f6_069c FUN_7204_0393	1	no	front-end/UI	front-end — reserved	R307			calls front-end routine 54f6:069c
-501		1.02	8065:0f26			FUN_8065_0f26	25	no	2	FUN_1b62_08b3 FUN_8065_0174	1	no	front-end/UI	front-end — reserved	R308			UI/start-up segment 8065
-502		1.02	1ec0:0067	1ecb:0071	1fae:006d	FUN_1ec0_0067	27	no	2	unresolved call x2	1	no	front-end/UI	front-end — reserved	R309			UI/start-up segment 1ec0
-503		1.02	7f77:0661			FUN_7f77_0661	27	no	2	FUN_7f77_011e auto_ui_random_map_terrain@7f77:0332	1	no	front-end/UI	front-end — reserved	R310			UI/start-up segment 7f77
-504		1.02	7f77:0571			FUN_7f77_0571	28	no	2	FUN_7f77_011e auto_ui_random_map_terrain@7f77:0332	1	no	front-end/UI	front-end — reserved	R311			UI/start-up segment 7f77
-505		1.02	545c:0053			FUN_545c_0053	31	no	2	FUN_545c_0101 auto_str_menu_shortcuts@545c:014a	1	no	front-end/UI	front-end — reserved	R312			UI/start-up segment 545c
-506		1.02	7563:12af			FUN_7563_12af	31	no	2	FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R313			calls front-end routine 54f6:069c
-507		1.02	7721:1832			FUN_7721_1832	32	no	2	FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R314	ds:0x166a+2		UI/start-up segment 7721
-508		1.02	796c:018b			FUN_796c_018b	32	no	2	FUN_796c_00f3 FUN_796c_0301	1	no	front-end/UI	front-end — reserved	R315			UI/start-up segment 796c
-509		1.02	7721:0a25			FUN_7721_0a25	33	no	2	game_screen_start@8065:0000 save_game@7721:0a46	0	no	front-end/UI	front-end — reserved	R316			UI/start-up segment 7721
-510		1.02	7721:11f3			auto_file_rmaptemp_dat	33	no	2	get_file_string@7ecb:0505 save_game@7721:0a46	1	no	front-end/UI	front-end — reserved	R317			UI/start-up segment 7721
-511		1.02	8065:104e			auto_file_hmouse_gfx	33	no	2	FUN_8065_0174 FUN_8065_16f5	1	no	front-end/UI	front-end — reserved	R318			UI/start-up segment 8065
-512		1.02	255e:0736			sample_wait	36	no	2	_SoundStatus@1000:02b5 sample_finish@255e:06f7	5	no	sound	front-end — reserved	R319			UI/start-up segment 255e
-513		1.02	8065:0f02			FUN_8065_0f02	36	no	2	FUN_8065_0174 FUN_8611_0629	1	no	front-end/UI	front-end — reserved	R320		0x5e62	UI/start-up segment 8065
-514		1.02	1709:0000			FUN_1709_0000	37	no	2	FUN_22bf_000a auto_str_cannot_allocate_savebm@22bf:002b	1	no	front-end/UI	front-end — reserved	R321			UI/start-up segment 1709
-515		1.02	255e:0466			music_stop	38	no	2	midpak_stop@1000:0c8b music_is_loaded@255e:040b	4	no	sound	front-end — reserved	R322			UI/start-up segment 255e
-516		1.02	89e0:1eff			FUN_89e0_1eff	39	no	2	FUN_89e0_1f51 auto_ui_army_bonus@89e0:1fd2	1	no	front-end/UI	front-end — reserved	R300			UI/start-up segment 89e0
-517		1.02	7ecb:0103			FUN_7ecb_0103	40	no	2	FUN_21e2_04aa FUN_21e2_0a8e	13	no	front-end/UI	front-end — reserved	R323			UI/start-up segment 7ecb
-518		1.02	8961:01ff			FUN_8961_01ff	40	no	2	FUN_2012_0975 auto_str_cannot_allocate_vbox_savebm@8961:0000	1	no	front-end/UI	front-end — reserved	R324			UI/start-up segment 8961
-519		1.02	7b4c:037c			FUN_7b4c_037c	42	no	2	FUN_7b4c_02c7 FUN_7b4c_03a6	1	no	front-end/UI	front-end — reserved	R325			UI/start-up segment 7b4c
-520		1.02	828e:0afd			FUN_828e_0afd	42	no	2	FUN_177b_0020 FUN_177b_005f	2	no	front-end/UI	front-end — reserved	R326			calls front-end routine 177b:0020
-521		1.02	828e:0b27			FUN_828e_0b27	42	no	2	FUN_177b_0020 FUN_177b_005f	2	no	front-end/UI	front-end — reserved	R327			calls front-end routine 177b:0020
-522		1.02	21e2:0ab8			FUN_21e2_0ab8	43	no	2	FUN_21e2_0a78 FUN_21e2_0a8e	3	no	front-end/UI	front-end — reserved	R328			listed in FRONTEND.md
-523		1.02	649c:00d3			FUN_649c_00d3	43	no	2	city_dialog_show@7204:0000 game_screen_start@8065:0000	0	no	front-end/UI	front-end — reserved	R329			calls front-end routine 8065:0000
-524		1.02	7563:12ce			FUN_7563_12ce	43	no	2	FUN_7563_120c FUN_7b4c_03a6	1	no	front-end/UI	front-end — reserved	R330			calls front-end routine 7b4c:03a6
-525		1.02	7f77:060f			FUN_7f77_060f	43	no	2	advisor_speak@7dda:026f auto_ui_options_menu@7bab:0000	1	no	front-end/UI	front-end — reserved	R187			UI/start-up segment 7f77
-526		1.02	89e0:1f26			FUN_89e0_1f26	43	no	2	FUN_89e0_1f51 auto_ui_army_bonus@89e0:1fd2	1	no	front-end/UI	front-end — reserved	R300			UI/start-up segment 89e0
-527		1.02	21b5:0039			FUN_21b5_0039	44	no	2	FUN_21b5_0065 FUN_251d_008a	1	no	front-end/UI	front-end — reserved	R331			UI/start-up segment 21b5
-528		1.02	7ecb:00d6			FUN_7ecb_00d6	45	no	2	FUN_21e2_04aa FUN_21e2_0a8e	60	no	front-end/UI	front-end — reserved	R332			listed in FRONTEND.md
-529		1.02	6a35:04f6			FUN_6a35_04f6	46	no	2	FUN_54f6_069c FUN_8065_10fb	2	no	front-end/UI	front-end — reserved	R333			UI/start-up segment 6a35
-530		1.02	6c1b:0b2d			FUN_6c1b_0b2d	46	no	2	FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R334			UI/start-up segment 6c1b
-531		1.02	7bab:1273			FUN_7bab_1273	47	no	2	FUN_7bab_0416 difficulty_rating@7bab:0bab	1	no	front-end/UI	front-end — reserved	R187			UI/start-up segment 7bab
-532		1.02	6a35:04c5			FUN_6a35_04c5	49	no	2	FUN_78a8_06ae FUN_7ecb_00d6	3	no	front-end/UI	front-end — reserved	R335			UI/start-up segment 6a35
-533		1.02	2372:11fd			FUN_2372_11fd	50	no	2	FUN_2372_102d _bios_timeofday@1000:1bcf	1	no	front-end/UI	front-end — reserved	R336			UI/start-up segment 2372
-534		1.02	7bab:1694			FUN_7bab_1694	50	no	2	FUN_7bab_15cd auto_ui_difficulty_affecting@7bab:12ca	1	no	front-end/UI	front-end — reserved	R187			UI/start-up segment 7bab
-535		1.02	4976:0132			FUN_4976_0132	53	no	2	FUN_54f6_069c game_screen_start@8065:0000	1	no	front-end/UI	front-end — reserved	R337		0x5e62	calls front-end routine 54f6:069c
-536		1.02	64d2:0508			toggle_side_enhanced	55	no	2	FUN_64d2_0067 ui_side_setup_list@64d2:0137	1	no	front-end/UI	front-end — reserved	R338	s0168:0x00c0+261		listed in FRONTEND.md
-537		1.02	64d2:053f			toggle_side_observe	55	no	2	FUN_64d2_0067 ui_side_setup_list@64d2:0137	1	no	front-end/UI	front-end — reserved	R339	s0168:0x00c0+261		listed in FRONTEND.md
-538		1.02	545c:0072			FUN_545c_0072	56	no	2	FUN_7ae8_0000 FUN_8065_0174	1	no	front-end/UI	front-end — reserved	R340			UI/start-up segment 545c
-539		1.02	796c:0286			FUN_796c_0286	56	no	2	FUN_796c_00f3 FUN_796c_0301	1	no	front-end/UI	front-end — reserved	R315			UI/start-up segment 796c
-540		1.02	1a4c:030c			auto_str_conv_lu_maxblock_lu	60	no	2	FUN_1d28_02c5 FUN_1d28_0805	1	no	front-end/UI	front-end — reserved	R341			UI/start-up segment 1a4c
-541		1.02	64d2:04cc			FUN_64d2_04cc	60	no	2	FUN_64d2_0067 ui_side_setup_list@64d2:0137	1	no	front-end/UI	front-end — reserved	R342	s0168:0x00c0+261		listed in FRONTEND.md
-542		1.02	255e:06f7			sample_finish	63	no	2	FUN_255e_061e _SoundStatus@1000:02b5	2	no	sound	front-end — reserved	R093			UI/start-up segment 255e
-543		1.02	545c:00aa			FUN_545c_00aa	63	no	2	FUN_18a9_066e FUN_2372_0f9f	1	no	front-end/UI	front-end — reserved	R343			UI/start-up segment 545c
-544		1.02	89e0:16c5			FUN_89e0_16c5	63	no	2	FUN_89e0_0e85 FUN_89e0_1425	1	no	front-end/UI	front-end — reserved	R344			UI/start-up segment 89e0
-545		1.02	1a4c:0348			auto_str_conv_lu_maxblock_lu_2	64	no	2	FUN_1d28_02c5 FUN_1d28_0805	1	no	front-end/UI	front-end — reserved	R345			UI/start-up segment 1a4c
-546		1.02	18a9:012c			FUN_18a9_012c	66	no	2	FUN_17be_0e26 FUN_18a9_0756	1	no	front-end/UI	front-end — reserved	R346		0x4c40	UI/start-up segment 18a9
-547		1.02	796c:02be			FUN_796c_02be	67	no	2	FUN_796c_00f3 FUN_796c_0301	1	no	front-end/UI	front-end — reserved	R315			UI/start-up segment 796c
-548		1.02	89e0:1704			FUN_89e0_1704	67	no	2	FUN_89e0_0e85 FUN_89e0_1425	1	no	front-end/UI	front-end — reserved	R344			UI/start-up segment 89e0
-549		1.02	18a9:0189			FUN_18a9_0189	68	no	2	FUN_17be_04d8 FUN_18a9_02f1	1	no	front-end/UI	front-end — reserved	R347		0x4c40	UI/start-up segment 18a9
-550		1.02	7bab:1650			FUN_7bab_1650	68	no	2	FUN_7bab_15cd auto_ui_difficulty_affecting@7bab:12ca	1	no	front-end/UI	front-end — reserved	R187			UI/start-up segment 7bab
-551		1.02	6a89:116a			FUN_6a89_116a	69	no	2	FUN_6a89_1067 auto_ui_fighting_order@6a89:0e4a	1	no	front-end/UI	front-end — reserved	R003			calls front-end routine 6a89:0e4a
-552		1.02	796c:023e			FUN_796c_023e	72	no	2	FUN_796c_00f3 FUN_796c_0301	1	no	front-end/UI	front-end — reserved	R315			UI/start-up segment 796c
-553		1.02	796c:01f5			FUN_796c_01f5	73	no	2	FUN_796c_00f3 FUN_796c_0301	1	no	front-end/UI	front-end — reserved	R315			UI/start-up segment 796c
-554		1.02	21b5:01a9			FUN_21b5_01a9	75	no	2	FUN_21b5_01f4 FUN_229d_0060	1	no	front-end/UI	front-end — reserved	R348			UI/start-up segment 21b5
-555		1.02	7b4c:02c7			FUN_7b4c_02c7	75	no	2	FUN_18a9_03b3 FUN_18a9_066e	3	no	front-end/UI	front-end — reserved	R349			UI/start-up segment 7b4c
-556		1.02	7f77:067c			FUN_7f77_067c	76	no	2	FUN_7f77_0000 auto_file_scenario_dat@7f77:06c8	0	no	front-end/UI	front-end — reserved	R187			UI/start-up segment 7f77
-557		1.02	7bab:1fd7			FUN_7bab_1fd7	77	no	2	FUN_54f6_069c auto_ui_options_menu@7bab:0000	1	no	front-end/UI	front-end — reserved	R350	ds:0x166a+2 s0168:0x00c0+261		UI/start-up segment 7bab
-558		1.02	22bf:0757			FUN_22bf_0757	78	no	2	FUN_22bf_098d unresolved call x1	147	no	front-end/UI	front-end — reserved	R351	ds:0x355a+309		listed in FRONTEND.md
-559		1.02	8065:0a9d			FUN_8065_0a9d	78	no	2	FUN_1997_0129 FUN_216d_000e	1	no	front-end/UI	front-end — reserved	R352			UI/start-up segment 8065
-560		1.02	216d:0288			FUN_216d_0288	80	no	2	FUN_2133_02fe FUN_216d_02d8	22	no	front-end/UI	front-end — reserved	R353			UI/start-up segment 216d
-561		1.02	8065:0aeb			FUN_8065_0aeb	80	no	2	FUN_1997_0129 FUN_216d_000e	6	no	front-end/UI	front-end — reserved	R354			listed in FRONTEND.md
-562		1.02	7bab:1ed1			FUN_7bab_1ed1	82	no	2	FUN_7bab_1ae4 FUN_7bab_1be6	1	no	front-end/UI	front-end — reserved	R355			UI/start-up segment 7bab
-563		1.02	18a9:02f1			FUN_18a9_02f1	84	no	2	FUN_18a9_066e FUN_18a9_0756	2	no	front-end/UI	front-end — reserved	R356		0x4c40	UI/start-up segment 18a9
-564		1.02	7f77:058d			FUN_7f77_058d	86	no	2	FUN_7f77_0725 auto_file_scenario_dat@7f77:06c8	1	no	front-end/UI	front-end — reserved	R025			UI/start-up segment 7f77
-565		1.02	89e0:166f			FUN_89e0_166f	86	no	2	FUN_89e0_0e85 FUN_89e0_1425	1	no	front-end/UI	front-end — reserved	R344			UI/start-up segment 89e0
-566		1.02	7ecb:0000	7ec3:0000	8217:0000	FUN_7ecb_0000	88	no	2	FUN_7ecb_0a7c _bios_timeofday@1000:1bcf	9	no	front-end/UI	front-end — reserved	R357			UI/start-up segment 7ecb
-567		1.02	7721:093b			auto_ui_save_game	90	no	2	FUN_796c_0000 get_string@7ecb:04f0	0	no	front-end/UI	front-end — reserved	R025			UI/start-up segment 7721
-568		1.02	8065:0a10			FUN_8065_0a10	94	no	2	FUN_1997_0129 FUN_216d_000e	1	no	front-end/UI	front-end — reserved	R358			UI/start-up segment 8065
-569		1.02	8611:0860			FUN_8611_0860	94	no	2	FUN_1997_034a unresolved call x1	1	no	front-end/UI	front-end — reserved	R359			UI/start-up segment 8611
-570		1.02	1997:034a			FUN_1997_034a	95	no	2	FUN_1997_059c auto_file_files_any_pck@1997:03a9	27	no	front-end/UI	front-end — reserved	R360			UI/start-up segment 1997
-571		1.02	2012:0261			FUN_2012_0261	101	no	2	unresolved call x2	0	no	front-end/UI	front-end — reserved	R361			UI/start-up segment 2012
-572		1.02	8065:0fe9			FUN_8065_0fe9	101	no	2	FUN_8065_0174 FUN_8611_006c	1	no	front-end/UI	front-end — reserved	R138		0x5e62	UI/start-up segment 8065
-573		1.02	7721:019d			auto_ui_new_game	102	no	2	FUN_7b4c_0088 get_string@7ecb:04f0	0	no	front-end/UI	front-end — reserved	R362			listed in FRONTEND.md
-574		1.02	7bab:1f23			FUN_7bab_1f23	103	no	2	FUN_7bab_1ae4 FUN_7bab_1be6	1	no	front-end/UI	front-end — reserved	R355			UI/start-up segment 7bab
-575		1.02	7721:026b			auto_ui_load_game	104	no	2	FUN_796c_0000 get_string@7ecb:04f0	1	no	front-end/UI	front-end — reserved	R025			listed in FRONTEND.md
-576		1.02	7721:128a			auto_ui_load_map	104	no	2	FUN_796c_0000 get_string@7ecb:04f0	0	no	front-end/UI	front-end — reserved	R025			UI/start-up segment 7721
-577		1.02	6536:1964			FUN_6536_1964	105	no	2	FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R363	ds:0x5e3e+66		calls front-end routine 54f6:069c
-578		1.02	8611:05b4			FUN_8611_05b4	117	no	2	FUN_8611_006c FUN_8611_0629	1	no	front-end/UI	front-end — reserved	R364		0x5e62	UI/start-up segment 8611
-579		1.02	7721:1214			auto_ui_save_map	118	no	2	FUN_796c_0000 get_string@7ecb:04f0	0	no	front-end/UI	front-end — reserved	R025			UI/start-up segment 7721
-580		1.02	22bf:0224			FUN_22bf_0224	119	no	2	FUN_1ec0_0036 FUN_1ec0_0067	1	no	front-end/UI	front-end — reserved	R365		0x34e7	UI/start-up segment 22bf
-581		1.02	740d:10e1			FUN_740d_10e1	119	no	2	FUN_78a8_06ae FUN_7ecb_00d6	7	no	front-end/UI	front-end — reserved	R366			UI/start-up segment 740d
-582		1.02	740d:1158			FUN_740d_1158	119	no	2	FUN_78a8_06ae FUN_7ecb_00d6	2	no	front-end/UI	front-end — reserved	R367			UI/start-up segment 740d
-583		1.02	2372:0a5d			FUN_2372_0a5d	123	no	2	FUN_216d_002e FUN_22bf_08b1	1	no	front-end/UI	front-end — reserved	R368		0x6f28	UI/start-up segment 2372
-584		1.02	22bf:07e8			FUN_22bf_07e8	130	no	2	FUN_22bf_07a5 FUN_22bf_08b1	2	no	front-end/UI	front-end — reserved	R369	ds:0x355a+309		UI/start-up segment 22bf
-585		1.02	7bab:15cd			FUN_7bab_15cd	131	no	2	FUN_18a9_066e FUN_7bab_1241	3	no	front-end/UI	front-end — reserved	R370			UI/start-up segment 7bab
-586		1.02	2372:0bcb			FUN_2372_0bcb	133	no	2	FUN_216d_002e FUN_22bf_08b1	2	no	front-end/UI	front-end — reserved	R371		0x6f28	UI/start-up segment 2372
-587		1.02	216d:01fd			FUN_216d_01fd	139	no	2	FUN_2133_02fe FUN_2133_0344	16	no	front-end/UI	front-end — reserved	R372			UI/start-up segment 216d
-588		1.02	7bab:2051			FUN_7bab_2051	139	no	2	FUN_7bab_0416 FUN_7bab_0634	1	no	front-end/UI	front-end — reserved	R373	s0168:0x00c0+261		UI/start-up segment 7bab
-589		1.02	8065:106f			FUN_8065_106f	140	no	2	FUN_78a8_06ae FUN_7ecb_00d6	0	no	front-end/UI	front-end — reserved	R374			UI/start-up segment 8065
-590		1.02	834b:1f5f			draw_map_figure	142	no	2	FUN_1997_034a unresolved call x1	7	no	front-end/UI	front-end — reserved	R375			UI/start-up segment 834b; proto: void draw_map_figure(int x, int y, int figure)
-591		1.02	2012:03b7			FUN_2012_03b7	150	no	2	unresolved call x2	0	no	front-end/UI	front-end — reserved	R376			UI/start-up segment 2012
-592		1.02	2012:031c			FUN_2012_031c	153	no	2	unresolved call x2	0	no	front-end/UI	front-end — reserved	R377			UI/start-up segment 2012
-593		1.02	255e:065e			sample_play	153	no	2	_DigPlay2@1000:02ce sample_wait@255e:0736	9	no	sound	front-end — reserved	R093			UI/start-up segment 255e
-594		1.02	828e:099e			FUN_828e_099e	161	no	2	FUN_2012_0bb7 drawPictureVerticalLine@2012:0f08	4	no	front-end/UI	front-end — reserved	R378			calls front-end routine 2012:0bb7
-595		1.02	8065:0f3f			FUN_8065_0f3f	168	no	2	FUN_8065_0174 FUN_8611_0629	1	no	front-end/UI	front-end — reserved	R379		0x5e62	UI/start-up segment 8065
-596		1.02	8961:05ec			FUN_8961_05ec	172	no	2	auto_str_cannot_allocate_vbox_savebm@8961:0000 unresolved call x1	3	no	front-end/UI	front-end — reserved	R324			UI/start-up segment 8961
-597		1.02	828e:0a3f			FUN_828e_0a3f	180	no	2	FUN_2133_00b8 FUN_24d0_0002	3	no	front-end/UI	front-end — reserved	R380			calls front-end routine 24d0:0002
-598		1.02	8611:0723			FUN_8611_0723	193	no	2	FUN_8065_0174 FUN_8611_0629	1	no	front-end/UI	front-end — reserved	R381	s0168:0x00c0+261		UI/start-up segment 8611
-599		1.02	8065:0e04			FUN_8065_0e04	197	no	2	FUN_22bf_0b0c FUN_8611_0629	2	no	front-end/UI	front-end — reserved	R382			UI/start-up segment 8065
-600		1.02	64d2:0067			FUN_64d2_0067	208	no	2	FUN_18a9_03b3 FUN_18a9_066e	5	no	front-end/UI	front-end — reserved	R383			UI/start-up segment 64d2
-601		1.02	796c:0301			FUN_796c_0301	216	no	2	FUN_18a9_03b3 FUN_18a9_066e	6	no	front-end/UI	front-end — reserved	R384			UI/start-up segment 796c
-602		1.02	54f6:070b			FUN_54f6_070b	217	no	2	FUN_1997_0129 FUN_216d_002e	19	no	front-end/UI	front-end — reserved	R385			UI/start-up segment 54f6
-603		1.02	54f6:07e4			FUN_54f6_07e4	219	no	2	FUN_1997_0129 FUN_216d_002e	12	no	front-end/UI	front-end — reserved	R386			UI/start-up segment 54f6
-604		1.02	6a89:11af			FUN_6a89_11af	229	no	2	FUN_6a89_1067 auto_ui_fighting_order@6a89:0e4a	1	no	front-end/UI	front-end — reserved	R003			calls front-end routine 6a89:0e4a
-605		1.02	6a89:1294			FUN_6a89_1294	229	no	2	FUN_6a89_1067 auto_ui_fighting_order@6a89:0e4a	1	no	front-end/UI	front-end — reserved	R003			calls front-end routine 6a89:0e4a
-606		1.02	89e0:157d			FUN_89e0_157d	242	no	2	FUN_89e0_0e85 FUN_89e0_1425	1	no	front-end/UI	front-end — reserved	R344			UI/start-up segment 89e0
-607		1.02	6536:186e			FUN_6536_186e	246	no	2	FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R387	ds:0x5e3e+66	0x5e5e	calls front-end routine 54f6:069c
-608		1.02	6a89:1379			FUN_6a89_1379	252	no	2	FUN_6a89_1067 auto_ui_fighting_order@6a89:0e4a	1	no	front-end/UI	front-end — reserved	R003			calls front-end routine 6a89:0e4a
-609		1.02	8611:0238			FUN_8611_0238	253	no	2	FUN_216d_002e FUN_24d0_009d	2	no	front-end/UI	front-end — reserved	R388			UI/start-up segment 8611
-610		1.02	740d:0fd7			auto_str_blessings_quests	266	no	2	FUN_78a8_06ae FUN_7ecb_00d6	1	no	front-end/UI	front-end — reserved	R389			UI/start-up segment 740d
-611		1.02	7087:0dae			FUN_7087_0dae	284	no	2	FUN_18a9_066e armytype_lock@7087:1128	3	no	front-end/UI	front-end — reserved	R390		0x447c	calls front-end routine 18a9:066e
-612		1.02	1b62:076a			FUN_1b62_076a	329	no	2	FUN_828e_0af3 game_screen_start@8065:0000	0	no	front-end/UI	front-end — reserved	R391	ds:0x5e3e+66	0x5e62	calls front-end routine 8065:0000
-613		1.02	1ecc:0166			auto_str_palloc_no_hdr	333	no	2	FUN_1ecc_0337 FUN_251d_0099	1	no	front-end/UI	front-end — reserved	R229		0x699a	UI/start-up segment 1ecc
-614		1.02	78a8:06ae			FUN_78a8_06ae	395	no	2	FUN_24b0_01f0 FUN_78a8_0839	79	no	front-end/UI	front-end — reserved	R392			listed in FRONTEND.md
-615		1.02	2012:07cc			FUN_2012_07cc	425	no	2	FUN_1e68_0018 FUN_2012_02d8	5	no	front-end/UI	front-end — reserved	R393	far@0x34e7	0x34e7	UI/start-up segment 2012
-616		1.02	21e2:0008			auto_str_font_can_t_create	495	no	2	FUN_1d28_075d FUN_251d_0099	1	no	front-end/UI	front-end — reserved	R394			UI/start-up segment 21e2
-617		1.02	2012:0f08			drawPictureVerticalLine	657	no	2	FUN_1e68_0018 FUN_2012_02c6	11	no	front-end/UI	front-end — reserved	R395	far@0x34e7	0x34e7	UI/start-up segment 2012
-618		1.02	484e:0db3			diplomacy_apply	688	no	2	FUN_8065_11d1 get_string@7ecb:04f0	2	no	front-end/UI	front-end — reserved	R240			calls front-end routine 7ecb:04f0
-619		1.02	4c49:02f9			FUN_4c49_02f9	718	no	2	FUN_216d_000e FUN_4c49_0dd0	1	no	front-end/UI	front-end — reserved	R003		0x3f8a	calls front-end routine 216d:000e
-620		1.02	1f00:0c4d			blitMaskedEgaRectangle	838	no	2	FUN_1e68_0018 FUN_1e68_0059	0	no	front-end/UI	front-end — reserved	R396	far@0x34e7	0x34e7	UI/start-up segment 1f00
-621		1.02	2012:0bb7			FUN_2012_0bb7	849	no	2	FUN_1e68_0018 FUN_2012_02c6	12	no	front-end/UI	front-end — reserved	R397	far@0x34e7	0x34e7	UI/start-up segment 2012
-622		1.02	2012:044f			FUN_2012_044f	893	no	2	FUN_1e68_0018 FUN_2012_02c6	3	no	front-end/UI	front-end — reserved	R398	far@0x34e7	0x34e7	UI/start-up segment 2012
-623		1.02	7bab:2229			FUN_7bab_2229	18	no	3	FUN_7bab_0416 auto_file_options_dat@7bab:223b difficulty_rating@7bab:0bab	1	no	front-end/UI	front-end — reserved	R399			UI/start-up segment 7bab
-624		1.02	18a9:025f			FUN_18a9_025f	20	no	3	FUN_22bf_0757 FUN_22bf_07a5 FUN_7ae8_02d8	1	no	front-end/UI	front-end — reserved	R400			listed in FRONTEND.md
-625		1.02	7f77:05f5			FUN_7f77_05f5	26	no	3	FUN_7f77_011e auto_ui_random_map_terrain@7f77:0332 auto_ui_random_world@7f77:02bf	1	no	front-end/UI	front-end — reserved	R187			UI/start-up segment 7f77
-626		1.02	6d51:09cf			FUN_6d51_09cf	28	no	3	FUN_54f6_069c FUN_6d51_10bf FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R401			UI/start-up segment 6d51
-627		1.02	66d4:0f4e			auto_file_hitem_gfx	30	no	3	FUN_66d4_0f0c FUN_8065_168d get_file_string@7ecb:0505	1	no	front-end/UI	front-end — reserved	R402			calls front-end routine 7ecb:0505
-628		1.02	6a89:10fa			FUN_6a89_10fa	34	no	3	FUN_1d28_050d FUN_54f6_069c game_screen_start@8065:0000	1	no	front-end/UI	front-end — reserved	R403			calls front-end routine 54f6:069c
-629		1.02	7bab:16c6			FUN_7bab_16c6	36	no	3	FUN_54f6_069c auto_ui_options_menu@7bab:0000 difficulty_rating@7bab:0bab	1	no	front-end/UI	front-end — reserved	R404	ds:0x166a+2		UI/start-up segment 7bab
-630		1.02	89e0:1eaf			FUN_89e0_1eaf	36	no	3	FUN_1d28_050d FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R405			UI/start-up segment 89e0
-631		1.02	6536:0bcf			FUN_6536_0bcf	38	no	3	FUN_54f6_069c FUN_834b_0000 game_screen_start@8065:0000	1	no	front-end/UI	front-end — reserved	R406			calls front-end routine 54f6:069c
-632		1.02	7f77:063a			FUN_7f77_063a	39	no	3	FUN_6f8c_0caf FUN_7f77_011e auto_ui_random_map_terrain@7f77:0332	1	no	front-end/UI	front-end — reserved	R407			UI/start-up segment 7f77
-633		1.02	7bab:2024			FUN_7bab_2024	45	no	3	FUN_54f6_069c FUN_7bab_0634 auto_ui_options_menu@7bab:0000	1	no	front-end/UI	front-end — reserved	R408	ds:0x166a+2		UI/start-up segment 7bab
-634		1.02	545c:047b			auto_file_udb_cur_2	49	no	3	close@170b:003a open@170b:0006 write@170b:004e	1	no	front-end/UI	front-end — reserved	R409			UI/start-up segment 545c
-635		1.02	7563:127e			FUN_7563_127e	49	no	3	FUN_54f6_069c FUN_8065_011f hero_recruit@7563:031b	1	no	front-end/UI	front-end — reserved	R410			calls front-end routine 54f6:069c
-636		1.02	740d:11cf			FUN_740d_11cf	50	no	3	FUN_2012_0975 FUN_22bf_0757 unresolved call x1	1	no	front-end/UI	front-end — reserved	R411			UI/start-up segment 740d
-637		1.02	7dda:023d			sound_splash	50	no	3	get_file_string@7ecb:0505 sample_load@255e:04e9 sample_play@255e:065e	3	no	sound	front-end — reserved	R412			UI/start-up segment 7dda
-638		1.02	7dda:0b93			sound_turn	50	no	3	get_file_string@7ecb:0505 sample_load@255e:04e9 sample_play@255e:065e	1	no	sound	front-end — reserved	R413			UI/start-up segment 7dda
-639		1.02	64d2:0034			FUN_64d2_0034	51	no	3	FUN_54f6_069c FUN_8065_011f auto_str_join_data_not_found@79fa:056a	1	no	front-end/UI	front-end — reserved	R414	ds:0x166a+2		UI/start-up segment 64d2
-640		1.02	6f8c:06bd			FUN_6f8c_06bd	51	no	3	5f19:0e9d@5f19:0e9d FUN_7f77_081d FUN_8611_006c	1	no	front-end/UI	front-end — reserved	R415		0x4464	calls front-end routine 7f77:081d
-641		1.02	6536:1434			FUN_6536_1434	59	no	3	FUN_7f77_0000 auto_ui_options_menu@7bab:0000 game_screen_start@8065:0000	0	no	front-end/UI	front-end — reserved	R416			calls front-end routine 7f77:0000
-642		1.02	63fa:03fe			city_occupy	60	no	3	FUN_54f6_069c FUN_63fa_043a FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R417			calls front-end routine 54f6:069c
-643		1.02	7f77:0b40			FUN_7f77_0b40	62	no	3	FUN_7f77_0996 FUN_7f77_0a86 FUN_7f77_0d45	1	no	front-end/UI	front-end — reserved	R418	ds:0x2a28+66	0x5ce2	UI/start-up segment 7f77
-644		1.02	17be:03ef			FUN_17be_03ef	65	no	3	FUN_17be_0e26 FUN_18a9_03f5 sound_chord@7dda:0b5f	1	no	front-end/UI	front-end — reserved	R419			UI/start-up segment 17be
-645		1.02	177b:011f			FUN_177b_011f	66	no	3	FUN_177b_0161 FUN_7ecb_0a7c _bios_timeofday@1000:1bcf	1	no	front-end/UI	front-end — reserved	R420			UI/start-up segment 177b
-646		1.02	24d0:0023			FUN_24d0_0023	66	no	3	FUN_22bf_0757 FUN_22bf_07a5 unresolved call x1	0	no	front-end/UI	front-end — reserved	R421		0x7049	UI/start-up segment 24d0
-647		1.02	7f77:0953			FUN_7f77_0953	67	no	3	FUN_1d28_050d FUN_2012_0975 FUN_54f6_069c	2	no	front-end/UI	front-end — reserved	R422	ds:0x166a+2		UI/start-up segment 7f77
-648		1.02	2133:02fe			FUN_2133_02fe	70	no	3	FUN_2012_0bb7 FUN_22bf_0757 FUN_22bf_07a5	16	no	front-end/UI	front-end — reserved	R423		0x7049	UI/start-up segment 2133
-649		1.02	2133:0344			FUN_2133_0344	70	no	3	FUN_22bf_0757 FUN_22bf_07a5 drawPictureVerticalLine@2012:0f08	10	no	front-end/UI	front-end — reserved	R424		0x7049	UI/start-up segment 2133
-650		1.02	7bab:1e8a			FUN_7bab_1e8a	71	no	3	FUN_7bab_1ae4 FUN_7bab_1be6 FUN_7bab_1d0f	1	no	front-end/UI	front-end — reserved	R355	s0168:0x00c0+261		UI/start-up segment 7bab
-651		1.02	7087:08e4			ui_city_dialog_map	74	no	3	FUN_834b_04d3 draw_vector_map@834b:08df draw_vector_map_all@834b:1817	3	no	front-end/UI	front-end — reserved	R425			UI-style label
-652		1.02	7bab:1f8a			FUN_7bab_1f8a	77	no	3	FUN_216d_002e FUN_7b4c_03a6 FUN_7bab_1ae4	1	no	front-end/UI	front-end — reserved	R426			UI/start-up segment 7bab
-653		1.02	6a89:111c			FUN_6a89_111c	78	no	3	FUN_1d28_050d FUN_54f6_069c game_screen_start@8065:0000	1	no	front-end/UI	front-end — reserved	R003		0x0d58	calls front-end routine 54f6:069c
-654		1.02	540d:0432			FUN_540d_0432	84	no	3	FUN_216d_002e FUN_540d_03ae FUN_7b4c_03a6	2	no	front-end/UI	front-end — reserved	R427			calls front-end routine 216d:002e
-655		1.02	540d:03dd			FUN_540d_03dd	85	no	3	FUN_216d_002e FUN_540d_0432 FUN_7b4c_03a6	1	no	front-end/UI	front-end — reserved	R428			calls front-end routine 216d:002e
-656		1.02	24d0:009d			FUN_24d0_009d	91	no	3	FUN_22bf_0757 FUN_22bf_07a5 unresolved call x1	6	no	front-end/UI	front-end — reserved	R429		0x7049	UI/start-up segment 24d0
-657		1.02	7f77:0c81			FUN_7f77_0c81	92	no	3	FUN_7f77_0996 FUN_7f77_0a86 FUN_7f77_0d45	0	no	front-end/UI	front-end — reserved	R418	ds:0x2a28+66	0x5ce2	UI/start-up segment 7f77
-658		1.02	1a4c:0388			auto_str_out_of_memory_at	93	no	3	auto_str_conv_lu_maxblock_lu@1a4c:030c auto_str_warlords_c_strategic_studies@1a4c:02b5 getch@1000:3708	0	no	front-end/UI	front-end — reserved	R430			UI/start-up segment 1a4c
-659		1.02	545c:04ac	541a:04ac		auto_file_udb_dat	95	no	3	close@170b:003a open@170b:0006 read@170b:006d	1	no	front-end/UI	front-end — reserved	R431			UI/start-up segment 545c
-660		1.02	7f77:0512			FUN_7f77_0512	95	no	3	FUN_22bf_0af4 FUN_7f77_011e auto_ui_random_map_terrain@7f77:0332	1	no	front-end/UI	front-end — reserved	R311			UI/start-up segment 7f77
-661		1.02	8065:131b			FUN_8065_131b	99	no	3	FUN_1997_027e FUN_216d_000e FUN_216d_002e	2	no	front-end/UI	front-end — reserved	R432			UI/start-up segment 8065
-662		1.02	21e2:0b33			FUN_21e2_0b33	102	no	3	FUN_216d_002e FUN_24b0_0137 FUN_24d0_0497	2	no	front-end/UI	front-end — reserved	R433		0x7049	UI/start-up segment 21e2
-663		1.02	21e2:0983			FUN_21e2_0983	103	no	3	FUN_21e2_0401 FUN_21e2_0a8e FUN_21e2_0b33	0	no	front-end/UI	front-end — reserved	R434			UI/start-up segment 21e2
-664		1.02	4976:18a1			FUN_4976_18a1	104	no	3	FUN_54f6_069c FUN_8065_011f unresolved call x1	1	no	front-end/UI	front-end — reserved	R435	ds:0x5e3e+66	0x5e5e	calls front-end routine 54f6:069c
-665		1.02	7f77:0cdd			FUN_7f77_0cdd	104	no	3	FUN_7f77_0996 FUN_7f77_0a86 FUN_7f77_0d45	0	no	front-end/UI	front-end — reserved	R418	ds:0x2a28+66	0x5ce2	UI/start-up segment 7f77
-666		1.02	21e2:09ea			FUN_21e2_09ea	105	no	3	FUN_21e2_01f7 FUN_21e2_0a53 FUN_21e2_0b33	0	no	front-end/UI	front-end — reserved	R436			UI/start-up segment 21e2
-667		1.02	6ef3:026c			FUN_6ef3_026c	107	no	3	FUN_18a9_03b3 FUN_18a9_066e FUN_6f8c_0a33	6	no	front-end/UI	front-end — reserved	R437			UI/start-up segment 6ef3
-668		1.02	545c:050b	541a:050b		auto_file_udb_dat_2	110	no	3	close@170b:003a open@170b:0006 read@170b:006d	2	no	front-end/UI	front-end — reserved	R438			UI/start-up segment 545c
-669		1.02	7f77:0c11			FUN_7f77_0c11	112	no	3	FUN_7f77_0996 FUN_7f77_0a86 FUN_7f77_0d45	1	no	front-end/UI	front-end — reserved	R418	ds:0x2a28+66	0x5ce2	UI/start-up segment 7f77
-670		1.02	7f77:0ba0			FUN_7f77_0ba0	113	no	3	FUN_7f77_0996 FUN_7f77_0a86 FUN_7f77_0d45	1	no	front-end/UI	front-end — reserved	R418	ds:0x2a28+66	0x5ce2	UI/start-up segment 7f77
-671		1.02	649c:0061			FUN_649c_0061	114	no	3	FUN_649c_00fe city_dialog_show@7204:0000 game_screen_start@8065:0000	0	no	front-end/UI	front-end — reserved	R439			calls front-end routine 8065:0000
-672		1.02	7721:0000			FUN_7721_0000	114	no	3	FUN_7721_0072 FUN_7b4c_0088 get_string@7ecb:04f0	0	no	front-end/UI	front-end — reserved	R440			UI/start-up segment 7721
-673		1.02	7721:0995			auto_ui_save_game_2	116	no	3	FUN_7b4c_0000 game_screen_start@8065:0000 get_string@7ecb:04f0	0	no	front-end/UI	front-end — reserved	R187			UI/start-up segment 7721
-674		1.02	545c:0579	541a:0579		auto_file_udb_dat_3	122	no	3	close@170b:003a open@170b:0006 read@170b:006d	1	no	front-end/UI	front-end — reserved	R441			UI/start-up segment 545c
-675		1.02	1997:0129			FUN_1997_0129	128	no	3	FUN_1997_059c auto_file_files_any_pck@1997:03a9 unresolved call x1	34	no	front-end/UI	front-end — reserved	R442			UI/start-up segment 1997
-676		1.02	1997:00a2			FUN_1997_00a2	135	no	3	FUN_1997_059c auto_file_files_any_pck@1997:03a9 unresolved call x1	1	no	front-end/UI	front-end — reserved	R443			UI/start-up segment 1997
-677		1.02	1555:13e4			andTrackIt	136	no	3	FUN_177b_0020 FUN_177b_005f FUN_8611_006c	1	no	front-end/UI	front-end — reserved	R444			calls front-end routine 8611:006c
-678		1.02	6d51:084e			FUN_6d51_084e	148	no	3	FUN_18a9_066e FUN_18a9_07ed FUN_18a9_0839	3	no	front-end/UI	front-end — reserved	R445			UI/start-up segment 6d51
-679		1.02	89e0:0c9c			FUN_89e0_0c9c	148	no	3	FUN_89e0_0e85 FUN_89e0_1425 auto_str_join_data_not_found@79fa:056a	0	no	front-end/UI	front-end — reserved	R344	ds:0x166a+2		UI/start-up segment 89e0
-680		1.02	89e0:1747			auto_str_select_armies_when_present_2	160	no	3	FUN_740d_10e1 FUN_740d_1201 ui_army_info@740d:0626	1	no	front-end/UI	front-end — reserved	R446			UI/start-up segment 89e0
-681		1.02	59bf:0cd7			FUN_59bf_0cd7	164	no	3	FUN_5c52_0000 FUN_5c52_005a FUN_5c52_0099	0	no	front-end/UI	front-end — reserved	R447			calls front-end routine 5c52:0000
-682		1.02	21b5:0065			FUN_21b5_0065	165	no	3	FUN_21b5_010a FUN_21b5_01f4 FUN_229d_0164	3	no	front-end/UI	front-end — reserved	R448			listed in FRONTEND.md
-683		1.02	7087:11f4			FUN_7087_11f4	165	no	3	FUN_22bf_0af4 armytype_lock@7087:1128 ui_army_type_info@740d:032a	1	no	front-end/UI	front-end — reserved	R449		0x447c	calls front-end routine 22bf:0af4
-684		1.02	2372:0047			FUN_2372_0047	169	no	3	FUN_2372_00f0 FUN_2372_0c50 FUN_2372_111b	1	no	front-end/UI	front-end — reserved	R450	ds:0x6f46+119 far@0x6f28	0x6f28	listed in FRONTEND.md
-685		1.02	6c1b:10ac			FUN_6c1b_10ac	178	no	3	FUN_834b_0000 FUN_834b_04d3 draw_map_figure@834b:1f5f	4	no	front-end/UI	front-end — reserved	R451			UI/start-up segment 6c1b
-686		1.02	7ecb:020d			FUN_7ecb_020d	178	no	3	clock@1000:1bf0 getch@1000:3708 kbhit@1000:38dc	3	no	front-end/UI	front-end — reserved	R135			UI/start-up segment 7ecb
-687		1.02	8611:0bf7			FUN_8611_0bf7	216	no	3	FUN_1997_034a unresolved call x2	7	no	front-end/UI	front-end — reserved	R452			UI/start-up segment 8611
-688		1.02	2372:111b			FUN_2372_111b	226	no	3	FUN_2372_102d FUN_2372_13e9 _bios_timeofday@1000:1bcf	1	no	front-end/UI	front-end — reserved	R336	far@0x6f28	0x6f28	UI/start-up segment 2372
-689		1.02	7087:0638			ui_vector_help	246	no	3	FUN_54f6_070b FUN_7ecb_00bf get_string@7ecb:04f0	3	no	front-end/UI	front-end — reserved	R453			UI-style label; proto: void ui_vector_help(int which)
-690		1.02	6c1b:0620			FUN_6c1b_0620	259	no	3	FUN_18a9_03b3 FUN_18a9_066e FUN_18a9_07ed	10	no	front-end/UI	front-end — reserved	R454			UI/start-up segment 6c1b
-691		1.02	7563:01fc			hero_brings_allies	261	no	3	FUN_8065_10fb FUN_834b_0000 get_string@7ecb:04f0	1	no	front-end/UI	front-end — reserved	R455	s0168:0x00c0+261		calls front-end routine 834b:0000
-692		1.02	7204:1c35			FUN_7204_1c35	431	no	3	FUN_740d_10e1 FUN_740d_1201 ui_army_type_info@740d:032a	1	no	front-end/UI	front-end — reserved	R456	ds:0x1174+2 s0168:0x00c0+261		UI/start-up segment 7204
-693		1.02	89e0:0ad9			auto_str_select_armies_when_present	443	no	3	FUN_740d_10e1 FUN_740d_1201 ui_army_info@740d:0626	1	no	front-end/UI	front-end — reserved	R457	ds:0x1174+2		UI/start-up segment 89e0
-694		1.02	5311:0c1c			FUN_5311_0c1c	518	no	3	FUN_177b_0020 FUN_177b_005f FUN_8611_006c	1	no	front-end/UI	front-end — reserved	R003	s0168:0x00c0+261	0x3f8a	calls front-end routine 8611:006c
-695		1.02	5c52:026b			caseD_3	525	no	3	FUN_5c52_0000 FUN_5c52_0144 FUN_7ecb_020d	0	no	front-end/UI	front-end — reserved	R458			UI/start-up segment 5c52
-696		1.02	7087:0ee3			ui_buy_production_type	559	no	3	FUN_7087_0dae armytype_lock@7087:1128 auto_ui_build_production@7087:09da	1	no	front-end/UI	front-end — reserved	R299	s0168:0x00c0+261	0x447c	UI-style label
-697		1.02	8065:18ab			eliminate_sides	578	no	3	FUN_8065_10fb FUN_8065_11d1 get_string@7ecb:04f0	1	no	front-end/UI	front-end — reserved	R240	s0168:0x00c0+261		UI/start-up segment 8065
-698		1.02	79fa:056a			auto_str_join_data_not_found	608	no	3	FUN_18a9_0345 FUN_18a9_07ed auto_str_fatal_error@79de:0000	41	no	front-end/UI	front-end — reserved	R459		0x168e	UI/start-up segment 79fa
-699		1.02	21e2:0553			FUN_21e2_0553	660	no	3	FUN_21e2_0ae3 unresolved call x2	2	no	front-end/UI	front-end — reserved	R460	far@0x7049	0x7049	UI/start-up segment 21e2
-700		1.02	8065:0b3b			FUN_8065_0b3b	713	no	3	FUN_22bf_0af4 FUN_8065_0174 FUN_8611_0629	1	no	front-end/UI	front-end — reserved	R461	s0168:0x00c0+261	0x5e62	UI/start-up segment 8065
-701		1.02	18a9:0896			FUN_18a9_0896	1155	no	3	FUN_216d_00b8 FUN_22bf_0af4 FUN_8611_15ff	2	no	front-end/UI	front-end — reserved	R462		0x5e62	UI/start-up segment 18a9
-702		1.02	484e:0a48			FUN_484e_0a48	33	no	4	FUN_22bf_0757 FUN_22bf_07a5 FUN_484e_0000 FUN_54f6_07e4	1	no	front-end/UI	front-end — reserved	R463			calls front-end routine 22bf:07a5
-703		1.02	545c:0032			FUN_545c_0032	33	no	4	FUN_545c_030a FUN_54f6_069c FUN_8065_011f auto_file_udb_cur_2@545c:047b	1	no	front-end/UI	front-end — reserved	R464			UI/start-up segment 545c
-704		1.02	66d4:0f2d			FUN_66d4_0f2d	33	no	4	FUN_22bf_0757 FUN_22bf_07a5 FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R465			calls front-end routine 22bf:07a5
-705		1.02	7563:1a7a			FUN_7563_1a7a	33	no	4	FUN_22bf_0757 FUN_22bf_07a5 FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R466			calls front-end routine 22bf:07a5
-706		1.02	796c:01d4			FUN_796c_01d4	33	no	4	FUN_22bf_0757 FUN_22bf_07a5 FUN_54f6_069c unresolved call x1	1	no	front-end/UI	front-end — reserved	R467	ds:0x166a+2		UI/start-up segment 796c
-707		1.02	484e:0324			FUN_484e_0324	34	no	4	FUN_22bf_0757 FUN_22bf_07a5 FUN_484e_0346 FUN_54f6_07e4	1	no	front-end/UI	front-end — reserved	R468			calls front-end routine 22bf:07a5
-708		1.02	8cc6:092f			FUN_8cc6_092f	35	no	4	FUN_216d_0288 FUN_22bf_0757 FUN_22bf_07a5 FUN_24d0_0002	1	no	front-end/UI	front-end — reserved	R469			UI/start-up segment 8cc6
-709		1.02	6d51:08e2			FUN_6d51_08e2	38	no	4	FUN_22bf_0757 FUN_22bf_07a5 FUN_6d51_084e auto_ui_history_lines@6d51:0096	1	no	front-end/UI	front-end — reserved	R470			UI/start-up segment 6d51
-710		1.02	7bab:12a2			FUN_7bab_12a2	40	no	4	FUN_54f6_0000 FUN_7bab_15cd auto_str_join_data_not_found@79fa:056a auto_ui_difficulty_affecting@7bab:12ca	1	no	front-end/UI	front-end — reserved	R471	ds:0x166a+2		UI/start-up segment 7bab
-711		1.02	796c:01ab			FUN_796c_01ab	41	no	4	FUN_22bf_0757 FUN_22bf_07a5 FUN_54f6_069c unresolved call x1	1	no	front-end/UI	front-end — reserved	R472	ds:0x166a+2		UI/start-up segment 796c
-712		1.02	4d71:0000			random_map_highlands	46	no	4	FUN_4d71_03af FUN_4d71_0495 random_map_draw_ridges@4d71:06d2 random_map_smooth_highlands@4d71:002e	1	no	front-end/UI	front-end — reserved	R003		0x3f8a	calls front-end routine 4d71:06d2
+398		1.02	4d71:0000			random_map_highlands	46	no	1	random_map_draw_ridges@4d71:06d2	1	no	front-end/UI	front-end — reserved	R003		0x3f8a	calls front-end routine 4d71:06d2
+399		1.02	2012:0232			FUN_2012_0232	47	no	1	auto_str_plane_handle_not_allocated@2012:09fb	5	no	front-end/UI	front-end — reserved	R212			UI/start-up segment 2012
+400		1.02	540d:03ae			FUN_540d_03ae	47	no	1	FUN_18a9_066e	2	no	front-end/UI	front-end — reserved	R213			calls front-end routine 18a9:066e
+401		1.02	545c:03f8			FUN_545c_03f8	47	no	1	auto_file_udb_dat_2@545c:050b	1	no	front-end/UI	front-end — reserved	R214			UI/start-up segment 545c
+402		1.02	63fa:043a			FUN_63fa_043a	49	no	1	city_dialog_show@7204:0000	1	no	front-end/UI	front-end — reserved	R215			calls front-end routine 7204:0000
+403		1.02	7087:0033			FUN_7087_0033	49	no	1	city_dialog_show@7204:0000	0	no	front-end/UI	front-end — reserved	R216			calls front-end routine 7204:0000
+404		1.02	78a8:0b9d	7893:0bd5	7baf:0bd5	FUN_78a8_0b9d	51	no	1	read@170b:006d	1	no	front-end/UI	front-end — reserved	R217			UI/start-up segment 78a8
+405		1.02	2012:01fe			FUN_2012_01fe	52	no	1	auto_str_plane_handle_not_allocated@2012:09fb	18	no	front-end/UI	front-end — reserved	R218		0x34e7	listed in FRONTEND.md
+406		1.02	251d:0099			FUN_251d_0099	54	no	1	puts@1000:478f	3	no	front-end/UI	front-end — reserved	R219			UI/start-up segment 251d
+407		1.02	2133:005e			FUN_2133_005e	55	no	1	FUN_2133_0095	0	no	front-end/UI	front-end — reserved	R034			UI/start-up segment 2133
+408		1.02	24d0:0065			FUN_24d0_0065	56	no	1	unresolved call x1	1	no	front-end/UI	front-end — reserved	R220		0x7049	UI/start-up segment 24d0
+409		1.02	6d51:0cfa			FUN_6d51_0cfa	57	no	1	FUN_18a9_066e	2	no	front-end/UI	front-end — reserved	R221			UI/start-up segment 6d51
+410		1.02	7204:2013			auto_str_this_city	58	no	1	FUN_7b4c_0000	1	no	front-end/UI	front-end — reserved	R222			UI/start-up segment 7204
+411		1.02	1997:0066			FUN_1997_0066	60	no	1	FUN_1997_059c	2	no	front-end/UI	front-end — reserved	R223			UI/start-up segment 1997
+412		1.02	7ae8:029c			FUN_7ae8_029c	60	no	1	FUN_78a8_06ae	1	no	front-end/UI	front-end — reserved	R224			UI/start-up segment 7ae8
+413		1.02	5c52:005a			FUN_5c52_005a	63	no	1	FUN_5c52_0144	1	no	front-end/UI	front-end — reserved	R225			UI/start-up segment 5c52
+414		1.02	177b:0161			FUN_177b_0161	64	no	1	FUN_177b_01a1	2	no	front-end/UI	front-end — reserved	R226			UI/start-up segment 177b
+415		1.02	24d0:0497			FUN_24d0_0497	66	no	1	FUN_2012_0bb7	8	no	front-end/UI	front-end — reserved	R227			UI/start-up segment 24d0
+416		1.02	22bf:07a5			FUN_22bf_07a5	67	no	1	unresolved call x1	149	no	front-end/UI	front-end — reserved	R228	ds:0x355a+309		listed in FRONTEND.md
+417		1.02	1ecc:0009			FUN_1ecc_0009	73	no	1	auto_str_palloc_out_of_hdrs@1ecc:02b3	1	no	front-end/UI	front-end — reserved	R229		0x699a	listed in FRONTEND.md
+418		1.02	229d:0060			FUN_229d_0060	73	no	1	FUN_229d_00a9	1	no	front-end/UI	front-end — reserved	R230			UI/start-up segment 229d
+419		1.02	545c:0101			FUN_545c_0101	73	no	1	FUN_18a9_066e	3	no	front-end/UI	front-end — reserved	R231			UI/start-up segment 545c
+420		1.02	7ecb:0995			FUN_7ecb_0995	75	no	1	FUN_7ecb_08e9	1	no	front-end/UI	front-end — reserved	R232			UI/start-up segment 7ecb
+421		1.02	1719:000a			FUN_1719_000a	77	no	1	unresolved call x1	1	no	front-end/UI	front-end — reserved	R233			UI/start-up segment 1719
+422		1.02	2372:0eab			FUN_2372_0eab	77	no	1	FUN_2372_0e17	3	no	front-end/UI	front-end — reserved	R234		0x6f28	UI/start-up segment 2372
+423		1.02	2372:0c98			FUN_2372_0c98	79	no	1	FUN_2372_0c50	1	no	front-end/UI	front-end — reserved	R235		0x6f28	UI/start-up segment 2372
+424		1.02	8611:0565			FUN_8611_0565	79	no	1	FUN_8611_0629	4	no	front-end/UI	front-end — reserved	R236		0x5e62	UI/start-up segment 8611
+425		1.02	7ae8:0000			FUN_7ae8_0000	82	no	1	FUN_7ae8_0198	1	no	front-end/UI	front-end — reserved	R237			UI/start-up segment 7ae8
+426		1.02	18a9:0702			FUN_18a9_0702	84	no	1	FUN_1a0a_0005	0	no	front-end/UI	front-end — reserved	R238		0x4c40	UI/start-up segment 18a9
+427		1.02	1c8c:0197			auto_str_move_mouse_to_drag	84	no	1	FUN_8611_0565	0	no	front-end/UI	front-end — reserved	R239			UI/start-up segment 1c8c
+428		1.02	5db9:04c5			auto_str_no_room_ai_memory	84	no	1	auto_str_fatal_error@79de:0000	4	no	front-end/UI	front-end — reserved	R240			calls front-end routine 79de:0000
+429		1.02	1997:059c			FUN_1997_059c	85	no	1	FUN_2012_0975	8	no	front-end/UI	front-end — reserved	R044			UI/start-up segment 1997
+430		1.02	5db9:05e6			auto_str_no_room_ai_data	87	no	1	auto_str_fatal_error@79de:0000	5	no	front-end/UI	front-end — reserved	R240			calls front-end routine 79de:0000
+431		1.02	78a8:0bd0	7893:0c08	7baf:0c08	FUN_78a8_0bd0	87	no	1	read@170b:006d	0	no	front-end/UI	front-end — reserved	R241			UI/start-up segment 78a8
+432		1.02	78a8:0000			FUN_78a8_0000	89	no	1	auto_file_x_fnt@78a8:0059	1	no	front-end/UI	front-end — reserved	R242			listed in FRONTEND.md
+433		1.02	2012:0975			FUN_2012_0975	90	no	1	auto_str_palloc_no_hdr@1ecc:0166	17	no	front-end/UI	front-end — reserved	R243			UI/start-up segment 2012
+434		1.02	5c52:0000			FUN_5c52_0000	90	no	1	FUN_5c52_0144	3	no	front-end/UI	front-end — reserved	R244			UI/start-up segment 5c52
+435		1.02	484e:09d4			FUN_484e_09d4	93	no	1	FUN_18a9_066e	2	no	front-end/UI	front-end — reserved	R245			calls front-end routine 18a9:066e
+436		1.02	8611:07f4			FUN_8611_07f4	94	no	1	FUN_8611_0629	0	no	front-end/UI	front-end — reserved	R246	s0168:0x00c0+261		UI/start-up segment 8611
+437		1.02	649c:0000			FUN_649c_0000	97	no	1	FUN_7b4c_0088	1	no	front-end/UI	front-end — reserved	R247			calls front-end routine 7b4c:0088
+438		1.02	6a89:1475			FUN_6a89_1475	97	no	1	ui_army_type_info@740d:032a	1	no	front-end/UI	front-end — reserved	R248			calls front-end routine 740d:032a
+439		1.02	7087:0064			FUN_7087_0064	100	no	1	city_dialog_show@7204:0000	0	no	front-end/UI	front-end — reserved	R249			calls front-end routine 7204:0000
+440		1.02	216d:00da			FUN_216d_00da	105	no	1	FUN_216d_002e	0	no	front-end/UI	front-end — reserved	R250			UI/start-up segment 216d
+441		1.02	5ca7:10a1			FUN_5ca7_10a1	105	no	1	FUN_8611_006c	5	no	front-end/UI	front-end — reserved	R251			calls front-end routine 8611:006c
+442		1.02	78a8:063e			FUN_78a8_063e	112	no	1	FUN_21e2_0b99	1	no	front-end/UI	front-end — reserved	R252			UI/start-up segment 78a8
+443		1.02	7ecb:0924	7ec3:0924	8217:0924	FUN_7ecb_0924	113	no	1	FUN_7ecb_08e9	1	no	front-end/UI	front-end — reserved	R253			UI/start-up segment 7ecb
+444		1.02	24d0:0425			FUN_24d0_0425	114	no	1	FUN_2012_044f	0	no	front-end/UI	front-end — reserved	R254		0x7049	UI/start-up segment 24d0
+445		1.02	7563:120c			FUN_7563_120c	114	no	1	FUN_18a9_066e	3	no	front-end/UI	front-end — reserved	R255			calls front-end routine 18a9:066e
+446		1.02	18a9:05f0			FUN_18a9_05f0	126	no	1	FUN_1a0a_0005	4	no	front-end/UI	front-end — reserved	R256	far@0x4c40	0x4c40	UI/start-up segment 18a9
+447		1.02	89e0:1f51			FUN_89e0_1f51	129	no	1	FUN_18a9_066e	5	no	front-end/UI	front-end — reserved	R257			UI/start-up segment 89e0
+448		1.02	1ecc:02b3			auto_str_palloc_out_of_hdrs	132	no	1	FUN_251d_0099	2	no	front-end/UI	front-end — reserved	R037			UI/start-up segment 1ecc
+449		1.02	6f8c:0a33			FUN_6f8c_0a33	138	no	1	FUN_18a9_05f0	1	no	front-end/UI	front-end — reserved	R258		0x4464	calls front-end routine 18a9:05f0
+450		1.02	6a89:1067			FUN_6a89_1067	147	no	1	FUN_18a9_066e	5	no	front-end/UI	front-end — reserved	R259			calls front-end routine 18a9:066e
+451		1.02	18a9:066e			FUN_18a9_066e	148	no	1	FUN_1a0a_0005	45	no	front-end/UI	front-end — reserved	R260	far@0x4c40	0x4c40	listed in FRONTEND.md
+452		1.02	834b:2bb6			FUN_834b_2bb6	148	no	1	FUN_1d28_050d	3	no	front-end/UI	front-end — reserved	R261			UI/start-up segment 834b
+453		1.02	1b62:06bf			auto_str_it_contains_heroes	155	no	1	FUN_7b4c_0088	0	no	front-end/UI	front-end — reserved	R262		0x5e62	calls front-end routine 7b4c:0088
+454		1.02	22bf:098d			FUN_22bf_098d	156	no	1	unresolved call x1	3	no	front-end/UI	front-end — reserved	R263	ds:0x355a+309		UI/start-up segment 22bf
+455		1.02	21e2:0401			FUN_21e2_0401	169	no	1	FUN_21e2_01f7	5	no	front-end/UI	front-end — reserved	R264	far@0x7049	0x7049	listed in FRONTEND.md
+456		1.02	21e2:04aa			FUN_21e2_04aa	169	no	1	FUN_21e2_01f7	3	no	front-end/UI	front-end — reserved	R265	far@0x7049	0x7049	listed in FRONTEND.md
+457		1.02	5c52:0099			FUN_5c52_0099	171	no	1	FUN_5c52_0144	1	no	front-end/UI	front-end — reserved	R266			UI/start-up segment 5c52
+458		1.02	89e0:1425			FUN_89e0_1425	174	no	1	FUN_18a9_066e	5	no	front-end/UI	front-end — reserved	R267			UI/start-up segment 89e0
+459		1.02	21e2:07e7			FUN_21e2_07e7	175	no	1	FUN_21e2_0553	0	no	front-end/UI	front-end — reserved	R268	far@0x7049	0x7049	UI/start-up segment 21e2
+460		1.02	21e2:0896			FUN_21e2_0896	175	no	1	FUN_21e2_0553	0	no	front-end/UI	front-end — reserved	R269	far@0x7049	0x7049	UI/start-up segment 21e2
+461		1.02	7f77:0a86			FUN_7f77_0a86	186	no	1	FUN_18a9_066e	6	no	front-end/UI	front-end — reserved	R270		0x5ce2	UI/start-up segment 7f77
+462		1.02	229d:00a9			FUN_229d_00a9	187	no	1	FUN_229d_000e	1	no	front-end/UI	front-end — reserved	R271			UI/start-up segment 229d
+463		1.02	740d:1486		76a9:14c9	FUN_740d_1486	188	no	1	FUN_216d_002e	2	no	front-end/UI	front-end — reserved	R272			UI/start-up segment 740d
+464		1.02	828e:06fd			FUN_828e_06fd	194	no	1	FUN_8611_15ff	1	no	front-end/UI	front-end — reserved	R273			calls front-end routine 8611:15ff
+465		1.02	513d:08f0			FUN_513d_08f0	195	no	1	FUN_216d_000e	1	no	front-end/UI	front-end — reserved	R274			calls front-end routine 216d:000e
+466		1.02	740d:0bad			FUN_740d_0bad	198	no	1	FUN_8611_08be	1	no	front-end/UI	front-end — reserved	R275			UI/start-up segment 740d
+467		1.02	152a:017f			blitMaskedMapCell	210	no	1	FUN_1e68_0018	1	no	front-end/UI	front-end — reserved	R276			UI/start-up segment 152a
+468		1.02	7ae8:01af			FUN_7ae8_01af	237	no	1	FUN_7ae8_0198	0	no	front-end/UI	front-end — reserved	R277			UI/start-up segment 7ae8
+469		1.02	8611:0629			FUN_8611_0629	250	no	1	FUN_8611_006c	10	no	front-end/UI	front-end — reserved	R278	s0168:0x00c0+261		UI/start-up segment 8611
+470		1.02	7bab:1ae4			FUN_7bab_1ae4	256	no	1	FUN_18a9_066e	5	no	front-end/UI	front-end — reserved	R279			UI/start-up segment 7bab
+471		1.02	8065:0418			FUN_8065_0418	257	no	1	FUN_18a9_066e	2	no	front-end/UI	front-end — reserved	R280			UI/start-up segment 8065
+472		1.02	5c52:0144			FUN_5c52_0144	259	no	1	FUN_5c52_0247	4	no	front-end/UI	front-end — reserved	R281	far@0x34e7	0x34e7	UI/start-up segment 5c52
+473		1.02	1ecc:005c			FUN_1ecc_005c	266	no	1	auto_str_palloc_out_of_hdrs@1ecc:02b3	1	no	front-end/UI	front-end — reserved	R229		0x699a	UI/start-up segment 1ecc
+474		1.02	7204:1f06			FUN_7204_1f06	269	no	1	FUN_7204_1e02	1	no	front-end/UI	front-end — reserved	R282	ds:0x440e+130	0x4480	UI/start-up segment 7204
+475		1.02	740d:131a		76a9:135d	FUN_740d_131a	364	no	1	FUN_216d_002e	2	no	front-end/UI	front-end — reserved	R283			UI/start-up segment 740d
+476		1.02	6d51:1516			auto_ui_history_events	398	no	1	get_string@7ecb:04f0	1	no	front-end/UI	front-end — reserved	R284			UI/start-up segment 6d51
+477		1.02	89e0:1a07			auto_ui_army_bonus_text	405	no	1	get_string@7ecb:04f0	2	no	front-end/UI	front-end — reserved	R285			UI/start-up segment 89e0
+478		1.02	1f00:019c			FUN_1f00_019c	517	no	1	FUN_1e68_0018	0	no	front-end/UI	front-end — reserved	R286	far@0x34e7	0x34e7	UI/start-up segment 1f00
+479		1.02	4c49:0dd0			FUN_4c49_0dd0	541	no	1	FUN_216d_000e	6	no	front-end/UI	front-end — reserved	R287			calls front-end routine 216d:000e
+480		1.02	1f00:0884			FUN_1f00_0884	969	no	1	FUN_1e68_0018	1	no	front-end/UI	front-end — reserved	R288	far@0x34e7	0x34e7	UI/start-up segment 1f00
+481		1.02	251d:008a			FUN_251d_008a	15	no	2	FUN_18a9_0885 FUN_22bf_02ac	6	no	front-end/UI	front-end — reserved	R289			UI/start-up segment 251d
+482		1.02	545c:02fb			FUN_545c_02fb	15	no	2	FUN_545c_030a auto_file_udb_cur@545c:0427	1	no	front-end/UI	front-end — reserved	R290			listed in FRONTEND.md
+483		1.02	7f77:0b90			FUN_7f77_0b90	16	no	2	8000:fdec@8000:fdec FUN_7f77_0953	1	no	front-end/UI	front-end — reserved	R291			UI/start-up segment 7f77
+484		1.02	18a9:0885			FUN_18a9_0885	17	no	2	FUN_18a9_0896 auto_str_cannot_allocate_mouse_temp@22bf:036f	1	no	front-end/UI	front-end — reserved	R292			UI/start-up segment 18a9
+485		1.02	7721:0072			FUN_7721_0072	18	no	2	advisor_speak@7dda:026f auto_str_warlords_c_strategic_studies@1a4c:02b5	1	no	front-end/UI	front-end — reserved	R293			listed in FRONTEND.md
+486		1.02	7f77:0b7e			FUN_7f77_0b7e	18	no	2	8000:fdec@8000:fdec FUN_7f77_0953	1	no	front-end/UI	front-end — reserved	R294			UI/start-up segment 7f77
+487		1.02	4976:0d65			FUN_4976_0d65	21	no	2	FUN_54f6_069c game_screen_start@8065:0000	1	no	front-end/UI	front-end — reserved	R295			calls front-end routine 54f6:069c
+488		1.02	67cc:2050			FUN_67cc_2050	21	no	2	FUN_54f6_069c game_screen_start@8065:0000	1	no	front-end/UI	front-end — reserved	R296			calls front-end routine 54f6:069c
+489		1.02	7ecb:01dc			FUN_7ecb_01dc	21	no	2	getch@1000:3708 kbhit@1000:38dc	0	no	front-end/UI	front-end — reserved	R297			UI/start-up segment 7ecb
+490		1.02	6d51:0d33			FUN_6d51_0d33	22	no	2	FUN_6d51_0cfa auto_ui_triumphs@6d51:0a21	1	no	front-end/UI	front-end — reserved	R298	ds:0x440e+130		UI/start-up segment 6d51
+491		1.02	7087:1112			FUN_7087_1112	22	no	2	FUN_7087_0dae auto_ui_build_production@7087:09da	1	no	front-end/UI	front-end — reserved	R299			calls front-end routine 7087:09da
+492		1.02	89e0:1ed3			FUN_89e0_1ed3	22	no	2	FUN_89e0_1f51 auto_ui_army_bonus@89e0:1fd2	1	no	front-end/UI	front-end — reserved	R300			UI/start-up segment 89e0
+493		1.02	89e0:1ee9			FUN_89e0_1ee9	22	no	2	FUN_89e0_1f51 auto_ui_army_bonus@89e0:1fd2	1	no	front-end/UI	front-end — reserved	R300			UI/start-up segment 89e0
+494		1.02	484e:030d			FUN_484e_030d	23	no	2	FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R301			calls front-end routine 54f6:069c
+495		1.02	484e:0a31			FUN_484e_0a31	23	no	2	FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R302			calls front-end routine 54f6:069c
+496		1.02	4976:011b			FUN_4976_011b	23	no	2	FUN_54f6_069c auto_ui_no_quest@4976:0167	1	no	front-end/UI	front-end — reserved	R303			calls front-end routine 54f6:069c
+497		1.02	6d51:0d49			FUN_6d51_0d49	23	no	2	FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R304			UI/start-up segment 6d51
+498		1.02	6ef3:02e4			FUN_6ef3_02e4	23	no	2	FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R305			UI/start-up segment 6ef3
+499		1.02	545c:00e9			FUN_545c_00e9	24	no	2	FUN_545c_0101 auto_str_menu_shortcuts@545c:014a	1	no	front-end/UI	front-end — reserved	R306			UI/start-up segment 545c
+500		1.02	255e:0782			music_disable	25	no	2	music_playing@255e:04a8 music_stop@255e:0466	1	no	sound	front-end — reserved	R028			UI/start-up segment 255e
+501		1.02	7087:0eca			FUN_7087_0eca	25	no	2	FUN_54f6_069c FUN_7204_0393	1	no	front-end/UI	front-end — reserved	R307			calls front-end routine 54f6:069c
+502		1.02	8065:0f26			FUN_8065_0f26	25	no	2	FUN_1b62_08b3 FUN_8065_0174	1	no	front-end/UI	front-end — reserved	R308			UI/start-up segment 8065
+503		1.02	1ec0:0067	1ecb:0071	1fae:006d	FUN_1ec0_0067	27	no	2	unresolved call x2	1	no	front-end/UI	front-end — reserved	R309			UI/start-up segment 1ec0
+504		1.02	7f77:0661			FUN_7f77_0661	27	no	2	FUN_7f77_011e auto_ui_random_map_terrain@7f77:0332	1	no	front-end/UI	front-end — reserved	R310			UI/start-up segment 7f77
+505		1.02	7f77:0571			FUN_7f77_0571	28	no	2	FUN_7f77_011e auto_ui_random_map_terrain@7f77:0332	1	no	front-end/UI	front-end — reserved	R311			UI/start-up segment 7f77
+506		1.02	545c:0053			FUN_545c_0053	31	no	2	FUN_545c_0101 auto_str_menu_shortcuts@545c:014a	1	no	front-end/UI	front-end — reserved	R312			UI/start-up segment 545c
+507		1.02	7563:12af			FUN_7563_12af	31	no	2	FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R313			calls front-end routine 54f6:069c
+508		1.02	7721:1832			FUN_7721_1832	32	no	2	FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R314	ds:0x166a+2		UI/start-up segment 7721
+509		1.02	796c:018b			FUN_796c_018b	32	no	2	FUN_796c_00f3 FUN_796c_0301	1	no	front-end/UI	front-end — reserved	R315			UI/start-up segment 796c
+510		1.02	7721:0a25			FUN_7721_0a25	33	no	2	game_screen_start@8065:0000 save_game@7721:0a46	0	no	front-end/UI	front-end — reserved	R316			UI/start-up segment 7721
+511		1.02	7721:11f3			auto_file_rmaptemp_dat	33	no	2	get_file_string@7ecb:0505 save_game@7721:0a46	1	no	front-end/UI	front-end — reserved	R317			UI/start-up segment 7721
+512		1.02	8065:104e			auto_file_hmouse_gfx	33	no	2	FUN_8065_0174 FUN_8065_16f5	1	no	front-end/UI	front-end — reserved	R318			UI/start-up segment 8065
+513		1.02	255e:0736			sample_wait	36	no	2	_SoundStatus@1000:02b5 sample_finish@255e:06f7	5	no	sound	front-end — reserved	R319			UI/start-up segment 255e
+514		1.02	8065:0f02			FUN_8065_0f02	36	no	2	FUN_8065_0174 FUN_8611_0629	1	no	front-end/UI	front-end — reserved	R320		0x5e62	UI/start-up segment 8065
+515		1.02	1709:0000			FUN_1709_0000	37	no	2	FUN_22bf_000a auto_str_cannot_allocate_savebm@22bf:002b	1	no	front-end/UI	front-end — reserved	R321			UI/start-up segment 1709
+516		1.02	255e:0466			music_stop	38	no	2	midpak_stop@1000:0c8b music_is_loaded@255e:040b	4	no	sound	front-end — reserved	R322			UI/start-up segment 255e
+517		1.02	89e0:1eff			FUN_89e0_1eff	39	no	2	FUN_89e0_1f51 auto_ui_army_bonus@89e0:1fd2	1	no	front-end/UI	front-end — reserved	R300			UI/start-up segment 89e0
+518		1.02	7ecb:0103			FUN_7ecb_0103	40	no	2	FUN_21e2_04aa FUN_21e2_0a8e	13	no	front-end/UI	front-end — reserved	R323			UI/start-up segment 7ecb
+519		1.02	8961:01ff			FUN_8961_01ff	40	no	2	FUN_2012_0975 auto_str_cannot_allocate_vbox_savebm@8961:0000	1	no	front-end/UI	front-end — reserved	R324			UI/start-up segment 8961
+520		1.02	7b4c:037c			FUN_7b4c_037c	42	no	2	FUN_7b4c_02c7 FUN_7b4c_03a6	1	no	front-end/UI	front-end — reserved	R325			UI/start-up segment 7b4c
+521		1.02	828e:0afd			FUN_828e_0afd	42	no	2	FUN_177b_0020 FUN_177b_005f	2	no	front-end/UI	front-end — reserved	R326			calls front-end routine 177b:0020
+522		1.02	828e:0b27			FUN_828e_0b27	42	no	2	FUN_177b_0020 FUN_177b_005f	2	no	front-end/UI	front-end — reserved	R327			calls front-end routine 177b:0020
+523		1.02	21e2:0ab8			FUN_21e2_0ab8	43	no	2	FUN_21e2_0a78 FUN_21e2_0a8e	3	no	front-end/UI	front-end — reserved	R328			listed in FRONTEND.md
+524		1.02	649c:00d3			FUN_649c_00d3	43	no	2	city_dialog_show@7204:0000 game_screen_start@8065:0000	0	no	front-end/UI	front-end — reserved	R329			calls front-end routine 8065:0000
+525		1.02	7563:12ce			FUN_7563_12ce	43	no	2	FUN_7563_120c FUN_7b4c_03a6	1	no	front-end/UI	front-end — reserved	R330			calls front-end routine 7b4c:03a6
+526		1.02	7f77:060f			FUN_7f77_060f	43	no	2	advisor_speak@7dda:026f auto_ui_options_menu@7bab:0000	1	no	front-end/UI	front-end — reserved	R187			UI/start-up segment 7f77
+527		1.02	89e0:1f26			FUN_89e0_1f26	43	no	2	FUN_89e0_1f51 auto_ui_army_bonus@89e0:1fd2	1	no	front-end/UI	front-end — reserved	R300			UI/start-up segment 89e0
+528		1.02	21b5:0039			FUN_21b5_0039	44	no	2	FUN_21b5_0065 FUN_251d_008a	1	no	front-end/UI	front-end — reserved	R331			UI/start-up segment 21b5
+529		1.02	7ecb:00d6			FUN_7ecb_00d6	45	no	2	FUN_21e2_04aa FUN_21e2_0a8e	60	no	front-end/UI	front-end — reserved	R332			listed in FRONTEND.md
+530		1.02	6a35:04f6			FUN_6a35_04f6	46	no	2	FUN_54f6_069c FUN_8065_10fb	2	no	front-end/UI	front-end — reserved	R333			UI/start-up segment 6a35
+531		1.02	6c1b:0b2d			FUN_6c1b_0b2d	46	no	2	FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R334			UI/start-up segment 6c1b
+532		1.02	7bab:1273			FUN_7bab_1273	47	no	2	FUN_7bab_0416 difficulty_rating@7bab:0bab	1	no	front-end/UI	front-end — reserved	R187			UI/start-up segment 7bab
+533		1.02	6a35:04c5			FUN_6a35_04c5	49	no	2	FUN_78a8_06ae FUN_7ecb_00d6	3	no	front-end/UI	front-end — reserved	R335			UI/start-up segment 6a35
+534		1.02	2372:11fd			FUN_2372_11fd	50	no	2	FUN_2372_102d _bios_timeofday@1000:1bcf	1	no	front-end/UI	front-end — reserved	R336			UI/start-up segment 2372
+535		1.02	7bab:1694			FUN_7bab_1694	50	no	2	FUN_7bab_15cd auto_ui_difficulty_affecting@7bab:12ca	1	no	front-end/UI	front-end — reserved	R187			UI/start-up segment 7bab
+536		1.02	4976:0132			FUN_4976_0132	53	no	2	FUN_54f6_069c game_screen_start@8065:0000	1	no	front-end/UI	front-end — reserved	R337		0x5e62	calls front-end routine 54f6:069c
+537		1.02	64d2:0508			toggle_side_enhanced	55	no	2	FUN_64d2_0067 ui_side_setup_list@64d2:0137	1	no	front-end/UI	front-end — reserved	R338	s0168:0x00c0+261		listed in FRONTEND.md
+538		1.02	64d2:053f			toggle_side_observe	55	no	2	FUN_64d2_0067 ui_side_setup_list@64d2:0137	1	no	front-end/UI	front-end — reserved	R339	s0168:0x00c0+261		listed in FRONTEND.md
+539		1.02	545c:0072			FUN_545c_0072	56	no	2	FUN_7ae8_0000 FUN_8065_0174	1	no	front-end/UI	front-end — reserved	R340			UI/start-up segment 545c
+540		1.02	796c:0286			FUN_796c_0286	56	no	2	FUN_796c_00f3 FUN_796c_0301	1	no	front-end/UI	front-end — reserved	R315			UI/start-up segment 796c
+541		1.02	1a4c:030c			auto_str_conv_lu_maxblock_lu	60	no	2	FUN_1d28_02c5 FUN_1d28_0805	1	no	front-end/UI	front-end — reserved	R341			UI/start-up segment 1a4c
+542		1.02	64d2:04cc			FUN_64d2_04cc	60	no	2	FUN_64d2_0067 ui_side_setup_list@64d2:0137	1	no	front-end/UI	front-end — reserved	R342	s0168:0x00c0+261		listed in FRONTEND.md
+543		1.02	255e:06f7			sample_finish	63	no	2	FUN_255e_061e _SoundStatus@1000:02b5	2	no	sound	front-end — reserved	R094			UI/start-up segment 255e
+544		1.02	545c:00aa			FUN_545c_00aa	63	no	2	FUN_18a9_066e FUN_2372_0f9f	1	no	front-end/UI	front-end — reserved	R343			UI/start-up segment 545c
+545		1.02	89e0:16c5			FUN_89e0_16c5	63	no	2	FUN_89e0_0e85 FUN_89e0_1425	1	no	front-end/UI	front-end — reserved	R344			UI/start-up segment 89e0
+546		1.02	1a4c:0348			auto_str_conv_lu_maxblock_lu_2	64	no	2	FUN_1d28_02c5 FUN_1d28_0805	1	no	front-end/UI	front-end — reserved	R345			UI/start-up segment 1a4c
+547		1.02	18a9:012c			FUN_18a9_012c	66	no	2	FUN_17be_0e26 FUN_18a9_0756	1	no	front-end/UI	front-end — reserved	R346		0x4c40	UI/start-up segment 18a9
+548		1.02	796c:02be			FUN_796c_02be	67	no	2	FUN_796c_00f3 FUN_796c_0301	1	no	front-end/UI	front-end — reserved	R315			UI/start-up segment 796c
+549		1.02	89e0:1704			FUN_89e0_1704	67	no	2	FUN_89e0_0e85 FUN_89e0_1425	1	no	front-end/UI	front-end — reserved	R344			UI/start-up segment 89e0
+550		1.02	18a9:0189			FUN_18a9_0189	68	no	2	FUN_17be_04d8 FUN_18a9_02f1	1	no	front-end/UI	front-end — reserved	R347		0x4c40	UI/start-up segment 18a9
+551		1.02	7bab:1650			FUN_7bab_1650	68	no	2	FUN_7bab_15cd auto_ui_difficulty_affecting@7bab:12ca	1	no	front-end/UI	front-end — reserved	R187			UI/start-up segment 7bab
+552		1.02	6a89:116a			FUN_6a89_116a	69	no	2	FUN_6a89_1067 auto_ui_fighting_order@6a89:0e4a	1	no	front-end/UI	front-end — reserved	R003			calls front-end routine 6a89:0e4a
+553		1.02	796c:023e			FUN_796c_023e	72	no	2	FUN_796c_00f3 FUN_796c_0301	1	no	front-end/UI	front-end — reserved	R315			UI/start-up segment 796c
+554		1.02	796c:01f5			FUN_796c_01f5	73	no	2	FUN_796c_00f3 FUN_796c_0301	1	no	front-end/UI	front-end — reserved	R315			UI/start-up segment 796c
+555		1.02	21b5:01a9			FUN_21b5_01a9	75	no	2	FUN_21b5_01f4 FUN_229d_0060	1	no	front-end/UI	front-end — reserved	R348			UI/start-up segment 21b5
+556		1.02	7b4c:02c7			FUN_7b4c_02c7	75	no	2	FUN_18a9_03b3 FUN_18a9_066e	3	no	front-end/UI	front-end — reserved	R349			UI/start-up segment 7b4c
+557		1.02	7f77:067c			FUN_7f77_067c	76	no	2	FUN_7f77_0000 auto_file_scenario_dat@7f77:06c8	0	no	front-end/UI	front-end — reserved	R187			UI/start-up segment 7f77
+558		1.02	7bab:1fd7			FUN_7bab_1fd7	77	no	2	FUN_54f6_069c auto_ui_options_menu@7bab:0000	1	no	front-end/UI	front-end — reserved	R350	ds:0x166a+2 s0168:0x00c0+261		UI/start-up segment 7bab
+559		1.02	22bf:0757			FUN_22bf_0757	78	no	2	FUN_22bf_098d unresolved call x1	147	no	front-end/UI	front-end — reserved	R351	ds:0x355a+309		listed in FRONTEND.md
+560		1.02	8065:0a9d			FUN_8065_0a9d	78	no	2	FUN_1997_0129 FUN_216d_000e	1	no	front-end/UI	front-end — reserved	R352			UI/start-up segment 8065
+561		1.02	216d:0288			FUN_216d_0288	80	no	2	FUN_2133_02fe FUN_216d_02d8	22	no	front-end/UI	front-end — reserved	R353			UI/start-up segment 216d
+562		1.02	8065:0aeb			FUN_8065_0aeb	80	no	2	FUN_1997_0129 FUN_216d_000e	6	no	front-end/UI	front-end — reserved	R354			listed in FRONTEND.md
+563		1.02	7bab:1ed1			FUN_7bab_1ed1	82	no	2	FUN_7bab_1ae4 FUN_7bab_1be6	1	no	front-end/UI	front-end — reserved	R355			UI/start-up segment 7bab
+564		1.02	18a9:02f1			FUN_18a9_02f1	84	no	2	FUN_18a9_066e FUN_18a9_0756	2	no	front-end/UI	front-end — reserved	R356		0x4c40	UI/start-up segment 18a9
+565		1.02	7f77:058d			FUN_7f77_058d	86	no	2	FUN_7f77_0725 auto_file_scenario_dat@7f77:06c8	1	no	front-end/UI	front-end — reserved	R026			UI/start-up segment 7f77
+566		1.02	89e0:166f			FUN_89e0_166f	86	no	2	FUN_89e0_0e85 FUN_89e0_1425	1	no	front-end/UI	front-end — reserved	R344			UI/start-up segment 89e0
+567		1.02	7ecb:0000	7ec3:0000	8217:0000	FUN_7ecb_0000	88	no	2	FUN_7ecb_0a7c _bios_timeofday@1000:1bcf	9	no	front-end/UI	front-end — reserved	R357			UI/start-up segment 7ecb
+568		1.02	7721:093b			auto_ui_save_game	90	no	2	FUN_796c_0000 get_string@7ecb:04f0	0	no	front-end/UI	front-end — reserved	R026			UI/start-up segment 7721
+569		1.02	8065:0a10			FUN_8065_0a10	94	no	2	FUN_1997_0129 FUN_216d_000e	1	no	front-end/UI	front-end — reserved	R358			UI/start-up segment 8065
+570		1.02	8611:0860			FUN_8611_0860	94	no	2	FUN_1997_034a unresolved call x1	1	no	front-end/UI	front-end — reserved	R359			UI/start-up segment 8611
+571		1.02	1997:034a			FUN_1997_034a	95	no	2	FUN_1997_059c auto_file_files_any_pck@1997:03a9	27	no	front-end/UI	front-end — reserved	R360			UI/start-up segment 1997
+572		1.02	2012:0261			FUN_2012_0261	101	no	2	unresolved call x2	0	no	front-end/UI	front-end — reserved	R361			UI/start-up segment 2012
+573		1.02	8065:0fe9			FUN_8065_0fe9	101	no	2	FUN_8065_0174 FUN_8611_006c	1	no	front-end/UI	front-end — reserved	R003		0x5e62	UI/start-up segment 8065
+574		1.02	7721:019d			auto_ui_new_game	102	no	2	FUN_7b4c_0088 get_string@7ecb:04f0	0	no	front-end/UI	front-end — reserved	R362			listed in FRONTEND.md
+575		1.02	7bab:1f23			FUN_7bab_1f23	103	no	2	FUN_7bab_1ae4 FUN_7bab_1be6	1	no	front-end/UI	front-end — reserved	R355			UI/start-up segment 7bab
+576		1.02	7721:026b			auto_ui_load_game	104	no	2	FUN_796c_0000 get_string@7ecb:04f0	1	no	front-end/UI	front-end — reserved	R026			listed in FRONTEND.md
+577		1.02	7721:128a			auto_ui_load_map	104	no	2	FUN_796c_0000 get_string@7ecb:04f0	0	no	front-end/UI	front-end — reserved	R026			UI/start-up segment 7721
+578		1.02	6536:1964			FUN_6536_1964	105	no	2	FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R363	ds:0x5e3e+66		calls front-end routine 54f6:069c
+579		1.02	8611:05b4			FUN_8611_05b4	117	no	2	FUN_8611_006c FUN_8611_0629	1	no	front-end/UI	front-end — reserved	R364		0x5e62	UI/start-up segment 8611
+580		1.02	7721:1214			auto_ui_save_map	118	no	2	FUN_796c_0000 get_string@7ecb:04f0	0	no	front-end/UI	front-end — reserved	R026			UI/start-up segment 7721
+581		1.02	22bf:0224			FUN_22bf_0224	119	no	2	FUN_1ec0_0036 FUN_1ec0_0067	1	no	front-end/UI	front-end — reserved	R365		0x34e7	UI/start-up segment 22bf
+582		1.02	740d:10e1			FUN_740d_10e1	119	no	2	FUN_78a8_06ae FUN_7ecb_00d6	7	no	front-end/UI	front-end — reserved	R366			UI/start-up segment 740d
+583		1.02	740d:1158			FUN_740d_1158	119	no	2	FUN_78a8_06ae FUN_7ecb_00d6	2	no	front-end/UI	front-end — reserved	R367			UI/start-up segment 740d
+584		1.02	2372:0a5d			FUN_2372_0a5d	123	no	2	FUN_216d_002e FUN_22bf_08b1	1	no	front-end/UI	front-end — reserved	R368		0x6f28	UI/start-up segment 2372
+585		1.02	22bf:07e8			FUN_22bf_07e8	130	no	2	FUN_22bf_07a5 FUN_22bf_08b1	2	no	front-end/UI	front-end — reserved	R369	ds:0x355a+309		UI/start-up segment 22bf
+586		1.02	7bab:15cd			FUN_7bab_15cd	131	no	2	FUN_18a9_066e FUN_7bab_1241	3	no	front-end/UI	front-end — reserved	R370			UI/start-up segment 7bab
+587		1.02	2372:0bcb			FUN_2372_0bcb	133	no	2	FUN_216d_002e FUN_22bf_08b1	2	no	front-end/UI	front-end — reserved	R371		0x6f28	UI/start-up segment 2372
+588		1.02	216d:01fd			FUN_216d_01fd	139	no	2	FUN_2133_02fe FUN_2133_0344	16	no	front-end/UI	front-end — reserved	R372			UI/start-up segment 216d
+589		1.02	7bab:2051			FUN_7bab_2051	139	no	2	FUN_7bab_0416 FUN_7bab_0634	1	no	front-end/UI	front-end — reserved	R373	s0168:0x00c0+261		UI/start-up segment 7bab
+590		1.02	8065:106f			FUN_8065_106f	140	no	2	FUN_78a8_06ae FUN_7ecb_00d6	0	no	front-end/UI	front-end — reserved	R374			UI/start-up segment 8065
+591		1.02	834b:1f5f			draw_map_figure	142	no	2	FUN_1997_034a unresolved call x1	7	no	front-end/UI	front-end — reserved	R375			UI/start-up segment 834b; proto: void draw_map_figure(int x, int y, int figure)
+592		1.02	2012:03b7			FUN_2012_03b7	150	no	2	unresolved call x2	0	no	front-end/UI	front-end — reserved	R376			UI/start-up segment 2012
+593		1.02	2012:031c			FUN_2012_031c	153	no	2	unresolved call x2	0	no	front-end/UI	front-end — reserved	R377			UI/start-up segment 2012
+594		1.02	255e:065e			sample_play	153	no	2	_DigPlay2@1000:02ce sample_wait@255e:0736	9	no	sound	front-end — reserved	R094			UI/start-up segment 255e
+595		1.02	828e:099e			FUN_828e_099e	161	no	2	FUN_2012_0bb7 drawPictureVerticalLine@2012:0f08	4	no	front-end/UI	front-end — reserved	R378			calls front-end routine 2012:0bb7
+596		1.02	8065:0f3f			FUN_8065_0f3f	168	no	2	FUN_8065_0174 FUN_8611_0629	1	no	front-end/UI	front-end — reserved	R379		0x5e62	UI/start-up segment 8065
+597		1.02	8961:05ec			FUN_8961_05ec	172	no	2	auto_str_cannot_allocate_vbox_savebm@8961:0000 unresolved call x1	3	no	front-end/UI	front-end — reserved	R324			UI/start-up segment 8961
+598		1.02	828e:0a3f			FUN_828e_0a3f	180	no	2	FUN_2133_00b8 FUN_24d0_0002	3	no	front-end/UI	front-end — reserved	R380			calls front-end routine 24d0:0002
+599		1.02	8611:0723			FUN_8611_0723	193	no	2	FUN_8065_0174 FUN_8611_0629	1	no	front-end/UI	front-end — reserved	R381	s0168:0x00c0+261		UI/start-up segment 8611
+600		1.02	8065:0e04			FUN_8065_0e04	197	no	2	FUN_22bf_0b0c FUN_8611_0629	2	no	front-end/UI	front-end — reserved	R382			UI/start-up segment 8065
+601		1.02	64d2:0067			FUN_64d2_0067	208	no	2	FUN_18a9_03b3 FUN_18a9_066e	5	no	front-end/UI	front-end — reserved	R383			UI/start-up segment 64d2
+602		1.02	796c:0301			FUN_796c_0301	216	no	2	FUN_18a9_03b3 FUN_18a9_066e	6	no	front-end/UI	front-end — reserved	R384			UI/start-up segment 796c
+603		1.02	54f6:070b			FUN_54f6_070b	217	no	2	FUN_1997_0129 FUN_216d_002e	19	no	front-end/UI	front-end — reserved	R385			UI/start-up segment 54f6
+604		1.02	54f6:07e4			FUN_54f6_07e4	219	no	2	FUN_1997_0129 FUN_216d_002e	12	no	front-end/UI	front-end — reserved	R386			UI/start-up segment 54f6
+605		1.02	6a89:11af			FUN_6a89_11af	229	no	2	FUN_6a89_1067 auto_ui_fighting_order@6a89:0e4a	1	no	front-end/UI	front-end — reserved	R003			calls front-end routine 6a89:0e4a
+606		1.02	6a89:1294			FUN_6a89_1294	229	no	2	FUN_6a89_1067 auto_ui_fighting_order@6a89:0e4a	1	no	front-end/UI	front-end — reserved	R003			calls front-end routine 6a89:0e4a
+607		1.02	89e0:157d			FUN_89e0_157d	242	no	2	FUN_89e0_0e85 FUN_89e0_1425	1	no	front-end/UI	front-end — reserved	R344			UI/start-up segment 89e0
+608		1.02	6536:186e			FUN_6536_186e	246	no	2	FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R387	ds:0x5e3e+66	0x5e5e	calls front-end routine 54f6:069c
+609		1.02	6a89:1379			FUN_6a89_1379	252	no	2	FUN_6a89_1067 auto_ui_fighting_order@6a89:0e4a	1	no	front-end/UI	front-end — reserved	R003			calls front-end routine 6a89:0e4a
+610		1.02	8611:0238			FUN_8611_0238	253	no	2	FUN_216d_002e FUN_24d0_009d	2	no	front-end/UI	front-end — reserved	R388			UI/start-up segment 8611
+611		1.02	740d:0fd7			auto_str_blessings_quests	266	no	2	FUN_78a8_06ae FUN_7ecb_00d6	1	no	front-end/UI	front-end — reserved	R389			UI/start-up segment 740d
+612		1.02	7087:0dae			FUN_7087_0dae	284	no	2	FUN_18a9_066e armytype_lock@7087:1128	3	no	front-end/UI	front-end — reserved	R390		0x447c	calls front-end routine 18a9:066e
+613		1.02	1b62:076a			FUN_1b62_076a	329	no	2	FUN_828e_0af3 game_screen_start@8065:0000	0	no	front-end/UI	front-end — reserved	R391	ds:0x5e3e+66	0x5e62	calls front-end routine 8065:0000
+614		1.02	1ecc:0166			auto_str_palloc_no_hdr	333	no	2	FUN_1ecc_0337 FUN_251d_0099	1	no	front-end/UI	front-end — reserved	R229		0x699a	UI/start-up segment 1ecc
+615		1.02	78a8:06ae			FUN_78a8_06ae	395	no	2	FUN_24b0_01f0 FUN_78a8_0839	79	no	front-end/UI	front-end — reserved	R392			listed in FRONTEND.md
+616		1.02	2012:07cc			FUN_2012_07cc	425	no	2	FUN_1e68_0018 FUN_2012_02d8	5	no	front-end/UI	front-end — reserved	R393	far@0x34e7	0x34e7	UI/start-up segment 2012
+617		1.02	21e2:0008			auto_str_font_can_t_create	495	no	2	FUN_1d28_075d FUN_251d_0099	1	no	front-end/UI	front-end — reserved	R394			UI/start-up segment 21e2
+618		1.02	2012:0f08			drawPictureVerticalLine	657	no	2	FUN_1e68_0018 FUN_2012_02c6	11	no	front-end/UI	front-end — reserved	R395	far@0x34e7	0x34e7	UI/start-up segment 2012
+619		1.02	484e:0db3			diplomacy_apply	688	no	2	FUN_8065_11d1 get_string@7ecb:04f0	2	no	front-end/UI	front-end — reserved	R240			calls front-end routine 7ecb:04f0
+620		1.02	4c49:02f9			FUN_4c49_02f9	718	no	2	FUN_216d_000e FUN_4c49_0dd0	1	no	front-end/UI	front-end — reserved	R003		0x3f8a	calls front-end routine 216d:000e
+621		1.02	1f00:0c4d			blitMaskedEgaRectangle	838	no	2	FUN_1e68_0018 FUN_1e68_0059	0	no	front-end/UI	front-end — reserved	R396	far@0x34e7	0x34e7	UI/start-up segment 1f00
+622		1.02	2012:0bb7			FUN_2012_0bb7	849	no	2	FUN_1e68_0018 FUN_2012_02c6	12	no	front-end/UI	front-end — reserved	R397	far@0x34e7	0x34e7	UI/start-up segment 2012
+623		1.02	2012:044f			FUN_2012_044f	893	no	2	FUN_1e68_0018 FUN_2012_02c6	3	no	front-end/UI	front-end — reserved	R398	far@0x34e7	0x34e7	UI/start-up segment 2012
+624		1.02	7bab:2229			FUN_7bab_2229	18	no	3	FUN_7bab_0416 auto_file_options_dat@7bab:223b difficulty_rating@7bab:0bab	1	no	front-end/UI	front-end — reserved	R399			UI/start-up segment 7bab
+625		1.02	18a9:025f			FUN_18a9_025f	20	no	3	FUN_22bf_0757 FUN_22bf_07a5 FUN_7ae8_02d8	1	no	front-end/UI	front-end — reserved	R400			listed in FRONTEND.md
+626		1.02	7f77:05f5			FUN_7f77_05f5	26	no	3	FUN_7f77_011e auto_ui_random_map_terrain@7f77:0332 auto_ui_random_world@7f77:02bf	1	no	front-end/UI	front-end — reserved	R187			UI/start-up segment 7f77
+627		1.02	6d51:09cf			FUN_6d51_09cf	28	no	3	FUN_54f6_069c FUN_6d51_10bf FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R401			UI/start-up segment 6d51
+628		1.02	66d4:0f4e			auto_file_hitem_gfx	30	no	3	FUN_66d4_0f0c FUN_8065_168d get_file_string@7ecb:0505	1	no	front-end/UI	front-end — reserved	R402			calls front-end routine 7ecb:0505
+629		1.02	6a89:10fa			FUN_6a89_10fa	34	no	3	FUN_1d28_050d FUN_54f6_069c game_screen_start@8065:0000	1	no	front-end/UI	front-end — reserved	R403			calls front-end routine 54f6:069c
+630		1.02	7bab:16c6			FUN_7bab_16c6	36	no	3	FUN_54f6_069c auto_ui_options_menu@7bab:0000 difficulty_rating@7bab:0bab	1	no	front-end/UI	front-end — reserved	R404	ds:0x166a+2		UI/start-up segment 7bab
+631		1.02	89e0:1eaf			FUN_89e0_1eaf	36	no	3	FUN_1d28_050d FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R405			UI/start-up segment 89e0
+632		1.02	6536:0bcf			FUN_6536_0bcf	38	no	3	FUN_54f6_069c FUN_834b_0000 game_screen_start@8065:0000	1	no	front-end/UI	front-end — reserved	R406			calls front-end routine 54f6:069c
+633		1.02	7f77:063a			FUN_7f77_063a	39	no	3	FUN_6f8c_0caf FUN_7f77_011e auto_ui_random_map_terrain@7f77:0332	1	no	front-end/UI	front-end — reserved	R407			UI/start-up segment 7f77
+634		1.02	7bab:2024			FUN_7bab_2024	45	no	3	FUN_54f6_069c FUN_7bab_0634 auto_ui_options_menu@7bab:0000	1	no	front-end/UI	front-end — reserved	R408	ds:0x166a+2		UI/start-up segment 7bab
+635		1.02	545c:047b			auto_file_udb_cur_2	49	no	3	close@170b:003a open@170b:0006 write@170b:004e	1	no	front-end/UI	front-end — reserved	R409			UI/start-up segment 545c
+636		1.02	7563:127e			FUN_7563_127e	49	no	3	FUN_54f6_069c FUN_8065_011f hero_recruit@7563:031b	1	no	front-end/UI	front-end — reserved	R410			calls front-end routine 54f6:069c
+637		1.02	740d:11cf			FUN_740d_11cf	50	no	3	FUN_2012_0975 FUN_22bf_0757 unresolved call x1	1	no	front-end/UI	front-end — reserved	R411			UI/start-up segment 740d
+638		1.02	7dda:023d			sound_splash	50	no	3	get_file_string@7ecb:0505 sample_load@255e:04e9 sample_play@255e:065e	3	no	sound	front-end — reserved	R412			UI/start-up segment 7dda
+639		1.02	7dda:0b93			sound_turn	50	no	3	get_file_string@7ecb:0505 sample_load@255e:04e9 sample_play@255e:065e	1	no	sound	front-end — reserved	R413			UI/start-up segment 7dda
+640		1.02	64d2:0034			FUN_64d2_0034	51	no	3	FUN_54f6_069c FUN_8065_011f auto_str_join_data_not_found@79fa:056a	1	no	front-end/UI	front-end — reserved	R414	ds:0x166a+2		UI/start-up segment 64d2
+641		1.02	6f8c:06bd			FUN_6f8c_06bd	51	no	3	5f19:0e9d@5f19:0e9d FUN_7f77_081d FUN_8611_006c	1	no	front-end/UI	front-end — reserved	R415		0x4464	calls front-end routine 7f77:081d
+642		1.02	6536:1434			FUN_6536_1434	59	no	3	FUN_7f77_0000 auto_ui_options_menu@7bab:0000 game_screen_start@8065:0000	0	no	front-end/UI	front-end — reserved	R416			calls front-end routine 7f77:0000
+643		1.02	63fa:03fe			city_occupy	60	no	3	FUN_54f6_069c FUN_63fa_043a FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R417			calls front-end routine 54f6:069c
+644		1.02	7f77:0b40			FUN_7f77_0b40	62	no	3	FUN_7f77_0996 FUN_7f77_0a86 FUN_7f77_0d45	1	no	front-end/UI	front-end — reserved	R418	ds:0x2a28+66	0x5ce2	UI/start-up segment 7f77
+645		1.02	17be:03ef			FUN_17be_03ef	65	no	3	FUN_17be_0e26 FUN_18a9_03f5 sound_chord@7dda:0b5f	1	no	front-end/UI	front-end — reserved	R419			UI/start-up segment 17be
+646		1.02	177b:011f			FUN_177b_011f	66	no	3	FUN_177b_0161 FUN_7ecb_0a7c _bios_timeofday@1000:1bcf	1	no	front-end/UI	front-end — reserved	R420			UI/start-up segment 177b
+647		1.02	24d0:0023			FUN_24d0_0023	66	no	3	FUN_22bf_0757 FUN_22bf_07a5 unresolved call x1	0	no	front-end/UI	front-end — reserved	R421		0x7049	UI/start-up segment 24d0
+648		1.02	7f77:0953			FUN_7f77_0953	67	no	3	FUN_1d28_050d FUN_2012_0975 FUN_54f6_069c	2	no	front-end/UI	front-end — reserved	R422	ds:0x166a+2		UI/start-up segment 7f77
+649		1.02	2133:02fe			FUN_2133_02fe	70	no	3	FUN_2012_0bb7 FUN_22bf_0757 FUN_22bf_07a5	16	no	front-end/UI	front-end — reserved	R423		0x7049	UI/start-up segment 2133
+650		1.02	2133:0344			FUN_2133_0344	70	no	3	FUN_22bf_0757 FUN_22bf_07a5 drawPictureVerticalLine@2012:0f08	10	no	front-end/UI	front-end — reserved	R424		0x7049	UI/start-up segment 2133
+651		1.02	7bab:1e8a			FUN_7bab_1e8a	71	no	3	FUN_7bab_1ae4 FUN_7bab_1be6 FUN_7bab_1d0f	1	no	front-end/UI	front-end — reserved	R355	s0168:0x00c0+261		UI/start-up segment 7bab
+652		1.02	7087:08e4			ui_city_dialog_map	74	no	3	FUN_834b_04d3 draw_vector_map@834b:08df draw_vector_map_all@834b:1817	3	no	front-end/UI	front-end — reserved	R425			UI-style label
+653		1.02	7bab:1f8a			FUN_7bab_1f8a	77	no	3	FUN_216d_002e FUN_7b4c_03a6 FUN_7bab_1ae4	1	no	front-end/UI	front-end — reserved	R426			UI/start-up segment 7bab
+654		1.02	6a89:111c			FUN_6a89_111c	78	no	3	FUN_1d28_050d FUN_54f6_069c game_screen_start@8065:0000	1	no	front-end/UI	front-end — reserved	R003		0x0d58	calls front-end routine 54f6:069c
+655		1.02	540d:0432			FUN_540d_0432	84	no	3	FUN_216d_002e FUN_540d_03ae FUN_7b4c_03a6	2	no	front-end/UI	front-end — reserved	R427			calls front-end routine 216d:002e
+656		1.02	540d:03dd			FUN_540d_03dd	85	no	3	FUN_216d_002e FUN_540d_0432 FUN_7b4c_03a6	1	no	front-end/UI	front-end — reserved	R428			calls front-end routine 216d:002e
+657		1.02	24d0:009d			FUN_24d0_009d	91	no	3	FUN_22bf_0757 FUN_22bf_07a5 unresolved call x1	6	no	front-end/UI	front-end — reserved	R429		0x7049	UI/start-up segment 24d0
+658		1.02	7f77:0c81			FUN_7f77_0c81	92	no	3	FUN_7f77_0996 FUN_7f77_0a86 FUN_7f77_0d45	0	no	front-end/UI	front-end — reserved	R418	ds:0x2a28+66	0x5ce2	UI/start-up segment 7f77
+659		1.02	1a4c:0388			auto_str_out_of_memory_at	93	no	3	auto_str_conv_lu_maxblock_lu@1a4c:030c auto_str_warlords_c_strategic_studies@1a4c:02b5 getch@1000:3708	0	no	front-end/UI	front-end — reserved	R430			UI/start-up segment 1a4c
+660		1.02	545c:04ac	541a:04ac		auto_file_udb_dat	95	no	3	close@170b:003a open@170b:0006 read@170b:006d	1	no	front-end/UI	front-end — reserved	R431			UI/start-up segment 545c
+661		1.02	7f77:0512			FUN_7f77_0512	95	no	3	FUN_22bf_0af4 FUN_7f77_011e auto_ui_random_map_terrain@7f77:0332	1	no	front-end/UI	front-end — reserved	R311			UI/start-up segment 7f77
+662		1.02	8065:131b			FUN_8065_131b	99	no	3	FUN_1997_027e FUN_216d_000e FUN_216d_002e	2	no	front-end/UI	front-end — reserved	R432			UI/start-up segment 8065
+663		1.02	21e2:0b33			FUN_21e2_0b33	102	no	3	FUN_216d_002e FUN_24b0_0137 FUN_24d0_0497	2	no	front-end/UI	front-end — reserved	R433		0x7049	UI/start-up segment 21e2
+664		1.02	21e2:0983			FUN_21e2_0983	103	no	3	FUN_21e2_0401 FUN_21e2_0a8e FUN_21e2_0b33	0	no	front-end/UI	front-end — reserved	R434			UI/start-up segment 21e2
+665		1.02	4976:18a1			FUN_4976_18a1	104	no	3	FUN_54f6_069c FUN_8065_011f unresolved call x1	1	no	front-end/UI	front-end — reserved	R435	ds:0x5e3e+66	0x5e5e	calls front-end routine 54f6:069c
+666		1.02	7f77:0cdd			FUN_7f77_0cdd	104	no	3	FUN_7f77_0996 FUN_7f77_0a86 FUN_7f77_0d45	0	no	front-end/UI	front-end — reserved	R418	ds:0x2a28+66	0x5ce2	UI/start-up segment 7f77
+667		1.02	21e2:09ea			FUN_21e2_09ea	105	no	3	FUN_21e2_01f7 FUN_21e2_0a53 FUN_21e2_0b33	0	no	front-end/UI	front-end — reserved	R436			UI/start-up segment 21e2
+668		1.02	6ef3:026c			FUN_6ef3_026c	107	no	3	FUN_18a9_03b3 FUN_18a9_066e FUN_6f8c_0a33	6	no	front-end/UI	front-end — reserved	R437			UI/start-up segment 6ef3
+669		1.02	545c:050b	541a:050b		auto_file_udb_dat_2	110	no	3	close@170b:003a open@170b:0006 read@170b:006d	2	no	front-end/UI	front-end — reserved	R438			UI/start-up segment 545c
+670		1.02	7f77:0c11			FUN_7f77_0c11	112	no	3	FUN_7f77_0996 FUN_7f77_0a86 FUN_7f77_0d45	1	no	front-end/UI	front-end — reserved	R418	ds:0x2a28+66	0x5ce2	UI/start-up segment 7f77
+671		1.02	7f77:0ba0			FUN_7f77_0ba0	113	no	3	FUN_7f77_0996 FUN_7f77_0a86 FUN_7f77_0d45	1	no	front-end/UI	front-end — reserved	R418	ds:0x2a28+66	0x5ce2	UI/start-up segment 7f77
+672		1.02	649c:0061			FUN_649c_0061	114	no	3	FUN_649c_00fe city_dialog_show@7204:0000 game_screen_start@8065:0000	0	no	front-end/UI	front-end — reserved	R439			calls front-end routine 8065:0000
+673		1.02	7721:0000			FUN_7721_0000	114	no	3	FUN_7721_0072 FUN_7b4c_0088 get_string@7ecb:04f0	0	no	front-end/UI	front-end — reserved	R440			UI/start-up segment 7721
+674		1.02	7721:0995			auto_ui_save_game_2	116	no	3	FUN_7b4c_0000 game_screen_start@8065:0000 get_string@7ecb:04f0	0	no	front-end/UI	front-end — reserved	R187			UI/start-up segment 7721
+675		1.02	545c:0579	541a:0579		auto_file_udb_dat_3	122	no	3	close@170b:003a open@170b:0006 read@170b:006d	1	no	front-end/UI	front-end — reserved	R441			UI/start-up segment 545c
+676		1.02	1997:0129			FUN_1997_0129	128	no	3	FUN_1997_059c auto_file_files_any_pck@1997:03a9 unresolved call x1	34	no	front-end/UI	front-end — reserved	R442			UI/start-up segment 1997
+677		1.02	1997:00a2			FUN_1997_00a2	135	no	3	FUN_1997_059c auto_file_files_any_pck@1997:03a9 unresolved call x1	1	no	front-end/UI	front-end — reserved	R443			UI/start-up segment 1997
+678		1.02	1555:13e4			andTrackIt	136	no	3	FUN_177b_0020 FUN_177b_005f FUN_8611_006c	1	no	front-end/UI	front-end — reserved	R444			calls front-end routine 8611:006c
+679		1.02	6d51:084e			FUN_6d51_084e	148	no	3	FUN_18a9_066e FUN_18a9_07ed FUN_18a9_0839	3	no	front-end/UI	front-end — reserved	R445			UI/start-up segment 6d51
+680		1.02	89e0:0c9c			FUN_89e0_0c9c	148	no	3	FUN_89e0_0e85 FUN_89e0_1425 auto_str_join_data_not_found@79fa:056a	0	no	front-end/UI	front-end — reserved	R344	ds:0x166a+2		UI/start-up segment 89e0
+681		1.02	89e0:1747			auto_str_select_armies_when_present_2	160	no	3	FUN_740d_10e1 FUN_740d_1201 ui_army_info@740d:0626	1	no	front-end/UI	front-end — reserved	R446			UI/start-up segment 89e0
+682		1.02	59bf:0cd7			FUN_59bf_0cd7	164	no	3	FUN_5c52_0000 FUN_5c52_005a FUN_5c52_0099	0	no	front-end/UI	front-end — reserved	R447			calls front-end routine 5c52:0000
+683		1.02	21b5:0065			FUN_21b5_0065	165	no	3	FUN_21b5_010a FUN_21b5_01f4 FUN_229d_0164	3	no	front-end/UI	front-end — reserved	R448			listed in FRONTEND.md
+684		1.02	7087:11f4			FUN_7087_11f4	165	no	3	FUN_22bf_0af4 armytype_lock@7087:1128 ui_army_type_info@740d:032a	1	no	front-end/UI	front-end — reserved	R449		0x447c	calls front-end routine 22bf:0af4
+685		1.02	2372:0047			FUN_2372_0047	169	no	3	FUN_2372_00f0 FUN_2372_0c50 FUN_2372_111b	1	no	front-end/UI	front-end — reserved	R450	ds:0x6f46+119 far@0x6f28	0x6f28	listed in FRONTEND.md
+686		1.02	6c1b:10ac			FUN_6c1b_10ac	178	no	3	FUN_834b_0000 FUN_834b_04d3 draw_map_figure@834b:1f5f	4	no	front-end/UI	front-end — reserved	R451			UI/start-up segment 6c1b
+687		1.02	7ecb:020d			FUN_7ecb_020d	178	no	3	clock@1000:1bf0 getch@1000:3708 kbhit@1000:38dc	3	no	front-end/UI	front-end — reserved	R136			UI/start-up segment 7ecb
+688		1.02	8611:0bf7			FUN_8611_0bf7	216	no	3	FUN_1997_034a unresolved call x2	7	no	front-end/UI	front-end — reserved	R452			UI/start-up segment 8611
+689		1.02	2372:111b			FUN_2372_111b	226	no	3	FUN_2372_102d FUN_2372_13e9 _bios_timeofday@1000:1bcf	1	no	front-end/UI	front-end — reserved	R336	far@0x6f28	0x6f28	UI/start-up segment 2372
+690		1.02	7087:0638			ui_vector_help	246	no	3	FUN_54f6_070b FUN_7ecb_00bf get_string@7ecb:04f0	3	no	front-end/UI	front-end — reserved	R453			UI-style label; proto: void ui_vector_help(int which)
+691		1.02	6c1b:0620			FUN_6c1b_0620	259	no	3	FUN_18a9_03b3 FUN_18a9_066e FUN_18a9_07ed	10	no	front-end/UI	front-end — reserved	R454			UI/start-up segment 6c1b
+692		1.02	7563:01fc			hero_brings_allies	261	no	3	FUN_8065_10fb FUN_834b_0000 get_string@7ecb:04f0	1	no	front-end/UI	front-end — reserved	R455	s0168:0x00c0+261		calls front-end routine 834b:0000
+693		1.02	7204:1c35			FUN_7204_1c35	431	no	3	FUN_740d_10e1 FUN_740d_1201 ui_army_type_info@740d:032a	1	no	front-end/UI	front-end — reserved	R456	ds:0x1174+2 s0168:0x00c0+261		UI/start-up segment 7204
+694		1.02	89e0:0ad9			auto_str_select_armies_when_present	443	no	3	FUN_740d_10e1 FUN_740d_1201 ui_army_info@740d:0626	1	no	front-end/UI	front-end — reserved	R457	ds:0x1174+2		UI/start-up segment 89e0
+695		1.02	5311:0c1c			FUN_5311_0c1c	518	no	3	FUN_177b_0020 FUN_177b_005f FUN_8611_006c	1	no	front-end/UI	front-end — reserved	R003	s0168:0x00c0+261	0x3f8a	calls front-end routine 8611:006c
+696		1.02	5c52:026b			caseD_3	525	no	3	FUN_5c52_0000 FUN_5c52_0144 FUN_7ecb_020d	0	no	front-end/UI	front-end — reserved	R458			UI/start-up segment 5c52
+697		1.02	7087:0ee3			ui_buy_production_type	559	no	3	FUN_7087_0dae armytype_lock@7087:1128 auto_ui_build_production@7087:09da	1	no	front-end/UI	front-end — reserved	R299	s0168:0x00c0+261	0x447c	UI-style label
+698		1.02	8065:18ab			eliminate_sides	578	no	3	FUN_8065_10fb FUN_8065_11d1 get_string@7ecb:04f0	1	no	front-end/UI	front-end — reserved	R240	s0168:0x00c0+261		UI/start-up segment 8065
+699		1.02	79fa:056a			auto_str_join_data_not_found	608	no	3	FUN_18a9_0345 FUN_18a9_07ed auto_str_fatal_error@79de:0000	41	no	front-end/UI	front-end — reserved	R459		0x168e	UI/start-up segment 79fa
+700		1.02	21e2:0553			FUN_21e2_0553	660	no	3	FUN_21e2_0ae3 unresolved call x2	2	no	front-end/UI	front-end — reserved	R460	far@0x7049	0x7049	UI/start-up segment 21e2
+701		1.02	8065:0b3b			FUN_8065_0b3b	713	no	3	FUN_22bf_0af4 FUN_8065_0174 FUN_8611_0629	1	no	front-end/UI	front-end — reserved	R461	s0168:0x00c0+261	0x5e62	UI/start-up segment 8065
+702		1.02	18a9:0896			FUN_18a9_0896	1155	no	3	FUN_216d_00b8 FUN_22bf_0af4 FUN_8611_15ff	2	no	front-end/UI	front-end — reserved	R462		0x5e62	UI/start-up segment 18a9
+703		1.02	484e:0a48			FUN_484e_0a48	33	no	4	FUN_22bf_0757 FUN_22bf_07a5 FUN_484e_0000 FUN_54f6_07e4	1	no	front-end/UI	front-end — reserved	R463			calls front-end routine 22bf:07a5
+704		1.02	545c:0032			FUN_545c_0032	33	no	4	FUN_545c_030a FUN_54f6_069c FUN_8065_011f auto_file_udb_cur_2@545c:047b	1	no	front-end/UI	front-end — reserved	R464			UI/start-up segment 545c
+705		1.02	66d4:0f2d			FUN_66d4_0f2d	33	no	4	FUN_22bf_0757 FUN_22bf_07a5 FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R465			calls front-end routine 22bf:07a5
+706		1.02	7563:1a7a			FUN_7563_1a7a	33	no	4	FUN_22bf_0757 FUN_22bf_07a5 FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R466			calls front-end routine 22bf:07a5
+707		1.02	796c:01d4			FUN_796c_01d4	33	no	4	FUN_22bf_0757 FUN_22bf_07a5 FUN_54f6_069c unresolved call x1	1	no	front-end/UI	front-end — reserved	R467	ds:0x166a+2		UI/start-up segment 796c
+708		1.02	484e:0324			FUN_484e_0324	34	no	4	FUN_22bf_0757 FUN_22bf_07a5 FUN_484e_0346 FUN_54f6_07e4	1	no	front-end/UI	front-end — reserved	R468			calls front-end routine 22bf:07a5
+709		1.02	8cc6:092f			FUN_8cc6_092f	35	no	4	FUN_216d_0288 FUN_22bf_0757 FUN_22bf_07a5 FUN_24d0_0002	1	no	front-end/UI	front-end — reserved	R469			UI/start-up segment 8cc6
+710		1.02	6d51:08e2			FUN_6d51_08e2	38	no	4	FUN_22bf_0757 FUN_22bf_07a5 FUN_6d51_084e auto_ui_history_lines@6d51:0096	1	no	front-end/UI	front-end — reserved	R470			UI/start-up segment 6d51
+711		1.02	7bab:12a2			FUN_7bab_12a2	40	no	4	FUN_54f6_0000 FUN_7bab_15cd auto_str_join_data_not_found@79fa:056a auto_ui_difficulty_affecting@7bab:12ca	1	no	front-end/UI	front-end — reserved	R471	ds:0x166a+2		UI/start-up segment 7bab
+712		1.02	796c:01ab			FUN_796c_01ab	41	no	4	FUN_22bf_0757 FUN_22bf_07a5 FUN_54f6_069c unresolved call x1	1	no	front-end/UI	front-end — reserved	R472	ds:0x166a+2		UI/start-up segment 796c
 713		1.02	8065:2046			FUN_8065_2046	46	no	4	FUN_22bf_0757 FUN_22bf_07a5 FUN_54f6_069c FUN_8065_011f	1	no	front-end/UI	front-end — reserved	R473	ds:0x166a+2		UI/start-up segment 8065
 714		1.02	8065:0a6e			FUN_8065_0a6e	47	no	4	FUN_216d_0288 FUN_22bf_0757 FUN_22bf_07a5 FUN_24d0_0002	3	no	front-end/UI	front-end — reserved	R474			listed in FRONTEND.md
 715		1.02	64d2:0000			FUN_64d2_0000	52	no	4	FUN_54f6_0000 FUN_64d2_0067 auto_str_join_data_not_found@79fa:056a ui_side_setup_list@64d2:0137	1	no	front-end/UI	front-end — reserved	R475	ds:0x166a+2		UI/start-up segment 64d2
@@ -825,7 +825,7 @@ rank	pilot	edition	entry	entry_1.02a	entry_1.11	label	bytes	leaf	unbuilt_callees
 824		1.02	7dda:0bc5			sound_options_load	294	no	5	close@170b:003a get_file_string@7ecb:0505 open@170b:0006 read@170b:006d sample_load@255e:04e9	1	no	sound	front-end — reserved	R355			listed in FRONTEND.md
 825		1.02	7087:050e			ui_vector_button	298	no	5	FUN_834b_04d3 city_dialog_buttons@7204:03a9 draw_vector_map@834b:08df ui_city_dialog_map@7087:08e4 ui_vector_help@7087:0638	1	no	front-end/UI	front-end — reserved	R299			UI-style label; proto: void ui_vector_button(int n)
 826		1.02	834b:2200			FUN_834b_2200	299	no	5	FUN_2012_07cc unresolved call x4	10	no	front-end/UI	front-end — reserved	R555			UI/start-up segment 834b
-827		1.02	255e:04e9			sample_load	309	no	5	_MassageAudio@1000:02bb close@170b:003a filelength@170b:00a9 open@170b:0006 read@170b:006d	6	no	sound	front-end — reserved	R093			UI/start-up segment 255e
+827		1.02	255e:04e9			sample_load	309	no	5	_MassageAudio@1000:02bb close@170b:003a filelength@170b:00a9 open@170b:0006 read@170b:006d	6	no	sound	front-end — reserved	R094			UI/start-up segment 255e
 828		1.02	6d51:18da			FUN_6d51_18da	309	no	5	FUN_216d_002e FUN_216d_01fd FUN_216d_0288 FUN_24d0_0002 FUN_24d0_02e5	1	no	front-end/UI	front-end — reserved	R556			UI/start-up segment 6d51
 829		1.02	24d0:02e5			FUN_24d0_02e5	320	no	5	FUN_2133_02fe FUN_2133_0344 FUN_22bf_0757 FUN_22bf_07a5 FUN_24d0_0002	11	no	front-end/UI	front-end — reserved	R557			UI/start-up segment 24d0
 830		1.02	8961:0698			FUN_8961_0698	323	no	5	FUN_2133_02fe FUN_2133_0344 FUN_24d0_0002 auto_str_cannot_allocate_vbox_savebm@8961:0000 unresolved call x1	3	no	front-end/UI	front-end — reserved	R324			UI/start-up segment 8961
@@ -849,7 +849,7 @@ rank	pilot	edition	entry	entry_1.02a	entry_1.11	label	bytes	leaf	unbuilt_callees
 848		1.02	7ae8:02d8			FUN_7ae8_02d8	105	no	6	FUN_216d_002e FUN_216d_0288 FUN_22bf_07e8 FUN_22bf_086a FUN_2372_132f FUN_24d0_0002	1	no	front-end/UI	front-end — reserved	R574			listed in FRONTEND.md
 849		1.02	6536:175b			FUN_6536_175b	110	no	6	FUN_1997_0129 FUN_216d_01fd FUN_24d0_0002 FUN_54f6_0000 FUN_78a8_06ae FUN_7ecb_00d6	2	no	front-end/UI	front-end — reserved	R485	ds:0x166a+2		calls front-end routine 54f6:0000
 850		1.02	7087:021d			FUN_7087_021d	110	no	6	FUN_22bf_0757 FUN_22bf_07a5 FUN_54f6_07e4 auto_ui_city_info@7204:06de city_dialog_buttons@7204:03a9 city_dialog_draw_map@7204:1a9b	0	no	front-end/UI	front-end — reserved	R299			calls front-end routine 22bf:07a5
-851		1.02	255e:02ab			sound_poll	132	no	6	music_play@255e:0412 music_playing@255e:04a8 music_stop@255e:0466 sample_finish@255e:06f7 sample_play@255e:065e sample_playing@255e:075a	2	no	sound	front-end — reserved	R093			listed in FRONTEND.md
+851		1.02	255e:02ab			sound_poll	132	no	6	music_play@255e:0412 music_playing@255e:04a8 music_stop@255e:0466 sample_finish@255e:06f7 sample_play@255e:065e sample_playing@255e:075a	2	no	sound	front-end — reserved	R094			listed in FRONTEND.md
 852		1.02	6536:0c50			sage_offer_map	134	no	6	FUN_18a9_066e FUN_18a9_07ed FUN_22bf_0757 FUN_22bf_07a5 FUN_6536_15d5 get_string@7ecb:04f0	1	no	front-end/UI	front-end — reserved	R575			UI-style label; proto: void sage_offer_map(void)
 853		1.02	6a35:041c			FUN_6a35_041c	169	no	6	FUN_1997_034a FUN_22bf_0757 FUN_22bf_07a5 FUN_54f6_0000 unresolved call x2	1	no	front-end/UI	front-end — reserved	R335			UI/start-up segment 6a35
 854		1.02	7721:1463			auto_file_save_any_dat_2	170	no	6	FUN_7721_0d61 FUN_7f77_0000 auto_file_mapinfo_dat_2@7721:1116 auto_ui_options_menu@7bab:0000 game_screen_start@8065:0000 get_file_string@7ecb:0505	0	no	front-end/UI	front-end — reserved	R514			UI/start-up segment 7721
@@ -859,7 +859,7 @@ rank	pilot	edition	entry	entry_1.02a	entry_1.11	label	bytes	leaf	unbuilt_callees
 858		1.02	6a35:0094			FUN_6a35_0094	204	no	6	FUN_6a35_0000 FUN_7ecb_0000 FUN_7ecb_01f1 getch@1000:3708 kbhit@1000:38dc sound_casualty@7dda:0181	2	no	front-end/UI	front-end — reserved	R579			UI/start-up segment 6a35
 859		1.02	6c1b:0000			FUN_6c1b_0000	249	no	6	FUN_22bf_0757 FUN_22bf_07a5 FUN_6c1b_0620 FUN_6c1b_10ac auto_str_join_data_not_found@79fa:056a auto_ui_army_info_labels@6c1b:00f9	0	no	front-end/UI	front-end — reserved	R530	ds:0x0d6c+2 ds:0x166a+2 ds:0x440e+130		UI/start-up segment 6c1b
 860		1.02	7721:150d			auto_ui_resign	251	no	6	FUN_18a9_066e FUN_54f6_0000 FUN_78a8_06ae FUN_7ecb_00d6 auto_str_join_data_not_found@79fa:056a get_string@7ecb:04f0	0	no	front-end/UI	front-end — reserved	R580	ds:0x166a+2		UI/start-up segment 7721
-861		1.02	7204:1e02			FUN_7204_1e02	260	no	6	auto_str_fatal_error@79de:0000 close@170b:003a get_error_string@7ecb:051a get_file_string@7ecb:0505 open@170b:0006 read@170b:006d	1	no	front-end/UI	front-end — reserved	R048	ds:0x440e+130	0x4480	UI/start-up segment 7204
+861		1.02	7204:1e02			FUN_7204_1e02	260	no	6	auto_str_fatal_error@79de:0000 close@170b:003a get_error_string@7ecb:051a get_file_string@7ecb:0505 open@170b:0006 read@170b:006d	1	no	front-end/UI	front-end — reserved	R049	ds:0x440e+130	0x4480	UI/start-up segment 7204
 862		1.02	740d:1201			FUN_740d_1201	281	no	6	FUN_1997_034a FUN_2012_01fe FUN_22bf_07a5 FUN_740d_131a unresolved call x2	9	no	front-end/UI	front-end — reserved	R581			UI/start-up segment 740d
 863		1.02	7721:0084			auto_ui_version	281	no	6	FUN_1d28_0805 FUN_54f6_0000 FUN_54f6_069c FUN_8065_10fb FUN_8065_1471 get_string@7ecb:04f0	0	no	front-end/UI	front-end — reserved	R582			UI/start-up segment 7721
 864		1.02	7bab:1be6			FUN_7bab_1be6	297	no	6	FUN_216d_002e FUN_216d_0288 FUN_24d0_0002 FUN_24d0_02e5 FUN_78a8_06ae FUN_7ecb_00bf	4	no	front-end/UI	front-end — reserved	R583			listed in FRONTEND.md
@@ -895,9 +895,9 @@ rank	pilot	edition	entry	entry_1.02a	entry_1.11	label	bytes	leaf	unbuilt_callees
 894		1.02	7bab:0a4e			FUN_7bab_0a4e	349	no	7	FUN_1997_0129 FUN_22bf_0757 FUN_22bf_07a5 FUN_7bab_0416 FUN_7bab_0634 FUN_7ecb_0000 difficulty_rating@7bab:0bab	1	no	front-end/UI	front-end — reserved	R609	s0168:0x00c0+261		UI/start-up segment 7bab
 895		1.02	1a0a:02be			FUN_1a0a_02be	365	no	7	FUN_216d_002e FUN_216d_0288 FUN_21e2_0401 FUN_21e2_0ab8 FUN_24d0_0002 FUN_24d0_02e5 FUN_78a8_06ae	1	no	front-end/UI	front-end — reserved	R610			UI/start-up segment 1a0a
 896		1.02	7f77:011e			FUN_7f77_011e	417	no	7	FUN_18a9_03b3 FUN_18a9_05f0 FUN_18a9_066e FUN_2372_0eab FUN_2372_0ef8 FUN_7721_0e25 FUN_7721_0e42	6	no	front-end/UI	front-end — reserved	R611			listed in FRONTEND.md
-897		1.02	1997:03a9			auto_file_files_any_pck	499	no	7	FUN_2012_01fe FUN_2012_0975 FUN_2012_09cf auto_str_fatal_error@79de:0000 get_error_string@7ecb:051a get_file_string@7ecb:0505 unresolved call x1	5	no	front-end/UI	front-end — reserved	R043			UI/start-up segment 1997
+897		1.02	1997:03a9			auto_file_files_any_pck	499	no	7	FUN_2012_01fe FUN_2012_0975 FUN_2012_09cf auto_str_fatal_error@79de:0000 get_error_string@7ecb:051a get_file_string@7ecb:0505 unresolved call x1	5	no	front-end/UI	front-end — reserved	R044			UI/start-up segment 1997
 898		1.02	7bab:0416			FUN_7bab_0416	542	no	7	FUN_18a9_03b3 FUN_18a9_066e FUN_2372_0eab FUN_2372_0ef8 FUN_7721_0e25 FUN_7721_0e42 FUN_7bab_1241	8	no	front-end/UI	front-end — reserved	R612			listed in FRONTEND.md
-899		1.02	255e:0005			sound_init	667	no	7	_fload@1000:0660 close@170b:003a digpak_load_driver@1000:03f5 midpak_0710@1000:0e15 midpak_load_driver@1000:0d3b open@170b:0006 read@170b:006d	1	no	sound	front-end — reserved	R027			listed in FRONTEND.md
+899		1.02	255e:0005			sound_init	667	no	7	_fload@1000:0660 close@170b:003a digpak_load_driver@1000:03f5 midpak_0710@1000:0e15 midpak_load_driver@1000:0d3b open@170b:0006 read@170b:006d	1	no	sound	front-end — reserved	R028			listed in FRONTEND.md
 900		1.02	1a0a:0005			FUN_1a0a_0005	697	no	7	FUN_1771_0001 FUN_17be_0037 FUN_1a0a_02be FUN_2133_02fe FUN_2133_0344 FUN_216d_002e FUN_24d0_0002	3	no	front-end/UI	front-end — reserved	R613			UI/start-up segment 1a0a
 901		1.02	834b:12d3			FUN_834b_12d3	698	no	7	FUN_1997_034a FUN_1997_060a FUN_1997_06bb FUN_2133_00b8 FUN_24d0_0002 unresolved call x2	1	no	front-end/UI	front-end — reserved	R614			UI/start-up segment 834b
 902		1.02	7563:12f9			auto_ui_hero_emerges_2	857	no	7	FUN_1997_0129 FUN_22bf_0757 FUN_22bf_07a5 FUN_7563_120c FUN_78a8_06ae FUN_7ecb_00d6 get_string@7ecb:04f0	1	no	front-end/UI	front-end — reserved	R581			UI-style label
@@ -984,7 +984,7 @@ rank	pilot	edition	entry	entry_1.02a	entry_1.11	label	bytes	leaf	unbuilt_callees
 983		1.02	7ecb:06de			auto_ui_quit_game	487	no	17	FUN_1997_027e FUN_1d28_01d5 FUN_1d28_050d FUN_22bf_0757 FUN_22bf_07a5 FUN_78a8_06ae FUN_7ecb_00bf FUN_7ecb_00d6 FUN_7ecb_0103 FUN_7ecb_08e9 FUN_7ecb_0924 FUN_7ecb_0995 FUN_7ecb_09e0 close@170b:003a filelength@170b:00a9 open@170b:0006 read@170b:006d	2	no	front-end/UI	front-end — reserved	R672			UI/start-up segment 7ecb
 984		1.02	740d:0626			ui_army_info	1014	no	17	FUN_1997_034a FUN_2012_01fe FUN_22bf_07a5 FUN_7087_14f4 FUN_740d_1486 FUN_78a8_06ae FUN_7ecb_00bf FUN_7ecb_00d6 FUN_7ecb_0103 FUN_8611_08be unresolved call x7	3	no	front-end/UI	front-end — reserved	R581			UI/start-up segment 740d
 985		1.02	54f6:0000			FUN_54f6_0000	1692	no	18	FUN_1997_0129 FUN_1997_027e FUN_1997_034a FUN_1997_060a FUN_1997_06bb FUN_2012_01fe FUN_2012_0bb7 FUN_2133_02fe FUN_2133_0344 FUN_216d_002e FUN_216d_01fd FUN_22bf_0757 FUN_22bf_07a5 FUN_24d0_0002 FUN_24d0_0497 FUN_834b_0000 drawPictureVerticalLine@2012:0f08 unresolved call x1	48	no	front-end/UI	front-end — reserved	R312			listed in FRONTEND.md
-986		1.02	7dda:026f			advisor_speak	1928	no	18	FUN_1997_0129 FUN_1997_027e FUN_1e68_000a FUN_2012_01fe FUN_2012_0975 FUN_216d_000e FUN_216d_002e FUN_22bf_0757 FUN_22bf_07a5 FUN_7ecb_0000 advisor_subtitles@7dda:0d01 get_file_string@7ecb:0505 sample_load@255e:04e9 sample_play@255e:065e sample_playing@255e:075a sample_wait@255e:0736 unresolved call x2	5	no	sound	front-end — reserved	R135	s0168:0x00c0+261		listed in FRONTEND.md; proto: void advisor_speak(int what)
+986		1.02	7dda:026f			advisor_speak	1928	no	18	FUN_1997_0129 FUN_1997_027e FUN_1e68_000a FUN_2012_01fe FUN_2012_0975 FUN_216d_000e FUN_216d_002e FUN_22bf_0757 FUN_22bf_07a5 FUN_7ecb_0000 advisor_subtitles@7dda:0d01 get_file_string@7ecb:0505 sample_load@255e:04e9 sample_play@255e:065e sample_playing@255e:075a sample_wait@255e:0736 unresolved call x2	5	no	sound	front-end — reserved	R136	s0168:0x00c0+261		listed in FRONTEND.md; proto: void advisor_speak(int what)
 987		1.02	7563:0d5c			auto_ui_hero_emerges	1200	no	19	FUN_1997_0129 FUN_216d_01fd FUN_22bf_0757 FUN_22bf_07a5 FUN_24d0_0002 FUN_54f6_0000 FUN_7563_120c FUN_78a8_06ae FUN_7ecb_0058 FUN_7ecb_00d6 FUN_7ecb_0103 FUN_8065_168d FUN_834b_0000 FUN_834b_04d3 auto_str_join_data_not_found@79fa:056a draw_map_figure@834b:1f5f get_file_string@7ecb:0505 get_string@7ecb:04f0 load_hero_name@7563:0c67	1	no	front-end/UI	front-end — reserved	R673	ds:0x166a+2 s0168:0x00c0+261		UI-style label
 988		1.02	8cc6:0259			FUN_8cc6_0259	612	no	20	FUN_22bf_0757 FUN_22bf_07a5 FUN_54f6_0000 FUN_54f6_069c FUN_78a8_06ae FUN_7ecb_00d6 FUN_7ecb_0142 FUN_7ecb_01f1 FUN_8065_0aeb FUN_828e_0af3 FUN_834b_0000 FUN_834b_2200 FUN_8611_006c FUN_8611_0629 FUN_89e0_0356 advisor_speak@7dda:026f diplomacy_apply@484e:0db3 draw_turn_strip@8cc6:0952 sample_wait@255e:0736 sound_turn@7dda:0b93	1	no	front-end/UI	front-end — reserved	R674	ds:0x166a+2 s0168:0x00c0+261		UI/start-up segment 8cc6
 989		1.02	6d51:0096			auto_ui_history_lines	692	no	20	FUN_2133_0095 FUN_22bf_0757 FUN_22bf_07a5 FUN_24d0_0002 FUN_54f6_0000 FUN_54f6_070b FUN_54f6_07e4 FUN_6d51_034a FUN_6d51_1126 FUN_6d51_1161 FUN_6d51_16ba FUN_6d51_18da FUN_78a8_06ae FUN_7ecb_00d6 FUN_834b_0000 FUN_834b_04d3 FUN_834b_12d3 auto_file_current_hst_2@6d51:1009 get_string@7ecb:04f0 unresolved call x1	3	no	front-end/UI	front-end — reserved	R675	ds:0x166a+2 ds:0x440e+130		UI/start-up segment 6d51

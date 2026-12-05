@@ -64,7 +64,9 @@ def blockers(entry, callees, info, rebuilt, skip, dos):
 
 def reopen(entry, row, aside):
     """The previous queue row's (status, notes) after this change, or None to classify it afresh."""
-    if row['status'] == aside and entry in REOPENED and REOPEN_NOTE not in row['notes']:
+    # One-shot: a row set aside again in a later round stays set aside.
+    later = row['notes'].startswith('set aside in round') and not row['notes'].startswith('set aside in round 2')
+    if row['status'] == aside and entry in REOPENED and REOPEN_NOTE not in row['notes'] and not later:
         return 'open', row['notes'] + '; ' + REOPEN_NOTE
     if row['status'] == 'open' and REOPEN_NOTE in row['notes']:
         return 'open', row['notes']

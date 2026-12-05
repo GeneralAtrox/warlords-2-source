@@ -227,7 +227,7 @@ warlords2-classic	1.02	1555:1868	FUN_1555_1868			w2c_setMoveData	86
 warlords2-classic	1.02	1555:18be	path_step_costs			w2c_generateCosting	294
 warlords2-classic	1.02	1555:19e4	path_step_cost			w2c_terrainCost	213
 warlords2-classic	1.02	1555:1ab9	FUN_1555_1ab9			w2c_scanThisArmyLoc	81
-warlords2-classic	1.02	1555:1b0a	FUN_1555_1b0a				36
+warlords2-classic	1.02	1555:1b0a	FUN_1555_1b0a			w2c_lockPathBuffer	36
 warlords2-classic	1.02	1555:1b2e	FUN_1555_1b2e			w2c_unlockMapWorkspace	18
 warlords2-classic	1.02	1709:0000	FUN_1709_0000				37
 warlords2-classic	1.02	170b:0006	open	open	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)		52
@@ -312,7 +312,7 @@ warlords2-classic	1.02	1a8b:0254	enter_or_attack_city			w2c_fightComputerCity	54
 warlords2-classic	1.02	1a8b:0476	FUN_1a8b_0476			w2c_fightComputerFieldArmy	82
 warlords2-classic	1.02	1a8b:04c8	place_stack_at_step			w2c_placeStackAtStep	817
 warlords2-classic	1.02	1a8b:07f9	walk_path			w2c_walkPath	723
-warlords2-classic	1.02	1a8b:0acc	map_distance				24
+warlords2-classic	1.02	1a8b:0acc	map_distance			w2c_mapDistance	24
 warlords2-classic	1.02	1a8b:0ae4	direction_between	direction_between	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_lordsDirection	105
 warlords2-classic	1.02	1a8b:0b4d	FUN_1a8b_0b4d			w2c_lordsCurmv0	77
 warlords2-classic	1.02	1a8b:0b9a	FUN_1a8b_0b9a			w2c_neighbourTerrain	181
@@ -335,8 +335,8 @@ warlords2-classic	1.02	1b62:076a	FUN_1b62_076a				329
 warlords2-classic	1.02	1b62:08b3	FUN_1b62_08b3				83
 warlords2-classic	1.02	1b62:0906	FUN_1b62_0906			w2c_signedTagOrEmpty	34
 warlords2-classic	1.02	1b62:0928	FUN_1b62_0928			w2c_sortArmiesByType	166
-warlords2-classic	1.02	1b62:09ce	FUN_1b62_09ce				30
-warlords2-classic	1.02	1b62:09ec	FUN_1b62_09ec				23
+warlords2-classic	1.02	1b62:09ce	FUN_1b62_09ce			w2c_sortCurrentStackByRank	30
+warlords2-classic	1.02	1b62:09ec	FUN_1b62_09ec			w2c_sortStackArmyListByRank	23
 warlords2-classic	1.02	1b62:0a03	FUN_1b62_0a03			w2c_sortArmyPointersByRank	731
 warlords2-classic	1.02	1b62:0cde	FUN_1b62_0cde			w2c_freeArmyGroupId	167
 warlords2-classic	1.02	1b62:0d85	FUN_1b62_0d85			w2c_clearSingleArmyGroups	278
@@ -657,7 +657,7 @@ warlords2-classic	1.02	4bed:011c	random_map_generate				153
 warlords2-classic	1.02	4bed:01b5	FUN_4bed_01b5				74
 warlords2-classic	1.02	4bed:01ff	random_map_progress				364
 warlords2-classic	1.02	4bed:036b	FUN_4bed_036b			w2c_resetMapWorkspaceTiles	63
-warlords2-classic	1.02	4bed:03aa	FUN_4bed_03aa				159
+warlords2-classic	1.02	4bed:03aa	FUN_4bed_03aa			w2c_drawMiniMapCell	159
 warlords2-classic	1.02	4bed:0449	FUN_4bed_0449				39
 warlords2-classic	1.02	4bed:0470	FUN_4bed_0470			w2c_clampMapPoint	62
 warlords2-classic	1.02	4bed:04ae	FUN_4bed_04ae			w2c_wanderMapPoint	257
@@ -710,13 +710,13 @@ warlords2-classic	1.02	4fef:0014	FUN_4fef_0014				72
 warlords2-classic	1.02	4fef:005c	FUN_4fef_005c				10
 warlords2-classic	1.02	4fef:027c	auto_file_random_map				488
 warlords2-classic	1.02	4fef:0464	FUN_4fef_0464				1511
-warlords2-classic	1.02	4fef:0a4b	FUN_4fef_0a4b				594
+warlords2-classic	1.02	4fef:0a4b	FUN_4fef_0a4b			w2c_randomMapSettleTerrainFlags	594
 warlords2-classic	1.02	4fef:0c9d	FUN_4fef_0c9d			w2c_mapNeighbourTerrainBlockedMask	178
 warlords2-classic	1.02	4fef:0d4f	FUN_4fef_0d4f			w2c_mapNeighbourBlockedMask	124
 warlords2-classic	1.02	4fef:0dcb	FUN_4fef_0dcb			w2c_workspaceNeighbourMaskWaterOrEdge	124
 warlords2-classic	1.02	4fef:0e47	FUN_4fef_0e47			w2c_neighbourBlockedMask	156
 warlords2-classic	1.02	4fef:0ee3	FUN_4fef_0ee3			w2c_mapNeighbourMaskFlaggedOrClassOne	143
-warlords2-classic	1.02	4fef:0f72	FUN_4fef_0f72				143
+warlords2-classic	1.02	4fef:0f72	FUN_4fef_0f72			w2c_mapBlockedMaskTileKindListed	143
 warlords2-classic	1.02	4fef:1001	auto_file_x_scn				206
 warlords2-classic	1.02	4fef:10cf	auto_file_random_scn				110
 warlords2-classic	1.02	4fef:113d	auto_file_random_sgn				729
@@ -731,10 +731,10 @@ warlords2-classic	1.02	513d:05e3	FUN_513d_05e3			w2c_registerCityTilesFromMap	16
 warlords2-classic	1.02	513d:0689	FUN_513d_0689				615
 warlords2-classic	1.02	513d:08f0	FUN_513d_08f0				195
 warlords2-classic	1.02	513d:09b3	FUN_513d_09b3			w2c_placeMapTileBlock	196
-warlords2-classic	1.02	513d:0a77	FUN_513d_0a77				617
+warlords2-classic	1.02	513d:0a77	FUN_513d_0a77			w2c_pickRandomMapSpot	617
 warlords2-classic	1.02	513d:0ce0	random_map_cities				1060
 warlords2-classic	1.02	513d:1104	random_city_value			w2c_randomCityValue	109
-warlords2-classic	1.02	513d:1171	random_map_city_economy				759
+warlords2-classic	1.02	513d:1171	random_map_city_economy			w2c_randomMapCityEconomy	759
 warlords2-classic	1.02	513d:1468	FUN_513d_1468			w2c_nameWorkspaceCity	437
 warlords2-classic	1.02	513d:161d	random_map_city_production				1314
 warlords2-classic	1.02	513d:1b3f	random_add_production			w2c_randomAddProduction	222
@@ -893,7 +893,7 @@ warlords2-classic	1.02	5db9:0c83	ai_city_for_type			w2c_aiCityForType	298
 warlords2-classic	1.02	5db9:0dc9	ai_debug_log			w2c_aiDebugLog	5
 warlords2-classic	1.02	5e97:0000	FUN_5e97_0000			w2c_computerConquest	128
 warlords2-classic	1.02	5e97:0080	ai_sage_visit				781
-warlords2-classic	1.02	5e97:038d	FUN_5e97_038d				301
+warlords2-classic	1.02	5e97:038d	FUN_5e97_038d			w2c_questCheckAfterCityAssault	301
 warlords2-classic	1.02	5e97:04ba	ai_phase_quick_attack			w2c_quickCityAttacks	133
 warlords2-classic	1.02	5e97:053f	FUN_5e97_053f			w2c_tryQuickCityAttack	721
 warlords2-classic	1.02	5f19:0000	ai_phase_assault_xx			w2c_createAssaultPlan	443
@@ -926,7 +926,7 @@ warlords2-classic	1.02	6087:11f8	FUN_6087_11f8				336
 warlords2-classic	1.02	6087:1348	auto_str_enemy_city_combat_dist			w2c_findHeroEnemyCity	751
 warlords2-classic	1.02	6087:1637	FUN_6087_1637			w2c_computerCanSearchSite	255
 warlords2-classic	1.02	6087:1736	FUN_6087_1736			w2c_armyRecordVisibleToSide	165
-warlords2-classic	1.02	6087:17db	FUN_6087_17db				594
+warlords2-classic	1.02	6087:17db	FUN_6087_17db			w2c_redistributeCarriedItems	594
 warlords2-classic	1.02	6087:1a3d	FUN_6087_1a3d			w2c_movePlansToEmptySides	247
 warlords2-classic	1.02	623c:0000	FUN_623c_0000			w2c_resetScenarioCities	267
 warlords2-classic	1.02	623c:010b	FUN_623c_010b			w2c_allocateCityRegions	653
@@ -943,8 +943,8 @@ warlords2-classic	1.02	623c:0f10	vector_city_to	vector_city_to	Community hand la
 warlords2-classic	1.02	623c:0fd5	city_is_building	city_is_building	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_cityIsBuilding	104
 warlords2-classic	1.02	623c:103d	best_production_for			w2c_bestProductionFor	408
 warlords2-classic	1.02	623c:11d5	ai_city_flag_check			w2c_buyFlyingProduction	244
-warlords2-classic	1.02	623c:12c9	FUN_623c_12c9				233
-warlords2-classic	1.02	623c:13b2	ai_collect_stack				289
+warlords2-classic	1.02	623c:12c9	FUN_623c_12c9			w2c_collectStackAtTile	233
+warlords2-classic	1.02	623c:13b2	ai_collect_stack			w2c_collectStackAtTileByOrder	289
 warlords2-classic	1.02	623c:14d3	FUN_623c_14d3			w2c_markStackArmyPointers	242
 warlords2-classic	1.02	623c:15c5	FUN_623c_15c5			w2c_estimateComputerCityAttack	97
 warlords2-classic	1.02	623c:1626	FUN_623c_1626			w2c_armyTileTotals	136
@@ -1115,7 +1115,7 @@ warlords2-classic	1.02	6f8c:0000	city_production_turn			w2c_doSideProduction	172
 warlords2-classic	1.02	6f8c:06bd	FUN_6f8c_06bd				51
 warlords2-classic	1.02	6f8c:076d	FUN_6f8c_076d			w2c_openRecordBuffer	102
 warlords2-classic	1.02	6f8c:07d3	FUN_6f8c_07d3			w2c_releaseRecordBuffer	18
-warlords2-classic	1.02	6f8c:07e5	FUN_6f8c_07e5				32
+warlords2-classic	1.02	6f8c:07e5	FUN_6f8c_07e5			w2c_recordBufferLastByte	32
 warlords2-classic	1.02	6f8c:0805	FUN_6f8c_0805				105
 warlords2-classic	1.02	6f8c:086e	FUN_6f8c_086e				453
 warlords2-classic	1.02	6f8c:0a33	FUN_6f8c_0a33				138

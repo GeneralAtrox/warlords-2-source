@@ -63,14 +63,14 @@ void w2c_lockPathBuffer(const uint8_t *ready, uint8_t **handle, uint8_t **pointe
 
 /* 1.02 67cc:2065 (advisor_simulate_wins): runs the attack at (x, y) 19 times (auto_ui_being_attacked, 67cc:124a) and
    counts the runs for which the word at +6 of the far pointer it returns is above 0, then returns half the count
-   (rounded toward zero). That callee always returns the null pointer 0000:0000, so the word read is the one at
-   0000:0006 (a DOS interrupt-table word); vectorWord stands for it. */
-int16_t w2c_advisorSimulateWins(int16_t x, int16_t y, const uint8_t *vectorWord)
+   (rounded toward zero). With its flag 0 that callee resolves the fight, fills the four result words at ds:0x412c
+   (+6: the count of nonzero bytes at ds:0x4225) and returns ds:0x412c, so result is that block. */
+int16_t w2c_advisorSimulateWins(int16_t x, int16_t y, const uint8_t *result)
 {
     int16_t wins = 0;
     for (int16_t i = 0; i < 0x13; i++) {
         (void)W2C_CALL(w2c_autoUiBeingAttackedBlocks)(x, y, 0);
-        if ((int16_t)word16(vectorWord, 0) > 0)
+        if ((int16_t)word16(result, 6) > 0)
             wins++;
     }
     return (int16_t)(wins / 2);

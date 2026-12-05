@@ -1,0 +1,154 @@
+"""Interrupts, x87 emulator patches and overlays for tools/check_function.py.
+
+X87 emulator. Borland's emulator answers INT 34h-3Dh and on first use rewrites the call site into the real FPU
+instruction (CD 34..3B -> 9B D8..DF, CD 3C xx -> 90 seg D8|xx&7, CD 3D -> 90 9B) and runs it. With `setup fpu`
+the checker routes these interrupts to the game's own handler (distance_dos.py); without it they are not
+checkable. Every byte the handler writes at the interrupted call site is kept as a persistent patch: it rewrites
+code, it is not game state. Other writes the emulator makes (its own state) are not the function's and are not
+compared, as before. A spec with original callees starts the rebuilt side from the memory snapshot taken before
+the original run; the patches the original made in that run are applied to the snapshot first, and Unicorn's
+translation cache is flushed after every snapshot restore, so both sides run the same code and end with the
+same bytes. No spec needs to declare patched code bytes as globals.
+
+Overlays (Borland VROOMM). Code in overlaid segments is reached through stub segments whose entries are 5-byte
+`INT 3Fh` thunks. Before a check the checker loads the segments research/.../calls.tsv says are reached
+(overlay_dos.load_overlay: whole segment, fixups applied, the stub's thunks made far jumps). Any other thunk that
+executes INT 3Fh is resolved when it runs, as the game's overlay manager would: the stub's FBOV record in the
+executable gives the overlay's code in the overlay area, it is loaded at its Ghidra segment (the segment of its
+functions in decompilation/classic-EDITION/functions.tsv) with its fixups applied, the stub's thunks become far
+jumps and the call restarts. The loaded code is a persistent patch like the emulator's. Not modelled: the
+overlay manager's own buffer, its reuse of memory and reloads on return, which game logic does not read; an
+overlay is resident from its first call to the end of the check.
+
+Null far calls. Start-up code sets far pointers the game later calls (the graphics driver's entries, for one);
+in the checker they hold 0, and a call through one would run the program's start at 1000:0000. Reaching linear
+0 stops the case, naming the return address. A spec may point such a pointer at NOOP (9f00:0000, `xor ax,ax;
+retf`) with a global `drv@ds:0xOFF=fixed(0000009f)` when the call only draws or plays and its result is unused.
+
+DOS and BIOS services reached inside original callees: check_dos.py.
+"""
+import csv
+import struct
+
+from unicorn import UC_HOOK_CODE, UC_HOOK_INTR, UC_HOOK_MEM_WRITE, UcError
+from unicorn.x86_const import UC_X86_REG_CS, UC_X86_REG_IP, UC_X86_REG_SP, UC_X86_REG_SS
+
+from check_dos import DosModel, describe
+from check_values import ARENA, ARENA_END
+from compare_dos import STACK
+from overlay_dos import load_overlay
+
+MEMORY, NOOP = 1 << 20, 0x9f00
+
+
+class Machine:
+    def __init__(self, checker):
+        self.ck, self.cpu = checker, checker.dos.cpu
+        self.patches, self.fpu_sp, self.site = {}, None, -1
+        self.stubs = self.read_overlays()
+        self.dos = DosModel(checker)
+        self.cpu.hook_add(UC_HOOK_INTR, self.interrupt)
+        self.cpu.hook_add(UC_HOOK_MEM_WRITE, self.memory_write)
+        self.cpu.mem_write(16 * NOOP, bytes.fromhex("31c0cb"))
+        self.cpu.hook_add(UC_HOOK_CODE, self.null_call, begin=0, end=0)
+
+    def null_call(self, cpu, *_):
+        sp = 16 * cpu.reg_read(UC_X86_REG_SS) + cpu.reg_read(UC_X86_REG_SP)
+        ip, cs = struct.unpack("<HH", cpu.mem_read(sp, 4))
+        self.ck.foreign_int = f"a far call through a null pointer, returning to {cs + 0x1000:04x}:{ip:04x}"
+        cpu.emu_stop()
+
+    def read_overlays(self):
+        """Stub paragraph -> (load segment, code bytes, entry count) for each FBOV overlay."""
+        binary = self.ck.binary
+        mz = struct.unpack_from("<14H", binary)
+        header, end = 16 * mz[4], (mz[2] - 1) * 512 + (mz[1] or 512)
+        if binary[end:end + 4] != b"FBOV":
+            return {}
+        starts = {}
+        with (self.ck.folder / "functions.tsv").open(encoding="utf-8") as stream:
+            for row in csv.DictReader(stream, delimiter="\t"):
+                if row.get("section") == "overlay":
+                    seg, ip = (int(v, 16) for v in row["address"].split(":"))
+                    starts.setdefault(int(row["original_file_offset"], 16) - ip, seg - 0x1000)
+        _, table, count = struct.unpack_from("<3I", binary, end + 4)
+        stubs = {}
+        for i in range(count):
+            stub, _, flags, _ = struct.unpack_from("<4H", binary, table + 8 * i)
+            if flags == 3:
+                offset, size, _, entries = struct.unpack_from("<I3H", binary, header + 16 * stub + 4)
+                if end + 16 + offset in starts:
+                    stubs[stub] = (starts[end + 16 + offset], size, entries)
+        return stubs
+
+    def keep(self, at, data):
+        self.patches[at] = bytes(data)
+
+    def carry(self, image):
+        """The snapshot `image` with every persistent patch made so far."""
+        image = bytearray(image)
+        for at, data in self.patches.items():
+            image[at:at + len(data)] = data
+        return bytes(image)
+
+    def restore(self, image):
+        self.cpu.mem_write(0, image)
+        flush = getattr(self.cpu, "ctl_flush_tb", None)
+        flush() if flush else self.cpu.ctl_remove_cache(0, MEMORY)
+
+    def overlay_call(self, cpu):
+        """Load the overlay behind the INT 3Fh thunk that just ran; True when it was one."""
+        cs, ip = cpu.reg_read(UC_X86_REG_CS), cpu.reg_read(UC_X86_REG_IP)
+        found = self.stubs.get(cs)
+        if found is None or ip < 34 or (ip - 34) % 5 or (ip - 34) // 5 >= found[2]:
+            return False
+        seg, size, entries = found
+        name = f"@overlay {seg + 0x1000:04x}"
+        self.ck.dos.entries[name] = (seg, 0)
+        load_overlay(self.ck.dos, self.ck.binary, self.ck.folder, name, full_segment=True)
+        self.keep(16 * seg, cpu.mem_read(16 * seg, size))
+        self.keep(16 * cs + 32, cpu.mem_read(16 * cs + 32, 5 * entries))
+        cpu.reg_write(UC_X86_REG_IP, ip - 2)  # Run the thunk again: it is a far jump now.
+        return True
+
+    def fault(self, error):
+        """For a Unicorn error (a read of unmapped memory, say): what stopped where; None for an assertion."""
+        if not isinstance(error, UcError):
+            return None
+        cs, ip = self.cpu.reg_read(UC_X86_REG_CS), self.cpu.reg_read(UC_X86_REG_IP)
+        return f"a CPU fault ({error}) at {cs + 0x1000:04x}:{ip:04x}"
+
+    def inside_callee(self, cpu):
+        ck = self.ck
+        return ck.bridging or (ck.callee_sp is not None and cpu.reg_read(UC_X86_REG_SP) <= ck.callee_sp)
+
+    def interrupt(self, cpu, number, data):
+        ck = self.ck
+        if number == 0x3f and self.overlay_call(cpu):
+            return
+        if "fpu" in ck.setup and 0x34 <= number <= 0x3d:
+            self.fpu_sp = cpu.reg_read(UC_X86_REG_SP)
+            self.site = 16 * cpu.reg_read(UC_X86_REG_CS) + cpu.reg_read(UC_X86_REG_IP) - 2
+            return
+        if self.inside_callee(cpu) and self.dos.answer(cpu, number):
+            return
+        ck.foreign_int = self.dos.problem or describe(cpu, number)
+        cpu.emu_stop()
+
+    def memory_write(self, cpu, access, address, size, value, data):
+        ck = self.ck
+        inside_fpu = self.fpu_sp is not None and cpu.reg_read(UC_X86_REG_SP) < self.fpu_sp
+        if inside_fpu and self.site <= address < self.site + 4:  # The emulator rewriting the call site.
+            self.keep(address, (value & ((1 << 8 * size) - 1)).to_bytes(size, "little"))
+        if ck.bridging or 16 * STACK <= address < 16 * STACK + 0x10000 or ARENA <= address < ARENA_END:
+            return
+        if ck.callee_sp is not None:  # An original callee's writes are compared with the rebuilt side's.
+            if cpu.reg_read(UC_X86_REG_SP) <= ck.callee_sp:
+                return
+            ck.callee_sp = None
+        if self.fpu_sp is not None:  # The emulator's own work (its state too) is not the function's.
+            if inside_fpu:
+                return
+            self.fpu_sp = None
+        if not any(b.start <= address < b.start + len(b.c) for b in ck.globals):
+            ck.stray.append(address)

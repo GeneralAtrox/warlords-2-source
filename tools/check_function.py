@@ -34,7 +34,9 @@ The original is found through research/functions.tsv (edition, entry, compiled_n
              Blank: inputs in order (buffers as pointers). Globals reach C only through ptr(g).
              A far-pointer global g: ptr(g+N) points into the buffer it points at, cell(g) points at a
              C pointer variable that holds the buffer's address (far(g+N) works in dos_args too).
-  setup      optional: fpu (route the x87 emulator interrupts), limit=N (instructions per call)
+  setup      optional: fpu (route the x87 emulator interrupts), limit=N (instructions per call). The emulator's
+             code patches, overlays (INT 3Fh) and the DOS and BIOS services original callees may use are
+             handled by check_machine.py and check_dos.py; their docstrings say what is modelled.
   entries    optional: 1.02=SSSS:OOOO 1.02a=... when research/functions.tsv has no compiled_name yet
   notes      free text
   originals  optional: `;`-separated callees that run as the ORIGINAL code, `PROTOTYPE @ PLACE`, PLACE a label
@@ -66,11 +68,12 @@ from pathlib import Path
 import check_hooks as hooks
 from check_values import (ARENA, ARENA_END, GUARD, ROOT, Block, FarPointer, Ref, SpecError, generate, norm,
                           parse_prototype, split)
-from unicorn import UC_HOOK_INTR, UC_HOOK_MEM_WRITE
-from unicorn.x86_const import UC_X86_REG_AX, UC_X86_REG_DX, UC_X86_REG_SP
+from unicorn import UcError
+from unicorn.x86_const import UC_X86_REG_AX, UC_X86_REG_DX
 from compare_dos import Original, Point, STACK, VERSIONS
 from overlay_dos import load_overlay
 from distance_dos import install_distance
+from check_machine import Machine
 
 SPECS = ROOT / "research/check-specs.tsv"
 FUNCTIONS = ROOT / "research/functions.tsv"
@@ -94,11 +97,11 @@ class Checker:
         self.load_code(entry)
         if "fpu" in self.setup:
             install_distance(self.dos, self.binary)
-        self.foreign_int, self.fpu_sp, self.globals, self.stray = None, None, [], []
+        self.foreign_int, self.globals, self.stray = None, [], []
         self.bridging, self.callee_sp, self.bridge_problem, self.blocks = False, None, None, []
+        self.call_sps, self.c_calls, self.active = [], 0, []
         self.limit = int(self.setup.get("limit", 2000000))
-        self.dos.cpu.hook_add(UC_HOOK_INTR, self.interrupt)
-        self.dos.cpu.hook_add(UC_HOOK_MEM_WRITE, self.memory_write)
+        self.machine = Machine(self)
         self.lib = ct.CDLL(str(Path(library).resolve()))
         self.function = getattr(self.lib, self.symbol)
         self.function.argtypes, self.function.restype = self.params, self.result[0]
@@ -211,33 +214,11 @@ class Checker:
             return word(code(expr)), int(off, 0)
         raise SpecError(f"unknown location '{text}'")
 
-    def interrupt(self, cpu, number, data):
-        if self.memory.clock_read(self, cpu, number):
-            return
-        if "fpu" in self.setup and 0x34 <= number <= 0x3d:
-            self.fpu_sp = cpu.reg_read(UC_X86_REG_SP)  # The emulator's own work is not the function's.
-            return
-        self.foreign_int = number
-        cpu.emu_stop()
-
-    def memory_write(self, cpu, access, address, size, value, data):
-        if self.bridging or 16 * STACK <= address < 16 * STACK + 0x10000 or ARENA <= address < ARENA_END:
-            return
-        if self.callee_sp is not None:  # An original callee's writes are compared with the rebuilt side's.
-            if cpu.reg_read(UC_X86_REG_SP) <= self.callee_sp:
-                return
-            self.callee_sp = None
-        if self.fpu_sp is not None:
-            if cpu.reg_read(UC_X86_REG_SP) < self.fpu_sp:
-                return
-            self.fpu_sp = None
-        if not any(b.start <= address < b.start + len(b.c) for b in self.globals):
-            self.stray.append(address)
-
     def make_case(self, rng, edge):
         values, blocks, self.globals, self.stray, arena = {}, [], [], [], ARENA
         self.far, self.global_names = [], set()
         self.memory.reset()
+        self.machine.dos.reset()
         for item in split(self.spec.get("inputs"), ";"):
             name, _, gen = item.partition("=")
             value = generate(gen, rng, edge, self.install)
@@ -310,12 +291,18 @@ class Checker:
         for block in blocks:
             block.write(cpu)
         before = hooks.snapshot(cpu) if self.callees else None
+        context = cpu.context_save() if before else None
         self.foreign_int = self.callee_sp = self.bridge_problem = None
+        self.call_sps, self.c_calls = [], 0
+        for hook in self.active:  # Left by a case that stopped inside an original callee.
+            cpu.hook_del(hook)
+        self.active = []
         try:
             self.dos.run("self", *words, instruction_limit=self.limit)
-        except AssertionError:
+        except (AssertionError, UcError) as error:
+            self.foreign_int = self.machine.fault(error) or self.foreign_int
             return shown, self.memory.problem or (
-                "original used INT %02xh, not checkable" % self.foreign_int if self.foreign_int is not None
+                f"original used {self.foreign_int}, not checkable" if self.foreign_int is not None
                 else "original did not return (instruction limit or stack)")
         ax, dx = (cpu.reg_read(r) for r in (UC_X86_REG_AX, UC_X86_REG_DX))
         if self.stray:
@@ -323,9 +310,11 @@ class Checker:
             where = f"ds:0x{at:04x}" if 0 <= at < 0x10000 else f"linear 0x{self.stray[0]:05x}"
             return shown, f"original wrote undeclared memory at {where}; list it in globals"
         after = hooks.snapshot(cpu) if before else None
-        if before:  # The rebuilt side's original callees start from the same memory.
-            cpu.mem_write(0, before)
-        self.memory.phase, self.memory.clock = "c", 0
+        if before:  # The rebuilt side's original callees start from the same memory and code.
+            self.machine.restore(self.machine.carry(before))
+            cpu.context_restore(context)  # The same registers, x87 stack and control word too.
+        self.memory.phase = "c"
+        self.machine.dos.reset()
         try:
             result = self.function(*c_args)
         except OSError as error:
@@ -333,7 +322,7 @@ class Checker:
         problem = self.bridge_problem or self.memory.problem
         rebuilt = hooks.snapshot(cpu) if before else None
         if before:
-            cpu.mem_write(0, after)
+            self.machine.restore(after)
         for far in self.far:
             problem = problem or far.sync(self.resolve)
         released, freed_problem = self.memory.finish()

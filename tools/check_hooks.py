@@ -14,7 +14,9 @@ MemoryModel answers the 1d28 memory-manager calls game code makes, in the origin
     globals. A release (048e / w2c_blockFree) must happen on both sides; a block released on both is not
     compared. Allocation failure is not modelled.
   - When the spec declares a handle global, locking or unlocking any other handle is a difference (the spec
-    must list it). With none declared, mem_lock keeps the old answer, the block at abs:8000:0x20.
+    must list it). With none declared, mem_lock answers one shared block at abs:10000:0x20 (linear 0xf0020, the
+    BIOS ROM area, which no code or overlay occupies; it was abs:8000:0x20 inside the overlays' segments until
+    2026-12-05, where a callee's writes through it could overwrite overlay code).
   Not modelled: the other 1d28 routines (resize, EMS, file swap, compaction), which game code outside the
   front end does not call.
 
@@ -24,22 +26,26 @@ Callee runs one original function for the rebuilt C through the hook W2C_CALLEE_
   a scratch area by its pointee type), and the blocks are read back into C. Memory outside the blocks starts
   from the same state on both sides (a 1 MB snapshot taken before the original run); the original's writes
   made inside an original callee need not be listed in globals, but every byte outside the stack and the
-  blocks must end the same on both sides. Inside an original callee (on either side) the BIOS clock read
-  (INT 1Ah, AH=0) answers 0, 1, 2, ... ticks, counted from the start of each side's run, so both sides read the
-  same times; any other interrupt, and a clock read by the function itself, is still not checkable.
+  blocks must end the same on both sides. The rebuilt side's k-th callee call runs at the stack position of the
+  original's k-th call (made by the function itself, not nested in another callee), so a callee that reads stack
+  it never wrote (uninitialised locals, an index out of its arrays) sees the same bytes on both sides; a call
+  beyond the original's count runs at the default position. Inside an original callee (on either side) the DOS and BIOS services
+  in check_dos.py are answered the same way on both sides; any other interrupt, and any made by the function
+  itself, is not checkable.
 """
 import csv
 import ctypes as ct
 import re
 import struct
 
-from unicorn import UC_HOOK_CODE
-from unicorn.x86_const import UC_X86_REG_AH, UC_X86_REG_AX, UC_X86_REG_CX, UC_X86_REG_DX, UC_X86_REG_SP, UC_X86_REG_SS
+from unicorn import UC_HOOK_CODE, UcError
+from unicorn.x86_const import (UC_X86_REG_AX, UC_X86_REG_CS, UC_X86_REG_DS, UC_X86_REG_DX, UC_X86_REG_IP,
+                               UC_X86_REG_SP, UC_X86_REG_SS)
 
 from check_values import ARENA, ARENA_END, GUARD, ROOT, TYPES, Block, SpecError, c_type, norm, parse_prototype
-from compare_dos import CACHE, STACK, START
+from compare_dos import STACK, START, STOP
 
-HSEG, SCRATCH, MEMORY = 0x9e00, 0x9c00, 1 << 20
+HSEG, SCRATCH, MEMORY, LOOSE = 0x9e00, 0x9c00, 1 << 20, 0xf000
 MANAGER = {"alloc": (-0x57b, 181), "free": (-0x20c, 123), "unlock": (0x10f, 91)}  # From mem_lock (193 bytes).
 
 
@@ -118,18 +124,6 @@ class MemoryModel:
     def reset(self):
         self.handles, self.allocs, self.arena, self.strict, self.spare = {}, [], ARENA_END, False, []
         self.c_count, self.freed, self.problem, self.phase = 0, {"dos": set(), "c": set()}, None, "dos"
-        self.clock = 0
-
-    def clock_read(self, checker, cpu, number):
-        """Answer INT 1Ah AH=0 inside an original callee; True when answered."""
-        inside = checker.callee_sp is not None and cpu.reg_read(UC_X86_REG_SP) <= checker.callee_sp
-        if number != 0x1a or cpu.reg_read(UC_X86_REG_AH) != 0 or not (checker.bridging or inside):
-            return False
-        cpu.reg_write(UC_X86_REG_CX, self.clock >> 16)
-        cpu.reg_write(UC_X86_REG_DX, self.clock & 0xffff)
-        cpu.reg_write(UC_X86_REG_AX, 0)
-        self.clock += 1
-        return True
 
     def add(self, block):
         block.handle = (0x10 + 8 * len(self.handles), HSEG)
@@ -151,7 +145,7 @@ class MemoryModel:
         if block is not None:
             answer(cpu, block.off, block.seg)
         elif not self.strict:
-            answer(cpu, START, CACHE)
+            answer(cpu, START, LOOSE)
         else:
             self.fail(cpu, f"original locks handle {value[1]:04x}:{value[0]:04x}, not a handle global in the spec")
 
@@ -253,6 +247,19 @@ def memory_difference(original, rebuilt, blocks):
     return None
 
 
+def run_at(dos, name, words, limit, sp):
+    """compare_dos.Original.run with the callee's return address at STACK:sp."""
+    cpu, (cs, ip) = dos.cpu, dos.entries[name]
+    stack = [0, STOP] + [word & 0xffff for word in words]
+    cpu.mem_write(16 * STACK + sp, struct.pack(f"<{len(stack)}H", *stack))
+    for reg, value in ((UC_X86_REG_CS, cs), (UC_X86_REG_IP, ip), (UC_X86_REG_DS, dos.ds), (UC_X86_REG_SS, STACK),
+                       (UC_X86_REG_SP, sp)):
+        cpu.reg_write(reg, value)
+    cpu.emu_start(16 * cs + ip, 16 * STOP, count=limit)
+    assert (cpu.reg_read(UC_X86_REG_CS), cpu.reg_read(UC_X86_REG_IP)) == (STOP, 0)
+    assert cpu.reg_read(UC_X86_REG_SP) == sp + 4
+
+
 class Callee:
     """One original callee the rebuilt C reaches through W2C_CALL: `PROTOTYPE @ PLACE` in the originals column."""
 
@@ -282,7 +289,17 @@ class Callee:
         ck = self.checker
         if not ck.bridging:  # Writes below this frame are the callee's, compared after both runs.
             sp = cpu.reg_read(UC_X86_REG_SP)
+            if not ck.active:
+                ck.call_sps.append(sp)  # A call by the function itself, not one nested in a callee.
             ck.callee_sp = sp if ck.callee_sp is None else max(ck.callee_sp, sp)
+            ip, cs = struct.unpack("<HH", cpu.mem_read(16 * cpu.reg_read(UC_X86_REG_SS) + sp, 4))
+            hook = []
+            def returned(cpu, *_):
+                if cpu.reg_read(UC_X86_REG_SP) == sp + 4:
+                    ck.active.remove(hook[0])
+                    cpu.hook_del(hook[0])
+            hook.append(cpu.hook_add(UC_HOOK_CODE, returned, begin=16 * cs + ip, end=16 * cs + ip))
+            ck.active.append(hook[0])
 
     def call(self, *args):
         ck, cpu = self.checker, self.checker.dos.cpu
@@ -305,10 +322,12 @@ class Callee:
         problem = ck.sync_to_dos()
         ck.bridging, ck.foreign_int = True, None
         try:
-            ck.dos.run(self.name, *words, instruction_limit=ck.limit)
-        except AssertionError:
+            k, ck.c_calls = ck.c_calls, ck.c_calls + 1
+            run_at(ck.dos, self.name, words, ck.limit, ck.call_sps[k] if k < len(ck.call_sps) else 0xfe00)
+        except (AssertionError, UcError) as error:
+            ck.foreign_int = ck.machine.fault(error) or ck.foreign_int
             problem = problem or ck.memory.problem or (
-                f"original {self.symbol} used INT {ck.foreign_int:02x}h" if ck.foreign_int is not None
+                f"original {self.symbol} used {ck.foreign_int}" if ck.foreign_int is not None
                 else f"original {self.symbol} did not return (instruction limit or stack)")
         finally:
             ck.bridging = False

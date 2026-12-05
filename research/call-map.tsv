@@ -97,9 +97,14 @@ warlords2-classic	1.02	visit_scout_temple	57ea:12eb	57ea:13d6	w2c_marchComputerS
 warlords2-classic	1.02	visit_scout_temple	57ea:12eb	57ea:1427	w2c_siteRankValue	6087:063c	UNCONDITIONAL_CALL
 warlords2-classic	1.02	visit_scout_temple	57ea:12eb	57ea:147c	w2c_visitRuinAfterMarch	5ad0:15c3	UNCONDITIONAL_CALL
 warlords2-classic	1.02	visit_scout_temple	57ea:12eb	57ea:1486	w2c_selectedTemple	6536:0000	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_advisorSimulateWins	67cc:2065	67cc:207c	fight_land	67cc:124a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_aiCityForType	5db9:0c83	5db9:0d0b	w2c_armySlotForPlan	623c:1a4d	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_aiCityForType	5db9:0c83	5db9:0d2d	w2c_armySlotForPlan	623c:1a4d	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_aiCityForType	5db9:0c83	5db9:0d61	w2c_armySlotForPlan	623c:1a4d	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_aiDiplomacyPhase	558d:0000	558d:002d	w2c_claimNearbyRegion	558d:0917	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_aiDiplomacyPhase	558d:0000	558d:0042	w2c_pickAssaultOpponent	5f19:0e04	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_aiDiplomacyPhase	558d:0000	558d:05cd	avoid_human_conflict	558d:0a6e	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_aiDiplomacyPhase	558d:0000	558d:083e	cancel_assault	563e:066d	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_allocateCityRegions	623c:010b	623c:012b	w2c_buildCityNeighbours	623c:0398	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_allocateCityRegions	623c:010b	623c:012e	w2c_unlockSharedBlock	5db9:063d	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_allocateCityRegions	623c:010b	623c:01e4	w2c_getCityAt	828e:044a	UNCONDITIONAL_CALL
@@ -313,6 +318,12 @@ warlords2-classic	1.02	w2c_computerProduction	5db9:06d4	5db9:0832	w2c_bestProduc
 warlords2-classic	1.02	w2c_configureSetupSides	7bab:0cfe	7bab:0ddc	w2c_getCityAt	828e:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_configureSetupSides	7bab:0cfe	7bab:0eae	w2c_initComputerPlayers	5db9:0519	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_constructTerrainData	8611:2756	8611:276f	w2c_updateFogTiles	8611:13c8	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_convertTile2NearTypes5To7	4c49:0ce7	4c49:0d12	w2c_mapWorkspaceNeighbourIsTile7	4c49:117d	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_convertTile2NearTypes5To7	4c49:0ce7	4c49:0d31	w2c_drawMiniMapCell	4bed:03aa	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_convertTile2NearTypes5To7	4c49:0ce7	4c49:0d3f	w2c_terrainNear	4c49:11f5	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_convertTile2NearTypes5To7	4c49:0ce7	4c49:0d5e	w2c_drawMiniMapCell	4bed:03aa	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_convertTile2NearTypes5To7	4c49:0ce7	4c49:0d6c	w2c_terrainNear	4c49:11f5	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_convertTile2NearTypes5To7	4c49:0ce7	4c49:0d8b	w2c_drawMiniMapCell	4bed:03aa	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_createAllyArmy	6536:12e6	6536:12fb	w2c_armytypeLookup	7087:14ac	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_createAllyArmy	6536:12e6	6536:1318	w2c_armiesAtTile	1b62:007d	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_createAllyArmy	6536:12e6	6536:1359	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
@@ -371,6 +382,7 @@ warlords2-classic	1.02	w2c_estimateComputerCityAttack	623c:15c5	623c:15f7	fight_
 warlords2-classic	1.02	w2c_evaluateComputerCities	59bf:0000	59bf:0007	w2c_markFlyingCities	59bf:09cf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_evaluateComputerCities	59bf:0000	59bf:000c	w2c_clearSeenCityFlags	59bf:0b55	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_evaluateComputerCities	59bf:0000	59bf:0185	w2c_neutralNeighbours	57ea:01f6	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_expandTerrainFive	4f5f:05ae	4f5f:0667	w2c_drawMiniMapCell	4bed:03aa	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_fightComputerCity	1a8b:0254	1a8b:02a7	fight_land	67cc:124a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_fightComputerCity	1a8b:0254	1a8b:0331	rerouteCityAssault	623c:1771	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_fightComputerCity	1a8b:0254	1a8b:03ea	fight_land	67cc:124a	UNCONDITIONAL_CALL
@@ -385,6 +397,8 @@ warlords2-classic	1.02	w2c_findHeroEnemyCity	6087:1348	6087:140d	w2c_collectStac
 warlords2-classic	1.02	w2c_findHeroEnemyCity	6087:1348	6087:1520	w2c_mapDistance	1a8b:0acc	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_findHeroEnemyCity	6087:1348	6087:1556	w2c_estimateComputerCityAttack	623c:15c5	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_findHeroEnemyCity	6087:1348	6087:15ad	w2c_mapDistance	1a8b:0acc	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_findNearestVisibleArmyTarget	6087:11f8	6087:126b	w2c_armyRecordVisibleToSide	6087:1736	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_findNearestVisibleArmyTarget	6087:11f8	6087:130f	w2c_mapDistance	1a8b:0acc	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_findRuinAllySearch	57ea:177f	57ea:1837	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_findRuinAllySearch	57ea:177f	57ea:1872	w2c_inPortCity	1555:109d	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_findRuinAllySearch	57ea:177f	57ea:1966	w2c_findFlaggedNeighbour	57ea:1c9d	UNCONDITIONAL_CALL
@@ -409,6 +423,9 @@ warlords2-classic	1.02	w2c_giveQuestReward	4976:1c02	4976:1d07	w2c_updateSiteTil
 warlords2-classic	1.02	w2c_giveQuestReward	4976:1c02	4976:1d5d	w2c_createAllyArmy	6536:12e6	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_giveQuestReward	4976:1c02	4976:1da8	w2c_recordBattleHistory	6d51:1244	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_giveQuestReward	4976:1c02	4976:1dd9	w2c_addHeroExperience	7563:04f1	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_grantCapitalUnitType	513d:1c1d	513d:1c52	w2c_getCityAt	828e:044a	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_grantCapitalUnitType	513d:1c1d	513d:1c9d	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_grantCapitalUnitType	513d:1c1d	513d:1ced	w2c_armytypeLookup	7087:14ac	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_guardianKillsHero	6536:07ad	6536:07bf	w2c_listHeroInventory	796c:03d9	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_guardianKillsHero	6536:07ad	6536:0850	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_handleCityDeliveryClick	7087:028b	7087:02c2	w2c_getNearestCityAt	828e:04fa	UNCONDITIONAL_CALL
@@ -418,7 +435,17 @@ warlords2-classic	1.02	w2c_heroBattleItems	6a89:0d1a	6a89:0d29	w2c_listHeroInven
 warlords2-classic	1.02	w2c_heroCommandItems	6a89:0d71	6a89:0d80	w2c_listHeroInventory	796c:03d9	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_heroDoubleMoveItems	66d4:0874	66d4:0883	w2c_listHeroInventory	796c:03d9	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_heroFlightItems	66d4:08b4	66d4:08c3	w2c_listHeroInventory	796c:03d9	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_heroOfferCheck	7563:0000	7563:0022	w2c_gameTurn	8065:225b	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_heroOfferCheck	7563:0000	7563:0065	w2c_getCityAt	828e:044a	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_heroOfferCheck	7563:0000	7563:007b	w2c_countCitiesOwned	828e:03f9	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_heroOfferCheck	7563:0000	7563:0105	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_heroOfferCheck	7563:0000	7563:0117	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_heroOfferCheck	7563:0000	7563:0147	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_heroOfferCheck	7563:0000	7563:016e	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_heroOfferCheck	7563:0000	7563:01dc	w2c_isComputerTurn	5db9:09ab	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_heroOfferCheck	7563:0000	7563:01ed	w2c_bestHeroCity	5db9:0919	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_humanProductionPhase	8cc6:04bd	8cc6:04c5	w2c_gameTurn	8065:225b	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_humanProductionPhase	8cc6:04bd	8cc6:0513	w2c_heroOfferCheck	7563:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_humanProductionPhase	8cc6:04bd	8cc6:0597	w2c_doSideProduction	6f8c:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_inPortCity	1555:109d	1555:1124	w2c_lordsCurmv0	1a8b:0b4d	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_initComputerPlayer	59bf:084d	59bf:096e	w2c_applyComputerCard	59bf:0d7b	UNCONDITIONAL_CALL
@@ -457,7 +484,10 @@ warlords2-classic	1.02	w2c_marchComputerStack	1a8b:0001	1a8b:01b5	w2c_siteAt	828
 warlords2-classic	1.02	w2c_marchComputerStack	1a8b:0001	1a8b:01c8	w2c_visitRuinAfterMarch	5ad0:15c3	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_marchComputerStack	1a8b:0001	1a8b:0210	w2c_fightComputerFieldArmy	1a8b:0476	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_marchComputerStack	1a8b:0001	1a8b:0230	w2c_markSelectedArmiesDone	8c07:08fb	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_markNearbyLocations	5311:0f4b	5311:0f7f	w2c_mapDistance	1a8b:0acc	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_markRichSites	66d4:091e	66d4:0984	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_markTilesNearTerrain6	4d71:033a	4d71:0375	w2c_terrainNear	4c49:11f5	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_markTilesNearTerrain6	4d71:033a	4d71:0396	w2c_drawMiniMapCell	4bed:03aa	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_moveAssignedGroups	1c8c:04c4	1c8c:04f3	w2c_selectArmyGroup	8c07:06eb	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_moveAssignedGroups	1c8c:04c4	1c8c:050d	w2c_moveHumanSelection	1c8c:01fd	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_moveAssignedGroups	1c8c:04c4	1c8c:0513	w2c_nextComputerArmy	8c07:05c4	UNCONDITIONAL_CALL
@@ -483,7 +513,9 @@ warlords2-classic	1.02	w2c_nameWorkspaceCity	513d:1468	513d:15bc	w2c_dice	7ecb:0
 warlords2-classic	1.02	w2c_nameWorkspaceCity	513d:1468	513d:15d8	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_nearestArmyDistance	57ea:0a3e	57ea:0ae1	w2c_visibleNearArmy	623c:16ae	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_nearestArmyDistance	57ea:0a3e	57ea:0af9	w2c_mapDistance	1a8b:0acc	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_nearestListedPointDistance	5311:0565	5311:0597	w2c_mapDistance	1a8b:0acc	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_nearestRegionCity	623c:0a27	623c:0ac1	w2c_mapDistance	1a8b:0acc	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_nearestTerrainClassTenDistance	57ea:0981	57ea:0a1b	w2c_mapDistance	1a8b:0acc	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_nextSide	8065:17f6	8065:1814	w2c_setTurnOrder	8065:1732	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_nextSide	8065:17f6	8065:182d	w2c_emptyStub63f5	63f5:0034	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_nextSide	8065:17f6	8065:1832	w2c_doNeutralProduction	6bd8:025a	UNCONDITIONAL_CALL
@@ -496,6 +528,9 @@ warlords2-classic	1.02	w2c_pickAssaultOpponent	5f19:0e04	5f19:0ed1	w2c_dice	7ecb
 warlords2-classic	1.02	w2c_pickAssaultOpponent	5f19:0e04	5f19:1118	w2c_getCityAt	828e:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_pickAssaultOpponent	5f19:147f	5f19:1511	avoid_human_conflict	558d:0a6e	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_pickAssaultOpponent	5f19:147f	5f19:1584	w2c_gameTurn	8065:225b	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_pickDistantSitePair	5311:0e22	5311:0e40	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_pickDistantSitePair	5311:0e22	5311:0ee5	w2c_mapDistance	1a8b:0acc	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_pickDistantSitePair	5311:0e22	5311:0f01	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_pickRandomMapSpot	513d:0a77	513d:0a93	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_pickRandomMapSpot	513d:0a77	513d:0aea	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_pickRandomMapSpot	513d:0a77	513d:0b02	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
@@ -547,6 +582,7 @@ warlords2-classic	1.02	w2c_prepareComputerHeroes	6087:0000	6087:0129	w2c_positio
 warlords2-classic	1.02	w2c_prepareComputerHeroes	6087:0000	6087:01b5	w2c_computerCanSearchSite	6087:1637	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_prepareComputerHeroes	6087:0000	6087:01e2	w2c_issueComputerRuinOrder	6087:07ea	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_prepareComputerHeroes	6087:0000	6087:02e7	w2c_findComputerRuin	6087:0fda	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_prepareComputerHeroes	6087:0000	6087:02f5	w2c_findNearestVisibleArmyTarget	6087:11f8	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_prepareComputerHeroes	6087:0000	6087:0303	w2c_findHeroEnemyCity	6087:1348	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_prepareComputerHeroes	6087:0000	6087:0311	w2c_chooseComputerHeroGoal	6087:0efc	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_prepareComputerHeroes	6087:0000	6087:033e	w2c_issueComputerRuinOrder	6087:07ea	UNCONDITIONAL_CALL
@@ -671,6 +707,7 @@ warlords2-classic	1.02	w2c_sackCity	63fa:035e	63fa:0368	w2c_citySackValue	63fa:0
 warlords2-classic	1.02	w2c_sackCity	63fa:035e	63fa:0374	w2c_cityApplySack	63fa:0941	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_sackCity	63fa:035e	63fa:03cb	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_sackCity	63fa:035e	63fa:03f3	w2c_checkQuest	4976:1ded	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_sageBuildOfferList	6536:1610	6536:1687	w2c_mapDistance	1a8b:0acc	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_scanThisArmyLoc	1555:1ab9	1555:1b02	w2c_testMovement	1555:000a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_scoreDiplomacy	484e:1063	484e:1152	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_scoreDiplomacy	484e:1063	484e:1199	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
@@ -719,6 +756,7 @@ warlords2-classic	1.02	w2c_selectedTemple	6536:0000	6536:0144	w2c_isComputerTurn
 warlords2-classic	1.02	w2c_selectedTemple	6536:0000	6536:0183	w2c_isComputerTurn	5db9:09ab	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_selectedTemple	6536:0000	6536:018f	w2c_canRequestTempleQuest	4976:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_selectedTemple	6536:0000	6536:01a1	w2c_searchRuin	6536:01ab	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_sendStrandedArmyHome	5ad0:0c5b	5ad0:0c97	w2c_nearestTerrainClassTenDistance	57ea:0981	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_sendStrandedArmyHome	5ad0:0c5b	5ad0:0cee	w2c_disbandComputerArmy	5ca7:015e	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_sendStrandedArmyHome	5ad0:0c5b	5ad0:0d25	w2c_collectStackAtTile	623c:12c9	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_sendStrandedArmyHome	5ad0:0c5b	5ad0:0e61	w2c_markStackArmyPointers	623c:14d3	UNCONDITIONAL_CALL
@@ -859,6 +897,7 @@ warlords2-classic	1.02	w2c_turnLoop	8065:2123	8065:2203	w2c_nextSide	8065:17f6	U
 warlords2-classic	1.02	w2c_turnLoop	8cc6:0000	8cc6:00c8	w2c_loadSideExploration	8611:0d39	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_turnLoop	8cc6:0000	8cc6:00cd	w2c_fillVisibilityGaps	8611:1558	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_turnLoop	8cc6:0000	8cc6:0158	w2c_countCitiesOwned	828e:03f9	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_turnLoop	8cc6:0000	8cc6:019b	w2c_heroOfferCheck	7563:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_turnLoop	8cc6:0000	8cc6:01b0	w2c_applyIncome	8cc6:0827	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_turnLoop	8cc6:0000	8cc6:01b3	w2c_doSideProduction	6f8c:0000	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_turnLoop	8cc6:0000	8cc6:01b8	w2c_clearSingleArmyGroups	1b62:0d85	UNCONDITIONAL_CALL

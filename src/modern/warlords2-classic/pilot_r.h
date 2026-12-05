@@ -35,7 +35,7 @@ void w2c_sortCurrentStackByRank(const uint8_t *twoMarked, uint8_t *state, const 
                                 const uint8_t *typeTable);
 int16_t w2c_recordBufferLastByte(uint8_t **handle, uint8_t **pointer);
 void w2c_lockPathBuffer(const uint8_t *ready, uint8_t **handle, uint8_t **pointer);
-int16_t w2c_advisorSimulateWins(int16_t x, int16_t y, const uint8_t *vectorWord);
+int16_t w2c_advisorSimulateWins(int16_t x, int16_t y, const uint8_t *result);
 void w2c_setArmyTargetAndMarch(int16_t army, int16_t x, int16_t y, uint8_t *armies, uint8_t **leader);
 void w2c_questCheckAfterCityAssault(int16_t x, int16_t y, const uint8_t *flag, const uint8_t *currentSide,
                                     const uint8_t *sideQuests, const uint8_t *listCount, const uint8_t *list,

@@ -23,7 +23,7 @@ overlay is resident from its first call to the end of the check.
 Null far calls. Start-up code sets far pointers the game later calls (the graphics driver's entries, for one);
 in the checker they hold 0, and a call through one would run the program's start at 1000:0000. Reaching linear
 0 stops the case, naming the return address. A spec may point such a pointer at NOOP (9f00:0000, `xor ax,ax;
-retf`) with a global `drv@ds:0xOFF=fixed(0000009f)` when the call only draws or plays and its result is unused.
+retf`; c4f0:0000 for Deluxe) with a global `drv@ds:0xOFF=fixed(0000009f)` when the call only draws or plays and its result is unused.
 
 DOS and BIOS services reached inside original callees: check_dos.py.
 """
@@ -36,11 +36,10 @@ from unicorn.x86_const import (UC_X86_REG_AX, UC_X86_REG_CS, UC_X86_REG_DS, UC_X
                                UC_X86_REG_SP, UC_X86_REG_SS)
 
 from check_dos import DosModel, describe
-from check_values import ARENA, ARENA_END, UCLIB
-from compare_dos import STACK
+from check_values import LAYOUT, UCLIB
 from overlay_dos import load_overlay
 
-MEMORY, NOOP = 1 << 20, 0x9f00
+MEMORY = 1 << 20
 ENTRY = (UC_X86_REG_CS, UC_X86_REG_IP, UC_X86_REG_DS, UC_X86_REG_SS, UC_X86_REG_SP)
 EXIT = (UC_X86_REG_CS, UC_X86_REG_IP, UC_X86_REG_SP, UC_X86_REG_AX, UC_X86_REG_DX)
 
@@ -93,7 +92,7 @@ class Machine:
         self.cpu.hook_add(UC_HOOK_INTR, self.interrupt)
         self.write_hooks = []
         self.watch(True)
-        self.cpu.mem_write(16 * NOOP, bytes.fromhex("31c0cb"))
+        self.cpu.mem_write(16 * LAYOUT.noop, bytes.fromhex("31c0cb"))
         self.cpu.hook_add(UC_HOOK_CODE, self.null_call, begin=0, end=0)
 
     def null_call(self, cpu, *_):
@@ -196,7 +195,9 @@ class Machine:
         leave out the stack segment and the argument arena, whose writes memory_write ignores anyway."""
         if on and not self.write_hooks:
             self.fpu_sp = None
-            for begin, end in ((0, 16 * STACK - 1), (16 * STACK + 0x10000, ARENA - 1), (ARENA_END, MEMORY - 1)):
+            stack, arena, arena_end = 16 * LAYOUT.stack, LAYOUT.arena, LAYOUT.arena_end
+            self.quiet = (stack, stack + 0x10000, arena, arena_end)  # Read once per watch, not per write.
+            for begin, end in ((0, stack - 1), (stack + 0x10000, arena - 1), (arena_end, MEMORY - 1)):
                 self.write_hooks.append(self.cpu.hook_add(UC_HOOK_MEM_WRITE, self.memory_write, begin=begin, end=end))
         elif not on:
             for hook in self.write_hooks:
@@ -208,7 +209,8 @@ class Machine:
         inside_fpu = self.fpu_sp is not None and cpu.reg_read(UC_X86_REG_SP) < self.fpu_sp
         if inside_fpu and self.site <= address < self.site + 4:  # The emulator rewriting the call site.
             self.keep(address, (value & ((1 << 8 * size) - 1)).to_bytes(size, "little"))
-        if ck.bridging or 16 * STACK <= address < 16 * STACK + 0x10000 or ARENA <= address < ARENA_END:
+        stack, stack_end, arena, arena_end = self.quiet
+        if ck.bridging or stack <= address < stack_end or arena <= address < arena_end:
             return
         if ck.callee_sp is not None:  # An original callee's writes are compared with the rebuilt side's.
             if cpu.reg_read(UC_X86_REG_SP) <= ck.callee_sp:

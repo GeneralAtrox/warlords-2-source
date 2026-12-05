@@ -19,7 +19,26 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src/modern/warlords2-classic/tests"))
 from compare_dos import Point  # noqa: E402
 
-ARENA, ARENA_END, GUARD = 0xA0000, 0xF0000, 16  # Argument buffers live above the stack and STOP.
+GUARD = 16
+
+
+class Layout:
+    """Where the checker keeps its own memory: the stack segment, the return segment STOP, the scratch and NOOP
+    segments, the made-up handle segment and the argument arena (linear bounds). Classic's image and overlays end
+    below 80000h; Deluxe's analysis image, with every overlay placed, runs to about B1000h, so a Deluxe check moves
+    them above it (check_editions.py) and has a smaller arena. Modules read LAYOUT's fields when they run."""
+
+    def __init__(self, stack, stop, scratch, hseg, noop, arena, arena_end):
+        self.stack, self.stop, self.scratch, self.hseg, self.noop = stack, stop, scratch, hseg, noop
+        self.arena, self.arena_end = arena, arena_end
+
+    def use(self, other):
+        self.__dict__.update(other.__dict__)
+
+
+CLASSIC_LAYOUT = Layout(0x8000, 0x9000, 0x9c00, 0x9e00, 0x9f00, 0xA0000, 0xF0000)
+DELUXE_LAYOUT = Layout(0xB200, 0xC200, 0xC300, 0xC400, 0xC4F0, 0xC5000, 0xF0000)
+LAYOUT = Layout(**CLASSIC_LAYOUT.__dict__)  # The layout of the edition being checked (Checker sets it).
 FILL = bytes([0xa7]) * GUARD
 # C type -> (ctypes type, width of the original's result: AL, AX or DX:AX). DOS int is 16 bits.
 TYPES = {"void": (None, 0), "char": (ct.c_int8, 8), "signed char": (ct.c_int8, 8), "int8_t": (ct.c_int8, 8),
@@ -44,7 +63,7 @@ def c_type(decl):
     decl = re.sub(r"\bconst\b", "", decl).strip()
     if "*" in decl or "[" in decl:
         return ct.c_void_p, 32
-    if re.search(r"\bW2cPoint\b", decl):
+    if re.search(r"\bW2[cD]Point\b", decl):
         return Point, 32
     words = decl.split()
     for n in (len(words), len(words) - 1):

@@ -1,8 +1,10 @@
-"""Run one original Classic DOS function and its rebuilt C function on the same generated inputs.
+"""Run one original DOS function and its rebuilt C function on the same generated inputs.
 
 Usage:
-  py -3.12 tools/check_function.py NAME [--edition 1.02|1.02a|1.11|all] [--cases N] [--seed S]
-      [--c-symbol SYMBOL] --research R --install I --library warlords2_classic_compare.dll
+  py -3.12 tools/check_function.py NAME [--edition 1.02|1.02a|1.11|all|2.2|...|2.2.6|deluxe] [--cases N]
+      [--seed S] [--c-symbol SYMBOL] --research R --install I --library warlords2_classic_compare.dll
+--edition all runs the three Classic editions, deluxe the six Deluxe ones. Deluxe editions, their spec file
+(research/check-specs-deluxe.tsv), library and memory layout: tools/check_editions.py.
 
 Prints one line per edition, `NAME EDITION matches (N cases)` or `NAME EDITION differs: case K ...`.
 Exit code 0 when every edition matches, 1 when one differs, 2 when the function cannot be checked.
@@ -58,26 +60,20 @@ to another segment the original loads itself, far pointers stored inside the poi
 pointer), huge-pointer normalisation (an offset carried into the segment) and buffers over 64 KB.
 """
 import argparse
-import csv
 import ctypes as ct
-import hashlib
 import multiprocessing
 import random
 import sys
 from pathlib import Path
 
 import check_hooks as hooks
-from check_values import (ARENA, ARENA_END, GUARD, ROOT, Block, FarPointer, Ref, SpecError, generate, norm,
+from check_values import (LAYOUT, GUARD, ROOT, Block, FarPointer, Ref, SpecError, generate, norm,
                           parse_prototype, split, transfer)
 from unicorn import UcError
 from unicorn.x86_const import UC_X86_REG_AX, UC_X86_REG_DX
-from compare_dos import Original, Point, STACK, VERSIONS
-from overlay_dos import load_overlay
-from distance_dos import install_distance
+from compare_dos import Point
 from check_machine import Machine
-
-SPECS = ROOT / "research/check-specs.tsv"
-FUNCTIONS = ROOT / "research/functions.tsv"
+import check_editions as editions
 
 
 class Checker:
@@ -86,18 +82,12 @@ class Checker:
         self.symbol, self.result, self.params = parse_prototype(spec["prototype"])
         self.symbol = c_symbol or self.symbol
         self.setup = dict((s.split("=") + [""])[:2] for s in split(spec.get("setup"), " "))
-        directory, digest = VERSIONS[edition]
-        self.binary = (research / "references/local-builds" / directory / "WARLORD2.EXE").read_bytes()
-        if hashlib.sha256(self.binary).hexdigest() != digest:
-            raise SpecError(f"Classic {edition} executable hash mismatch")
-        self.folder = research / "decompilation" / ("classic-" + edition)
-        self.dos = Original(self.binary, edition)
-        self.names = self.label_entries()
-        entry = self.find_entry()
+        editions.open_original(self, research)  # binary, folder, dos and the memory layout
+        self.names = editions.label_entries(self)
+        entry = editions.find_entry(self)
         self.dos.entries["self"] = self.names["self"] = entry
         self.load_code(entry)
-        if "fpu" in self.setup:
-            install_distance(self.dos, self.binary)
+        editions.install_fpu(self)
         self.foreign_int, self.globals, self.stray = None, [], []
         self.bridging, self.callee_sp, self.bridge_problem, self.blocks = False, None, None, []
         self.call_sps, self.c_calls, self.active = [], 0, []
@@ -109,54 +99,8 @@ class Checker:
         self.memory = hooks.MemoryModel(self)
         self.callees = [hooks.Callee(self, text) for text in split(spec.get("originals"), ";")]
 
-    def label_entries(self):
-        names = dict(self.dos.entries)
-        with FUNCTIONS.open(encoding="utf-8") as stream:
-            for row in csv.DictReader(stream, delimiter="\t"):
-                if row["family"] == "warlords2-classic" and row["edition"] == self.edition:
-                    seg, off = (int(v, 16) for v in row["entry"].split(":"))
-                    for label in (row["listing_label"], row["evidence_label"], row["compiled_name"]):
-                        if label:
-                            names.setdefault(label.removeprefix("w2c_"), (seg - 0x1000, off))
-        return names
-
-    def find_entry(self):
-        for item in split(self.spec.get("entries"), " "):
-            edition, _, address = item.partition("=")
-            if edition == self.edition:
-                seg, off = (int(v, 16) for v in address.split(":"))
-                return seg - 0x1000, off
-        name = self.spec["name"].removeprefix("w2c_")
-        with FUNCTIONS.open(encoding="utf-8") as stream:
-            for row in csv.DictReader(stream, delimiter="\t"):
-                if row["edition"] == self.edition and row["compiled_name"] == self.spec["name"]:
-                    seg, off = (int(v, 16) for v in row["entry"].split(":"))
-                    return seg - 0x1000, off
-        raise SpecError(f"no Classic {self.edition} entry for {name} in functions.tsv or the spec")
-
     def load_code(self, entry):
-        """Load the overlay segments of the function and of everything it calls."""
-        callees = {}
-        with (self.folder / "calls.tsv").open(encoding="utf-8") as stream:
-            for row in csv.DictReader(stream, delimiter="\t"):
-                if row["callee"]:
-                    callees.setdefault(row["caller"], []).append(row["callee"])
-        todo, seen = [f"{entry[0] + 0x1000:04x}:{entry[1]:04x}"], set()
-        while todo:
-            address = todo.pop()
-            if address not in seen:
-                seen.add(address)
-                todo.extend(callees.get(address, ()))
-        segments = set()
-        for address in sorted(seen):
-            if address[:4] in segments:
-                continue
-            segments.add(address[:4])
-            self.dos.entries["@" + address] = (int(address[:4], 16) - 0x1000, int(address[5:], 16))
-            try:
-                load_overlay(self.dos, self.binary, self.folder, "@" + address, full_segment=True)
-            except (ValueError, StopIteration):
-                pass  # Resident code is already in the image.
+        editions.load_code(self, entry)
 
     def callee_entry(self, place):
         places = dict((p.split("=", 1) if "=" in p else ("", p)) for p in place.split("|"))
@@ -214,7 +158,7 @@ class Checker:
         raise SpecError(f"unknown location '{text}'")
 
     def make_case(self, rng, edge):
-        values, blocks, self.globals, self.stray, arena = {}, [], [], [], ARENA
+        values, blocks, self.globals, self.stray, arena = {}, [], [], [], LAYOUT.arena
         self.far, self.global_names = [], set()
         self.memory.reset()
         self.machine.dos.reset()
@@ -239,7 +183,7 @@ class Checker:
                 else:
                     far, self.memory.strict = hooks.HandleSlot(self.memory, name, where, data, arena), True
                 arena += (len(far.target.c) + 15) & ~15
-                if arena > ARENA_END:
+                if arena > LAYOUT.arena_end:
                     raise SpecError("argument buffers do not fit in the arena")
                 self.far.append(far)
                 self.globals.append(far.slot)
@@ -352,15 +296,6 @@ class Checker:
         return f"matches ({cases} cases)"
 
 
-def load_spec(name):
-    with SPECS.open(encoding="utf-8") as stream:
-        rows = [r for r in csv.DictReader(stream, delimiter="\t") if not r["name"].startswith("#")]
-    for row in rows:
-        if row["name"] in (name, "w2c_" + name):
-            return row
-    raise SpecError(f"{name} has no row in {SPECS.relative_to(ROOT)}")
-
-
 def run_parts(spec, edition, args, part=None):
     if part is None and args.jobs > 1:  # Each job checks every Nth case; the verdict names the first difference.
         with multiprocessing.Pool(args.jobs) as pool:
@@ -374,7 +309,7 @@ def run_parts(spec, edition, args, part=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("name")
-    parser.add_argument("--edition", default="1.02", choices=[*VERSIONS, "all"])
+    parser.add_argument("--edition", default="1.02", choices=[*editions.EDITIONS, "all", "deluxe"])
     parser.add_argument("--cases", type=int, default=200)
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--jobs", type=int, default=1, help="processes, each running every Nth case on its own machine")
@@ -384,9 +319,10 @@ def main():
     parser.add_argument("--library", type=Path, required=True)
     args = parser.parse_args()
     status = 0
-    for edition in (VERSIONS if args.edition == "all" else [args.edition]):
+    chosen = {"all": list(editions.VERSIONS), "deluxe": list(editions.DELUXE)}.get(args.edition, [args.edition])
+    for edition in chosen:
         try:
-            spec = load_spec(args.name)
+            spec = editions.load_spec(args.name, edition)
             verdict = run_parts(spec, edition, args)
         except SpecError as error:
             print(f"{args.name} {edition} cannot be checked: {error}")

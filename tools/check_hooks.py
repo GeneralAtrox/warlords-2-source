@@ -17,6 +17,7 @@ MemoryModel answers the 1d28 memory-manager calls game code makes, in the origin
     must list it). With none declared, mem_lock answers one shared block at abs:10000:0x20 (linear 0xf0020, the
     BIOS ROM area, which no code or overlay occupies; it was abs:8000:0x20 inside the overlays' segments until
     2026-12-05, where a callee's writes through it could overwrite overlay code).
+  Deluxe has no model: its checks have no memory manager entries and refuse handle() globals.
   Not modelled: the other 1d28 routines (resize, EMS, file swap, compaction), which game code outside the
   front end does not call.
 
@@ -42,11 +43,11 @@ from unicorn import UC_HOOK_CODE, UcError
 from unicorn.x86_const import (UC_X86_REG_AX, UC_X86_REG_CS, UC_X86_REG_DS, UC_X86_REG_DX, UC_X86_REG_IP,
                                UC_X86_REG_SP, UC_X86_REG_SS)
 
-from check_values import ARENA, ARENA_END, GUARD, ROOT, TYPES, Block, SpecError, c_type, norm, parse_prototype
+from check_values import GUARD, LAYOUT, ROOT, TYPES, Block, SpecError, c_type, norm, parse_prototype
 from check_machine import run_far
-from compare_dos import STACK, START, STOP
+from compare_dos import START
 
-HSEG, SCRATCH, MEMORY, LOOSE = 0x9e00, 0x9c00, 1 << 20, 0xf000
+MEMORY, LOOSE = 1 << 20, 0xf000
 MANAGER = {"alloc": (-0x57b, 181), "free": (-0x20c, 123), "unlock": (0x10f, 91)}  # From mem_lock (193 bytes).
 
 
@@ -80,6 +81,8 @@ class HandleSlot:
     """A 4-byte global holding a handle. Same interface as check_values.FarPointer: target, slot, cell."""
 
     def __init__(self, model, name, place, data, arena):
+        if not model.entries:
+            raise SpecError("handle() globals need the Classic 1d28 memory manager")
         self.model = model
         self.target = Block(name, arena >> 4, GUARD, data or b"", True)
         self.target.far = self
@@ -106,6 +109,10 @@ class HandleSlot:
 class MemoryModel:
     def __init__(self, checker):
         dos, cpu = checker.dos, checker.dos.cpu
+        self.entries = {}
+        if dos.lock is None:  # Deluxe: the 1d28 manager is Classic's; handle() globals are refused.
+            self.reset()
+            return
         self.entries = manager_entries(checker.edition, dos.lock)
         if self.entries["unlock"] != dos.unlock:
             raise SpecError("mem_unlock is not where compare_dos.py found it")
@@ -123,11 +130,11 @@ class MemoryModel:
         self.reset()
 
     def reset(self):
-        self.handles, self.allocs, self.arena, self.strict, self.spare = {}, [], ARENA_END, False, []
+        self.handles, self.allocs, self.arena, self.strict, self.spare = {}, [], LAYOUT.arena_end, False, []
         self.c_count, self.freed, self.problem, self.phase = 0, {"dos": set(), "c": set()}, None, "dos"
 
     def add(self, block):
-        block.handle = (0x10 + 8 * len(self.handles), HSEG)
+        block.handle = (0x10 + 8 * len(self.handles), LAYOUT.hseg)
         self.handles[block.handle] = block
         return block.handle
 
@@ -161,7 +168,7 @@ class MemoryModel:
         if self.phase == "dos":
             block = Block(f"allocation {len(self.allocs)}", self.arena >> 4, GUARD, bytes(size), True)
             self.arena += (len(block.c) + 15) & ~15
-            if self.arena > ARENA_END:
+            if self.arena > LAYOUT.arena_end:
                 return self.fail(cpu, "allocations do not fit in the arena")
             self.allocs.append(block)
             self.add(block)
@@ -236,7 +243,8 @@ def snapshot(cpu):
 
 def memory_difference(original, rebuilt, blocks):
     """First byte outside the stack, the arena, the scratch area and the blocks where the two runs differ."""
-    skip = sorted([(16 * STACK, 16 * STACK + 0x10000), (16 * SCRATCH, 16 * SCRATCH + 0x1000), (ARENA, ARENA_END)]
+    stack, scratch = 16 * LAYOUT.stack, 16 * LAYOUT.scratch
+    skip = sorted([(stack, stack + 0x10000), (scratch, scratch + 0x1000), (LAYOUT.arena, LAYOUT.arena_end)]
                   + [(b.start, b.start + len(b.c)) for b in blocks])
     at = 0
     for lo, hi in skip + [(MEMORY, MEMORY)]:
@@ -250,10 +258,10 @@ def memory_difference(original, rebuilt, blocks):
 
 def run_at(dos, name, words, limit, sp):
     """compare_dos.Original.run with the callee's return address at STACK:sp; (AX, DX) after."""
-    (cs, ip), stack = dos.entries[name], [0, STOP] + [word & 0xffff for word in words]
-    cs_, ip_, sp_, ax, dx = run_far(dos.cpu, cs, ip, dos.ds, STACK, sp, struct.pack(f"<{len(stack)}H", *stack),
-                                    16 * STOP, limit)
-    assert (cs_, ip_) == (STOP, 0)
+    (cs, ip), stack = dos.entries[name], [0, LAYOUT.stop] + [word & 0xffff for word in words]
+    cs_, ip_, sp_, ax, dx = run_far(dos.cpu, cs, ip, dos.ds, LAYOUT.stack, sp, struct.pack(f"<{len(stack)}H", *stack),
+                                    16 * LAYOUT.stop, limit)
+    assert (cs_, ip_) == (LAYOUT.stop, 0)
     assert sp_ == sp + 4
     return ax, dx
 
@@ -318,9 +326,9 @@ class Callee:
                 if not size:
                     ck.bridge_problem = f"{self.symbol}: a pointer outside the blocks needs a sized pointee type"
                     return None if self.result[0] is None else 0
-                cpu.mem_write(16 * SCRATCH + at, ct.string_at(value, size))
+                cpu.mem_write(16 * LAYOUT.scratch + at, ct.string_at(value, size))
                 scratch.append((value, at, size))
-                place, at = (SCRATCH, at), at + 16
+                place, at = (LAYOUT.scratch, at), at + 16
             words += [place[1] & 0xffff, place[0]]
         problem = ck.sync_to_dos()
         ck.bridging, ck.foreign_int = True, None
@@ -338,6 +346,6 @@ class Callee:
             ax, dx = (cpu.reg_read(r) for r in (UC_X86_REG_AX, UC_X86_REG_DX))
         problem = problem or ck.sync_from_dos()
         for value, at, size in scratch:
-            ct.memmove(value, bytes(cpu.mem_read(16 * SCRATCH + at, size)), size)
+            ct.memmove(value, bytes(cpu.mem_read(16 * LAYOUT.scratch + at, size)), size)
         ck.bridge_problem = problem
         return None if self.result[0] is None else norm(ax | dx << 16, self.result)

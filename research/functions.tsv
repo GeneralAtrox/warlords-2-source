@@ -658,7 +658,7 @@ warlords2-classic	1.02	4bed:01b5	FUN_4bed_01b5				74
 warlords2-classic	1.02	4bed:01ff	random_map_progress				364
 warlords2-classic	1.02	4bed:036b	FUN_4bed_036b			w2c_resetMapWorkspaceTiles	63
 warlords2-classic	1.02	4bed:03aa	FUN_4bed_03aa			w2c_drawMiniMapCell	159
-warlords2-classic	1.02	4bed:0449	FUN_4bed_0449				39
+warlords2-classic	1.02	4bed:0449	FUN_4bed_0449			w2c_redrawWholeMiniMap	39
 warlords2-classic	1.02	4bed:0470	FUN_4bed_0470			w2c_clampMapPoint	62
 warlords2-classic	1.02	4bed:04ae	FUN_4bed_04ae			w2c_wanderMapPoint	257
 warlords2-classic	1.02	4c49:0000	FUN_4c49_0000				135

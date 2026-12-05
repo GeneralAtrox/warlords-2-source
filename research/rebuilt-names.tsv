@@ -17,6 +17,7 @@ warlords2-classic	1.02	1b62:0e9b	w2c_emptyHook1b62
 warlords2-classic	1.02	484e:0aed	w2c_sortPresentSidesByRating
 warlords2-classic	1.02	4bed:036b	w2c_resetMapWorkspaceTiles
 warlords2-classic	1.02	4bed:03aa	w2c_drawMiniMapCell
+warlords2-classic	1.02	4bed:0449	w2c_redrawWholeMiniMap
 warlords2-classic	1.02	4bed:0470	w2c_clampMapPoint
 warlords2-classic	1.02	4bed:04ae	w2c_wanderMapPoint
 warlords2-classic	1.02	4c49:0087	w2c_setPlayerMapCoordinates

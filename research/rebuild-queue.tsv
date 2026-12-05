@@ -114,47 +114,47 @@ rank	pilot	edition	entry	entry_1.02a	entry_1.11	label	bytes	leaf	unbuilt_callees
 113		1.02	513d:0331			FUN_513d_0331	690	yes	0		1	no	game rules	done	G021	far@0x3f8a s0168:0x157d+113	0x3f8a	rebuilt as w2c_placeRandomCitySite (round 4 agent u, 2026-12-05); Draws x=1d0x66+5, y=1d0x92+5 until the 2x2 block (offsets ds:0x2c4/0x2cc) is clear of tiles 2,3,5,6,10 and of tile 10 nearby, takes it at once after four tries or when tile 3 is beside it; appends x,y to the city records (3c04:0x157b count, 0x157d records), marks four tiles 10 and redraws them.
 114		1.02	4e47:03d9			FUN_4e47_03d9	776	yes	0		1	no	game rules	done	G106	far@0x3f8a	0x3f8a	rebuilt as w2c_fillTerrainFourGaps (round 4 agent v, 2026-12-05); Random-map pass: a type 7 tile with 3+ type 4 side neighbours becomes 4 (counted at +0x1f52, drawn); then diagonal type 4 pairs with type 3/5/7 on the other diagonal get one corner turned to 4 by dice(1,10) < 5. The original passes the caller's DI as dice's adjustment by accident (callerDi argument).
 115		1.02	4e47:00b5			FUN_4e47_00b5	804	yes	0		1	no	game rules	done	G107	far@0x3f8a	0x3f8a	rebuilt as w2c_randomMapGrowTileFourPatch (round 4 agent w, 2026-12-05); grows one patch of tile 4 over tile 7 on the random map: 8 arms with side branches, clamped, each change redrawn on the mini-map and counted at workspace +0x1f52; args: r, workspace, miniMapOn, terrain
-116		1.02	4e47:0000			random_map_forests	31	yes	0		1	no	game rules	open	G108			
-117		1.02	4bed:0449			FUN_4bed_0449	39	yes	0		1	no	game rules	open	G109			
+116		1.02	4bed:0449			FUN_4bed_0449	39	yes	0		1	no	game rules	done	G108			rebuilt as w2c_redrawWholeMiniMap (round 4; checked 2026-12-05 after the checker speed-up, 200 cases with --jobs 11)
+117		1.02	4e47:0000			random_map_forests	31	yes	0		1	no	game rules	open	G109			
 118		1.02	513d:0000			FUN_513d_0000	58	yes	0		1	no	game rules	open	G021		0x3f8a	
 119		1.02	4fc9:010a			random_map_one_marsh	315	yes	0		1	no	game rules	open	G110	far@0x3f8a	0x3f8a	
-120		1.02	5311:01f6			FUN_5311_01f6	449	yes	0		1	no	game rules	open	G111	far@0x3f8a s0160:0x0000+66	0x3f8a	
-121		1.02	5311:05b4			FUN_5311_05b4	834	yes	0		1	no	game rules	open	G020	far@0x3f8a s0160:0x0000+66	0x3f8a	
-122		1.02	4fef:0464			FUN_4fef_0464	1511	yes	0		0	no	game rules	open	G112	far@0x3f8a s0160:0x0000+66	0x3f8a	
-123		1.02	4fef:005c			FUN_4fef_005c	10	no	1	400f:001f@400f:001f	1	no	game rules	open	G113			
-124		1.02	6f8c:0d39			FUN_6f8c_0d39	15	no	1	FUN_6f8c_0cbf	1	no	game rules	open	G114			
-125		1.02	5132:0000			FUN_5132_0000	20	no	1	FUN_513d_0689	1	no	game rules	open	G115			
-126		1.02	828e:07f0			FUN_828e_07f0	22	no	1	FUN_828e_08cd	0	no	game rules	open	G116			
-127		1.02	828e:0899			FUN_828e_0899	26	no	1	FUN_828e_08cd	1	no	game rules	open	G117			
-128		1.02	828e:08b3			FUN_828e_08b3	26	no	1	FUN_828e_099e	1	no	game rules	open	G118			
-129		1.02	4d71:098c			FUN_4d71_098c	27	no	1	FUN_4d71_09a7	1	no	game rules	open	G119			
-130		1.02	4c49:0daa			FUN_4c49_0daa	38	no	1	FUN_4eb7_005d	1	no	game rules	open	G120			
-131		1.02	4fc9:0000			random_map_marshes	41	no	1	random_map_one_marsh@4fc9:010a	1	no	game rules	open	G121			
-132		1.02	4d71:0962			FUN_4d71_0962	42	no	1	FUN_4d71_09a7	1	no	game rules	open	G122			
-133		1.02	67cc:04f7			FUN_67cc_04f7	43	no	1	city_capture_dialog@63fa:0000	1	no	game rules	open	G123			
-134		1.02	59bf:0c92			FUN_59bf_0c92	49	no	1	FUN_5db9_056c	0	no	game rules	open	G093			
-135		1.02	828e:07bf			FUN_828e_07bf	49	no	1	FUN_828e_08cd	1	no	game rules	open	G124			
-136		1.02	828e:0806			FUN_828e_0806	49	no	1	FUN_828e_08cd	2	no	game rules	open	G125			
-137		1.02	828e:0837			FUN_828e_0837	49	no	1	FUN_828e_099e	1	no	game rules	open	G126			
-138		1.02	828e:0868			FUN_828e_0868	49	no	1	FUN_828e_099e	2	no	game rules	open	G127			
-139		1.02	4f5f:0000			FUN_4f5f_0000	68	no	1	random_map_walk_line@4f5f:0044	1	no	game rules	open	G128		0x3f8a	
-140		1.02	5db9:056c			FUN_5db9_056c	77	no	1	auto_str_no_room_ai_memory@5db9:04c5	4	no	game rules	open	G093			
-141		1.02	7087:14f4			FUN_7087_14f4	80	no	1	armytype_lock@7087:1128	8	no	game rules	open	G129		0x447c	
-142		1.02	4eb7:0000			FUN_4eb7_0000	93	no	1	FUN_4eb7_005d	1	no	game rules	open	G130		0x3f8a	
-143		1.02	4d71:0884			FUN_4d71_0884	111	no	1	FUN_4d71_09a7	1	no	game rules	open	G131			
-144		1.02	4d71:08f3			FUN_4d71_08f3	111	no	1	FUN_4d71_09a7	1	no	game rules	open	G132			
-145		1.02	5db9:0656			FUN_5db9_0656	126	no	1	auto_str_no_room_ai_data@5db9:05e6	13	no	game rules	open	G133		0x40ea	
-146		1.02	7087:142c			armytype_get_stats	128	no	1	armytype_lock@7087:1128	1	no	game rules	open	G134		0x447c	
-147		1.02	5ca7:00ca			FUN_5ca7_00ca	148	no	1	FUN_5ca7_10a1	1	no	game rules	open	G135			
-148		1.02	5311:0b86			FUN_5311_0b86	150	no	1	FUN_5311_0c1c	1	no	game rules	open	G136			
-149		1.02	7087:138f			armytype_get_stats_price	157	no	1	armytype_lock@7087:1128	2	no	game rules	open	G134		0x447c	
-150		1.02	5ad0:10e3			ai_phase_specials	195	no	1	ai_send_hero_party@5ad0:11a6	1	no	game rules	open	G137	far@0x40ee	0x40ee	
-151		1.02	5ca7:0000			FUN_5ca7_0000	202	no	1	FUN_5ca7_10a1	1	no	game rules	open	G031			
-152		1.02	5db9:0af2			ai_rebuilding	223	no	1	ai_buy_production_type@5db9:0bd1	1	no	game rules	open	G138		0x40ee	
-153		1.02	7563:0579			hero_check_promotions	249	no	1	hero_promote@7563:0672	2	no	game rules	open	G139			
-154		1.02	4c49:0a0e			FUN_4c49_0a0e	254	no	1	FUN_4c49_0dd0	2	no	game rules	open	G140	far@0x3f8a	0x3f8a	
-155		1.02	5ad0:0458			ai_phase_move_explore	421	no	1	ai_send_hero_party@5ad0:11a6	1	no	game rules	open	G141			
-156		1.02	4c49:0867			FUN_4c49_0867	423	no	1	FUN_4bed_0449	1	no	game rules	open	G142	far@0x3f8a	0x3f8a	
+120		1.02	4c49:0867			FUN_4c49_0867	423	yes	0		1	no	game rules	open	G111	far@0x3f8a	0x3f8a	
+121		1.02	5311:01f6			FUN_5311_01f6	449	yes	0		1	no	game rules	open	G112	far@0x3f8a s0160:0x0000+66	0x3f8a	
+122		1.02	5311:05b4			FUN_5311_05b4	834	yes	0		1	no	game rules	open	G020	far@0x3f8a s0160:0x0000+66	0x3f8a	
+123		1.02	4fef:0464			FUN_4fef_0464	1511	yes	0		0	no	game rules	open	G113	far@0x3f8a s0160:0x0000+66	0x3f8a	
+124		1.02	4fef:005c			FUN_4fef_005c	10	no	1	400f:001f@400f:001f	1	no	game rules	open	G114			
+125		1.02	6f8c:0d39			FUN_6f8c_0d39	15	no	1	FUN_6f8c_0cbf	1	no	game rules	open	G115			
+126		1.02	5132:0000			FUN_5132_0000	20	no	1	FUN_513d_0689	1	no	game rules	open	G116			
+127		1.02	828e:07f0			FUN_828e_07f0	22	no	1	FUN_828e_08cd	0	no	game rules	open	G117			
+128		1.02	828e:0899			FUN_828e_0899	26	no	1	FUN_828e_08cd	1	no	game rules	open	G118			
+129		1.02	828e:08b3			FUN_828e_08b3	26	no	1	FUN_828e_099e	1	no	game rules	open	G119			
+130		1.02	4d71:098c			FUN_4d71_098c	27	no	1	FUN_4d71_09a7	1	no	game rules	open	G120			
+131		1.02	4c49:0daa			FUN_4c49_0daa	38	no	1	FUN_4eb7_005d	1	no	game rules	open	G121			
+132		1.02	4fc9:0000			random_map_marshes	41	no	1	random_map_one_marsh@4fc9:010a	1	no	game rules	open	G122			
+133		1.02	4d71:0962			FUN_4d71_0962	42	no	1	FUN_4d71_09a7	1	no	game rules	open	G123			
+134		1.02	67cc:04f7			FUN_67cc_04f7	43	no	1	city_capture_dialog@63fa:0000	1	no	game rules	open	G124			
+135		1.02	59bf:0c92			FUN_59bf_0c92	49	no	1	FUN_5db9_056c	0	no	game rules	open	G093			
+136		1.02	828e:07bf			FUN_828e_07bf	49	no	1	FUN_828e_08cd	1	no	game rules	open	G125			
+137		1.02	828e:0806			FUN_828e_0806	49	no	1	FUN_828e_08cd	2	no	game rules	open	G126			
+138		1.02	828e:0837			FUN_828e_0837	49	no	1	FUN_828e_099e	1	no	game rules	open	G127			
+139		1.02	828e:0868			FUN_828e_0868	49	no	1	FUN_828e_099e	2	no	game rules	open	G128			
+140		1.02	4f5f:0000			FUN_4f5f_0000	68	no	1	random_map_walk_line@4f5f:0044	1	no	game rules	open	G129		0x3f8a	
+141		1.02	5db9:056c			FUN_5db9_056c	77	no	1	auto_str_no_room_ai_memory@5db9:04c5	4	no	game rules	open	G093			
+142		1.02	7087:14f4			FUN_7087_14f4	80	no	1	armytype_lock@7087:1128	8	no	game rules	open	G130		0x447c	
+143		1.02	4eb7:0000			FUN_4eb7_0000	93	no	1	FUN_4eb7_005d	1	no	game rules	open	G131		0x3f8a	
+144		1.02	4d71:0884			FUN_4d71_0884	111	no	1	FUN_4d71_09a7	1	no	game rules	open	G132			
+145		1.02	4d71:08f3			FUN_4d71_08f3	111	no	1	FUN_4d71_09a7	1	no	game rules	open	G133			
+146		1.02	5db9:0656			FUN_5db9_0656	126	no	1	auto_str_no_room_ai_data@5db9:05e6	13	no	game rules	open	G134		0x40ea	
+147		1.02	7087:142c			armytype_get_stats	128	no	1	armytype_lock@7087:1128	1	no	game rules	open	G135		0x447c	
+148		1.02	5ca7:00ca			FUN_5ca7_00ca	148	no	1	FUN_5ca7_10a1	1	no	game rules	open	G136			
+149		1.02	5311:0b86			FUN_5311_0b86	150	no	1	FUN_5311_0c1c	1	no	game rules	open	G137			
+150		1.02	7087:138f			armytype_get_stats_price	157	no	1	armytype_lock@7087:1128	2	no	game rules	open	G135		0x447c	
+151		1.02	5ad0:10e3			ai_phase_specials	195	no	1	ai_send_hero_party@5ad0:11a6	1	no	game rules	open	G138	far@0x40ee	0x40ee	
+152		1.02	5ca7:0000			FUN_5ca7_0000	202	no	1	FUN_5ca7_10a1	1	no	game rules	open	G031			
+153		1.02	5db9:0af2			ai_rebuilding	223	no	1	ai_buy_production_type@5db9:0bd1	1	no	game rules	open	G139		0x40ee	
+154		1.02	7563:0579			hero_check_promotions	249	no	1	hero_promote@7563:0672	2	no	game rules	open	G140			
+155		1.02	4c49:0a0e			FUN_4c49_0a0e	254	no	1	FUN_4c49_0dd0	2	no	game rules	open	G141	far@0x3f8a	0x3f8a	
+156		1.02	5ad0:0458			ai_phase_move_explore	421	no	1	ai_send_hero_party@5ad0:11a6	1	no	game rules	open	G142			
 157		1.02	7563:031b			hero_recruit	470	no	1	hero_brings_allies@7563:01fc	2	no	game rules	open	G033	s0160:0x0000+66		
 158		1.02	6087:0cf3			auto_str_quest_city_going_dist	521	no	1	FUN_623c_170c	1	no	game rules	open	G143		0x40ee 0x5e62	
 159		1.02	513d:003a			auto_str_03d_is_inhabited_by	594	no	1	random_map_progress@4bed:01ff	1	no	game rules	open	G144	far@0x3f8a	0x3f8a	

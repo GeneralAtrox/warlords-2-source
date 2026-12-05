@@ -709,6 +709,7 @@ warlords2-classic	1.02	w2c_redrawMapDisplay	8611:0053	8611:0058	w2c_buildMapDisp
 warlords2-classic	1.02	w2c_redrawMapDisplay	8611:0053	8611:005d	w2c_skipUnchangedMapSquares	8611:1972	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_redrawMapDisplay	8611:0053	8611:0062	w2c_drawMapDisplay	8611:1a79	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_redrawMapDisplay	8611:0053	8611:0067	w2c_rememberMapDisplay	8611:18e8	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_redrawWholeMiniMap	4bed:0449	4bed:0459	w2c_drawMiniMapCell	4bed:03aa	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_refreshPlanSuppliers	5f19:0aed	5f19:0b64	w2c_selectPlanSuppliers	5f19:0b72	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_registerCityTilesFromMap	513d:05e3	513d:0650	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_repositionCapitol	67cc:10d7	67cc:1149	w2c_countCitiesOwned	828e:03f9	UNCONDITIONAL_CALL

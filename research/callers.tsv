@@ -51,7 +51,6 @@ warlords2-classic	1.02	4976:18a1	FUN_4976_18a1	4976:18bc	1b62:007d	w2c_armiesAtT
 warlords2-classic	1.02	4976:18a1	FUN_4976_18a1	4976:18d6	1b62:09ec	w2c_sortStackArmyListByRank	UNCONDITIONAL_CALL
 warlords2-classic	1.02	4976:18a1	FUN_4976_18a1	4976:18e3	8c07:06eb	w2c_selectArmyGroup	UNCONDITIONAL_CALL
 warlords2-classic	1.02	4bed:011c	random_map_generate	4bed:012e	4bed:036b	w2c_resetMapWorkspaceTiles	UNCONDITIONAL_CALL
-warlords2-classic	1.02	4bed:0449	FUN_4bed_0449	4bed:0459	4bed:03aa	w2c_drawMiniMapCell	UNCONDITIONAL_CALL
 warlords2-classic	1.02	4c49:0000	FUN_4c49_0000	4c49:0007	4c49:0087	w2c_setPlayerMapCoordinates	UNCONDITIONAL_CALL
 warlords2-classic	1.02	4c49:0000	FUN_4c49_0000	4c49:000f	4c49:0087	w2c_setPlayerMapCoordinates	UNCONDITIONAL_CALL
 warlords2-classic	1.02	4c49:0000	FUN_4c49_0000	4c49:0017	4c49:0087	w2c_setPlayerMapCoordinates	UNCONDITIONAL_CALL
@@ -69,6 +68,7 @@ warlords2-classic	1.02	4c49:0867	FUN_4c49_0867	4c49:08d5	4c49:10bd	w2c_mapWorksp
 warlords2-classic	1.02	4c49:0867	FUN_4c49_0867	4c49:090b	4c49:10bd	w2c_mapWorkspaceShoreTile	UNCONDITIONAL_CALL
 warlords2-classic	1.02	4c49:0867	FUN_4c49_0867	4c49:0943	4c49:10bd	w2c_mapWorkspaceShoreTile	UNCONDITIONAL_CALL
 warlords2-classic	1.02	4c49:0867	FUN_4c49_0867	4c49:097c	4c49:10bd	w2c_mapWorkspaceShoreTile	UNCONDITIONAL_CALL
+warlords2-classic	1.02	4c49:0867	FUN_4c49_0867	4c49:0a05	4bed:0449	w2c_redrawWholeMiniMap	UNCONDITIONAL_CALL
 warlords2-classic	1.02	4c49:0a0e	FUN_4c49_0a0e	4c49:0a56	4c49:0fed	w2c_chebyshevDistance	UNCONDITIONAL_CALL
 warlords2-classic	1.02	4c49:0a0e	FUN_4c49_0a0e	4c49:0a74	7ecb:02bf	w2c_dice	UNCONDITIONAL_CALL
 warlords2-classic	1.02	4c49:0a0e	FUN_4c49_0a0e	4c49:0aa4	4c49:104a	w2c_turnDirectionAtRandom	UNCONDITIONAL_CALL

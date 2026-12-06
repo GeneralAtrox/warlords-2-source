@@ -1,5 +1,7 @@
 # Warlords II source reconstruction
 
+Warlords II Classic and Deluxe source reconstruction and DOS research. 2,235 of 19,525 indexed functions (11%) decompiled to C; 24% have readable names. 9 editions.
+
 Build Classic or Deluxe for Windows or 16-bit DOS. Both editions can start a scenario and play the tutorial battle for Zekond, including all four city capture decisions. Classic uses text controls. On Windows, Deluxe also has a graphical map for selecting and moving armies. Full matches are still under reconstruction.
 
 - [Build and run the tests](BUILD.md)

@@ -8,6 +8,9 @@ Area/status are decided from evidence, in this order:
   2. reserved (front end): FRONTEND.md addresses, UI/sound segments, UI-ish labels, and any function that
               calls one of those (one level only).
   3. open     everything else.
+Every front-end row of step 2 is then decided by research/fe-classification.tsv (DECOMPILE_RULES 4.3): skip driver
+or skip runtime become "replaced natively" rows naming their native replacement, open rows stay open with area
+front-end/UI (or sound) and sort after the set-aside rows. No row may stay reserved: an unclassified one stops the run.
 A leaf (ready row) has nothing in blocked_by: every callee is one the checker can run for it, as
 tools/queue_ready.py defines; an unresolved (blank) callee site is never a leaf.
 Set-aside rows (status "set aside", a rebuild agent could not express or check them; the notes say why) are
@@ -75,6 +78,7 @@ SKIP_OVERRIDE = {
 
 
 ASIDE = 'set aside'
+FE_CLASS = 'fe-classification.tsv'
 
 def tsv(name):
     with open(os.path.join(RES, name), encoding='utf-8', newline='') as f:
@@ -249,6 +253,7 @@ def main():
             hit = next(c for c in callees[e] if c in r0)
             f['status'], f['why'], f['area'] = RESERVED, 'calls front-end routine ' + hit, 'front-end/UI'
 
+    fe_open = classify_front_end(info)
     dos = needs_dos(info, callees, SKIP)
     for e, f in info.items():
         cs = callees.get(e, [])
@@ -271,11 +276,12 @@ def main():
     rest = [e for e in info if e not in set(pilots)]
     done_rest = sorted((e for e in rest if e in done), key=lambda e: int(prev[e]['rank']))
     rest = [e for e in rest if e not in done]
-    open_leaf = sorted((e for e in rest if info[e]['status'] == OPEN and info[e]['leaf']),
+    game = [e for e in rest if e not in fe_open]
+    open_leaf = sorted((e for e in game if info[e]['status'] == OPEN and info[e]['leaf']),
                        key=lambda e: (-info[e]['callers'], info[e]['size'], e))
-    open_non = sorted((e for e in rest if info[e]['status'] == OPEN and not info[e]['leaf']),
+    open_non = sorted((e for e in game if info[e]['status'] == OPEN and not info[e]['leaf']),
                       key=lambda e: (info[e]['unbuilt'], info[e]['size'], e))
-    reserved = sorted((e for e in rest if info[e]['status'] == RESERVED), key=lambda e: (info[e]['unbuilt'], info[e]['size'], e))
+    reserved = sorted(fe_open, key=lambda e: (info[e]['unbuilt'], info[e]['size'], e))
     skips = sorted((e for e in rest if info[e]['status'] == SKIP), key=lambda e: (info[e]['seg'], e))
     aside = sorted((e for e in rest if info[e]['status'] == ASIDE), key=lambda e: (info[e]['seg'], e))
     order = pilots + done_rest + open_leaf + open_non + aside + reserved + skips
@@ -284,8 +290,8 @@ def main():
     write_rebuilt_names(RES, rebuilt_names(RES, editions, done_names))
     image = os.path.join(W2, 'references', 'local-builds', 'classic-dos-1.02', 'WARLORD2.EXE')
     foot = write_footprints(W2, 'classic-1.02', image, order)
-    # Groups: rows that can be rebuilt now (open, done) and front-end/skip rows are grouped separately.
-    live = [e for e in order if info[e]['status'] in (OPEN, 'done')]
+    # Groups: rows that can be rebuilt now (game-rule open, done) and front-end/skip rows are grouped separately.
+    live = [e for e in order if info[e]['status'] in (OPEN, 'done') and e not in fe_open]
     other = [e for e in order if e not in set(live)]
     group_of, shared, gsize, nhubs = groups({e: foot[e][0] for e in live}, live)
     g2, s2, size2, _ = groups({e: foot[e][0] for e in other}, other, 'R')
@@ -320,7 +326,7 @@ def main():
     tot = lambda s: sum(1 for f in info.values() if f['status'] == s)
     print('rows', len(order), 'leaves', sum(1 for f in info.values() if f['leaf']),
           'open', tot(OPEN), 'open leaves', sum(1 for f in info.values() if f['leaf'] and f['status'] == OPEN),
-          'reserved', tot(RESERVED), 'skip', tot(SKIP), 'done', len(done))
+          'reserved', tot(RESERVED), 'skip', tot(SKIP), 'done', len(done), 'front-end open', len(fe_open))
     lsz = [v for k, v in gsize.items() if k[0] == 'G']
     print('groups (open and done rows)', len(lsz), 'with 2+ functions', sum(1 for v in lsz if v > 1),
           'largest', max(lsz), 'shared regions', nhubs)
@@ -330,6 +336,31 @@ def main():
     opened = [f for f in info.values() if f['status'] == OPEN]
     print('open', len(opened), 'ready', sum(1 for f in opened if f['leaf']), 'set aside', tot(ASIDE),
           'blocked by:', ', '.join(f'{b} {n}' for b, n in top_blockers(f['blocked'] for f in opened)))
+
+
+def classify_front_end(info):
+    """Apply fe-classification.tsv to every reserved row; returns the front-end rows left open."""
+    fe = {r['entry']: r for r in tsv(FE_CLASS)}
+    missing = sorted(e for e, f in info.items() if f['status'] == RESERVED and e not in fe)
+    if missing:
+        sys.exit('%d front-end rows have no line in research/%s (DECOMPILE_RULES 4.3): %s'
+                 % (len(missing), FE_CLASS, ' '.join(missing)))
+    fe_open = set()
+    for e, f in info.items():
+        if f['status'] != RESERVED:
+            continue
+        c = fe[e]
+        if c['disposition'] in ('skip driver', 'skip runtime'):
+            f['status'], f['area'] = SKIP, 'sound' if f['area'] == 'sound' else 'DOS/runtime'
+            f['why'] = '%s (%s): replaced by %s; %s' % (c['disposition'], c['subsystem'], c['native_replacement'],
+                                                       c['evidence'])
+        elif c['disposition'] == OPEN:
+            f['status'] = OPEN
+            f['why'] = 'front end (%s), was reserved: %s; %s' % (c['subsystem'], f['why'], c['evidence'])
+            fe_open.add(e)
+        else:
+            sys.exit('%s: unknown disposition %r in research/%s' % (e, c['disposition'], FE_CLASS))
+    return fe_open
 
 
 def dump_candidates(info, rebuilt, path):

@@ -34,7 +34,7 @@ from queue_ready import blockers, needs_dos, reopen, top_blockers
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, 'research')
-W2 = os.environ.get('W2_RESEARCH', r'C:\Projects\Warlords 3 Darklords Rising Source\ResearchFiles\Warlords 2')
+W2 = os.environ.get('W2_RESEARCH', r'D:\Warlords 3 Darklords Rising Source\ResearchFiles\Warlords 2')
 GHIDRA_C = os.path.join(W2, 'decompilation', 'classic-1.02', 'functions')
 LABELS = os.path.join(W2, 'references', 'jstrand-classic', 'tools', 'ghidra', 'war2_labels.txt')
 AUTO_LABELS = os.path.join(os.path.dirname(LABELS), 'war2_auto_labels.txt')

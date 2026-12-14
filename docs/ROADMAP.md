@@ -122,7 +122,7 @@ reconstruction holds its code to these points, adapted here to a DOS game with n
    label confirmed by the code, or the behaviour the checker proved.
 4. **The call graph is complete.** Every call, including calls through stored pointers, resolves to a
    function (`research/calls.tsv` has no unresolved targets).
-5. **The game plays from the rebuilt code.** The finish line at the top of this page, on the launcher's path.
+5. **The game plays from the rebuilt code.** The finish line at the top of this page, on `WAR2.exe`'s own double-click Windows start-up path.
 
 How far Classic 1.02 is from it (2026-12-05, from `research/functions.tsv` and `research/rebuild-queue.tsv`):
 

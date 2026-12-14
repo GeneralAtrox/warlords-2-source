@@ -20,7 +20,7 @@ static int capital_owner(const W2DSavedCitySession *s, int side)
     return city<0 ? 15 : s->game.cities[city].bytes[21];
 }
 
-static int rank_assault_rivals(W2DSavedCitySession *s)
+int rank_assault_rivals(W2DSavedCitySession *s)
 {
     W2DSavedPlayer *player=s->player;
     const uint8_t *state=player->state;
@@ -80,7 +80,7 @@ static int rank_assault_rivals(W2DSavedCitySession *s)
     return best;
 }
 
-static int count_rival_neighbors(const W2DSavedCitySession *s, int city, int rival)
+int count_rival_neighbors(const W2DSavedCitySession *s, int city, int rival)
 {
     int count=0;
     const uint8_t *neighbors=s->player->city_routes+6*city;
@@ -105,7 +105,7 @@ static int find_rival_stronghold(W2DSavedCitySession *s, int rival)
     return best;
 }
 
-static void measure_assault_routes(const W2DSavedCitySession *s, int start, int distance[100])
+void measure_assault_routes(const W2DSavedCitySession *s, int start, int distance[100])
 {
     uint8_t visited[100]={0};
     for (int i=0; i<s->game.city_count; ++i) distance[i]=10000;
@@ -129,7 +129,7 @@ static void measure_assault_routes(const W2DSavedCitySession *s, int start, int 
     } while (found);
 }
 
-static int rank_assault_targets(const W2DSavedCitySession *s, int rival, int distance[100], uint8_t *record)
+int rank_assault_targets(const W2DSavedCitySession *s, int rival, int distance[100], uint8_t *record)
 {
     const uint8_t *plan=s->player->plans[s->world.side].bytes;
     int goals=0;
@@ -189,7 +189,7 @@ static int choose_assault_rally(W2DSavedCitySession *s, int rival, uint8_t *reco
     return rank_assault_targets(s,rival,distance,record) ? rally : -1;
 }
 
-static int roll_assault_policy(W2DSavedCitySession *s, const uint8_t *plan)
+int roll_assault_policy(W2DSavedCitySession *s, const uint8_t *plan)
 {
     int side=s->world.side;
     const uint8_t *state=s->player->state;
@@ -299,7 +299,7 @@ int w2d_refreshAssaultTargets(W2DSavedCitySession *s, uint8_t *record)
     return count;
 }
 
-static void cancel_assault_plan(W2DComputerPlan *plan, int slot, int city_count)
+void cancel_assault_plan(W2DComputerPlan *plan, int slot, int city_count)
 {
     uint8_t *record=plan->bytes+0x24c+0x5c*slot;
     for (int i=0; i<5; ++i) {

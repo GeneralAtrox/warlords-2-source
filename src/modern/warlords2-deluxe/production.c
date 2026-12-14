@@ -210,7 +210,7 @@ static void cancel_unplanted_standard_orders(W2DProduction *p)
     }
 }
 
-static int can_vector_army_land(const W2DArmyMap *map, const W2DArmy *army, W2DPoint at)
+int can_vector_army_land(const W2DArmyMap *map, const W2DArmy *army, W2DPoint at)
 {
     if (army->type<0 || army->type>=29) return 0;
     if (map->type_transport[army->type]) return 1;

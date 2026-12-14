@@ -217,7 +217,7 @@ int w2d_laterHeroOfferPrice(const W2DSavedCitySession *s, uint32_t *seed, int *c
     return fee<=s->game.gold[side] && w2d_xDice(seed,1,30,0)<7 ? fee : 0;
 }
 
-static int rank_recruitment_city(const W2DSavedCitySession *s, int fallback, uint32_t *seed)
+int rank_recruitment_city(const W2DSavedCitySession *s, int fallback, uint32_t *seed)
 {
     int side=s->world.side, best=fallback, highest=0;
     const uint8_t *plan=s->player->plans[side].bytes;
@@ -234,7 +234,7 @@ static int rank_recruitment_city(const W2DSavedCitySession *s, int fallback, uin
     return best;
 }
 
-static int choose_hero_ally_type(const W2DSavedPlayer *p, uint32_t *seed)
+int choose_hero_ally_type(const W2DSavedPlayer *p, uint32_t *seed)
 {
     int types[28], count=0;
     for (int i=0; i<28; ++i) if (p->attributes[i][4]) types[count++]=i;

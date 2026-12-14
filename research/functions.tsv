@@ -377,10 +377,10 @@ warlords2-classic	1.02	1d28:0b89	FUN_1d28_0b89				34
 warlords2-classic	1.02	1d28:0bab	FUN_1d28_0bab				26
 warlords2-classic	1.02	1d28:0be7	FUN_1d28_0be7				73
 warlords2-classic	1.02	1d28:1314	FUN_1d28_1314				50
-warlords2-classic	1.02	1e68:000a	FUN_1e68_000a				14
-warlords2-classic	1.02	1e68:0018	FUN_1e68_0018				34
-warlords2-classic	1.02	1e68:003a	FUN_1e68_003a				13
-warlords2-classic	1.02	1e68:0047	FUN_1e68_0047				18
+warlords2-classic	1.02	1e68:000a	FUN_1e68_000a			w2c_waitVerticalRetrace	14
+warlords2-classic	1.02	1e68:0018	FUN_1e68_0018			w2c_selectVgaPlane	34
+warlords2-classic	1.02	1e68:003a	FUN_1e68_003a			w2c_enableAllVgaPlanes	13
+warlords2-classic	1.02	1e68:0047	FUN_1e68_0047			w2c_setVgaGcMode	18
 warlords2-classic	1.02	1e68:0059	FUN_1e68_0059				154
 warlords2-classic	1.02	1e68:00f3	FUN_1e68_00f3			w2c_blendMaskedPlane	129
 warlords2-classic	1.02	1e68:0174	FUN_1e68_0174				116
@@ -398,12 +398,12 @@ warlords2-classic	1.02	1ea3:0000	FUN_1ea3_0000				83
 warlords2-classic	1.02	1ea3:008c	FUN_1ea3_008c				296
 warlords2-classic	1.02	1ea3:01b8	FUN_1ea3_01b8				26
 warlords2-classic	1.02	1ec0:0002	FUN_1ea3_01d2				12
-warlords2-classic	1.02	1ec0:000e	FUN_1ec0_000e				40
+warlords2-classic	1.02	1ec0:000e	FUN_1ec0_000e			w2c_readMouseState	40
 warlords2-classic	1.02	1ec0:0036	FUN_1ec0_0036				16
-warlords2-classic	1.02	1ec0:0046	FUN_1ec0_0046				16
-warlords2-classic	1.02	1ec0:0056	FUN_1ec0_0056				17
-warlords2-classic	1.02	1ec0:0067	FUN_1ec0_0067				27
-warlords2-classic	1.02	1ec0:0082	FUN_1ec0_0082				21
+warlords2-classic	1.02	1ec0:0046	FUN_1ec0_0046			w2c_setMousePosition	16
+warlords2-classic	1.02	1ec0:0056	FUN_1ec0_0056			w2c_readMouseMotion	17
+warlords2-classic	1.02	1ec0:0067	FUN_1ec0_0067			w2c_setMouseRange	27
+warlords2-classic	1.02	1ec0:0082	FUN_1ec0_0082			w2c_showMouseCursor	21
 warlords2-classic	1.02	1ec0:0097	FUN_1ec0_0097				21
 warlords2-classic	1.02	1ecc:0009	FUN_1ecc_0009				73
 warlords2-classic	1.02	1ecc:005c	FUN_1ecc_005c				266
@@ -496,7 +496,7 @@ warlords2-classic	1.02	22bf:07e8	FUN_22bf_07e8				130
 warlords2-classic	1.02	22bf:086a	FUN_22bf_086a				30
 warlords2-classic	1.02	22bf:08b1	FUN_22bf_08b1				82
 warlords2-classic	1.02	22bf:0903	FUN_22bf_0903				65
-warlords2-classic	1.02	22bf:0944	FUN_22bf_0944				40
+warlords2-classic	1.02	22bf:0944	FUN_22bf_0944			w2c_mouseButtons	40
 warlords2-classic	1.02	22bf:096c	FUN_22bf_096c				33
 warlords2-classic	1.02	22bf:098d	FUN_22bf_098d				156
 warlords2-classic	1.02	22bf:0a29	FUN_22bf_0a29				13
@@ -856,10 +856,10 @@ warlords2-classic	1.02	5ad0:10e3	ai_phase_specials				195
 warlords2-classic	1.02	5ad0:11a6	ai_send_hero_party				1053
 warlords2-classic	1.02	5ad0:15c3	FUN_5ad0_15c3			w2c_visitRuinAfterMarch	576
 warlords2-classic	1.02	5c52:0000	FUN_5c52_0000				90
-warlords2-classic	1.02	5c52:005a	FUN_5c52_005a				63
+warlords2-classic	1.02	5c52:005a	FUN_5c52_005a			w2c_drawRomString	63
 warlords2-classic	1.02	5c52:0099	FUN_5c52_0099				171
-warlords2-classic	1.02	5c52:0144	FUN_5c52_0144				259
-warlords2-classic	1.02	5c52:0247	FUN_5c52_0247				36
+warlords2-classic	1.02	5c52:0144	FUN_5c52_0144			w2c_drawRomGlyph	259
+warlords2-classic	1.02	5c52:0247	FUN_5c52_0247			w2c_resetVgaWriteMode	36
 warlords2-classic	1.02	5c52:026b	caseD_3				525
 warlords2-classic	1.02	5c52:0478	FUN_5c52_0478				190
 warlords2-classic	1.02	5ca7:0000	FUN_5ca7_0000				202
@@ -1360,7 +1360,7 @@ warlords2-classic	1.02	7ecb:0103	FUN_7ecb_0103				40
 warlords2-classic	1.02	7ecb:012b	FUN_7ecb_012b				23
 warlords2-classic	1.02	7ecb:0142	FUN_7ecb_0142				28
 warlords2-classic	1.02	7ecb:015e	FUN_7ecb_015e				126
-warlords2-classic	1.02	7ecb:01dc	FUN_7ecb_01dc				21
+warlords2-classic	1.02	7ecb:01dc	FUN_7ecb_01dc			w2c_drainKeyboard	21
 warlords2-classic	1.02	7ecb:01f1	FUN_7ecb_01f1				28
 warlords2-classic	1.02	7ecb:020d	FUN_7ecb_020d				178
 warlords2-classic	1.02	7ecb:02bf	dice			w2c_dice	151
@@ -1972,9 +1972,9 @@ warlords2-classic	1.02a	1d34:0be3	FUN_1d34_0be3				73
 warlords2-classic	1.02a	1d34:0d78	caseD_1				22
 warlords2-classic	1.02a	1d34:1310	FUN_1d34_1310				50
 warlords2-classic	1.02a	1e74:0006	FUN_1e74_0006				14
-warlords2-classic	1.02a	1e74:0014	FUN_1e74_0014				34
+warlords2-classic	1.02a	1e74:0014	FUN_1e74_0014			w2c_selectVgaPlane	34
 warlords2-classic	1.02a	1e74:0036	FUN_1e74_0036				13
-warlords2-classic	1.02a	1e74:0043	FUN_1e74_0043				18
+warlords2-classic	1.02a	1e74:0043	FUN_1e74_0043			w2c_setVgaGcMode	18
 warlords2-classic	1.02a	1e74:0055	FUN_1e74_0055				154
 warlords2-classic	1.02a	1e74:00ef	FUN_1e74_00ef			w2c_blendMaskedPlane	129
 warlords2-classic	1.02a	1e74:0170	FUN_1e74_0170				116
@@ -1994,10 +1994,10 @@ warlords2-classic	1.02a	1eae:01c2	FUN_1eae_01c2				26
 warlords2-classic	1.02a	1ecb:000c	FUN_1ecb_000c				12
 warlords2-classic	1.02a	1ecb:0018	FUN_1ecb_0018				40
 warlords2-classic	1.02a	1ecb:0040	FUN_1ecb_0040				16
-warlords2-classic	1.02a	1ecb:0050	FUN_1ecb_0050				16
+warlords2-classic	1.02a	1ecb:0050	FUN_1ecb_0050			w2c_setMousePosition	16
 warlords2-classic	1.02a	1ecb:0060	FUN_1ecb_0060				17
-warlords2-classic	1.02a	1ecb:0071	FUN_1ecb_0071				27
-warlords2-classic	1.02a	1ecb:008c	FUN_1ecb_008c				21
+warlords2-classic	1.02a	1ecb:0071	FUN_1ecb_0071			w2c_setMouseRange	27
+warlords2-classic	1.02a	1ecb:008c	FUN_1ecb_008c			w2c_showMouseCursor	21
 warlords2-classic	1.02a	1ecb:00a1	FUN_1ecb_00a1				21
 warlords2-classic	1.02a	1ed8:0003	FUN_1ed8_0003				53
 warlords2-classic	1.02a	1ed8:0042	FUN_1ed8_0042				249
@@ -3582,9 +3582,9 @@ warlords2-classic	1.11	1e17:0ba3	FUN_1e17_0ba3				26
 warlords2-classic	1.11	1e17:0bdf	FUN_1e17_0bdf				73
 warlords2-classic	1.11	1e17:0d28	FUN_1e17_0d28				36
 warlords2-classic	1.11	1f57:0002	FUN_1e17_1402				14
-warlords2-classic	1.11	1f57:0010	FUN_1f57_0010				34
+warlords2-classic	1.11	1f57:0010	FUN_1f57_0010			w2c_selectVgaPlane	34
 warlords2-classic	1.11	1f57:0032	FUN_1f57_0032				13
-warlords2-classic	1.11	1f57:003f	FUN_1f57_003f				18
+warlords2-classic	1.11	1f57:003f	FUN_1f57_003f			w2c_setVgaGcMode	18
 warlords2-classic	1.11	1f57:0051	FUN_1f57_0051				154
 warlords2-classic	1.11	1f57:00eb	FUN_1f57_00eb			w2c_blendMaskedPlane	129
 warlords2-classic	1.11	1f57:016c	FUN_1f57_016c				116
@@ -3604,10 +3604,10 @@ warlords2-classic	1.11	1f91:01be	FUN_1f91_01be				26
 warlords2-classic	1.11	1fae:0008	FUN_1fae_0008				12
 warlords2-classic	1.11	1fae:0014	FUN_1fae_0014				40
 warlords2-classic	1.11	1fae:003c	FUN_1fae_003c				16
-warlords2-classic	1.11	1fae:004c	FUN_1fae_004c				16
+warlords2-classic	1.11	1fae:004c	FUN_1fae_004c			w2c_setMousePosition	16
 warlords2-classic	1.11	1fae:005c	FUN_1fae_005c				17
-warlords2-classic	1.11	1fae:006d	FUN_1fae_006d				27
-warlords2-classic	1.11	1fae:0088	FUN_1fae_0088				21
+warlords2-classic	1.11	1fae:006d	FUN_1fae_006d			w2c_setMouseRange	27
+warlords2-classic	1.11	1fae:0088	FUN_1fae_0088			w2c_showMouseCursor	21
 warlords2-classic	1.11	1fae:009d	FUN_1fae_009d				21
 warlords2-classic	1.11	1fba:000f	FUN_1fba_000f				53
 warlords2-classic	1.11	1fba:0044	FUN_1fba_0044				14

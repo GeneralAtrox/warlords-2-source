@@ -325,6 +325,7 @@ warlords2-classic	1.02	w2c_convertTile2NearTypes5To7	4c49:0ce7	4c49:0d3f	w2c_ter
 warlords2-classic	1.02	w2c_convertTile2NearTypes5To7	4c49:0ce7	4c49:0d5e	w2c_drawMiniMapCell	4bed:03aa	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_convertTile2NearTypes5To7	4c49:0ce7	4c49:0d6c	w2c_terrainNear	4c49:11f5	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_convertTile2NearTypes5To7	4c49:0ce7	4c49:0d8b	w2c_drawMiniMapCell	4bed:03aa	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_copyMapTile	152a:0009	152a:0024	w2c_selectVgaPlane	1e68:0018	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_createAllyArmy	6536:12e6	6536:12fb	w2c_armytypeLookup	7087:14ac	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_createAllyArmy	6536:12e6	6536:1318	w2c_armiesAtTile	1b62:007d	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_createAllyArmy	6536:12e6	6536:1359	w2c_dice	7ecb:02bf	UNCONDITIONAL_CALL
@@ -371,6 +372,8 @@ warlords2-classic	1.02	w2c_drawMapDisplay	8611:1a79	8611:1b8f	w2c_copyMapTile	15
 warlords2-classic	1.02	w2c_drawMapDisplay	8611:1a79	8611:1ce1	w2c_copyMapTile	152a:0009	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_drawMapDisplay	8611:1a79	8611:1e08	w2c_copyMapTile	152a:0009	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_drawMapDisplay	8611:1a79	8611:22a4	w2c_paintArmyStack	8611:0335	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_drawRomGlyph	5c52:0144	5c52:0240	w2c_resetVgaWriteMode	5c52:0247	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_drawRomString	5c52:005a	5c52:007a	w2c_drawRomGlyph	5c52:0144	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_dropDeadHeroItems	67cc:16cd	67cc:16fd	w2c_listHeroInventory	796c:03d9	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_dropDeadHeroItems	67cc:16cd	67cc:17c5	w2c_citiesVectoringTo	7087:0410	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_dropHeroItem	7563:0943	7563:0998	w2c_isComputerTurn	5db9:09ab	UNCONDITIONAL_CALL
@@ -496,6 +499,7 @@ warlords2-classic	1.02	w2c_markTargetNearFlaggedTile	57ea:1bab	57ea:1bfa	w2c_map
 warlords2-classic	1.02	w2c_markTargetNearFlaggedTile	57ea:1bab	57ea:1c31	w2c_inPortCity	1555:109d	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_markTilesNearTerrain6	4d71:033a	4d71:0375	w2c_terrainNear	4c49:11f5	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_markTilesNearTerrain6	4d71:033a	4d71:0396	w2c_drawMiniMapCell	4bed:03aa	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_mouseButtons	22bf:0944	22bf:0959	w2c_readMouseState	1ec0:000e	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_moveAssignedGroups	1c8c:04c4	1c8c:04f3	w2c_selectArmyGroup	8c07:06eb	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_moveAssignedGroups	1c8c:04c4	1c8c:050d	w2c_moveHumanSelection	1c8c:01fd	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_moveAssignedGroups	1c8c:04c4	1c8c:0513	w2c_nextComputerArmy	8c07:05c4	UNCONDITIONAL_CALL
@@ -1273,6 +1277,7 @@ warlords2-classic	1.02a	w2c_computerProduction	5d7b:06d4	5d7b:0832	w2c_bestProdu
 warlords2-classic	1.02a	w2c_configureSetupSides	7ba0:0d03	7ba0:0de1	w2c_getCityAt	8287:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_configureSetupSides	7ba0:0d03	7ba0:0eb3	w2c_initComputerPlayers	5d7b:0519	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_constructTerrainData	860e:27a6	860e:27bf	w2c_updateFogTiles	860e:13c8	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_copyMapTile	152a:0009	152a:0024	w2c_selectVgaPlane	1e74:0014	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_createAllyArmy	64f9:12e6	64f9:12fb	w2c_armytypeLookup	7054:1502	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_createAllyArmy	64f9:12e6	64f9:1318	w2c_armiesAtTile	1b6e:0079	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_createAllyArmy	64f9:12e6	64f9:1359	w2c_dice	7ec3:02bf	UNCONDITIONAL_CALL
@@ -1973,6 +1978,7 @@ warlords2-classic	1.11	w2c_computerProduction	5fa1:06d4	5fa1:0832	w2c_bestProduc
 warlords2-classic	1.11	w2c_configureSetupSides	7ee0:0d81	7ee0:0e5f	w2c_getCityAt	8637:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_configureSetupSides	7ee0:0d81	7ee0:0f3c	w2c_initComputerPlayers	5fa1:0519	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_constructTerrainData	89bc:27dd	89bc:27f6	w2c_updateFogTiles	89bc:13e0	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_copyMapTile	1567:0002	1567:001d	w2c_selectVgaPlane	1f57:0010	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_createAllyArmy	6773:138a	6773:139f	w2c_armytypeLookup	7312:15b4	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_createAllyArmy	6773:138a	6773:13bc	w2c_armiesAtTile	1c4e:0085	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_createAllyArmy	6773:138a	6773:13fd	w2c_dice	8217:02bf	UNCONDITIONAL_CALL

@@ -108,6 +108,8 @@ class HandleSlot:
 
 
 class MemoryModel:
+    kept = {}  # Handles the start-up fixture made (check_stops.py); every case starts with them.
+
     def __init__(self, checker):
         dos, cpu = checker.dos, checker.dos.cpu
         self.entries = {}
@@ -150,7 +152,7 @@ class MemoryModel:
         return False
 
     def reset(self):
-        self.handles, self.allocs, self.arena, self.strict, self.spare = {}, [], LAYOUT.arena_end, False, []
+        self.handles, self.allocs, self.arena, self.strict, self.spare = dict(self.kept), [], LAYOUT.arena_end, False, []
         self.c_count, self.freed, self.problem, self.phase = 0, {"dos": set(), "c": set()}, None, "dos"
 
     def add(self, block):
@@ -258,8 +260,25 @@ def lookup(blocks, seg, off):
     return None
 
 
+HOLES = []  # Device memory left out of snapshots (check_devices.py: the VGA window); it reads as zeros there.
+
+
 def snapshot(cpu):
-    return bytes(cpu.mem_read(0, MEMORY))
+    if not HOLES:
+        return bytes(cpu.mem_read(0, MEMORY))
+    image, at = bytearray(), 0
+    for lo, hi in HOLES + [(MEMORY, MEMORY)]:
+        image += bytes(cpu.mem_read(at, lo - at)) + bytes(hi - lo)
+        at = hi
+    return bytes(image)
+
+
+def write_image(cpu, image):
+    """A snapshot back into memory, the holes left alone."""
+    at = 0
+    for lo, hi in HOLES + [(MEMORY, MEMORY)]:
+        cpu.mem_write(at, image[at:lo])
+        at = hi
 
 
 def memory_difference(original, rebuilt, blocks):

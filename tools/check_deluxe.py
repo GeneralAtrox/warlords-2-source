@@ -1,4 +1,4 @@
-"""The Deluxe memory manager, sound and network drivers and port I/O for tools/check_function.py.
+"""The Deluxe memory manager for tools/check_function.py.
 
 Memory manager. Deluxe keeps big blocks (the pathfinder's frame, map and picture buffers) in EMS through the
 3081 module of 2.2.6 (31c2 in 2.2, 31de in 2.2.3 and 2.2.4, 307b in the demo). A handle is a word, an index into
@@ -23,20 +23,15 @@ does the work:
   made. Entries are found per release from the _xLockBlock and _xAllocBlock labels and their code bytes.
   Not modelled: the manager's start-up, its tables and statistics (they stop at INT 67h), allocation failure.
 
-Drivers. Without MIDPAK, DIGPAK or the modem/network driver loaded, the game finds their interrupt vectors
-empty and does not call them; the wrappers that call without looking (_SendDataFrame, _MultiOften, _PlaySequence
-...) get "nothing": INT 64h (network driver, AX = function 1-7) and INT 66h (MIDPAK/DIGPAK) answer AX=0 and
-change nothing else, wherever they are made.
-
-Port I/O. Reads answer a safe value, writes are dropped: 3DAh/3BAh (VGA status) alternate 00h and 09h on each
-read, so every wait for or out of vertical retrace ends; 40h-42h (timer) give a byte that falls by one on each
-read; any other VGA port (3B0h-3DFh) gives 00h; anything else FFh, a bus with nothing on it. Counts start afresh
-on each side. Classic installs none of this (its checks are unchanged).
+Drivers and ports. Without MIDPAK, DIGPAK or the modem/network driver loaded, the game finds their interrupt
+vectors empty and does not call them; the wrappers that call without looking (_SendDataFrame, _MultiOften,
+_PlaySequence ...) get "nothing": INT 64h and INT 66h answer AX=0. That and the safe port reads are
+check_devices.py's, shared with Classic (whose checks get the same port answers and silent sound driver).
 """
 import struct
 
-from unicorn import UC_HOOK_CODE, UC_HOOK_INSN
-from unicorn.x86_const import UC_X86_INS_IN, UC_X86_INS_OUT, UC_X86_REG_AX, UC_X86_REG_DX
+from unicorn import UC_HOOK_CODE
+from unicorn.x86_const import UC_X86_REG_AX, UC_X86_REG_DX
 
 import check_hooks as hooks
 from check_values import LAYOUT, SpecError
@@ -192,32 +187,3 @@ class DeluxeMemory(hooks.MemoryModel):
         self.freed[self.phase].add(block.name)
         cpu.reg_write(UC_X86_REG_AX, 1)
 
-
-class Drivers:
-    """INT 64h and INT 66h answered as no driver; port reads answered with safe values."""
-
-    def __init__(self, cpu):
-        cpu.hook_add(UC_HOOK_INSN, self.port_in, None, 1, 0, UC_X86_INS_IN)
-        cpu.hook_add(UC_HOOK_INSN, self.port_out, None, 1, 0, UC_X86_INS_OUT)
-        self.reset()
-
-    def reset(self):
-        self.status, self.timer = 0, 0xff
-
-    def answer(self, cpu, number):
-        if number in (0x64, 0x66):
-            cpu.reg_write(UC_X86_REG_AX, 0)
-            return True
-        return False
-
-    def port_in(self, cpu, port, size, *_):
-        if port in (0x3da, 0x3ba):
-            self.status ^= 0x09
-            return self.status
-        if 0x40 <= port <= 0x42:
-            self.timer = (self.timer - 1) & 0xff
-            return self.timer
-        return 0 if 0x3b0 <= port <= 0x3df else (1 << 8 * size) - 1
-
-    def port_out(self, cpu, port, size, value, *_):
-        return None

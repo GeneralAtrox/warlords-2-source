@@ -15,7 +15,7 @@ DGROUP input.json gives, as src/modern/warlords2-deluxe/verify_originals.py does
 Unicorn's FPU (control word 037Fh), so `setup fpu` is ignored and an emulator interrupt left in the code stops the
 case. The image runs to about B1000h, so the checker's stack, STOP, scratch, NOOP and argument arena move above it
 (check_values.DELUXE_LAYOUT; the arena is 2B000h bytes, the EMS page frame F0000h-FFFFFh). Deluxe's EMS memory
-manager, the sound and network drivers and port I/O: check_deluxe.py. Not needed for Deluxe: calls.tsv-driven
+manager: check_deluxe.py; drivers and port I/O: check_devices.py. Not needed for Deluxe: calls.tsv-driven
 overlay loading (nothing is left to load).
 
 The function's entry in a Deluxe edition, first found of: the spec's entries column (EDITION=SSSS:OOOO); the
@@ -120,11 +120,6 @@ def open_original(ck, research):
 
 def memory_model(ck):
     return check_deluxe.DeluxeMemory(ck) if family(ck.edition) == "deluxe" else check_hooks.MemoryModel(ck)
-
-
-def drivers(ck):
-    """A function making the Deluxe driver and port model for a CPU; Classic has none (returns None)."""
-    return check_deluxe.Drivers if family(ck.edition) == "deluxe" else (lambda cpu: None)
 
 
 def label_entries(ck):

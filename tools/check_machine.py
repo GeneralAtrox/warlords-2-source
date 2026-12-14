@@ -27,7 +27,9 @@ retf`; c4f0:0000 for Deluxe, the same in all six releases) with a global `drv@ds
 Classic row also runs on Deluxe; fixed(0000009f) is Classic's) when the call only draws or plays and its result is
 unused.
 
-Deluxe only (check_deluxe.Drivers): INT 64h and INT 66h answer "no driver", port reads a safe value.
+Devices (check_devices.py), Classic and Deluxe: the sound driver (and Deluxe's network driver) answer "no driver",
+port reads a safe value; a spec's VGA card, input script and clock answer their ports and interrupts.
+Case stops and the start-up fixture: check_stops.py.
 
 Registers. Each case starts with fixed general registers (fresh_registers), so no case depends on the one before.
 
@@ -96,7 +98,6 @@ class Machine:
         self.patches, self.fpu_sp, self.site = {}, None, -1
         self.stubs = self.read_overlays()
         self.dos = DosModel(checker)
-        self.drivers = checker.drivers(self.cpu)
         self.cpu.hook_add(UC_HOOK_INTR, self.interrupt)
         self.write_hooks = []
         self.watch(True)
@@ -105,8 +106,7 @@ class Machine:
 
     def reset(self):
         self.dos.reset()
-        if self.drivers is not None:
-            self.drivers.reset()
+        self.ck.devices.reset()
 
     def fresh_registers(self):
         """Fixed registers at each case's entry: AX, BX, CX, DX, SI, DI and BP 0, ES the data segment, flags 0002h
@@ -158,7 +158,8 @@ class Machine:
         return bytes(image)
 
     def restore(self, image):
-        self.cpu.mem_write(0, image)
+        from check_hooks import write_image  # check_hooks imports this module.
+        write_image(self.cpu, image)
         flush = getattr(self.cpu, "ctl_flush_tb", None)
         flush() if flush else self.cpu.ctl_remove_cache(0, MEMORY)
 
@@ -195,7 +196,7 @@ class Machine:
         if "fpu" in ck.setup and 0x34 <= number <= 0x3d:
             self.fpu_sp, self.site = self.interrupted(cpu, number)
             return
-        if self.drivers is not None and self.drivers.answer(cpu, number):
+        if ck.devices.answer(cpu, number):
             return
         if self.inside_callee(cpu) and self.dos.answer(cpu, number):
             return
@@ -236,6 +237,8 @@ class Machine:
             self.keep(address, (value & ((1 << 8 * size) - 1)).to_bytes(size, "little"))
         stack, stack_end, arena, arena_end = self.quiet
         if ck.bridging or stack <= address < stack_end or arena <= address < arena_end:
+            return
+        if ck.devices.vga is not None and 0xA0000 <= address < 0xB0000:  # The device window (check_devices.py).
             return
         if ck.callee_sp is not None:  # An original callee's writes are compared with the rebuilt side's.
             if cpu.reg_read(UC_X86_REG_SP) <= ck.callee_sp:

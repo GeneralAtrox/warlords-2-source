@@ -6,8 +6,11 @@ Usage:
 --edition all runs the three Classic editions, deluxe the six Deluxe ones. Deluxe editions, their spec file
 (research/check-specs-deluxe.tsv), library and memory layout: tools/check_editions.py.
 
-Prints one line per edition, `NAME EDITION matches (N cases)` or `NAME EDITION differs: case K ...`.
-Exit code 0 when every edition matches, 1 when one differs, 2 when the function cannot be checked.
+Prints one line per edition: `NAME EDITION matches (N cases)`, `differs: case K ...`, or one of the verdicts that
+are neither: `waits for input: case K ...` (check_devices.py), `stops: case K ...` (an error hub or declared stop,
+check_stops.py), `no drawing seen` (setup draws, nothing drawn in any case) and `needs listening` (every case
+matches, some made sound: proven calls, unheard sound). Exit code 0 when every edition matches, 1 when one differs,
+2 when the function cannot be checked, 3 for the other verdicts.
 
 The original is found through research/functions.tsv (edition, entry, compiled_name), or through the
 `entries` column of its spec. A function becomes checkable by one row in research/check-specs.tsv:
@@ -38,9 +41,16 @@ The original is found through research/functions.tsv (edition, entry, compiled_n
              Blank: inputs in order (buffers as pointers). Globals reach C only through ptr(g).
              A far-pointer global g: ptr(g+N) points into the buffer it points at, cell(g) points at a
              C pointer variable that holds the buffer's address (far(g+N) works in dos_args too).
+             devices: scr=vga(), in=events(M,K), clk=clock(), snd=sound(), passed to C as pointers to the
+             fe_devices.h blocks and compared after the call (check_devices.py)
   setup      optional: fpu (route the x87 emulator interrupts), limit=N (instructions per call). The emulator's
              code patches, overlays (INT 3Fh) and the DOS and BIOS services original callees may use are
              handled by check_machine.py and check_dos.py; their docstrings say what is modelled.
+             draws or draws=NAME+NAME: the function is expected to draw (into the vga device, or the named
+             devices or buffers); when the original changes none of them in any case the verdict is "no drawing
+             seen", never a match. waits=N: input reads past the script before "waits for input" (100).
+             stop=SSSS:OOOO+...: places that end a case (check_stops.py). fixture: run the game's start-up steps
+             once and start every case from them; a global's fixture(N) is the N bytes they left there.
   entries    optional: 1.02=SSSS:OOOO 1.02a=... when research/functions.tsv has no compiled_name yet
   notes      free text
   originals  optional: `;`-separated callees that run as the ORIGINAL code, `PROTOTYPE @ PLACE`, PLACE a label
@@ -68,7 +78,9 @@ import random
 import sys
 from pathlib import Path
 
+import check_devices as devices
 import check_hooks as hooks
+import check_stops as stops
 from check_values import (LAYOUT, GUARD, ROOT, Block, FarPointer, Ref, SpecError, generate, norm,
                           parse_prototype, split, transfer)
 from unicorn import UcError
@@ -85,6 +97,7 @@ class Checker:
         self.symbol = c_symbol or self.symbol
         self.setup = dict((s.split("=") + [""])[:2] for s in split(spec.get("setup"), " "))
         editions.open_original(self, research)  # binary, folder, dos and the memory layout
+        self.devices, self.stop = devices.Devices(self), None  # Before the machine: a vga device moves the arena.
         self.names = editions.label_entries(self)
         entry = editions.find_entry(self)
         self.dos.entries["self"] = self.names["self"] = entry
@@ -94,13 +107,15 @@ class Checker:
         self.bridging, self.callee_sp, self.bridge_problem, self.blocks = False, None, None, []
         self.call_sps, self.c_calls, self.active = [], 0, []
         self.limit = int(self.setup.get("limit", 2000000))
-        self.drivers = editions.drivers(self)
         self.machine = Machine(self)
         self.lib = ct.CDLL(str(Path(library).resolve()))
         self.function = getattr(self.lib, self.symbol)
         self.function.argtypes, self.function.restype = self.params, self.result[0]
         self.memory = editions.memory_model(self)
         self.callees = [hooks.Callee(self, text) for text in split(spec.get("originals"), ";")]
+        self.devices.attach()
+        self.stops = stops.Stops(self)
+        stops.run_fixture(self, random.Random(0))
 
     def load_code(self, entry):
         editions.load_code(self, entry)
@@ -167,6 +182,9 @@ class Checker:
         self.machine.reset()
         for item in split(self.spec.get("inputs"), ";"):
             name, _, gen = item.partition("=")
+            if devices.is_device(gen):
+                values[name.strip()] = self.devices.make(name.strip(), gen, rng)
+                continue
             value = generate(gen, rng, edge, self.install)
             if isinstance(value, bytes):
                 value = Block(name.strip(), arena >> 4, GUARD, value, True)
@@ -193,7 +211,12 @@ class Checker:
                 blocks += [far.target] if data is not None else []
                 values[name] = far.target
                 continue
-            block = Block(name, *self.location(place.strip()), generate(gen, rng, None, self.install), False)
+            where = self.location(place.strip())
+            if gen.startswith("fixture(") and gen.endswith(")"):
+                data = stops.fixture_bytes(self, *where, int(gen[8:-1], 0))
+            else:
+                data = generate(gen, rng, None, self.install)
+            block = Block(name, *where, data, False)
             self.globals.append(block)
             values[name] = block
         self.memory.arena = arena
@@ -211,19 +234,22 @@ class Checker:
             if ref.block.far is None:
                 raise SpecError(f"cell({ref.block.name}): not a farptr global")
             return ct.c_void_p(ct.addressof(ref.block.far.cell))
-        env = {"__builtins__": {}, "far": far, "long": long, "ptr": ptr, "cell": cell, "pt": Point, **values}
+        env = {"__builtins__": {}, "far": far, "long": long, "ptr": ptr, "cell": cell, "pt": Point,
+               "dev": devices.Device.pointer, **values}
         inputs = [v for k, v in values.items() if k not in self.global_names]
+        pushed = [v for v in inputs if not isinstance(v, devices.Device)]
         if self.spec.get("dos_args", "").strip():
             raw = eval("(" + self.spec["dos_args"] + ",)", env)
         else:
-            raw = [far(v) if isinstance(v, Ref) else v for v in inputs]
+            raw = [far(v) if isinstance(v, Ref) else v for v in pushed]
         words = []
         for item in raw:
             words.extend(item if isinstance(item, list) else [item & 0xffff])
         if self.spec.get("c_args", "").strip():
             c_args = list(eval("(" + self.spec["c_args"] + ",)", env))
         else:
-            c_args = [ptr(v) if isinstance(v, Ref) else v for v in inputs]
+            c_args = [ptr(v) if isinstance(v, Ref) else v.pointer() if isinstance(v, devices.Device) else v
+                      for v in inputs]
         if len(c_args) != len(self.params):
             raise SpecError(f"{len(c_args)} C arguments for {len(self.params)} parameters")
         return words, c_args
@@ -236,16 +262,17 @@ class Checker:
         cpu, self.blocks = self.dos.cpu, blocks
         for block in blocks:
             block.write(cpu)
+        self.devices.start()
         self.machine.fresh_registers()  # Nothing carries over from the previous case.
         before = hooks.snapshot(cpu) if self.callees else None
         context = cpu.context_save() if before else None
-        self.foreign_int = self.callee_sp = self.bridge_problem = None
+        self.foreign_int = self.callee_sp = self.bridge_problem = self.stop = None
         self.call_sps, self.c_calls, self.active = [], 0, []
         try:
             self.dos.run("self", *words, instruction_limit=self.limit)
         except (AssertionError, UcError) as error:
             self.foreign_int = self.machine.fault(error) or self.foreign_int
-            return shown, self.memory.problem or (
+            return shown, self.stop or self.memory.problem or (
                 f"original used {self.foreign_int}, not checkable" if self.foreign_int is not None
                 else "original did not return (instruction limit or stack)")
         ax, dx = (cpu.reg_read(r) for r in (UC_X86_REG_AX, UC_X86_REG_DX))
@@ -255,6 +282,8 @@ class Checker:
             where = f"ds:0x{at:04x}" if 0 <= at < 0x10000 else f"linear 0x{self.stray[0]:05x}"
             return shown, f"original wrote undeclared memory at {where}; list it in globals"
         after = hooks.snapshot(cpu) if before else None
+        self.drew = self.drew or self.drawn(values)
+        self.sound_cases += bool(self.devices.made_sound())
         if before:  # The rebuilt side's original callees start from the same memory and code.
             self.machine.restore(self.machine.carry(before))
             cpu.context_restore(context)  # The same registers, x87 stack and control word too.
@@ -268,7 +297,7 @@ class Checker:
             return shown, f"rebuilt C crashed: {error}"
         finally:
             self.machine.watch(True)
-        problem = self.bridge_problem or self.memory.problem
+        problem = self.stop or self.bridge_problem or self.memory.problem
         rebuilt = hooks.snapshot(cpu) if before else None
         if before:
             self.machine.restore(after)
@@ -283,14 +312,29 @@ class Checker:
             rebuilt_result = norm(int(getattr(result, "value", result)), self.result)
             if original != rebuilt_result:
                 return shown, f"original returns {original} rebuilt returns {rebuilt_result}"
+        problem = self.devices.difference()
+        if problem:
+            return shown, problem
         for block in self.all_blocks():
             difference = None if block.name in released else block.first_difference(cpu)
             if difference:
                 return shown, difference
         return shown, (hooks.memory_difference(after, rebuilt, self.all_blocks()) if before else None)
 
+    def drawn(self, values):
+        """Whether the original changed what setup `draws` names (the vga device by default) in this case."""
+        if "draws" not in self.setup:
+            return False
+        names = [n for n in self.setup["draws"].split("+") if n] or [d.name for d in self.devices.all() if d.kind == "vga"]
+        if not names or any(n not in values for n in names):
+            raise SpecError("setup draws: name the devices or buffers drawn into (a vga() input by default)")
+        targets = [values[n] for n in names]
+        return any(v.changed() if isinstance(v, devices.Device) else
+                   bytes(self.dos.cpu.mem_read(v.start, len(v.c))) != bytes(v.c) for v in targets)
+
     def check(self, cases, seed, part=0, parts=1):
-        rng = random.Random(seed)
+        """(kind, first case, text, drew, cases with sound, draws expected) for this job's cases."""
+        rng, self.drew, self.sound_cases = random.Random(seed), False, 0
         for k in range(cases):
             edge = k if k < 2 else None
             if k % parts != part:  # Another job's case: make it only to keep the random sequence.
@@ -298,18 +342,20 @@ class Checker:
                 continue
             shown, problem = self.run_case(rng, edge)
             if problem:
-                return f"differs: case {k} input {shown or '(globals only)'}: {problem}"
-        return f"matches ({cases} cases)"
+                kind = problem.split(":")[0] if problem.startswith(("waits for input:", "stops:")) else "differs"
+                text = problem.partition(": ")[2] if kind != "differs" else problem
+                return kind, k, f"case {k} input {shown or '(globals only)'}: {text}", False, 0, False
+        return "matches", cases, "", self.drew, self.sound_cases, "draws" in self.setup
 
 
 def run_parts(spec, edition, args, part=None):
-    if part is None and args.jobs > 1:  # Each job checks every Nth case; the verdict names the first difference.
-        with multiprocessing.Pool(args.jobs) as pool:
-            parts = pool.starmap(run_parts, [(spec, edition, args, k) for k in range(args.jobs)])
-        return min((v for v in parts if v.startswith("differs")), key=lambda v: int(v.split()[2]),
-                   default=f"matches ({args.cases} cases)")
+    if part is None:  # Each job checks every Nth case; the verdict names the first case that did not match.
+        if args.jobs > 1:
+            with multiprocessing.Pool(args.jobs) as pool:
+                return stops.verdict(pool.starmap(run_parts, [(spec, edition, args, k) for k in range(args.jobs)]), args.cases)
+        return stops.verdict([run_parts(spec, edition, args, 0)], args.cases)
     checker = Checker(spec, edition, args.research, args.install, args.library, args.c_symbol)
-    return checker.check(args.cases, args.seed, part or 0, args.jobs)
+    return checker.check(args.cases, args.seed, part, args.jobs)
 
 
 def main():
@@ -334,7 +380,7 @@ def main():
             print(f"{args.name} {edition} cannot be checked: {error}")
             return 2
         print(f"{args.name} {edition} {verdict}")
-        status |= verdict.startswith("differs")
+        status |= 1 if verdict.startswith("differs") else 0 if verdict.startswith("matches") else 3
     return status
 
 

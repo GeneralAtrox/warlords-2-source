@@ -30,7 +30,7 @@ W2cSelectedArmy *w2c_armiesAtTile(W2cArmyWorld *world, W2cPoint tile, int16_t *c
         int owner = army->owner == 15 ? 8 : army->owner;
         /* A missing standard queries (-1,-1), which can include released slots.
          * The caller uses the count and slot list only for this off-map lookup. */
-        if (owner > 8 || army->type >= 29)
+        if (owner > 14 || army->type >= 29)
             continue;
         const int8_t *strength = world->strength + owner * 29;
         /* DOS tests the old unit type in the new unit's owner row. */

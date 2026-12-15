@@ -1,6 +1,7 @@
 #include "pilot_x1.h"
 
 #include "path_cache.h"
+#include "image_bridge.h"
 
 static uint16_t word16(const uint8_t *block, uint16_t at)
 {
@@ -19,14 +20,21 @@ static void put16(uint8_t *block, uint16_t at, uint16_t value)
    block at ds:0x5dfa (its words at +0 and +2). */
 void w2c_setMoveDataBlock(uint8_t *move, uint32_t path, const uint8_t *army, const uint8_t *modeWords)
 {
-    put16(move, 0, word16(army, 0));
-    put16(move, 2, word16(army, 2));
-    put16(move, 4, word16(army, 0x12));
-    put16(move, 6, word16(army, 0x14));
+    W2cBridge *b = w2c_bridgeReset();
+    W2cSelectedArmy leader;
+    W2cMove live;
+
+    w2c_bridgeArmyIn(&leader, army);
+    b->selection.leader = &leader;
+    b->selection.bonus = w2c_bridgeWord(modeWords, 0);
+    b->selection.status = w2c_bridgeWord(modeWords, 2);
+    w2c_setMoveData(&b->selection, &live);
+    w2c_bridgePutPoint(move, 0, live.from);
+    w2c_bridgePutPoint(move, 4, live.to);
+    w2c_bridgePut(move, 8, live.bonus);
+    w2c_bridgePut(move, 0xa, live.status);
     put16(move, 0xc, (uint16_t)path);
     put16(move, 0xe, (uint16_t)(path >> 16));
-    put16(move, 0xa, word16(modeWords, 2));
-    put16(move, 8, word16(modeWords, 0));
 }
 
 /* 1.02 1555:19e4 (terrain_cost): the cost of stepping onto tile (x, y). The tile byte is table[x * 0x9c + y]
@@ -102,35 +110,22 @@ int16_t w2c_generateCostingBlock(const uint8_t *move, int16_t budget, uint8_t *c
 uint32_t w2c_armiesAtTileBlock(int16_t x, int16_t y, int16_t *outCount, uint8_t *list, const uint8_t *armyCount,
                                const uint8_t *armies, const uint8_t *typeTable, uint16_t armySegment)
 {
-    const uint8_t *best = NULL;
-    uint16_t bestOffset = 0;
-    int16_t bestValue = 0;
+    W2cBridge *b = w2c_bridgeReset();
+    W2cPoint tile;
+    W2cSelectedArmy *best;
 
-    *outCount = 0;
-    for (int i = 7; i >= 0; i--) {
-        put16(list, (uint16_t)(i * 4), 0);
-        put16(list, (uint16_t)(i * 4 + 2), 0);
+    tile.x = x;
+    tile.y = y;
+    w2c_bridgeArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
+    b->world.strength = (const int8_t *)typeTable;
+    best = w2c_armiesAtTile(&b->world, tile, outCount);
+    for (int i = 0; i < 8; i++) {
+        const W2cSelectedArmy *a = b->world.tile_armies[i];
+        uint16_t offset = a ? (uint16_t)((a - b->armies) * 0x16 + 0x8880) : 0;
+        put16(list, (uint16_t)(i * 4), offset);
+        put16(list, (uint16_t)(i * 4 + 2), a ? armySegment : 0);
     }
-    for (int16_t k = (int16_t)(word16(armyCount, 0) - 1); k >= 0; k--) {
-        const uint8_t *a = armies + (uint16_t)(k * 0x16);
-        uint16_t offset = (uint16_t)(k * 0x16 + 0x8880);
-
-        if (word16(a, 0) != (uint16_t)x || word16(a, 2) != (uint16_t)y || *outCount >= 8)
-            continue;
-        put16(list, (uint16_t)(*outCount * 4), offset);
-        put16(list, (uint16_t)(*outCount * 4 + 2), armySegment);
-        int16_t type = (int8_t)a[5];
-        if (type == 0xf)
-            type = 8;
-        if (best == NULL ||
-            (int8_t)typeTable[(uint16_t)(type * 0x1d + (int8_t)best[4])] > bestValue) {
-            best = a;
-            bestOffset = offset;
-            bestValue = (int8_t)typeTable[(uint16_t)(type * 0x1d + (int8_t)a[4])];
-        }
-        ++*outCount;
-    }
-    return best ? ((uint32_t)armySegment << 16) | bestOffset : 0;
+    return best ? ((uint32_t)armySegment << 16) | (uint16_t)((best - b->armies) * 0x16 + 0x8880) : 0;
 }
 
 /* 1.02 1b62:0cde (find_available_army_group_id): the lowest group id from 1 to 254 that no army of the current
@@ -140,23 +135,15 @@ uint32_t w2c_armiesAtTileBlock(int16_t x, int16_t y, int16_t *outCount, uint8_t 
    slotOne models that word (it starts 0 and, once an army of group 1 is seen, stays 1). */
 int16_t w2c_freeArmyGroupIdBlock(const uint8_t *side, const uint8_t *armyCount, const uint8_t *armies)
 {
-    static uint16_t slotOne;
-    uint16_t used[256] = {0};
+    static uint16_t slotOne = 1;
+    W2cBridge *b = w2c_bridgeReset();
+    int16_t id;
 
-    used[1] = slotOne;
-
-    for (int16_t k = (int16_t)(word16(armyCount, 0) - 1); k >= 0; k--) {
-        const uint8_t *a = armies + (uint16_t)(k * 0x16);
-
-        if ((int16_t)(int8_t)a[5] == (int16_t)word16(side, 0) && (int16_t)word16(a, 0) >= 0)
-            used[a[0x11]] = 1;
-    }
-    slotOne = used[1];
-    for (int16_t id = 1; id < 255; id++) {
-        if (used[id] == 0)
-            return id;
-    }
-    return 0;
+    w2c_bridgeArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
+    b->rules.current_side = w2c_bridgeWord(side, 0);
+    id = w2c_freeArmyGroupId(&b->turn, (int16_t)slotOne);
+    slotOne = id != 1;
+    return id;
 }
 
 /* 1.02 1c8c:0963 (project_route): expands the direction bytes at path (ended by 0xff, at most 200) from (x, y)
@@ -167,19 +154,18 @@ int16_t w2c_freeArmyGroupIdBlock(const uint8_t *side, const uint8_t *armyCount, 
 void w2c_projectRouteBlock(int16_t x, int16_t y, const uint8_t *path, const uint8_t *dirs, uint8_t *count,
                            uint8_t *route)
 {
-    int16_t n = 0;
+    W2cRoutePreview preview;
+    W2cPoint start;
 
-    while (n < 200 && path[n] != 0xff) {
-        x = (int16_t)(x + (int16_t)word16(dirs, (uint16_t)(path[n] * 2)));
-        y = (int16_t)(y + (int16_t)word16(dirs, (uint16_t)(0x10 + path[n] * 2)));
-        put16(route, (uint16_t)(4 + n * 4), (uint16_t)x);
-        put16(route, (uint16_t)(6 + n * 4), (uint16_t)y);
-        n++;
-    }
-    put16(count, 2, 0);
-    put16(count, 0, (uint16_t)n);
-    put16(route, 0, (uint16_t)x);
-    put16(route, 2, (uint16_t)y);
+    (void)dirs;
+    start.x = x;
+    start.y = y;
+    w2c_projectRoute(&preview, start, path);
+    for (int i = 0; i < preview.count; i++)
+        w2c_bridgePutPoint(route, (unsigned)(4 + i * 4), preview.points[i]);
+    w2c_bridgePut(count, 2, preview.cursor);
+    w2c_bridgePut(count, 0, preview.count);
+    w2c_bridgePutPoint(route, 0, preview.endpoint);
 }
 
 /* 1.02 66d4:08b4 (count_hero_flight_items): lists the hero's carried items (796c:03d9, mode 2) and counts those

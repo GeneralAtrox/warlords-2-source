@@ -1,5 +1,13 @@
 #include "pilot_aa2.h"
 #include <math.h>
+#include <string.h>
+
+#include "image_bridge.h"
+
+static W2cSelectedArmy *aa2_live(W2cBridge *b, const uint8_t *cell)
+{
+    return &b->armies[(uint16_t)(aa2_word(cell, 0) - AA2_ARMY_BASE) / 0x16];
+}
 
 /* 1.02 1a8b:0ae4 (direction_between): the compass direction from (x1,y1) to (x2,y2): 0 up, 1 up-right, 2 right,
    3 down-right, 4 down, 5 down-left, 6 left, 7 up-left, 0xff when the points coincide. */
@@ -31,16 +39,16 @@ int16_t w2c_lordsDistanceBlock(int16_t x1, int16_t y1, int16_t x2, int16_t y2)
    mode (ds:0x5dc4) is 1, or clear when it is 2. */
 void w2c_spendSeaChangeMovesBlock(const uint8_t *selection, const uint8_t *seaChange, uint8_t *armies)
 {
-    for (int i = 7; i >= 0; i--) {
-        const uint8_t *cell = selection + i * 4;
-        if (aa2_far_null(cell))
-            continue;
-        uint16_t mode = aa2_word(seaChange, 0);
-        uint8_t *army = aa2_army(armies, cell);
-        int flagged = (aa2_word(army, 0xc) & 0x1000) != 0;
-        if ((mode == 1 && flagged) || (mode == 2 && !flagged))
-            army[7] = 0;
-    }
+    W2cBridge *b = w2c_bridgeReset();
+
+    w2c_bridgeArmiesIn(b, 8, armies);
+    for (int i = 0; i < 8; i++)
+        b->selection.armies[i] = aa2_far_null(selection + i * 4) ? NULL : aa2_live(b, selection + i * 4);
+    b->world.sea_change = (int16_t)aa2_word(seaChange, 0);
+    /* Slot 8 of the selection list is the next field; a loop that reads it dereferences this poisoned pointer. */
+    memset(&b->selection.status, 0x5a, sizeof(W2cSelectedArmy *));
+    w2c_spendSeaChangeMoves(&b->world);
+    w2c_bridgeArmiesOut(b, 8, armies);
 }
 
 /* 1.02 1b62:01a7 (find_army_and_clear_empty_tile_flags): the army record (as its offset in the armies segment,
@@ -49,48 +57,32 @@ void w2c_spendSeaChangeMovesBlock(const uint8_t *selection, const uint8_t *seaCh
 uint16_t w2c_updateVacatedTileBlock(int16_t x, int16_t y, uint8_t *tiles, const uint8_t *armyCount,
                                     const uint8_t *armies)
 {
-    uint16_t found = 0;
-    int16_t seen = 0;
-    int16_t i = (int16_t)aa2_word(armyCount, 0);
+    W2cBridge *b = w2c_bridgeReset();
+    W2cPoint tile;
+    const W2cSelectedArmy *found;
 
-    while (i-- != 0) {
-        const uint8_t *army = armies + i * 0x16;
-        if ((int16_t)aa2_word(army, 0) == x && (int16_t)aa2_word(army, 2) == y) {
-            seen++;
-            found = (uint16_t)(AA2_ARMY_BASE + i * 0x16);
-        }
-    }
-    if (seen == 0) {
-        uint16_t at = (uint16_t)(y * 0xe0 + x * 2 + 1);
-        tiles[at] &= 0xef;
-        tiles[at] &= 0xdf;
-    }
-    return found;
+    tile.x = x;
+    tile.y = y;
+    w2c_bridgeArmiesIn(b, (int16_t)aa2_word(armyCount, 0), armies);
+    for (int i = 0; i < 4 * W2C_MAP_WIDTH; i++)
+        b->tiles[i] = aa2_word(tiles, (uint16_t)(i * 2));
+    found = w2c_updateVacatedTile(&b->world, tile);
+    for (int i = 0; i < 4 * W2C_MAP_WIDTH; i++)
+        aa2_put(tiles, (uint16_t)(i * 2), b->tiles[i]);
+    return found ? (uint16_t)(AA2_ARMY_BASE + (found - b->armies) * 0x16) : 0;
 }
 
 /* 1.02 1b62:0d85 (clear_single_member_army_groups): army group ids 2..254 (byte +0x11 of the 22-byte record) that
    exactly one on-map (x >= 0) army of the current side (3c04:0x110, against owner byte +5) uses are cleared to 0. */
 void w2c_clearSingleArmyGroupsBlock(const uint8_t *side, const uint8_t *armyCount, uint8_t *armies)
 {
-    int16_t members[255];
-    int16_t current = (int16_t)aa2_word(side, 0);
+    W2cBridge *b = w2c_bridgeReset();
+    int16_t count = (int16_t)aa2_word(armyCount, 0);
 
-    for (int g = 2; g < 0xff; g++)
-        members[g] = 0;
-    for (int16_t i = (int16_t)aa2_word(armyCount, 0); i-- != 0;) {
-        const uint8_t *army = armies + i * 0x16;
-        if ((int8_t)army[5] == current && (int16_t)aa2_word(army, 0) >= 0 && army[0x11] >= 2)
-            members[army[0x11]]++;
-    }
-    for (int g = 2; g < 0xff; g++) {
-        if (members[g] != 1)
-            continue;
-        for (int16_t i = (int16_t)aa2_word(armyCount, 0); i-- != 0;) {
-            uint8_t *army = armies + i * 0x16;
-            if ((int8_t)army[5] == current && (int16_t)aa2_word(army, 0) >= 0 && army[0x11] == g)
-                army[0x11] = 0;
-        }
-    }
+    w2c_bridgeArmiesIn(b, count, armies);
+    b->rules.current_side = (int16_t)aa2_word(side, 0);
+    w2c_clearSingleArmyGroups(&b->turn);
+    w2c_bridgeArmiesOut(b, count, armies);
 }
 
 /* 1.02 1c8c:07fa (selected_units_can_fly): whether the chosen armies (far pointer cells in `pointers`, taken where

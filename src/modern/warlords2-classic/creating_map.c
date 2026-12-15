@@ -106,12 +106,12 @@ W2cScreenResult w2c_runCreatingMap(W2cUi *ui, W2cNewGame *game)
     if (!w2c_scnCheckMap(ui->install, game)) goto done;
     result = W2C_SCREEN_CLOSED;
     if (!step(ui, 60, STEP_MS)) goto done;
-    w2c_scnResetCities(game);
+    /* 623c:0000, and the "Not used" sides 7bab:0194 marks after the
+     * scroll's last step: they touch different bytes and nothing between
+     * reads them, so the core does both here. */
+    w2c_prepareScenarioData(game->scenario_data);
     if (!step(ui, 100, 10 * TICK_MS) || !creating(ui)) goto done;
-    w2c_scnMarkUnused(game);
-    w2c_newGameDecodeSides(game);
-    game->all_computer = w2c_scnWord(game, W2C_SCN_ALL_COMPUTER);
-    game->loaded = 1;
+    w2c_newGameAdopt(game);
     result = W2C_SCREEN_DONE;
 done:
     if (result == W2C_SCREEN_MISSING)

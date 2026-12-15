@@ -40,28 +40,6 @@ int w2c_scnCheckMap(const char *install, const W2cNewGame *game)
            file_size(install, game->record.scenario, "RD", NULL, 0) >= 0x4440;
 }
 
-void w2c_scnResetCities(W2cNewGame *game)
-{
-    static const int bytes[] = {0x15a9, 0x15aa, 0x15ab, 0x15ad, 0x15b4, 0x15b5};
-    static const int words[] = {0x15ae, 0x15b0, 0x15b2, 0x15b6, 0x15b8, 0x15ba, 0x15bc};
-    uint8_t *s = game->scenario_data;
-    for (int i = 99; i >= 0; --i) {
-        int at = i * 0x41;
-        for (size_t k = 0; k < sizeof(bytes) / sizeof(bytes[0]); ++k) s[at + bytes[k]] = 0;
-        for (size_t k = 0; k < sizeof(words) / sizeof(words[0]); ++k) w2c_scnSetWord(game, at + words[k], 0);
-        s[at + 0x15ac] = s[at + 0x1592];
-    }
-}
-
-void w2c_scnMarkUnused(W2cNewGame *game)
-{
-    for (int i = 0; i < W2C_SIDES; ++i) {
-        if (w2c_scnWord(game, 0x137 + 2 * i)) continue;
-        memcpy(game->scenario_data + i * 0x14, "Not used", 9);
-        w2c_scnSetWord(game, 0xc0 + 2 * i, 3);
-    }
-}
-
 int w2c_scnCityAt(const W2cNewGame *game, int x, int y)
 {
     int count = w2c_scnWord(game, W2C_SCN_CITY_COUNT);

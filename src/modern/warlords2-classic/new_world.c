@@ -12,9 +12,8 @@ void w2c_resetScenarioCities(uint8_t scenario[12001])
     }
 }
 
-void w2c_prepareScenarioData(uint8_t scenario[12001])
+void w2c_markUnusedSides(uint8_t scenario[12001])
 {
-    w2c_resetScenarioCities(scenario);
     for (int i = 0; i < 8; ++i) {
         if (scenario[0x137 + 2 * i] || scenario[0x138 + 2 * i])
             continue;
@@ -22,6 +21,12 @@ void w2c_prepareScenarioData(uint8_t scenario[12001])
         scenario[0xc0 + 2 * i] = 3;
         scenario[0xc1 + 2 * i] = 0;
     }
+}
+
+void w2c_prepareScenarioData(uint8_t scenario[12001])
+{
+    w2c_resetScenarioCities(scenario);
+    w2c_markUnusedSides(scenario);
 }
 
 void w2c_initSeen(W2cStartup *start, W2cNewWorld *world)

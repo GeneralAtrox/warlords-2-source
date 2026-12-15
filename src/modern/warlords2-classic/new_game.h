@@ -66,10 +66,13 @@ typedef struct {
     W2cRandom random_state;     /* the original's dice: quotes, random characters */
 } W2cNewGame;
 
-/* Reads <scenario>\<scenario>.SCN of game->record into scenario_data as
- * 7bab:0194 does (sides the scenario lacks become "Not used", level 3) and
- * decodes the side fields into sides[]. Returns 0 if the file can't be read. */
+/* Reads <scenario>\<scenario>.SCN of game->record as 7bab:0194 does: the
+ * whole 12001 bytes (w2c_scnRead), then the core's w2c_prepareScenarioData
+ * (city reset, "Not used" sides), then adopts it. Returns 0 if the file can't
+ * be read whole. */
 int w2c_newGameLoad(const char *install, W2cNewGame *game);
+/* sides[] and all_computer from scenario_data; marks the game loaded. */
+void w2c_newGameAdopt(W2cNewGame *game);
 /* sides[] from the side fields of scenario_data. */
 void w2c_newGameDecodeSides(W2cNewGame *game);
 

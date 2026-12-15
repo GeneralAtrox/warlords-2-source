@@ -26,11 +26,8 @@ int w2c_scnRead(const char *install, W2cNewGame *game);
 /* 7ba0:0328: <scn>\<scn>.MAP (34944 bytes) and .RD (17472 bytes). They are
  * the game screen's; here they are only checked to be there and whole. */
 int w2c_scnCheckMap(const char *install, const W2cNewGame *game);
-/* 623c:0000: clears the play fields of the 100 city records and copies each
- * city's owner (+0x15) into +0x2f. */
-void w2c_scnResetCities(W2cNewGame *game);
-/* 7ba0:0199 end: sides the scenario lacks are named "Not used", level 3. */
-void w2c_scnMarkUnused(W2cNewGame *game);
+/* The city reset (623c:0000) and the "Not used" sides after the read are the
+ * core's w2c_prepareScenarioData (new_world.h), shared with W2START. */
 /* city_at (1.02a 8287:044a): the city whose top-left is at or one up-left
  * of (x, y), or -1. */
 int w2c_scnCityAt(const W2cNewGame *game, int x, int y);

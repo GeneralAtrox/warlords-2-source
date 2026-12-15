@@ -13,6 +13,10 @@ typedef struct W2cNewWorld {
 } W2cNewWorld;
 
 void w2c_resetScenarioCities(uint8_t scenario[12001]);
+/* 7bab:0194 end: each side the scenario lacks (word 0x137+2i zero) is named
+ * "Not used" (strcpy: the rest of its 20 bytes stays) at level 3. */
+void w2c_markUnusedSides(uint8_t scenario[12001]);
+/* After 7bab:0194's read: 623c:0000 on the cities, then the unused sides. */
 void w2c_prepareScenarioData(uint8_t scenario[12001]);
 
 void w2c_initSeen(W2cStartup *start, W2cNewWorld *world);

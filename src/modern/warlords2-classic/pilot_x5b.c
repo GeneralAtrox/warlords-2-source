@@ -1,4 +1,7 @@
 #include "pilot_x5.h"
+#include "computer.h"
+#include "image_bridge_g3.h"
+#include "image_bridge_g1.h"
 
 #include "pilot_c.h"
 #include "pilot_q.h"
@@ -37,52 +40,57 @@ static void putArmyPointer(uint8_t *slot, uint16_t i)
    the army gets kind in the low nibble of +0xe, (index & 0x7f) << 1 in the bits above bit 0 of +0xf and the
    group number in +0x11, and 623c:0c7e sets its destination. Flag bits 0x80 and 0x20 of +0xc are cleared and
    flags are or-ed in. The stack movement mode (1c8c:0529) runs last; returns 1. */
-int16_t w2c_issueCityOrderBlock(const int16_t *party, int16_t kind, int16_t index, int16_t flags,
-                                const uint8_t *side, const uint8_t *types, uint8_t *armies,
-                                const uint8_t *cities, const uint8_t *items, const uint8_t *sites,
-                                uint8_t *state)
+int16_t w2c_issueRosterOrderBlock(const int16_t *party, int16_t kind, int16_t index, int16_t flags,
+                                  const uint8_t *side, const uint8_t *types, uint8_t *armies,
+                                  const uint8_t *cities, const uint8_t *items, const uint8_t *sites,
+                                  uint8_t *state, const uint8_t *armyCount, const uint8_t *levels,
+                                  const uint8_t *units, uint8_t *modes, uint8_t *multiple, uint8_t *preview)
 {
-    const uint8_t *table = types + (uint16_t)(w2c_armyTypeRecordOffset((int16_t)word16(side, 0)) - 0x60b);
-    int16_t best = -1;
-    int16_t group = 0;
-    int16_t count = 0;
-    int16_t slot;
-
-    for (slot = 0; slot < 8; slot++) {
-        if (party[slot] != -1)
-            count++;
+    /* modes is ds:0x5dfa (bonus, status), multiple ds:0x2bda and preview ds:0x2ea6 (route count, cursor, affordable
+       steps), all set by the stack movement mode. */
+    W2cBridge *b = w2c_bridgeReset();
+    W2cSelection *s = &b->selection;
+    int roster[8];
+    int16_t result;
+    w2c_g1CitiesIn(b, 6, cities);
+    w2c_g1SitesIn(b, 6, sites);
+    for (int i = 0; i < 6; ++i) {
+        b->items[i].x = w2c_bridgeWord(items, (unsigned)(29 * i));
+        b->items[i].y = w2c_bridgeWord(items, (unsigned)(29 * i + 2));
     }
-    if (count == 0)
+    b->rules.current_side = w2c_bridgeWord(side, 0);
+    w2c_bridgeArmiesIn(b, 8, armies);
+    b->world.army_count = w2c_bridgeWord(armyCount, 0);
+    b->world.strength = (const int8_t *)types;
+    w2c_bridgeWords8(b->turn.levels, levels);
+    w2c_g3TraitsIn(b, units);
+    s->leader = &b->armies[armyOffset(state + 0x64) / W2C_BRIDGE_ARMY];
+    for (int i = 0; i < 8; ++i)
+        roster[i] = party[i];
+    result = (int16_t)w2c_issueRosterOrder(&b->turn, roster, 8, kind, index, (uint16_t)flags);
+    w2c_bridgeArmiesOut(b, 8, armies);
+    if (result == 0)
         return 0;
-    if (count > 1)
-        group = W2C_CALL(w2c_freeGroupNumberBlocks)();
-    for (slot = 0; slot < 8; slot++) {
-        uint16_t i = (uint16_t)party[slot];
-        uint8_t *army;
-
-        if (i == 0xffff) {
-            put16(state, (uint16_t)(0x40 + 4 * slot), 0);
-            put16(state, (uint16_t)(0x42 + 4 * slot), 0);
-            continue;
-        }
-        army = armies + (uint16_t)(i * 0x16);
-        putArmyPointer(state + 0x40 + 4 * slot, i);
-        if ((int8_t)table[(int8_t)army[4]] > (int8_t)best) {
-            best = (int8_t)table[(int8_t)army[4]];
-            putArmyPointer(state + 0x64, i);
-        }
-        if (kind != -1) {
-            army[0xe] = (uint8_t)((army[0xe] & 0xf0) | (kind & 0xf));
-            army[0xf] = (uint8_t)((army[0xf] & 1) | ((index & 0x7f) << 1));
-            army[0x11] = (uint8_t)group;
-            w2c_setArmyOrderTargetBlock(army, kind, index, side, cities, items, sites);
-        }
-        put16(army, 0xc, (uint16_t)(word16(army, 0xc) & 0xff5f));
-        if (flags != 0)
-            put16(army, 0xc, (uint16_t)(word16(army, 0xc) | (uint16_t)flags));
+    for (int i = 0; i < 8; ++i) {
+        if (s->armies[i])
+            putArmyPointer(state + 0x40 + 4 * i, (uint16_t)(s->armies[i] - b->armies));
+        else
+            put16(state, (uint16_t)(0x40 + 4 * i), 0), put16(state, (uint16_t)(0x42 + 4 * i), 0);
     }
-    W2C_CALL(w2c_stackMovementModeBlocks)();
-    return 1;
+    putArmyPointer(state + 0x64, (uint16_t)(s->leader - b->armies));
+    if (b->turn.selected_hero)
+        putArmyPointer(state + 0x60, (uint16_t)(b->turn.selected_hero - b->armies));
+    else
+        put16(state, 0x60, 0), put16(state, 0x62, 0);
+    put16(state, 0, (uint16_t)b->world.group_count);
+    put16(state, 2, (uint16_t)s->group_movement_points);
+    put16(modes, 0, (uint16_t)s->bonus);
+    put16(modes, 2, (uint16_t)s->status);
+    put16(multiple, 0, (uint16_t)s->multiple);
+    put16(preview, 0, (uint16_t)s->preview.count);
+    put16(preview, 2, (uint16_t)s->preview.cursor);
+    put16(preview, 4, (uint16_t)s->preview.affordable);
+    return result;
 }
 
 /* 1.02 89e0:0d30 (build_tile_army_group_list): fills the group panel (block panel at ds:0x6830, its row count ds:0x30f6)

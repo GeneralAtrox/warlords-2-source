@@ -933,7 +933,7 @@ warlords2-classic	1.02	623c:010b	FUN_623c_010b			w2c_allocateCityRegions	653
 warlords2-classic	1.02	623c:0398	FUN_623c_0398			w2c_buildCityNeighbours	945
 warlords2-classic	1.02	623c:0749	FUN_623c_0749			w2c_selectCityNeighbours	734
 warlords2-classic	1.02	623c:0a27	FUN_623c_0a27			w2c_nearestRegionCity	192
-warlords2-classic	1.02	623c:0ae7	FUN_623c_0ae7			w2c_issueCityOrder	407
+warlords2-classic	1.02	623c:0ae7	FUN_623c_0ae7			w2c_issueRosterOrder	407
 warlords2-classic	1.02	623c:0c7e	FUN_623c_0c7e			w2c_setArmyOrderTarget	266
 warlords2-classic	1.02	623c:0d88	FUN_623c_0d88			w2c_stepCellsTowardLimits	33
 warlords2-classic	1.02	623c:0da9	save_ai_data				86
@@ -2532,7 +2532,7 @@ warlords2-classic	1.02a	61ff:010b	FUN_61ff_010b			w2c_allocateCityRegions	653
 warlords2-classic	1.02a	61ff:0398	FUN_61ff_0398			w2c_buildCityNeighbours	945
 warlords2-classic	1.02a	61ff:0749	FUN_61ff_0749			w2c_selectCityNeighbours	734
 warlords2-classic	1.02a	61ff:0a27	FUN_61ff_0a27			w2c_nearestRegionCity	192
-warlords2-classic	1.02a	61ff:0ae7	FUN_61ff_0ae7			w2c_issueCityOrder	407
+warlords2-classic	1.02a	61ff:0ae7	FUN_61ff_0ae7			w2c_issueRosterOrder	407
 warlords2-classic	1.02a	61ff:0c7e	FUN_61ff_0c7e			w2c_setArmyOrderTarget	266
 warlords2-classic	1.02a	61ff:0d88	FUN_61ff_0d88			w2c_stepCellsTowardLimits	33
 warlords2-classic	1.02a	61ff:0da9	FUN_61ff_0da9				86
@@ -4157,7 +4157,7 @@ warlords2-classic	1.11	6470:010b	FUN_6470_010b			w2c_allocateCityRegions	653
 warlords2-classic	1.11	6470:0398	FUN_6470_0398			w2c_buildCityNeighbours	945
 warlords2-classic	1.11	6470:0749	FUN_6470_0749			w2c_selectCityNeighbours	734
 warlords2-classic	1.11	6470:0a27	FUN_6470_0a27			w2c_nearestRegionCity	192
-warlords2-classic	1.11	6470:0ae7	FUN_6470_0ae7			w2c_issueCityOrder	407
+warlords2-classic	1.11	6470:0ae7	FUN_6470_0ae7			w2c_issueRosterOrder	407
 warlords2-classic	1.11	6470:0c7e	FUN_6470_0c7e			w2c_setArmyOrderTarget	266
 warlords2-classic	1.11	6470:0d88	FUN_6470_0d88			w2c_stepCellsTowardLimits	33
 warlords2-classic	1.11	6470:0da9	FUN_6470_0da9				86

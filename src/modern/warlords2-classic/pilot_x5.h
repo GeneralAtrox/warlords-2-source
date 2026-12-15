@@ -27,10 +27,11 @@ uint16_t w2c_nextComputerArmyBlock(const uint8_t *armies, const uint8_t *armyCou
 /* 8c07:0955: marks the selected armies and keeps the selected hero. */
 int16_t w2c_activateSelectedArmiesBlock(int16_t mode, uint8_t *activeMode, uint8_t *state, uint8_t *armies);
 /* 623c:0ae7: gives the armies of party an order; returns 0 for an empty party, else 1. state is the block at ds:0x5dfe. */
-int16_t w2c_issueCityOrderBlock(const int16_t *party, int16_t kind, int16_t index, int16_t flags,
-                                const uint8_t *side, const uint8_t *types, uint8_t *armies,
-                                const uint8_t *cities, const uint8_t *items, const uint8_t *sites,
-                                uint8_t *state);
+int16_t w2c_issueRosterOrderBlock(const int16_t *party, int16_t kind, int16_t index, int16_t flags,
+                                  const uint8_t *side, const uint8_t *types, uint8_t *armies,
+                                  const uint8_t *cities, const uint8_t *items, const uint8_t *sites,
+                                  uint8_t *state, const uint8_t *armyCount, const uint8_t *levels,
+                                  const uint8_t *units, uint8_t *modes, uint8_t *multiple, uint8_t *preview);
 /* 89e0:0d30: fills the group panel from the armies on the current army's tile. */
 void w2c_openGroupPanelBlock(const uint8_t *twoMarked, uint8_t *state, uint8_t *panel, uint8_t *panelCount,
                              const uint8_t *side, const uint8_t *types, uint8_t *armies);

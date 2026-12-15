@@ -70,13 +70,21 @@ void w2c_setArmyOrderTarget(W2cTurn *t, W2cSelectedArmy *a, int order, int targe
 }
 
 
+/* 1.02 623c:0ae7: a roster entry of -1 leaves its selection slot empty and an empty roster changes nothing; order -1
+ * keeps each army's order. The leader is the first army of the highest grade. */
 int w2c_issueRosterOrder(W2cTurn *t, const int *roster, int count, int order, int target, uint16_t flags)
 {
     W2cSelection *s = t->world->selection;
-    int best = -1;
-    int group = count > 1 ? w2c_freeArmyGroupId(t, 0) : 0;
+    int best = -1, members = 0;
+    for (int i = 0; i < count; ++i)
+        members += roster[i] >= 0;
+    if (!members)
+        return 0;
+    int group = members > 1 ? w2c_freeArmyGroupId(t, 0) : 0;
     memset(s->armies, 0, sizeof(s->armies));
     for (int i = 0; i < count; ++i) {
+        if (roster[i] < 0)
+            continue;
         W2cSelectedArmy *a = &t->world->armies[roster[i]];
         s->armies[i] = a;
         int score = grade(t, a);
@@ -84,10 +92,12 @@ int w2c_issueRosterOrder(W2cTurn *t, const int *roster, int count, int order, in
             best = score;
             s->leader = a;
         }
-        a->orders = (uint8_t)((a->orders & 0xf0) | order);
-        a->vector = (uint8_t)((a->vector & 1) | (target << 1));
-        a->reserved = (uint8_t)group;
-        w2c_setArmyOrderTarget(t, a, order, target);
+        if (order != -1) {
+            a->orders = (uint8_t)((a->orders & 0xf0) | (order & 15));
+            a->vector = (uint8_t)((a->vector & 1) | ((target & 0x7f) << 1));
+            a->reserved = (uint8_t)group;
+            w2c_setArmyOrderTarget(t, a, order, target);
+        }
         a->flags = (a->flags & (uint16_t)~0xa0) | flags;
     }
     if (!s->leader)

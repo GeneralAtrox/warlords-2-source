@@ -1,4 +1,5 @@
 #include "pilot_aa4.h"
+#include "image_bridge_g3.h"
 #include <string.h>
 #include "image_bridge_g5.h"
 
@@ -80,126 +81,15 @@ int16_t w2c_wantedGarrisonBlock(int16_t city, const uint8_t *side, const uint8_t
    speed +0x58, flags +0x5a) sets a minimum speed and an air-only flag. Each round picks the highest scored
    army (strength +8 plus a bonus for the first of each specialty not yet used, heroes first) that is fast
    enough (+6) and, when air-only, a flier or hero; unfit ones are taken only when no fit one remains. */
-int16_t w2c_rankGarrisonBlock(int16_t city, int16_t count, int16_t *input, int16_t *sorted,
-                              const uint8_t *frontTable, const uint8_t *ai, const uint8_t *units,
-                              const uint8_t *armies)
+int16_t w2c_rankGarrisonBlock(int16_t city, int16_t count, int16_t *input, int16_t *sorted, const uint8_t *ai,
+                              const uint8_t *units, const uint8_t *armies)
 {
-    int16_t front = count < 13 ? (int8_t)frontTable[(uint16_t)count] : 8;
-    int16_t placed = 0, minSpeed = 0, eligible = 0, airOnly = 0, used = 0, reserve;
-
-    if (ai[(uint16_t)(0x56 + city)] == 7) {
-        int16_t fliers = 0, heroes = 0;
-        for (int16_t i = count; i-- > 0;) {
-            const uint8_t *army;
-            if (input[i] == -1)
-                continue;
-            army = armies + (uint16_t)(input[i] * 0x16);
-            if (army[4] == 0x1c)
-                ++heroes;
-            else if (units[(uint16_t)((int8_t)army[4] * 6)] != 0 && ((int8_t)army[8] >= 4 || fliers == 0))
-                ++fliers;
-        }
-        if (fliers && heroes)
-            fliers += heroes;
-        if ((fliers >= 4 && count <= 16) || (fliers >= 3 && count <= 8))
-            airOnly = 1;
-        for (int16_t plan = 4; plan-- > 0;) {
-            const uint8_t *record = ai + (uint16_t)(plan * 0x5c);
-            if (word16(record, 0x24c) == 0 || (int16_t)word16(record, 0x250) != city)
-                continue;
-            if (word16(record, 0x2a6) & 0x10)
-                minSpeed = 12;
-            else if (word16(record, 0x2a6) & 8)
-                minSpeed = 16;
-            else
-                minSpeed = (int16_t)word16(record, 0x2a4);
-            if (word16(record, 0x2a6) & 0x20)
-                airOnly = 1;
-        }
-    }
-    reserve = (int16_t)(3 - ai[(uint16_t)(0xba + city)] / 3);
-    if (reserve > 0 && reserve < count && count - front < reserve)
-        front = (int16_t)(count - reserve);
-    for (;;) {
-        int16_t bestFit = -1, scoreFit = -1, bestOther = -1, scoreOther = -1, pick;
-        for (int16_t j = count; j-- > 0;) {
-            const uint8_t *army, *unit;
-            int16_t value, kind;
-            if (input[j] == -1)
-                continue;
-            army = armies + (uint16_t)(input[j] * 0x16);
-            unit = units + (uint16_t)((int8_t)army[4] * 6);
-            value = (int8_t)army[8];
-            if (placed >= front) {
-                used = 0xfff;
-            } else {
-                kind = (int8_t)unit[5];
-                if (!(used & 1) && army[4] == 0x1c)
-                    value += 1000;
-                else if ((int8_t)army[6] < minSpeed)
-                    ;
-                else if (!(used & 0x10) && unit[0] != 0)
-                    value += 900;
-                else if (airOnly)
-                    ;
-                else if (!(used & 2) && kind == 2)
-                    value += 800;
-                else if (!(used & 4) && kind == 3)
-                    value += 700;
-                else if (!(used & 0x80) && unit[4] != 0)
-                    value += 600;
-                else if (!(used & 8) && kind == 1)
-                    value += 500;
-                else if (!(used & 0x20) && unit[1] != 0)
-                    value += 400;
-                else if (!(used & 0x40) && unit[2] != 0)
-                    value += 300;
-            }
-            if ((used & 1) && army[4] == 0x1c)
-                value = 1;
-            if ((used & 0x80) && unit[4] != 0)
-                value = 2;
-            if ((int8_t)army[6] < minSpeed || (airOnly && unit[0] == 0 && army[4] != 0x1c)) {
-                if (value > scoreOther) {
-                    scoreOther = value;
-                    bestOther = j;
-                }
-            } else if (value > scoreFit) {
-                scoreFit = value;
-                bestFit = j;
-            }
-        }
-        if (bestOther == -1 && bestFit == -1)
-            break;
-        pick = bestFit != -1 ? bestFit : bestOther;
-        if (used != 0xfff) {
-            const uint8_t *army = armies + (uint16_t)(input[pick] * 0x16);
-            const uint8_t *unit = units + (uint16_t)((int8_t)army[4] * 6);
-            if (army[4] == 0x1c) {
-                used |= 1;
-            } else {
-                if ((int8_t)unit[5] == 2)
-                    used |= 2;
-                if ((int8_t)unit[5] == 3)
-                    used |= 4;
-                if (unit[0] != 0)
-                    used |= 0x10;
-                if (unit[4] != 0)
-                    used |= 0x80;
-                if ((int8_t)unit[5] == 1)
-                    used |= 8;
-                if (unit[1] != 0)
-                    used |= 0x20;
-                if (unit[2] != 0)
-                    used |= 0x40;
-            }
-        }
-        sorted[placed++] = input[pick];
-        input[pick] = -1;
-        if (bestFit != -1)
-            ++eligible;
-    }
-    return front < eligible ? front : eligible;
+    /* The front sizes (ds:0x824) are the original's own data; the live table holds the same values. */
+    W2cG5 *g = w2c_g5Reset();
+    w2c_g5PlayerIn(g, 0, ai);
+    w2c_g3TraitsIn(g->b, units);
+    w2c_bridgeArmiesIn(g->b, 10, armies);
+    return (int16_t)w2c_rankGarrison(&g->b->turn, city, count, input, sorted);
 }
 
 /* 1.02 5ad0:0f3c (ai_choose_rescue_city): the city a stranded party of `partySize` should go to. The path

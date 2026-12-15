@@ -1,6 +1,8 @@
 #include "pilot_z.h"
 #include "pilot_zw.h"
 #include "image_bridge.h"
+#include "image_bridge_g1.h"
+#include "recruitment.h"
 
 /* 796c:03d9 (list_carried_items) runs as the original (its hook is defined in pilot_r.c): mode 2 lists the items a hero carries into the count word
    at ds:0x482e and the id list at ds:0x4bfc, and their names into ds:0x483c. */
@@ -19,14 +21,10 @@ void w2c_addArmyStrengthBlock(uint8_t *army, int8_t amount)
    movement (+7) to 0. */
 void w2c_releaseArmyBlock(uint8_t *army)
 {
-    army[4] = 0xff;
-    army[5] = 0xff;
-    zPut(army, 0, -1);
-    zPut(army, 2, -1);
-    army[0xe] &= 0x80;
-    army[0xf] &= 1;
-    army[0x10] = 0xff;
-    army[7] = 0;
+    W2cSelectedArmy a;
+    w2c_bridgeArmyIn(&a, army);
+    w2c_releaseArmy(&a);
+    w2c_bridgeArmyOut(&a, army);
 }
 
 /* 1.02 828e:044a (city_at): the first city whose 2x2 footprint holds (x, y), else -1. cities is the block at

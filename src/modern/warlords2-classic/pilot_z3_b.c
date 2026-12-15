@@ -1,5 +1,7 @@
 #include "pilot_z3.h"
 #include "pilot_zw.h"
+#include "image_bridge_g1.h"
+#include "startup.h"
 
 static const uint8_t *armyTypeRow(const uint8_t *table, int16_t type)
 {
@@ -24,30 +26,8 @@ static void swapPair(uint8_t *a, int16_t at)
    moves the four-byte columns at +0x16, +0x1a, +0x1e, +0x22 and +0x26 together. */
 void w2c_sortCityProductionBlock(int16_t city, uint8_t *cities, const uint8_t *armyTable)
 {
-    uint8_t *rec = cities + 2 + (uint16_t)(city * 0x41);
-    int16_t cost[4], n, i, k;
-    if ((int8_t)rec[0x16] < 0)
-        return;
-    for (n = 0; n < 4; n++) {
-        int16_t type = (int8_t)rec[0x16 + n], c = 0;
-        const uint8_t *row;
-        if (type < 0)
-            break;
-        row = armyTypeRow(armyTable, type);
-        if (row)
-            c = zSWord(row, 0x1e);
-        cost[n] = (int16_t)(c < 0 ? (uint16_t)(0 - (uint16_t)c) : c);
-    }
-    for (i = 1; i < n; i++) {
-        for (k = i; k > 0 && cost[k] < cost[k - 1]; k--) {
-            int16_t t = cost[k];
-            cost[k] = cost[k - 1];
-            cost[k - 1] = t;
-            swapPair(rec + 0x16, k);
-            swapPair(rec + 0x1a, k);
-            swapPair(rec + 0x1e, k);
-            swapPair(rec + 0x22, k);
-            swapPair(rec + 0x26, k);
-        }
-    }
+    W2cBridge *b = w2c_bridgeReset();
+    w2c_bridgeCitiesIn(b, cities);
+    w2c_sortCityProduction(&b->production[city], armyTable);
+    w2c_bridgeCitiesOut(b, cities);
 }

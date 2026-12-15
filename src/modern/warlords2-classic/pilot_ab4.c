@@ -1,6 +1,8 @@
 #include "pilot_ab4.h"
 
 #include <string.h>
+#include "image_bridge_g1.h"
+#include "startup.h"
 
 static uint16_t w16(const uint8_t *block, uint16_t at)
 {
@@ -179,29 +181,16 @@ void w2c_handleCityDeliveryClickBlock(int16_t x, int16_t y, int16_t button, cons
    62-byte record whose first word is id (of 29) to out; nothing is copied when none matches. */
 void w2c_armytypeLookupBlock(int16_t id, uint8_t *out, uint8_t **handle, uint8_t **pointer)
 {
-    int16_t i;
     *pointer = *handle;
-    for (i = 0; i < 0x1d; i++) {
-        if ((int16_t)w16(*pointer, (uint16_t)(i * 0x3e)) == id) {
-            memcpy(out, *pointer + (uint16_t)(i * 0x3e), 0x3e);
-            break;
-        }
-    }
+    w2c_armytypeLookup(*pointer, id, out);
 }
 
 /* 7715:0000 (build_army_move_flags): for each of the 29 army types copies six flag bytes of its type record (+0x36,
    +0x38, +0x3a, +0x3c, +0x30, +0x34) into the 6-byte rows at ds:0x45c4. */
 void w2c_buildArmyMoveFlagsBlock(uint8_t *flags, uint8_t **handle, uint8_t **pointer)
 {
-    static const uint8_t fields[6] = {0x36, 0x38, 0x3a, 0x3c, 0x30, 0x34};
-    uint8_t row[0x3e] = {0};
-    int16_t i, j;
-
-    for (i = 0; i < 0x1d; i++) {
-        w2c_armytypeLookupBlock(i, row, handle, pointer);
-        for (j = 0; j < 6; j++)
-            flags[(uint16_t)(i * 6 + j)] = row[fields[j]];
-    }
+    *pointer = *handle;
+    w2c_buildArmyMoveFlags(*pointer, flags);
 }
 
 /* 7087:1299 (FUN_7087_1299): puts army-type record typeIndex into the city's production slot (id, +0x18, +0x1a,

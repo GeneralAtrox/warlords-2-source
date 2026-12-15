@@ -3,6 +3,9 @@
 #include "pilot_p.h"
 #include "pilot_z.h"
 #include "pilot_zw.h"
+#include "image_bridge_g1.h"
+#include "turn.h"
+#include "startup.h"
 
 /* Original callees (hooks: nearestCity in pilot_zh.c, defined here: the other two). 828e:04fa picks the nearest
    city of an owner; 7563:0b47 (standard_planted_at) says whether the side's standard is planted and where;
@@ -118,14 +121,13 @@ void w2c_resetMovementBlock(const uint8_t *side, const uint8_t *armyCount, uint8
 void w2c_disembarkCityArmiesBlock(const uint8_t *side, const uint8_t *armyCount, uint8_t *armies,
                                   const uint8_t *cities)
 {
-    int16_t sd = zSWord(side, 0), i;
-    for (i = (int16_t)(zSWord(armyCount, 0) - 1); i >= 0; i--) {
-        uint8_t *a = armies + (uint16_t)(i * 0x16);
-        if ((int8_t)a[5] != sd || zWord(a, 0xc) == 0)
-            continue;
-        if (w2c_getCityAtBlock(zSWord(a, 0), zSWord(a, 2), cities) >= 0)
-            zPut(a, 0xc, (int16_t)(zWord(a, 0xc) & 0xefff));
-    }
+    W2cBridge *b = w2c_bridgeReset();
+    int16_t count = w2c_bridgeWord(armyCount, 0);
+    w2c_bridgeArmiesIn(b, count, armies);
+    w2c_bridgeCitiesIn(b, cities);
+    b->rules.current_side = w2c_bridgeWord(side, 0);
+    w2c_disembarkCityArmies(&b->turn);
+    w2c_bridgeArmiesOut(b, count, armies);
 }
 
 /* 1.02 8c07:0113 (reset_current_player_army_flags): clears flags 0x40 and 0x200 (+0xc) of every army whose owner
@@ -222,14 +224,8 @@ void w2c_fortifyStationaryArmiesBlock(const uint8_t *side, const uint8_t *armyCo
    6) or 0x80 + 2*(tile - 6) (tile 6 up; tile 15 counts as -1). */
 void w2c_setCityTilesBlock(const uint8_t *city, int16_t tile, uint8_t *map)
 {
-    uint16_t x = zWord(city, 0), y = zWord(city, 2), at;
-    int16_t base;
-    if (tile == 0xf)
-        tile = -1;
-    base = (int16_t)((tile >= 6 ? 0x80 : 0x62) + (tile >= 6 ? (int16_t)((tile - 6) * 2) : (int16_t)(tile * 2)));
-    at = (uint16_t)(y * 0xe0 + x * 2);
-    map[at] = (uint8_t)base;
-    map[(uint16_t)(at + 2)] = (uint8_t)(base + 1);
-    map[(uint16_t)(at + 0xe0)] = (uint8_t)(base + 0x10);
-    map[(uint16_t)(at + 0xe2)] = (uint8_t)(base + 0x11);
+    W2cBridge *b = w2c_bridgeReset();
+    w2c_g1TilesIn(b, map, 512);
+    w2c_setCityTiles(&b->world, w2c_bridgePoint(city, 0), tile);
+    w2c_g1TilesOut(b, map, 512);
 }

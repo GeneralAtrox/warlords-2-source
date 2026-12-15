@@ -1,4 +1,6 @@
 #include "pilot_aa3.h"
+#include "image_bridge_g1.h"
+#include "startup.h"
 
 static uint16_t word16(const uint8_t *block, uint16_t at)
 {
@@ -36,14 +38,10 @@ void w2c_flagPendingDiplomacyBlock(const uint8_t *side, uint8_t *diplomacy)
    (word 3c04:0x11c zero) its current and proposed stance are both set to 2. */
 void w2c_diplomacyInitBlock(const uint8_t *enabled, uint8_t *diplomacy)
 {
-    for (int i = 0; i < 64; ++i) {
-        uint8_t entry = diplomacy[i];
-        if (word16(enabled, 0) == 0)
-            entry = (uint8_t)((entry & 0xf0) | 0x0a);
-        else
-            entry &= 0xf0;
-        diplomacy[i] = entry & 0xcf;
-    }
+    W2cBridge *b = w2c_bridgeReset();
+    memcpy(b->diplomacy, diplomacy, 64);
+    w2c_diplomacyInit(&b->turn, w2c_bridgeWord(enabled, 0) != 0);
+    memcpy(diplomacy, b->diplomacy, 64);
 }
 
 /* 1.02 558d:0a6e (FUN_558d_0a6e): 1 when the diplomacy option is on, the AI block (far pointer ds:0x40ee) has its

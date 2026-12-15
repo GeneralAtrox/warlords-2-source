@@ -3,6 +3,8 @@
 #include "pilot_z.h"
 #include "pilot_zw.h"
 #include "startup.h"
+#include "image_bridge_g1.h"
+#include "turn.h"
 
 /* Original callees (see pilot_zh.c for the shared hooks). 828e:04fa nearest_city; 7087:14ac armytype_lookup
    copies the 0x3e-byte army type row whose first word is `type` to dest (nothing when no row has it). */
@@ -94,35 +96,16 @@ int16_t w2c_resolveBattleBlock(W2cRandom *r, const uint8_t *rules, const uint8_t
 void w2c_repositionCapitolBlock(int16_t side, const uint8_t *active, uint8_t *sides, const uint8_t *cities,
                                 uint8_t *counts, const uint8_t *map, const uint8_t *classes)
 {
-    uint8_t *sd;
-    int16_t n = 0, i, idx;
-    if (side >= 8)
-        return;
-    sd = sides + (uint16_t)(side * 0x14);
-    for (i = 0; i < 8; i++)
-        if (zSWord(active, (uint16_t)(i * 2)) != 0)
-            n++;
-    if (n != 1) {
-        const uint8_t *c = 0;
-        w2c_countCitiesOwnedBlock(cities, counts);
-        idx = w2c_getCityAtBlock(zSWord(sd, 0xe), zSWord(sd, 0x10), cities);
-        if (idx >= 0) {
-            c = cities + 2 + (uint16_t)(idx * 0x41);
-            if (classes[map[(uint16_t)(zSWord(c, 2) * 0xe0 + zSWord(c, 0) * 2)]] != 0xa)
-                idx = -1;
-        }
-        if (zSWord(counts, (uint16_t)(side * 2)) != 0 && (idx < 0 || (int8_t)c[0x15] != side)) {
-            idx = W2C_CALL(w2c_nearestCityBlocks)(zSWord(sd, 4), zSWord(sd, 6), side, 0);
-            if (idx < 0)
-                return;
-            c = cities + 2 + (uint16_t)(idx * 0x41);
-            zPut(sd, 4, zSWord(c, 0));
-            zPut(sd, 6, zSWord(c, 2));
-            return;
-        }
-    }
-    zPut(sd, 4, zSWord(sd, 0xe));
-    zPut(sd, 6, zSWord(sd, 0x10));
+    W2cBridge *b = w2c_bridgeReset();
+    w2c_bridgeWords8(b->turn.active, active);
+    w2c_bridgeSidesIn(b, sides);
+    w2c_bridgeCitiesIn(b, cities);
+    w2c_bridgeWords8(b->turn.cities_owned, counts);
+    w2c_g1TilesIn(b, map, 1024);
+    w2c_bridgeClassesIn(b, classes);
+    w2c_repositionCapitol(&b->turn, side);
+    w2c_bridgeSidesOut(b, sides);
+    w2c_bridgePutWords8(counts, b->turn.cities_owned);
 }
 
 /* 7087:1544 (sort_city_production) runs as the original until its block form is proven. */

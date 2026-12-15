@@ -1,24 +1,23 @@
 #include "pilot_y.h"
+#include "image_bridge_g3.h"
+#include "map_display.h"
+#include <string.h>
 
 W2C_CALLEE(void, w2c_scrollMapDisplayBlocksy, (int16_t direction));
 
 #define COLS 0x70 /* map width in tiles; the seen array has one byte per tile, 112 to a row, 156 rows */
 
 static uint16_t rd(const uint8_t *b, uint32_t at) { return (uint16_t)(b[at] | b[at + 1] << 8); }
-static void wr(uint8_t *b, uint32_t at, uint16_t v) { b[at] = (uint8_t)v; b[at + 1] = (uint8_t)(v >> 8); }
 
 /* 1.02 8611:0d39 (FUN_8611_0d39): for each of the 156 x 112 map tiles, bit 5 of its seen byte takes the current side's
    bit (side word at 3c04:0x110) of the matching byte of the exploration buffer (handle ds:0x1270, locked into ds:0x126c). */
 void w2c_loadSideExplorationBlock(uint8_t **handle, uint8_t **buffer, const uint8_t *side, uint8_t *seen)
 {
+    W2cBridge *b = w2c_bridgeReset();
     *buffer = *handle;
-    const uint8_t *p = *buffer;
-    uint16_t mask = (uint16_t)(1u << (side[0] & 0xff));
-    for (int si = 0; si < 0x9c; ++si)
-        for (int cx = 0; cx < COLS; ++cx) {
-            uint8_t bit = (mask & *p++) ? 1 : 0;
-            seen[si * COLS + cx] = (uint8_t)((seen[si * COLS + cx] & 0xdf) | (bit << 5));
-        }
+    w2c_g3NewWorld(b, *buffer, seen, NULL);
+    b->rules.current_side = w2c_bridgeWord(side, 0);
+    w2c_loadSideExploration(&b->turn);
 }
 
 /* 1.02 8611:0e68 (FUN_8611_0e68): ORs each tile's seen bit 5 into the current side's bit of the exploration buffer.
@@ -27,20 +26,13 @@ void w2c_loadSideExplorationBlock(uint8_t **handle, uint8_t **buffer, const uint
 void w2c_saveSideExplorationBlock(uint8_t **handle, uint8_t **buffer, const uint8_t *side, const uint8_t *active,
                                   const uint8_t *types, uint8_t *seen)
 {
-    int count = 0;
-    for (int i = 0; i < 8; ++i)
-        if (rd(active, (uint32_t)i * 2) != 0 && rd(types, (uint32_t)i * 2) == 0)
-            ++count;
-    int single = count == 1 && rd(types, (uint32_t)rd(side, 0) * 2) == 0;
+    W2cBridge *b = w2c_bridgeReset();
     *buffer = *handle;
-    uint8_t *p = *buffer;
-    for (int di = 0; di < 0x9c; ++di)
-        for (int si = 0; si < COLS; ++si) {
-            uint8_t *s = &seen[di * COLS + si];
-            if (single)
-                *s = (uint8_t)((*s & 0x7f) | (((*s >> 5) & 1) << 7));
-            *p++ |= (uint8_t)(((*s >> 5) & 1) << (side[0] & 0xff));
-        }
+    w2c_g3NewWorld(b, *buffer, seen, NULL);
+    b->rules.current_side = w2c_bridgeWord(side, 0);
+    w2c_bridgeWords8(b->turn.active, active);
+    w2c_bridgeWords8(b->turn.levels, types);
+    w2c_saveSideExploration(&b->turn);
 }
 
 /* 1.02 8611:0f6f (FUN_8611_0f6f): mask of the eight neighbours of tile (x, y) (offset words at ds:0x2eda / 0x2eea)
@@ -48,17 +40,12 @@ void w2c_saveSideExplorationBlock(uint8_t **handle, uint8_t **buffer, const uint
 int16_t w2c_hiddenNeighbourMaskBlock(int16_t x, int16_t y, const uint8_t *flag, const uint8_t *dx, const uint8_t *dy,
                                      const uint8_t *seen)
 {
-    int16_t mask = 0;
-    int shift = rd(flag, 0) != 0 ? 7 : 5;
-    for (int d = 0; d < 8; ++d) {
-        int16_t cx = (int16_t)(x + (int16_t)rd(dx, (uint32_t)d * 2));
-        int16_t di = (int16_t)(y + (int16_t)rd(dy, (uint32_t)d * 2));
-        if (cx < 0 || di < 0 || cx >= COLS || di >= 0x9c)
-            mask |= (int16_t)(1 << d);
-        else if (!((seen[di * COLS + cx] >> shift) & 1))
-            mask |= (int16_t)(1 << d);
-    }
-    return mask;
+    W2cPoint tile;
+    tile.x = x;
+    tile.y = y;
+    (void)dx; /* the live function holds the direction tables the original keeps at ds:0x2eda and ds:0x2eea */
+    (void)dy;
+    return w2c_hiddenNeighbourMask(seen, tile, rd(flag, 0) != 0);
 }
 
 /* 1.02 8611:113b (FUN_8611_113b): clears the exploration buffer to 0 (hidden map, word 3c04:0x124) or 0xff, sets bit
@@ -67,27 +54,18 @@ int16_t w2c_hiddenNeighbourMaskBlock(int16_t x, int16_t y, const uint8_t *flag, 
 void w2c_initSeenBlock(uint8_t **handle, uint8_t **buffer, const uint8_t *hidden, uint8_t *seen, uint8_t *cache,
                        const uint8_t *cityCount, const uint8_t *cities)
 {
+    static W2cStartup start;
+    W2cBridge *b = w2c_bridgeReset();
+    W2cNewWorld *world;
     *buffer = *handle;
-    uint8_t fill = rd(hidden, 0) != 0 ? 0 : 0xff;
-    uint8_t *p = *buffer;
-    for (int di = 0; di < 0x9c; ++di)
-        for (int si = 0; si < COLS; ++si) {
-            *p++ = fill;
-            seen[di * COLS + si] |= 0x20;
-            seen[di * COLS + si] &= 0x7f;
-        }
-    for (int i = 0; i < 81; ++i)
-        cache[i] = 0xff;
-    for (int16_t side = 0; side < 8; ++side)
-        for (int16_t j = 0; j < (int16_t)rd(cityCount, 0); ++j) {
-            const uint8_t *c = cities + (uint16_t)(j * 0x41);
-            if ((int8_t)c[0x15] != side)
-                continue;
-            int16_t x = (int16_t)rd(c, 0), y = (int16_t)rd(c, 2);
-            for (int16_t sx = (int16_t)(x - 2); sx <= x + 3; ++sx)
-                for (int16_t sy = (int16_t)(y - 2); sy <= y + 3; ++sy)
-                    (*buffer)[(uint16_t)(sy * COLS + sx)] |= (uint8_t)(1 << side);
-        }
+    world = w2c_g3NewWorld(b, *buffer, seen, NULL);
+    w2c_g3CitiesInN(b, cities, 10); /* the block holds ten records */
+    b->rules.city_count = w2c_bridgeWord(cityCount, 0);
+    b->rules.hidden_map = w2c_bridgeWord(hidden, 0);
+    start.turn = &b->turn;
+    start.cities = b->cities;
+    w2c_initSeen(&start, world);
+    memcpy(cache, world->viewport_dirty, sizeof(world->viewport_dirty));
 }
 
 /* 1.02 8611:1298 (FUN_8611_1298): with the hidden map on (word 3c04:0x124), looks at the tiles within 1 of (x, y)
@@ -124,25 +102,23 @@ void w2c_updateFogTilesBlock(int16_t x, int16_t y, const uint8_t *hidden, const 
                              const uint8_t *flag, uint8_t *counter, uint8_t *cache, const uint8_t *seen,
                              const uint8_t *lookup, const uint8_t *dx, const uint8_t *dy)
 {
-    if (rd(hidden, 0) == 0)
-        return;
-    wr(counter, 0, 0);
-    int16_t x0 = x >= 0 ? x : (int16_t)rd(viewport, 2);
-    int16_t y0 = y >= 0 ? y : (int16_t)rd(viewport, 0);
-    int16_t x1 = x >= 0 ? (int16_t)(x + 1) : (int16_t)(rd(viewport, 6) + 1);
-    int16_t y1 = y >= 0 ? (int16_t)(y + 1) : (int16_t)(rd(viewport, 4) + 1);
-    int shift = rd(flag, 0) != 0 ? 7 : 5;
-    for (int16_t si = x0; si < x1; ++si)
-        for (int16_t di = y0; di < y1; ++di) {
-            uint16_t at = (uint16_t)((si - (int16_t)rd(viewport, 2)) * 9 + (di - (int16_t)rd(viewport, 0)));
-            if ((seen[di * COLS + si] >> shift) & 1) {
-                cache[at] = 0xff;
-            } else {
-                int16_t mask = w2c_hiddenNeighbourMaskBlock(si, di, flag, dx, dy, seen);
-                cache[at] = lookup[(uint16_t)mask];
-                wr(counter, 0, (uint16_t)(rd(counter, 0) + 1));
-            }
-        }
+    W2cMapView view;
+    (void)lookup; /* the live code holds the fog sprite table and direction tables the original keeps in ds */
+    (void)dx;
+    (void)dy;
+    memset(&view, 0, sizeof(view));
+    view.low.y = w2c_bridgeWord(viewport, 0);
+    view.low.x = w2c_bridgeWord(viewport, 2);
+    view.high.y = w2c_bridgeWord(viewport, 4);
+    view.high.x = w2c_bridgeWord(viewport, 6);
+    view.overlay = seen;
+    view.hidden = w2c_bridgeWord(hidden, 0);
+    view.previous_view = w2c_bridgeWord(flag, 0);
+    view.hidden_count = w2c_bridgeWord(counter, 0);
+    memcpy(view.fog, cache, sizeof(view.fog));
+    w2c_updateFogTiles(&view, x, y);
+    memcpy(cache, view.fog, sizeof(view.fog));
+    w2c_bridgePut(counter, 0, view.hidden_count);
 }
 
 /* 1.02 8611:1558 (FUN_8611_1558): with ds:0x3254 cleared for the duration, two passes over the map set bit 5 of every
@@ -150,15 +126,11 @@ void w2c_updateFogTilesBlock(int16_t x, int16_t y, const uint8_t *hidden, const 
 void w2c_fillVisibilityGapsBlock(uint8_t *flag, const uint8_t *lookup, const uint8_t *dx, const uint8_t *dy,
                                  uint8_t *seen)
 {
-    uint16_t saved = rd(flag, 0);
-    wr(flag, 0, 0);
-    for (int pass = 0; pass < 2; ++pass)
-        for (int16_t si = 0; si < COLS; ++si)
-            for (int16_t di = 0; di < 0x9c; ++di)
-                if (!((seen[di * COLS + si] >> 5) & 1) &&
-                    lookup[(uint16_t)w2c_hiddenNeighbourMaskBlock(si, di, flag, dx, dy, seen)] == 0xff)
-                    seen[di * COLS + si] |= 0x20;
-    wr(flag, 0, saved);
+    (void)flag; /* the original clears it for the passes and restores it */
+    (void)lookup; /* the live code holds the lookup table and direction tables the original keeps in ds */
+    (void)dx;
+    (void)dy;
+    w2c_fillVisibilityGaps(seen);
 }
 
 /* 1.02 8611:1972 (FUN_8611_1972): when the snapshot is valid (bit 0 of the byte at +0x544 of the view block), a view
@@ -167,27 +139,11 @@ void w2c_fillVisibilityGapsBlock(uint8_t *flag, const uint8_t *lookup, const uin
    +0x16, 9 to a row of 0x48) equal to the current record (+0x16) in all 8 bytes clears bit 0 of the current flag. */
 void w2c_skipUnchangedMapSquaresBlock(uint8_t *view)
 {
-    if (!(view[0x544] & 1))
-        return;
-    if (rd(view, 0x2a6) != rd(view, 0) || rd(view, 0x2a8) != rd(view, 2)) {
-        int16_t ax = (int16_t)(rd(view, 0x2a6) - rd(view, 0)), ay = (int16_t)(rd(view, 0x2a8) - rd(view, 2));
-        if ((ax < 0 ? -ax : ax) > 1 || (ay < 0 ? -ay : ay) > 1)
-            return;
-        int16_t direction = w2c_mapScrollDirectionBlock((int16_t)rd(view, 0), (int16_t)rd(view, 2),
-                                                        (int16_t)rd(view, 0x2a6), (int16_t)rd(view, 0x2a8));
-        W2C_CALL(w2c_scrollMapDisplayBlocksy)(direction);
-    }
-    for (int cx = 0; cx < 9; ++cx)
-        for (int si = 0; si < 9; ++si) {
-            uint8_t *cur = view + 0x16 + cx * 0x48 + si * 8;
-            const uint8_t *old = view + 0x2a6 + 0x16 + cx * 0x48 + si * 8;
-            if (!(old[0] & 1))
-                continue;
-            int same = 1;
-            for (int k = 0; k < 8; ++k)
-                if (cur[k] != old[k])
-                    same = 0;
-            if (same)
-                cur[0] &= 0xfe;
-        }
+    static const W2cMapPainter painter; /* the pixel scroll is the original callee's; its painter is not used here */
+    W2cMapDisplay current, previous;
+    memcpy(&current, view, sizeof(current));
+    memcpy(&previous, view + sizeof(current), sizeof(previous));
+    w2c_skipUnchangedMapSquares(&current, &previous, &painter);
+    memcpy(view, &current, sizeof(current));
+    memcpy(view + sizeof(current), &previous, sizeof(previous));
 }

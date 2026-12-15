@@ -1,7 +1,19 @@
 #include "pilot_y.h"
+#include "image_bridge_g3.h"
+#include "map_display.h"
+#include <string.h>
 
-static uint16_t rd(const uint8_t *b, uint32_t at) { return (uint16_t)(b[at] | b[at + 1] << 8); }
-static void wr(uint8_t *b, uint32_t at, uint16_t v) { b[at] = (uint8_t)v; b[at + 1] = (uint8_t)(v >> 8); }
+
+enum { DISPLAY = sizeof(W2cMapDisplay) }; /* 0x2a6: the display block of the view, the original's layout */
+
+/* The view's viewport words (y0, x0, y1, x1 at 3c04:0x175) as the live view's corners. */
+static void view_corners(W2cMapView *view, const uint8_t *viewport)
+{
+    view->low.y = w2c_bridgeWord(viewport, 0);
+    view->low.x = w2c_bridgeWord(viewport, 2);
+    view->high.y = w2c_bridgeWord(viewport, 4);
+    view->high.x = w2c_bridgeWord(viewport, 6);
+}
 
 /* The map view block at ds:0x5f25: words +0, +2 (view size), 9 words from +4, then the 9 x 9 tile records of 8 bytes
    from +0x16 (a row of 9 is 0x48 bytes, indexed [x][y]); flag bytes at +0x29e and +0x29f. The viewport (3c04:0x175..)
@@ -14,29 +26,19 @@ static void wr(uint8_t *b, uint32_t at, uint16_t v) { b[at] = (uint8_t)v; b[at +
 void w2c_initializeMapSquaresBlock(uint8_t *view, const uint8_t *viewport, const uint8_t *tiles,
                                    const uint8_t *table)
 {
-    int16_t first[9];
-    for (int cx = 0; cx < 9; ++cx)
-        for (int dx = 0; dx < 0x1d; ++dx)
-            if (table[cx * 0x1d + dx] == 0) {
-                first[cx] = (int16_t)dx;
-                break;
-            }
-    for (int dx = 0; dx < 9; ++dx)
-        wr(view, (uint32_t)(4 + dx * 2), 0);
-    for (int si = 0; si < 9; ++si)
-        for (int di = 0; di < 9; ++di) {
-            uint8_t *rec = view + 0x16 + si * 0x48 + di * 8;
-            for (int k = 0; k < 8; ++k)
-                rec[k] = 0;
-            rec[0] |= 1;
-            int16_t owner = tiles[(uint16_t)(((int16_t)rd(viewport, 0) + di) * 0xe0 +
-                                             ((int16_t)rd(viewport, 2) + si) * 2 + 1)] & 0xf;
-            if (owner > 8)
-                owner = 8;
-            rec[1] = (uint8_t)((rec[1] & 0x83) | (uint8_t)((first[owner] & 0x1f) << 2));
-        }
-    view[0x29e] = 1;
-    view[0x29f] &= 0xfe;
+    static const uint8_t army_bytes[2 * 2 * W2C_MAP_WIDTH];
+    W2cBridge *b = w2c_bridgeReset();
+    W2cMapView live;
+    W2cMapDisplay display;
+    memset(&live, 0, sizeof(live));
+    memcpy(&display, view, DISPLAY);
+    view_corners(&live, viewport);
+    w2c_bridgeMapIn(b, tiles, W2C_MAP_HEIGHT);
+    live.tiles = b->tiles;
+    live.army_bytes = army_bytes;
+    live.priorities = table;
+    w2c_initializeMapSquares(&live, &display);
+    memcpy(view, &display, DISPLAY);
 }
 
 /* 1.02 8611:2d7c (FUN_8611_2d7c): for each of the 22 site records (0x1d bytes from 3c04:0xcff, from the last) of state 1
@@ -46,26 +48,27 @@ void w2c_initializeMapSquaresBlock(uint8_t *view, const uint8_t *viewport, const
    in the original.) */
 void w2c_constructItemDataBlock(uint8_t *view, const uint8_t *viewport, const uint8_t *sites, const uint8_t *seen)
 {
-    for (int16_t cx = 0x15; cx >= 0; --cx) {
-        const uint8_t *s = sites + cx * 0x1d;
-        if (s[0] != 1)
-            continue;
-        int16_t x = (int16_t)rd(s, 3), y = (int16_t)rd(s, 5);
-        if (x < (int16_t)rd(viewport, 2) || x > (int16_t)rd(viewport, 6) || y < (int16_t)rd(viewport, 0) ||
-            y > (int16_t)rd(viewport, 4))
-            continue;
-        int16_t si = (int16_t)(x - (int16_t)rd(viewport, 2)), di = (int16_t)(y - (int16_t)rd(viewport, 0));
-        uint8_t *rec = view + si * 0x48 + di * 8;
-        if ((seen[(uint16_t)(y * 0x70 + x)] >> 6) & 1) {
-            rec[0x19] |= 1;
-            rec[0x19] = (uint8_t)((rec[0x19] & 0xe1) | (uint8_t)((cx & 0xf) << 1));
-            view[0x29e] |= 0x40;
-            wr(view, (uint32_t)(4 + cx * 2), 1);
-        } else {
-            rec[0x19] |= 0x40;
-            view[0x29e] |= 0x20;
-        }
-    }
+    uint8_t records[22 + 22 * W2C_BRIDGE_ITEM]; /* the block starts at each record's location byte, +22 */
+    W2cBridge *b = w2c_bridgeReset();
+    W2cMapView live;
+    W2cMapActors actors;
+    W2cMapDisplay display;
+    W2cItem items[23];
+    memset(records, 0, sizeof(records));
+    memcpy(records + 22, sites, 22 * W2C_BRIDGE_ITEM);
+    w2c_bridgeItemsIn(b, records);
+    memset(&live, 0, sizeof(live));
+    memset(&actors, 0, sizeof(actors));
+    memcpy(&display, view, DISPLAY);
+    view_corners(&live, viewport);
+    live.overlay = seen;
+    memcpy(items, b->items, sizeof(b->items));
+    items[22].location = 1; /* one past the last item, in view: a loop that runs on shows */
+    items[22].x = live.low.x;
+    items[22].y = live.low.y;
+    actors.items = items;
+    w2c_constructItemData(&live, &actors, &display);
+    memcpy(view, &display, DISPLAY);
 }
 
 /* 1.02 8611:2ef5 (FUN_8611_2ef5): with a leader army (far pointer ds:0x5e62; null means none) and a route (count
@@ -78,30 +81,32 @@ void w2c_constructMovePathDataBlock(uint8_t *view, const uint8_t *viewport, cons
                                     const uint8_t *route, const uint8_t *count, const uint8_t *start,
                                     const uint8_t *split)
 {
-    if (leader == NULL || (int16_t)rd(count, 0) <= 0 || !((int16_t)rd(start, 0) < (int16_t)rd(count, 0)))
-        return;
-    int16_t y0 = (int16_t)rd(viewport, 0), y1 = (int16_t)rd(viewport, 4);
-    int16_t x0 = (int16_t)rd(viewport, 2), x1 = (int16_t)rd(viewport, 6);
-    for (int16_t cx = (int16_t)rd(start, 0); (int16_t)rd(count, 0) - 1 > cx; ++cx) {
-        int16_t x = (int16_t)rd(route, (uint32_t)(4 + cx * 4)), y = (int16_t)rd(route, (uint32_t)(6 + cx * 4));
-        if (x < x0 || x > x1 || y < y0 || y > y1)
-            continue;
-        int mark = cx < (int16_t)rd(split, 0) ? 1 : 2;
-        uint8_t *rec = view + (x - x0) * 0x48 + (y - y0) * 8;
-        rec[0x1b] = (uint8_t)((rec[0x1b] & 0xcf) | (uint8_t)(mark << 4));
-        view[0x29e] |= 0x80;
+    uint8_t record[W2C_BRIDGE_ARMY];
+    W2cSelectedArmy army;
+    W2cRoutePreview preview;
+    W2cMapView live;
+    W2cMapActors actors;
+    W2cMapDisplay display;
+    memset(&preview, 0, sizeof(preview));
+    memset(&live, 0, sizeof(live));
+    memset(&actors, 0, sizeof(actors));
+    memcpy(&display, view, DISPLAY);
+    view_corners(&live, viewport);
+    preview.endpoint = w2c_bridgePoint(route, 0);
+    preview.count = w2c_bridgeWord(count, 0);
+    preview.cursor = w2c_bridgeWord(start, 0);
+    preview.affordable = w2c_bridgeWord(split, 0);
+    for (int i = 0; i < 10 && i < W2C_PATH_LENGTH; ++i)
+        preview.points[i] = w2c_bridgePoint(route, 4u + 4u * (unsigned)i);
+    if (leader != NULL) {
+        memset(record, 0, sizeof(record));
+        memcpy(record, leader, 8);
+        w2c_bridgeArmyIn(&army, record);
+        actors.selected = &army;
     }
-    int16_t dx = (int16_t)rd(route, 0), dy = (int16_t)rd(route, 2);
-    if (dx < x0 || dx > x1 || dy < y0 || dy > y1)
-        return;
-    uint8_t *rec = view + (dx - x0) * 0x48 + (dy - y0) * 8;
-    rec[0x1b] |= 0x40;
-    uint16_t bits = (uint16_t)((int16_t)(int8_t)leader[4] & 0x1f);
-    wr(rec, 0x1b, (uint16_t)((rd(rec, 0x1b) & 0xf07f) | (bits << 7)));
-    view[0x29f] |= 1;
-    wr(view, 0x2a0, (uint16_t)(dx - x0));
-    wr(view, 0x2a2, (uint16_t)(dy - y0));
-    wr(view, 0x2a4, (uint16_t)(int16_t)(int8_t)leader[4]);
+    actors.route = &preview;
+    w2c_constructMovePathData(&live, &actors, &display);
+    memcpy(view, &display, DISPLAY);
 }
 
 /* 1.02 8611:2756 (FUN_8611_2756): fills the terrain parts of the 9 x 9 tile records of the view for the viewport. With the
@@ -116,42 +121,27 @@ void w2c_constructTerrainDataBlock(uint8_t *view, int16_t fogY, const uint8_t *h
                                    const uint8_t *lookup, const uint8_t *dx, const uint8_t *dy,
                                    const uint8_t *tiles)
 {
-    if (rd(hidden, 0) != 0)
-        w2c_updateFogTilesBlock(-1, fogY, hidden, viewport, flag, counter, cache, seen, lookup, dx, dy);
-    int16_t cx = 0;
-    for (int16_t di = (int16_t)rd(viewport, 2); (int16_t)rd(viewport, 6) >= di; ++di, ++cx) {
-        int16_t si = 0;
-        for (int16_t row = (int16_t)rd(viewport, 0); (int16_t)rd(viewport, 4) >= row; ++row, ++si) {
-            uint8_t *rec = view + cx * 0x48 + si * 8;
-            uint8_t t0 = tiles[(uint16_t)(row * 0xe0 + di * 2)], t1 = tiles[(uint16_t)(row * 0xe0 + di * 2 + 1)];
-            if (t0 >= 0x60) {
-                uint16_t v = (uint16_t)((t0 - 0x60) & 0xff);
-                wr(rec, 0x16, (uint16_t)((rd(rec, 0x16) & 0xfc03) | (v << 2)));
-                rec[0x16] |= 2;
-                view[0x29e] |= 2;
-            } else {
-                wr(rec, 0x16, (uint16_t)((rd(rec, 0x16) & 0xfc03) | (t0 << 2)));
-            }
-            if ((t1 >> 7) & 1) {
-                rec[0x19] |= 0x20;
-                view[0x29e] |= 0x10;
-            }
-            if ((t1 >> 5) & 1) {
-                rec[0x1b] |= 8;
-                view[0x29e] |= 4;
-            }
-            uint8_t s = seen[(uint16_t)(row * 0x70 + di)] & 0x1f;
-            if (s != 0) {
-                rec[0x1a] |= 0x20;
-                wr(rec, 0x1a, (uint16_t)((rd(rec, 0x1a) & 0xf83f) | (uint16_t)(((s - 1) & 0x1f) << 6)));
-                view[0x29e] |= 8;
-            }
-            if ((int8_t)cache[cx * 9 + si] >= 0) {
-                rec[0x19] |= 0x80;
-                rec[0x1a] = (uint8_t)((rec[0x1a] & 0xe0) | (cache[cx * 9 + si] & 0x1f));
-            }
-        }
-    }
+    W2cBridge *b = w2c_bridgeReset();
+    W2cMapView live;
+    W2cMapDisplay display;
+    (void)fogY; /* the live code refreshes the whole viewport; the original's row is what its caller left in DI */
+    (void)lookup; /* the live code holds the fog sprite table and direction tables the original keeps in ds */
+    (void)dx;
+    (void)dy;
+    memset(&live, 0, sizeof(live));
+    memcpy(&display, view, DISPLAY);
+    view_corners(&live, viewport);
+    w2c_bridgeMapIn(b, tiles, W2C_MAP_HEIGHT);
+    live.tiles = b->tiles;
+    live.overlay = seen;
+    live.hidden = w2c_bridgeWord(hidden, 0);
+    live.previous_view = w2c_bridgeWord(flag, 0);
+    live.hidden_count = w2c_bridgeWord(counter, 0);
+    memcpy(live.fog, cache, sizeof(live.fog));
+    w2c_constructTerrainData(&live, &display);
+    memcpy(view, &display, DISPLAY);
+    memcpy(cache, live.fog, sizeof(live.fog));
+    w2c_bridgePut(counter, 0, live.hidden_count);
 }
 
 /* 1.02 8611:2985 (FUN_8611_2985): puts the armies into the 9 x 9 tile records of the view. Each army record (22 bytes
@@ -166,35 +156,27 @@ void w2c_constructArmyDataBlock(uint8_t *view, const uint8_t *viewport, const ui
                                 const uint8_t *armyCount, const uint8_t *tiles, const uint8_t *table,
                                 const uint8_t *leader)
 {
-    int16_t x0 = (int16_t)rd(viewport, 2), x1 = (int16_t)rd(viewport, 6);
-    int16_t y0 = (int16_t)rd(viewport, 0), y1 = (int16_t)rd(viewport, 4);
-    for (int16_t cx = (int16_t)rd(armyCount, 0); cx-- > 0;) {
-        const uint8_t *a = armies + cx * 0x16;
-        int16_t x = (int16_t)rd(a, 0), y = (int16_t)rd(a, 2);
-        if (x < 0 || a[5] == 0xff || y < y0 || y > y1 || x < x0 || x > x1)
-            continue;
-        int16_t di = (int16_t)(x - x0), row = (int16_t)(y - y0);
-        uint8_t *rec = view + di * 0x48 + row * 8;
-        uint16_t count = (uint16_t)(((rd(rec, 0x17) >> 7) & 0x1f) + 1) & 0x1f;
-        wr(rec, 0x17, (uint16_t)((rd(rec, 0x17) & 0xf07f) | (count << 7)));
-        int16_t owner = a[5] == 0xf ? 8 : (int8_t)a[5];
-        rec[0x18] = (uint8_t)((rec[0x18] & 0xf) | (uint8_t)((owner & 0xf) << 4));
-        int8_t mine = (int8_t)table[((rec[0x18] >> 4) & 0xf) * 0x1d + (int8_t)a[4]];
-        int8_t shown = (int8_t)table[((rec[0x18] >> 4) & 0xf) * 0x1d + ((rec[0x17] >> 2) & 0x1f)];
-        if (mine > shown)
-            rec[0x17] = (uint8_t)((rec[0x17] & 0x83) | (uint8_t)(((int8_t)a[4] & 0x1f) << 2));
-        if ((rd(a, 0xc) & 0x1000) && !((tiles[(uint16_t)(y * 0xe0 + x * 2 + 1)] >> 7) & 1))
-            rec[0x17] = (uint8_t)((rec[0x17] & 0x83) | 0x14);
-        wr(view, (uint32_t)(4 + ((rec[0x18] >> 4) & 0xf) * 2), 1);
+    uint8_t record[W2C_BRIDGE_ARMY];
+    W2cSelectedArmy army;
+    W2cBridge *b = w2c_bridgeReset();
+    W2cMapView live;
+    W2cMapActors actors;
+    W2cMapDisplay display;
+    memset(&live, 0, sizeof(live));
+    memset(&actors, 0, sizeof(actors));
+    memcpy(&display, view, DISPLAY);
+    view_corners(&live, viewport);
+    w2c_bridgeMapIn(b, tiles, W2C_MAP_HEIGHT);
+    live.tiles = b->tiles;
+    live.priorities = table;
+    w2c_bridgeArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
+    actors.armies = b->armies;
+    actors.army_count = b->world.army_count;
+    if (leader != NULL) {
+        memcpy(record, leader, W2C_BRIDGE_ARMY);
+        w2c_bridgeArmyIn(&army, record);
+        actors.selected = &army;
     }
-    if (leader == NULL)
-        return;
-    int16_t x = (int16_t)rd(leader, 0), y = (int16_t)rd(leader, 2);
-    if (x < x0 || x > x1 || y < y0 || y > y1)
-        return;
-    uint8_t *rec = view + (x - x0) * 0x48 + (y - y0) * 8;
-    int16_t type = (rd(leader, 0xc) & 0x1000) ? 5 : (int8_t)leader[4];
-    rec[0x17] = (uint8_t)((rec[0x17] & 0x83) | (uint8_t)((type & 0x1f) << 2));
-    rec[0x1c] |= 0x10;
-    rec[0x18] = (uint8_t)((rec[0x18] & 0xf) | (uint8_t)(((int8_t)leader[5] & 0xf) << 4));
+    w2c_constructArmyData(&live, &actors, &display);
+    memcpy(view, &display, DISPLAY);
 }

@@ -69,8 +69,6 @@ int16_t w2c_citiesVectoringTo(const W2cTurn *turn, int16_t destination, int16_t 
 {
     const W2cSearch *map = map_state(turn);
     int standard = destination == -2 || destination >= 100;
-    if (!standard && (destination < 0 || destination >= map->city_count))
-        return 0;
     int16_t count = 0;
     for (int16_t i = 0; i < map->city_count; ++i) {
         const W2cCityProduction *q = &turn->production[i];
@@ -80,7 +78,8 @@ int16_t w2c_citiesVectoringTo(const W2cTurn *turn, int16_t destination, int16_t 
             if (map->cities[i].owner != map->current_side || q->vector_target.x != -2)
                 continue;
         } else {
-            W2cPoint p = map->cities[destination].position;
+            /* DOS reads the record even past the count; a negative index reads record 0. */
+            W2cPoint p = map->cities[destination >= 0 ? destination : 0].position;
             if (q->vector_target.x != p.x || q->vector_target.y != p.y)
                 continue;
         }

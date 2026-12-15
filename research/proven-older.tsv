@@ -12,7 +12,7 @@ entry	old_name	block_name	proof
 1555:16f0	w2c_setStorePath	w2c_setStorePathBlock	full
 1b62:0005	w2c_addArmyStrength	w2c_addArmyStrengthBlock	full
 1b62:02e2	w2c_markArmyTile	w2c_markArmyTileBlock	full
-1b62:0309	w2c_allocateArmy	w2c_allocateArmyBlock	full
+1b62:0309	w2c_allocateArmy	w2c_allocateArmyBlockFar	full
 1b62:03be	w2c_releaseArmy	w2c_releaseArmyBlock	full
 484e:1063	w2c_scoreDiplomacy	w2c_scoreDiplomacyBlock	full
 558d:0917	w2c_claimNearbyRegion	w2c_claimNearbyRegionBlock	full
@@ -56,7 +56,7 @@ entry	old_name	block_name	proof
 6bd8:025a	w2c_doNeutralProduction	w2c_doNeutralProductionBlock	full
 6bd8:0381	w2c_produceGarrison	w2c_produceGarrisonBlock	full
 6f8c:0d4f	w2c_armyCanArrive	w2c_armyCanArriveBlock	full
-6f8c:0dd7	w2c_cityProduceArmy	w2c_cityProduceArmyBlock	full
+6f8c:0dd7	w2c_cityProduceArmy	w2c_cityProduceArmyBlockFar	full
 7087:0000	w2c_citySlotOfType	w2c_citySlotOfTypeBlock	full
 7087:00c8	w2c_selectCityProductionSlot	w2c_selectCityProductionSlotBlock	full
 7087:1544	w2c_sortCityProduction	w2c_sortCityProductionBlock	full

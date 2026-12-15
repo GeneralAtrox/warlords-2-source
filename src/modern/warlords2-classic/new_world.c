@@ -175,7 +175,7 @@ int16_t w2c_selectCityNeighbours(const W2cMovement *movement, int16_t city, uint
         if (i == city)
             continue;
         W2cPoint approach;
-        int distance = w2c_cityApproachCost(movement, i, &approach, 0);
+        int distance = w2c_cityApproachCost(movement, (int16_t)i, &approach, 0);
         if (approach.x < 0)
             continue;
         ++reachable;
@@ -249,9 +249,9 @@ void w2c_buildCityNeighbours(W2cStartup *start, W2cNewWorld *world)
         uint8_t owner = city->owner;
         mark_owner(start->turn->world, city, 0);
         w2c_scanThisArmyLoc(movement, 45, city->position, 1, 0);
-        if (!w2c_selectCityNeighbours(movement, i, world->neighbour[i], world->cost[i])) {
+        if (!w2c_selectCityNeighbours(movement, (int16_t)i, world->neighbour[i], world->cost[i])) {
             w2c_scanThisArmyLoc(movement, 60, city->position, 1, 0);
-            w2c_selectCityNeighbours(movement, i, world->neighbour[i], world->cost[i]);
+            w2c_selectCityNeighbours(movement, (int16_t)i, world->neighbour[i], world->cost[i]);
         }
         mark_owner(start->turn->world, city, owner);
     }

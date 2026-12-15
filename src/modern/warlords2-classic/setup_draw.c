@@ -159,7 +159,7 @@ static uint8_t *read_all(const W2cUi *ui, const char *relative, size_t *size)
     FILE *f = fopen(path, "rb");
     uint8_t *p = NULL;
     long n = 0;
-    if (f && !fseek(f, 0, SEEK_END) && (n = ftell(f)) > 0 && !fseek(f, 0, SEEK_SET) && (p = malloc((size_t)n + 1)))
+    if (f && !fseek(f, 0, SEEK_END) && (n = ftell(f)) > 0 && !fseek(f, 0, SEEK_SET) && (p = malloc((size_t)n + 1)) != NULL)
         *size = fread(p, 1, (size_t)n, f);
     if (f) fclose(f);
     return p;

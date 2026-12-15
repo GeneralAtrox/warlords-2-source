@@ -32,9 +32,9 @@ int16_t w2c_chooseAssaultRallyBlock(W2cRandom *r, int16_t slot, int16_t opponent
                                     const uint8_t *cityCount, const uint8_t *cities, const uint8_t *ai,
                                     const uint8_t *links);
 void w2c_reviewAssaultSuppliersBlock(const uint8_t *side, const uint8_t *cityCount, const uint8_t *cities,
-                                     const uint8_t *traits, uint8_t *ai);
+                                     const uint8_t *traits, uint8_t *ai, const uint8_t *enhanced);
 void w2c_createAssaultPlanBlock(W2cRandom *r, const uint8_t *side, const uint8_t *cityCount, const uint8_t *cities,
                                 uint8_t *relations, const uint8_t *personality, const uint8_t *levels,
                                 const uint8_t *sides, const uint8_t *traits, const uint8_t *links, uint8_t **handle,
-                                uint8_t **table, uint8_t *ai);
+                                uint8_t **table, uint8_t *ai, const uint8_t *enhanced);
 #endif

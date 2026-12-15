@@ -1,4 +1,6 @@
 #include "pilot_x3.h"
+#include "image_bridge_b.h"
+#include <string.h>
 
 #include "pilot_t.h"
 
@@ -53,202 +55,16 @@ static uint16_t reserveOf(int16_t count)
    - Finally flag 8 is removed from unmarked suppliers beyond the mobile reserve, and each active plan gets a
      minimum move (+0x2a4: 8) and, by its number, policy flags (+0x2a6 bits 0x10, 8, 0x20) and a move of 12, 16 or 12. */
 void w2c_reviewAssaultSuppliersBlock(const uint8_t *side, const uint8_t *cityCount, const uint8_t *cities,
-                                     const uint8_t *traits, uint8_t *ai)
+                                     const uint8_t *traits, uint8_t *ai, const uint8_t *enhanced)
 {
-    uint16_t current = word16(side, 0);
-    uint16_t active = 0;
-    int16_t strengths[8];
-    int16_t previous = 0;
-    int16_t slot = 0;
-    uint16_t city;
-
-    for (uint16_t n = word16(ai, 0x24a); n != 0;) {
-        n--;
-        if (word16(ai, (uint16_t)(n * 0x5c + 0x24c)) != 0)
-            active++;
-    }
-    put16(ai, 0x40, 0);
-    put16(ai, 0x3e, 0);
-    put16(ai, 0x3c, 0);
-    put16(ai, 0x3a, 0);
-    for (int i = 0; i < 8; i++)
-        strengths[i] = 0;
-
-    for (city = word16(cityCount, 0); city != 0;) {
-        city--;
-        if (cityByte(cities, city, 0x15) != (int16_t)current)
-            continue;
-        ai[(uint16_t)(0x11e + city)] &= 0x37;
-        if (ai[(uint16_t)(0x56 + city)] == 7)
-            continue;
-        if (W2C_CALL(w2c_armySlotForPlanBlocks)((int16_t)city, &slot) == 0)
-            continue;
-        int16_t lowest = previous;
-        int16_t replace = -1;
-        int16_t value = cityByte(cities, city, (uint16_t)(slot + 0x1e));
-        if (traits[(uint16_t)(cityByte(cities, city, (uint16_t)(slot + 0x16)) * 6 + 5)] == 1)
-            value = (int16_t)(value + 2);
-        for (int i = 7; i >= 0; i--) {
-            if (strengths[i] == 0) {
-                strengths[i] = value;
-                replace = -1;
-                break;
-            }
-            if (strengths[i] < lowest) {
-                lowest = strengths[i];
-                replace = (int16_t)i;
-            }
-        }
-        if (replace != -1)
-            strengths[replace] = value;
-        previous = value;
-    }
-    int16_t threshold = 100;
-    for (int i = 7; i >= 0; i--) {
-        if (strengths[i] != 0 && strengths[i] < threshold)
-            threshold = strengths[i];
-    }
-    put16(ai, 0x3a, (uint16_t)(threshold <= 4 ? threshold : 4));
-
-    if (active == 4) {
-        for (city = word16(cityCount, 0); city != 0;) {
-            city--;
-            if (!canSupply(cities, current, city) || (ai[(uint16_t)(0x11e + city)] & 2) == 0)
-                continue;
-            int found = 0;
-            for (int k = 3; k >= 0; k--) {
-                int16_t unit = cityByte(cities, city, (uint16_t)(0x16 + k));
-                if (unit < 0 || traits[(uint16_t)(unit * 6)] == 0)
-                    continue;
-                if ((int8_t)cities[(uint16_t)(city * 0x41 + 0x1e + k)] > 4)
-                    found = 1;
-            }
-            if (found) {
-                put16(ai, 0x3c, (uint16_t)(word16(ai, 0x3c) + 1));
-                ai[(uint16_t)(0x11e + city)] |= 0x40;
-            }
-        }
-    }
-    int16_t flyers = (int16_t)word16(ai, 0x3c);
-    int flyersKept = flyers > 3;
-    uint16_t reserve = reserveOf(flyers);
-    if ((int16_t)active >= 3) {
-        for (city = word16(cityCount, 0); city != 0;) {
-            city--;
-            if (!canSupply(cities, current, city))
-                continue;
-            if ((ai[(uint16_t)(0x11e + city)] & 0x40) != 0) {
-                if (reserve == 0)
-                    continue;
-                ai[(uint16_t)(0x11e + city)] &= 0xbf;
-                reserve--;
-            }
-            int found = 0;
-            for (int k = 3; k >= 0; k--) {
-                int16_t unit = cityByte(cities, city, (uint16_t)(0x16 + k));
-                if (unit < 0)
-                    continue;
-                if (traits[(uint16_t)(unit * 6 + 5)] != 1 &&
-                    cityByte(cities, city, (uint16_t)(0x1e + k)) < (int16_t)word16(ai, 0x3a))
-                    continue;
-                if ((int8_t)cities[(uint16_t)(city * 0x41 + 0x22 + k)] >= 0x10)
-                    found = 1;
-            }
-            if (found) {
-                put16(ai, 0x3e, (uint16_t)(word16(ai, 0x3e) + 1));
-                ai[(uint16_t)(0x11e + city)] |= 0x80;
-            }
-        }
-    }
-    int16_t fast = (int16_t)word16(ai, 0x3e);
-    int fastOver7 = fast > 7;
-    int fastKept = fast > 3;
-    reserve = reserveOf(fast);
-    uint16_t mobileSlots = 0;
-    if ((int16_t)active >= 2) {
-        for (city = word16(cityCount, 0); city != 0;) {
-            city--;
-            if (!canSupply(cities, current, city) || (ai[(uint16_t)(0x11e + city)] & 0x40) != 0)
-                continue;
-            if ((ai[(uint16_t)(0x11e + city)] & 0x80) != 0) {
-                if (reserve == 0)
-                    continue;
-                ai[(uint16_t)(0x11e + city)] &= 0x7f;
-                reserve--;
-            }
-            int found = 0;
-            for (int k = 3; k >= 0; k--) {
-                int16_t unit = cityByte(cities, city, (uint16_t)(0x16 + k));
-                if (unit < 0)
-                    continue;
-                if (traits[(uint16_t)(unit * 6 + 5)] != 1 &&
-                    cityByte(cities, city, (uint16_t)(0x1e + k)) < (int16_t)word16(ai, 0x3a))
-                    continue;
-                int8_t move = (int8_t)cities[(uint16_t)(city * 0x41 + 0x22 + k)];
-                if (move < 0xc)
-                    continue;
-                mobileSlots++;
-                if (!fastOver7 || move >= 0x10)
-                    found = 1;
-            }
-            if (found) {
-                put16(ai, 0x40, (uint16_t)(word16(ai, 0x40) + 1));
-                ai[(uint16_t)(0x11e + city)] |= 8;
-            }
-        }
-    }
-    int mobileSlotsOver7 = (int16_t)mobileSlots > 7;
-    int16_t mobile = (int16_t)word16(ai, 0x40);
-    int mobileKept = mobile > 3;
-    reserve = reserveOf(mobile);
-    for (city = word16(cityCount, 0); city != 0;) {
-        city--;
-        if (cityByte(cities, city, 0x15) != (int16_t)current || (ai[(uint16_t)(0x11e + city)] & 0xc0) != 0 ||
-            (ai[(uint16_t)(0x11e + city)] & 8) == 0 || reserve == 0)
-            continue;
-        ai[(uint16_t)(0x11e + city)] &= 0xf7;
-        reserve--;
-    }
-
-    for (uint16_t n = word16(ai, 0x24a); n != 0;) {
-        n--;
-        uint16_t plan = (uint16_t)(n * 0x5c);
-        if (word16(ai, (uint16_t)(plan + 0x24c)) == 0)
-            continue;
-        put16(ai, (uint16_t)(plan + 0x2a4), 8);
-        if (n > 3)
-            continue;
-        uint16_t flags = word16(ai, (uint16_t)(plan + 0x2a6));
-        switch (n) {
-        case 0:
-            put16(ai, (uint16_t)(plan + 0x2a4), mobileSlotsOver7 ? 0xc : 8);
-            break;
-        case 1:
-            flags &= 0xffef;
-            put16(ai, (uint16_t)(plan + 0x2a6), flags);
-            if (mobileKept) {
-                put16(ai, (uint16_t)(plan + 0x2a6), (uint16_t)(flags | 0x10));
-                put16(ai, (uint16_t)(plan + 0x2a4), 0xc);
-            }
-            break;
-        case 2:
-            flags &= 0xfff7;
-            put16(ai, (uint16_t)(plan + 0x2a6), flags);
-            if (fastKept) {
-                put16(ai, (uint16_t)(plan + 0x2a6), (uint16_t)(flags | 8));
-                put16(ai, (uint16_t)(plan + 0x2a4), 0x10);
-            }
-            break;
-        default:
-            flags &= 0xffdf;
-            put16(ai, (uint16_t)(plan + 0x2a6), flags);
-            if (flyersKept) {
-                put16(ai, (uint16_t)(plan + 0x2a6), (uint16_t)(flags | 0x20));
-                put16(ai, (uint16_t)(plan + 0x2a4), 0xc);
-            }
-            break;
-        }
-    }
+    int me = word16(side, 0) & 7;
+    W2cG5 *g = w2c_bPlayerIn(me, ai, 0x440);
+    w2c_g5CitiesRaw(g, cities, W2C_GAME_CITIES);
+    g->b->rules.city_count = (int16_t)word16(cityCount, 0);
+    memcpy(g->b->traits, traits, 64);
+    w2c_g5WordsIn(g->b->turn.enhanced, enhanced, 8);
+    w2c_reviewAssaultSuppliers(&g->b->turn);
+    w2c_bPlayerOut(g, me, ai, 0x440);
 }
 
 /* 1.02 5f19:0000 (ai_phase_start_assault): starts an assault plan for the current side when the AI block's first word
@@ -265,7 +81,7 @@ void w2c_reviewAssaultSuppliersBlock(const uint8_t *side, const uint8_t *cityCou
 void w2c_createAssaultPlanBlock(W2cRandom *r, const uint8_t *side, const uint8_t *cityCount, const uint8_t *cities,
                                 uint8_t *relations, const uint8_t *personality, const uint8_t *levels,
                                 const uint8_t *sides, const uint8_t *traits, const uint8_t *links, uint8_t **handle,
-                                uint8_t **table, uint8_t *ai)
+                                uint8_t **table, uint8_t *ai, const uint8_t *enhanced)
 {
     uint16_t current = word16(side, 0);
     int16_t suppliers = 0;
@@ -316,5 +132,5 @@ void w2c_createAssaultPlanBlock(W2cRandom *r, const uint8_t *side, const uint8_t
     relations[at] = (uint8_t)((relations[at] & 0xf3) | 8);
     w2c_releaseRallyDonorsBlock(ai, (uint8_t *)cities, rally);
     W2C_CALL(w2c_planAssaultMarchBlocks)(slot);
-    w2c_reviewAssaultSuppliersBlock(side, cityCount, cities, traits, ai);
+    w2c_reviewAssaultSuppliersBlock(side, cityCount, cities, traits, ai, enhanced);
 }

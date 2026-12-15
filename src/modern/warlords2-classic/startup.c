@@ -170,7 +170,7 @@ void w2c_setupCapitals(W2cStartup *s)
                 first = side;
         }
     }
-    if (first >= 0 && s->distribute_cities) {
+    if (first != -1 && s->distribute_cities) {
         int side = first, city;
         while ((city = w2c_getNearestCityAt(turn, origins[side], 15, 0)) >= 0) {
             W2cCity *c = &s->cities[city];

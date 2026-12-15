@@ -11,7 +11,7 @@ int16_t w2c_resolveBattleBlock(W2cRandom *r, const uint8_t *rules, const uint8_t
                                const uint8_t *hero, uint8_t *stacks);
 void w2c_repositionCapitolBlock(int16_t side, const uint8_t *active, uint8_t *sides, const uint8_t *cities,
                                 uint8_t *counts, const uint8_t *map, const uint8_t *classes);
-void w2c_setupCityProductionBlock(W2cRandom *r, uint8_t *cities, uint8_t *row);
+void w2c_setupCityProductionBlock(W2cRandom *r, uint8_t *cities, uint8_t *row, uint8_t **types, uint8_t **lock);
 void w2c_setupCapitalsBlock(W2cRandom *r, const uint8_t *active, const uint8_t *distribute, uint8_t *sides,
-                            uint8_t *cities, uint8_t *row);
+                            uint8_t *cities, uint8_t *row, uint8_t *map, uint8_t **types, uint8_t **lock);
 #endif

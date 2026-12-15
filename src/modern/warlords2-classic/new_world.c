@@ -127,23 +127,24 @@ int w2c_humanRouteTileVisible(const W2cTurn *turn, W2cPoint tile)
            w2c_hiddenNeighbourMask(overlay, tile, 0) != 255;
 }
 
+/* The original makes two passes, but a tile left hidden by the first pass sits in a block of hidden tiles (the map
+   edge counts as hidden) that nothing in the second pass can reveal, so one pass gives the same result. */
 void w2c_fillVisibilityGaps(uint8_t *overlay)
 {
-    for (int pass = 0; pass < 2; ++pass)
-        for (int x = 0; x < W2C_MAP_WIDTH; ++x)
-            for (int y = 0; y < W2C_MAP_HEIGHT; ++y) {
-                unsigned i = (unsigned)y * W2C_MAP_WIDTH + x;
-                if (overlay[i] & 32)
-                    continue;
-                W2cPoint p;
-                p.x = (int16_t)x;
-                p.y = (int16_t)y;
-                int mask = w2c_hiddenNeighbourMask(overlay, p, 0);
-                /* All 256 original lookup entries reveal the tile unless a corner's
-                   three adjoining neighbours (e.g. N, NE, E) are all hidden. */
-                if ((mask & 7) != 7 && (mask & 28) != 28 && (mask & 112) != 112 && (mask & 193) != 193)
-                    overlay[i] |= 32;
-            }
+    for (int x = 0; x < W2C_MAP_WIDTH; ++x)
+        for (int y = 0; y < W2C_MAP_HEIGHT; ++y) {
+            unsigned i = (unsigned)y * W2C_MAP_WIDTH + x;
+            if (overlay[i] & 32)
+                continue;
+            W2cPoint p;
+            p.x = (int16_t)x;
+            p.y = (int16_t)y;
+            int mask = w2c_hiddenNeighbourMask(overlay, p, 0);
+            /* All 256 original lookup entries reveal the tile unless a corner's
+               three adjoining neighbours (e.g. N, NE, E) are all hidden. */
+            if ((mask & 7) != 7 && (mask & 28) != 28 && (mask & 112) != 112 && (mask & 193) != 193)
+                overlay[i] |= 32;
+        }
 }
 
 int16_t w2c_cityApproachCost(const W2cMovement *movement, int16_t city, W2cPoint *best, int16_t long_range)

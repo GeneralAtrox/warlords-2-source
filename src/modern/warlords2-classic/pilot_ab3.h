@@ -35,7 +35,7 @@ void w2c_dropDeadHeroItemsBlock(int16_t h, int16_t x, int16_t y, uint8_t *heroAc
                                 uint8_t *items, uint8_t *cities, const uint8_t *armies, uint8_t *names);
 /* 1.02 67cc:1aff. */
 void w2c_recordBattleLossesBlock(const uint8_t *battle, uint8_t *losses, const uint8_t *traits, uint8_t *itemCount,
-                                 uint8_t *itemIds, uint8_t *armies);
+                                 uint8_t *itemIds, uint8_t *items, uint8_t *names);
 /* 1.02 67cc:2274 (medal after a won battle). group is the block at ds:0x5e3e (8 far army pointers, then the
    far pointer of the selected hero at +0x20), traits ds:0x45c8, armyCount abs 3c04:0x181, side 3c04:0x110,
    battle ds:0x41fa, sideTypes 3c04:0xd0, armies the army block. */

@@ -89,13 +89,17 @@ int w2c_enterLandBattle(W2cTurn *t, const W2cBattle *battle)
 }
 
 
-static void count_roster_losses(W2cTurn *t, const W2cFighter *roster, int n, int victim, int opponent)
+/* Returns whether any unit of the roster survived: the original carries it in DX to the item tally. */
+static int count_roster_losses(W2cTurn *t, const W2cFighter *roster, int n, int victim, int opponent)
 {
-    if (victim == 15)
-        return;
     W2cCombat *combat = t->computer->combat;
+    int survived = 0;
     for (int i = 0; i < n; ++i) {
-        if (roster[i].alive)
+        if (roster[i].alive) {
+            survived = 1;
+            continue;
+        }
+        if (victim == 15)
             continue;
         int type = roster[i].type == 28 ? 2 : t->unit_traits[roster[i].type * 6 + 4] ? 1 : 0;
         add_counter(&combat->losses[victim][victim][type], 1);
@@ -107,24 +111,26 @@ static void count_roster_losses(W2cTurn *t, const W2cFighter *roster, int n, int
                 add_counter(&combat->losses[opponent][victim][3], 1);
         }
     }
+    return survived;
 }
 
+/* 67cc:1aff. The defenders' heroes lose their items when an attacker and no defender is left, else the
+   attackers' heroes do; the heroes' carried lists are taken even for side 15, which counts nothing. */
 void w2c_recordBattleLosses(W2cTurn *t, const W2cBattle *battle, int side, int defender)
 {
-    count_roster_losses(t, battle->attackers, battle->attacker_count, side, defender);
-    count_roster_losses(t, battle->defenders, battle->defender_count, defender, side);
-    const W2cFighter *losers = t->computer->combat->attacker_won ? battle->defenders : battle->attackers;
-    int count = t->computer->combat->attacker_won ? battle->defender_count : battle->attacker_count;
-    int victim = t->computer->combat->attacker_won ? defender : side;
-    int opponent = t->computer->combat->attacker_won ? side : defender;
-    if (victim == 15)
-        return;
+    int attackers_left = count_roster_losses(t, battle->attackers, battle->attacker_count, side, defender);
+    int defenders_left = count_roster_losses(t, battle->defenders, battle->defender_count, defender, side);
+    int fell = attackers_left && !defenders_left;
+    const W2cFighter *losers = fell ? battle->defenders : battle->attackers;
+    int count = fell ? battle->defender_count : battle->attacker_count;
+    int victim = fell ? defender : side;
+    int opponent = fell ? side : defender;
     for (int i = 0; i < count; ++i) {
         if (losers[i].type != 28)
             continue;
         w2c_listHeroInventory(t, losers[i].index, 0);
         for (int j = 0; j < t->economy.carried_count; ++j) {
-            if (t->economy.carried[j] >= 8)
+            if (t->economy.carried[j] >= 8 || victim == 15)
                 continue;
             add_counter(&t->computer->combat->losses[victim][victim][4], 1);
             if (opponent != 15)

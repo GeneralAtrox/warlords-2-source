@@ -1027,7 +1027,7 @@ warlords2-classic	1.02	67cc:16b3		indexed								open	0
 warlords2-classic	1.02	67cc:16cd	w2c_dropDeadHeroItems	ungated	w2c_dropDeadHeroItems	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_dropDeadHeroItemsBlock	src/modern/warlords2-classic/pilot_ab3.c	w2c_dropDeadHeroItems			0
 warlords2-classic	1.02	67cc:1836		indexed								open	1
 warlords2-classic	1.02	67cc:1a41		indexed								open	1
-warlords2-classic	1.02	67cc:1aff	w2c_recordBattleLosses	pilot-only	w2c_recordBattleLosses	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_recordBattleLossesBlock	src/modern/warlords2-classic/pilot_ab3.c				0
+warlords2-classic	1.02	67cc:1aff	w2c_recordBattleLosses	ungated	w2c_recordBattleLosses	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_recordBattleLossesBlock	src/modern/warlords2-classic/pilot_ab3.c	w2c_recordBattleLosses			0
 warlords2-classic	1.02	67cc:1f19		indexed								open	0
 warlords2-classic	1.02	67cc:2050		indexed								open	0
 warlords2-classic	1.02	67cc:2065	w2c_advisorSimulateWins	pilot-only			src/modern/warlords2-classic/pilot_r.c	w2c_advisorSimulateWins	src/modern/warlords2-classic/pilot_r.c			done	0
@@ -2626,7 +2626,7 @@ warlords2-classic	1.02a	678f:16b3		indexed									0
 warlords2-classic	1.02a	678f:16cd	w2c_dropDeadHeroItems	ungated	w2c_dropDeadHeroItems	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_dropDeadHeroItemsBlock	src/modern/warlords2-classic/pilot_ab3.c	w2c_dropDeadHeroItems			0
 warlords2-classic	1.02a	678f:1836		indexed									1
 warlords2-classic	1.02a	678f:1a41		indexed									1
-warlords2-classic	1.02a	678f:1aff	w2c_recordBattleLosses	pilot-only	w2c_recordBattleLosses	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_recordBattleLossesBlock	src/modern/warlords2-classic/pilot_ab3.c				0
+warlords2-classic	1.02a	678f:1aff	w2c_recordBattleLosses	ungated	w2c_recordBattleLosses	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_recordBattleLossesBlock	src/modern/warlords2-classic/pilot_ab3.c	w2c_recordBattleLosses			0
 warlords2-classic	1.02a	678f:1f19		indexed									0
 warlords2-classic	1.02a	678f:2050		indexed									0
 warlords2-classic	1.02a	678f:2065		indexed									0
@@ -4254,7 +4254,7 @@ warlords2-classic	1.11	6a39:170e		indexed									0
 warlords2-classic	1.11	6a39:1728	w2c_dropDeadHeroItems	ungated	w2c_dropDeadHeroItems	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_dropDeadHeroItemsBlock	src/modern/warlords2-classic/pilot_ab3.c	w2c_dropDeadHeroItems			0
 warlords2-classic	1.11	6a39:1891		indexed									1
 warlords2-classic	1.11	6a39:1a9c		indexed									1
-warlords2-classic	1.11	6a39:1b5a	w2c_recordBattleLosses	pilot-only	w2c_recordBattleLosses	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_recordBattleLossesBlock	src/modern/warlords2-classic/pilot_ab3.c				0
+warlords2-classic	1.11	6a39:1b5a	w2c_recordBattleLosses	ungated	w2c_recordBattleLosses	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_recordBattleLossesBlock	src/modern/warlords2-classic/pilot_ab3.c	w2c_recordBattleLosses			0
 warlords2-classic	1.11	6a39:1f74		indexed									0
 warlords2-classic	1.11	6a39:20ab		indexed									0
 warlords2-classic	1.11	6a39:20c0		indexed									0

@@ -11,6 +11,7 @@ W2C_CALLEE_HOOK(void, w2c_refreshMapOwnersBlocksab3, (void))
 W2C_CALLEE_HOOK(void, w2c_computeUpkeepBlocksab3, (void))
 W2C_CALLEE_HOOK(void, w2c_recalcIncomeBlocksab3, (void))
 W2C_CALLEE_HOOK(void, w2c_dropDeadHeroItemsBlocksab3c, (uint8_t *army, int16_t x, int16_t y))
+W2C_CALLEE_HOOK(void, w2c_recordBattleLossesBlocksab3c, (void))
 W2C_CALLEE_HOOK(void, w2c_showPlunderab3, (int16_t gold))
 
 enum {
@@ -72,7 +73,9 @@ int16_t w2c_applyBattleOutcomeBlock(int16_t won, int16_t x, int16_t y, uint8_t *
 {
     int16_t a = (int8_t)battle[B_A], d = (int8_t)battle[B_D];
     int16_t countA = (int8_t)battle[B_CNT_A], countD = (int8_t)battle[B_CNT_D];
-    w2c_recordBattleLossesBlock(battle + 0x1d, losses, traits, itemCount, itemIds, armies);
+    (void)losses;
+    (void)traits;
+    W2C_CALL(w2c_recordBattleLossesBlocksab3c)();
     int16_t city = W2C_CALL(w2c_cityAtTileBlocks)(x, y);
     if (city >= 0 && countA + countD >= 8 && countD >= 4 && won == 1) {
         if (w3Word(group, G_HERO) != 0 || w3Word(group, G_HERO + 2) != 0) {

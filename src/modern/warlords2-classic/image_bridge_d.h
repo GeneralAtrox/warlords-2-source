@@ -3,6 +3,7 @@
 
 #include "image_bridge.h"
 #include "random.h"
+#include "combat.h"
 
 /* Comparison library only (W2C_COMPARE): the capture-loot state for the city-conquest twins, on top of
  * image_bridge.h and image_bridge_g4.h. No game rule lives here, only record layouts:
@@ -20,5 +21,13 @@ void w2c_dLootListOut(const W2cTurn *t, uint8_t *list);
 /* All 156 rows of map words (2e1d:0, 112 a row), in and back out. */
 void w2c_dMapIn(W2cTurn *t, const uint8_t *map);
 void w2c_dMapOut(W2cTurn *t, uint8_t *map);
+
+/* The battle record at ds:0x41fa: counts +0xca/+0xcb; per attacker (8) and defender (32) the flag (+0x2/+0xa,
+   the ship), survivor (+0x2a/+0x32), type (+0x52/+0x5a) and strength (+0xa2/+0xaa) bytes and the army far
+   pointers (+0xcc/+0xec, offsets into 2e1d:0x8880). */
+void w2c_dBattleIn(W2cBattle *battle, const uint8_t *record);
+/* The loss tallies at 3c04:0x1163: [side][opponent][entry] words, 8 x 8 x 5. */
+void w2c_dLossesIn(W2cTurn *t, const uint8_t *losses);
+void w2c_dLossesOut(const W2cTurn *t, uint8_t *losses);
 
 #endif

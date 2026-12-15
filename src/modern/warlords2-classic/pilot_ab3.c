@@ -5,6 +5,8 @@
 #include "image_bridge_g1.h"
 #include "image_bridge_g2.h"
 #include "image_bridge_g4.h"
+#include "image_bridge_g3.h"
+#include "image_bridge_d.h"
 
 #include <stddef.h>
 
@@ -69,78 +71,21 @@ void w2c_dropDeadHeroItemsBlock(int16_t h, int16_t x, int16_t y, uint8_t *heroAc
     w2c_bridgeCitiesOut(b, cities);
 }
 
-static void bump(uint8_t *losses, int16_t a, int16_t b, int16_t entry)
-{
-    uint16_t at = (uint16_t)(a * 0x50 + b * 10 + entry * 2);
-    w3Put(losses, at, (int16_t)(w3SWord(losses, at) + 1));
-}
-
-/* One roster's losses: for each unit with the survivor flag clear, the "wounded" flag counts as entry 3, then
-   a hero (type 28) is entry 2, a unit whose traits byte +0 is set entry 1, any other entry 0; each is added to
-   [own][own] when the own side is real (not 15) and to [other][own] when both are. */
-static int roster(uint8_t *losses, const uint8_t *traits, const uint8_t *alive, const uint8_t *flag,
-                  const uint8_t *type, int16_t count, int16_t own, int16_t other, int hasOwn, int hasBoth)
-{
-    int result = -1;
-    for (int16_t i = 0; i < count; i++) {
-        if (alive[i]) {
-            result = 1;
-            continue;
-        }
-        if (flag[i]) {
-            if (hasOwn)
-                bump(losses, own, own, 3);
-            if (hasBoth)
-                bump(losses, other, own, 3);
-        }
-        int16_t entry = type[i] == 0x1c ? 2 : traits[(int16_t)(int8_t)type[i] * 6] != 0 ? 1 : 0;
-        if (hasOwn)
-            bump(losses, own, own, entry);
-        if (hasBoth)
-            bump(losses, other, own, entry);
-    }
-    return result;
-}
-
-/* 1.02 67cc:1aff (FUN_67cc_1aff, battle losses): the battle record at ds:0x41fa holds the attacker side (+0) and
-   defender side (+1) bytes (15 = none), per-unit flag arrays for 8 attackers (+2 wounded, +0x2a survived, +0x52
-   type) and 32 defenders (+0xa, +0x32, +0x5a), the counts (+0xca, +0xcb) and the far pointers of the units'
-   armies (+0xcc, +0xec). losses is the block of 8x8x5 words at ds:0x1163 ([side][opponent][entry]), traits the
-   5 byte stride-6 table at ds:0x45c8. After the rosters, the side whose units all fell (in the original,
-   the last survivor flag seen decides through DX) has its heroes' carried items counted as entry 4 when the
-   item id is below 8. Count loops compare the byte counts signed. */
+/* 1.02 67cc:1aff (FUN_67cc_1aff, battle losses). battle is the record at ds:0x41fa (w2c_dBattleIn), losses the
+   tallies at 3c04:0x1163, traits ds:0x45c4; the carried list at ds:0x482e/0x4bfc/0x483c, items 3c04:0xce0. */
 void w2c_recordBattleLossesBlock(const uint8_t *battle, uint8_t *losses, const uint8_t *traits, uint8_t *itemCount,
-                                 uint8_t *itemIds, uint8_t *armies)
+                                 uint8_t *itemIds, uint8_t *items, uint8_t *names)
 {
-    int16_t a = (int8_t)battle[0], d = (int8_t)battle[1];
-    int hasA = battle[0] != 0xf, hasD = battle[1] != 0xf, both = hasA && hasD;
-    int16_t countA = (int8_t)battle[0xca], countD = (int8_t)battle[0xcb];
-    int16_t dx = 0; /* The original's incoming DX is not reproducible; the checker's inputs always set it. */
-    if (roster(losses, traits, battle + 0x2a, battle + 2, battle + 0x52, countA, a, d, hasA, both) == 1)
-        dx = 1;
-    if (roster(losses, traits, battle + 0x32, battle + 0xa, battle + 0x5a, countD, d, a, hasD, both) == 1)
-        dx = 0;
-    const uint8_t *types = dx ? battle + 0x5a : battle + 0x52;
-    int16_t count = dx ? countD : countA;
-    for (int16_t i = 0; i < count; i++) {
-        if (types[i] != 0x1c)
-            continue;
-        uint16_t pointer = w3Word(battle, (uint16_t)((dx ? 0xec : 0xcc) + i * 4));
-        W2C_CALL(w2c_listCarriedItemsBlocks)(2, 0, 0, armies + (uint16_t)(pointer - 0x8880));
-        for (int16_t k = 0; k < w3SWord(itemCount, 0); k++) {
-            if (w3SWord(itemIds, (uint16_t)(k * 2)) >= 8)
-                continue;
-            if (dx) {
-                if (both)
-                    bump(losses, a, d, 4);
-                if (hasD)
-                    bump(losses, d, d, 4);
-            } else {
-                if (both)
-                    bump(losses, d, a, 4);
-                if (hasA)
-                    bump(losses, a, a, 4);
-            }
-        }
-    }
+    static W2cBattle fight;
+    W2cBridge *b = w2c_bridgeReset();
+    W2cTurn *t = w2c_g4Turn(b, NULL);
+    w2c_dBattleIn(&fight, battle);
+    w2c_g3TraitsIn(b, traits);
+    w2c_bridgeItemsIn(b, items + 9);
+    w2c_g1CarriedIn(b, itemCount, itemIds, names);
+    w2c_dLossesIn(t, losses);
+    w2c_recordBattleLosses(t, &fight, (int8_t)battle[0], (int8_t)battle[1]);
+    w2c_dLossesOut(t, losses);
+    w2c_bridgeItemsOut(b, items + 9);
+    w2c_g1CarriedOut(b, itemCount, itemIds, names);
 }

@@ -1,11 +1,11 @@
-add_library(warlords2_classic_core STATIC board_graphics.c map_display.c map_picture.c path_cache.c movement.c search.c army_orders.c army_movement.c turn.c side_upkeep.c production.c economy.c recruitment.c startup.c random.c play.c sites.c new_world.c computer.c computer_production.c computer_armies.c combat.c city_conquest.c hero_inventory.c groups.c)
+add_library(warlords2_classic_core STATIC board_graphics.c map_display.c map_picture.c path_cache.c movement.c search.c army_orders.c army_movement.c turn.c side_upkeep.c production.c economy.c recruitment.c startup.c random.c play.c sites.c new_world.c game_world.c game_files.c computer.c computer_production.c computer_armies.c combat.c city_conquest.c hero_inventory.c groups.c)
 target_sources(warlords2_classic_core PRIVATE computer_plans.c computer_ruins.c quests.c pilot_a.c pilot_b.c pilot_c.c pilot_far.c pilot_d.c pilot_e.c pilot_f.c pilot_g.c pilot_h.c pilot_i.c pilot_j.c pilot_k.c pilot_l.c pilot_m.c block_hooks.c pilot_n.c pilot_p.c pilot_q.c pilot_r.c pilot_r2.c pilot_s.c pilot_t.c pilot_u.c pilot_v.c pilot_w.c pilot_y.c pilot_y2.c pilot_y3.c pilot_y4.c pilot_y5.c pilot_y6.c pilot_y7.c pilot_y8.c pilot_yh.c pilot_z.c pilot_z2.c pilot_z3.c pilot_z3_b.c pilot_z4.c pilot_z5.c pilot_z5b.c pilot_z6.c pilot_z7.c pilot_z7_b.c pilot_zh.c pilot_x.c pilot_x1.c pilot_x1b.c pilot_x2.c pilot_x2b.c pilot_x2c.c pilot_x3.c pilot_x3b.c pilot_x4.c pilot_x4b.c pilot_x5.c pilot_x5b.c pilot_x5c.c pilot_xh.c pilot_ab1.c pilot_ab1b.c pilot_ab2.c pilot_ab2b.c pilot_ab2c.c pilot_ab2d.c pilot_ab2h.c pilot_ab3.c pilot_ab3b.c pilot_ab3c.c pilot_ab4.c pilot_ab4b.c pilot_ab4c.c pilot_ab4h.c pilot_ab5.c pilot_ab6.c pilot_ab7.c pilot_ab7b.c pilot_ab7c.c pilot_aa1.c pilot_aa1b.c pilot_aa1c.c pilot_aa2.c pilot_aa2b.c pilot_aa2c.c pilot_aa2d.c pilot_aa3.c pilot_aa3b.c pilot_aa3c.c pilot_aa3d.c pilot_aa3e.c pilot_aa3h.c pilot_aa3q.c pilot_aa3q2.c pilot_aa3qh.c pilot_aa4.c pilot_aa4b.c pilot_aa4c.c pilot_aa4d.c pilot_aa4e.c pilot_aa4f.c pilot_aa4g.c pilot_aa5.c pilot_aa5b.c pilot_aa5c.c pilot_aa5d.c)
 target_include_directories(warlords2_classic_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 if(UNIX)
     target_link_libraries(warlords2_classic_core PRIVATE m)
 endif()
 
-add_executable(warlords2_classic_start scenario_start.c)
+add_executable(warlords2_classic_start scenario_start.c scenario_console.c)
 target_link_libraries(warlords2_classic_start PRIVATE warlords2_classic_core)
 if(WIN32)
     target_sources(warlords2_classic_start PRIVATE board_window.c)

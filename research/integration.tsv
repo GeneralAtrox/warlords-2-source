@@ -266,9 +266,9 @@ warlords2-classic	1.02	18a9:0189	w2c_uiRelease	named	w2c_uiRelease	src/modern/wa
 warlords2-classic	1.02	18a9:01cd		indexed								open	0
 warlords2-classic	1.02	18a9:01e7		indexed								open	0
 warlords2-classic	1.02	18a9:01f4		indexed								open	0
-warlords2-classic	1.02	18a9:01f9		indexed								open	0
+warlords2-classic	1.02	18a9:01f9	w2c_startLoop	named	w2c_startLoop	src/modern/warlords2-classic/start_loop.c	src/modern/warlords2-classic/start_loop.c					done	0
 warlords2-classic	1.02	18a9:025f		indexed								open	0
-warlords2-classic	1.02	18a9:0273		indexed								open	0
+warlords2-classic	1.02	18a9:0273	w2c_uiAreaRect	named	w2c_uiAreaRect	src/modern/warlords2-classic/ui_kit.c	src/modern/warlords2-classic/ui_kit.c					done	0
 warlords2-classic	1.02	18a9:02f1	w2c_uiTrackHeld	named	w2c_uiTrackHeld	src/modern/warlords2-classic/ui_kit.c	src/modern/warlords2-classic/ui_kit.c					done	0
 warlords2-classic	1.02	18a9:0345		indexed								open	0
 warlords2-classic	1.02	18a9:03b3	w2c_uiHide	named	w2c_uiHide	src/modern/warlords2-classic/ui_kit.c	src/modern/warlords2-classic/ui_kit.c					done	0
@@ -282,7 +282,7 @@ warlords2-classic	1.02	18a9:05f0	redraw_look	named	redraw_look	src/modern/warlor
 warlords2-classic	1.02	18a9:066e	w2c_uiSetLook	named	w2c_uiSetLook	src/modern/warlords2-classic/ui_kit.c	src/modern/warlords2-classic/ui_kit.c					done	0
 warlords2-classic	1.02	18a9:0702		indexed								open	0
 warlords2-classic	1.02	18a9:0756	w2c_uiButtonAt	named	w2c_uiButtonAt	src/modern/warlords2-classic/ui_kit.c	src/modern/warlords2-classic/ui_kit.c					done	0
-warlords2-classic	1.02	18a9:07ed		indexed								open	0
+warlords2-classic	1.02	18a9:07ed	w2c_uiEnableArea	named	w2c_uiEnableArea	src/modern/warlords2-classic/ui_kit.c	src/modern/warlords2-classic/ui_kit.c					done	0
 warlords2-classic	1.02	18a9:0839		indexed								open	0
 warlords2-classic	1.02	18a9:0885		indexed								open	0
 warlords2-classic	1.02	18a9:0896		indexed								open	0
@@ -768,20 +768,20 @@ warlords2-classic	1.02	545c:00aa		indexed								open	0
 warlords2-classic	1.02	545c:00e9		indexed								open	0
 warlords2-classic	1.02	545c:0101		indexed								open	0
 warlords2-classic	1.02	545c:014a		indexed								open	0
-warlords2-classic	1.02	545c:02fb		indexed								open	0
-warlords2-classic	1.02	545c:030a		indexed								open	0
+warlords2-classic	1.02	545c:02fb	w2c_udbApply	named	w2c_udbApply	src/modern/warlords2-classic/start_loop.c	src/modern/warlords2-classic/start_loop.c					done	0
+warlords2-classic	1.02	545c:030a	w2c_udbCompose	named	w2c_udbCompose	src/modern/warlords2-classic/start_loop.c	src/modern/warlords2-classic/start_loop.c					done	0
 warlords2-classic	1.02	545c:03f8		indexed								open	0
-warlords2-classic	1.02	545c:0427		indexed								open	0
+warlords2-classic	1.02	545c:0427	w2c_udbLoad	named	w2c_udbLoad	src/modern/warlords2-classic/start_loop.c	src/modern/warlords2-classic/start_loop.c					done	0
 warlords2-classic	1.02	545c:047b		indexed								open	0
 warlords2-classic	1.02	545c:04ac		indexed								open	0
-warlords2-classic	1.02	545c:050b		indexed								open	0
-warlords2-classic	1.02	545c:0579		indexed								open	0
+warlords2-classic	1.02	545c:050b	w2c_udbRecord	named	w2c_udbRecord	src/modern/warlords2-classic/fe_logic.c	src/modern/warlords2-classic/fe_logic.c					done	0
+warlords2-classic	1.02	545c:0579	w2c_udbIndex	named	w2c_udbIndex	src/modern/warlords2-classic/fe_logic.c	src/modern/warlords2-classic/fe_logic.c					done	0
 warlords2-classic	1.02	54bd:0000		indexed								open	0
 warlords2-classic	1.02	54bd:00df		indexed								open	0
 warlords2-classic	1.02	54e0:0000		indexed								open	0
-warlords2-classic	1.02	54f6:0000		indexed								open	1
-warlords2-classic	1.02	54f6:069c		indexed								open	1
-warlords2-classic	1.02	54f6:070b		indexed								open	0
+warlords2-classic	1.02	54f6:0000	w2c_dialogOpen	named	w2c_dialogOpen	src/modern/warlords2-classic/dialog_draw.c	src/modern/warlords2-classic/dialog_draw.c					done	1
+warlords2-classic	1.02	54f6:069c	w2c_dialogClose	named	w2c_dialogClose	src/modern/warlords2-classic/dialog_draw.c	src/modern/warlords2-classic/dialog_draw.c					done	1
+warlords2-classic	1.02	54f6:070b	w2c_dialogRestore	named	w2c_dialogRestore	src/modern/warlords2-classic/dialog_draw.c	src/modern/warlords2-classic/dialog_draw.c					done	0
 warlords2-classic	1.02	54f6:07e4		indexed								open	0
 warlords2-classic	1.02	54f6:08bf		indexed								open	0
 warlords2-classic	1.02	54f6:08c7		indexed								open	0
@@ -928,7 +928,7 @@ warlords2-classic	1.02	6087:1637	w2c_computerCanSearchSite	pilot-only			src/mode
 warlords2-classic	1.02	6087:1736	w2c_armyRecordVisibleToSide	pilot-only			src/modern/warlords2-classic/pilot_c.c	w2c_armyRecordVisibleToSide	src/modern/warlords2-classic/pilot_c.c			done	0
 warlords2-classic	1.02	6087:17db	w2c_redistributeCarriedItems	pilot-only			src/modern/warlords2-classic/pilot_r2.c	w2c_redistributeCarriedItems	src/modern/warlords2-classic/pilot_r2.c			done	0
 warlords2-classic	1.02	6087:1a3d	w2c_movePlansToEmptySides	pilot-only			src/modern/warlords2-classic/pilot_d.c	w2c_movePlansToEmptySides	src/modern/warlords2-classic/pilot_d.c			done	0
-warlords2-classic	1.02	623c:0000	w2c_resetScenarioCities	pilot-only			src/modern/warlords2-classic/new_world.c	w2c_resetScenarioCitiesBlock	src/modern/warlords2-classic/pilot_z3.c				0
+warlords2-classic	1.02	623c:0000	w2c_resetScenarioCities	pilot-only	w2c_resetScenarioCities	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c	w2c_resetScenarioCitiesBlock	src/modern/warlords2-classic/pilot_z3.c				0
 warlords2-classic	1.02	623c:010b	w2c_allocateCityRegions	pilot-only			src/modern/warlords2-classic/new_world.c	w2c_allocateCityRegionsBlock	src/modern/warlords2-classic/pilot_ab1b.c				0
 warlords2-classic	1.02	623c:0398	w2c_buildCityNeighbours	pilot-only			src/modern/warlords2-classic/new_world.c	w2c_buildCityNeighboursBlock	src/modern/warlords2-classic/pilot_ab1b.c				0
 warlords2-classic	1.02	623c:0749	w2c_selectCityNeighbours	pilot-only			src/modern/warlords2-classic/new_world.c	w2c_selectCityNeighboursBlock	src/modern/warlords2-classic/pilot_ab1.c				0
@@ -1221,20 +1221,20 @@ warlords2-classic	1.02	7721:0072		indexed								open	0
 warlords2-classic	1.02	7721:0084		indexed								open	0
 warlords2-classic	1.02	7721:019d		indexed								open	0
 warlords2-classic	1.02	7721:0203		indexed								open	0
-warlords2-classic	1.02	7721:026b		indexed								open	0
-warlords2-classic	1.02	7721:02d3		indexed								open	0
-warlords2-classic	1.02	7721:0414		indexed								open	0
+warlords2-classic	1.02	7721:026b	w2c_runLoadGame	named	w2c_runLoadGame	src/modern/warlords2-classic/load_game.c	src/modern/warlords2-classic/load_game.c					done	0
+warlords2-classic	1.02	7721:02d3	w2c_loadGameChosen	named	w2c_loadGameChosen	src/modern/warlords2-classic/load_game.c	src/modern/warlords2-classic/load_game.c					done	0
+warlords2-classic	1.02	7721:0414	w2c_loadSavedGame	named	w2c_loadSavedGame	src/modern/warlords2-classic/load_game.c	src/modern/warlords2-classic/load_game.c					done	0
 warlords2-classic	1.02	7721:093b		indexed								open	0
 warlords2-classic	1.02	7721:0995		indexed								open	0
 warlords2-classic	1.02	7721:0a09		indexed								open	0
 warlords2-classic	1.02	7721:0a25		indexed								open	0
 warlords2-classic	1.02	7721:0a46		indexed								open	0
 warlords2-classic	1.02	7721:0d61		indexed								open	0
-warlords2-classic	1.02	7721:0e25		indexed								open	0
+warlords2-classic	1.02	7721:0e25	w2c_countUsedSlots	named	w2c_countUsedSlots	src/modern/warlords2-classic/ui_data.c	src/modern/warlords2-classic/ui_data.c					done	0
 warlords2-classic	1.02	7721:0e42		indexed								open	0
-warlords2-classic	1.02	7721:0e5f		indexed								open	0
+warlords2-classic	1.02	7721:0e5f	w2c_readSavedGameNames	named	w2c_readSavedGameNames	src/modern/warlords2-classic/ui_data.c	src/modern/warlords2-classic/ui_data.c					done	0
 warlords2-classic	1.02	7721:0f4c		indexed								open	0
-warlords2-classic	1.02	7721:1029		indexed								open	0
+warlords2-classic	1.02	7721:1029	w2c_readSavedMapNames	named	w2c_readSavedMapNames	src/modern/warlords2-classic/ui_data.c	src/modern/warlords2-classic/ui_data.c					done	0
 warlords2-classic	1.02	7721:1116		indexed								open	0
 warlords2-classic	1.02	7721:11f3		indexed								open	0
 warlords2-classic	1.02	7721:1214		indexed								open	0
@@ -1256,24 +1256,24 @@ warlords2-classic	1.02	78a8:0b47		skip								replaced natively — skip	0
 warlords2-classic	1.02	78a8:0b72		skip								replaced natively — skip	0
 warlords2-classic	1.02	78a8:0b9d		skip								replaced natively — skip	0
 warlords2-classic	1.02	78a8:0bd0		skip								replaced natively — skip	0
-warlords2-classic	1.02	796c:0000		indexed								open	0
-warlords2-classic	1.02	796c:00b2		indexed								open	0
-warlords2-classic	1.02	796c:00f3		indexed								open	0
-warlords2-classic	1.02	796c:018b		indexed								open	0
+warlords2-classic	1.02	796c:0000	w2c_listPicker	named	w2c_listPicker	src/modern/warlords2-classic/dialog_kit.c	src/modern/warlords2-classic/dialog_kit.c					done	0
+warlords2-classic	1.02	796c:00b2	w2c_listPickerDraw	named	w2c_listPickerDraw	src/modern/warlords2-classic/dialog_kit.c	src/modern/warlords2-classic/dialog_kit.c					done	0
+warlords2-classic	1.02	796c:00f3	w2c_listPickerRows	named	w2c_listPickerRows	src/modern/warlords2-classic/dialog_kit.c	src/modern/warlords2-classic/dialog_kit.c					done	0
+warlords2-classic	1.02	796c:018b	w2c_listPickerRow	named	w2c_listPickerRow	src/modern/warlords2-classic/dialog_kit.c	src/modern/warlords2-classic/dialog_kit.c					done	0
 warlords2-classic	1.02	796c:01ab		indexed								open	1
 warlords2-classic	1.02	796c:01d4		indexed								open	1
-warlords2-classic	1.02	796c:01f5		indexed								open	0
-warlords2-classic	1.02	796c:023e		indexed								open	0
-warlords2-classic	1.02	796c:0286		indexed								open	0
-warlords2-classic	1.02	796c:02be		indexed								open	0
-warlords2-classic	1.02	796c:0301		indexed								open	0
+warlords2-classic	1.02	796c:01f5	w2c_listPickerLineBack	named	w2c_listPickerLineBack	src/modern/warlords2-classic/dialog_kit.c	src/modern/warlords2-classic/dialog_kit.c					done	0
+warlords2-classic	1.02	796c:023e	w2c_listPickerLineForward	named	w2c_listPickerLineForward	src/modern/warlords2-classic/dialog_kit.c	src/modern/warlords2-classic/dialog_kit.c					done	0
+warlords2-classic	1.02	796c:0286	w2c_listPickerPageBack	named	w2c_listPickerPageBack	src/modern/warlords2-classic/dialog_kit.c	src/modern/warlords2-classic/dialog_kit.c					done	0
+warlords2-classic	1.02	796c:02be	w2c_listPickerPageForward	named	w2c_listPickerPageForward	src/modern/warlords2-classic/dialog_kit.c	src/modern/warlords2-classic/dialog_kit.c					done	0
+warlords2-classic	1.02	796c:0301	w2c_listPickerLooks	named	w2c_listPickerLooks	src/modern/warlords2-classic/dialog_kit.c	src/modern/warlords2-classic/dialog_kit.c					done	0
 warlords2-classic	1.02	796c:03d9	w2c_listHeroInventory	pilot-only			src/modern/warlords2-classic/economy.c	w2c_listHeroInventoryBlock	src/modern/warlords2-classic/pilot_ab4b.c				0
 warlords2-classic	1.02	79de:0000		indexed								open	0
 warlords2-classic	1.02	79de:004f		indexed								open	0
 warlords2-classic	1.02	79de:0054		indexed								open	0
 warlords2-classic	1.02	79fa:0000	w2c_startNewWorld	unreachable			src/modern/warlords2-classic/new_world.c						0
 warlords2-classic	1.02	79fa:02cd	w2c_loadUiData	named	w2c_loadUiData	src/modern/warlords2-classic/ui_data.c	src/modern/warlords2-classic/ui_data.c					done	0
-warlords2-classic	1.02	79fa:056a		indexed								open	0
+warlords2-classic	1.02	79fa:056a	w2c_uiUseScreen	named	w2c_uiUseScreen	src/modern/warlords2-classic/ui_kit.c	src/modern/warlords2-classic/ui_kit.c					done	0
 warlords2-classic	1.02	79fa:07ca	w2c_setupCapitals	pilot-only			src/modern/warlords2-classic/startup.c	w2c_setupCapitalsBlock	src/modern/warlords2-classic/pilot_z6.c				0
 warlords2-classic	1.02	79fa:0a75	w2c_setupCityProduction	pilot-only			src/modern/warlords2-classic/startup.c	w2c_setupCityProductionBlock	src/modern/warlords2-classic/pilot_z6.c				0
 warlords2-classic	1.02	7ae8:0000		indexed								open	0
@@ -1282,15 +1282,15 @@ warlords2-classic	1.02	7ae8:0198		indexed								open	0
 warlords2-classic	1.02	7ae8:01af		indexed								open	0
 warlords2-classic	1.02	7ae8:029c	style	named	style	src/modern/warlords2-classic/menu_bar.c	src/modern/warlords2-classic/menu_bar.c					done	0
 warlords2-classic	1.02	7ae8:02d8	w2c_menuDrawBar	named	w2c_menuDrawBar	src/modern/warlords2-classic/menu_bar.c	src/modern/warlords2-classic/menu_bar.c					done	0
-warlords2-classic	1.02	7ae8:0341		indexed								open	0
+warlords2-classic	1.02	7ae8:0341	w2c_menuAreaRect	ungated	w2c_menuAreaRect	src/modern/warlords2-classic/fe_logic.c	src/modern/warlords2-classic/fe_logic.c	w2c_menuAreaRectBlock	src/modern/warlords2-classic/fe_blocks.c	w2c_menuAreaRect		done	0
 warlords2-classic	1.02	7b20:0000	w2c_setGamePalette	unreachable			src/modern/warlords2-classic/map_picture.c						0
 warlords2-classic	1.02	7b20:01f3		skip								replaced natively — skip	0
 warlords2-classic	1.02	7b20:0229	w2c_readPaletteFile	named	w2c_readPaletteFile	src/modern/warlords2-classic/map_picture.c	src/modern/warlords2-classic/map_picture.c						0
 warlords2-classic	1.02	7b4c:0000		indexed								open	0
-warlords2-classic	1.02	7b4c:0088		indexed								open	0
+warlords2-classic	1.02	7b4c:0088	w2c_messageBox	named	w2c_messageBox	src/modern/warlords2-classic/dialog_kit.c	src/modern/warlords2-classic/dialog_kit.c					done	0
 warlords2-classic	1.02	7b4c:00e2		indexed								open	0
-warlords2-classic	1.02	7b4c:01ad		indexed								open	0
-warlords2-classic	1.02	7b4c:02c7		indexed								open	0
+warlords2-classic	1.02	7b4c:01ad	w2c_messageBoxDraw	named	w2c_messageBoxDraw	src/modern/warlords2-classic/dialog_kit.c	src/modern/warlords2-classic/dialog_kit.c					done	0
+warlords2-classic	1.02	7b4c:02c7	w2c_messageBoxLooks	named	w2c_messageBoxLooks	src/modern/warlords2-classic/dialog_kit.c	src/modern/warlords2-classic/dialog_kit.c					done	0
 warlords2-classic	1.02	7b4c:0312		indexed								open	0
 warlords2-classic	1.02	7b4c:0351		indexed								open	1
 warlords2-classic	1.02	7b4c:035a		indexed								open	1
@@ -1299,7 +1299,7 @@ warlords2-classic	1.02	7b4c:0373		indexed								open	1
 warlords2-classic	1.02	7b4c:037c		indexed								open	0
 warlords2-classic	1.02	7b4c:03a6	w2c_textInput	named	w2c_textInput	src/modern/warlords2-classic/text_input.c	src/modern/warlords2-classic/text_input.c					done	0
 warlords2-classic	1.02	7bab:0000		indexed								open	0
-warlords2-classic	1.02	7bab:0194	w2c_prepareScenarioData	unreachable			src/modern/warlords2-classic/new_world.c						0
+warlords2-classic	1.02	7bab:0194	w2c_prepareScenarioData	named	w2c_prepareScenarioData	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c						0
 warlords2-classic	1.02	7bab:0323		indexed								open	0
 warlords2-classic	1.02	7bab:0416	w2c_setupLooks	named	w2c_setupLooks	src/modern/warlords2-classic/setup_draw.c	src/modern/warlords2-classic/setup_draw.c					done	0
 warlords2-classic	1.02	7bab:0634	w2c_setupSide	named	w2c_setupSide	src/modern/warlords2-classic/setup_draw.c	src/modern/warlords2-classic/setup_draw.c					done	0
@@ -1367,10 +1367,10 @@ warlords2-classic	1.02	7ecb:02bf	w2c_dice	ungated	w2c_dice	src/modern/warlords2-
 warlords2-classic	1.02	7ecb:0356		indexed								open	0
 warlords2-classic	1.02	7ecb:0375		skip								replaced natively — skip	0
 warlords2-classic	1.02	7ecb:03a0		indexed								open	0
-warlords2-classic	1.02	7ecb:04f0		indexed								open	0
-warlords2-classic	1.02	7ecb:0505		indexed								open	0
+warlords2-classic	1.02	7ecb:04f0	w2c_getString	ungated	w2c_getString	src/modern/warlords2-classic/text_lookup.c	src/modern/warlords2-classic/text_lookup.c	w2c_getStringBlock	src/modern/warlords2-classic/fe_blocks.c	w2c_getString		done	0
+warlords2-classic	1.02	7ecb:0505	w2c_getFileString	ungated	w2c_getFileString	src/modern/warlords2-classic/text_lookup.c	src/modern/warlords2-classic/text_lookup.c	w2c_getFileStringBlock	src/modern/warlords2-classic/fe_blocks.c	w2c_getFileString		done	0
 warlords2-classic	1.02	7ecb:051a		indexed								open	0
-warlords2-classic	1.02	7ecb:052f		indexed								open	0
+warlords2-classic	1.02	7ecb:052f	w2c_stringLookup	ungated	w2c_stringLookup	src/modern/warlords2-classic/text_lookup.c	src/modern/warlords2-classic/text_lookup.c	w2c_stringLookupBlock	src/modern/warlords2-classic/fe_blocks.c	w2c_stringLookup		done	0
 warlords2-classic	1.02	7ecb:062a		indexed								open	0
 warlords2-classic	1.02	7ecb:06de		indexed								open	0
 warlords2-classic	1.02	7ecb:08e9		indexed								open	0
@@ -2369,8 +2369,8 @@ warlords2-classic	1.02a	541a:03f8		indexed									0
 warlords2-classic	1.02a	541a:0427		indexed									0
 warlords2-classic	1.02a	541a:047b		indexed									0
 warlords2-classic	1.02a	541a:04ac		indexed									0
-warlords2-classic	1.02a	541a:050b		indexed									0
-warlords2-classic	1.02a	541a:0579		indexed									0
+warlords2-classic	1.02a	541a:050b	w2c_udbRecord	named	w2c_udbRecord	src/modern/warlords2-classic/fe_logic.c	src/modern/warlords2-classic/fe_logic.c						0
+warlords2-classic	1.02a	541a:0579	w2c_udbIndex	named	w2c_udbIndex	src/modern/warlords2-classic/fe_logic.c	src/modern/warlords2-classic/fe_logic.c						0
 warlords2-classic	1.02a	547b:0000		indexed									0
 warlords2-classic	1.02a	547b:00df		indexed									0
 warlords2-classic	1.02a	549e:0000		indexed									0
@@ -2527,7 +2527,7 @@ warlords2-classic	1.02a	604a:1637	w2c_computerCanSearchSite	pilot-only			src/mod
 warlords2-classic	1.02a	604a:1736	w2c_armyRecordVisibleToSide	pilot-only			src/modern/warlords2-classic/pilot_c.c	w2c_armyRecordVisibleToSide	src/modern/warlords2-classic/pilot_c.c				0
 warlords2-classic	1.02a	604a:17db		indexed									0
 warlords2-classic	1.02a	604a:1a3d		indexed									0
-warlords2-classic	1.02a	61ff:0000	w2c_resetScenarioCities	pilot-only			src/modern/warlords2-classic/new_world.c	w2c_resetScenarioCitiesBlock	src/modern/warlords2-classic/pilot_z3.c				0
+warlords2-classic	1.02a	61ff:0000	w2c_resetScenarioCities	pilot-only	w2c_resetScenarioCities	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c	w2c_resetScenarioCitiesBlock	src/modern/warlords2-classic/pilot_z3.c				0
 warlords2-classic	1.02a	61ff:010b	w2c_allocateCityRegions	unreachable			src/modern/warlords2-classic/new_world.c						0
 warlords2-classic	1.02a	61ff:0398	w2c_buildCityNeighbours	unreachable			src/modern/warlords2-classic/new_world.c						0
 warlords2-classic	1.02a	61ff:0749	w2c_selectCityNeighbours	unreachable			src/modern/warlords2-classic/new_world.c						0
@@ -2897,7 +2897,7 @@ warlords2-classic	1.02a	7b41:0373		indexed									1
 warlords2-classic	1.02a	7b41:037c		indexed									0
 warlords2-classic	1.02a	7b41:03a6		indexed									0
 warlords2-classic	1.02a	7ba0:0000		indexed									0
-warlords2-classic	1.02a	7ba0:0199	w2c_prepareScenarioData	unreachable			src/modern/warlords2-classic/new_world.c						0
+warlords2-classic	1.02a	7ba0:0199	w2c_prepareScenarioData	named	w2c_prepareScenarioData	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c						0
 warlords2-classic	1.02a	7ba0:0328		indexed									0
 warlords2-classic	1.02a	7ba0:041b		indexed									0
 warlords2-classic	1.02a	7ba0:0639		indexed									0
@@ -4152,7 +4152,7 @@ warlords2-classic	1.11	628c:18c7	w2c_computerCanSearchSite	pilot-only			src/mode
 warlords2-classic	1.11	628c:19da		indexed									0
 warlords2-classic	1.11	628c:1aca		indexed									0
 warlords2-classic	1.11	628c:1d2c		indexed									0
-warlords2-classic	1.11	6470:0000	w2c_resetScenarioCities	pilot-only			src/modern/warlords2-classic/new_world.c	w2c_resetScenarioCitiesBlock	src/modern/warlords2-classic/pilot_z3.c				0
+warlords2-classic	1.11	6470:0000	w2c_resetScenarioCities	pilot-only	w2c_resetScenarioCities	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c	w2c_resetScenarioCitiesBlock	src/modern/warlords2-classic/pilot_z3.c				0
 warlords2-classic	1.11	6470:010b	w2c_allocateCityRegions	unreachable			src/modern/warlords2-classic/new_world.c						0
 warlords2-classic	1.11	6470:0398	w2c_buildCityNeighbours	unreachable			src/modern/warlords2-classic/new_world.c						0
 warlords2-classic	1.11	6470:0749	w2c_selectCityNeighbours	unreachable			src/modern/warlords2-classic/new_world.c						0
@@ -4532,7 +4532,7 @@ warlords2-classic	1.11	7e81:0373		indexed									1
 warlords2-classic	1.11	7e81:037c		indexed									0
 warlords2-classic	1.11	7e81:03a6		indexed									0
 warlords2-classic	1.11	7ee0:0000		indexed									0
-warlords2-classic	1.11	7ee0:0199	w2c_prepareScenarioData	unreachable			src/modern/warlords2-classic/new_world.c						0
+warlords2-classic	1.11	7ee0:0199	w2c_prepareScenarioData	named	w2c_prepareScenarioData	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c						0
 warlords2-classic	1.11	7ee0:0387		indexed									0
 warlords2-classic	1.11	7ee0:047a		indexed									0
 warlords2-classic	1.11	7ee0:0698		indexed									0

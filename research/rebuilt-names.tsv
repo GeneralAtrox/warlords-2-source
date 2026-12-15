@@ -140,6 +140,8 @@ warlords2-classic	1.02a	4bab:0470	w2c_clampMapPoint
 warlords2-classic	1.02a	4c07:0fed	w2c_chebyshevDistance
 warlords2-classic	1.02a	4c07:1016	w2c_mapEdgeSide
 warlords2-classic	1.02a	50fb:09b3	w2c_placeMapTileBlock
+warlords2-classic	1.02a	541a:050b	w2c_udbRecord
+warlords2-classic	1.02a	541a:0579	w2c_udbIndex
 warlords2-classic	1.02a	57aa:1c9d	w2c_findFlaggedNeighbour
 warlords2-classic	1.02a	5d7b:0481	w2c_setSideTypesFromFlag
 warlords2-classic	1.02a	5d7b:09ab	w2c_isComputerTurn

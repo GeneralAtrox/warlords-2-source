@@ -266,9 +266,9 @@ warlords2-classic	1.02	18a9:0189	FUN_18a9_0189			w2c_uiRelease	68
 warlords2-classic	1.02	18a9:01cd	FUN_18a9_01cd				26
 warlords2-classic	1.02	18a9:01e7	FUN_18a9_01e7				13
 warlords2-classic	1.02	18a9:01f4	FUN_18a9_01f4				5
-warlords2-classic	1.02	18a9:01f9	FUN_18a9_01f9				102
+warlords2-classic	1.02	18a9:01f9	FUN_18a9_01f9			w2c_startLoop	102
 warlords2-classic	1.02	18a9:025f	FUN_18a9_025f				20
-warlords2-classic	1.02	18a9:0273	FUN_18a9_0273				126
+warlords2-classic	1.02	18a9:0273	FUN_18a9_0273			w2c_uiAreaRect	126
 warlords2-classic	1.02	18a9:02f1	FUN_18a9_02f1			w2c_uiTrackHeld	84
 warlords2-classic	1.02	18a9:0345	FUN_18a9_0345				110
 warlords2-classic	1.02	18a9:03b3	FUN_18a9_03b3			w2c_uiHide	66
@@ -282,7 +282,7 @@ warlords2-classic	1.02	18a9:05f0	FUN_18a9_05f0			redraw_look	126
 warlords2-classic	1.02	18a9:066e	FUN_18a9_066e			w2c_uiSetLook	148
 warlords2-classic	1.02	18a9:0702	FUN_18a9_0702				84
 warlords2-classic	1.02	18a9:0756	FUN_18a9_0756			w2c_uiButtonAt	151
-warlords2-classic	1.02	18a9:07ed	FUN_18a9_07ed				76
+warlords2-classic	1.02	18a9:07ed	FUN_18a9_07ed			w2c_uiEnableArea	76
 warlords2-classic	1.02	18a9:0839	FUN_18a9_0839				76
 warlords2-classic	1.02	18a9:0885	FUN_18a9_0885				17
 warlords2-classic	1.02	18a9:0896	FUN_18a9_0896				1155
@@ -768,20 +768,20 @@ warlords2-classic	1.02	545c:00aa	FUN_545c_00aa				63
 warlords2-classic	1.02	545c:00e9	FUN_545c_00e9				24
 warlords2-classic	1.02	545c:0101	FUN_545c_0101				73
 warlords2-classic	1.02	545c:014a	auto_str_menu_shortcuts				433
-warlords2-classic	1.02	545c:02fb	FUN_545c_02fb				15
-warlords2-classic	1.02	545c:030a	FUN_545c_030a				238
+warlords2-classic	1.02	545c:02fb	FUN_545c_02fb			w2c_udbApply	15
+warlords2-classic	1.02	545c:030a	FUN_545c_030a			w2c_udbCompose	238
 warlords2-classic	1.02	545c:03f8	FUN_545c_03f8				47
-warlords2-classic	1.02	545c:0427	auto_file_udb_cur				84
+warlords2-classic	1.02	545c:0427	auto_file_udb_cur			w2c_udbLoad	84
 warlords2-classic	1.02	545c:047b	auto_file_udb_cur_2				49
 warlords2-classic	1.02	545c:04ac	auto_file_udb_dat				95
-warlords2-classic	1.02	545c:050b	auto_file_udb_dat_2				110
-warlords2-classic	1.02	545c:0579	auto_file_udb_dat_3				122
+warlords2-classic	1.02	545c:050b	auto_file_udb_dat_2			w2c_udbRecord	110
+warlords2-classic	1.02	545c:0579	auto_file_udb_dat_3			w2c_udbIndex	122
 warlords2-classic	1.02	54bd:0000	auto_file_warlord2_hlp				223
 warlords2-classic	1.02	54bd:00df	auto_str_user_defined_button				317
 warlords2-classic	1.02	54e0:0000	FUN_54e0_0000				334
-warlords2-classic	1.02	54f6:0000	FUN_54f6_0000				1692
-warlords2-classic	1.02	54f6:069c	FUN_54f6_069c				111
-warlords2-classic	1.02	54f6:070b	FUN_54f6_070b				217
+warlords2-classic	1.02	54f6:0000	FUN_54f6_0000			w2c_dialogOpen	1692
+warlords2-classic	1.02	54f6:069c	FUN_54f6_069c			w2c_dialogClose	111
+warlords2-classic	1.02	54f6:070b	FUN_54f6_070b			w2c_dialogRestore	217
 warlords2-classic	1.02	54f6:07e4	FUN_54f6_07e4				219
 warlords2-classic	1.02	54f6:08bf	FUN_54f6_08bf				8
 warlords2-classic	1.02	54f6:08c7	FUN_54f6_08c7				47
@@ -1221,20 +1221,20 @@ warlords2-classic	1.02	7721:0072	FUN_7721_0072				18
 warlords2-classic	1.02	7721:0084	auto_ui_version				281
 warlords2-classic	1.02	7721:019d	auto_ui_new_game				102
 warlords2-classic	1.02	7721:0203	FUN_7721_0203				104
-warlords2-classic	1.02	7721:026b	auto_ui_load_game				104
-warlords2-classic	1.02	7721:02d3	auto_ui_load_game_2				321
-warlords2-classic	1.02	7721:0414	auto_file_save_any_dat				1319
+warlords2-classic	1.02	7721:026b	auto_ui_load_game			w2c_runLoadGame	104
+warlords2-classic	1.02	7721:02d3	auto_ui_load_game_2			w2c_loadGameChosen	321
+warlords2-classic	1.02	7721:0414	auto_file_save_any_dat			w2c_loadSavedGame	1319
 warlords2-classic	1.02	7721:093b	auto_ui_save_game				90
 warlords2-classic	1.02	7721:0995	auto_ui_save_game_2				116
 warlords2-classic	1.02	7721:0a09	FUN_7721_0a09				28
 warlords2-classic	1.02	7721:0a25	FUN_7721_0a25				33
 warlords2-classic	1.02	7721:0a46	save_game				795
 warlords2-classic	1.02	7721:0d61	FUN_7721_0d61				196
-warlords2-classic	1.02	7721:0e25	FUN_7721_0e25				29
+warlords2-classic	1.02	7721:0e25	FUN_7721_0e25			w2c_countUsedSlots	29
 warlords2-classic	1.02	7721:0e42	FUN_7721_0e42				29
-warlords2-classic	1.02	7721:0e5f	auto_file_saveinfo_dat				237
+warlords2-classic	1.02	7721:0e5f	auto_file_saveinfo_dat			w2c_readSavedGameNames	237
 warlords2-classic	1.02	7721:0f4c	auto_file_saveinfo_dat_2				221
-warlords2-classic	1.02	7721:1029	auto_file_mapinfo_dat				237
+warlords2-classic	1.02	7721:1029	auto_file_mapinfo_dat			w2c_readSavedMapNames	237
 warlords2-classic	1.02	7721:1116	auto_file_mapinfo_dat_2				221
 warlords2-classic	1.02	7721:11f3	auto_file_rmaptemp_dat				33
 warlords2-classic	1.02	7721:1214	auto_ui_save_map				118
@@ -1256,24 +1256,24 @@ warlords2-classic	1.02	78a8:0b47	FUN_78a8_0b47				43
 warlords2-classic	1.02	78a8:0b72	FUN_78a8_0b72				43
 warlords2-classic	1.02	78a8:0b9d	FUN_78a8_0b9d				51
 warlords2-classic	1.02	78a8:0bd0	FUN_78a8_0bd0				87
-warlords2-classic	1.02	796c:0000	FUN_796c_0000				178
-warlords2-classic	1.02	796c:00b2	FUN_796c_00b2				65
-warlords2-classic	1.02	796c:00f3	FUN_796c_00f3				152
-warlords2-classic	1.02	796c:018b	FUN_796c_018b				32
+warlords2-classic	1.02	796c:0000	FUN_796c_0000			w2c_listPicker	178
+warlords2-classic	1.02	796c:00b2	FUN_796c_00b2			w2c_listPickerDraw	65
+warlords2-classic	1.02	796c:00f3	FUN_796c_00f3			w2c_listPickerRows	152
+warlords2-classic	1.02	796c:018b	FUN_796c_018b			w2c_listPickerRow	32
 warlords2-classic	1.02	796c:01ab	FUN_796c_01ab				41
 warlords2-classic	1.02	796c:01d4	FUN_796c_01d4				33
-warlords2-classic	1.02	796c:01f5	FUN_796c_01f5				73
-warlords2-classic	1.02	796c:023e	FUN_796c_023e				72
-warlords2-classic	1.02	796c:0286	FUN_796c_0286				56
-warlords2-classic	1.02	796c:02be	FUN_796c_02be				67
-warlords2-classic	1.02	796c:0301	FUN_796c_0301				216
+warlords2-classic	1.02	796c:01f5	FUN_796c_01f5			w2c_listPickerLineBack	73
+warlords2-classic	1.02	796c:023e	FUN_796c_023e			w2c_listPickerLineForward	72
+warlords2-classic	1.02	796c:0286	FUN_796c_0286			w2c_listPickerPageBack	56
+warlords2-classic	1.02	796c:02be	FUN_796c_02be			w2c_listPickerPageForward	67
+warlords2-classic	1.02	796c:0301	FUN_796c_0301			w2c_listPickerLooks	216
 warlords2-classic	1.02	796c:03d9	list_carried_items			w2c_listHeroInventory	802
 warlords2-classic	1.02	79de:0000	auto_str_fatal_error				79
 warlords2-classic	1.02	79de:004f	FUN_79de_004f				5
 warlords2-classic	1.02	79de:0054	auto_file_stand_pck				337
 warlords2-classic	1.02	79fa:0000	FUN_79fa_0000			w2c_startNewWorld	717
 warlords2-classic	1.02	79fa:02cd	auto_file_area_dat			w2c_loadUiData	669
-warlords2-classic	1.02	79fa:056a	auto_str_join_data_not_found				608
+warlords2-classic	1.02	79fa:056a	auto_str_join_data_not_found			w2c_uiUseScreen	608
 warlords2-classic	1.02	79fa:07ca	setup_capitals			w2c_setupCapitals	683
 warlords2-classic	1.02	79fa:0a75	setup_city_production			w2c_setupCityProduction	1106
 warlords2-classic	1.02	7ae8:0000	FUN_7ae8_0000				82
@@ -1282,15 +1282,15 @@ warlords2-classic	1.02	7ae8:0198	FUN_7ae8_0198				23
 warlords2-classic	1.02	7ae8:01af	FUN_7ae8_01af				237
 warlords2-classic	1.02	7ae8:029c	FUN_7ae8_029c			style	60
 warlords2-classic	1.02	7ae8:02d8	FUN_7ae8_02d8			w2c_menuDrawBar	105
-warlords2-classic	1.02	7ae8:0341	FUN_7ae8_0341				36
+warlords2-classic	1.02	7ae8:0341	FUN_7ae8_0341			w2c_menuAreaRect	36
 warlords2-classic	1.02	7b20:0000	auto_file_standard_pal			w2c_setGamePalette	499
 warlords2-classic	1.02	7b20:01f3	FUN_7b20_01f3				54
 warlords2-classic	1.02	7b20:0229	FUN_7b20_0229			w2c_readPaletteFile	125
 warlords2-classic	1.02	7b4c:0000	FUN_7b4c_0000				136
-warlords2-classic	1.02	7b4c:0088	FUN_7b4c_0088				90
+warlords2-classic	1.02	7b4c:0088	FUN_7b4c_0088			w2c_messageBox	90
 warlords2-classic	1.02	7b4c:00e2	FUN_7b4c_00e2				203
-warlords2-classic	1.02	7b4c:01ad	FUN_7b4c_01ad				281
-warlords2-classic	1.02	7b4c:02c7	FUN_7b4c_02c7				75
+warlords2-classic	1.02	7b4c:01ad	FUN_7b4c_01ad			w2c_messageBoxDraw	281
+warlords2-classic	1.02	7b4c:02c7	FUN_7b4c_02c7			w2c_messageBoxLooks	75
 warlords2-classic	1.02	7b4c:0312	FUN_7b4c_0312				63
 warlords2-classic	1.02	7b4c:0351	FUN_7b4c_0351				9
 warlords2-classic	1.02	7b4c:035a	FUN_7b4c_035a				9
@@ -1367,10 +1367,10 @@ warlords2-classic	1.02	7ecb:02bf	dice			w2c_dice	151
 warlords2-classic	1.02	7ecb:0356	dice_seed				31
 warlords2-classic	1.02	7ecb:0375	FUN_7ecb_0375				43
 warlords2-classic	1.02	7ecb:03a0	load_string_files				336
-warlords2-classic	1.02	7ecb:04f0	get_string				21
-warlords2-classic	1.02	7ecb:0505	get_file_string				21
+warlords2-classic	1.02	7ecb:04f0	get_string			w2c_getString	21
+warlords2-classic	1.02	7ecb:0505	get_file_string			w2c_getFileString	21
 warlords2-classic	1.02	7ecb:051a	get_error_string				21
-warlords2-classic	1.02	7ecb:052f	string_lookup				251
+warlords2-classic	1.02	7ecb:052f	string_lookup			w2c_stringLookup	251
 warlords2-classic	1.02	7ecb:062a	FUN_7ecb_062a				180
 warlords2-classic	1.02	7ecb:06de	auto_ui_quit_game				487
 warlords2-classic	1.02	7ecb:08e9	FUN_7ecb_08e9				59
@@ -2369,8 +2369,8 @@ warlords2-classic	1.02a	541a:03f8	FUN_541a_03f8				47
 warlords2-classic	1.02a	541a:0427	FUN_541a_0427				84
 warlords2-classic	1.02a	541a:047b	FUN_541a_047b				49
 warlords2-classic	1.02a	541a:04ac	auto_file_udb_dat	auto_file_udb_dat	upstream heuristic		95
-warlords2-classic	1.02a	541a:050b	auto_file_udb_dat_2	auto_file_udb_dat_2	upstream heuristic		110
-warlords2-classic	1.02a	541a:0579	auto_file_udb_dat_3	auto_file_udb_dat_3	upstream heuristic		122
+warlords2-classic	1.02a	541a:050b	auto_file_udb_dat_2	auto_file_udb_dat_2	upstream heuristic	w2c_udbRecord	110
+warlords2-classic	1.02a	541a:0579	auto_file_udb_dat_3	auto_file_udb_dat_3	upstream heuristic	w2c_udbIndex	122
 warlords2-classic	1.02a	547b:0000	FUN_547b_0000				223
 warlords2-classic	1.02a	547b:00df	FUN_547b_00df				317
 warlords2-classic	1.02a	549e:0000	FUN_549e_0000				334

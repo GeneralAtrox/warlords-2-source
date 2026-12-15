@@ -1,5 +1,6 @@
 #include "creating_map.h"
 #include "dialog_draw.h"
+#include "new_world.h"
 #include "scenario_load.h"
 #include "setup_draw.h"
 #include <stdio.h>

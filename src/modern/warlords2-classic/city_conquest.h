@@ -3,6 +3,7 @@
 #include "combat.h"
 
 typedef enum { W2C_OCCUPY, W2C_PILLAGE, W2C_SACK, W2C_RAZE } W2cConquest;
+void w2c_makeCityRuins(W2cTurn *turn, int city);
 int16_t w2c_cityPillageValue(const W2cTurn *turn, int city);
 int16_t w2c_citySackValue(const W2cTurn *turn, int city);
 int w2c_computerConquest(W2cTurn *turn, int city, int previous_owner);

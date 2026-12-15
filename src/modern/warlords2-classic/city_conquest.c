@@ -4,7 +4,7 @@
 static int16_t pillage_value(const W2cTurn *t, int type)
 {
     uint8_t row[W2C_TYPE_BYTES];
-    w2c_armytypeLookup(t->computer->unit_records, type, row);
+    w2c_armytypeLookup(t->computer->unit_records, (int16_t)type, row);
     int16_t price = (int16_t)((uint16_t)row[30] | (uint16_t)row[31] << 8);
     int16_t magnitude = price < 0 ? (int16_t)(0u - (uint16_t)price) : price;
     return (int16_t)(magnitude / 2);
@@ -27,14 +27,14 @@ int16_t w2c_citySackValue(const W2cTurn *t, int city)
     return gold;
 }
 
-static void w2c_makeCityRuins(W2cTurn *t, int city)
+void w2c_makeCityRuins(W2cTurn *t, int city)
 {
     W2cCity *c = &t->computer->combat->cities[city];
     uint16_t art = (uint16_t)(0xa0 + 2 * c->owner);
     for (int y = 0; y < 2; ++y)
         for (int x = 0; x < 2; ++x) {
             unsigned index = (unsigned)(c->position.y + y) * W2C_MAP_WIDTH + c->position.x + x;
-            t->world->tiles[index] = (t->world->tiles[index] & 0xff00) | (art + 16 * y + x);
+            t->world->tiles[index] = (t->world->tiles[index] & 0xff00) | (uint16_t)(art + 16 * y + x);
         }
     c->owner = t->world_map->region[city] = 15;
     t->production[city].vectoring = 0;
@@ -42,7 +42,8 @@ static void w2c_makeCityRuins(W2cTurn *t, int city)
         W2cCityProduction *q = &t->production[i];
         if (q->vectoring && q->vector_target.x == c->position.x && q->vector_target.y == c->position.y) {
             q->current = -1;
-            q->vectoring = q->remaining = q->vector_target.x = q->vector_target.y = 0;
+            q->vectoring = q->remaining = 0;
+            q->vector_target.x = q->vector_target.y = 0;
         }
     }
 }

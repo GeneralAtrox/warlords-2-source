@@ -22,7 +22,7 @@ int16_t w2c_inPortCityBlock(int16_t x, int16_t y, const uint8_t *tiles, const ui
 void w2c_resetLegalBlock(const uint8_t *move, int16_t entering, uint8_t *flag1de, uint8_t *marked, uint8_t *terrain,
                          const uint8_t *tiles, const uint8_t *classes, const uint8_t *cityCount,
                          const uint8_t *cities, const uint8_t *side, const uint8_t *fill, const uint8_t *dx,
-                         const uint8_t *dy, const uint8_t *portDirs);
+                         const uint8_t *dy, const uint8_t *portDirs, const uint8_t *randomMap);
 void w2c_setLegalBlock(const uint8_t *move, const uint8_t *hiddenMap, uint8_t *terrain, uint8_t *weights,
                        uint8_t *seaPenalty, const uint8_t *tiles, const uint8_t *classes, const uint8_t *seen,
                        const uint8_t *side, const uint8_t *sideTypes, const uint8_t *humanOverride,

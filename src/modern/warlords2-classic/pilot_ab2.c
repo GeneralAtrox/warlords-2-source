@@ -5,6 +5,7 @@
 #include "pilot_y.h"
 #include "pilot_z.h"
 #include "startup.h"
+#include "image_bridge_g4.h"
 
 static uint16_t rd(const uint8_t *b, uint32_t at) { return (uint16_t)(b[at] | b[at + 1] << 8); }
 static void wr(uint8_t *b, uint32_t at, uint16_t v) { b[at] = (uint8_t)v; b[at + 1] = (uint8_t)(v >> 8); }
@@ -23,28 +24,23 @@ static int16_t slotValue(const uint8_t *unitRecords, const uint8_t *record, uint
 
 /* 1.02 63fa:07d0 (city_sack_value): the sum of half the absolute price of every unit in the city's production slots
    after the first (slots 1 to count-1, cityProductionCount counting from the slot bytes at record +22); 0 for fewer
-   than two units. */
+   than two units. Runs the live w2c_citySackValue on the 80 city records. */
 int16_t w2c_citySackValueBlock(const uint8_t *unitRecords, const uint8_t *cities, int16_t city)
 {
-    const uint8_t *record = cities + (uint16_t)(city * 0x41);
-    int16_t count = w2c_cityProductionCount((const W2cCityProduction *)(record + 22));
-    int16_t sum = 0, slot;
-    if (count < 2)
-        return 0;
-    for (slot = 1; slot < count; slot++)
-        sum = (int16_t)(sum + slotValue(unitRecords, record, (uint16_t)slot));
-    return sum;
+    W2cBridge *b = w2c_bridgeReset();
+    W2cTurn *turn = w2c_g4Turn(b, unitRecords);
+    w2c_g4CitiesIn(b, NULL, cities, 80);
+    return w2c_citySackValue(turn, city);
 }
 
 /* 1.02 63fa:0834 (city_pillage_value): half the absolute price of the last unit in the city's production slots
-   (slot count-1); 0 when it has none. */
+   (slot count-1); 0 when it has none. Runs the live w2c_cityPillageValue on the 80 city records. */
 int16_t w2c_cityPillageValueBlock(const uint8_t *unitRecords, const uint8_t *cities, int16_t city)
 {
-    const uint8_t *record = cities + (uint16_t)(city * 0x41);
-    int16_t count = w2c_cityProductionCount((const W2cCityProduction *)(record + 22));
-    if (count < 1)
-        return 0;
-    return slotValue(unitRecords, record, (uint16_t)(count - 1));
+    W2cBridge *b = w2c_bridgeReset();
+    W2cTurn *turn = w2c_g4Turn(b, unitRecords);
+    w2c_g4CitiesIn(b, NULL, cities, 80);
+    return w2c_cityPillageValue(turn, city);
 }
 
 /* 1.02 6536:07ad (guardian_fight_hero_dies): true when the guardian kills the hero in the ruin whose site record is

@@ -311,7 +311,7 @@ def main():
         f = info[e]
         if e in done:
             notes = prev[e]['notes']
-            if e in compiled and not REBUILT_AS.search(notes):
+            if e in compiled and not REBUILT_AS.search(notes) and 'rebuilt as ' + compiled[e] not in notes:
                 notes += ('; ' if notes else '') + 'rebuilt as ' + compiled[e]
         elif e in PILOTS:
             notes = PILOTS[e]

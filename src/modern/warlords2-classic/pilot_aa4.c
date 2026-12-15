@@ -1,4 +1,6 @@
 #include "pilot_aa4.h"
+#include <string.h>
+#include "image_bridge_g5.h"
 
 W2C_CALLEE_HOOK(int16_t, w2c_cityNeighboursBlocksaa4, (int16_t city, uint16_t match, uint8_t *list, uint8_t *distances))
 W2C_CALLEE_HOOK(void, w2c_dropDeadHeroItemsBlocksaa4, (uint8_t *army, int16_t x, int16_t y))
@@ -54,39 +56,20 @@ int16_t w2c_cityApproachCostBlock(int16_t city, int16_t *outX, int16_t *outY, co
    two or more such neighbours, 3 for one, 2 for none. `scratch` stands for the stack arrays the original gives
    the callee (list at +0, distances at +16); it ends zero. */
 int16_t w2c_wantedGarrisonBlock(int16_t city, const uint8_t *side, const uint8_t *cities, const uint8_t *diplomacy,
-                                const uint8_t *classes, const uint8_t *tiles, uint8_t *scratch)
+                                const uint8_t *classes, const uint8_t *tiles, uint8_t *scratch,
+                                uint8_t **links, uint8_t **locked)
 {
-    int16_t enemies = 0, war = 0, result = 2;
-    uint8_t *list = scratch;
-
-    W2C_CALL(w2c_cityNeighboursBlocksaa4)(city, 0, list, scratch + 16);
-    for (int16_t i = 6; i-- > 0;) {
-        uint16_t record, at;
-        int16_t owner;
-        if (list[i] == 0xff)
-            continue;
-        record = (uint16_t)(2 + list[i] * 0x41);
-        if (cities[(uint16_t)(record + 0x15)] == 0xf)
-            continue;
-        owner = (int8_t)cities[(uint16_t)(record + 0x15)];
-        if (owner == (int16_t)word16(side, 0))
-            continue;
-        if (cellClass(tiles, classes, (int16_t)word16(cities, record), (int16_t)word16(cities, (uint16_t)(record + 2)))
-            != 10)
-            continue;
-        ++enemies;
-        at = (uint16_t)((int16_t)word16(side, 0) * 8 + owner);
-        if ((diplomacy[at] & 3) == 2)
-            ++war;
-    }
-    for (int i = 0; i < 32; ++i)
-        scratch[i] = 0;
-    if (war)
-        result = 8;
-    else if (enemies > 1)
-        result = 4;
-    else if (enemies)
-        result = 3;
+    W2cG5 *g = w2c_g5Reset();
+    int me = word16(side, 0) & 7;
+    w2c_g5CitiesIn(g, cities, 6);
+    *locked = *links; /* 5db9:0656 locks the shared block (ds:0x40c6) into ds:0x40ea */
+    w2c_g5LinksIn(g, *links);
+    memcpy(g->b->diplomacy, diplomacy, 64);
+    memcpy(g->b->classes, classes, 256);
+    w2c_g5MapWords(g, tiles, 512);
+    g->b->rules.current_side = (int16_t)me;
+    int16_t result = (int16_t)w2c_wantedGarrison(&g->b->turn, city);
+    memset(scratch, 0, 32); /* the original's stack lists for 5db9:0656 end zeroed */
     return result;
 }
 

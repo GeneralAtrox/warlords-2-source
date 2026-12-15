@@ -1,4 +1,6 @@
 #include "pilot_x5.h"
+#include <string.h>
+#include "image_bridge_g1.h"
 
 #include "pilot_c.h"
 
@@ -21,32 +23,18 @@ static void put16(uint8_t *block, uint16_t at, uint16_t value)
 void w2c_setArmyOrderTargetBlock(uint8_t *army, int16_t order, int16_t target, const uint8_t *side,
                                  const uint8_t *cities, const uint8_t *items, const uint8_t *sites)
 {
-    int16_t x = -1;
-    int16_t y = -1;
-
-    if (order == 4)
-        return;
-    if (order == 1) {
-        const uint8_t *city = cities + (uint16_t)(target * 0x41);
-        x = (int16_t)word16(city, 0);
-        y = (int16_t)word16(city, 2);
-        if ((int8_t)city[0x15] == (int16_t)word16(side, 0)) {
-            x++;
-            y++;
-        } else {
-            w2c_stepCellsTowardLimits((int16_t)word16(army, 0), (int16_t)word16(army, 2), &x, &y);
-        }
-    } else if (order == 2) {
-        const uint8_t *item = items + (uint16_t)(target * 0x1d);
-        x = (int16_t)word16(item, 0);
-        y = (int16_t)word16(item, 2);
-    } else if (order == 3) {
-        const uint8_t *site = sites + (uint16_t)(target * 0x1f);
-        x = (int16_t)word16(site, 0);
-        y = (int16_t)word16(site, 2);
+    W2cBridge *b = w2c_bridgeReset();
+    W2cSelectedArmy live;
+    w2c_g1CitiesIn(b, 6, cities);
+    w2c_g1SitesIn(b, 6, sites);
+    for (int i = 0; i < 6; ++i) {
+        b->items[i].x = w2c_bridgeWord(items, (unsigned)(29 * i));
+        b->items[i].y = w2c_bridgeWord(items, (unsigned)(29 * i + 2));
     }
-    put16(army, 0x12, x == -1 ? word16(army, 0) : (uint16_t)x);
-    put16(army, 0x14, y == -1 ? word16(army, 2) : (uint16_t)y);
+    b->rules.current_side = w2c_bridgeWord(side, 0);
+    w2c_bridgeArmyIn(&live, army);
+    w2c_setArmyOrderTarget(&b->turn, &live, order, target);
+    w2c_bridgeArmyOut(&live, army);
 }
 
 /* 1.02 623c:15c5 (estimateComputerCityAttack): runs the simulated attack on (x, y) max(1, word ai+0x20)

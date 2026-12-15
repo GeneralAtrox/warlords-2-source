@@ -35,17 +35,15 @@ int16_t w2c_unreservedNeutralBlock(int16_t city, const uint8_t *reservations, co
                                    const uint8_t *ai, const uint8_t *cities, const uint8_t *tiles,
                                    const uint8_t *classes)
 {
-    uint8_t neighbours[6], costs[6];
-    if (w2c_neutralNeighboursBlock(city, neighbours, costs, links, ai, cities, tiles, classes) == 0)
-        return 0xff;
-    for (int16_t slot = 5; slot >= 0; slot--) {
-        uint16_t neighbour = neighbours[slot];
-        if (neighbour == 0xff)
-            continue;
-        if ((int8_t)reservations[neighbour] < 3)
-            return (int16_t)neighbour;
-    }
-    return 0xff;
+    int8_t held[100] = {0};
+    W2cG5 *g = w2c_g5Reset();
+    w2c_g5CitiesRaw(g, cities, 10);
+    w2c_g5LinksIn(g, links);
+    w2c_g5CityTiles(g, tiles);
+    memcpy(g->b->classes, classes, 8);
+    w2c_g5PlayerIn(g, 0, ai);
+    memcpy(held, reservations, 16);
+    return (int16_t)w2c_unreservedNeutral(&g->b->turn, city, held);
 }
 
 /* 1.02 57ea:0a3e (nearest_matching_army_distance): the least map distance from (x, y) to an army, 1000 when none

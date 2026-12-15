@@ -65,12 +65,12 @@ int16_t w2c_replacementProductionSlotBlock(int16_t city, const uint8_t *cities, 
    112x156 map has bit 5 set in the flag map (segment 0x158, 0x70 bytes a row), else 0. */
 int16_t w2c_visibleNearArmyBlock(int16_t x, int16_t y, const uint8_t *flags)
 {
-    for (int16_t cx = (int16_t)(x - 1); cx <= x + 1; cx++)
-        for (int16_t cy = (int16_t)(y - 1); cy <= y + 1; cy++)
-            if (cx >= 0 && cy >= 0 && cx < 0x70 && cy < 0x9c &&
-                ((flags[(uint16_t)((uint16_t)(cy * 0x70) + (uint16_t)cx)] >> 5) & 1))
-                return 1;
-    return 0;
+    W2cBridge *b = w2c_bridgeReset();
+    W2cPoint tile;
+    tile.x = x;
+    tile.y = y;
+    w2c_g3VisibilityIn(b, flags);
+    return (int16_t)w2c_visibleNearArmy(&b->turn, tile);
 }
 
 /* 1.02 623c:0a27 (find_nearest_city_by_assignment): the city nearest to (x, y) whose map class (terrain byte of its

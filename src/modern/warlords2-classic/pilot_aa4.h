@@ -29,7 +29,8 @@ W2C_CALLEE(void, w2c_redrawArmyTileBlocksaa4, (int16_t x, int16_t y));
 int16_t w2c_cityApproachCostBlock(int16_t city, int16_t *outX, int16_t *outY, const uint8_t *weights,
                                   int16_t longRange, const uint8_t *cities, const uint8_t *directions);
 int16_t w2c_wantedGarrisonBlock(int16_t city, const uint8_t *side, const uint8_t *cities, const uint8_t *diplomacy,
-                                const uint8_t *classes, const uint8_t *tiles, uint8_t *scratch);
+                                const uint8_t *classes, const uint8_t *tiles, uint8_t *scratch,
+                                uint8_t **links, uint8_t **locked);
 int16_t w2c_rankGarrisonBlock(int16_t city, int16_t count, int16_t *input, int16_t *sorted,
                               const uint8_t *frontTable, const uint8_t *ai, const uint8_t *units,
                               const uint8_t *armies);

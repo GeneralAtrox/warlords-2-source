@@ -83,7 +83,7 @@ void w2c_selectPlanSuppliers(W2cTurn *turn, int index)
     const W2cSearch *map = map_of(turn);
     W2cAIPlayer *p = player_for(turn);
     W2cAIPlan *plan = &p->plans[index];
-    int16_t strengths[4] = {-1, -1, -1, -1};
+    int16_t strengths[4] = {0}; /* read only for a filled donor slot */
     int minimum = (plan->flags & 16) ? 12 : (plan->flags & 8) ? 16 : plan->minimum_move;
     for (int i = 0; i < 4; ++i)
         plan->donor[i] = -1;

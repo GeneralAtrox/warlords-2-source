@@ -1,6 +1,8 @@
 #include <string.h>
 #include "pilot_y.h"
 #include "image_bridge_g4.h"
+#include "image_bridge_g5.h"
+W2C_CALLEE(int16_t, w2c_gameTurnNumberBlocks, (void));
 
 W2C_CALLEE(int16_t, w2c_cityAtTileBlocks, (int16_t x, int16_t y));
 W2C_CALLEE(int16_t, w2c_diceBlocks, (int16_t count, int16_t faces, int16_t adjustment));
@@ -82,59 +84,42 @@ uint32_t w2c_createAllyArmyBlockFar(int16_t type, int16_t x, int16_t y, const ui
 }
 #endif
 
-/* 1.02 5db9:06d4 (ai_production): the computer side's production turn. refreshPlanSuppliers runs first, then (with
-   the hidden map on) 57ea:02ff (an original callee); then each city of the current side (owner byte +0x15 against the
-   byte at 3c04:0x110), from the last: vector cleared (+0x31 = 0, +0x33 = +0x35 = -1); skipped when building; the
-   whole turn ends at the first city met while the side has under 40 gold and its word at ds:0x5dca is below its word
-   at ds:0x5dda. By the city's AI state (byte +0x56 of the AI block): 2, 13: call 623c:11d5 for the city unless bit 2 of
-   byte +0x11e of the AI block is set, then bestProductionFor mode 4; 11: mode 4; 3: mode 1 at turn 0 else 2; 4: mode
-   2; 8: counter byte +0x2d = 0; others: mode 3. */
+/* 1.02 5db9:06d4 (ai_production): runs the live w2c_computerProduction for the side at 3c04:0x110 (the AI record is
+   that side's). The city records start at 3c04:0x157d; low and high are the income and upkeep words (ds:0x5dca,
+   0x5dda), turn the neutral-level word at 3c04:0x11a; the game turn is the original's (8065:225b, an original
+   callee). terrain, classes and links serve the hidden-map review, recs the army-type records the flier purchase
+   searches. */
 void w2c_computerProductionBlock(const uint8_t *hidden, const uint8_t *cityCount, uint8_t *cities,
-                                 const uint8_t *side, const uint8_t *sides, uint8_t *ai, const uint8_t *low,
+                                 const uint8_t *side, uint8_t *sides, uint8_t *ai, const uint8_t *low,
                                  const uint8_t *high, const uint8_t *turn, const uint8_t *enhanced,
                                  const uint8_t *traits, const uint8_t *timeWeight, const uint8_t *strengthWeight,
-                                 const uint8_t *movementWeight)
+                                 const uint8_t *movementWeight, const uint8_t *terrain, const uint8_t *classes,
+                                 const uint8_t *links, const uint8_t *recs)
 {
-    w2c_refreshPlanSuppliersBlock(cityCount, cities, side, ai);
-    if (rd(hidden, 0) != 0)
-        W2C_CALL(w2c_hiddenMapUpdateBlocksy)();
-    for (int16_t si = (int16_t)rd(cityCount, 0); si-- > 0;) {
-        uint8_t *c = cities + (uint16_t)(si * 0x41);
-        if (c[0x15] != side[0])
-            continue;
-        wr(c, 0x31, 0);
-        wr(c, 0x33, 0xffff);
-        wr(c, 0x35, 0xffff);
-        if (w2c_cityIsBuildingBlock(si, cities))
-            continue;
-        uint16_t s = rd(side, 0);
-        if ((int16_t)rd(sides, (uint16_t)(s * 0x14)) < 0x28 &&
-            (int16_t)rd(low, (uint16_t)(s * 2)) < (int16_t)rd(high, (uint16_t)(s * 2)))
-            return;
-        int16_t mode = 3;
-        switch (ai[0x56 + si]) {
-        case 2:
-        case 13:
-            if (!(ai[0x11e + si] & 2))
-                W2C_CALL(w2c_planCityCheckBlocksy)(si);
-            mode = 4;
-            break;
-        case 11:
-            mode = 4;
-            break;
-        case 3:
-            mode = rd(turn, 0) == 0 ? 1 : 2;
-            break;
-        case 4:
-            mode = 2;
-            break;
-        case 8:
-            c[0x2d] = 0;
-            continue;
-        default:
-            break;
-        }
-        w2c_bestProductionForBlock(si, mode, -1, 0, cities, side, sides, enhanced, traits, timeWeight,
-                                   strengthWeight, movementWeight);
-    }
+    W2cG5 *g = w2c_g5Reset();
+    int me = (int)rd(side, 0) & 7;
+    int count = (int)rd(cityCount, 0);
+    (void)timeWeight;
+    (void)strengthWeight;
+    (void)movementWeight;
+    w2c_g5CitiesRaw(g, cities, 100);
+    g->b->rules.city_count = (int16_t)(count > 100 ? 100 : count);
+    w2c_g5LinksIn(g, links);
+    w2c_g5CityTiles(g, terrain);
+    memcpy(g->b->classes, classes, 16);
+    w2c_g5GoldIn(g, sides, 8);
+    memcpy(g->b->traits, traits, 174);
+    w2c_g5WordsIn(g->b->turn.enhanced, enhanced, 8);
+    w2c_g5WordsIn(g->b->turn.economy.income, low, 8);
+    w2c_g5WordsIn(g->b->turn.economy.upkeep, high, 8);
+    w2c_g5PlayerIn(g, me, ai);
+    g->ai.unit_records = recs;
+    g->b->rules.current_side = me;
+    g->b->rules.hidden_map = rd(hidden, 0) != 0;
+    g->b->turn.neutral_level = (int16_t)rd(turn, 0);
+    g->b->turn.round = (uint16_t)W2C_CALL(w2c_gameTurnNumberBlocks)();
+    w2c_computerProduction(&g->b->turn);
+    w2c_g5PlayerOut(g, me, ai);
+    w2c_g5CitiesRawOut(g, cities);
+    w2c_g5GoldOut(g, sides, 8);
 }

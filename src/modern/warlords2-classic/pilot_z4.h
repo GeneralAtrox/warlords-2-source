@@ -14,13 +14,15 @@ void w2c_checkCitySeenBlock(int16_t city, const uint8_t *cities, const uint8_t *
 void w2c_clearSeenCityFlagsBlock(const uint8_t *enabled, const uint8_t *cities, const uint8_t *seen, uint8_t *ai);
 void w2c_markFlyingCitiesBlock(const uint8_t *cities, const uint8_t *terrain, const uint8_t *classes,
                                const uint8_t *unitTable, uint8_t *ai);
-void w2c_reviewHiddenProductionBlock(const uint8_t *side, const uint8_t *cities, uint8_t *ai, uint8_t *scratch);
+void w2c_reviewHiddenProductionBlock(const uint8_t *side, const uint8_t *cities, uint8_t *ai, uint8_t *scratch,
+                                     const uint8_t *terrain, const uint8_t *classes, const uint8_t *links);
 void w2c_updateHiddenCityPlansBlock(const uint8_t *enabled, const uint8_t *cities, const uint8_t *seen, uint8_t *ai,
-                                    uint8_t *scratch);
+                                    uint8_t *scratch, const uint8_t *terrain, const uint8_t *classes,
+                                    const uint8_t *links);
 void w2c_evaluateComputerCitiesBlock(int16_t side, const uint8_t *enabled, const uint8_t *cities,
                                      const uint8_t *terrain, const uint8_t *classes, const uint8_t *unitTable,
-                                     const uint8_t *seen, uint8_t *ai);
+                                     const uint8_t *seen, uint8_t *ai, const uint8_t *links);
 void w2c_prepareComputerCitiesBlock(const uint8_t *side, const uint8_t *enabled, const uint8_t *enabled2,
                                     const uint8_t *cities, uint8_t *ai, uint8_t *turnTable);
-void w2c_vectorPlanProductionBlock(const uint8_t *side, const uint8_t *cities, uint8_t *ai);
+void w2c_vectorPlanProductionBlock(const uint8_t *side, uint8_t *cities, uint8_t *ai);
 #endif

@@ -1,6 +1,7 @@
 #ifndef WARLORDS2_CLASSIC_PILOT_Z5_H
 #define WARLORDS2_CLASSIC_PILOT_Z5_H
 #include <stdint.h>
+#include "random.h"
 
 #include "block_hooks.h"
 
@@ -11,13 +12,15 @@
    terrain class table at 3c04:0x710. */
 int16_t w2c_canSupplyPlanBlock(int16_t city, int16_t third, const uint8_t *ai);
 int16_t w2c_armySlotForPlanBlock(int16_t city, int16_t *slot, const uint8_t *cities, const uint8_t *ai,
-                                 const uint8_t *types);
+                                 const uint8_t *types, const uint8_t *side, const uint8_t *enhanced);
 void w2c_selectPlanSuppliersBlock(int16_t plan, uint8_t *ai, const uint8_t *cities, const uint8_t *side,
-                                  const uint8_t *types);
+                                  const uint8_t *types, const uint8_t *enhanced);
 void w2c_collectComputerHeroesBlock(uint8_t *out, uint8_t *ai, const uint8_t *armyCount, uint8_t *armies,
                                     const uint8_t *map, const uint8_t *cls, const uint8_t *cities,
-                                    const uint8_t *sites, const uint8_t *side);
-void w2c_initComputerPlayerBlock(int16_t player, uint8_t *ai, const uint8_t *cities, const uint8_t *flags,
+                                    const uint8_t *sites, const uint8_t *side, const uint8_t *items,
+                                    uint8_t *itemCount, uint8_t *itemIds, uint8_t *itemNames);
+void w2c_initComputerPlayerBlock(W2cRandom *r, int16_t player, uint8_t *ai, const uint8_t *cities,
+                                 const uint8_t *flags,
                                  const uint8_t *modes);
 void w2c_resumeComputerScoutsBlock(uint8_t *ai, const uint8_t *cities, const uint8_t *side,
                                    const uint8_t *armyCount, uint8_t *armies, const uint8_t *types);

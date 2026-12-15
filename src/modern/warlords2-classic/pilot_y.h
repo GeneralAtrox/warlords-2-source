@@ -86,7 +86,8 @@ void w2c_skipUnchangedMapSquaresBlock(uint8_t *view);
 void w2c_pickUpHeroItemBlock(const uint8_t *rec, int16_t index, const uint8_t *armies, const uint8_t *armyCount,
                              uint8_t *sites, uint8_t *seen);
 void w2c_markRichSitesBlock(const uint8_t *siteCount, uint8_t *sites, const uint8_t *flag);
-void w2c_refreshPlanSuppliersBlock(const uint8_t *cityCount, uint8_t *cities, const uint8_t *side, uint8_t *ai);
+void w2c_refreshPlanSuppliersBlock(const uint8_t *cityCount, uint8_t *cities, const uint8_t *side, uint8_t *ai,
+                                   const uint8_t *types, const uint8_t *enhanced);
 void w2c_setupGarrisonsBlock(const uint8_t *cityCount, uint8_t *cities, uint8_t *tiles, const uint8_t *classes,
                              const uint8_t *turn, const uint8_t *modes, uint8_t *armies, uint8_t *armyCount,
                              const uint8_t *side, const uint8_t *sides, const uint8_t *enhanced,
@@ -100,10 +101,11 @@ uint32_t w2c_createAllyArmyBlockFar(int16_t type, int16_t x, int16_t y, const ui
                                     uint8_t *armies, uint8_t *armyCount, uint8_t *scratch);
 #endif
 void w2c_computerProductionBlock(const uint8_t *hidden, const uint8_t *cityCount, uint8_t *cities,
-                                 const uint8_t *side, const uint8_t *sides, uint8_t *ai, const uint8_t *low,
+                                 const uint8_t *side, uint8_t *sides, uint8_t *ai, const uint8_t *low,
                                  const uint8_t *high, const uint8_t *turn, const uint8_t *enhanced,
                                  const uint8_t *traits, const uint8_t *timeWeight, const uint8_t *strengthWeight,
-                                 const uint8_t *movementWeight);
+                                 const uint8_t *movementWeight, const uint8_t *terrain, const uint8_t *classes,
+                                 const uint8_t *links, const uint8_t *recs);
 void w2c_initializeMapSquaresBlock(uint8_t *view, const uint8_t *viewport, const uint8_t *tiles,
                                    const uint8_t *table);
 void w2c_constructItemDataBlock(uint8_t *view, const uint8_t *viewport, const uint8_t *sites, const uint8_t *seen);

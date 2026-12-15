@@ -1,3 +1,4 @@
+#include "image_bridge_g5.h"
 #include "pilot_ab4.h"
 #include "image_bridge_g3.h"
 
@@ -188,30 +189,22 @@ void w2c_buildArmyMoveFlagsBlock(uint8_t *flags, uint8_t **handle, uint8_t **poi
     w2c_buildArmyMoveFlags(*pointer, flags);
 }
 
-/* 7087:1299 (FUN_7087_1299): puts army-type record typeIndex into the city's production slot (id, +0x18, +0x1a,
-   +0x16, +0x1c of the record), sets the city's defence tier (1 up to two slots, else 2) and takes the record's cost
-   (word +0x1e) off the current side's gold (sides, word +0 of its 0x14-byte record at 3c04:0x185). */
+/* 7087:1299 (FUN_7087_1299): runs the live w2c_buyProductionType: army-type record typeIndex (62 bytes, from the
+   record buffer the handle locks) goes into the city's production slot, the city's defence is recomputed and the
+   record's cost comes off the current side's gold. cities are the records at 3c04:0x157d, sides the records at
+   3c04:0x185 and side the word at 3c04:0x110. */
 void w2c_buyProductionTypeBlock(int16_t city, int16_t slot, int16_t typeIndex, uint8_t **handle,
                                 uint8_t **pointer, uint8_t *cities, uint8_t *sides, const uint8_t *side)
 {
-    const uint8_t *rec;
-    uint8_t *c = cityRecord(cities, city);
-    uint8_t *s = c + (uint16_t)slot;
-    int16_t used = 0, i;
-    uint16_t gold;
-
+    W2cG5 *g = w2c_g5Reset();
     *pointer = *handle;
-    rec = *pointer + (uint16_t)(typeIndex * 0x3e);
-    s[0x16] = rec[0];
-    s[0x1a] = rec[0x18];
-    s[0x26] = rec[0x1a];
-    s[0x1e] = rec[0x16];
-    s[0x22] = rec[0x1c];
-    for (i = 0; i < 4; i++)
-        used += (int8_t)c[0x16 + i] >= 0;
-    c[0x14] = used <= 2 ? 1 : 2;
-    gold = w16(sides, (uint16_t)((int16_t)w16(side, 0) * 0x14));
-    p16(sides, (uint16_t)((int16_t)w16(side, 0) * 0x14), (uint16_t)(gold - w16(rec, 0x1e)));
+    w2c_g5CitiesRaw(g, cities, 100);
+    w2c_g5GoldIn(g, sides, 8);
+    g->ai.unit_records = *pointer;
+    g->b->rules.current_side = (int16_t)w16(side, 0);
+    w2c_buyProductionType(&g->b->turn, city, slot, typeIndex);
+    w2c_g5CitiesRawOut(g, cities);
+    w2c_g5GoldOut(g, sides, 8);
 }
 
 /* 7563:04f1 (hero_add_experience): for an army of type 0x1c, adds amount to the 6-bit experience in bits 2..7 of

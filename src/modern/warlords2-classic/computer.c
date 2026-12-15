@@ -242,18 +242,15 @@ void w2c_clearSeenCityFlags(W2cTurn *turn)
     const W2cSearch *map = map_of(turn);
     if (!map->hidden_map)
         return;
-    W2cAIPlayer *p = &turn->computer->player[map->current_side];
+    /* The original skips a city whose hidden bit is clear; the check only clears that bit, so asking about every
+       city gives the same result. */
     for (int i = map->city_count; i-- > 0;)
-        if (p->flags[i] & 1)
-            w2c_checkCitySeen(turn, i);
+        w2c_checkCitySeen(turn, i);
 }
 
 void w2c_updateHiddenCityPlans(W2cTurn *turn)
 {
     const W2cSearch *map = map_of(turn);
-    if (!map->hidden_map)
-        return;
-
     W2cAIPlayer *strategy = &turn->computer->player[map->current_side];
     w2c_clearSeenCityFlags(turn);
     for (int city = map->city_count; city-- > 0;) {

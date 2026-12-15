@@ -1,3 +1,5 @@
+#include "image_bridge_g5.h"
+#include <string.h>
 #include "pilot_x4.h"
 
 static uint16_t word16(const uint8_t *block, uint16_t at)
@@ -11,43 +13,20 @@ static uint8_t *armyAt(uint8_t *armies, uint16_t index)
     return armies + (uint16_t)(index * 0x16);
 }
 
-/* 1.02 57ea:01f6 (ai_neutral_neighbours): lists the neutral cities beside city `city`. For each of its six link
-   slots (byte city*6+slot of the link block, ds:0x40ea; 0xff is none) the neighbour counts when it is not the
-   AI block's word +0x46, stands on a tile whose class (3c04:0x710) is 10 and has owner byte 0xf (+0x15 of its
-   city record), and, once one is counted, a slot of 2 or more must have a cost (byte +0x258 of the link block)
-   below 0x14. firstOut (when not NULL) gets the neighbour or 0xff per slot, costOut the cost or 0. Returns the
-   number counted. */
+/* 1.02 57ea:01f6 (ai_neutral_neighbours): runs the live w2c_neutralNeighbours for `city`. links is the block at
+   ds:0x40ea (six neighbour bytes a city, costs +0x258), ai the AI record (word +0x46 is the city to leave out),
+   cities the records at 3c04:0x157d (ten of them), tiles the map words at 2e1d:0, classes the class table. */
 int16_t w2c_neutralNeighboursBlock(int16_t city, uint8_t *firstOut, uint8_t *costOut, const uint8_t *links,
                                    const uint8_t *ai, const uint8_t *cities, const uint8_t *tiles,
                                    const uint8_t *classes)
 {
-    int16_t count = 0;
-    for (int16_t slot = 0; slot < 6; slot++) {
-        uint16_t at = (uint16_t)(city * 6 + slot);
-        if (firstOut)
-            firstOut[slot] = 0xff;
-        if (costOut)
-            costOut[slot] = 0;
-        uint16_t neighbour = links[at];
-        if (neighbour == 0xff)
-            continue;
-        if (word16(ai, 0x46) == neighbour)
-            continue;
-        const uint8_t *record = cities + (uint16_t)(neighbour * 0x41);
-        uint16_t tile = (uint16_t)(word16(record, 2) * 0xe0 + word16(record, 0) * 2);
-        if (classes[tiles[tile]] != 0xa)
-            continue;
-        if (record[0x15] != 0xf)
-            continue;
-        if (count != 0 && slot >= 2 && links[(uint16_t)(at + 0x258)] >= 0x14)
-            continue;
-        if (firstOut)
-            firstOut[slot] = (uint8_t)neighbour;
-        if (costOut)
-            costOut[slot] = links[(uint16_t)(at + 0x258)];
-        count++;
-    }
-    return count;
+    W2cG5 *g = w2c_g5Reset();
+    w2c_g5CitiesRaw(g, cities, 10);
+    w2c_g5LinksIn(g, links);
+    w2c_g5CityTiles(g, tiles);
+    memcpy(g->b->classes, classes, 8);
+    w2c_g5PlayerIn(g, 0, ai);
+    return (int16_t)w2c_neutralNeighbours(&g->b->turn, city, firstOut, costOut);
 }
 
 /* 1.02 57ea:0935 (find_neutral_target_below_limit): the last (highest slot) neutral neighbour of `city`

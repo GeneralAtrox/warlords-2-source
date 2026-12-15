@@ -140,19 +140,16 @@ int16_t w2c_chooseRescueCityBlock(int16_t partySize, const uint8_t *pathReady, u
     return best;
 }
 
-/* 1.02 5ca7:015e (remove_unit): removes army `index` of the 22-byte records: a hero (type 0x1c) first drops
-   its items at its square (67cc:16cd, original), then the record is released (1b62:03be); with `redraw` the
-   map around the old square is refreshed (5ca7:10a1, original). */
+/* 1.02 5ca7:015e (remove_unit): runs the live w2c_disbandComputerArmy on army `index` of the 22-byte records.
+   The original's `redraw` only refreshes the map around the old square (5ca7:10a1), which live play does when it
+   draws; the spec makes that callee a bare return. */
 void w2c_disbandComputerArmyBlock(int16_t index, int16_t redraw, uint8_t *armies)
 {
-    uint8_t *army = armies + (uint16_t)(index * 0x16);
-    int16_t x = (int16_t)word16(army, 0), y = (int16_t)word16(army, 2);
-
-    if (army[4] == 0x1c)
-        W2C_CALL(w2c_dropDeadHeroItemsBlocksaa4)(army, x, y);
-    w2c_releaseArmyBlock(army);
-    if (redraw)
-        W2C_CALL(w2c_redrawArmyTileBlocksaa4)(x, y);
+    W2cBridge *b = w2c_bridgeReset();
+    (void)redraw;
+    w2c_bridgeArmiesIn(b, 4, armies);
+    w2c_disbandComputerArmy(&b->turn, index);
+    w2c_bridgeArmiesOut(b, 4, armies);
 }
 
 /* 1.02 5ca7:01f1 (ai_phase_clean_city): checks the garrison (5ca7:023f, original) of each city, last first,

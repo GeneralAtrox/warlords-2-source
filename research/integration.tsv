@@ -864,7 +864,7 @@ warlords2-classic	1.02	5c52:026b		indexed								open	0
 warlords2-classic	1.02	5c52:0478		indexed								open	0
 warlords2-classic	1.02	5ca7:0000		indexed								open	0
 warlords2-classic	1.02	5ca7:00ca		indexed								open	0
-warlords2-classic	1.02	5ca7:015e	w2c_disbandComputerArmy	pilot-only	w2c_disbandComputerArmy	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_disbandComputerArmyBlock	src/modern/warlords2-classic/pilot_aa4.c				0
+warlords2-classic	1.02	5ca7:015e	w2c_disbandComputerArmy	ungated	w2c_disbandComputerArmy	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_disbandComputerArmyBlock	src/modern/warlords2-classic/pilot_aa4.c	w2c_disbandComputerArmy			0
 warlords2-classic	1.02	5ca7:01f1	w2c_reviewGarrisons	pilot-only	w2c_reviewGarrisons	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_reviewGarrisonsBlock	src/modern/warlords2-classic/pilot_aa4.c				0
 warlords2-classic	1.02	5ca7:023f	w2c_positionCityGarrison	pilot-only	w2c_positionCityGarrison	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_positionCityGarrisonBlock	src/modern/warlords2-classic/pilot_aa4g.c				0
 warlords2-classic	1.02	5ca7:0a3d	w2c_wantedGarrison	ungated	w2c_wantedGarrison	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_wantedGarrisonBlock	src/modern/warlords2-classic/pilot_aa4.c	w2c_wantedGarrison			0
@@ -2459,7 +2459,7 @@ warlords2-classic	1.02a	5c14:026b		indexed									0
 warlords2-classic	1.02a	5c14:0478		indexed									0
 warlords2-classic	1.02a	5c69:0000		indexed									0
 warlords2-classic	1.02a	5c69:00ca		indexed									0
-warlords2-classic	1.02a	5c69:015e	w2c_disbandComputerArmy	pilot-only	w2c_disbandComputerArmy	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_disbandComputerArmyBlock	src/modern/warlords2-classic/pilot_aa4.c				0
+warlords2-classic	1.02a	5c69:015e	w2c_disbandComputerArmy	ungated	w2c_disbandComputerArmy	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_disbandComputerArmyBlock	src/modern/warlords2-classic/pilot_aa4.c	w2c_disbandComputerArmy			0
 warlords2-classic	1.02a	5c69:01f1	w2c_reviewGarrisons	pilot-only	w2c_reviewGarrisons	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_reviewGarrisonsBlock	src/modern/warlords2-classic/pilot_aa4.c				0
 warlords2-classic	1.02a	5c69:023f	w2c_positionCityGarrison	pilot-only	w2c_positionCityGarrison	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_positionCityGarrisonBlock	src/modern/warlords2-classic/pilot_aa4g.c				0
 warlords2-classic	1.02a	5c69:0a3d	w2c_wantedGarrison	ungated	w2c_wantedGarrison	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_wantedGarrisonBlock	src/modern/warlords2-classic/pilot_aa4.c	w2c_wantedGarrison	complete		0
@@ -4084,7 +4084,7 @@ warlords2-classic	1.11	5dff:026b		indexed									0
 warlords2-classic	1.11	5dff:0478		indexed									0
 warlords2-classic	1.11	5e54:0000		indexed									0
 warlords2-classic	1.11	5e54:00ca		indexed									0
-warlords2-classic	1.11	5e54:015e	w2c_disbandComputerArmy	pilot-only	w2c_disbandComputerArmy	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_disbandComputerArmyBlock	src/modern/warlords2-classic/pilot_aa4.c				0
+warlords2-classic	1.11	5e54:015e	w2c_disbandComputerArmy	ungated	w2c_disbandComputerArmy	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_disbandComputerArmyBlock	src/modern/warlords2-classic/pilot_aa4.c	w2c_disbandComputerArmy			0
 warlords2-classic	1.11	5e54:01f1	w2c_reviewGarrisons	pilot-only	w2c_reviewGarrisons	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_reviewGarrisonsBlock	src/modern/warlords2-classic/pilot_aa4.c				0
 warlords2-classic	1.11	5e54:023f	w2c_positionCityGarrison	pilot-only	w2c_positionCityGarrison	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_positionCityGarrisonBlock	src/modern/warlords2-classic/pilot_aa4g.c				0
 warlords2-classic	1.11	5e54:09d7	w2c_wantedGarrison	ungated	w2c_wantedGarrison	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_wantedGarrisonBlock	src/modern/warlords2-classic/pilot_aa4.c	w2c_wantedGarrison	complete		0

@@ -182,7 +182,7 @@ static void act(Setup *s, int id)
 /* 17c0:0064 on this screen: Enter is Begin, Esc is Main Menu. */
 static void key(Setup *s, int k)
 {
-    int saved_games = w2c_countSavedGames(s->ui->install), saved_maps = w2c_countSavedMaps(s->ui->install);
+    int saved_games = w2c_countSavedGames(s->ui->saves), saved_maps = w2c_countSavedMaps(s->ui->saves);
     int target = k == 13 ? BEGIN : k == 27 ? MAIN_MENU : 0;
     W2cButton *b = target ? w2c_uiButton(s->ui, target) : NULL;
     if (k == QUIT_KEY) s->result = W2C_SCREEN_QUIT;

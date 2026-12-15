@@ -16,9 +16,17 @@ set_target_properties(warlords2_classic_start PROPERTIES OUTPUT_NAME W2START)
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "DOS")
     # The Windows program for Classic, starting with the original opening.
     add_executable(warlords2_classic_game war2.c opening.c font.c ui_data.c ui_kit.c menu_bar.c menu_table.c start_screen.c script.c chooser.c setup_screen.c game_dialogs.c new_game.c
-        random_panel.c creating_map.c setup_draw.c scenario_load.c options_dialog.c side_dialog.c text_input.c dialog_draw.c text_lookup.c dialog_kit.c fe_logic.c start_loop.c)
+        random_panel.c creating_map.c setup_draw.c scenario_load.c options_dialog.c side_dialog.c text_input.c dialog_draw.c text_lookup.c dialog_kit.c fe_logic.c start_loop.c load_game.c)
     target_link_libraries(warlords2_classic_game PRIVATE warlords2_classic_core warlords2_common)
     set_target_properties(warlords2_classic_game PROPERTIES OUTPUT_NAME WAR2)
+    if(BUILD_TESTING)
+        # Load Game on a saves folder made from the install (skipped without one).
+        add_test(NAME warlords2_classic_load_game
+                 COMMAND ${CMAKE_COMMAND} -DWAR2=$<TARGET_FILE:warlords2_classic_game>
+                         -DWORK=${CMAKE_CURRENT_BINARY_DIR}/load_game_test
+                         -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/load_game_test.cmake)
+        set_tests_properties(warlords2_classic_load_game PROPERTIES SKIP_RETURN_CODE 77)
+    endif()
 endif()
 
 if(BUILD_TESTING)

@@ -64,6 +64,7 @@ typedef struct {
     int loaded;                 /* scenario_data and sides[] are filled */
     int quote;                  /* QUOTES.DAT quote to show, or -1 for a random one */
     W2cRandom random_state;     /* the original's dice: quotes, random characters */
+    int from_save, save_slot;   /* loaded by Load Game from SAVE\SAVEn.DAT */
 } W2cNewGame;
 
 /* Reads <scenario>\<scenario>.SCN of game->record as 7bab:0194 does: the

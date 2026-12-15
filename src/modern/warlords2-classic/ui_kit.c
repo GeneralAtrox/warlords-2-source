@@ -314,6 +314,7 @@ int w2c_uiOpen(W2cUi *ui, W2Screen *screen, const char *install)
     memset(ui, 0, sizeof(*ui));
     ui->screen = screen;
     ui->install = install;
+    ui->saves = install;
     ui->held = -1;
     int ok = w2c_loadStrings(&ui->strings, install, "STRING.DAT") &&
              w2c_loadStrings(&ui->files, install, "FILE.DAT") &&

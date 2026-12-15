@@ -4,7 +4,7 @@
  * rebuilt so far.
  *
  *   WAR2 [INSTALL] [SAVE] [--headless] [--no-opening] [--shots DIR]
- *        [--key MS] [--input SCRIPT] [--seed N] [--quote N] [--dialog SPEC]
+ *        [--key MS] [--input SCRIPT] [--seed N] [--quote N] [--dialog SPEC] [--saves DIR]
  *
  * INSTALL is the Classic installation folder; without it the program uses
  * W2_CLASSIC_INSTALL, then its own folder. --headless runs on a virtual clock
@@ -77,14 +77,17 @@ static const char *find_install(const char *given, char *buffer, size_t size)
 
 static const char usage[] =
     "Usage: WAR2 [INSTALL] [SAVE] [--headless] [--no-opening] [--shots DIR] [--key MS] [--input SCRIPT]\n"
-    "            [--seed N] [--quote N]\n";
+    "            [--seed N] [--quote N] [--dialog SPEC] [--saves DIR]\n";
 
 /* Where the first turn's game screen will start (8065:0000), not rebuilt
  * yet: the choices are reported instead. */
 static void report_new_game(const W2cNewGame *game)
 {
     static const char *const level[] = {"Knight", "Lord", "Warlord", "not playing"};
-    printf("new game: %s (%s)%s\n", game->record.name, game->record.folder,
+    if (game->from_save)
+        printf("saved game %d loaded: %s (%s)\n", game->save_slot, game->record.name, game->record.folder);
+    else
+        printf("new game: %s (%s)%s\n", game->record.name, game->record.folder,
            game->random_map ? ", random map" : "");
     for (int i = 0; i < W2C_SIDES; ++i) {
         const W2cSideChoice *side = &game->sides[i];
@@ -99,7 +102,7 @@ static void report_new_game(const W2cNewGame *game)
 }
 
 static int start_screen(W2Screen *screen, const char *install, W2cScript *script, int headless,
-                        W2cNewGame *game, const char *dialog)
+                        W2cNewGame *game, const char *dialog, const char *saves)
 {
     static W2cUi ui;
     if (!w2c_uiOpen(&ui, screen, install)) {
@@ -107,6 +110,7 @@ static int start_screen(W2Screen *screen, const char *install, W2cScript *script
         return 1;
     }
     ui.text.random = &game->random_state;
+    if (saves) ui.saves = saves;
     ui.tick = w2c_scriptTick;
     ui.tick_context = script;
     ui.stop_ms = (script->last_ms > w2_screenMillis(screen) ? script->last_ms : w2_screenMillis(screen)) + 500;
@@ -125,7 +129,7 @@ static int start_screen(W2Screen *screen, const char *install, W2cScript *script
 
 int main(int argc, char **argv)
 {
-    const char *given = NULL, *save = NULL, *shots = NULL, *input = NULL, *dialog = NULL;
+    const char *given = NULL, *save = NULL, *shots = NULL, *input = NULL, *dialog = NULL, *saves = NULL;
     int headless = 0, opening = 1;
     double key_at = -1;
     static W2cNewGame game;
@@ -140,6 +144,7 @@ int main(int argc, char **argv)
         else if (!strcmp(argv[i], "--seed") && i + 1 < argc) seed = atol(argv[++i]);
         else if (!strcmp(argv[i], "--quote") && i + 1 < argc) game.quote = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--dialog") && i + 1 < argc) dialog = argv[++i];
+        else if (!strcmp(argv[i], "--saves") && i + 1 < argc) saves = argv[++i];
         else if (argv[i][0] != '-' && !given) given = argv[i];
         else if (argv[i][0] != '-' && !save) save = argv[i];
         else {
@@ -185,7 +190,7 @@ int main(int argc, char **argv)
         printf("opening %s at %.1f ms\n", outcome[result], w2_screenMillis(screen));
     }
     int status = result == W2C_OPENING_MISSING;
-    if (result != W2C_OPENING_CLOSED && !status) status = start_screen(screen, install, &script, headless, &game, dialog);
+    if (result != W2C_OPENING_CLOSED && !status) status = start_screen(screen, install, &script, headless, &game, dialog, saves);
     w2_screenClose(screen);
     return status;
 }

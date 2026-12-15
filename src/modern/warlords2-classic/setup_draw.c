@@ -233,8 +233,8 @@ void w2c_setupLooks(W2cUi *ui, W2cMenuBar *bar, const W2cNewGame *game)
     w2c_menuEnableCommand(bar, CMD_SETTINGS, 0);
     w2c_menuEnableCommand(bar, CMD_NEW_GAME, 0);
     w2c_menuEnableCommand(bar, CMD_SAVE_GAME, 0);
-    w2c_menuEnableCommand(bar, CMD_LOAD_GAME, w2c_countSavedGames(ui->install) != 0);
-    w2c_menuEnableCommand(bar, CMD_LOAD_MAP, w2c_countSavedMaps(ui->install) != 0);
+    w2c_menuEnableCommand(bar, CMD_LOAD_GAME, w2c_countSavedGames(ui->saves) != 0);
+    w2c_menuEnableCommand(bar, CMD_LOAD_MAP, w2c_countSavedMaps(ui->saves) != 0);
     w2c_menuEnableCommand(bar, CMD_SAVE_MAP, game->random_map != 0);
     w2c_menuEnableCommand(bar, CMD_QUIT, 1);
     static const int off[] = {2, 3, 4, 5, 7};

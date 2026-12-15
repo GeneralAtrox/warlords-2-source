@@ -175,23 +175,25 @@ static void field(char *out, const uint8_t *p, int length)
     out[length] = 0;
 }
 
+void w2c_parseScenario(const uint8_t r[84], W2cScenario *s)
+{
+    field(s->name, r, 20);
+    field(s->folder, r + 0x14, 8);
+    field(s->description, r + 0x1c, 30);
+    s->unknown_3a = u16(r + 0x3a);
+    field(s->scenario, r + 0x3c, 8);
+    field(s->picture, r + 0x44, 8);
+    s->cities = u16(r + 0x4c);
+    s->ruins = u16(r + 0x4e);
+    s->players = u16(r + 0x50);
+}
+
 int w2c_readScenario(const char *install, int index, W2cScenario *s)
 {
     size_t n;
     uint8_t *p = read_file(install, "DATA/SCENARIO.DAT", &n);
     int ok = p && index >= 0 && (size_t)(index + 1) * 84 <= n;
-    if (ok) {
-        const uint8_t *r = p + (size_t)index * 84;
-        field(s->name, r, 20);
-        field(s->folder, r + 0x14, 8);
-        field(s->description, r + 0x1c, 30);
-        s->unknown_3a = u16(r + 0x3a);
-        field(s->scenario, r + 0x3c, 8);
-        field(s->picture, r + 0x44, 8);
-        s->cities = u16(r + 0x4c);
-        s->ruins = u16(r + 0x4e);
-        s->players = u16(r + 0x50);
-    }
+    if (ok) w2c_parseScenario(p + (size_t)index * 84, s);
     free(p);
     return ok;
 }
@@ -206,34 +208,71 @@ int w2c_readOptions(const char *install, int16_t options[10])
     return ok;
 }
 
-/* Ten records: a flag byte ('1' used), two digits of length, the name. */
-static int count_slots(const char *install, const char *info, const char *file)
+static int read_slots(const char *root, const char *info, W2cSlots *slots)
 {
     size_t n, at = 0;
-    uint8_t *p = read_file(install, info, &n);
+    uint8_t *p = read_file(root, info, &n);
+    memset(slots, 0, sizeof(*slots));
+    for (int slot = 0; p && slot < W2C_SLOTS && at + 3 <= n; ++slot) {
+        char digits[3] = {(char)p[at + 1], (char)p[at + 2], 0};
+        int length = 0;
+        slots->used[slot] = p[at] == '1';
+        if (sscanf(digits, "%d", &length) != 1 || length < 0) length = 0;
+        at += 3;
+        int keep = length - 1 < W2C_SLOT_NAME - 1 ? length - 1 : W2C_SLOT_NAME - 1;
+        for (int i = 0; i < keep && at + (size_t)i < n && p[at + (size_t)i]; ++i)
+            slots->names[slot][i] = p[at + (size_t)i] == '_' ? ' ' : (char)p[at + (size_t)i];
+        at += (size_t)length + 1;
+    }
+    int ok = p != NULL;
+    free(p);
+    return ok;
+}
+
+int w2c_readSavedGameNames(const char *root, W2cSlots *slots)
+{
+    return read_slots(root, "DATA/SAVEINFO.DAT", slots);
+}
+
+int w2c_readSavedMapNames(const char *root, W2cSlots *slots)
+{
+    return read_slots(root, "DATA/MAPINFO.DAT", slots);
+}
+
+int w2c_countUsedSlots(const W2cSlots *slots)
+{
     int used = 0;
-    for (int slot = 0; p && slot < 10 && at + 3 <= n; ++slot) {
-        int flag = p[at] == '1', length = (p[at + 1] - '0') * 10 + (p[at + 2] - '0');
-        at += 3 + (size_t)(length < 0 ? 0 : length) + 1;
+    for (int i = 0; i < W2C_SLOTS; ++i) used += slots->used[i] != 0;
+    return used;
+}
+
+/* Used slots whose file is there (7721:0e4a, 0e67). */
+static int count_existing(const char *root, const W2cSlots *slots, const char *file)
+{
+    int used = 0;
+    for (int slot = 0; slot < W2C_SLOTS; ++slot) {
         char relative[64], path[600];
         snprintf(relative, sizeof(relative), file, slot);
-        w2c_installPath(path, sizeof(path), install, relative);
-        FILE *f = flag ? fopen(path, "rb") : NULL;
+        w2c_installPath(path, sizeof(path), root, relative);
+        FILE *f = slots->used[slot] ? fopen(path, "rb") : NULL;
         if (f) {
             fclose(f);
             ++used;
         }
     }
-    free(p);
     return used;
 }
 
-int w2c_countSavedGames(const char *install)
+int w2c_countSavedGames(const char *root)
 {
-    return count_slots(install, "DATA/SAVEINFO.DAT", "SAVE/SAVE%d.DAT");
+    W2cSlots slots;
+    w2c_readSavedGameNames(root, &slots);
+    return count_existing(root, &slots, "SAVE/SAVE%d.DAT");
 }
 
-int w2c_countSavedMaps(const char *install)
+int w2c_countSavedMaps(const char *root)
 {
-    return count_slots(install, "DATA/MAPINFO.DAT", "SAVE/RMAP%d.DAT");
+    W2cSlots slots;
+    w2c_readSavedMapNames(root, &slots);
+    return count_existing(root, &slots, "SAVE/RMAP%d.DAT");
 }

@@ -71,11 +71,28 @@ typedef struct {
     int unknown_3a, cities, ruins, players;  /* the chooser shows the last three */
 } W2cScenario;
 
+/* One record's fields from its 84 bytes (SCENARIO.DAT, and a save's start). */
+void w2c_parseScenario(const uint8_t record[84], W2cScenario *scenario);
 /* Returns 0 past the last record. */
 int w2c_readScenario(const char *install, int index, W2cScenario *scenario);
 
 /* The ten game options, in OPTIONS.DAT order. */
 int w2c_readOptions(const char *install, int16_t options[10]);
+
+/* The ten save (or map) slots: per slot a flag byte ('1' used), two digits
+ * of length n and n + 1 bytes of which the first n - 1 are the name, '_'
+ * standing for a space. */
+enum { W2C_SLOTS = 10, W2C_SLOT_NAME = 15 };
+typedef struct {
+    uint8_t used[W2C_SLOTS];               /* DS 0x4712 (maps 0x4672) */
+    char names[W2C_SLOTS][W2C_SLOT_NAME];  /* DS 0x471c (maps 0x467c) */
+} W2cSlots;
+/* 7721:0e5f (DATA\SAVEINFO.DAT) and 7721:1029 (DATA\MAPINFO.DAT) under root.
+ * Returns 0 if the file can't be read (every slot then empty). */
+int w2c_readSavedGameNames(const char *root, W2cSlots *slots);
+int w2c_readSavedMapNames(const char *root, W2cSlots *slots);
+/* 7721:0e25: how many slots are marked used. */
+int w2c_countUsedSlots(const W2cSlots *slots);
 
 /* Slots marked used in SAVEINFO.DAT (or MAPINFO.DAT) whose file SAVE\SAVEn.DAT
  * (or SAVE\RMAPn.DAT) exists, as 7721:0e4a and 0e67 count them. */

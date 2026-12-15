@@ -26,6 +26,7 @@ typedef struct W2cUi W2cUi;
 struct W2cUi {
     W2Screen *screen;
     const char *install;
+    const char *saves;          /* where saved games are read: the install, or WAR2 --saves */
     W2cUiData data;
     W2cStrings strings, files, errors;
     W2cText text;               /* lookups over the three tables, as 7ecb:052f */

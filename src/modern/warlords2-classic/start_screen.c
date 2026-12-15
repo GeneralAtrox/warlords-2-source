@@ -2,6 +2,7 @@
 #include "chooser.h"
 #include "setup_screen.h"
 #include "start_loop.h"
+#include "load_game.h"
 #include "map_picture.h"
 #include "menu_bar.h"
 #include "random_panel.h"
@@ -87,8 +88,8 @@ static void draw_title(Start *s)
 static void set_buttons(Start *s)
 {
     W2cUi *ui = s->ui;
-    s->saved_games = w2c_countSavedGames(ui->install);
-    s->saved_maps = w2c_countSavedMaps(ui->install);
+    s->saved_games = w2c_countSavedGames(ui->saves);
+    s->saved_maps = w2c_countSavedMaps(ui->saves);
     w2c_uiSetLook(ui, NEW_SCENARIO, 1);
     w2c_uiSetLook(ui, BEGIN, 1);
     w2c_uiSetLook(ui, LOAD_GAME, s->saved_games ? 1 : 2);
@@ -159,7 +160,9 @@ static void act(Start *s, int id, int x)
     case NEW_SCENARIO:                      /* 058d: the button stays pressed under the dialog */
         finish(s, w2c_runChooser(s->ui, &s->bar, s->game), 0);
         break;
-    case LOAD_GAME: stub(s, id, "Load Game: would open the saved game list"); break;
+    case LOAD_GAME:                         /* 7721:026b over the pressed button */
+        finish(s, w2c_runLoadGame(s->ui, &s->bar, s->game), 0);
+        break;
     case RANDOM_MAP:                        /* 05f5 */
         s->game->random_map = 1;
         draw_panel(s, W2C_PANEL_ALL);
@@ -189,7 +192,7 @@ static int key(Start *s, int k)
     if (k == 13 && begin && begin->look == 1) {
         w2c_uiSetLook(s->ui, BEGIN, 0);
         act(s, BEGIN, 0);
-    } else if (k == ALT_LOAD_GAME && s->saved_games) stub(s, 0, "Load game: would open the saved game list");
+    } else if (k == ALT_LOAD_GAME && s->saved_games) finish(s, w2c_runLoadGame(s->ui, &s->bar, s->game), 0);
     else if (k == ALT_LOAD_MAP && s->saved_maps) stub(s, 0, "Load map: would open the saved map list");
     else w2c_uiDing(s->ui);
     return 0;

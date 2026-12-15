@@ -5,6 +5,7 @@
 #include "production.h"
 #include "quests.h"
 #include "search.h"
+#include <stdio.h>
 #include <string.h>
 #include "computer_ruins_local.h"
 
@@ -22,6 +23,20 @@ int w2c_computerCanSearchSite(const W2cTurn *turn, int site, int army)
     return distance(s->position, world->armies[army].position) < limit &&
            w2c_visibleNearArmy(turn, s->position) && movement->map.classes[(uint8_t)tile] == 11 &&
            (s->type == 1 || !(tile & 0x4000));
+}
+
+/* The original's debug line (ds:0x5c88): the hero routines write it and show it only to a side of type 0, never
+   the computer, so it has no effect on play. */
+char w2c_computerDebugText[0x40];
+
+/* The blessing flag of a temple by its rank among the sites: the word table at ds:0x958 holds 2, 4, 8 and 16. The
+   1.02 and 1.02a originals cap the rank at 4 and read the word after the table (0x6353, the first bytes of a
+   string) for every later temple; 1.11 callers test the rank themselves. */
+uint16_t w2c_templeFlag(const W2cTurn *turn, int temple)
+{
+    if (temple < 4)
+        return (uint16_t)(2U << temple);
+    return turn->world->selection->movement->search->edition == W2C_CLASSIC_111 ? 0 : 0x6353;
 }
 
 void w2c_findComputerRuin(W2cTurn *turn, int slot, const int16_t heroes[6], W2cHeroRuinTargets *targets)
@@ -51,7 +66,7 @@ void w2c_findComputerRuin(W2cTurn *turn, int slot, const int16_t heroes[6], W2cH
                 range < targets->temple_distance) {
                 targets->temple = (int16_t)i;
                 targets->temple_distance = (int16_t)range;
-            } else if (temple >= 4 || (hero->flags & (2U << temple)))
+            } else if ((later && temple >= 4) || (hero->flags & w2c_templeFlag(turn, temple)))
                 continue;
         } else {
             int taken = 0;
@@ -64,10 +79,14 @@ void w2c_findComputerRuin(W2cTurn *turn, int slot, const int16_t heroes[6], W2cH
             if (taken)
                 continue;
         }
-        if (range <= limit && range < targets->site_distance) {
+        if (range > limit)
+            continue;
+        if (range < targets->site_distance) {
             targets->site = (int16_t)i;
             targets->site_distance = (int16_t)range;
         }
+        snprintf(w2c_computerDebugText, sizeof(w2c_computerDebugText), "Legal site %d, dist %d [%d] {current %d}", i,
+                 range, limit, targets->site);
     }
 }
 

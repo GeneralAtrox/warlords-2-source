@@ -90,8 +90,7 @@ int16_t w2c_computerCanSearchSiteBlock(int16_t site, int16_t army, const uint8_t
 int16_t w2c_chooseComputerHeroGoalBlock(W2cRandom *r, int16_t slot, const uint8_t *targets, const uint8_t *ai);
 void w2c_findComputerRuinBlock(int16_t slot, uint8_t *targets, const uint8_t *side, const uint8_t *flag11e,
                                const uint8_t *quests, const uint8_t *sites, const uint8_t *map,
-                               const uint8_t *classes, const uint8_t *turn, const uint8_t *ranks, char *text,
-                               const uint8_t *vis);
+                               const uint8_t *classes, const uint8_t *turn, char *text, const uint8_t *vis);
 void w2c_findHeroEnemyCityBlock(int16_t slot, uint8_t *targets, const uint8_t *side, const uint8_t *cities,
                                 const uint8_t *classes, const uint8_t *relations, const uint8_t *ai, uint8_t *map,
                                 const uint8_t *armyCount, uint8_t *state, uint8_t *twoMarked);

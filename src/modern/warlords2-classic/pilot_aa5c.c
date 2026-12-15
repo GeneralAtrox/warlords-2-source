@@ -71,58 +71,34 @@ int16_t w2c_chooseComputerHeroGoalBlock(W2cRandom *r, int16_t slot, const uint8_
    is already ordered to it (order 3, site number army byte +0xf >> 1). The nearest of the rest becomes the site. */
 void w2c_findComputerRuinBlock(int16_t slot, uint8_t *targets, const uint8_t *side, const uint8_t *flag11e,
                                const uint8_t *quests, const uint8_t *sites, const uint8_t *map,
-                               const uint8_t *classes, const uint8_t *turn, const uint8_t *ranks, char *text,
-                               const uint8_t *vis)
+                               const uint8_t *classes, const uint8_t *turn, char *text, const uint8_t *vis)
 {
-    int16_t hero = (int16_t)aa5Word(targets, (uint16_t)(slot * 2));
-    int16_t site = -1, siteDistance = 100, temple = -1, templeDistance = 100, si;
-    const uint8_t *h = AA5_ARMY(map, hero);
-    int16_t limit = (h[0xe] & 0xf) == 1 ? 5 : 0x19;
-
-    for (si = 0; (int16_t)aa5Word(sites, 0) > si; ++si) {
-        int16_t x = (int16_t)aa5Word(sites, AA5_SITE(si)), y = (int16_t)aa5Word(sites, (uint16_t)(AA5_SITE(si) + 2));
-        int taken = 0;
-        int16_t distance;
-
-        if (w2c_computerCanSearchSiteBlock(si, hero, sites, map, classes, turn, vis) == 0)
-            continue;
-        distance = w2c_mapDistance(x, y, (int16_t)aa5Word(h, 0), (int16_t)aa5Word(h, 2));
-        if (sites[(uint16_t)(AA5_SITE(si) + 0x18)] == 1) {
-            if (aa5Word(flag11e, 0) != 0 && aa5Word(quests, (uint16_t)(aa5Word(side, 0) * 12)) == 0 &&
-                distance < limit && distance < templeDistance) {
-                temple = si;
-                templeDistance = distance;
-            } else {
-                uint16_t rank = (uint16_t)w2c_siteRankValue(si, sites, sites + 0x1a, ranks);
-                if ((aa5Word(h, 0xc) & rank) != 0)
-                    continue;
-            }
-        } else {
-            for (int dx = 5; dx >= 0; --dx) {
-                int16_t other;
-                const uint8_t *o;
-                if (dx == slot)
-                    continue;
-                other = (int16_t)aa5Word(targets, (uint16_t)(dx * 2));
-                if (other == -1)
-                    continue;
-                o = AA5_ARMY(map, other);
-                if ((o[0xe] & 0xf) == 3 && ((o[0xf] >> 1) & 0x7f) == si)
-                    taken = 1;
-            }
-        }
-        if (taken || distance > limit)
-            continue;
-        if (distance < siteDistance) {
-            site = si;
-            siteDistance = distance;
-        }
-        snprintf(text, 0x40, "Legal site %d, dist %d [%d] {current %d}", si, distance, limit, site);
-    }
-    aa5Put(targets, 0x30, (uint16_t)temple);
-    aa5Put(targets, 0x32, (uint16_t)templeDistance);
-    aa5Put(targets, 0x34, (uint16_t)site);
-    aa5Put(targets, 0x36, (uint16_t)siteDistance);
+    W2cG5 *g = w2c_g5Reset();
+    W2cBridge *b = g->b;
+    W2cHeroRuinTargets t;
+    int16_t heroes[6];
+    uint8_t table[256];
+    memcpy(table, classes, 255); /* the class table's last byte is the low byte of the site count at 3c04:0x80f */
+    table[255] = sites[0];
+    w2c_g1SitesIn(b, (int16_t)aa5Word(sites, 0), sites + 2);
+    w2c_bridgeMapIn(b, map, 6);
+    w2c_bridgeClassesIn(b, table);
+    w2c_bridgeArmiesIn(b, 8, map + 0x8880);
+    w2c_g3VisibilityIn(b, vis);
+    w2c_g5WordsIn(g->ai.quest_active, quests, 1);
+    for (int i = 1; i < 8; ++i)
+        g->ai.quest_active[i] = (int16_t)aa5Word(quests, (uint16_t)(12 * i));
+    w2c_g5WordsIn(heroes, targets, 6);
+    b->turn.round = aa5Word(turn, 0);
+    b->turn.hide_sites = (int16_t)aa5Word(flag11e, 0);
+    b->rules.current_side = (int16_t)aa5Word(side, 0);
+    memcpy(w2c_computerDebugText, text, sizeof(w2c_computerDebugText));
+    w2c_findComputerRuin(&b->turn, slot, heroes, &t);
+    memcpy(text, w2c_computerDebugText, sizeof(w2c_computerDebugText));
+    aa5Put(targets, 0x30, (uint16_t)t.temple);
+    aa5Put(targets, 0x32, (uint16_t)t.temple_distance);
+    aa5Put(targets, 0x34, (uint16_t)t.site);
+    aa5Put(targets, 0x36, (uint16_t)t.site_distance);
 }
 
 /* 1.02 6087:1348 (auto_str_enemy_city_combat_dist): fills the targets record's enemy city (+0x38, distance +0x3a)

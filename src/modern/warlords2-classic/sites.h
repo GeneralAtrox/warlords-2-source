@@ -33,6 +33,8 @@ typedef struct {
     int16_t city, city_distance, item, item_distance;
 } W2cHeroTargets;
 int w2c_computerCanSearchSite(const W2cTurn *turn, int site, int army);
+uint16_t w2c_templeFlag(const W2cTurn *turn, int temple);
+extern char w2c_computerDebugText[0x40];
 void w2c_findComputerRuin(W2cTurn *turn, int slot, const int16_t heroes[6], W2cHeroRuinTargets *targets);
 int w2c_chooseComputerHeroGoal(W2cTurn *turn, const W2cHeroTargets *targets, int current_city);
 int w2c_issueComputerRuinOrder(W2cTurn *turn, int hero_index, int site, int current_city);

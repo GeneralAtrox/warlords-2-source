@@ -1,4 +1,5 @@
 #include "pilot_y.h"
+#include "image_bridge.h"
 
 W2C_CALLEE(int16_t, w2c_diceBlocks, (int16_t count, int16_t faces, int16_t adjustment));
 
@@ -26,26 +27,26 @@ void w2c_pickUpHeroItemBlock(const uint8_t *rec, int16_t index, const uint8_t *a
 /* 1.02 66d4:091e (mark_rich_sites): site records (0x1f bytes from 3c04:0x829) get flag word +3 = 0 and word +5 = 0xff
    for all sites (count word 3c04:0x80f); then count * 3 / 10 sites chosen by dice(1, count, -1) among those not of type 1
    and not yet flagged get +3 = 1, and +5 = 0 when the word 3c04:0x11e is set. */
-void w2c_markRichSitesBlock(const uint8_t *siteCount, uint8_t *sites, const uint8_t *flag)
+void w2c_markRichSitesBlock(W2cRandom *r, const uint8_t *siteCount, uint8_t *sites, const uint8_t *flag)
 {
+    W2cBridge *b = w2c_bridgeReset();
+    W2cSiteSetup setup = {0};
     int16_t count = (int16_t)rd(siteCount, 0);
-    int16_t picks = (int16_t)((int16_t)(count * 3) / 10);
-    for (int16_t si = 0; si < count; ++si) {
-        wr(sites, (uint16_t)(si * 0x1f + 3), 0);
-        wr(sites, (uint16_t)(si * 0x1f + 5), 0xff);
+    int16_t n = count < 0 ? 0 : count > W2C_GAME_SITES ? W2C_GAME_SITES : count;
+
+    for (int16_t si = 0; si < n; ++si) {
+        b->sites[si].type = sites[si * 0x1f];
+        b->sites[si].rich = rd(sites, (uint16_t)(si * 0x1f + 3));
+        b->sites[si].revealed_to = rd(sites, (uint16_t)(si * 0x1f + 5));
     }
-    for (int16_t si = 0; si < picks; ++si) {
-        int16_t cx = 0;
-        for (int found = 0; !found;) {
-            cx = W2C_CALL(w2c_diceBlocks)(1, count, -1);
-            uint8_t *s = sites + (uint16_t)(cx * 0x1f);
-            if (s[0] != 1 && rd(s, 3) == 0)
-                found = 1;
-        }
-        uint8_t *s = sites + (uint16_t)(cx * 0x1f);
-        wr(s, 3, 1);
-        if (rd(flag, 0) != 0)
-            wr(s, 5, 0);
+    b->world.site_count = count;
+    b->turn.hide_sites = (int16_t)rd(flag, 0);
+    setup.sites = b->sites;
+    setup.random = r;
+    w2c_markRichSites(&b->turn, &setup);
+    for (int16_t si = 0; si < n; ++si) {
+        wr(sites, (uint16_t)(si * 0x1f + 3), b->sites[si].rich);
+        wr(sites, (uint16_t)(si * 0x1f + 5), b->sites[si].revealed_to);
     }
 }
 

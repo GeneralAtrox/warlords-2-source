@@ -1,4 +1,5 @@
 #include "pilot_y.h"
+#include "image_bridge.h"
 
 #define CITY 0x41u /* city record size; fields below are offsets from the cities block (3c04:0x157d) */
 
@@ -96,9 +97,11 @@ void w2c_vectorCityToBlock(int16_t city, int16_t target, uint8_t *cities)
    of `kindAndAmount`) is 6, 5 or 8, or 2 with its amount byte (the high byte, signed) at least 2. */
 int16_t w2c_itemReservedBlock(uint16_t kindAndAmount)
 {
-    uint8_t kind = (uint8_t)kindAndAmount;
-    int8_t amount = (int8_t)(kindAndAmount >> 8);
-    return kind == 6 || kind == 5 || (kind == 2 && amount >= 2) || kind == 8;
+    W2cItem item = {{0}};
+
+    item.power = (int8_t)(uint8_t)kindAndAmount;
+    item.amount = (int8_t)(kindAndAmount >> 8);
+    return w2c_itemReserved(&item);
 }
 
 /* 1.02 828e:0b51 (FUN_828e_0b51): eight-way direction from (x1, y1) towards (x2, y2): 0 north, 1 north-east, 2 east ...

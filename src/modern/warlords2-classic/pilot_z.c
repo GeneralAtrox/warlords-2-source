@@ -1,6 +1,6 @@
 #include "pilot_z.h"
 #include "pilot_zw.h"
-#include "image_bridge.h"
+#include "image_bridge_g2.h"
 
 /* 796c:03d9 (list_carried_items) runs as the original (its hook is defined in pilot_r.c): mode 2 lists the items a hero carries into the count word
    at ds:0x482e and the id list at ds:0x4bfc, and their names into ds:0x483c. */
@@ -45,13 +45,13 @@ int16_t w2c_getCityAtBlock(int16_t x, int16_t y, const uint8_t *cities)
    word, then 0x1f-byte records with x at +0 and y at +2). */
 int16_t w2c_siteAtBlock(int16_t x, int16_t y, const uint8_t *sites)
 {
-    int16_t i;
-    for (i = 0; i < zSWord(sites, 0); i++) {
-        const uint8_t *s = sites + 2 + (uint16_t)(i * 0x1f);
-        if (zSWord(s, 0) == x && zSWord(s, 2) == y)
-            return i;
-    }
-    return -1;
+    W2cBridge *b = w2c_bridgeReset();
+    W2cPoint tile;
+
+    tile.x = x;
+    tile.y = y;
+    w2c_bridgeSitesIn(b, sites);
+    return w2c_siteAt(&b->world, tile);
 }
 
 /* 1.02 828e:03f9 (count_cities_by_side): clears the eight city counters (ds:0x5dea) and counts the cities by
@@ -115,17 +115,39 @@ int16_t w2c_heroDoubleMoveItemsBlock(uint8_t *hero, uint8_t *itemCount, uint8_t 
     return carriedItems(itemCount, itemIds, items, 6, 0);
 }
 
-/* 1.02 6a89:0d1a (hero_battle_items): lists the hero's carried items and sums the amounts of those of type 1. */
+/* The hero's army index is not in the blocks (only a pointer into them): the original's list, just written to
+   ds:0x482e / 0x4bfc, names it through the carrier word of its first item. No item is carried: no index matches. */
+static int16_t carrierOfList(W2cBridge *b, const uint8_t *hero, const uint8_t *itemCount, const uint8_t *itemIds)
+{
+    int16_t index = -1;
+
+    if (w2c_bridgeWord(itemCount, 0) > 0)
+        index = b->items[(uint16_t)w2c_bridgeWord(itemIds, 0) % 22].carrier;
+    if (index >= 0 && index < 1000) {
+        w2c_bridgeArmyIn(&b->armies[index], hero);
+        b->world.army_count = (int16_t)(index + 1);
+    }
+    return index;
+}
+
+/* 1.02 6a89:0d1a (hero_battle_items): lists the hero's carried items (the original's list lands in the blocks) and
+   sums the amounts of those of type 1, which the live function does. */
 int16_t w2c_heroBattleItemsBlock(uint8_t *hero, uint8_t *itemCount, uint8_t *itemIds, uint8_t *items)
 {
+    W2cBridge *b = w2c_bridgeReset();
+
     W2C_CALL(w2c_listCarriedItemsBlocks)(2, 0, 0, hero);
-    return carriedItems(itemCount, itemIds, items, 1, 1);
+    w2c_g2ItemsIn(b, items);
+    return (int16_t)w2c_heroBattleItems(&b->turn, carrierOfList(b, hero, itemCount, itemIds));
 }
 
 /* 1.02 6a89:0d71 (hero_command_items): lists the hero's carried items, adds the amount of each type 2 item and
    one for each type 8 item. */
 int16_t w2c_heroCommandItemsBlock(uint8_t *hero, uint8_t *itemCount, uint8_t *itemIds, uint8_t *items)
 {
+    W2cBridge *b = w2c_bridgeReset();
+
     W2C_CALL(w2c_listCarriedItemsBlocks)(2, 0, 0, hero);
-    return (int16_t)(carriedItems(itemCount, itemIds, items, 2, 1) + carriedItems(itemCount, itemIds, items, 8, 0));
+    w2c_g2ItemsIn(b, items);
+    return (int16_t)w2c_heroCommandItems(&b->turn, carrierOfList(b, hero, itemCount, itemIds));
 }

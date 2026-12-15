@@ -2,6 +2,7 @@
 #define WARLORDS2_CLASSIC_PILOT_Y_H
 #include <stdint.h>
 #include "block_hooks.h"
+#include "random.h"
 
 /* Block forms of the movement path-finder set-up and cache (1555:xxxx). Globals are pointers to blocks with
    the original byte layout; a handle global is uint8_t ** (block_hooks.h). `move` is the 12-byte move record
@@ -85,7 +86,7 @@ void w2c_fillVisibilityGapsBlock(uint8_t *flag, const uint8_t *lookup, const uin
 void w2c_skipUnchangedMapSquaresBlock(uint8_t *view);
 void w2c_pickUpHeroItemBlock(const uint8_t *rec, int16_t index, const uint8_t *armies, const uint8_t *armyCount,
                              uint8_t *sites, uint8_t *seen);
-void w2c_markRichSitesBlock(const uint8_t *siteCount, uint8_t *sites, const uint8_t *flag);
+void w2c_markRichSitesBlock(W2cRandom *r, const uint8_t *siteCount, uint8_t *sites, const uint8_t *flag);
 void w2c_refreshPlanSuppliersBlock(const uint8_t *cityCount, uint8_t *cities, const uint8_t *side, uint8_t *ai);
 void w2c_setupGarrisonsBlock(const uint8_t *cityCount, uint8_t *cities, uint8_t *tiles, const uint8_t *classes,
                              const uint8_t *turn, const uint8_t *modes, uint8_t *armies, uint8_t *armyCount,

@@ -163,7 +163,7 @@ void w2c_claimNearbyRegionBlock(const uint8_t *side, const uint8_t *sides, uint8
     W2cG5 *g = w2c_g5Reset();
     w2c_bridgeSidesIn(g->b, sides);
     w2c_g5CitiesIn(g, cities, 100);
-    w2c_g5MapWords(g, map, 1100);
+    w2c_g5MapWords(g, map, 14750);
     w2c_bridgeClassesIn(g->b, terrainClass);
     w2c_g5ActiveIn(g, ownerFlags);
     g->b->rules.current_side = zSWord(side, 0);

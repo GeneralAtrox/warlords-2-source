@@ -1,6 +1,7 @@
 #include "computer.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 static const W2cSearch *map_of(const W2cTurn *turn)
 {
@@ -122,7 +123,7 @@ static int find_enemy_stronghold(const W2cTurn *turn, int opponent)
         int links = 1;
         for (int i = 6; i-- > 0;) {
             int next = turn->world_map->neighbour[city][i];
-            if (next < map->city_count && map->cities[next].owner == opponent)
+            if (next != 0xff && map->cities[next].owner == opponent)
                 ++links;
         }
         if (links > largest || (links == largest && w2c_dice(turn->computer->random, 1, 2, -1))) {
@@ -205,6 +206,8 @@ int w2c_chooseAssaultRally(const W2cTurn *turn, int opponent, W2cAIPlan *plan)
 {
     const W2cSearch *map = map_of(turn);
     const W2cAIPlayer *player = &turn->computer->player[map->current_side];
+    memset(plan->objective_cost, 0xff, sizeof(plan->objective_cost));
+    memset(plan->objectives, 0xff, sizeof(plan->objectives));
     int stronghold = find_enemy_stronghold(turn, opponent);
     if (stronghold < 0)
         return -1;

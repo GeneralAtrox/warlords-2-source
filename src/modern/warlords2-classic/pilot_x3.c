@@ -119,64 +119,28 @@ static int kindInList(const uint8_t *ai, uint16_t city, const uint8_t *list)
    whose AI flag byte (ai +0x11e) has bit 0 clear, the nearest (map_distance on the records' words +0 and +2) of the
    side's cities whose kind is in the list at ds:0x94c is the answer, with the stronghold as the only objective at
    cost 100. `kinds` is the block at ds:0x940 holding both lists, the second at +0xc. */
-int16_t w2c_chooseAssaultRallyBlock(int16_t slot, int16_t opponent, uint8_t *objectives, uint8_t *costs,
-                                    uint8_t **handle, uint8_t **table, const uint8_t *side,
+int16_t w2c_chooseAssaultRallyBlock(W2cRandom *r, int16_t slot, int16_t opponent, uint8_t *objectives,
+                                    uint8_t *costs, uint8_t **handle, uint8_t **table, const uint8_t *side,
                                     const uint8_t *cityCount, const uint8_t *cities, const uint8_t *ai,
-                                    const uint8_t *kinds)
+                                    const uint8_t *links)
 {
-    int16_t result = -1;
+    int me = word16(side, 0) & 7;
+    W2cG5 *g = w2c_bPlayerIn(me, ai, 0x400);
+    W2cAIPlan plan;
+    int16_t rally;
     (void)slot;
-    for (uint16_t i = 6; i-- != 0;) {
-        put16(costs, (uint16_t)(i * 2), 0xffff);
-        put16(objectives, (uint16_t)(i * 2), 0xffff);
-    }
+    memset(&plan, 0, sizeof(plan));
     *handle = w2c_blockAlloc(0x258);
     if (*handle == NULL)
         return -1;
     *table = *handle;
-    int16_t stronghold = W2C_CALL(w2c_pickAssaultStrongholdBlocks)(opponent);
-    if (stronghold != -1) {
-        uint16_t current = word16(side, 0);
-        int16_t best = 0x2710;
-        W2C_CALL(w2c_costMapFromCityBlocks)(stronghold, (int16_t)current);
-        for (uint16_t city = word16(cityCount, 0); city != 0;) {
-            city--;
-            if (cityOwner(cities, city) != (int16_t)current || !kindInList(ai, city, kinds))
-                continue;
-            if (word16(*table, (uint16_t)(city * 2)) == 0)
-                continue;
-            int16_t cost = (int16_t)word16(*table, (uint16_t)(city * 2 + 0xc8));
-            if (cost < best) {
-                best = cost;
-                result = (int16_t)city;
-            }
-        }
-        if (result != -1) {
-            W2C_CALL(w2c_costMapFromCityBlocks)(result, opponent);
-            if (w2c_selectAssaultObjectivesBlock(stronghold, opponent, objectives, costs, cityCount, cities, ai,
-                                                 *table) == 0)
-                result = -1;
-        } else if ((ai[(uint16_t)(0x11e + stronghold)] & 1) == 0) {
-            best = 0x2710;
-            const uint8_t *target = cities + (uint16_t)(stronghold * 0x41);
-            for (uint16_t city = word16(cityCount, 0); city != 0;) {
-                city--;
-                if (cityOwner(cities, city) != (int16_t)current || !kindInList(ai, city, kinds + 0xc))
-                    continue;
-                const uint8_t *from = cities + (uint16_t)(city * 0x41);
-                int16_t distance = w2c_mapDistance((int16_t)word16(from, 0), (int16_t)word16(from, 2),
-                                                   (int16_t)word16(target, 0), (int16_t)word16(target, 2));
-                if (distance < best) {
-                    result = (int16_t)city;
-                    best = distance;
-                }
-            }
-            if (result != -1) {
-                put16(objectives, 0, (uint16_t)stronghold);
-                put16(costs, 0, 100);
-            }
-        }
-    }
+    w2c_g5CitiesRaw(g, cities, W2C_GAME_CITIES);
+    g->b->rules.city_count = (int16_t)word16(cityCount, 0);
+    w2c_g5LinksIn(g, links);
+    g->ai.random = r;
+    rally = (int16_t)w2c_chooseAssaultRally(&g->b->turn, opponent, &plan);
+    w2c_g5WordsOut(objectives, plan.objectives, 6);
+    w2c_g5WordsOut(costs, plan.objective_cost, 6);
     w2c_blockFree(*handle);
-    return result;
+    return rally;
 }

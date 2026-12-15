@@ -264,7 +264,7 @@ void w2c_reviewAssaultSuppliersBlock(const uint8_t *side, const uint8_t *cityCou
    (5f19:09ca, original callee) and the suppliers are reviewed (59bf:01b3). */
 void w2c_createAssaultPlanBlock(W2cRandom *r, const uint8_t *side, const uint8_t *cityCount, const uint8_t *cities,
                                 uint8_t *relations, const uint8_t *personality, const uint8_t *levels,
-                                const uint8_t *sides, const uint8_t *traits, const uint8_t *kinds, uint8_t **handle,
+                                const uint8_t *sides, const uint8_t *traits, const uint8_t *links, uint8_t **handle,
                                 uint8_t **table, uint8_t *ai)
 {
     uint16_t current = word16(side, 0);
@@ -300,9 +300,9 @@ void w2c_createAssaultPlanBlock(W2cRandom *r, const uint8_t *side, const uint8_t
     if (opponent == -1)
         return;
     uint16_t plan = (uint16_t)(slot * 0x5c);
-    int16_t rally = w2c_chooseAssaultRallyBlock(slot, opponent, ai + (uint16_t)(plan + 0x25a),
+    int16_t rally = w2c_chooseAssaultRallyBlock(r, slot, opponent, ai + (uint16_t)(plan + 0x25a),
                                                 ai + (uint16_t)(plan + 0x272), handle, table, side, cityCount,
-                                                cities, ai, kinds);
+                                                cities, ai, links);
     if (rally == -1) {
         w2c_clearAssaultPlanBlock(ai, slot);
         return;

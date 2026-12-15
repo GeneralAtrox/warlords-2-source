@@ -58,3 +58,17 @@ void w2c_g1ArmyList(const W2cBridge *b, uint8_t *list)
         w2c_bridgePut(list, 4u * (unsigned)i + 2, a ? (int16_t)0x1e1d : 0);
     }
 }
+
+void w2c_g1CarriedIn(W2cBridge *b, const uint8_t *count, const uint8_t *ids, const uint8_t *names)
+{
+    b->turn.economy.carried_count = w2c_bridgeWord(count, 0);
+    for (unsigned i = 0; i < 30; ++i) b->turn.economy.carried[i] = w2c_bridgeWord(ids, 2 * i);
+    memcpy(b->turn.economy.carried_names, names, sizeof b->turn.economy.carried_names);
+}
+
+void w2c_g1CarriedOut(const W2cBridge *b, uint8_t *count, uint8_t *ids, uint8_t *names)
+{
+    w2c_bridgePut(count, 0, b->turn.economy.carried_count);
+    for (unsigned i = 0; i < 30; ++i) w2c_bridgePut(ids, 2 * i, b->turn.economy.carried[i]);
+    memcpy(names, b->turn.economy.carried_names, sizeof b->turn.economy.carried_names);
+}

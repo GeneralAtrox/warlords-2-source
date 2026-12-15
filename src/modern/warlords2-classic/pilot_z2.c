@@ -5,6 +5,7 @@
 #include "pilot_zw.h"
 #include "image_bridge_g1.h"
 #include "turn.h"
+#include "economy.h"
 #include "startup.h"
 
 /* Original callees (hooks: nearestCity in pilot_zh.c, defined here: the other two). 828e:04fa picks the nearest
@@ -18,34 +19,29 @@ W2C_CALLEE_HOOK(uint32_t, w2c_armiesAtTileBlocks, (int16_t x, int16_t y, int16_t
    (+0x2a of the record) to its owner (owner byte +0x15, signed, below 8 only), then adds for each side the
    side's per-city gold (side_gold_per_city) times its city count (ds:0x5dea). */
 void w2c_recalcIncomeBlock(const uint8_t *cities, uint8_t *income, const uint8_t *counts, const uint8_t *armyCount,
-                           uint8_t *armies, uint8_t *itemCount, uint8_t *itemIds, uint8_t *items)
+                           uint8_t *armies, uint8_t *itemCount, uint8_t *itemIds, uint8_t *items, uint8_t *names)
 {
-    int16_t i;
-    for (i = 0; i < 8; i++)
-        zPut(income, (uint16_t)(i * 2), 0);
-    for (i = 0; i < zSWord(cities, 0); i++) {
-        const uint8_t *c = cities + 2 + (uint16_t)(i * 0x41);
-        int8_t owner = (int8_t)c[0x15];
-        if (owner < 8)
-            zPut(income, (uint16_t)(owner * 2), (int16_t)(zSWord(income, (uint16_t)(owner * 2)) + zSWord(c, 0x2a)));
-    }
-    for (i = 0; i < 8; i++) {
-        int16_t gold = w2c_sideGoldPerCityBlock(i, armyCount, armies, itemCount, itemIds, items);
-        int16_t add = (int16_t)(gold * zSWord(counts, (uint16_t)(i * 2)));
-        zPut(income, (uint16_t)(i * 2), (int16_t)(zSWord(income, (uint16_t)(i * 2)) + add));
-    }
+    W2cBridge *b = w2c_bridgeReset();
+    w2c_g1CitiesIn(b, w2c_bridgeWord(cities, 0), cities + 2);
+    w2c_bridgeWords8(b->turn.cities_owned, counts);
+    w2c_bridgeArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
+    w2c_bridgeItemsIn(b, items + 9);
+    w2c_g1CarriedIn(b, itemCount, itemIds, names);
+    w2c_recalcIncome(&b->turn);
+    w2c_bridgePutWords8(income, b->turn.economy.income);
+    w2c_g1CarriedOut(b, itemCount, itemIds, names);
 }
 
 /* 1.02 8cc6:0827 (apply_income): recalculates income and upkeep, adds income minus upkeep of the current side
    to its gold (word +0 of its 0x14-byte side record at 3c04:0x185) and floors the gold at zero. */
 void w2c_applyIncomeBlock(const uint8_t *side, uint8_t *sides, uint8_t *income, uint8_t *upkeep, const uint8_t *cities,
                           const uint8_t *counts, const uint8_t *armyCount, uint8_t *armies, uint8_t *itemCount,
-                          uint8_t *itemIds, uint8_t *items)
+                          uint8_t *itemIds, uint8_t *items, uint8_t *names)
 {
     uint16_t s = (uint16_t)zSWord(side, 0);
     uint16_t rec = (uint16_t)(s * 0x14);
     int16_t gold;
-    w2c_recalcIncomeBlock(cities, income, counts, armyCount, armies, itemCount, itemIds, items);
+    w2c_recalcIncomeBlock(cities, income, counts, armyCount, armies, itemCount, itemIds, items, names);
     w2c_computeUpkeepBlock(armyCount, armies, upkeep);
     zPut(sides, rec, (int16_t)(zSWord(sides, rec) + (int16_t)(zSWord(income, (uint16_t)(s * 2)) -
                                                               zSWord(upkeep, (uint16_t)(s * 2)))));
@@ -78,7 +74,7 @@ int16_t w2c_deliveryDestinationAtBlock(int16_t x, int16_t y, const uint8_t *side
    double-move item (type 6), every army on its tile gets its +6 added to +7 (armies_at_tile). Finally movement
    above 99 (signed) of any army of the side is set to 99. */
 void w2c_resetMovementBlock(const uint8_t *side, const uint8_t *armyCount, uint8_t *armies, const uint8_t *list,
-                            uint8_t *itemCount, uint8_t *itemIds, uint8_t *items)
+                            uint8_t *itemCount, uint8_t *itemIds, uint8_t *items, uint8_t *names)
 {
     int16_t sd = zSWord(side, 0), i;
     for (i = (int16_t)(zSWord(armyCount, 0) - 1); i >= 0; i--) {
@@ -101,7 +97,7 @@ void w2c_resetMovementBlock(const uint8_t *side, const uint8_t *armyCount, uint8
         int16_t n = 0, d;
         if ((int8_t)a[5] != sd || a[4] != 0x1c)
             continue;
-        if (w2c_heroDoubleMoveItemsBlock(a, itemCount, itemIds, items) == 0)
+        if (w2c_heroDoubleMoveItemsBlock(a, itemCount, itemIds, items, armies, names) == 0)
             continue;
         W2C_CALL(w2c_armiesAtTileBlocks)(zSWord(a, 0), zSWord(a, 2), &n);
         for (d = 0; d < n; d++) {

@@ -14,8 +14,9 @@ int16_t w2c_siteAtBlock(int16_t x, int16_t y, const uint8_t *sites);
 void w2c_countCitiesOwnedBlock(const uint8_t *cities, uint8_t *counts);
 void w2c_computeUpkeepBlock(const uint8_t *armyCount, const uint8_t *armies, uint8_t *upkeep);
 int16_t w2c_sideGoldPerCityBlock(int16_t side, const uint8_t *armyCount, uint8_t *armies, uint8_t *itemCount,
-                                 uint8_t *itemIds, uint8_t *items);
-int16_t w2c_heroDoubleMoveItemsBlock(uint8_t *hero, uint8_t *itemCount, uint8_t *itemIds, uint8_t *items);
+                                 uint8_t *itemIds, uint8_t *items, uint8_t *names);
+int16_t w2c_heroDoubleMoveItemsBlock(uint8_t *hero, uint8_t *itemCount, uint8_t *itemIds, uint8_t *items,
+                                     const uint8_t *armies, uint8_t *names);
 int16_t w2c_heroBattleItemsBlock(uint8_t *hero, uint8_t *itemCount, uint8_t *itemIds, uint8_t *items);
 int16_t w2c_heroCommandItemsBlock(uint8_t *hero, uint8_t *itemCount, uint8_t *itemIds, uint8_t *items);
 #endif

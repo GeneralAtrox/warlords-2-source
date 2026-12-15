@@ -215,7 +215,7 @@ void w2c_buyFlyingProductionBlock(int16_t city, const uint8_t *side, uint8_t *si
     memcpy(g->b->traits, unitTable, 174);
     g->ai.unit_records = recs;
     w2c_g5PlayerIn(g, me, ai);
-    g->b->rules.current_side = me;
+    g->b->rules.current_side = (int16_t)me;
     w2c_buyFlyingProduction(&g->b->turn, city);
     w2c_g5PlayerOut(g, me, ai);
     w2c_g5CitiesOut(g, cities);

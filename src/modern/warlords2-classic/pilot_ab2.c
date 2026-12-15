@@ -52,6 +52,7 @@ int16_t w2c_guardianKillsHeroBlock(W2cRandom *r, const uint8_t *site, uint8_t *h
                                    uint8_t *itemIds, uint8_t *items, const uint8_t *armyCount,
                                    const uint8_t *armies, const uint8_t *strengthTable)
 {
+    (void)r;
     int16_t carried = w2c_heroBattleItemsBlock(hero, itemCount, itemIds, items);
     int16_t onSquare = 0, roll, limit;
     uint16_t n = rd(armyCount, 0);
@@ -114,6 +115,7 @@ void w2c_razeCityBlock(W2cRandom *r, const uint8_t *selected, uint8_t *busy, con
                        const uint8_t *cityCount, uint8_t *cities, uint8_t *tiles, const uint8_t *side,
                        uint8_t *sideWords, uint8_t *scratch)
 {
+    (void)r;
     uint8_t saved[80];
     const uint8_t *record = cities + (uint16_t)(rd(selected, 0) * 0x41);
     memcpy(saved, scratch, sizeof saved);
@@ -148,6 +150,7 @@ void w2c_sackCityBlock(W2cRandom *r, const uint8_t *selected, uint8_t *busy, con
                        const uint8_t *sideTypes, uint8_t *sides, uint8_t *sideWords, uint8_t *loot,
                        const uint8_t *unitRecords, uint8_t *cities)
 {
+    (void)r;
     int16_t city = (int16_t)rd(selected, 0);
     int16_t value = w2c_citySackValueBlock(unitRecords, cities, city);
     uint16_t at;
@@ -165,6 +168,7 @@ void w2c_pillageCityBlock(W2cRandom *r, const uint8_t *selected, uint8_t *busy, 
                           const uint8_t *sideTypes, uint8_t *sides, uint8_t *sideWords, uint8_t *loot,
                           const uint8_t *unitRecords, uint8_t *cities)
 {
+    (void)r;
     int16_t city = (int16_t)rd(selected, 0);
     int16_t value = w2c_cityPillageValueBlock(unitRecords, cities, city);
     uint16_t at = (uint16_t)(rd(side, 0) * 0x14);

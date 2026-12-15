@@ -175,10 +175,10 @@ int16_t w2c_bestProductionFor(W2cTurn *turn, int16_t index, int16_t mode, int16_
         }
     }
     if (inspect)
-        return best;
+        return (int16_t)best;
     if (best < 0)
         return 0;
-    w2c_setCityProduction(turn, index, best, target != -1, target);
+    w2c_setCityProduction(turn, index, (int16_t)best, target != -1, target);
     return 1; /* Reports a candidate even if the treasury prevented the order. */
 }
 
@@ -261,12 +261,12 @@ void w2c_doNeutralProduction(W2cTurn *turn)
         if (map->cities[i].owner != 15 || world->selection->movement->map.classes[id] != 10 || !city->active)
             continue;
         if (city->remaining && --city->remaining == 0)
-            w2c_produceGarrison(turn, i);
+            w2c_produceGarrison(turn, (int16_t)i);
         if (!w2c_cityIsBuilding(city)) {
             int16_t count;
             w2c_armiesAtTile(world, tile, &count);
             if (count < 4)
-                w2c_bestProductionFor(turn, i, 2, -1, 0);
+                w2c_bestProductionFor(turn, (int16_t)i, 2, -1, 0);
         }
     }
 }

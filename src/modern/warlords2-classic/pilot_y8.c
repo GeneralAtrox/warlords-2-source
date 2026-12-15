@@ -26,7 +26,7 @@ static void view_corners(W2cMapView *view, const uint8_t *viewport)
 void w2c_initializeMapSquaresBlock(uint8_t *view, const uint8_t *viewport, const uint8_t *tiles,
                                    const uint8_t *table)
 {
-    static const uint8_t army_bytes[2 * 2 * W2C_MAP_WIDTH];
+    static const uint8_t army_bytes[2 * 2 * W2C_MAP_WIDTH] = {0};
     W2cBridge *b = w2c_bridgeReset();
     W2cMapView live;
     W2cMapDisplay display;

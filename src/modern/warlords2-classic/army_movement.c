@@ -49,7 +49,7 @@ W2cSelectedArmy *w2c_updateVacatedTile(W2cArmyWorld *world, W2cPoint tile)
         if (same_tile(world->armies[i].position, tile))
             remaining = &world->armies[i];
     if (!remaining)
-        world->tiles[tile_index(tile)] &= (uint16_t)~0x3000U;
+        world->tiles[tile_index(tile)] &= (uint16_t)0xcfffU;
     return remaining;
 }
 
@@ -71,7 +71,7 @@ static void update_ships(W2cArmyWorld *world, const W2cMove *move)
             return;
         for (int i = 8; i-- > 0;)
             if (s->armies[i]) {
-                s->armies[i]->flags &= (uint16_t)~0x1000U;
+                s->armies[i]->flags &= (uint16_t)0xefffU;
                 world->sea_change = 2;
             }
     } else if (kind == 2 || kind == 3) {

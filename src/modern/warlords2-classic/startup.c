@@ -22,7 +22,7 @@ void w2c_buildArmyMoveFlags(const uint8_t *records, uint8_t traits[W2C_UNIT_TYPE
     uint8_t row[W2C_TYPE_BYTES] = {0};
     const uint8_t fields[6] = {54, 56, 58, 60, 48, 52};
     for (int i = 0; i < W2C_UNIT_TYPES; ++i) {
-        w2c_armytypeLookup(records, i, row);
+        w2c_armytypeLookup(records, (int16_t)i, row);
         for (int j = 0; j < 6; ++j)
             traits[6 * i + j] = row[fields[j]];
     }
@@ -37,7 +37,7 @@ void w2c_setCityTiles(W2cArmyWorld *world, W2cPoint tile, int side)
     for (unsigned y = 0; y < 2; ++y)
         for (unsigned x = 0; x < 2; ++x) {
             uint16_t *p = &world->tiles[at + y * W2C_MAP_WIDTH + x];
-            *p = (*p & 0xff00U) | (base + y * 16 + x);
+            *p = (*p & 0xff00U) | (uint16_t)(base + y * 16 + x);
         }
 }
 
@@ -107,7 +107,7 @@ void w2c_setupCityProduction(W2cStartup *s)
     }
     for (int id = 0; id < W2C_UNIT_TYPES; ++id) {
         uint8_t row[W2C_TYPE_BYTES] = {0};
-        w2c_armytypeLookup(s->unit_records, id, row);
+        w2c_armytypeLookup(s->unit_records, (int16_t)id, row);
         for (int i = 0; i < n; ++i)
             for (int j = 0; j < 4; ++j)
                 if (cities[i].units[j] == id) {
@@ -206,13 +206,13 @@ void w2c_setupGarrisons(W2cStartup *s)
             int count =
                 (movement->search->edition == W2C_CLASSIC_111 && s->distribute_cities) ? roll(s, 4, 0) : 1;
             while (count-- > 0) {
-                if (!w2c_bestProductionFor(turn, i, modes[rank], -1, 0)) {
+                if (!w2c_bestProductionFor(turn, (int16_t)i, modes[rank], -1, 0)) {
                     fallback = 1;
                     break;
                 }
                 W2cCityProduction *queue = &turn->production[i];
                 queue->current = queue->units[w2c_citySlotOfType(queue, queue->current)];
-                w2c_produceGarrison(turn, i);
+                w2c_produceGarrison(turn, (int16_t)i);
             }
         }
         if (fallback) {

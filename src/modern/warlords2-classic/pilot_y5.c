@@ -139,7 +139,7 @@ void w2c_fillVisibilityGapsBlock(uint8_t *flag, const uint8_t *lookup, const uin
    +0x16, 9 to a row of 0x48) equal to the current record (+0x16) in all 8 bytes clears bit 0 of the current flag. */
 void w2c_skipUnchangedMapSquaresBlock(uint8_t *view)
 {
-    static const W2cMapPainter painter; /* the pixel scroll is the original callee's; its painter is not used here */
+    static const W2cMapPainter painter = {0}; /* the pixel scroll is the original callee's; its painter is not used here */
     W2cMapDisplay current, previous;
     memcpy(&current, view, sizeof(current));
     memcpy(&previous, view + sizeof(current), sizeof(previous));

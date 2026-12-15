@@ -66,7 +66,7 @@ int w2c_canSupplyPlan(const W2cTurn *turn, int city, int allow_assigned)
 
 int w2c_armySlotForPlan(W2cTurn *turn, int city, int16_t *slot)
 {
-    int unit = w2c_bestProductionFor(turn, city, 3, -1, 1);
+    int unit = w2c_bestProductionFor(turn, (int16_t)city, 3, -1, 1);
     if (unit < 0)
         return 0;
     W2cCityProduction *q = &turn->production[city];
@@ -231,7 +231,7 @@ void w2c_computerProduction(W2cTurn *turn)
             mode = 4;
             break;
         }
-        w2c_bestProductionFor(turn, i, (int16_t)mode, -1, 0);
+        w2c_bestProductionFor(turn, (int16_t)i, (int16_t)mode, -1, 0);
     }
 }
 

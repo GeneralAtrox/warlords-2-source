@@ -141,7 +141,7 @@ void w2c_vectorPlanProductionBlock(const uint8_t *side, uint8_t *cities, uint8_t
     int me = zSWord(side, 0) & 7;
     w2c_g5CitiesIn(g, cities, 8);
     w2c_g5PlayerIn(g, me, ai);
-    g->b->rules.current_side = me;
+    g->b->rules.current_side = (int16_t)me;
     w2c_vectorPlanProduction(&g->b->turn);
     w2c_g5PlayerOut(g, me, ai);
     w2c_g5CitiesOut(g, cities);

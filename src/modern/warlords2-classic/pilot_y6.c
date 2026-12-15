@@ -71,7 +71,7 @@ void w2c_refreshPlanSuppliersBlock(const uint8_t *cityCount, uint8_t *cities, co
     memcpy(g->b->traits, types, 60);
     w2c_g5WordsIn(g->b->turn.enhanced, enhanced, 8);
     w2c_g5PlayerIn(g, me, ai);
-    g->b->rules.current_side = me;
+    g->b->rules.current_side = (int16_t)me;
     w2c_refreshPlanSuppliers(&g->b->turn);
     w2c_g5PlayerOut(g, me, ai);
     w2c_g5CitiesRawOut(g, cities);

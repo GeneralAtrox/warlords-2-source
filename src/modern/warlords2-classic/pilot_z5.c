@@ -31,7 +31,7 @@ int16_t w2c_armySlotForPlanBlock(int16_t city, int16_t *slot, const uint8_t *cit
     memcpy(g->b->traits, types, 60);
     w2c_g5WordsIn(g->b->turn.enhanced, enhanced, 8);
     w2c_g5PlayerIn(g, me, ai);
-    g->b->rules.current_side = me;
+    g->b->rules.current_side = (int16_t)me;
     return (int16_t)w2c_armySlotForPlan(&g->b->turn, city, slot);
 }
 
@@ -46,7 +46,7 @@ void w2c_selectPlanSuppliersBlock(int16_t plan, uint8_t *ai, const uint8_t *citi
     memcpy(g->b->traits, types, 60);
     w2c_g5WordsIn(g->b->turn.enhanced, enhanced, 8);
     w2c_g5PlayerIn(g, me, ai);
-    g->b->rules.current_side = me;
+    g->b->rules.current_side = (int16_t)me;
     w2c_selectPlanSuppliers(&g->b->turn, plan);
     w2c_g5PlayerOut(g, me, ai);
 }

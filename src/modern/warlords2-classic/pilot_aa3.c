@@ -1,6 +1,7 @@
 #include "pilot_aa3.h"
 #include "image_bridge_g1.h"
 #include "startup.h"
+#include <string.h>
 
 static uint16_t word16(const uint8_t *block, uint16_t at)
 {

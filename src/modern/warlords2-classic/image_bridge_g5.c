@@ -63,7 +63,7 @@ void w2c_g5CitiesIn(W2cG5 *g, const uint8_t *table, int records)
     memcpy(copy, table, 2u + (unsigned)W2C_BRIDGE_CITY * (unsigned)n);
     w2c_bridgePut(copy, 0, (int16_t)n);
     w2c_bridgeCitiesIn(g->b, copy);
-    g->b->rules.city_count = count < 0 ? 0 : count > n ? n : count;
+    g->b->rules.city_count = (int16_t)(count < 0 ? 0 : count > n ? n : count);
     g->records = n;
     memcpy(g->nw.region, g->b->region, sizeof(g->nw.region));
 }

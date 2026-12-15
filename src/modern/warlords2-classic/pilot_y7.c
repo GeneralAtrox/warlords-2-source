@@ -114,7 +114,7 @@ void w2c_computerProductionBlock(const uint8_t *hidden, const uint8_t *cityCount
     w2c_g5WordsIn(g->b->turn.economy.upkeep, high, 8);
     w2c_g5PlayerIn(g, me, ai);
     g->ai.unit_records = recs;
-    g->b->rules.current_side = me;
+    g->b->rules.current_side = (int16_t)me;
     g->b->rules.hidden_map = rd(hidden, 0) != 0;
     g->b->turn.neutral_level = (int16_t)rd(turn, 0);
     g->b->turn.round = (uint16_t)W2C_CALL(w2c_gameTurnNumberBlocks)();

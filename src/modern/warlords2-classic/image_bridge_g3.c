@@ -85,7 +85,7 @@ void w2c_g3TraitsIn(W2cBridge *b, const uint8_t *traits)
 void w2c_g3ArmiesIn(W2cBridge *b, int16_t count, const uint8_t *records)
 {
     /* The nine owner rows of unit strengths the stack lookup reads; the picked army is not used here. */
-    static const int8_t strengths[9 * W2C_UNIT_TYPES];
+    static const int8_t strengths[9 * W2C_UNIT_TYPES] = {0};
     b->world.strength = strengths;
     w2c_bridgeArmiesIn(b, 1000, records);
     b->world.army_count = count;

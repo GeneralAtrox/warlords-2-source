@@ -44,7 +44,7 @@ void w2c_applyComputerCard(W2cTurn *turn, int side, int difficulty)
     W2cAIPlayer *player = &ai->player[side];
     int16_t *settings = player->settings;
     int later = map_of(turn)->edition == W2C_CLASSIC_111;
-    settings[0x0a / 2] = 30 - difficulty * 10;
+    settings[0x0a / 2] = (int16_t)(30 - difficulty * 10);
     settings[0x48 / 2] = difficulty == 0;
     settings[0x18 / 2] = w2c_dice(ai->random, 1, difficulty == 2 ? 10 : 4, 0);
     if (difficulty == 2)

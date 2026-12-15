@@ -6,7 +6,7 @@
 #include "recruitment.h"
 #include "turn.h"
 
-static const int8_t noStrength[9 * 29];
+static const int8_t noStrength[9 * 29] = {0};
 static W2cRandom *sideRandom;
 
 /* The live recruiting rolls, as the original does them: the original dice (W2C_ROLL) for 1d3-2. */

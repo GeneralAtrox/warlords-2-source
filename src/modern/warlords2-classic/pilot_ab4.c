@@ -38,7 +38,7 @@ static void refreshCityDialog(void)
    takes the first holding fewer than 8 armies. Otherwise, when nearby is set, rolls up to 20 tiles within one
    step of the city (dice 1d3-2 each way) until one has bit 4 of the tile's attribute byte clear. Returns 1 when
    a tile was found; *x and *y are written for every tile tried by the roll. */
-static const int8_t noStrength[9 * 29];
+static const int8_t noStrength[9 * 29] = {0};
 static W2cRandom *freeTileRandom;
 
 /* The live recruiting rolls, as the original does them: the original dice (W2C_ROLL) for 1d3-2. */

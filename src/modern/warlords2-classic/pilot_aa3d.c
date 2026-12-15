@@ -1,5 +1,11 @@
 #include "pilot_aa3.h"
 
+/* The looting decisions run as the original (563e:1864, 563e:199c, 563e:1a2a); their live forms are
+   w2c_computerRazeCity, w2c_computerSackCity and w2c_computerPillageCity. */
+W2C_CALLEE_HOOK(int16_t, w2c_computerRazeCityBlocksaa3, (int16_t city, int16_t anyNeighbours))
+W2C_CALLEE_HOOK(void, w2c_computerSackCityBlocksaa3, (int16_t city))
+W2C_CALLEE_HOOK(void, w2c_computerPillageCityBlocksaa3, (int16_t city))
+
 static uint16_t word16(const uint8_t *block, uint16_t at)
 {
     return (uint16_t)(block[at] | block[(uint16_t)(at + 1)] << 8);
@@ -28,6 +34,9 @@ int16_t w2c_marchAssaultRosterBlock(int16_t group, int16_t *list, int16_t city, 
                                     const uint8_t *classes, const uint8_t *armies, uint8_t **leader)
 {
     int16_t current = (int16_t)word16(side, 0);
+    (void)msg; /* the looting decisions, run as the original, reach these through its own globals */
+    (void)text;
+    (void)income;
     if (list[0] != -1 &&
         !is_city_square(tiles, classes, (int16_t)word16(cities, (uint16_t)(city * 0x41)),
                         (int16_t)word16(cities, (uint16_t)(city * 0x41 + 2)))) {
@@ -70,15 +79,15 @@ int16_t w2c_marchAssaultRosterBlock(int16_t group, int16_t *list, int16_t city, 
                    word16(cities, (uint16_t)(city * 0x41 + 2)) == word16(sides, (uint16_t)(current * 0x14 + 0x10));
         uint16_t flags = word16(ai, FIELD(group, 0x2a6));
         if (!home && targets > 1 && (flags & 1)) {
-            city = w2c_assaultConquestBlock_1864(city, 0, side, cities, income, sides, msg, text, table);
+            city = W2C_CALL(w2c_computerRazeCityBlocksaa3)(city, 0);
             if (city != -1)
                 continue;
             return 1;
         }
         if (!home && (flags & 2))
-            w2c_assaultConquestBlock_199c(city, side, cities, income, sides, msg, text);
+            W2C_CALL(w2c_computerSackCityBlocksaa3)(city);
         else if (!home && (flags & 4))
-            w2c_assaultConquestBlock_1a2a(city, side, cities, income, sides, msg, text);
+            W2C_CALL(w2c_computerPillageCityBlocksaa3)(city);
         w2c_trackAssaultCaptureBlock(group, city, cities, ai, table);
         return 1;
     }

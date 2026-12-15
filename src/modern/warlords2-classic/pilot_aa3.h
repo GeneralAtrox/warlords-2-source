@@ -3,6 +3,7 @@
 #include <stdint.h>
 
 #include "block_hooks.h"
+#include "random.h"
 
 /* Round 6, group aa3: block forms of older turn-model rebuilds (diplomacy flags, temple quests, assault
    plans). Globals are passed as pointers to blocks with the original byte layout; memory handles and original
@@ -52,13 +53,13 @@ W2C_CALLEE(void, w2c_heroExperienceBlocksaa3, (uint8_t *hero, int16_t amount));
 int16_t w2c_cityNeighbourListBlock(int16_t city, uint16_t key, uint8_t *neighbours, uint8_t *costs,
                                    const uint8_t *table);
 
-void w2c_assaultConquestBlock_1a2a(int16_t city, const uint8_t *side, const uint8_t *cities, uint8_t *income,
-                                   uint8_t *sides, uint8_t *msg, const uint8_t *text);
-void w2c_assaultConquestBlock_199c(int16_t city, const uint8_t *side, const uint8_t *cities, uint8_t *income,
-                                   uint8_t *sides, uint8_t *msg, const uint8_t *text);
-int16_t w2c_assaultConquestBlock_1864(int16_t city, int16_t objectives, const uint8_t *side, const uint8_t *cities,
-                                      uint8_t *income, uint8_t *sides, uint8_t *msg, const uint8_t *text,
-                                      const uint8_t *table);
+void w2c_computerPillageCityBlock(W2cRandom *r, int16_t city, const uint8_t *side, uint8_t *cities, uint8_t *income,
+                                  uint8_t *sides, uint8_t *loot, const uint8_t *unitRecords);
+void w2c_computerSackCityBlock(W2cRandom *r, int16_t city, const uint8_t *side, uint8_t *cities, uint8_t *income,
+                               uint8_t *sides, uint8_t *loot, const uint8_t *unitRecords);
+int16_t w2c_computerRazeCityBlock(W2cRandom *r, int16_t city, int16_t anyNeighbours, const uint8_t *side,
+                                  uint8_t *cities, uint8_t *income, uint8_t *sides, uint8_t *loot, const uint8_t *table,
+                                  const uint8_t *unitRecords, uint8_t *map);
 
 int16_t w2c_replaceAssaultRallyBlock(int16_t group, const uint8_t *side, const uint8_t *cities, uint8_t *ai,
                                      const uint8_t *table);

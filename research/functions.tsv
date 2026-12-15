@@ -807,9 +807,9 @@ warlords2-classic	1.02	563e:1251	FUN_563e_1251			w2c_pruneAssaultLeaders	251
 warlords2-classic	1.02	563e:134c	FUN_563e_134c			w2c_trackAssaultCapture	557
 warlords2-classic	1.02	563e:1579	FUN_563e_1579			w2c_adjustIsolatedRally	388
 warlords2-classic	1.02	563e:16fd	FUN_563e_16fd			w2c_assaultSupport	359
-warlords2-classic	1.02	563e:1864	auto_str_is_being_razed			w2c_assaultConquest	312
-warlords2-classic	1.02	563e:199c	auto_str_is_being_sacked			w2c_assaultConquest	142
-warlords2-classic	1.02	563e:1a2a	auto_str_is_being_pillaged			w2c_assaultConquest	130
+warlords2-classic	1.02	563e:1864	auto_str_is_being_razed			w2c_computerRazeCity	312
+warlords2-classic	1.02	563e:199c	auto_str_is_being_sacked			w2c_computerSackCity	142
+warlords2-classic	1.02	563e:1a2a	auto_str_is_being_pillaged			w2c_computerPillageCity	130
 warlords2-classic	1.02	57ea:0000	ai_phase_neutral			w2c_dispatchNeutralExpeditions	181
 warlords2-classic	1.02	57ea:00b5	ai_neutral_targets			w2c_dispatchNeutralExpeditions	321
 warlords2-classic	1.02	57ea:01f6	ai_neutral_neighbours			w2c_neutralNeighbours	265
@@ -2402,9 +2402,9 @@ warlords2-classic	1.02a	55fe:1251	FUN_55fe_1251			w2c_pruneAssaultLeaders	251
 warlords2-classic	1.02a	55fe:134c	FUN_55fe_134c			w2c_trackAssaultCapture	557
 warlords2-classic	1.02a	55fe:1579	FUN_55fe_1579			w2c_adjustIsolatedRally	388
 warlords2-classic	1.02a	55fe:16fd	FUN_55fe_16fd			w2c_assaultSupport	359
-warlords2-classic	1.02a	55fe:1864	FUN_55fe_1864			w2c_assaultConquest	312
-warlords2-classic	1.02a	55fe:199c	FUN_55fe_199c			w2c_assaultConquest	142
-warlords2-classic	1.02a	55fe:1a2a	FUN_55fe_1a2a			w2c_assaultConquest	130
+warlords2-classic	1.02a	55fe:1864	FUN_55fe_1864			w2c_computerRazeCity	312
+warlords2-classic	1.02a	55fe:199c	FUN_55fe_199c			w2c_computerSackCity	142
+warlords2-classic	1.02a	55fe:1a2a	FUN_55fe_1a2a			w2c_computerPillageCity	130
 warlords2-classic	1.02a	57aa:0000	ai_phase_neutral	ai_phase_neutral	upstream label	w2c_dispatchNeutralExpeditions	181
 warlords2-classic	1.02a	57aa:00b5	FUN_57aa_00b5			w2c_dispatchNeutralExpeditions	321
 warlords2-classic	1.02a	57aa:01f6	FUN_57aa_01f6			w2c_neutralNeighbours	265
@@ -4026,9 +4026,9 @@ warlords2-classic	1.11	57cb:1271	FUN_57cb_1271			w2c_pruneAssaultLeaders	251
 warlords2-classic	1.11	57cb:136c	FUN_57cb_136c			w2c_trackAssaultCapture	557
 warlords2-classic	1.11	57cb:1599	FUN_57cb_1599			w2c_adjustIsolatedRally	388
 warlords2-classic	1.11	57cb:171d	FUN_57cb_171d			w2c_assaultSupport	359
-warlords2-classic	1.11	57cb:1884	FUN_57cb_1884			w2c_assaultConquest	358
-warlords2-classic	1.11	57cb:19ea	FUN_57cb_19ea			w2c_assaultConquest	267
-warlords2-classic	1.11	57cb:1af5	FUN_57cb_1af5			w2c_assaultConquest	255
+warlords2-classic	1.11	57cb:1884	FUN_57cb_1884			w2c_computerRazeCity	358
+warlords2-classic	1.11	57cb:19ea	FUN_57cb_19ea			w2c_computerSackCity	267
+warlords2-classic	1.11	57cb:1af5	FUN_57cb_1af5			w2c_computerPillageCity	255
 warlords2-classic	1.11	598c:0000	ai_phase_neutral	ai_phase_neutral	upstream label	w2c_dispatchNeutralExpeditions	181
 warlords2-classic	1.11	598c:00b5	FUN_598c_00b5			w2c_dispatchNeutralExpeditions	321
 warlords2-classic	1.11	598c:01f6	FUN_598c_01f6			w2c_neutralNeighbours	265

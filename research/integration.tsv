@@ -807,9 +807,9 @@ warlords2-classic	1.02	563e:1251	w2c_pruneAssaultLeaders	ungated	w2c_pruneAssaul
 warlords2-classic	1.02	563e:134c	w2c_trackAssaultCapture	pilot-only	w2c_trackAssaultCapture	src/modern/warlords2-classic/computer_assaults.c	src/modern/warlords2-classic/computer_assaults.c	w2c_trackAssaultCaptureBlock	src/modern/warlords2-classic/pilot_aa3c.c				0
 warlords2-classic	1.02	563e:1579	w2c_adjustIsolatedRally	ungated	w2c_adjustIsolatedRally	src/modern/warlords2-classic/computer_armies.c	src/modern/warlords2-classic/computer_armies.c	w2c_adjustIsolatedRallyBlock	src/modern/warlords2-classic/pilot_aa3c.c	w2c_adjustIsolatedRally			0
 warlords2-classic	1.02	563e:16fd	w2c_assaultSupport	pilot-only	w2c_assaultSupport	src/modern/warlords2-classic/computer_assaults.c	src/modern/warlords2-classic/computer_assaults.c	w2c_assaultSupportBlock	src/modern/warlords2-classic/pilot_aa3c.c				0
-warlords2-classic	1.02	563e:1864	w2c_assaultConquest	pilot-only	w2c_assaultConquest	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_assaultConquestBlock_1864	src/modern/warlords2-classic/pilot_aa3b.c				0
-warlords2-classic	1.02	563e:199c	w2c_assaultConquest	pilot-only	w2c_assaultConquest	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_assaultConquestBlock_199c	src/modern/warlords2-classic/pilot_aa3b.c				0
-warlords2-classic	1.02	563e:1a2a	w2c_assaultConquest	pilot-only	w2c_assaultConquest	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_assaultConquestBlock_1a2a	src/modern/warlords2-classic/pilot_aa3b.c				0
+warlords2-classic	1.02	563e:1864	w2c_computerRazeCity	ungated	w2c_computerRazeCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_computerRazeCityBlock	src/modern/warlords2-classic/pilot_aa3b.c	w2c_computerRazeCity			0
+warlords2-classic	1.02	563e:199c	w2c_computerSackCity	ungated	w2c_computerSackCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_computerSackCityBlock	src/modern/warlords2-classic/pilot_aa3b.c	w2c_computerSackCity			0
+warlords2-classic	1.02	563e:1a2a	w2c_computerPillageCity	ungated	w2c_computerPillageCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_computerPillageCityBlock	src/modern/warlords2-classic/pilot_aa3b.c	w2c_computerPillageCity			0
 warlords2-classic	1.02	57ea:0000	w2c_dispatchNeutralExpeditions	pilot-only	w2c_dispatchNeutralExpeditions	src/modern/warlords2-classic/computer_neutrals.c	src/modern/warlords2-classic/computer_neutrals.c	w2c_dispatchNeutralExpeditionsBlock57ea0000	src/modern/warlords2-classic/pilot_aa4b.c				0
 warlords2-classic	1.02	57ea:00b5	w2c_dispatchNeutralExpeditions	pilot-only	w2c_dispatchNeutralExpeditions	src/modern/warlords2-classic/computer_neutrals.c	src/modern/warlords2-classic/computer_neutrals.c	w2c_dispatchNeutralExpeditionsBlock	src/modern/warlords2-classic/pilot_x4b.c				0
 warlords2-classic	1.02	57ea:01f6	w2c_neutralNeighbours	ungated	w2c_neutralNeighbours	src/modern/warlords2-classic/computer_production.c	src/modern/warlords2-classic/computer_production.c	w2c_neutralNeighboursBlock	src/modern/warlords2-classic/pilot_x4.c	w2c_neutralNeighbours			0
@@ -959,10 +959,10 @@ warlords2-classic	1.02	63f5:0000	w2c_startAI	named	w2c_startAI	src/modern/warlor
 warlords2-classic	1.02	63f5:0034	w2c_emptyStub63f5	pilot-only			src/modern/warlords2-classic/pilot_l.c	w2c_emptyStub63f5	src/modern/warlords2-classic/pilot_l.c			done	0
 warlords2-classic	1.02	63fa:0000		indexed								open	0
 warlords2-classic	1.02	63fa:029f	w2c_razeCity	named	w2c_razeCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c						0
-warlords2-classic	1.02	63fa:035e	w2c_sackCity	pilot-only	w2c_sackCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_sackCityBlock	src/modern/warlords2-classic/pilot_ab2.c				0
+warlords2-classic	1.02	63fa:035e	w2c_sackCity	pilot-only			src/modern/warlords2-classic/city_conquest.c	w2c_sackCityBlock	src/modern/warlords2-classic/pilot_ab2.c				0
 warlords2-classic	1.02	63fa:03fe		indexed								open	0
 warlords2-classic	1.02	63fa:043a		indexed								open	0
-warlords2-classic	1.02	63fa:046b	w2c_pillageCity	pilot-only	w2c_pillageCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_pillageCityBlock	src/modern/warlords2-classic/pilot_ab2.c				0
+warlords2-classic	1.02	63fa:046b	w2c_pillageCity	pilot-only			src/modern/warlords2-classic/city_conquest.c	w2c_pillageCityBlock	src/modern/warlords2-classic/pilot_ab2.c				0
 warlords2-classic	1.02	63fa:0508		indexed								open	0
 warlords2-classic	1.02	63fa:07d0	w2c_citySackValue	ungated	w2c_citySackValue	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_citySackValueBlock	src/modern/warlords2-classic/pilot_ab2.c	w2c_citySackValue			0
 warlords2-classic	1.02	63fa:0834	w2c_cityPillageValue	ungated	w2c_cityPillageValue	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_cityPillageValueBlock	src/modern/warlords2-classic/pilot_ab2.c	w2c_cityPillageValue			0
@@ -2402,9 +2402,9 @@ warlords2-classic	1.02a	55fe:1251	w2c_pruneAssaultLeaders	named	w2c_pruneAssault
 warlords2-classic	1.02a	55fe:134c	w2c_trackAssaultCapture	pilot-only	w2c_trackAssaultCapture	src/modern/warlords2-classic/computer_assaults.c	src/modern/warlords2-classic/computer_assaults.c	w2c_trackAssaultCaptureBlock	src/modern/warlords2-classic/pilot_aa3c.c				0
 warlords2-classic	1.02a	55fe:1579	w2c_adjustIsolatedRally	ungated	w2c_adjustIsolatedRally	src/modern/warlords2-classic/computer_armies.c	src/modern/warlords2-classic/computer_armies.c	w2c_adjustIsolatedRallyBlock	src/modern/warlords2-classic/pilot_aa3c.c	w2c_adjustIsolatedRally			0
 warlords2-classic	1.02a	55fe:16fd	w2c_assaultSupport	pilot-only	w2c_assaultSupport	src/modern/warlords2-classic/computer_assaults.c	src/modern/warlords2-classic/computer_assaults.c	w2c_assaultSupportBlock	src/modern/warlords2-classic/pilot_aa3c.c				0
-warlords2-classic	1.02a	55fe:1864	w2c_assaultConquest	pilot-only	w2c_assaultConquest	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_assaultConquestBlock_1864	src/modern/warlords2-classic/pilot_aa3b.c				0
-warlords2-classic	1.02a	55fe:199c	w2c_assaultConquest	pilot-only	w2c_assaultConquest	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_assaultConquestBlock_199c	src/modern/warlords2-classic/pilot_aa3b.c				0
-warlords2-classic	1.02a	55fe:1a2a	w2c_assaultConquest	pilot-only	w2c_assaultConquest	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_assaultConquestBlock_1a2a	src/modern/warlords2-classic/pilot_aa3b.c				0
+warlords2-classic	1.02a	55fe:1864	w2c_computerRazeCity	ungated	w2c_computerRazeCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_computerRazeCityBlock	src/modern/warlords2-classic/pilot_aa3b.c	w2c_computerRazeCity			0
+warlords2-classic	1.02a	55fe:199c	w2c_computerSackCity	ungated	w2c_computerSackCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_computerSackCityBlock	src/modern/warlords2-classic/pilot_aa3b.c	w2c_computerSackCity			0
+warlords2-classic	1.02a	55fe:1a2a	w2c_computerPillageCity	ungated	w2c_computerPillageCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_computerPillageCityBlock	src/modern/warlords2-classic/pilot_aa3b.c	w2c_computerPillageCity			0
 warlords2-classic	1.02a	57aa:0000	w2c_dispatchNeutralExpeditions	pilot-only	w2c_dispatchNeutralExpeditions	src/modern/warlords2-classic/computer_neutrals.c	src/modern/warlords2-classic/computer_neutrals.c	w2c_dispatchNeutralExpeditionsBlock57ea0000	src/modern/warlords2-classic/pilot_aa4b.c				0
 warlords2-classic	1.02a	57aa:00b5	w2c_dispatchNeutralExpeditions	named	w2c_dispatchNeutralExpeditions	src/modern/warlords2-classic/computer_neutrals.c	src/modern/warlords2-classic/computer_neutrals.c						0
 warlords2-classic	1.02a	57aa:01f6	w2c_neutralNeighbours	named	w2c_neutralNeighbours	src/modern/warlords2-classic/computer_production.c	src/modern/warlords2-classic/computer_production.c						0
@@ -2558,10 +2558,10 @@ warlords2-classic	1.02a	63b8:0000	w2c_startAI	named	w2c_startAI	src/modern/warlo
 warlords2-classic	1.02a	63b8:0034		indexed									0
 warlords2-classic	1.02a	63bd:0000		indexed									0
 warlords2-classic	1.02a	63bd:029f	w2c_razeCity	named	w2c_razeCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c						0
-warlords2-classic	1.02a	63bd:035e	w2c_sackCity	named	w2c_sackCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c						0
+warlords2-classic	1.02a	63bd:035e	w2c_sackCity	unreachable			src/modern/warlords2-classic/city_conquest.c						0
 warlords2-classic	1.02a	63bd:03fe		indexed									0
 warlords2-classic	1.02a	63bd:043a		indexed									0
-warlords2-classic	1.02a	63bd:046b	w2c_pillageCity	named	w2c_pillageCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c						0
+warlords2-classic	1.02a	63bd:046b	w2c_pillageCity	unreachable			src/modern/warlords2-classic/city_conquest.c						0
 warlords2-classic	1.02a	63bd:0508		indexed									0
 warlords2-classic	1.02a	63bd:07d0	w2c_citySackValue	named	w2c_citySackValue	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c						0
 warlords2-classic	1.02a	63bd:0834	w2c_cityPillageValue	named	w2c_cityPillageValue	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c						0
@@ -4026,9 +4026,9 @@ warlords2-classic	1.11	57cb:1271	w2c_pruneAssaultLeaders	named	w2c_pruneAssaultL
 warlords2-classic	1.11	57cb:136c	w2c_trackAssaultCapture	named	w2c_trackAssaultCapture	src/modern/warlords2-classic/computer_assaults.c	src/modern/warlords2-classic/computer_assaults.c						0
 warlords2-classic	1.11	57cb:1599	w2c_adjustIsolatedRally	named	w2c_adjustIsolatedRally	src/modern/warlords2-classic/computer_armies.c	src/modern/warlords2-classic/computer_armies.c						0
 warlords2-classic	1.11	57cb:171d	w2c_assaultSupport	named	w2c_assaultSupport	src/modern/warlords2-classic/computer_assaults.c	src/modern/warlords2-classic/computer_assaults.c						0
-warlords2-classic	1.11	57cb:1884	w2c_assaultConquest	named	w2c_assaultConquest	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c						0
-warlords2-classic	1.11	57cb:19ea	w2c_assaultConquest	named	w2c_assaultConquest	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c						0
-warlords2-classic	1.11	57cb:1af5	w2c_assaultConquest	named	w2c_assaultConquest	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c						0
+warlords2-classic	1.11	57cb:1884	w2c_computerRazeCity	named	w2c_computerRazeCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c						0
+warlords2-classic	1.11	57cb:19ea	w2c_computerSackCity	named	w2c_computerSackCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c						0
+warlords2-classic	1.11	57cb:1af5	w2c_computerPillageCity	named	w2c_computerPillageCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c						0
 warlords2-classic	1.11	598c:0000	w2c_dispatchNeutralExpeditions	pilot-only	w2c_dispatchNeutralExpeditions	src/modern/warlords2-classic/computer_neutrals.c	src/modern/warlords2-classic/computer_neutrals.c	w2c_dispatchNeutralExpeditionsBlock57ea0000	src/modern/warlords2-classic/pilot_aa4b.c				0
 warlords2-classic	1.11	598c:00b5	w2c_dispatchNeutralExpeditions	named	w2c_dispatchNeutralExpeditions	src/modern/warlords2-classic/computer_neutrals.c	src/modern/warlords2-classic/computer_neutrals.c						0
 warlords2-classic	1.11	598c:01f6	w2c_neutralNeighbours	named	w2c_neutralNeighbours	src/modern/warlords2-classic/computer_production.c	src/modern/warlords2-classic/computer_production.c						0
@@ -4183,10 +4183,10 @@ warlords2-classic	1.11	6629:0000	w2c_startAI	named	w2c_startAI	src/modern/warlor
 warlords2-classic	1.11	6629:0034		indexed									0
 warlords2-classic	1.11	662e:0000		indexed									0
 warlords2-classic	1.11	662e:02af	w2c_razeCity	named	w2c_razeCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c						0
-warlords2-classic	1.11	662e:036e	w2c_sackCity	named	w2c_sackCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c						0
+warlords2-classic	1.11	662e:036e	w2c_sackCity	unreachable			src/modern/warlords2-classic/city_conquest.c						0
 warlords2-classic	1.11	662e:044b		indexed									0
 warlords2-classic	1.11	662e:0487		indexed									0
-warlords2-classic	1.11	662e:04b8	w2c_pillageCity	named	w2c_pillageCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c						0
+warlords2-classic	1.11	662e:04b8	w2c_pillageCity	unreachable			src/modern/warlords2-classic/city_conquest.c						0
 warlords2-classic	1.11	662e:0592		indexed									0
 warlords2-classic	1.11	662e:085a	w2c_citySackValue	named	w2c_citySackValue	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c						0
 warlords2-classic	1.11	662e:08be	w2c_cityPillageValue	named	w2c_cityPillageValue	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c						0

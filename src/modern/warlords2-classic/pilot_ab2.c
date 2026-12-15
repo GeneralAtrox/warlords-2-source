@@ -6,6 +6,8 @@
 #include "pilot_z.h"
 #include "startup.h"
 #include "image_bridge_g4.h"
+#include "image_bridge_d.h"
+#include "city_conquest.h"
 
 static uint16_t rd(const uint8_t *b, uint32_t at) { return (uint16_t)(b[at] | b[at + 1] << 8); }
 static void wr(uint8_t *b, uint32_t at, uint16_t v) { b[at] = (uint8_t)v; b[at + 1] = (uint8_t)(v >> 8); }
@@ -132,49 +134,29 @@ void w2c_razeCityBlock(W2cRandom *r, const uint8_t *selected, uint8_t *busy, con
     W2C_CALL(w2c_checkQuestBlocks)(2, 0, 0, 0, 0);
 }
 
-/* The human-side tail of sack and pillage: when the current side's type word is 0 the loot dialog runs, the screen
-   is redrawn and the busy word at ds:0xa3e cleared. */
-static void humanLootDialog(const uint8_t *side, const uint8_t *sideTypes, uint8_t *busy, int16_t kind)
-{
-    if (rd(sideTypes, (uint16_t)(rd(side, 0) * 2)) == 0) {
-        W2C_CALL(w2c_autoUiLootBlocksab2)(kind);
-        W2C_CALL(w2c_redrawSyncBlocksab2)(0, 0, 1);
-        wr(busy, 0, 0);
-    }
-}
-
-/* 1.02 63fa:035e (city_sack): sacks the selected city (ds:0xa3c): the value of units after the first is added to the
-   current side's gold (word +0 of the side record, 3c04:0x185 + 0x14 * side), their slots emptied (cityApplySack),
-   the loot dialog shown for a human side, 1d10 + 5 added to the side word at 3c04:0x10e3 and quest check 1 run. */
+/* 1.02 63fa:035e (city_sack) runs the live w2c_sackCity on the city selected at ds:0xa3c (the capture word at
+   ds:0xa3e is the live capture_pending; the side types at 3c04:0xd0 the live levels). */
 void w2c_sackCityBlock(W2cRandom *r, const uint8_t *selected, uint8_t *busy, const uint8_t *side,
-                       const uint8_t *sideTypes, uint8_t *sides, uint8_t *sideWords, uint8_t *loot,
-                       const uint8_t *unitRecords, uint8_t *cities)
+                       const uint8_t *sideTypes, uint8_t *sides, uint8_t *sideWords, uint8_t *loot, const uint8_t *unitRecords,
+                       uint8_t *cities)
 {
-    (void)r;
-    int16_t city = (int16_t)rd(selected, 0);
-    int16_t value = w2c_citySackValueBlock(unitRecords, cities, city);
-    uint16_t at;
-    w2c_cityApplySack(loot, unitRecords, cities, city);
-    at = (uint16_t)(rd(side, 0) * 0x14);
-    wr(sides, at, (uint16_t)(rd(sides, at) + (uint16_t)value));
-    humanLootDialog(side, sideTypes, busy, 1);
-    addSideWord(sideWords, side, (int16_t)(W2C_ROLL(r, 1, 10, 0) + 5));
-    W2C_CALL(w2c_checkQuestBlocks)(1, 0, value, 0, 0);
+    W2cTurn *t = w2c_dLootIn(r, side, sides, sideWords, unitRecords, cities, 80, NULL, loot);
+    w2c_bridgeWords8(t->levels, sideTypes);
+    t->computer->combat->capture_pending = (int16_t)rd(busy, 0);
+    w2c_sackCity(t, (int16_t)rd(selected, 0));
+    wr(busy, 0, (uint16_t)t->computer->combat->capture_pending);
+    w2c_dLootOut(t, sides, sideWords, cities, 80, loot);
 }
 
-/* 1.02 63fa:046b (city_pillage): as sack for the last unit only (cityPillageValue, cityApplyPillage), loot dialog
-   kind 0 and 1d5 added to the side word. */
+/* 1.02 63fa:046b (city_pillage) runs the live w2c_pillageCity the same way. */
 void w2c_pillageCityBlock(W2cRandom *r, const uint8_t *selected, uint8_t *busy, const uint8_t *side,
-                          const uint8_t *sideTypes, uint8_t *sides, uint8_t *sideWords, uint8_t *loot,
-                          const uint8_t *unitRecords, uint8_t *cities)
+                          const uint8_t *sideTypes, uint8_t *sides, uint8_t *sideWords, uint8_t *loot, const uint8_t *unitRecords,
+                          uint8_t *cities)
 {
-    (void)r;
-    int16_t city = (int16_t)rd(selected, 0);
-    int16_t value = w2c_cityPillageValueBlock(unitRecords, cities, city);
-    uint16_t at = (uint16_t)(rd(side, 0) * 0x14);
-    wr(sides, at, (uint16_t)(rd(sides, at) + (uint16_t)value));
-    w2c_cityApplyPillage(loot, unitRecords, cities, city);
-    humanLootDialog(side, sideTypes, busy, 0);
-    addSideWord(sideWords, side, W2C_ROLL(r, 1, 5, 0));
-    W2C_CALL(w2c_checkQuestBlocks)(1, 0, value, 0, 0);
+    W2cTurn *t = w2c_dLootIn(r, side, sides, sideWords, unitRecords, cities, 80, NULL, loot);
+    w2c_bridgeWords8(t->levels, sideTypes);
+    t->computer->combat->capture_pending = (int16_t)rd(busy, 0);
+    w2c_pillageCity(t, (int16_t)rd(selected, 0));
+    wr(busy, 0, (uint16_t)t->computer->combat->capture_pending);
+    w2c_dLootOut(t, sides, sideWords, cities, 80, loot);
 }

@@ -48,10 +48,16 @@ void w2c_makeCityRuins(W2cTurn *t, int city)
     }
 }
 
-static void pay_loot(W2cTurn *t, int side, int16_t gold, int computer)
+static void pay_loot(W2cTurn *t, int side, int16_t gold)
+{
+    t->gold[side] = (int16_t)((uint16_t)t->gold[side] + (uint16_t)gold);
+}
+
+/* The capture menu's handlers cap the treasury at 30,000 in 1.11. */
+static void pay_capture_loot(W2cTurn *t, int side, int16_t gold)
 {
     int32_t total = (int32_t)t->gold[side] + gold;
-    if (!computer && t->world->selection->movement->search->edition == W2C_CLASSIC_111 && total > 30000)
+    if (t->world->selection->movement->search->edition == W2C_CLASSIC_111 && total > 30000)
         total = 30000;
     t->gold[side] = (int16_t)(uint16_t)total;
 }
@@ -62,30 +68,123 @@ static void change_diplomacy(W2cTurn *t, int side, int faces, int extra)
     t->diplomacy_score[side] = (int16_t)((uint16_t)t->diplomacy_score[side] + (uint16_t)penalty);
 }
 
-static int w2c_pillageCity(W2cTurn *t, int city, int side, int16_t gold, int computer)
+static int current_side(const W2cTurn *t)
 {
-    if (!gold)
-        return 0;
-    pay_loot(t, side, gold, computer);
-    W2cCityProduction *q = &t->production[city];
-    q->units[w2c_cityProductionCount(q) - 1] = -1;
-    t->computer->city_defence[city] = (uint8_t)w2c_cityComputeDefence(q);
-    change_diplomacy(t, side, 5, 0);
-    return 1;
+    return t->world->selection->movement->search->current_side;
 }
 
-static int w2c_sackCity(W2cTurn *t, int city, int side, int16_t gold, int computer)
+/* One unit leaves production slot `slot` for the loot list (take_unit of 63fa:0886 and 63fa:0941). */
+static void take_unit(W2cTurn *t, int city, int slot)
 {
-    if (!gold)
-        return 0;
+    W2cLoot *loot = &t->computer->combat->loot;
+    W2cCityProduction *q = &t->production[city];
+    int16_t value = pillage_value(t, q->units[slot]);
+    loot->unit[loot->count] = q->units[slot];
+    loot->value[loot->count] = value;
+    loot->total = (int16_t)((uint16_t)loot->total + (uint16_t)value);
+    ++loot->count;
+    q->units[slot] = -1;
+}
+
+/* 63fa:0941: the production units after the first are taken; the defence is worked out again when any was. */
+static void take_sack(W2cTurn *t, int city)
+{
+    W2cLoot *loot = &t->computer->combat->loot;
     W2cCityProduction *q = &t->production[city];
     int count = w2c_cityProductionCount(q);
+    loot->count = loot->total = 0;
+    loot->first = 1;
+    if (count <= 1)
+        return;
     for (int i = 1; i < count; ++i)
-        q->units[i] = -1;
+        take_unit(t, city, i);
     t->computer->city_defence[city] = (uint8_t)w2c_cityComputeDefence(q);
-    pay_loot(t, side, gold, computer);
+}
+
+/* 63fa:0886: the last production unit is taken; nothing happens when the city has none. */
+static void take_pillage(W2cTurn *t, int city)
+{
+    W2cLoot *loot = &t->computer->combat->loot;
+    W2cCityProduction *q = &t->production[city];
+    int count = w2c_cityProductionCount(q);
+    loot->count = loot->total = 0;
+    if (count < 1)
+        return;
+    loot->first = (int16_t)(count - 1);
+    take_unit(t, city, count - 1);
+    t->computer->city_defence[city] = (uint8_t)w2c_cityComputeDefence(q);
+}
+
+/* 63fa:035e (1.11 662e:036e), the capture menu's sack: the units after the first are taken, their value paid
+   (capped at 30,000 in 1.11), a human's capture closed (after the loot dialog, which is the screen's), 1d10 + 5
+   added to the political score and the gold quest checked. Returns the value. */
+int16_t w2c_sackCity(W2cTurn *t, int city)
+{
+    int side = current_side(t);
+    int16_t gold = w2c_citySackValue(t, city);
+    take_sack(t, city);
+    pay_capture_loot(t, side, gold);
+    if (!t->levels[side]) /* a human's loot dialog closes the capture */
+        t->computer->combat->capture_pending = 0;
     change_diplomacy(t, side, 10, 5);
-    return 1;
+    w2c_checkQuest(t, W2C_QUEST_PILLAGE, city, gold);
+    return gold;
+}
+
+/* 63fa:046b (1.11 662e:04b8), the capture menu's pillage: the last unit's value is paid and the unit taken, a
+   human's capture closed, 1d5 added to the political score and the gold quest checked. Returns the value. */
+int16_t w2c_pillageCity(W2cTurn *t, int city)
+{
+    int side = current_side(t);
+    int16_t gold = w2c_cityPillageValue(t, city);
+    pay_capture_loot(t, side, gold);
+    take_pillage(t, city);
+    if (!t->levels[side])
+        t->computer->combat->capture_pending = 0;
+    change_diplomacy(t, side, 5, 0);
+    w2c_checkQuest(t, W2C_QUEST_PILLAGE, city, gold);
+    return gold;
+}
+
+/* The 1.11 computer's leave to loot: not a cautious player (2), or the city's region is a human's, or a 1d2-1 roll
+   and value at least `least`. The roll is always made. */
+static int may_loot(W2cTurn *t, int city, int side, int16_t value, int16_t least)
+{
+    int region = t->world_map->region[city];
+    int free_to_loot = t->computer->personality[side] != 2 || (region < 8 && !t->levels[region]);
+    return (w2c_dice(t->computer->random, 1, 2, -1) && value >= least) || free_to_loot;
+}
+
+/* 563e:1a2a (1.11 57cb:1af5), a computer pillage: with a nonzero value (and, in 1.11, leave to loot), the gold is
+   paid, the last unit taken and 1d5 added to the political score. */
+void w2c_computerPillageCity(W2cTurn *t, int city)
+{
+    int side = current_side(t);
+    int16_t value = w2c_cityPillageValue(t, city);
+    if (t->world->selection->movement->search->edition == W2C_CLASSIC_111 && !may_loot(t, city, side, value, 300))
+        return;
+    if (!value)
+        return;
+    pay_loot(t, side, value);
+    take_pillage(t, city);
+    change_diplomacy(t, side, 5, 0);
+}
+
+/* 563e:199c (1.11 57cb:19ea), a computer sack: (in 1.11 only with leave to loot) a city worth nothing is pillaged
+   instead; otherwise the units after the first are taken, 1d10 + 5 added to the political score and the gold paid. */
+void w2c_computerSackCity(W2cTurn *t, int city)
+{
+    int side = current_side(t);
+    int16_t value = w2c_citySackValue(t, city);
+    if (t->world->selection->movement->search->edition == W2C_CLASSIC_111 && !may_loot(t, city, side, value, 900))
+        return;
+    if (!value) {
+        w2c_computerPillageCity(t, city);
+        return;
+    }
+    take_sack(t, city);
+    change_diplomacy(t, side, 10, 5);
+    pay_loot(t, side, value);
 }
 
 static int w2c_razeCity(W2cTurn *t, int city, int side)
@@ -103,25 +202,54 @@ int w2c_finishConquest(W2cTurn *t, int city, W2cConquest decision)
     int side = t->world->selection->movement->search->current_side;
     if (!combat->capture_pending || combat->last_city != city || combat->cities[city].owner != side)
         return 0;
-    int16_t gold = 0;
-    if (decision == W2C_PILLAGE)
-        gold = w2c_cityPillageValue(t, city);
-    else if (decision == W2C_SACK)
-        gold = w2c_citySackValue(t, city);
-    if ((decision == W2C_PILLAGE && !w2c_pillageCity(t, city, side, gold, 0)) ||
-        (decision == W2C_SACK && !w2c_sackCity(t, city, side, gold, 0)) ||
-        (decision == W2C_RAZE && !w2c_razeCity(t, city, side)) || decision < W2C_OCCUPY ||
-        decision > W2C_RAZE)
+    if (decision < W2C_OCCUPY || decision > W2C_RAZE)
         return 0;
+    /* The menu offers no loot of nothing. */
+    if ((decision == W2C_PILLAGE && !w2c_cityPillageValue(t, city)) ||
+        (decision == W2C_SACK && !w2c_citySackValue(t, city)) ||
+        (decision == W2C_RAZE && !w2c_razeCity(t, city, side)))
+        return 0;
+    if (decision == W2C_PILLAGE)
+        w2c_pillageCity(t, city);
+    else if (decision == W2C_SACK)
+        w2c_sackCity(t, city);
     combat->capture_pending = 0;
     t->stop_after_computer = 0;
-    if (decision == W2C_PILLAGE || decision == W2C_SACK)
-        w2c_checkQuest(t, W2C_QUEST_PILLAGE, city, gold);
-    else
+    if (decision == W2C_RAZE || decision == W2C_OCCUPY)
         w2c_checkQuest(t, decision == W2C_RAZE ? W2C_QUEST_RAZED : W2C_QUEST_OCCUPIED, city, 0);
     return 1;
 }
 
+/* 563e:1864 (1.11 57cb:1884), a computer raze. Unless `any_neighbours`, a city with three or more of its neighbours
+   (cost under 45) already ours is kept. A sack value under 400 (1.11: under 900, and only where razing is allowed) turns
+   it into ruins with 1d15 + 10 on the political score and returns 1; otherwise it is sacked (563e:199c) and kept. The
+   rescan for the next target (623c:1851) is the caller's. */
+int w2c_computerRazeCity(W2cTurn *t, int city, int any_neighbours)
+{
+    const W2cSearch *map = t->world->selection->movement->search;
+    int side = map->current_side, late = map->edition == W2C_CLASSIC_111;
+    int16_t value = w2c_citySackValue(t, city);
+    if (!any_neighbours) {
+        int ours = 0;
+        for (int i = 0; i < 6; ++i) {
+            int other = t->world_map->neighbour[city][i];
+            if (other != 0xff && map->cities[other].owner == side && t->world_map->cost[city][i] < 45)
+                ++ours;
+        }
+        if (ours > 2)
+            return 0;
+    }
+    if (value < (late ? 900 : 400) && (!late || t->computer->combat->allow_raze)) {
+        w2c_makeCityRuins(t, city);
+        change_diplomacy(t, side, 15, 10);
+        return 1;
+    }
+    w2c_computerSackCity(t, city);
+    return 0;
+}
+
+/* The looting choice of 563e:0f1b once a plan's city has fallen: none at the capitol; a raze plan (flag 1) with two
+   or more objectives razes (563e:1864), else flag 2 sacks and flag 4 pillages. */
 W2cAssaultConquest w2c_assaultConquest(W2cTurn *t, int city, int flags, int objectives)
 {
     const W2cSearch *map = t->world->selection->movement->search;
@@ -129,36 +257,13 @@ W2cAssaultConquest w2c_assaultConquest(W2cTurn *t, int city, int flags, int obje
     W2cPoint point = map->cities[city].position, capitol = t->capitol[side];
     if (point.x == capitol.x && point.y == capitol.y)
         return W2C_ASSAULT_OCCUPIED;
-    int late = map->edition == W2C_CLASSIC_111;
-    int raze = objectives >= 2 && (flags & 1), pillage = flags & 4;
-    if (raze) {
-        int neighbors = 0;
-        for (int i = 0; i < 6; ++i) {
-            int other = t->world_map->neighbour[city][i];
-            if (other < map->city_count && map->cities[other].owner == side && t->world_map->cost[city][i] < 45)
-                ++neighbors;
-        }
-        if (neighbors > 2)
-            return W2C_ASSAULT_RETAINED;
-        if (w2c_citySackValue(t, city) < (late ? 900 : 400) && (!late || t->computer->combat->allow_raze)) {
-            w2c_makeCityRuins(t, city);
-            change_diplomacy(t, side, 15, 10);
-            return W2C_ASSAULT_RAZED;
-        }
-    }
-    int region = t->world_map->region[city];
-    int free_to_loot = t->computer->personality[side] != 2 || (region < 8 && !t->levels[region]);
-    if (raze || (flags & 2)) {
-        int16_t sack = w2c_citySackValue(t, city);
-        int permitted = !late || (w2c_dice(t->computer->random, 1, 2, -1) && sack >= 900) || free_to_loot;
-        pillage = permitted && !w2c_sackCity(t, city, side, sack, 1);
-    }
-    if (pillage) {
-        int16_t value = w2c_cityPillageValue(t, city);
-        if (!late || (w2c_dice(t->computer->random, 1, 2, -1) && value > 299) || free_to_loot)
-            w2c_pillageCity(t, city, side, value, 1);
-    }
-    return raze ? W2C_ASSAULT_RETAINED : W2C_ASSAULT_OCCUPIED;
+    if (objectives >= 2 && (flags & 1))
+        return w2c_computerRazeCity(t, city, 0) ? W2C_ASSAULT_RAZED : W2C_ASSAULT_RETAINED;
+    if (flags & 2)
+        w2c_computerSackCity(t, city);
+    else if (flags & 4)
+        w2c_computerPillageCity(t, city);
+    return W2C_ASSAULT_OCCUPIED;
 }
 
 int w2c_computerConquest(W2cTurn *t, int city, int previous_owner)
@@ -185,18 +290,6 @@ int w2c_computerConquest(W2cTurn *t, int city, int previous_owner)
         if (!late || t->computer->combat->allow_raze)
             return w2c_razeCity(t, city, side);
     }
-    int region = t->world_map->region[city];
-    int free_to_loot = t->computer->personality[side] != 2 || (region < 8 && !t->levels[region]);
-    int sack = !late || (w2c_dice(t->computer->random, 1, 2, -1) && value >= 900) || free_to_loot;
-    if (sack) {
-        if (value) {
-            w2c_sackCity(t, city, side, value, 1);
-        } else {
-            int16_t pillage = w2c_cityPillageValue(t, city);
-            int pillage_allowed = !late || (w2c_dice(t->computer->random, 1, 2, -1) && pillage > 299) || free_to_loot;
-            if (pillage_allowed)
-                w2c_pillageCity(t, city, side, pillage, 1);
-        }
-    }
+    w2c_computerSackCity(t, city);
     return 0;
 }

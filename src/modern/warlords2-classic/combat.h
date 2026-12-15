@@ -16,6 +16,12 @@ typedef struct W2cBattle {
     uint8_t death_order[W2C_ATTACKERS + W2C_DEFENDERS]; /* 1 attacker, 0 defender. */
 } W2cBattle;
 
+/* What the last sack or pillage took (ds:0x410e), for the loot dialog: up to three units' half prices, their total,
+   the first slot taken (1 for a sack, the last for a pillage), how many, then their type ids. */
+typedef struct W2cLoot {
+    int16_t value[3], total, first, count, unit[3];
+} W2cLoot;
+
 typedef struct W2cCombat {
     W2cCity *cities;
     int16_t strength_bonus_limit, alternate_dice, entry_cost;
@@ -24,6 +30,7 @@ typedef struct W2cCombat {
     int16_t last_army, last_city, attacker_won, attacker_losses, defender_losses;
     W2cPoint contact;
     int16_t capture_pending, allow_raze;
+    W2cLoot loot;
     /* The save stores 40 named hero slots, separately from the mobile army pool. */
     struct W2cHeroBattleRecords *heroes;
     uint8_t roster_types[W2C_ATTACKERS + W2C_DEFENDERS];

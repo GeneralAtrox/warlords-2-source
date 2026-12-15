@@ -1,5 +1,6 @@
 #include "pilot_z.h"
 #include "pilot_zw.h"
+#include "image_bridge.h"
 
 /* 796c:03d9 (list_carried_items) runs as the original (its hook is defined in pilot_r.c): mode 2 lists the items a hero carries into the count word
    at ds:0x482e and the id list at ds:0x4bfc, and their names into ds:0x483c. */
@@ -32,14 +33,12 @@ void w2c_releaseArmyBlock(uint8_t *army)
    3c04:0x157b (count word, then 0x41-byte records with x at +0 and y at +2). */
 int16_t w2c_getCityAtBlock(int16_t x, int16_t y, const uint8_t *cities)
 {
-    int16_t i;
-    for (i = 0; i < zSWord(cities, 0); i++) {
-        const uint8_t *c = cities + 2 + (uint16_t)(i * 0x41);
-        if ((zSWord(c, 0) == x || zSWord(c, 0) == (int16_t)(x - 1)) &&
-            (zSWord(c, 2) == y || zSWord(c, 2) == (int16_t)(y - 1)))
-            return i;
-    }
-    return -1;
+    W2cBridge *b = w2c_bridgeReset();
+    W2cPoint tile;
+    tile.x = x;
+    tile.y = y;
+    w2c_bridgeCitiesIn(b, cities);
+    return w2c_getCityAt(&b->turn, tile);
 }
 
 /* 1.02 828e:04b5 (site_at): the first site at exactly (x, y), else -1. sites is the block at 3c04:0x80f (count
@@ -59,14 +58,11 @@ int16_t w2c_siteAtBlock(int16_t x, int16_t y, const uint8_t *sites)
    owner byte (+0x15 in a record), signed, owners below 8 only. */
 void w2c_countCitiesOwnedBlock(const uint8_t *cities, uint8_t *counts)
 {
-    int16_t i;
-    for (i = 0; i < 8; i++)
-        zPut(counts, (uint16_t)(i * 2), 0);
-    for (i = 0; i < zSWord(cities, 0); i++) {
-        int8_t owner = (int8_t)cities[2 + (uint16_t)(i * 0x41) + 0x15];
-        if (owner < 8)
-            zPut(counts, (uint16_t)(owner * 2), (int16_t)(zSWord(counts, (uint16_t)(owner * 2)) + 1));
-    }
+    W2cBridge *b = w2c_bridgeReset();
+    w2c_bridgeCitiesIn(b, cities);
+    w2c_bridgeWords8(b->turn.cities_owned, counts);
+    w2c_countCitiesOwned(&b->turn);
+    w2c_bridgePutWords8(counts, b->turn.cities_owned);
 }
 
 /* 1.02 828e:02bf (compute_upkeep): clears the eight upkeep words (ds:0x5dda), then from the last army down adds
@@ -74,20 +70,11 @@ void w2c_countCitiesOwnedBlock(const uint8_t *cities, uint8_t *counts)
    An army counts when its owner byte (+5, signed) is below 8 and both coordinates are not negative. */
 void w2c_computeUpkeepBlock(const uint8_t *armyCount, const uint8_t *armies, uint8_t *upkeep)
 {
-    int16_t i;
-    for (i = 0; i < 8; i++)
-        zPut(upkeep, (uint16_t)(i * 2), 0);
-    for (i = (int16_t)(zSWord(armyCount, 0) - 1); i >= 0; i--) {
-        const uint8_t *a = armies + (uint16_t)(i * 0x16);
-        int16_t cost;
-        int8_t owner = (int8_t)a[5];
-        if (owner >= 8 || zSWord(a, 0) < 0 || zSWord(a, 2) < 0)
-            continue;
-        cost = (int8_t)a[0xb];
-        if ((zWord(a, 0xc) & 0x1000) != 0 && cost <= 4)
-            cost = 4;
-        zPut(upkeep, (uint16_t)(owner * 2), (int16_t)(zSWord(upkeep, (uint16_t)(owner * 2)) + cost));
-    }
+    W2cBridge *b = w2c_bridgeReset();
+    w2c_bridgeArmiesIn(b, zSWord(armyCount, 0), armies);
+    w2c_bridgeWords8(b->turn.economy.upkeep, upkeep);
+    w2c_computeUpkeep(&b->turn);
+    w2c_bridgePutWords8(upkeep, b->turn.economy.upkeep);
 }
 
 /* Sums a hero's carried items: the item ids at ds:0x4bfc (ds:0x482e of them) index 0x1d-byte records, type at

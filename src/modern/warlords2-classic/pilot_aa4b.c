@@ -1,4 +1,8 @@
 #include "pilot_aa4.h"
+#include <stdlib.h>
+#include <string.h>
+#include "combat.h"
+#include "image_bridge_g5.h"
 
 W2C_CALLEE_HOOK(int16_t, w2c_neutralTargetsBlocksaa4, (int16_t pass, uint8_t *reservations))
 W2C_CALLEE_HOOK(void, w2c_initComputerPlayerBlocksaa4, (int16_t player))
@@ -93,39 +97,37 @@ void w2c_recordDefenderBattleBlock(int16_t x, int16_t y, const uint8_t *defender
                                    uint8_t **h5, uint8_t **h6, uint8_t **h7, uint8_t **ai, uint8_t **lockResult)
 {
     uint8_t **slots[8] = {h0, h1, h2, h3, h4, h5, h6, h7};
-    int16_t heroes = 0, dead = 0, defenders, attackerSide, allDied, city;
-    uint16_t cell, owner, at;
+    static W2cBattle battle;
+    uint16_t cell = (uint16_t)(y * 0xe0 + x * 2), owner;
     uint8_t *block;
+    W2cG5 *g;
 
     ensureAiMemory(allocated, slots, ai, 1);
-    cell = (uint16_t)(y * 0xe0 + x * 2);
     owner = tiles[(uint16_t)(cell + 1)] & 0xf;
-    if (owner == 0xf)
+    g = w2c_g5Reset();
+    if (owner == 0xf) { /* nobody's square: the live function must return before it touches any side record */
+        static W2cComputer guard[3], clean[3];
+        g->b->turn.computer = guard;
+        w2c_recordDefenderBattle(&g->b->turn, &battle, 0, owner, -1);
+        if (memcmp(guard, clean, sizeof guard) != 0)
+            abort();
         return;
-    city = classes[tiles[cell]] == 10;
-    for (int16_t i = 0; (int8_t)defenderCount[0] > i; ++i) {
-        const uint8_t *army = armies + (uint16_t)(word16(defenderPointers, (uint16_t)(i * 4)) - 0x8880);
-        if (army[4] == 0x1c && deadFlags[i] == 0)
-            ++heroes;
-        if (deadFlags[i] == 0)
-            ++dead;
     }
-    attackerSide = (int8_t)armies[(uint16_t)(word16(attackerPointer, 0) - 0x8880 + 5)];
-    defenders = (int8_t)defenderCount[0];
-    allDied = defenders == dead;
     if (word16(keepLock, 0) != 0 && word16(currentSide, 0) == owner) {
         block = *ai;
     } else {
         block = *slots[owner];
         *lockResult = block;
     }
-    at = (uint16_t)(attackerSide * 2);
-    put16(block, (uint16_t)(at + 0x3bc), (uint16_t)(word16(block, (uint16_t)(at + 0x3bc)) + heroes));
-    put16(block, (uint16_t)(at + 0x3cc), (uint16_t)(word16(block, (uint16_t)(at + 0x3cc)) + dead));
-    put16(block, (uint16_t)(at + 0x3dc), (uint16_t)(word16(block, (uint16_t)(at + 0x3dc)) + 1));
-    put16(block, (uint16_t)(at + 0x3ec), (uint16_t)(word16(block, (uint16_t)(at + 0x3ec)) + allDied));
-    if (city) {
-        put16(block, (uint16_t)(at + 0x3fc), (uint16_t)(word16(block, (uint16_t)(at + 0x3fc)) + 1));
-        put16(block, (uint16_t)(at + 0x40c), (uint16_t)(word16(block, (uint16_t)(at + 0x40c)) + allDied));
+    memset(&battle, 0, sizeof battle);
+    battle.defender_count = (int8_t)defenderCount[0];
+    for (int16_t i = 0; i < battle.defender_count; ++i) {
+        const uint8_t *army = armies + (uint16_t)(word16(defenderPointers, (uint16_t)(i * 4)) - 0x8880);
+        battle.defenders[i].type = (int8_t)army[4];
+        battle.defenders[i].alive = (int8_t)(deadFlags[i] != 0);
     }
+    w2c_g5PlayerIn(g, owner, block);
+    w2c_recordDefenderBattle(&g->b->turn, &battle, (int8_t)armies[(uint16_t)(word16(attackerPointer, 0) - 0x8880 + 5)],
+                             owner, classes[tiles[cell]] == 10 ? 0 : -1);
+    w2c_g5PlayerOut(g, owner, block);
 }

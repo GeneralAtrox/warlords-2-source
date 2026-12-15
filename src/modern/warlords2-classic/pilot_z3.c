@@ -7,6 +7,8 @@
 #include "image_bridge_g1.h"
 #include "recruitment.h"
 #include "image_bridge_g5.h"
+#include "image_bridge.h"
+#include <string.h>
 
 /* 623c:010b (the AI set-up pass, draws the "setting up game" screen) and 7087:00ff (city_start_chosen_production,
    redraws the city dialog) run as the originals. */
@@ -128,32 +130,28 @@ void w2c_startAIBlock(uint8_t *tables)
     }
 }
 
+static W2cRandom *diplomacyDice;
+
+static int16_t rollDiplomacy(W2cTurn *turn, W2cTurnEvent event, int16_t faces)
+{
+    (void)turn;
+    return event == W2C_ROLL_DIPLOMACY ? w2c_dice(diplomacyDice, 1, faces, 0) : 0;
+}
+
 /* 1.02 484e:1063 (update_diplomacy_score): for each other side, from the stance byte relations[me * 8 + other]
    (bits 2-3 = how this side sees it, bits 0-1 = the other way) it adds to this side's score word (3c04:0x10e3) when
    mine < theirs and mine < the other side's own view: (0,1) and (1,2) add dice(1,2) + 1, (0,2) adds dice(1,10) + 10. */
 void w2c_scoreDiplomacyBlock(W2cRandom *r, const uint8_t *side, const uint8_t *relations, uint8_t *scores)
 {
-    int16_t me = zSWord(side, 0), other;
-    for (other = 0; other < 8; other++) {
-        uint8_t a, b;
-        int lo, hi, back, bonus;
-        if (other == me)
-            continue;
-        a = relations[(uint16_t)(me * 8 + other)];
-        b = relations[(uint16_t)(other * 8 + me)];
-        lo = (a >> 2) & 3;
-        hi = a & 3;
-        back = (b >> 2) & 3;
-        if (!(lo < hi) || !(lo < back))
-            continue;
-        if ((lo == 0 && hi == 1) || (lo == 1 && hi == 2))
-            bonus = (int16_t)(w2c_dice(r, 1, 2, 0) + 1);
-        else if (lo == 0 && hi == 2)
-            bonus = (int16_t)(w2c_dice(r, 1, 10, 0) + 10);
-        else
-            continue;
-        zPut(scores, (uint16_t)(me * 2), (int16_t)(zSWord(scores, (uint16_t)(me * 2)) + bonus));
-    }
+    W2cBridge *b = w2c_bridgeReset();
+
+    diplomacyDice = r;
+    b->turn.service = rollDiplomacy;
+    b->rules.current_side = zSWord(side, 0);
+    memcpy(b->diplomacy, relations, 64);
+    w2c_bridgeWords8(b->turn.diplomacy_score, scores);
+    w2c_scoreDiplomacy(&b->turn);
+    w2c_bridgePutWords8(scores, b->turn.diplomacy_score);
 }
 
 /* 1.02 558d:0917 (mark_nearest_eligible_city): runs the live w2c_claimNearbyRegion on the side records at

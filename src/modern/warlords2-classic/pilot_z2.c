@@ -9,6 +9,9 @@
 #include "startup.h"
 #include "image_bridge_g3.h"
 
+#include <string.h>
+#include "image_bridge_g2.h"
+
 /* Original callees (hooks: nearestCity in pilot_zh.c, defined here: the other two). 828e:04fa picks the nearest
    city of an owner; 7563:0b47 (standard_planted_at) says whether the side's standard is planted and where;
    1b62:007d (armies_at_tile) fills the far-pointer list at ds:0x5e1e with the armies on a tile. */
@@ -73,43 +76,22 @@ int16_t w2c_deliveryDestinationAtBlock(int16_t x, int16_t y, const uint8_t *side
    set; an army whose +0x12/+0x14 equal its own tile loses them (-1). Then for each hero (type 0x1c) carrying a
    double-move item (type 6), every army on its tile gets its +6 added to +7 (armies_at_tile). Finally movement
    above 99 (signed) of any army of the side is set to 99. */
-void w2c_resetMovementBlock(const uint8_t *side, const uint8_t *armyCount, uint8_t *armies, const uint8_t *list,
-                            uint8_t *itemCount, uint8_t *itemIds, uint8_t *items, uint8_t *names)
+void w2c_resetMovementBlock(const uint8_t *side, const uint8_t *armyCount, uint8_t *armies, uint8_t *list,
+                            uint8_t *itemCount, uint8_t *itemIds, uint8_t *items, uint8_t *names,
+                            const uint8_t *typeTable)
 {
-    int16_t sd = zSWord(side, 0), i;
-    for (i = (int16_t)(zSWord(armyCount, 0) - 1); i >= 0; i--) {
-        uint8_t *a = armies + (uint16_t)(i * 0x16);
-        int16_t cap;
-        if ((int8_t)a[5] != sd || zSWord(a, 0) < 0)
-            continue;
-        cap = (int8_t)a[7] > 2 ? 2 : (int8_t)a[7];
-        if ((zWord(a, 0xc) & 0x1000) != 0)
-            a[7] = (uint8_t)(cap + 0x14);
-        else
-            a[7] = (uint8_t)(a[6] + cap);
-        if (zWord(a, 0x12) == zWord(a, 0) && zWord(a, 0x14) == zWord(a, 2)) {
-            zPut(a, 0x12, -1);
-            zPut(a, 0x14, -1);
-        }
-    }
-    for (i = (int16_t)(zSWord(armyCount, 0) - 1); i >= 0; i--) {
-        uint8_t *a = armies + (uint16_t)(i * 0x16);
-        int16_t n = 0, d;
-        if ((int8_t)a[5] != sd || a[4] != 0x1c)
-            continue;
-        if (w2c_heroDoubleMoveItemsBlock(a, itemCount, itemIds, items, armies, names) == 0)
-            continue;
-        W2C_CALL(w2c_armiesAtTileBlocks)(zSWord(a, 0), zSWord(a, 2), &n);
-        for (d = 0; d < n; d++) {
-            uint8_t *other = armies + (uint16_t)(zWord(list, (uint16_t)(d * 4)) - 0x8880);
-            other[7] = (uint8_t)(other[7] + other[6]);
-        }
-    }
-    for (i = (int16_t)(zSWord(armyCount, 0) - 1); i >= 0; i--) {
-        uint8_t *a = armies + (uint16_t)(i * 0x16);
-        if ((int8_t)a[5] == sd && (int8_t)a[7] > 0x63)
-            a[7] = 0x63;
-    }
+    W2cBridge *b = w2c_bridgeReset();
+    int16_t count = zSWord(armyCount, 0);
+
+    w2c_bridgeArmiesIn(b, count, armies);
+    w2c_g2ItemsIn(b, items);
+    w2c_g2CarriedIn(b, itemCount, itemIds, names);
+    b->rules.current_side = zSWord(side, 0);
+    b->world.strength = (const int8_t *)typeTable;
+    w2c_resetMovement(&b->turn);
+    w2c_bridgeArmiesOut(b, count, armies);
+    w2c_g2CarriedOut(b, itemCount, itemIds, names);
+    w2c_g2ArmyListOut(b, list, 0x1e1d);
 }
 
 /* 1.02 8cc6:089d (clear_city_army_movement_flag): for each army of the current side with any flag bit set in
@@ -132,17 +114,18 @@ void w2c_disembarkCityArmiesBlock(const uint8_t *side, const uint8_t *armyCount,
 int16_t w2c_resetArmyOrderFlagsBlock(const uint8_t *side, const uint8_t *armyCount, uint8_t *armies,
                                      const uint8_t *sides, uint8_t *pos)
 {
-    int16_t i;
-    uint16_t rec = (uint16_t)(zSWord(side, 0) * 0x14);
-    for (i = (int16_t)(zSWord(armyCount, 0) - 1); i >= 0; i--) {
-        uint8_t *a = armies + (uint16_t)(i * 0x16);
-        if (a[5] != side[0])
-            continue;
-        zPut(a, 0xc, (int16_t)(zWord(a, 0xc) & 0xffbf));
-        zPut(a, 0xc, (int16_t)(zWord(a, 0xc) & 0xfdff));
-    }
-    zPut(pos, 0, zSWord(sides, (uint16_t)(rec + 4)));
-    zPut(pos, 2, zSWord(sides, (uint16_t)(rec + 6)));
+    static W2cComputer computer;
+    W2cBridge *b = w2c_bridgeReset();
+    int16_t count = zSWord(armyCount, 0);
+
+    memset(&computer, 0, sizeof(computer));
+    b->turn.computer = &computer;
+    w2c_bridgeArmiesIn(b, count, armies);
+    w2c_bridgeSidesIn(b, sides);
+    b->rules.current_side = zSWord(side, 0);
+    w2c_resetArmyOrderFlags(&b->turn);
+    w2c_bridgeArmiesOut(b, count, armies);
+    w2c_bridgePutPoint(pos, 0, computer.last_army);
     return 1;
 }
 
@@ -197,22 +180,15 @@ uint32_t w2c_findNextAvailableArmyBlock(const uint8_t *side, const uint8_t *army
 void w2c_fortifyStationaryArmiesBlock(const uint8_t *side, const uint8_t *armyCount, const uint8_t *armies,
                                       uint8_t *map, const uint8_t *flagMap, const uint8_t *classes)
 {
-    int16_t i;
-    for (i = (int16_t)(zSWord(armyCount, 0) - 1); i >= 0; i--) {
-        const uint8_t *a = armies + (uint16_t)(i * 0x16);
-        uint16_t x, y, at;
-        int8_t cls;
-        if (a[5] != side[0] || (zWord(a, 0xc) & 1) != 0 || (int8_t)a[7] < (int8_t)a[6])
-            continue;
-        x = zWord(a, 0);
-        y = zWord(a, 2);
-        at = (uint16_t)(y * 0xe0 + x * 2);
-        cls = (int8_t)classes[map[at]];
-        if (cls != 7 && cls != 4 && cls != 5 && cls != 1 && cls != 8 && cls != 9 &&
-            (flagMap[(uint16_t)(y * 0x70 + x)] & 0x1f) == 0)
-            continue;
-        map[(uint16_t)(at + 1)] |= 0x20;
-    }
+    W2cBridge *b = w2c_bridgeReset();
+
+    w2c_bridgeArmiesIn(b, zSWord(armyCount, 0), armies);
+    w2c_g2TilesIn(b, map, 4);
+    w2c_bridgeClassesIn(b, classes);
+    b->rules.current_side = zSWord(side, 0);
+    b->rules.visibility = flagMap;
+    w2c_fortifyStationaryArmies(&b->turn);
+    w2c_g2TilesOut(b, map, 4);
 }
 
 /* 1.02 6bd8:0000 (set_city_tiles): writes the tile numbers of a city's 2x2 footprint at the city's (x, y) (words

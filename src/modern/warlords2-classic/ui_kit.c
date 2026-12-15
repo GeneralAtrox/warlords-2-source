@@ -136,17 +136,50 @@ int w2c_uiTextCentred(W2cUi *ui, W2cFont *font, int x, int y, const char *text)
 int w2c_uiUseScreen(W2cUi *ui, int screen)
 {
     const W2cButtonSet *set = w2c_screenButtons(&ui->data, screen);
-    ui->areas = w2c_screenAreas(&ui->data, screen);
+    const W2cAreaSet *areas = w2c_screenAreas(&ui->data, screen);
     free(ui->buttons);
+    free(ui->areas);
     ui->buttons = NULL;
-    ui->button_count = 0;
+    ui->areas = NULL;
+    ui->button_count = ui->area_count = 0;
     ui->held = -1;
     if (!set) return 0;
     ui->buttons = malloc(sizeof(W2cButton) * (size_t)(set->count + 1));
     if (!ui->buttons) return 0;
     memcpy(ui->buttons, set->buttons, sizeof(W2cButton) * (size_t)set->count);
     ui->button_count = set->count;
+    if (areas && areas->count > 0 && (ui->areas = malloc(sizeof(W2cArea) * (size_t)areas->count)) != NULL) {
+        memcpy(ui->areas, areas->areas, sizeof(W2cArea) * (size_t)areas->count);
+        ui->area_count = areas->count;
+    }
+    for (int i = 0; i < ui->button_count; ++i) ui->buttons[i].look = ui->buttons[i].active = 0; /* 18a9:0345 */
+    for (int i = 0; i < ui->area_count; ++i) ui->areas[i].enabled = 0;
+    for (int i = 0; i < 8 && i < ui->area_count; ++i)
+        if (areas->mask & (1 << i)) w2c_uiEnableArea(ui, ui->areas[i].id);
     return 1;
+}
+
+static W2cArea *last_area(W2cUi *ui, int id)
+{
+    for (int i = ui->area_count - 1; i >= 0; --i)
+        if (ui->areas[i].id == id) return &ui->areas[i];
+    return NULL;
+}
+
+void w2c_uiAreaRect(W2cUi *ui, int id, const int16_t rect[4])
+{
+    W2cArea *a = last_area(ui, id);
+    if (!a) return;
+    a->x = rect[0];
+    a->y = rect[1];
+    a->w = rect[2];
+    a->h = rect[3];
+}
+
+void w2c_uiEnableArea(W2cUi *ui, int id)
+{
+    W2cArea *a = last_area(ui, id);
+    if (a) a->enabled = 1;
 }
 
 W2cButton *w2c_uiButton(W2cUi *ui, int id)
@@ -190,8 +223,8 @@ int w2c_uiButtonAt(const W2cUi *ui, int x, int y)
 
 const W2cArea *w2c_uiAreaAt(const W2cUi *ui, int x, int y)
 {
-    for (int i = ui->areas ? ui->areas->count - 1 : -1; i >= 0; --i) {
-        const W2cArea *a = &ui->areas->areas[i];
+    for (int i = ui->area_count - 1; i >= 0; --i) {
+        const W2cArea *a = &ui->areas[i];
         if (a->enabled == 1 && x >= a->x && x < a->x + a->w && y >= a->y && y < a->y + a->h) return a;
     }
     return NULL;
@@ -307,6 +340,7 @@ void w2c_uiClose(W2cUi *ui)
     for (int i = 0; i < W2C_PICTURES; ++i) w2c_freeImage(&ui->pictures[i]);
     w2c_freeImage(&ui->cursors);
     free(ui->buttons);
+    free(ui->areas);
     free(ui->ding);
     W2Screen *screen = ui->screen;
     memset(ui, 0, sizeof(*ui));

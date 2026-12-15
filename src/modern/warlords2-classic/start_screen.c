@@ -1,6 +1,7 @@
 #include "start_screen.h"
 #include "chooser.h"
 #include "setup_screen.h"
+#include "start_loop.h"
 #include "map_picture.h"
 #include "menu_bar.h"
 #include "random_panel.h"
@@ -255,7 +256,7 @@ W2cStartResult w2c_runStartScreen(W2cUi *ui, W2cNewGame *game, int music)
      * so its titles stay black after 7f6f:011e turns the menus off. */
     w2c_menuBuild(&s.bar, ui);
     w2c_menuDrawBar(&s.bar, ui);
-    if (!draw(&s, 1)) {
+    if (!w2c_startLoop(ui, game, &s.bar) || !draw(&s, 1)) {
         w2c_menuFree(&s.bar);
         return W2C_START_MISSING;
     }

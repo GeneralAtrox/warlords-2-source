@@ -18,4 +18,8 @@ int16_t w2c_getStringBlock(W2cRandom *r, int16_t group, int16_t index, uint8_t *
 int16_t w2c_getFileStringBlock(W2cRandom *r, int16_t group, int16_t index, uint8_t *next, uint8_t *ring,
                                const uint8_t *files);
 
+/* 7ae8:0341: height and end_x are the words at ds:0x4c50 and 0x4c52; rect
+ * the caller's 8 bytes. */
+void w2c_menuAreaRectBlock(const uint8_t *height, const uint8_t *end_x, uint8_t *rect);
+
 #endif

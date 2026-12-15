@@ -1,6 +1,7 @@
 #ifndef WARLORDS2_CLASSIC_UI_KIT_H
 #define WARLORDS2_CLASSIC_UI_KIT_H
 
+#include "fe_logic.h"
 #include "font.h"
 #include "text_lookup.h"
 #include "ui_data.h"
@@ -35,7 +36,9 @@ struct W2cUi {
     uint8_t scene[W2_SCREEN_WIDTH * W2_SCREEN_HEIGHT];
     W2cButton *buttons;         /* the current screen's button set, live */
     int button_count;
-    const W2cAreaSet *areas;
+    W2cArea *areas;             /* the current screen's areas, live (DS 0x168e) */
+    int area_count;
+    W2cShortcuts shortcuts;     /* the four menu shortcuts (545c:0427) */
     int held;                   /* index of the button held down, or -1 */
     int dirty;
     int shown_x, shown_y;       /* where the cursor was last drawn */
@@ -70,8 +73,14 @@ int w2c_uiText(W2cUi *ui, W2cFont *font, int x, int y, const char *text);
 /* 7ecb:00d6: x is the centre; odd widths round the left edge down. */
 int w2c_uiTextCentred(W2cUi *ui, W2cFont *font, int x, int y, const char *text);
 
-/* Takes a copy of a screen's button set (JOIN.DAT) and its areas. */
+/* 79fa:056a: takes a copy of a screen's button set (JOIN.DAT) and its areas;
+ * every button starts hidden with look 0 and every area off (18a9:0345),
+ * then the areas the set's mask names are turned on. */
 int w2c_uiUseScreen(W2cUi *ui, int screen);
+/* 18a9:0273 and 07ed: the last area with this id gets a new rectangle
+ * (x, y, w, h), or is turned on. */
+void w2c_uiAreaRect(W2cUi *ui, int id, const int16_t rect[4]);
+void w2c_uiEnableArea(W2cUi *ui, int id);
 W2cButton *w2c_uiButton(W2cUi *ui, int id);
 /* 18a9:066e: sets the look, makes the button active and draws it. */
 void w2c_uiSetLook(W2cUi *ui, int id, int look);

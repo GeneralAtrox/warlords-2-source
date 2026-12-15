@@ -2,6 +2,7 @@
 
 #include <string.h>
 
+#include "fe_logic.h"
 #include "text_lookup.h"
 
 enum { RING = 0x59a8, WHOLE_SEGMENT = 0x10000 };
@@ -55,4 +56,22 @@ int16_t w2c_getFileStringBlock(W2cRandom *r, int16_t group, int16_t index, uint8
     W2cStrings tables[3];
     open_text(&text, tables, r, next, ring, NULL, files, NULL);
     return close_text(&text, w2c_getFileString(&text, group, index), next, ring);
+}
+
+static int16_t word_of(const uint8_t *p)
+{
+    return (int16_t)(p[0] | p[1] << 8);
+}
+
+static void put_word(uint8_t *p, int16_t v)
+{
+    p[0] = (uint8_t)v;
+    p[1] = (uint8_t)((uint16_t)v >> 8);
+}
+
+void w2c_menuAreaRectBlock(const uint8_t *height, const uint8_t *end_x, uint8_t *rect)
+{
+    int16_t r[4];
+    w2c_menuAreaRect(word_of(end_x), word_of(height), r);
+    for (int k = 0; k < 4; ++k) put_word(rect + 2 * k, r[k]);
 }

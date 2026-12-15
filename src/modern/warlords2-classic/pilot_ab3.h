@@ -39,14 +39,11 @@ void w2c_recordBattleLossesBlock(const uint8_t *battle, uint8_t *losses, const u
 /* 1.02 67cc:2274 (medal after a won battle). group is the block at ds:0x5e3e (8 far army pointers, then the
    far pointer of the selected hero at +0x20), traits ds:0x45c8, armyCount abs 3c04:0x181, side 3c04:0x110,
    battle ds:0x41fa, sideTypes 3c04:0xd0, armies the army block. */
-void w2c_checkRegularMedalsBlock(W2cRandom *r, int16_t won, const uint8_t *group, const uint8_t *traits,
-                                 const uint8_t *armyCount, const uint8_t *side, const uint8_t *battle,
-                                 const uint8_t *sideTypes, uint8_t *armies);
-/* 1.02 67cc:20a8 (war declared by an attack on a city). history is the block at 3c04:0x13e3 including the
-   diplomacy bytes (+0x158); addressZero the bytes at 0000:0000; encounter ds:0x415c, map the tile map at 2e1d:0, score the 8 words at 3c04:0x10e3. */
+void w2c_checkRegularMedalsBlock(W2cRandom *r, const uint8_t *group, const uint8_t *traits, const uint8_t *armyCount,
+                                 const uint8_t *side, const uint8_t *battle, const uint8_t *turn, uint8_t *armies);
+/* 1.02 67cc:20a8 (war declared by an attack on a city). */
 void w2c_declareCityWarBlock(W2cRandom *r, const uint8_t *encounter, const uint8_t *map, const uint8_t *side,
-                             const uint8_t *sideTypes, const uint8_t *humanOverride, const uint8_t *visible,
-                             uint8_t *score, uint8_t *history, const uint8_t *addressZero);
+                             uint8_t *score, uint8_t *history);
 /* 1.02 67cc:0a6b (after_battle). Blocks: battle ds:0x41dd (0x189 bytes), group ds:0x5dea (0x7c bytes: city counts,
    group count +0x14, group pointers +0x54, selected hero +0x74, leader +0x78), map 2e1d:0, armies 2e1d:0x8880,
    armyCount/side/sideTypes/classes/sides/heroNames at 3c04:0x181/0x110/0xd0/0x710/0x185/0x223, defaultName

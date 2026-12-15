@@ -65,6 +65,6 @@ void w2c_recordBattleLosses(W2cTurn *t, const W2cBattle *battle, int side, int d
 void w2c_recordDefenderBattle(W2cTurn *t, const W2cBattle *battle, int side, int defender, int city);
 void w2c_applyBattleOutcome(W2cTurn *t, const W2cBattle *battle, int city, int defender, int fortified);
 void w2c_checkRegularMedals(W2cTurn *t, const W2cBattle *battle);
-void w2c_declareCityWar(W2cTurn *t, int side, int defender);
+void w2c_declareCityWar(W2cTurn *t);
 
 #endif

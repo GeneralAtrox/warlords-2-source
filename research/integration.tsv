@@ -1031,9 +1031,9 @@ warlords2-classic	1.02	67cc:1aff	w2c_recordBattleLosses	pilot-only	w2c_recordBat
 warlords2-classic	1.02	67cc:1f19		indexed								open	0
 warlords2-classic	1.02	67cc:2050		indexed								open	0
 warlords2-classic	1.02	67cc:2065	w2c_advisorSimulateWins	pilot-only			src/modern/warlords2-classic/pilot_r.c	w2c_advisorSimulateWins	src/modern/warlords2-classic/pilot_r.c			done	0
-warlords2-classic	1.02	67cc:20a8	w2c_declareCityWar	pilot-only	w2c_declareCityWar	src/modern/warlords2-classic/combat_fight.c	src/modern/warlords2-classic/combat_fight.c	w2c_declareCityWarBlock	src/modern/warlords2-classic/pilot_ab3b.c				0
+warlords2-classic	1.02	67cc:20a8	w2c_declareCityWar	ungated	w2c_declareCityWar	src/modern/warlords2-classic/combat_fight.c	src/modern/warlords2-classic/combat_fight.c	w2c_declareCityWarBlock	src/modern/warlords2-classic/pilot_ab3b.c	w2c_declareCityWar			0
 warlords2-classic	1.02	67cc:2262		indexed								open	0
-warlords2-classic	1.02	67cc:2274	w2c_checkRegularMedals	pilot-only	w2c_checkRegularMedals	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_checkRegularMedalsBlock	src/modern/warlords2-classic/pilot_ab3b.c				0
+warlords2-classic	1.02	67cc:2274	w2c_checkRegularMedals	ungated	w2c_checkRegularMedals	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_checkRegularMedalsBlock	src/modern/warlords2-classic/pilot_ab3b.c	w2c_checkRegularMedals			0
 warlords2-classic	1.02	6a35:0000		indexed								open	0
 warlords2-classic	1.02	6a35:0094		indexed								open	0
 warlords2-classic	1.02	6a35:0160		indexed								open	0
@@ -2630,9 +2630,9 @@ warlords2-classic	1.02a	678f:1aff	w2c_recordBattleLosses	pilot-only	w2c_recordBa
 warlords2-classic	1.02a	678f:1f19		indexed									0
 warlords2-classic	1.02a	678f:2050		indexed									0
 warlords2-classic	1.02a	678f:2065		indexed									0
-warlords2-classic	1.02a	678f:20a8	w2c_declareCityWar	pilot-only	w2c_declareCityWar	src/modern/warlords2-classic/combat_fight.c	src/modern/warlords2-classic/combat_fight.c	w2c_declareCityWarBlock	src/modern/warlords2-classic/pilot_ab3b.c				0
+warlords2-classic	1.02a	678f:20a8	w2c_declareCityWar	ungated	w2c_declareCityWar	src/modern/warlords2-classic/combat_fight.c	src/modern/warlords2-classic/combat_fight.c	w2c_declareCityWarBlock	src/modern/warlords2-classic/pilot_ab3b.c	w2c_declareCityWar			0
 warlords2-classic	1.02a	678f:2262		indexed									0
-warlords2-classic	1.02a	678f:2274	w2c_checkRegularMedals	pilot-only	w2c_checkRegularMedals	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_checkRegularMedalsBlock	src/modern/warlords2-classic/pilot_ab3b.c				0
+warlords2-classic	1.02a	678f:2274	w2c_checkRegularMedals	ungated	w2c_checkRegularMedals	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_checkRegularMedalsBlock	src/modern/warlords2-classic/pilot_ab3b.c	w2c_checkRegularMedals			0
 warlords2-classic	1.02a	69f8:0000		indexed									0
 warlords2-classic	1.02a	69f8:0094		indexed									0
 warlords2-classic	1.02a	69f8:0160		indexed									0
@@ -4258,9 +4258,9 @@ warlords2-classic	1.11	6a39:1b5a	w2c_recordBattleLosses	pilot-only	w2c_recordBat
 warlords2-classic	1.11	6a39:1f74		indexed									0
 warlords2-classic	1.11	6a39:20ab		indexed									0
 warlords2-classic	1.11	6a39:20c0		indexed									0
-warlords2-classic	1.11	6a39:2103	w2c_declareCityWar	pilot-only	w2c_declareCityWar	src/modern/warlords2-classic/combat_fight.c	src/modern/warlords2-classic/combat_fight.c	w2c_declareCityWarBlock	src/modern/warlords2-classic/pilot_ab3b.c				0
+warlords2-classic	1.11	6a39:2103	w2c_declareCityWar	ungated	w2c_declareCityWar	src/modern/warlords2-classic/combat_fight.c	src/modern/warlords2-classic/combat_fight.c	w2c_declareCityWarBlock	src/modern/warlords2-classic/pilot_ab3b.c	w2c_declareCityWar			0
 warlords2-classic	1.11	6a39:22bd		indexed									0
-warlords2-classic	1.11	6a39:22cf	w2c_checkRegularMedals	pilot-only	w2c_checkRegularMedals	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_checkRegularMedalsBlock	src/modern/warlords2-classic/pilot_ab3b.c				0
+warlords2-classic	1.11	6a39:22cf	w2c_checkRegularMedals	ungated	w2c_checkRegularMedals	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_checkRegularMedalsBlock	src/modern/warlords2-classic/pilot_ab3b.c	w2c_checkRegularMedals			0
 warlords2-classic	1.11	6ca7:0000		indexed									0
 warlords2-classic	1.11	6ca7:0094		indexed									0
 warlords2-classic	1.11	6ca7:0160		indexed									0

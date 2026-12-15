@@ -5,12 +5,17 @@
 #include <string.h>
 #include "combat_local.h"
 
-void w2c_declareCityWar(W2cTurn *t, int side, int defender)
+/* 67cc:20a8: the defender is the owner nibble of the encounter tile, as the original reads it; its caller has
+   already found a city of another side that is not at war (67cc:124a). */
+void w2c_declareCityWar(W2cTurn *t)
 {
+    W2cArmyWorld *w = t->world;
+    int side = w->selection->movement->search->current_side;
+    int defender = (w->tiles[(unsigned)w->encounter.y * W2C_MAP_WIDTH + w->encounter.x] >> 8) & 15;
+    if (defender == 15)
+        return;
     uint8_t *relation = &t->diplomacy[8 * side + defender];
     int previous = *relation & 3;
-    if (previous == 2)
-        return;
     if (previous < 2) {
         int penalty = previous ? 10 + w2c_dice(t->computer->random, 1, 15, 0)
                                : 100 + w2c_dice(t->computer->random, 1, 100, 0);
@@ -40,8 +45,9 @@ static int fight_land(W2cTurn *t, int city, int human, int entry_cost)
     unsigned square = (unsigned)w->encounter.y * W2C_MAP_WIDTH + w->encounter.x;
     int defender = city >= 0 ? combat->cities[city].owner : (w->tiles[square] >> 8) & 15;
     if (city >= 0) {
-        if (!human && defender < 8 && t->world_map && t->world_map->diplomacy_enabled)
-            w2c_declareCityWar(t, side, defender);
+        if (!human && t->world_map && t->world_map->diplomacy_enabled && defender != 15 &&
+            (t->diplomacy[8 * side + defender] & 3) != 2)
+            w2c_declareCityWar(t);
         t->production[city].active |= (uint8_t)(1u << side);
     }
     if (s->movement->search->edition == W2C_CLASSIC_111)

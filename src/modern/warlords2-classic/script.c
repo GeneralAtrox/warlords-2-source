@@ -68,10 +68,36 @@ static int step(W2cScript *s, W2Screen *screen, double at, const char *command)
     return 0;
 }
 
+/* @FILE: the file's lines are the steps; a line starting with # is a note. */
+static char *read_steps(const char *path)
+{
+    FILE *f = fopen(path, "rb");
+    if (!f) {
+        fprintf(stderr, "Cannot read the input script %s\n", path);
+        return NULL;
+    }
+    static char text[16384];
+    size_t n = fread(text, 1, sizeof(text) - 1, f);
+    fclose(f);
+    text[n] = 0;
+    for (char *line = text; *line;) {
+        char *end = line + strcspn(line, "\r\n");
+        if (*line == '#') memset(line, ' ', (size_t)(end - line));
+        if (!*end) break;
+        *end = ';';
+        line = end + 1;
+    }
+    return text;
+}
+
 int w2c_scriptLoad(W2cScript *s, W2Screen *screen, const char *text, const char *folder)
 {
     memset(s, 0, sizeof(*s));
     s->folder = folder;
+    if (text && *text == '@') {
+        text = read_steps(text + 1);
+        if (!text) return 0;
+    }
     while (text && *text) {
         const char *end = strchr(text, ';');
         size_t len = end ? (size_t)(end - text) : strlen(text);
@@ -79,6 +105,10 @@ int w2c_scriptLoad(W2cScript *s, W2Screen *screen, const char *text, const char 
         if (len >= sizeof(item)) return 0;
         memcpy(item, text, len);
         item[len] = 0;
+        if (strspn(item, " \t") == len) {
+            text = end ? end + 1 : text + len;
+            continue;
+        }
         char *colon = strchr(item, ':');
         if (!colon) return 0;
         *colon = 0;

@@ -180,15 +180,18 @@ static void menu_state(W2cGameScreen *s, W2cGameMenus *m)
 
 void w2c_gameButtonsAndMenus(W2cGameScreen *s)
 {
-    const W2cGame *g = &w2c_game;
+    W2cGame *g = &w2c_game;
     const W2cSelectedArmy *sel = g->selection.leader;
     int side = g->rules.current_side;
     W2cGameButtons b;
     memset(&b, 0, sizeof(b));
+    s->moves_total = g->selection.preview.count;    /* DS 2ea6 and 2ea8 (1c8c:0963) */
+    s->moves_shown = g->selection.preview.cursor;
+    w2c_openGroupPanel(&g->turn, &s->panel);         /* DS 30f6 and 6842 */
     b.selected = sel != NULL;
     b.moves_total = s->moves_total;
     b.moves_shown = s->moves_shown;
-    b.army_in_reach = w2c_armyInReach(g->armies, g->world.army_count, (uint8_t)side, g->new_world.viewport);
+    b.army_in_reach = w2c_armyInReach(g->armies, g->world.army_count, (uint8_t)side, g->computer.last_army); /* DS 3250 */
     b.destination_set = sel && sel->destination.x >= 0 && sel->destination.y >= 0;
     b.stack_count = s->panel.count;
     b.all_selected = w2c_stackAllSelected(b.selected, s->panel.count, s->panel.selected);

@@ -1,0 +1,31 @@
+# WAR2 --headless --no-opening --seed 7 --input @docs/smoke/erythea-two-turns.txt
+# Start screen (Erythea): Begin. Setup: sides 1-7 to computer Knights, then Begin (Enter).
+500:click 156 398
+4000:click 136 154
+4300:click 136 244
+4600:click 136 334
+4900:click 320 64
+5200:click 320 154
+5500:click 320 244
+5800:click 320 334
+6500:key enter
+# Turn 1 (Sirians): Next army, centre on it, click it (select), click a tile east (move),
+# a keypad step north, Defend, Next, Army done, then Move All and End Turn (Alt+E).
+9000:click 452 378
+9200:click 592 385
+9400:click 196 210
+9600:click 236 210
+9800:key 8
+10000:click 516 378
+10200:click 452 378
+10400:click 484 378
+10600:key m
+11000:key alt+e
+# Turn 2: Next army, a step east, scroll the view north, a strategic map click,
+# centre on the army again, End Turn. Turn 3 begins; the run ends 500 ms later.
+14000:click 452 378
+14200:key 6
+14400:click 592 369
+14600:click 500 100
+14800:click 592 385
+15000:key alt+e

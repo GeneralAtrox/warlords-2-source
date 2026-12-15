@@ -45,6 +45,7 @@ void w2c_sendToPassiveNeutralBlock(W2cRandom *r, int16_t city, int16_t delta, ui
     int16_t safety = 0x64, current = city;
     uint8_t neighbours[6], costs[6];
     (void)r;
+    (void)armyCount; /* read by the original 57ea:0a3e it calls */
     for (;;) {
         for (int16_t i = 7; i >= 0; i--) {
             if (party[i] == -1)
@@ -100,8 +101,7 @@ void w2c_sendToPassiveNeutralBlock(W2cRandom *r, int16_t city, int16_t delta, ui
         if ((int16_t)(int8_t)target[0x15] != (int16_t)word16(side, 0) || word16(ai, 0x48) != 0)
             return;
         current = best;
-        if (w2c_nearestArmyDistanceBlock((int16_t)word16(target, 0), (int16_t)word16(target, 2), -1, armyCount,
-                                         armies, side, flag124) < 10)
+        if (W2C_CALL(w2c_nearestArmyDistanceBlocksx4)((int16_t)word16(target, 0), (int16_t)word16(target, 2), -1) < 10)
             return;
     }
 }

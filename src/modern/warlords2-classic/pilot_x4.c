@@ -1,4 +1,5 @@
 #include "image_bridge_g5.h"
+#include "image_bridge_g3.h"
 #include <string.h>
 #include "pilot_x4.h"
 
@@ -6,6 +7,8 @@ static uint16_t word16(const uint8_t *block, uint16_t at)
 {
     return (uint16_t)(block[at] | block[(uint16_t)(at + 1)] << 8);
 }
+
+W2C_CALLEE_HOOK(int16_t, w2c_nearestArmyDistanceBlocksx4, (int16_t x, int16_t y, int16_t owner))
 
 /* The 22-byte army record `index` of the army block (2e1d:0x8880). */
 static uint8_t *armyAt(uint8_t *armies, uint16_t index)
@@ -51,28 +54,16 @@ int16_t w2c_unreservedNeutralBlock(int16_t city, const uint8_t *reservations, co
    side's own armies (low byte of 3c04:0x110), any other owner wants that signed owner byte. While the word at
    3c04:0x124 is set the army's tile must also pass 623c:16ae (an original callee). */
 int16_t w2c_nearestArmyDistanceBlock(int16_t x, int16_t y, int16_t owner, const uint8_t *armyCount,
-                                     const uint8_t *armies, const uint8_t *side, const uint8_t *flag124)
+                                     const uint8_t *armies, const uint8_t *side, const uint8_t *flag124,
+                                     const uint8_t *flags)
 {
-    int16_t best = 1000;
-    uint16_t index = word16(armyCount, 0);
-    while (index-- != 0) {
-        const uint8_t *army = armies + (uint16_t)(index * 0x16);
-        int16_t armyX = (int16_t)word16(army, 0), armyY = (int16_t)word16(army, 2);
-        if (army[5] == 0xf)
-            continue;
-        if (owner == -1) {
-            if (army[5] == side[0])
-                continue;
-        } else if ((int16_t)(int8_t)army[5] != owner) {
-            continue;
-        }
-        if (word16(flag124, 0) != 0 && W2C_CALL(w2c_visibleNearArmyBlocks)(armyX, armyY) == 0)
-            continue;
-        int16_t distance = w2c_mapDistance(x, y, armyX, armyY);
-        if (distance < best)
-            best = distance;
-    }
-    return best;
+    W2cBridge *b = w2c_bridgeReset();
+    W2cPoint from = {x, y};
+    w2c_bridgeArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
+    w2c_g3VisibilityIn(b, flags);
+    b->rules.current_side = w2c_bridgeWord(side, 0);
+    b->rules.hidden_map = w2c_bridgeWord(flag124, 0);
+    return (int16_t)w2c_nearestArmyDistance(&b->turn, from, owner);
 }
 
 /* 1.02 57ea:0e4b (advance_single_unit): makes army `army` the only member of a party (party word 0, the other
@@ -132,7 +123,7 @@ int16_t w2c_musterNeutralGroupBlock(W2cRandom *r, int16_t city, uint8_t *reserva
     int16_t sorted[8];
     const uint8_t *home = cities + (uint16_t)(city * 0x41);
     int16_t homeX = (int16_t)word16(home, 0), homeY = (int16_t)word16(home, 2);
-    int16_t near = w2c_nearestArmyDistanceBlock(homeX, homeY, -1, armyCount, armies, side, flag124);
+    int16_t near = W2C_CALL(w2c_nearestArmyDistanceBlocksx4)(homeX, homeY, -1);
     int16_t flag = word16(flag124, 0) != 0 ? 1 : 0;
     int16_t limit = word16(flag11a, 0) != 0 ? 8 : 1;
     int16_t reserveAtStart = reserveFor(near, ai), reserve = reserveAtStart;
@@ -187,7 +178,7 @@ int16_t w2c_musterNeutralGroupBlock(W2cRandom *r, int16_t city, uint8_t *reserva
         if (count == 0)
             break;
         if (reserveAtStart == 0 && word16(flag124, 0) != 0 &&
-            w2c_nearestArmyDistanceBlock(homeX, homeY, -1, armyCount, armies, side, flag124) < 0xf)
+            W2C_CALL(w2c_nearestArmyDistanceBlocksx4)(homeX, homeY, -1) < 0xf)
             break;
         w2c_sendToPassiveNeutralBlock(r, city, count, reservations, party, &flag, side, flag11a, flag124, ai,
                                       cities, links, tiles, classes, armyCount, armies, lastTarget, lastCity,
@@ -210,7 +201,7 @@ void w2c_musterNeutralSinglesBlock(int16_t city, int16_t flag, int16_t *party, u
     int16_t count = 0, marked = 0;
     const uint8_t *home = cities + (uint16_t)(city * 0x41);
     int16_t homeX = (int16_t)word16(home, 0), homeY = (int16_t)word16(home, 2);
-    int16_t near = w2c_nearestArmyDistanceBlock(homeX, homeY, -1, armyCount, armies, side, flag124);
+    int16_t near = W2C_CALL(w2c_nearestArmyDistanceBlocksx4)(homeX, homeY, -1);
     for (int16_t k = 3; k >= 0; k--)
         if (word16(ai, (uint16_t)(k * 0x5c + 0x24c)) != 0)
             marked = 1;
@@ -272,7 +263,7 @@ void w2c_musterNeutralSinglesBlock(int16_t city, int16_t flag, int16_t *party, u
         if (next == -1)
             return;
         if (reserveAtStart == 0 && word16(flag124, 0) != 0 &&
-            w2c_nearestArmyDistanceBlock(homeX, homeY, -1, armyCount, armies, side, flag124) < 0xf)
+            W2C_CALL(w2c_nearestArmyDistanceBlocksx4)(homeX, homeY, -1) < 0xf)
             return;
         W2C_SCRATCH_SAVE(saved, party);
         w2c_scoutFromCityBlock(next, city, armies, party);

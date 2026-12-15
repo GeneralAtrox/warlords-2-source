@@ -39,8 +39,10 @@ int16_t w2c_neutralNeighboursBlock(int16_t city, uint8_t *firstOut, uint8_t *cos
 int16_t w2c_unreservedNeutralBlock(int16_t city, const uint8_t *reservations, const uint8_t *links,
                                    const uint8_t *ai, const uint8_t *cities, const uint8_t *tiles,
                                    const uint8_t *classes);
+W2C_CALLEE(int16_t, w2c_nearestArmyDistanceBlocksx4, (int16_t x, int16_t y, int16_t owner));
 int16_t w2c_nearestArmyDistanceBlock(int16_t x, int16_t y, int16_t owner, const uint8_t *armyCount,
-                                     const uint8_t *armies, const uint8_t *side, const uint8_t *flag124);
+                                     const uint8_t *armies, const uint8_t *side, const uint8_t *flag124,
+                                     const uint8_t *flags);
 void w2c_scoutFromCityBlock(int16_t army, int16_t flag, uint8_t *armies, int16_t *party);
 void w2c_sendToPassiveNeutralBlock(W2cRandom *r, int16_t city, int16_t delta, uint8_t *reservations,
                                    int16_t *party, int16_t *outFlag, const uint8_t *side, const uint8_t *flag11a,

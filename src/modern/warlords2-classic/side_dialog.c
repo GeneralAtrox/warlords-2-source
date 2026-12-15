@@ -112,7 +112,7 @@ static const char *leader_name(int index)
 
 /* 1beb: the list box (cleared when asked) and a computer side's rows, the
  * shown leader in white. */
-static void draw_list(W2cUi *ui, W2cNewGame *game, int clear)
+static void side_draw_list(W2cUi *ui, W2cNewGame *game, int clear)
 {
     const W2cSideChoice *side = side_of(game);
     if (clear) {
@@ -168,7 +168,7 @@ static void heading(W2cUi *ui, W2cFont *font, int x, int y, const char *text)
 }
 
 /* 1810(0). */
-static void draw(W2cUi *ui, W2cNewGame *game)
+static void side_draw(W2cUi *ui, W2cNewGame *game)
 {
     const W2cSideChoice *side = side_of(game);
     w2c_uiTextCentred(ui, w2c_uiFont(ui, W2C_FONT_CHANCE36, 15, 0, 3), 320, 55, "Setup Side");
@@ -187,13 +187,13 @@ static void draw(W2cUi *ui, W2cNewGame *game)
     w2c_drawHline(ui, 384, 218, 96, 0);
     w2c_uiText(ui, font, 196, 203, "Name");
     w2c_uiText(ui, font, 384, 203, "Description");
-    draw_list(ui, game, 1);
+    side_draw_list(ui, game, 1);
     draw_description(ui, game);
 }
 
 /* 1ae9: rows with a leader can be picked; the arrows only where the list
  * can move, and never for a human side. */
-static void set_looks(W2cUi *ui, W2cNewGame *game)
+static void side_set_looks(W2cUi *ui, W2cNewGame *game)
 {
     for (int i = 0; i < ROWS; ++i) w2c_uiSetLook(ui, FIRST_ROW + i, s.rows[i] < 0 ? 2 : 1);
     w2c_uiSetLook(ui, OK, 1);
@@ -211,25 +211,25 @@ static void set_looks(W2cUi *ui, W2cNewGame *game)
 }
 
 /* 1ed6: every row one leader on; rows past either end become empty. */
-static void scroll(W2cUi *ui, W2cNewGame *game, int step)
+static void side_scroll(W2cUi *ui, W2cNewGame *game, int step)
 {
     for (int i = 0; i < ROWS; ++i) {
         s.rows[i] += step;
         if (s.rows[i] < 0 || s.rows[i] >= name_count) s.rows[i] = -1;
     }
-    draw_list(ui, game, 1);
-    set_looks(ui, game);
+    side_draw_list(ui, game, 1);
+    side_set_looks(ui, game);
 }
 
 /* 1f28: up to five leaders on, as far as the list goes. */
-static void page(W2cUi *ui, W2cNewGame *game, int direction)
+static void side_page(W2cUi *ui, W2cNewGame *game, int direction)
 {
     int last = name_count - s.rows[ROWS - 1] - 1;
     int step = direction < 0 ? -(s.rows[0] > 5 ? 5 : s.rows[0]) : (last > 5 ? 5 : last);
     s.rows[0] += step;
     for (int i = 1; i < ROWS; ++i) s.rows[i] = s.rows[i - 1] + 1;
-    draw_list(ui, game, 1);
-    set_looks(ui, game);
+    side_draw_list(ui, game, 1);
+    side_set_looks(ui, game);
 }
 
 /* 1e8f. */
@@ -238,10 +238,10 @@ static void pick(W2cUi *ui, W2cNewGame *game, int row)
     if (s.rows[row] >= 0) {
         s.current = s.rows[row];
         set_leader(game, s.current);
-        draw_list(ui, game, 0);
+        side_draw_list(ui, game, 0);
         draw_description(ui, game);
     }
-    set_looks(ui, game);
+    side_set_looks(ui, game);
 }
 
 W2cScreenResult w2c_runSetupSide(W2cUi *ui, W2cMenuBar *bar, W2cNewGame *game, int side)
@@ -260,12 +260,12 @@ W2cScreenResult w2c_runSetupSide(W2cUi *ui, W2cMenuBar *bar, W2cNewGame *game, i
             for (int i = 0; i < ROWS; ++i) s.rows[i] += choice->leader - (ROWS - 1);
     }
     if (!w2c_dialogOpen(ui, W2C_DIALOG_SETUP)) return W2C_SCREEN_MISSING;
-    draw(ui, game);
+    side_draw(ui, game);
     if (!w2c_uiUseScreen(ui, SCREEN_SIDE)) {
         w2c_dialogClose(ui);
         return W2C_SCREEN_MISSING;
     }
-    set_looks(ui, game);
+    side_set_looks(ui, game);
     w2c_drawDefaultFrame(ui, OK);
     for (;;) {
         int id = w2c_dialogNextButton(ui, bar, CANCEL, OK);
@@ -284,13 +284,13 @@ W2cScreenResult w2c_runSetupSide(W2cUi *ui, W2cMenuBar *bar, W2cNewGame *game, i
             int ok = w2c_textInput(ui, name_field.x, name_field.y, name_field.w, name_field.h, name, 15, 128);
             set_name(game, name);
             if (!ok) return W2C_SCREEN_CLOSED;
-            set_looks(ui, game);
+            side_set_looks(ui, game);
             break;
         }
-        case ONE_UP: scroll(ui, game, -1); break;
-        case ONE_DOWN: scroll(ui, game, 1); break;
-        case PAGE_UP: page(ui, game, -1); break;
-        case PAGE_DOWN: page(ui, game, 1); break;
+        case ONE_UP: side_scroll(ui, game, -1); break;
+        case ONE_DOWN: side_scroll(ui, game, 1); break;
+        case PAGE_UP: side_page(ui, game, -1); break;
+        case PAGE_DOWN: side_page(ui, game, 1); break;
         default:
             if (id >= FIRST_ROW && id < FIRST_ROW + ROWS) pick(ui, game, id - FIRST_ROW);
             break;

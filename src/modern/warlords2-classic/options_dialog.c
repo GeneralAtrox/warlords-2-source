@@ -20,7 +20,7 @@ static const char *string(W2cUi *ui, int group, int index)
 
 /* 12cf: the title, the two headings with their lines (first opening only),
  * then option `only`'s value, or with -1 every label and value. */
-static void draw(W2cUi *ui, W2cNewGame *game, int only, int titles)
+static void options_draw(W2cUi *ui, W2cNewGame *game, int only, int titles)
 {
     if (only < 0 && titles) {
         w2c_uiTextCentred(ui, w2c_uiFont(ui, W2C_FONT_CHANCE36, 15, 0, 3), 320, 55, string(ui, TITLE_GROUP, 0));
@@ -57,7 +57,7 @@ static void draw(W2cUi *ui, W2cNewGame *game, int only, int titles)
 }
 
 /* 15d2: the options normal, a preset pressed while it is what is set. */
-static void set_looks(W2cUi *ui, const W2cNewGame *game)
+static void options_set_looks(W2cUi *ui, const W2cNewGame *game)
 {
     for (int i = 0; i < W2C_GAME_OPTIONS; ++i) w2c_uiSetLook(ui, FIRST_OPTION + i, 1);
     for (int p = 0; p < 3; ++p) w2c_uiSetLook(ui, FIRST_PRESET + p, w2c_setupPresetMatch(game, p) ? 0 : 1);
@@ -67,12 +67,12 @@ static void set_looks(W2cUi *ui, const W2cNewGame *game)
 W2cScreenResult w2c_runGameOptions(W2cUi *ui, W2cMenuBar *bar, W2cNewGame *game)
 {
     if (!w2c_dialogOpen(ui, W2C_DIALOG_SETUP)) return W2C_SCREEN_MISSING;
-    draw(ui, game, -1, 1);
+    options_draw(ui, game, -1, 1);
     if (!w2c_uiUseScreen(ui, SCREEN_OPTIONS)) {
         w2c_dialogClose(ui);
         return W2C_SCREEN_MISSING;
     }
-    set_looks(ui, game);
+    options_set_looks(ui, game);
     w2c_drawDefaultFrame(ui, DONE);
     for (;;) {
         int id = w2c_dialogNextButton(ui, bar, DONE, DONE);
@@ -82,12 +82,12 @@ W2cScreenResult w2c_runGameOptions(W2cUi *ui, W2cMenuBar *bar, W2cNewGame *game)
              * others switch. */
             int i = id - FIRST_OPTION;
             game->options[i] = (int16_t)(i == W2C_OPT_NEUTRAL_CITIES ? (game->options[i] + 1) % 3 : !game->options[i]);
-            draw(ui, game, i, 0);
-            set_looks(ui, game);
+            options_draw(ui, game, i, 0);
+            options_set_looks(ui, game);
         } else if (id >= FIRST_PRESET && id < FIRST_PRESET + 3) {
             for (int i = 0; i < AFFECTING; ++i) game->options[i] = w2c_optionPresets[id - FIRST_PRESET][i];  /* 1699 */
-            draw(ui, game, -1, 0);
-            set_looks(ui, game);
+            options_draw(ui, game, -1, 0);
+            options_set_looks(ui, game);
         } else if (id == DONE) {
             /* 16cb; the setup screen redraws itself (7ba0:0000, 0bb0). */
             w2c_dialogClose(ui);

@@ -86,7 +86,7 @@ static int open_box(Chooser *c)
 }
 
 /* 0d55: the seven rows, the highlighted one white, the others colour 5. */
-static void draw_list(Chooser *c)
+static void chooser_draw_list(Chooser *c)
 {
     W2cUi *ui = c->ui;
     if (c->rows[0] != last_top) w2c_uiFill(ui, LIST_X, LIST_Y, LIST_W, LIST_H, 0);
@@ -105,7 +105,7 @@ static void draw_info(Chooser *c, int list_too)
     W2cUi *ui = c->ui;
     const W2cScenario *r = &c->records[c->current];
     char number[8];
-    if (!list_too) draw_list(c);
+    if (!list_too) chooser_draw_list(c);
     put_back(ui, &c->ball);
     W2cFont *font = w2c_uiFont(ui, W2C_FONT_CHANCE17, 5, 0, 3);
     w2c_uiTextCentred(ui, font, INFO_X, 101, r->name);
@@ -119,7 +119,7 @@ static void draw_info(Chooser *c, int list_too)
 }
 
 /* 0a96: the arrows greyed at the ends of the list. */
-static void set_looks(Chooser *c)
+static void chooser_set_looks(Chooser *c)
 {
     W2cUi *ui = c->ui;
     int up = c->rows[0] <= 0 ? 2 : 1;
@@ -184,7 +184,7 @@ static void line_down(Chooser *c)
 
 /* 0c91 (472) and 0ced (473): a page of up to seven rows; the highlighted
  * row keeps its place and shows the scenario now on it. */
-static void page(Chooser *c, int down)
+static void chooser_page(Chooser *c, int down)
 {
     int n = down ? c->count - c->rows[ROWS - 1] - 1 : c->rows[0];
     if (n > ROWS) n = ROWS;
@@ -216,18 +216,18 @@ static void act(Chooser *c, int id)
         int i = id - FIRST_ROW;
         if (c->rows[i] < 0) return;
         c->row = i;
-        draw_list(c);
+        chooser_draw_list(c);
         c->current = c->rows[i];
         draw_info(c, 1);
-        set_looks(c);
+        chooser_set_looks(c);
         return;
     } else if (id == UP) line_up(c);
     else if (id == DOWN) line_down(c);
-    else if (id == PAGE_UP || id == PAGE_DOWN) page(c, id == PAGE_DOWN);
+    else if (id == PAGE_UP || id == PAGE_DOWN) chooser_page(c, id == PAGE_DOWN);
     else return;
     if (c->result < 0) {
-        draw_list(c);
-        set_looks(c);
+        chooser_draw_list(c);
+        chooser_set_looks(c);
     }
 }
 
@@ -295,7 +295,7 @@ W2cScreenResult w2c_runChooser(W2cUi *ui, W2cMenuBar *bar, W2cNewGame *game)
     }
     c.current = game->scenario;
     draw_info(&c, 0);
-    set_looks(&c);
+    chooser_set_looks(&c);
     W2cScreenResult result = run(&c);
     drop(&c.ball);
     drop(&c.under);

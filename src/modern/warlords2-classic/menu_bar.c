@@ -138,7 +138,7 @@ static void measure(W2cMenuBar *bar, W2cUi *ui, int m)
 
 /* 234a:076d: save what is under it, then the white box, black border and
  * the one-pixel shadow right and below. */
-static int frame(W2cMenuBar *bar, W2cUi *ui, int m)
+static int menu_frame(W2cMenuBar *bar, W2cUi *ui, int m)
 {
     const W2cMenuState *s = &bar->menus[m];
     int x = drop_x(bar, m), y = drop_y(bar), w = s->drop_w, h = s->drop_h;
@@ -155,7 +155,7 @@ static int frame(W2cMenuBar *bar, W2cUi *ui, int m)
     return 1;
 }
 
-static void restore(W2cMenuBar *bar, W2cUi *ui, int m)
+static void menu_restore(W2cMenuBar *bar, W2cUi *ui, int m)
 {
     const W2cMenuState *s = &bar->menus[m];
     int x = drop_x(bar, m), y = drop_y(bar);
@@ -169,7 +169,7 @@ static void restore(W2cMenuBar *bar, W2cUi *ui, int m)
 static void draw_drop(W2cMenuBar *bar, W2cUi *ui, int m)
 {
     measure(bar, ui, m);
-    if (!frame(bar, ui, m)) return;
+    if (!menu_frame(bar, ui, m)) return;
     const W2cMenuState *s = &bar->menus[m];
     int x = drop_x(bar, m), y = drop_y(bar), ty = 2, bit = 1;
     for (int i = 0; i < w2c_menus[m].count; ++i) {
@@ -209,7 +209,7 @@ static void open_menu(W2cMenuBar *bar, W2cUi *ui, int m)
 /* 234a:040b */
 static void switch_menu(W2cMenuBar *bar, W2cUi *ui, int m)
 {
-    restore(bar, ui, bar->open);
+    menu_restore(bar, ui, bar->open);
     open_menu(bar, ui, m);
 }
 
@@ -313,7 +313,7 @@ static int run_menu(W2cMenuBar *bar, W2cUi *ui, Mode mode)
         light_item(bar, ui, bar->open, bar->item);
     }
     light_title(bar, ui, W2C_NO_ITEM);
-    restore(bar, ui, bar->open);
+    menu_restore(bar, ui, bar->open);
     bar->lit_item = W2C_NO_ITEM;
     if (mode == MODE_CLOSED) return -1;
     if (mode == MODE_CANCEL || bar->item == W2C_NO_ITEM) return 0;

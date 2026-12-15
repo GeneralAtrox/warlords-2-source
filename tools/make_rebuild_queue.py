@@ -6,7 +6,8 @@ Area/status are decided from evidence, in this order:
   1. skip     (replaced natively): segment 1000 runtime, donor/linked-donor symbol match, DOS/BIOS/EMS/video
               wrapper segments, any non-mouse INT wrapper outside the UI segments.
   2. reserved (front end): FRONTEND.md addresses, UI/sound segments, UI-ish labels, and any function that
-              calls one of those (one level only).
+              calls one of those (one level only), and any row already triaged in
+              research/fe-classification.tsv (so rebuilding a routine never moves its callers).
   3. open     everything else.
 Every front-end row of step 2 is then decided by research/fe-classification.tsv (DECOMPILE_RULES 4.3): skip driver
 or skip runtime become "replaced natively" rows naming their native replacement, open rows stay open with area
@@ -252,6 +253,11 @@ def main():
         if f['status'] == OPEN and any(c in r0 for c in callees.get(e, [])):
             hit = next(c for c in callees[e] if c in r0)
             f['status'], f['why'], f['area'] = RESERVED, 'calls front-end routine ' + hit, 'front-end/UI'
+    # A row once triaged as front end stays front end after the routines that reserved it are rebuilt.
+    triaged = {r['entry'] for r in tsv(FE_CLASS)}
+    for e, f in info.items():
+        if f['status'] == OPEN and e in triaged:
+            f['status'], f['why'], f['area'] = RESERVED, 'triaged in ' + FE_CLASS, 'front-end/UI'
 
     fe_open = classify_front_end(info)
     dos = needs_dos(info, callees, SKIP)

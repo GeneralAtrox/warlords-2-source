@@ -39,7 +39,6 @@ typedef struct {
     uint8_t *moveCosts, *hiddenMap, *seen, *side, *sideTypes, *humanOverride, *flag1de, *marked, *tiles, *classes;
     uint8_t *cityCount, *cities, *fill, *dx, *dy, *portDirs;
 } W2cAa1Finder;
-int16_t w2c_aa1Pathfind(const W2cAa1Finder *g, uint8_t *move, uint8_t *path);
 
 int16_t w2c_testMovementBlock(uint8_t *move, uint8_t *path, uint8_t *ready, uint8_t **gridHandle,
                               uint8_t **terrainHandle, uint8_t **cacheHandle, uint8_t **cache, uint8_t **grid,

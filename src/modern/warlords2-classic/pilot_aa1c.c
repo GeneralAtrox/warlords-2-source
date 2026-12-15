@@ -1,6 +1,7 @@
 #include "pilot_aa1.h"
 #include "pilot_p.h"
 #include "pilot_y.h"
+#include "image_bridge_g4.h"
 
 /* 1.02 1555:117b (path_trace, generatePath): walks from the move's start to its destination, each step to the
    neighbour with the smallest cost in the weight grid, writing the direction of every step into the path (at most
@@ -75,56 +76,50 @@ void w2c_generatePathBlock(uint8_t *move, uint8_t *path, const uint8_t *randomMa
     }
 }
 
+/* The blocks and scalars the path-finder (1555:000a) reads and writes, as one image of the bridge, and the
+   handles and lock cells of the original's memory manager. */
+static void finderImage(W2cG4Image *image, uint8_t **handle[3], uint8_t **lock[3], const W2cAa1Finder *g)
+{
+    handle[0] = g->gridHandle;
+    handle[1] = g->terrainHandle;
+    handle[2] = g->cacheHandle;
+    lock[0] = g->grid;
+    lock[1] = g->terrain;
+    lock[2] = g->cache;
+    image->weights = *g->gridHandle;
+    image->terrain = *g->terrainHandle;
+    image->cache = *g->cacheHandle;
+    image->ready = g->ready;
+    image->radius = g->radius;
+    image->sea_penalty = g->seaPenalty;
+    image->ai_distance = g->aiDistance;
+    image->random_map = g->randomMap;
+    image->flag1de = g->flag1de;
+    image->marked = g->marked;
+    image->move_costs = g->moveCosts;
+    image->move_cost_words = 10;
+    image->fill = g->fill;
+    image->hidden_map = g->hiddenMap;
+    image->seen = g->seen;
+    image->side = g->side;
+    image->side_types = g->sideTypes;
+    image->human_override = g->humanOverride;
+    image->tiles = g->tiles;
+    image->classes = g->classes;
+    image->city_count = g->cityCount;
+    image->cities = g->cities;
+    image->city_records = 10;
+}
+
+#define FINDER(...) W2cAa1Finder g = {__VA_ARGS__}
+
 /* 1.02 1555:000a (pathfind, testMovement): finds a path for the move and returns 1 when there is one. A move whose
    target is off the map returns 0. The stored routes (cache) and the one-step shortcut are tried first unless the
    bonus word has the AI bit (0x10); then the weight grid is set up (08bf), the target is given weight -1 and the
    wave runs, pass 0 then pass 1, until a pass finds the start. A found path is traced, and kept in the cache
    (the full cache for distances of 15 or more). The grid's cities are put back at the end. The call to andTrackIt
-   (1555:13e4) tests an uninitialised local of the original, never 13, and is left out. */
-int16_t w2c_aa1Pathfind(const W2cAa1Finder *g, uint8_t *move, uint8_t *path)
-{
-    int16_t result = 0, lastCost = 0;
-    int16_t toX = aa1_rs(move, 4), toY = aa1_rs(move, 6), bonus = aa1_rs(move, 8);
-    int16_t distance = w2c_mapDistance(toX, toY, aa1_rs(move, 0), aa1_rs(move, 2));
-    if (toX < 0 || toY < 0 || toX >= 0x70 || toY >= 0x9c)
-        return 0;
-    if (aa1_rd(g->ready, 0) == 0)
-        w2c_setMoveMemoryBlock(g->gridHandle, g->terrainHandle, g->cacheHandle, g->ready, g->cache);
-    for (int i = 0; i < 200; ++i)
-        path[i] = 0xff;
-    if ((bonus & 0x10) == 0) {
-        if (w2c_checkStoreBlock(move, path, 0, g->cacheHandle, g->cache, g->gridHandle, g->grid))
-            return 1;
-        if (distance >= 15 && w2c_checkStoreBlock(move, path, 1, g->cacheHandle, g->cache, g->gridHandle, g->grid))
-            return 1;
-        if (distance == 1 &&
-            w2c_setShortDistBlock(move, path, g->tiles, g->classes, g->moveCosts))
-            return 1;
-    }
-    *g->grid = *g->gridHandle;
-    *g->terrain = *g->terrainHandle;
-    w2c_setLegalBlock(move, g->hiddenMap, *g->terrain, *g->grid, g->seaPenalty, g->tiles, g->classes, g->seen,
-                      g->side, g->sideTypes, g->humanOverride, g->flag1de, g->marked, g->cityCount, g->cities,
-                      g->fill, g->dx, g->dy, g->portDirs);
-    uint32_t target = (uint16_t)(toX * 0x138 + toY * 2);
-    if (aa1_rd(*g->grid, target) != 0x7531 || ((*g->terrain)[(uint16_t)(toX * 0x9c + toY)] & 0x80)) {
-        aa1_wr(*g->grid, target, 0xffff);
-        for (int16_t pass = 0; result == 0 && pass < 2; ++pass)
-            result = w2c_doScanBlock(move, pass, g->radius, g->seaPenalty, g->aiDistance, g->randomMap,
-                                     g->startTable, g->dxTable, g->dyTable, *g->terrain, *g->grid, &lastCost);
-        if (result == 1 && (bonus & 0x10) == 0) {
-            w2c_generatePathBlock(move, path, g->randomMap, *g->terrain, *g->grid, g->tiles, g->classes,
-                                  g->directions, 1, lastCost);
-            w2c_setStorePathBlock(distance, move, path, distance >= 15, g->cacheHandle, g->cache);
-        }
-    }
-    w2c_resetLegalBlock(move, 0, g->flag1de, g->marked, *g->terrain, g->tiles, g->classes, g->cityCount, g->cities,
-                        g->side, g->fill, g->dx, g->dy, g->portDirs);
-    return result;
-}
-
-#define FINDER(...) W2cAa1Finder g = {__VA_ARGS__}
-
+   (1555:13e4) tests an uninitialised local of the original, never 13, and is left out. Runs the live
+   w2c_testMovement. */
 int16_t w2c_testMovementBlock(uint8_t *move, uint8_t *path, uint8_t *ready, uint8_t **gridHandle,
                               uint8_t **terrainHandle, uint8_t **cacheHandle, uint8_t **cache, uint8_t **grid,
                               uint8_t **terrain, uint8_t *radius, uint8_t *seaPenalty, uint8_t *aiDistance,
@@ -134,14 +129,33 @@ int16_t w2c_testMovementBlock(uint8_t *move, uint8_t *path, uint8_t *ready, uint
                               uint8_t *marked, uint8_t *tiles, uint8_t *classes, uint8_t *cityCount,
                               uint8_t *cities, uint8_t *fill, uint8_t *dx, uint8_t *dy, uint8_t *portDirs)
 {
+    W2cBridge *b = w2c_bridgeReset();
+    uint8_t **handle[3], **lock[3];
+    W2cG4Image image = {0};
+    W2cMove m;
+    int16_t result;
     FINDER(ready, gridHandle, terrainHandle, cacheHandle, cache, grid, terrain, radius, seaPenalty, aiDistance,
            randomMap, startTable, dxTable, dyTable, directions, moveCosts, hiddenMap, seen, side, sideTypes,
            humanOverride, flag1de, marked, tiles, classes, cityCount, cities, fill, dx, dy, portDirs);
-    return w2c_aa1Pathfind(&g, move, path);
+    finderImage(&image, handle, lock, &g);
+    w2c_g4In(b, &image);
+    w2c_g4MoveIn(&m, move, path, W2C_PATH_LENGTH);
+    w2c_g4Host(b, &image, handle, lock);
+    result = w2c_testMovement(&b->movement, &m);
+    /* The original locks the cache and the weights when it looks in the cache: unless the AI bit is set, and
+       only for a target on the map. The host hooks lock the weights and terrain once the grid is built. */
+    if (!(m.bonus & 16) && m.to.x >= 0 && m.to.x < W2C_MAP_WIDTH && m.to.y >= 0 && m.to.y < W2C_MAP_HEIGHT) {
+        *lock[2] = *handle[2];
+        *lock[0] = *handle[0];
+    }
+    w2c_g4Out(b, &image);
+    w2c_g4MoveOut(&m, move, path, W2C_PATH_LENGTH);
+    return result;
 }
 
 /* 1.02 1555:1ab9 (scanThisArmyLoc): sets the AI scan distance (ds:0x3f70) and runs the path-finder from (x, y) to
-   itself with the AI bit (0x10) added to the bonus; the move and its 200-byte path live on the stack. */
+   itself with the AI bit (0x10) added to the bonus; the move and its 200-byte path live on the stack. Runs the
+   live w2c_scanThisArmyLoc. */
 void w2c_scanThisArmyLocBlock(int16_t distance, int16_t x, int16_t y, int16_t status, int16_t bonus, uint8_t *ready,
                               uint8_t **gridHandle, uint8_t **terrainHandle, uint8_t **cacheHandle,
                               uint8_t **cache, uint8_t **grid, uint8_t **terrain, uint8_t *radius,
@@ -152,16 +166,16 @@ void w2c_scanThisArmyLocBlock(int16_t distance, int16_t x, int16_t y, int16_t st
                               uint8_t *classes, uint8_t *cityCount, uint8_t *cities, uint8_t *fill, uint8_t *dx,
                               uint8_t *dy, uint8_t *portDirs)
 {
-    uint8_t move[12], path[200];
+    W2cBridge *b = w2c_bridgeReset();
+    uint8_t **handle[3], **lock[3];
+    W2cG4Image image = {0};
+    W2cPoint at = {x, y};
     FINDER(ready, gridHandle, terrainHandle, cacheHandle, cache, grid, terrain, radius, seaPenalty, aiDistance,
            randomMap, startTable, dxTable, dyTable, directions, moveCosts, hiddenMap, seen, side, sideTypes,
            humanOverride, flag1de, marked, tiles, classes, cityCount, cities, fill, dx, dy, portDirs);
-    aa1_wr(aiDistance, 0, (uint16_t)distance);
-    aa1_wr(move, 0, (uint16_t)x);
-    aa1_wr(move, 2, (uint16_t)y);
-    aa1_wr(move, 4, (uint16_t)x);
-    aa1_wr(move, 6, (uint16_t)y);
-    aa1_wr(move, 8, (uint16_t)(bonus | 0x10));
-    aa1_wr(move, 10, (uint16_t)status);
-    w2c_aa1Pathfind(&g, move, path);
+    finderImage(&image, handle, lock, &g);
+    w2c_g4In(b, &image);
+    w2c_g4Host(b, &image, handle, lock);
+    w2c_scanThisArmyLoc(&b->movement, distance, at, status, bonus);
+    w2c_g4Out(b, &image);
 }

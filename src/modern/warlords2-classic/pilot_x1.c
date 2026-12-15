@@ -1,6 +1,7 @@
 #include "pilot_x1.h"
 
 #include "path_cache.h"
+#include "image_bridge_g4.h"
 
 static uint16_t word16(const uint8_t *block, uint16_t at)
 {
@@ -33,31 +34,14 @@ void w2c_setMoveDataBlock(uint8_t *move, uint32_t path, const uint8_t *army, con
    (the map at ds:0x3f76); its low three bits are the base cost. *stop non-zero returns 0x80 at once. Move mode
    (word +0xa) 2: tile flag 8 without 0x10 costs 2, else the cost is capped at 2 (0 counts as 2). Mode 1: unless
    flag 0x10, *stop becomes 1 when (flag 8) differs from (seaBonus != 0); then a cost above 2 drops to 2 when
-   move flag word +8 bit 1 meets tile flag 0x20 or bit 2 meets tile flag 0x40. Other modes: the base cost. */
+   move flag word +8 bit 1 meets tile flag 0x20 or bit 2 meets tile flag 0x40. Other modes: the base cost.
+   Runs the live w2c_terrainCost. */
 int16_t w2c_terrainCostBlock(const uint8_t *move, int16_t x, int16_t y, int16_t seaBonus, int16_t *stop,
                              const uint8_t *table)
 {
-    uint16_t tile = table[(uint16_t)((uint16_t)(x * 0x9c) + (uint16_t)y)];
-    int16_t cost = (int16_t)(tile & 7);
-    uint16_t mode = word16(move, 0xa), flags = word16(move, 8);
-
-    if (*stop != 0)
-        return 0x80;
-    if (mode == 2) {
-        if ((tile & 8) && !(tile & 0x10))
-            return 2;
-        int16_t t = cost ? cost : 2;
-        return t > 2 ? 2 : t;
-    }
-    if (mode == 1) {
-        if (!(tile & 0x10) && (((tile & 8) != 0) != (seaBonus != 0)))
-            *stop = 1;
-        if (flags != 0 && cost > 2) {
-            if (((flags & 1) && (tile & 0x20)) || ((flags & 2) && (tile & 0x40)))
-                cost = 2;
-        }
-    }
-    return cost;
+    W2cMove m;
+    w2c_g4MoveIn(&m, move, NULL, 0);
+    return w2c_terrainCost(&m, table[(uint16_t)((uint16_t)(x * 0x9c) + (uint16_t)y)], seaBonus, stop);
 }
 
 /* 1.02 1555:18be (generate_costing): walks the path of the move record (far pointer at +0xc, direction bytes
@@ -65,33 +49,16 @@ int16_t w2c_terrainCostBlock(const uint8_t *move, int16_t x, int16_t y, int16_t 
    (-> ds:0x3f76, the terrain map). Each step moves one tile (lordsCurmv0, stops when it fails) and adds
    terrain_cost (stop flag starts 0, sea bonus is move flag word +8 & 8) to a running total. If costs is not
    null the first 100 bytes are 0xff and byte i becomes min(total, 255). Returns how many steps had a total not
-   above the budget. */
+   above the budget. Runs the live w2c_generateCosting on the locked terrain block. */
 int16_t w2c_generateCostingBlock(const uint8_t *move, int16_t budget, uint8_t *costs, const uint8_t *path,
                                  uint8_t **costHandle, uint8_t **costPointer, uint8_t **mapHandle,
                                  uint8_t **mapPointer)
 {
-    W2cPoint pos = {(int16_t)word16(move, 0), (int16_t)word16(move, 2)};
-    int16_t within = 0, total = 0, stop = 0;
-    int16_t seaBonus = (int16_t)(word16(move, 8) & 8);
-
-    if (costs != NULL) {
-        for (int i = 0; i < 100; i++)
-            costs[i] = 0xff;
-    }
+    W2cMove m;
     *costPointer = *costHandle;
     *mapPointer = *mapHandle;
-    for (int16_t i = 0; path[i] != 0xff;) {
-        if (!w2c_lordsCurmv0(&pos, path[i]))
-            break;
-        total = (int16_t)(total + w2c_terrainCostBlock(move, pos.x, pos.y, seaBonus, &stop, *mapPointer));
-        if (costs != NULL && i < 100)
-            costs[i] = total < 0xff ? (uint8_t)total : 0xff;
-        if (total <= budget)
-            within++;
-        if (++i >= 100)
-            break;
-    }
-    return within;
+    w2c_g4MoveIn(&m, move, path, 104);
+    return w2c_generateCosting(&m, *mapPointer, budget, costs);
 }
 
 /* 1.02 1b62:007d (armies_at_tile): clears the eight far-pointer slots at ds:0x5e1e (offset word, segment

@@ -1,4 +1,5 @@
 #include "pilot_aa1.h"
+#include "image_bridge_g4.h"
 
 /* 1.02 1555:0373 (path_wavefront, doScan): grows the cost wave outwards from the move's destination, ring by ring.
    Weights are words at weights + x*0x138 + y*2 (30001 untouched, 30000 never legal, 0 or less queued with
@@ -9,115 +10,31 @@
    of nine edge cases), ds:0xf6 (dx) and ds:0x162 (dy), each list ended by -10 in the dx table.
    The call to biostime at the top has no effect on the result. The original reports an impossible neighbour
    through sprintf and 5c52:0478 (never reached with the original's tables), left out here.
-   *lastCost is CX at the return: the original's generatePath reads it as the first heading. */
+   *lastCost is CX at the return: the original's generatePath reads it as the first heading. Runs the live
+   w2c_doScan, whose neighbour tables are the three tables at ds:0xe2, 0xf6 and 0x162 built in. */
 int16_t w2c_doScanBlock(const uint8_t *move, int16_t pass, uint8_t *radius, const uint8_t *seaPenalty,
                         const uint8_t *aiDistance, const uint8_t *randomMap, const uint8_t *startTable,
                         const uint8_t *dxTable, const uint8_t *dyTable, const uint8_t *terrain, uint8_t *weights,
                         int16_t *lastCost)
 {
-    int16_t fromX = aa1_rs(move, 0), fromY = aa1_rs(move, 2), toX = aa1_rs(move, 4), toY = aa1_rs(move, 6);
-    int16_t bonus = aa1_rs(move, 8), status = aa1_rs(move, 10);
-    int16_t random = aa1_rs(randomMap, 0), cost = 0, extent, result = 1;
-    int running = 1;
-    if (random != 0 && pass != 0)
-        return 0;
-    if ((bonus & 0x10) == 0) {
-        if (pass == 0) {
-            aa1_wr(radius, 0, 0);
-            extent = 6;
-        } else {
-            extent = random == 0 ? 0x32 : 0x14;
-        }
-    } else {
-        aa1_wr(radius, 0, 0);
-        extent = aa1_rs(aiDistance, 0);
-    }
-    int16_t lowX = fromX < toX ? fromX : toX, lowY = fromY < toY ? fromY : toY;
-    int16_t highX = fromX > toX ? fromX : toX, highY = fromY > toY ? fromY : toY;
-    int16_t minX = lowX < extent ? 0 : (int16_t)(lowX - extent);
-    int16_t minY = lowY < extent ? 0 : (int16_t)(lowY - extent);
-    int16_t maxX = (int16_t)(highX + extent) <= 0x6f ? (int16_t)(highX + extent) : 0x6f;
-    int16_t maxY = (int16_t)(highY + extent) <= 0x9b ? (int16_t)(highY + extent) : 0x9b;
-    cost = toY;
-    while (running) {
-        int touched = 0;
-        int16_t ring = aa1_rs(radius, 0);
-        if ((bonus & 0x10) != 0 && ring == extent)
-            break;
-        int16_t x1 = (int16_t)(toX + ring) > 0x6f ? 0x6f : (int16_t)(toX + ring);
-        int16_t y1 = (int16_t)(toY + ring) > 0x9b ? 0x9b : (int16_t)(toY + ring);
-        int16_t x0 = toX < ring ? 0 : (int16_t)(toX - ring);
-        for (int16_t x = x0; x <= x1; ++x) {
-            int16_t y0 = toY < ring ? 0 : (int16_t)(toY - ring);
-            for (int16_t y = y0; y <= y1; ++y) {
-                if (x < minX || x > maxX || y < minY || y > maxY)
-                    continue;
-                uint32_t here = (uint16_t)(x * 0x138 + y * 2);
-                if (aa1_rs(weights, here) > 0)
-                    continue;
-                touched = 1;
-                uint8_t current = terrain[(uint16_t)(x * 0x9c + y)];
-                int16_t base = (int16_t)-aa1_rs(weights, here);
-                aa1_wr(weights, here, (uint16_t)base);
-                int16_t edge = random == 0 ? 0 : 9;
-                if (y == 0)
-                    edge = x == 0 ? 1 : x == 0x6f ? 3 : 2;
-                else if (y == 0x9b)
-                    edge = x == 0 ? 6 : x == 0x6f ? 8 : 7;
-                else if (x == 0)
-                    edge = 4;
-                else if (x == 0x6f)
-                    edge = 5;
-                uint32_t at = (uint16_t)(2 * aa1_rs(startTable, (uint16_t)(edge * 2)));
-                while (aa1_rs(dxTable, at) != -10) {
-                    int16_t nx = (int16_t)(x + aa1_rs(dxTable, at)), ny = (int16_t)(y + aa1_rs(dyTable, at));
-                    at += 2;
-                    uint32_t cell = (uint16_t)(nx * 0x138 + ny * 2);
-                    if (aa1_rd(weights, cell) == 0x7531)
-                        continue;
-                    uint8_t tile = terrain[(uint16_t)(nx * 0x9c + ny)];
-                    int16_t step = tile & 7;
-                    cost = step;
-                    int water = (current & 8) != 0, city = (current & 0x10) != 0;
-                    if (fromX == nx && fromY == ny) {
-                        if (status == 1 && !city && !(tile & 0x10) && (tile & 8) != (current & 8))
-                            continue;
-                        step = 1;
-                    } else if (status == 2) {
-                        if ((tile & 8) && !(tile & 0x10))
-                            step = 2;
-                        else
-                            step = step == 0 || step > 2 ? 2 : step;
-                    } else if (status == 0) {
-                        if (!(tile & 8) && !(tile & 0x80)) {
-                            aa1_wr(weights, cell, 0x7531);
-                            continue;
-                        }
-                    } else {
-                        if (!city && !(tile & 0x10) && (tile & 8) != (current & 8))
-                            continue;
-                        if (bonus != 0 && step > 2 && (((bonus & 1) && (tile & 0x20)) || ((bonus & 2) && (tile & 0x40))))
-                            step = 2;
-                        if ((!water || city) && (tile & 8) && !(tile & 0x10))
-                            step = (int16_t)(step + aa1_rs(seaPenalty, 0));
-                    }
-                    cost = step;
-                    int16_t weight = aa1_rs(weights, cell);
-                    int16_t magnitude = weight < 0 ? (int16_t)-weight : weight;
-                    if (magnitude > (int16_t)(base + step))
-                        aa1_wr(weights, cell, (uint16_t)(-base - step));
-                }
-                if (fromX == x && fromY == y && (bonus & 0x10) == 0)
-                    running = 0;
-            }
-        }
-        aa1_wr(radius, 0, (uint16_t)(ring + 1));
-        if (!touched) {
-            running = 0;
-            result = 0;
-        }
-    }
+    W2cBridge *b = w2c_bridgeReset();
+    W2cG4Image image = {0};
+    W2cMove m;
+    int16_t result;
+    (void)startTable;
+    (void)dxTable;
+    (void)dyTable;
+    image.weights = weights;
+    image.terrain = (uint8_t *)terrain;
+    image.radius = radius;
+    image.sea_penalty = (uint8_t *)seaPenalty;
+    image.ai_distance = (uint8_t *)aiDistance;
+    image.random_map = (uint8_t *)randomMap;
+    w2c_g4In(b, &image);
+    w2c_g4MoveIn(&m, move, NULL, 0);
+    result = w2c_doScan(&b->movement, &m, pass);
+    w2c_g4Out(b, &image);
     if (lastCost)
-        *lastCost = cost;
+        *lastCost = b->rules.last_neighbor_cost;
     return result;
 }

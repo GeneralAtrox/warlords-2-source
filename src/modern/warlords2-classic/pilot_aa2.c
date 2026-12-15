@@ -1,4 +1,5 @@
 #include "pilot_aa2.h"
+#include "path_cache.h"
 #include <math.h>
 
 /* 1.02 1a8b:0ae4 (direction_between): the compass direction from (x1,y1) to (x2,y2): 0 up, 1 up-right, 2 right,
@@ -17,13 +18,10 @@ int16_t w2c_lordsDirectionBlock(int16_t x1, int16_t y1, int16_t x2, int16_t y2)
 }
 
 /* 1.02 2012:1199 (map_distance_impl): the straight-line distance, the square root of dx*dx+dy*dy cut to a whole
-   number (the original's x87 code, fsqrt then a truncating __ftol). The differences are taken in 16 bits. */
+   number (the original's x87 code, fsqrt then a truncating __ftol). Runs the live w2c_lordsDistance. */
 int16_t w2c_lordsDistanceBlock(int16_t x1, int16_t y1, int16_t x2, int16_t y2)
 {
-    int16_t dx = (int16_t)(x1 - x2), dy = (int16_t)(y1 - y2);
-    double ax = (double)(int16_t)(dx < 0 ? -dx : dx), ay = (double)(int16_t)(dy < 0 ? -dy : dy);
-    double sum = ay * ay + ax * ax;
-    return (int16_t)(int32_t)sqrt(sum);
+    return w2c_lordsDistance(x1, y1, x2, y2);
 }
 
 /* 1.02 1a8b:0d1a (sea_change_spend_moves): over the eight selected-army far pointers (ds:0x5e3e, 4 bytes each, from

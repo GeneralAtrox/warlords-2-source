@@ -2,6 +2,7 @@
 #define WARLORDS2_CLASSIC_UI_KIT_H
 
 #include "font.h"
+#include "text_lookup.h"
 #include "ui_data.h"
 #include "w2_screen.h"
 
@@ -26,6 +27,7 @@ struct W2cUi {
     const char *install;
     W2cUiData data;
     W2cStrings strings, files, errors;
+    W2cText text;               /* lookups over the three tables, as 7ecb:052f */
     W2cFont fonts[3];           /* TEXT, CHANCE36, CHANCE17 as 78a8:0000 loads them */
     W2cImage pictures[W2C_PICTURES];
     W2cImage cursors;           /* STAND.PCK, twelve 16 by 16 cursors */

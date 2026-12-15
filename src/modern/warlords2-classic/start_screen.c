@@ -76,7 +76,7 @@ static int draw_panel(Start *s, int part)
 static void draw_title(Start *s)
 {
     W2cUi *ui = s->ui;
-    const char *text = s->game->random_map ? w2c_string(&ui->strings, RANDOM_TITLE_GROUP, 0)
+    const char *text = s->game->random_map ? w2c_getString(&ui->text, RANDOM_TITLE_GROUP, 0)
                                            : s->game->record.description;
     w2c_uiFill(ui, 336, 166, 248, 28, 3);
     if (text) w2c_uiTextCentred(ui, w2c_uiFont(ui, W2C_FONT_CHANCE17, 15, 0, 3), 460, 172, text);
@@ -235,7 +235,7 @@ static W2cStartResult run(Start *s)
 
 static W2Music *start_music(W2cUi *ui, W2Song *song)
 {
-    const char *folder = w2c_string(&ui->files, 7, 0), *name = w2c_string(&ui->files, 8, 0);
+    const char *folder = w2c_getFileString(&ui->text, 7, 0), *name = w2c_getFileString(&ui->text, 8, 0);
     char relative[64], path[600];
     if (!folder || !name) return NULL;
     snprintf(relative, sizeof(relative), "%sR%s", folder, name);

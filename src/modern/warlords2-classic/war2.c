@@ -106,6 +106,7 @@ static int start_screen(W2Screen *screen, const char *install, W2cScript *script
         fprintf(stderr, "Cannot read the start screen's data in %s.\n", install);
         return 1;
     }
+    ui.text.random = &game->random_state;
     ui.tick = w2c_scriptTick;
     ui.tick_context = script;
     ui.stop_ms = (script->last_ms > w2_screenMillis(screen) ? script->last_ms : w2_screenMillis(screen)) + 500;

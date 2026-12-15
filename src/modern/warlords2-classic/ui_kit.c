@@ -285,8 +285,11 @@ int w2c_uiOpen(W2cUi *ui, W2Screen *screen, const char *install)
     int ok = w2c_loadStrings(&ui->strings, install, "STRING.DAT") &&
              w2c_loadStrings(&ui->files, install, "FILE.DAT") &&
              w2c_loadStrings(&ui->errors, install, "ERROR.DAT") && w2c_loadUiData(&ui->data, install);
+    ui->text.tables[W2C_TEXT_STRING] = &ui->strings;
+    ui->text.tables[W2C_TEXT_FILE] = &ui->files;
+    ui->text.tables[W2C_TEXT_ERROR] = &ui->errors;
     for (int i = 0; ok && i < 3; ++i) ok = w2c_loadFont(&ui->fonts[i], install, fonts[i]);
-    const char *stand = ok ? w2c_string(&ui->files, 24, 0) : NULL;
+    const char *stand = ok ? w2c_getFileString(&ui->text, 24, 0) : NULL;
     ok = ok && stand && w2c_loadImage(&ui->cursors, install, stand);
     if (ok) load_ding(ui);
     else w2c_uiClose(ui);

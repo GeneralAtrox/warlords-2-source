@@ -39,4 +39,11 @@ void w2c_g5LinksIn(W2cG5 *g, const uint8_t *links);
 void w2c_g5WordsIn(int16_t *out, const uint8_t *p, int count);
 void w2c_g5WordsOut(uint8_t *p, const int16_t *in, int count);
 
+/* Only the tile words under the loaded cities, from a map block laid out as the original's (112 words a row). */
+void w2c_g5CityTiles(W2cG5 *g, const uint8_t *map);
+/* Writes the loaded records back to a raw block (no count word). */
+void w2c_g5CitiesRawOut(W2cG5 *g, uint8_t *records);
+/* City records with no count word in front (3c04:0x157d), count of them. */
+void w2c_g5CitiesRaw(W2cG5 *g, const uint8_t *records, int count);
+
 #endif

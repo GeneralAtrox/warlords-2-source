@@ -111,7 +111,7 @@ void w2c_computerProductionBlock(const uint8_t *hidden, const uint8_t *cityCount
                                  const uint8_t *traits, const uint8_t *timeWeight, const uint8_t *strengthWeight,
                                  const uint8_t *movementWeight)
 {
-    w2c_refreshPlanSuppliersBlock(cityCount, cities, side, ai);
+    w2c_refreshPlanSuppliersBlock(cityCount, cities, side, ai, traits, enhanced);
     if (rd(hidden, 0) != 0)
         W2C_CALL(w2c_hiddenMapUpdateBlocksy)();
     for (int16_t si = (int16_t)rd(cityCount, 0); si-- > 0;) {

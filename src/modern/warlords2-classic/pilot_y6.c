@@ -1,4 +1,6 @@
 #include "pilot_y.h"
+#include "image_bridge_g5.h"
+#include <string.h>
 
 W2C_CALLEE(int16_t, w2c_diceBlocks, (int16_t count, int16_t faces, int16_t adjustment));
 
@@ -51,24 +53,24 @@ void w2c_markRichSitesBlock(const uint8_t *siteCount, uint8_t *sites, const uint
 
 W2C_CALLEE(void, w2c_selectPlanSuppliersBlocksy, (int16_t plan));
 
-/* 1.02 5f19:0aed (FUN_5f19_0aed): each of the current side's cities (owner byte +0x15 against word 3c04:0x110)
-   whose AI state (byte +0x56 + city of the AI block, far pointer ds:0x40ee) is 6 gets state 8 and its vector flag
-   word +0x31 cleared; then each of plans 3..0 whose word at +0x24c + plan * 0x5c is nonzero is handed to
-   selectPlanSuppliers (5f19:0b72), an original callee. */
-void w2c_refreshPlanSuppliersBlock(const uint8_t *cityCount, uint8_t *cities, const uint8_t *side, uint8_t *ai)
+/* 1.02 5f19:0aed (FUN_5f19_0aed): runs the live w2c_refreshPlanSuppliers for the side at 3c04:0x110 (the AI record
+   is that side's). The city records start at 3c04:0x157d; the unit table is at ds:0x45c4 and the enhanced words at
+   3c04:0xf0, which the supplier choice reads. */
+void w2c_refreshPlanSuppliersBlock(const uint8_t *cityCount, uint8_t *cities, const uint8_t *side, uint8_t *ai,
+                                   const uint8_t *types, const uint8_t *enhanced)
 {
-    for (int16_t cx = (int16_t)rd(cityCount, 0); cx-- > 0;) {
-        uint8_t *c = cities + (uint16_t)(cx * 0x41);
-        if ((int8_t)c[0x15] != (int16_t)rd(side, 0))
-            continue;
-        if (ai[0x56 + cx] != 6)
-            continue;
-        ai[0x56 + cx] = 8;
-        wr(c, 0x31, 0);
-    }
-    for (int16_t si = 3; si >= 0; --si)
-        if (rd(ai, (uint16_t)(0x24c + si * 0x5c)) != 0)
-            W2C_CALL(w2c_selectPlanSuppliersBlocksy)(si);
+    W2cG5 *g = w2c_g5Reset();
+    int me = (int)rd(side, 0) & 7;
+    int count = (int)rd(cityCount, 0);
+    w2c_g5CitiesRaw(g, cities, 100);
+    g->b->rules.city_count = (int16_t)(count > 100 ? 100 : count);
+    memcpy(g->b->traits, types, 60);
+    w2c_g5WordsIn(g->b->turn.enhanced, enhanced, 8);
+    w2c_g5PlayerIn(g, me, ai);
+    g->b->rules.current_side = me;
+    w2c_refreshPlanSuppliers(&g->b->turn);
+    w2c_g5PlayerOut(g, me, ai);
+    w2c_g5CitiesRawOut(g, cities);
 }
 
 /* 1.02 6bd8:00cc (setup_garrisons): for each city (from the last) standing on a city tile: a neutral one (owner 15)

@@ -1,3 +1,5 @@
+#include "image_bridge_g5.h"
+#include <string.h>
 #include "pilot_ab1.h"
 
 #include "pilot_i.h"
@@ -47,27 +49,14 @@ static uint16_t terrainAt(int16_t x, int16_t y)
     return (uint16_t)((uint16_t)(y * 0xe0) + (uint16_t)(x * 2));
 }
 
-/* 1.02 623c:1ae9 (choose_city_production_slot): the first empty production slot (type byte 0xff) of the city, else
-   the slot whose strength byte (+0x1e, signed), less than 2 more for a type whose table byte +5 (ds:0x45c9) is 1, is
-   lowest and below 10; -1 when none qualifies. The unit table is the 6-byte rows at ds:0x45c4. */
+/* 1.02 623c:1ae9 (choose_city_production_slot): runs the live w2c_replacementProductionSlot on the city table at
+   3c04:0x157b and the unit table (6-byte rows) at ds:0x45c4. */
 int16_t w2c_replacementProductionSlotBlock(int16_t city, const uint8_t *cities, const uint8_t *unitTable)
 {
-    int16_t first = -1, best = -1, lowest = 10;
-    for (int16_t slot = 0; slot < 4; slot++) {
-        uint8_t type = cities[cityAt(city, (uint16_t)(0x18 + slot))];
-        if (type == 0xff) {
-            first = slot;
-            break;
-        }
-        int16_t strength = (int8_t)cities[cityAt(city, (uint16_t)(0x20 + slot))];
-        if (unitTable[(uint16_t)((int16_t)(int8_t)type * 6 + 5)] == 1)
-            strength = (int16_t)(strength + 2);
-        if (strength < lowest) {
-            lowest = strength;
-            best = slot;
-        }
-    }
-    return first == -1 ? best : first;
+    W2cG5 *g = w2c_g5Reset();
+    w2c_g5CitiesIn(g, cities, 4);
+    memcpy(g->b->traits, unitTable, 174);
+    return (int16_t)w2c_replacementProductionSlot(&g->b->turn, city);
 }
 
 /* 1.02 623c:16ae (has_nearby_tile_with_flag_0x20): 1 when a map cell in the 3x3 area around (x, y) that lies on the

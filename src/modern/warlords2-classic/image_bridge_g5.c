@@ -63,15 +63,18 @@ void w2c_g5CitiesIn(W2cG5 *g, const uint8_t *table, int records)
     memcpy(copy, table, 2u + (unsigned)W2C_BRIDGE_CITY * (unsigned)n);
     w2c_bridgePut(copy, 0, (int16_t)n);
     w2c_bridgeCitiesIn(g->b, copy);
-    g->b->rules.city_count = count;
+    g->b->rules.city_count = count < 0 ? 0 : count > n ? n : count;
     g->records = n;
     memcpy(g->nw.region, g->b->region, sizeof(g->nw.region));
 }
 
 void w2c_g5CitiesOut(W2cG5 *g, uint8_t *table)
 {
+    int16_t count = g->b->rules.city_count;
     memcpy(g->b->region, g->nw.region, sizeof(g->nw.region));
+    g->b->rules.city_count = (int16_t)g->records;
     w2c_bridgeCitiesOut(g->b, table);
+    g->b->rules.city_count = count;
 }
 
 void w2c_g5MapWords(W2cG5 *g, const uint8_t *map, int words)
@@ -98,3 +101,30 @@ void w2c_g5LinksIn(W2cG5 *g, const uint8_t *links)
 void w2c_g5WordsIn(int16_t *out, const uint8_t *p, int count) { words_in(out, p, count); }
 
 void w2c_g5WordsOut(uint8_t *p, const int16_t *in, int count) { words_out(p, in, count); }
+
+void w2c_g5CityTiles(W2cG5 *g, const uint8_t *map)
+{
+    for (int i = 0; i < g->records; ++i) {
+        W2cPoint p = g->b->cities[i].position;
+        if (p.x < 0 || p.x >= W2C_MAP_WIDTH || p.y < 0 || p.y >= W2C_MAP_HEIGHT)
+            continue;
+        g->b->tiles[p.y * W2C_MAP_WIDTH + p.x] = (uint16_t)w2c_bridgeWord(map, 2u * (unsigned)(p.y * W2C_MAP_WIDTH + p.x));
+    }
+}
+
+void w2c_g5CitiesRaw(W2cG5 *g, const uint8_t *records, int count)
+{
+    static uint8_t table[2 + W2C_BRIDGE_CITY * W2C_GAME_CITIES];
+    int n = count < 0 ? 0 : count > W2C_GAME_CITIES ? W2C_GAME_CITIES : count;
+    w2c_bridgePut(table, 0, (int16_t)n);
+    memcpy(table + 2, records, (size_t)W2C_BRIDGE_CITY * (size_t)n);
+    w2c_g5CitiesIn(g, table, n);
+}
+
+void w2c_g5CitiesRawOut(W2cG5 *g, uint8_t *records)
+{
+    static uint8_t table[2 + W2C_BRIDGE_CITY * W2C_GAME_CITIES];
+    memcpy(table + 2, records, (size_t)W2C_BRIDGE_CITY * (size_t)g->records);
+    w2c_g5CitiesOut(g, table);
+    memcpy(records, table + 2, (size_t)W2C_BRIDGE_CITY * (size_t)g->records);
+}

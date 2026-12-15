@@ -24,5 +24,5 @@ void w2c_evaluateComputerCitiesBlock(int16_t side, const uint8_t *enabled, const
                                      const uint8_t *seen, uint8_t *ai, const uint8_t *links);
 void w2c_prepareComputerCitiesBlock(const uint8_t *side, const uint8_t *enabled, const uint8_t *enabled2,
                                     const uint8_t *cities, uint8_t *ai, uint8_t *turnTable);
-void w2c_vectorPlanProductionBlock(const uint8_t *side, const uint8_t *cities, uint8_t *ai);
+void w2c_vectorPlanProductionBlock(const uint8_t *side, uint8_t *cities, uint8_t *ai);
 #endif

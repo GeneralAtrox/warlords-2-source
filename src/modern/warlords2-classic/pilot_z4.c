@@ -133,29 +133,16 @@ void w2c_prepareComputerCitiesBlock(const uint8_t *side, const uint8_t *enabled,
     zPut(turnTable, (uint16_t)(me * 2), g->ai.side_policy[me]);
 }
 
-/* 1.02 5db9:085f (ai_vectoring): for each plan record (0x5c bytes from ai+0x24c, count at +0x24a) that is in
-   use and whose destination city (+0x250) belongs to the current side: the destination goes to state 7 and every
-   one of the record's four cities (+0x252..) in state 6 is vectored to it. */
-void w2c_vectorPlanProductionBlock(const uint8_t *side, const uint8_t *cities, uint8_t *ai)
+/* 1.02 5db9:085f (ai_vectoring): runs the live w2c_vectorPlanProduction for the side at 3c04:0x110 (the AI record is
+   that side's); the cities' vector fields are written back. */
+void w2c_vectorPlanProductionBlock(const uint8_t *side, uint8_t *cities, uint8_t *ai)
 {
-    uint16_t i = zWord(ai, 0x24a);
-    while (i-- != 0) {
-        uint16_t rec = (uint16_t)(i * 0x5c);
-        int16_t dest, k;
-        if (zWord(ai, (uint16_t)(rec + 0x24c)) == 0)
-            continue;
-        dest = zSWord(ai, (uint16_t)(rec + 0x250));
-        if (dest == -1)
-            continue;
-        if (OWNER(cities, dest) != zSWord(side, 0))
-            continue;
-        ai[(uint16_t)(dest + 0x56)] = 7;
-        for (k = 3; k >= 0; k--) {
-            int16_t city = zSWord(ai, (uint16_t)(rec + 0x252 + k * 2));
-            if (city == -1)
-                continue;
-            if (ai[(uint16_t)(city + 0x56)] == 6)
-                W2C_CALL(w2c_vectorCityToBlocks)(city, dest);
-        }
-    }
+    W2cG5 *g = w2c_g5Reset();
+    int me = zSWord(side, 0) & 7;
+    w2c_g5CitiesIn(g, cities, 8);
+    w2c_g5PlayerIn(g, me, ai);
+    g->b->rules.current_side = me;
+    w2c_vectorPlanProduction(&g->b->turn);
+    w2c_g5PlayerOut(g, me, ai);
+    w2c_g5CitiesOut(g, cities);
 }

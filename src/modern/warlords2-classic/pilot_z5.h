@@ -12,9 +12,9 @@
    terrain class table at 3c04:0x710. */
 int16_t w2c_canSupplyPlanBlock(int16_t city, int16_t third, const uint8_t *ai);
 int16_t w2c_armySlotForPlanBlock(int16_t city, int16_t *slot, const uint8_t *cities, const uint8_t *ai,
-                                 const uint8_t *types);
+                                 const uint8_t *types, const uint8_t *side, const uint8_t *enhanced);
 void w2c_selectPlanSuppliersBlock(int16_t plan, uint8_t *ai, const uint8_t *cities, const uint8_t *side,
-                                  const uint8_t *types);
+                                  const uint8_t *types, const uint8_t *enhanced);
 void w2c_collectComputerHeroesBlock(uint8_t *out, uint8_t *ai, const uint8_t *armyCount, uint8_t *armies,
                                     const uint8_t *map, const uint8_t *cls, const uint8_t *cities,
                                     const uint8_t *sites, const uint8_t *side, const uint8_t *items,

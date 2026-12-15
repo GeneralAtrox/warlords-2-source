@@ -1,5 +1,6 @@
 #include <string.h>
 #include "pilot_y.h"
+#include "image_bridge_g4.h"
 
 W2C_CALLEE(int16_t, w2c_cityAtTileBlocks, (int16_t x, int16_t y));
 W2C_CALLEE(int16_t, w2c_diceBlocks, (int16_t count, int16_t faces, int16_t adjustment));
@@ -15,34 +16,17 @@ static void wr(uint8_t *b, uint32_t at, uint16_t v) { b[at] = (uint8_t)v; b[at +
    +0x15 and byte +0x2f = 15) and its four map tiles get the ruin pictures, 0xa0 + 2 * old owner (+0x10 below, +1 right,
    +0x11 both) in their first bytes; its vector flag (+0x31) is cleared, and every city vectored at it (flag set,
    target x and y words +0x33, +0x35 equal to its position) loses its production (+0x2d = 0, +0x2c = 0xff, vector
-   cleared). Returns the city's index. */
+   cleared). Returns the city's index. Runs the live w2c_makeCityRuins on the city found by the original cityAt. */
 int16_t w2c_makeCityRuinsBlock(int16_t x, int16_t y, const uint8_t *cityCount, uint8_t *cities, uint8_t *tiles)
 {
     int16_t si = W2C_CALL(w2c_cityAtTileBlocks)(x, y);
-    uint8_t *c = cities + (uint16_t)(si * 0x41);
-    int16_t ruin = (int16_t)((int8_t)c[0x15] * 2 + 0xa0);
-    int16_t cx = (int16_t)rd(c, 0), di = (int16_t)rd(c, 2);
-    c[0x15] = 0xf;
-    c[0x2f] = 0xf;
-    uint16_t at = (uint16_t)(di * 0xe0 + cx * 2);
-    tiles[at] = (uint8_t)ruin;
-    tiles[(uint16_t)(at + 0xe0)] = (uint8_t)(ruin + 0x10);
-    tiles[(uint16_t)(at + 2)] = (uint8_t)(ruin + 1);
-    tiles[(uint16_t)(at + 0xe2)] = (uint8_t)(ruin + 0x11);
-    if (rd(c, 0x31) != 0)
-        wr(c, 0x31, 0);
-    for (int16_t i = 0; (int16_t)rd(cityCount, 0) > i; ++i) {
-        uint8_t *o = cities + (uint16_t)(i * 0x41);
-        if (rd(o, 0x31) == 0)
-            continue;
-        if (rd(o, 0x33) != rd(c, 0) || rd(o, 0x35) != rd(c, 2))
-            continue;
-        o[0x2d] = 0;
-        wr(o, 0x35, 0);
-        wr(o, 0x33, 0);
-        wr(o, 0x31, 0);
-        o[0x2c] = 0xff;
-    }
+    W2cBridge *b = w2c_bridgeReset();
+    W2cTurn *turn = w2c_g4Turn(b, NULL);
+    w2c_g4CitiesIn(b, cityCount, cities, 10);
+    w2c_bridgeMapIn(b, tiles, W2C_MAP_HEIGHT);
+    w2c_makeCityRuins(turn, si);
+    w2c_g4CitiesOut(b, cities, 10);
+    w2c_g4TilesOut(b, tiles);
     return si;
 }
 

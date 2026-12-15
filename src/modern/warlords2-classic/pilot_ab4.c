@@ -36,31 +36,37 @@ static void refreshCityDialog(void)
    takes the first holding fewer than 8 armies. Otherwise, when nearby is set, rolls up to 20 tiles within one
    step of the city (dice 1d3-2 each way) until one has bit 4 of the tile's attribute byte clear. Returns 1 when
    a tile was found; *x and *y are written for every tile tried by the roll. */
-int16_t w2c_cityFreeTileBlock(W2cRandom *r, int16_t city, int16_t nearby, int16_t *x, int16_t *y,
-                              const uint8_t *cities, const uint8_t *deltas, const uint8_t *terrain)
-{
-    const uint8_t *c = cities + (uint16_t)(city * 0x41);
-    int16_t counts[4];
-    int16_t found = 0, tries = 0;
+static const int8_t noStrength[9 * 29];
+static W2cRandom *freeTileRandom;
 
-    for (int16_t i = 0; i < 4; i++) {
-        int16_t tx = (int16_t)(w16(c, 0) + w16(deltas, (uint16_t)(i * 2)));
-        int16_t ty = (int16_t)(w16(c, 2) + w16(deltas, (uint16_t)(8 + i * 2)));
-        W2C_CALL(w2c_armiesAtTileBlocksab4)(tx, ty, &counts[i]);
-        if (counts[i] < 8) {
-            *x = tx;
-            *y = ty;
-            return 1;
-        }
-    }
-    if (nearby == 0)
-        return 0;
-    while (found == 0 && tries < 0x14) {
-        *x = (int16_t)(w16(c, 0) + W2C_ROLL(r, 1, 3, -2));
-        *y = (int16_t)(w16(c, 2) + W2C_ROLL(r, 1, 3, -2));
-        found = ((terrain[(uint16_t)((uint16_t)(*y * 0xe0) + (uint16_t)(*x * 2) + 1)] >> 4) & 1) == 0;
-        tries++;
-    }
+/* The live recruiting rolls, as the original does them: the original dice (W2C_ROLL) for 1d3-2. */
+static int16_t recruitService(W2cTurn *turn, W2cTurnEvent event, int16_t arg)
+{
+    (void)turn;
+    return event == W2C_ROLL_RECRUIT_OFFSET ? W2C_ROLL(freeTileRandom, 1, arg, -2) : 0;
+}
+
+int16_t w2c_cityFreeTileBlock(W2cRandom *r, int16_t city, int16_t nearby, int16_t *x, int16_t *y,
+                              const uint8_t *cities, const uint8_t *deltas, const uint8_t *terrain,
+                              const uint8_t *armies, const uint8_t *armyCount, uint8_t *list)
+{
+    W2cBridge *b = w2c_bridgeReset();
+    W2cPoint tile;
+    int16_t found;
+    (void)deltas;
+    w2c_g1CitiesIn(b, (int16_t)(city + 1), cities);
+    w2c_g1TilesIn(b, terrain, W2C_GAME_CELLS);
+    w2c_bridgeArmiesIn(b, 1000, armies);
+    b->world.army_count = w2c_bridgeWord(armyCount, 0);
+    b->world.strength = noStrength; /* only picks the best army of a tile, which these twins do not return */
+    freeTileRandom = r;
+    b->turn.service = recruitService;
+    tile.x = *x;
+    tile.y = *y;
+    found = w2c_cityFreeTile(&b->turn, city, nearby, &tile);
+    *x = tile.x;
+    *y = tile.y;
+    w2c_g1ArmyList(b, list);
     return found;
 }
 

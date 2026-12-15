@@ -14,4 +14,7 @@ void w2c_g1CitiesOut(const W2cBridge *b, uint8_t *records);
 /* Site records (31 bytes each) without the count word that precedes them at 3c04:0x80f. */
 void w2c_g1SitesIn(W2cBridge *b, int16_t count, const uint8_t *records);
 
+/* The eight far pointers (offset, segment 0x1e1d) of the armies armies_at_tile listed last (ds:0x5e1e), zero when none. */
+void w2c_g1ArmyList(const W2cBridge *b, uint8_t *list);
+
 #endif

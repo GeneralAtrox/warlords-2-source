@@ -48,3 +48,13 @@ void w2c_g1SitesIn(W2cBridge *b, int16_t count, const uint8_t *records)
     memcpy(site_table + 2, records, (size_t)n * SITE_BYTES);
     w2c_bridgeSitesIn(b, site_table);
 }
+
+void w2c_g1ArmyList(const W2cBridge *b, uint8_t *list)
+{
+    for (int i = 0; i < 8; ++i) {
+        const W2cSelectedArmy *a = b->world.tile_armies[i];
+        unsigned at = a ? (unsigned)(a - b->armies) * W2C_BRIDGE_ARMY + 0x8880u : 0;
+        w2c_bridgePut(list, 4u * (unsigned)i, (int16_t)at);
+        w2c_bridgePut(list, 4u * (unsigned)i + 2, a ? (int16_t)0x1e1d : 0);
+    }
+}

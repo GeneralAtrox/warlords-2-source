@@ -1,4 +1,5 @@
 #include "pilot_aa3.h"
+#include "image_bridge_b.h"
 #include "image_bridge_g1.h"
 #include "startup.h"
 #include <string.h>
@@ -53,12 +54,12 @@ int16_t w2c_avoidHumanConflictBlock(int16_t opponent, const uint8_t *enabled, co
                                     const uint8_t *levels, const uint8_t *side, const uint8_t *active,
                                     const uint8_t *diplomacy, const uint8_t *policy)
 {
-    int16_t result = 0;
-    if (word16(enabled, 0) == 0 || word16(ai, 0x38) == 0 || word16(levels, (uint16_t)(word16(side, 0) * 2)) == 0)
-        return 0;
-    for (int16_t i = 7; i >= 0; --i)
-        if (word16(active, (uint16_t)(i * 2)) != 0 && word16(levels, (uint16_t)(i * 2)) == 0 &&
-            (diplomacy[opponent * 8 + i] & 3) == 2 && word16(policy, (uint16_t)(i * 2)) != 0)
-            result = 1;
-    return result;
+    int me = word16(side, 0) & 7;
+    W2cG5 *g = w2c_bPlayerIn(me, ai, 0x40);
+    g->nw.diplomacy_enabled = (int16_t)word16(enabled, 0);
+    w2c_g5WordsIn(g->b->turn.levels, levels, 8);
+    w2c_g5WordsIn(g->b->turn.active, active, 8);
+    w2c_g5WordsIn(g->ai.side_policy, policy, 8);
+    memcpy(g->b->diplomacy, diplomacy, 64);
+    return (int16_t)w2c_avoidHumanConflict(&g->b->turn, opponent);
 }

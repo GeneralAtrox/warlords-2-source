@@ -79,12 +79,11 @@ void w2c_quickCityAttacksBlock(uint8_t *scratch, const uint8_t *side, const uint
 int16_t w2c_findEnemyStrongholdBlock(W2cRandom *r, int16_t opponent, const uint8_t *cities, const uint8_t *nbr);
 void w2c_traceAssaultRoutesBlock(int16_t origin, const uint8_t *cityCount, uint8_t *routes, const uint8_t *nbr);
 void w2c_planAssaultMarchBlock(int16_t slot, uint8_t *ai, const uint8_t *cities, const uint8_t *nbr);
-int16_t w2c_pickAssaultOpponentBlock_0e04(W2cRandom *r, const uint8_t *side, const uint8_t *sideTypes,
-                                          const uint8_t *personality, const uint8_t *flag116,
-                                          const uint8_t *flag128, const uint8_t *present, const uint8_t *sides,
-                                          const uint8_t *dipScore, const uint8_t *relations,
-                                          const uint8_t *cities, const uint8_t *ai, const uint8_t *nbr,
-                                          const uint8_t *turn);
+int16_t w2c_pickAssaultOpponentBlock(W2cRandom *r, const uint8_t *side, const uint8_t *sideTypes,
+                                     const uint8_t *personality, const uint8_t *flag116, const uint8_t *flag11c,
+                                     const uint8_t *flag128, const uint8_t *present, const uint8_t *sides,
+                                     const uint8_t *dipScore, const uint8_t *relations, const uint8_t *cities,
+                                     const uint8_t *ai, const uint8_t *allowed, const uint8_t *turn);
 int16_t w2c_computerCanSearchSiteBlock(int16_t site, int16_t army, const uint8_t *sites, const uint8_t *map,
                                        const uint8_t *classes, const uint8_t *turn, const uint8_t *vis);
 int16_t w2c_chooseComputerHeroGoalBlock(W2cRandom *r, int16_t slot, const uint8_t *targets, const uint8_t *ai);

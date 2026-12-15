@@ -7,7 +7,13 @@ static const W2cSearch *map_of(const W2cTurn *turn)
     return turn->world->selection->movement->search;
 }
 
-static int avoid_human_conflict(const W2cTurn *turn, int opponent)
+/* The owner of `city`; for -1 the original reads the byte before the first city record, diplomacy byte 0x16. */
+static int owner_of(const W2cTurn *turn, int city)
+{
+    return city >= 0 ? map_of(turn)->cities[city].owner : (int8_t)turn->diplomacy[0x16];
+}
+
+int w2c_avoidHumanConflict(const W2cTurn *turn, int opponent)
 {
     int side = map_of(turn)->current_side;
     const W2cComputer *ai = turn->computer;
@@ -49,15 +55,15 @@ int w2c_pickAssaultOpponent(const W2cTurn *turn)
         }
     }
     int capital = w2c_getCityAt(turn, turn->capitol[side]);
-    int occupier = capital >= 0 ? map->cities[capital].owner : 15;
-    if (occupier < 8 && occupier != side)
+    int occupier = owner_of(turn, capital);
+    if ((unsigned)occupier < 8 && occupier != side)
         score[occupier] += 20;
     int rivals = 0, declared = 0;
     for (int i = 8; i-- > 0;) {
         if (owned[i]) {
             rivals += i != side;
             int rival_capital = w2c_getCityAt(turn, turn->capitol[i]);
-            owns_capital[i] = rival_capital >= 0 && map->cities[rival_capital].owner == side;
+            owns_capital[i] = owner_of(turn, rival_capital) == side;
         }
         if (turn->active[i] && i != side && (turn->diplomacy[side * 8 + i] & 12) == 8)
             declared = 1;
@@ -84,7 +90,7 @@ int w2c_pickAssaultOpponent(const W2cTurn *turn)
                      preference + resentment / 8 + abs(owned[side] - owned[i]) / 4;
         int rank = (int16_t)(uint16_t)value;
         if (!owned[i] || i == side || (turn->active[i] && turn->levels[i] && (human_war[side] || human_war[i])) ||
-            avoid_human_conflict(turn, i) || (declared && !(turn->diplomacy[side * 8 + i] & 12)) ||
+            w2c_avoidHumanConflict(turn, i) || (declared && !(turn->diplomacy[side * 8 + i] & 12)) ||
             (!active && !seen[i]) ||
             (w2c_gameTurn(turn) < opening && !(uint16_t)((uint16_t)record[2][i] + (uint16_t)record[4][i])) ||
             (rivals > 1 && owned[i] / 4 < plans[i]))
@@ -94,7 +100,7 @@ int w2c_pickAssaultOpponent(const W2cTurn *turn)
             chosen = i;
         }
     }
-    if (occupier < 8 && occupier != side) {
+    if ((unsigned)occupier < 8 && occupier != side) {
         /* The capital override checks the first plan-count entries of the
          * rival campaign counters against the occupier's side number. */
         int blocked = 0;
@@ -127,12 +133,7 @@ static int find_enemy_stronghold(const W2cTurn *turn, int opponent)
     return chosen;
 }
 
-typedef struct {
-    uint8_t reached[100];
-    int16_t cost[100];
-} AssaultRoutes;
-
-static void trace_assault_routes(const W2cTurn *turn, int origin, AssaultRoutes *routes)
+void w2c_traceAssaultRoutes(const W2cTurn *turn, int origin, W2cAssaultRoutes *routes)
 {
     int cities = map_of(turn)->city_count;
     uint8_t expanded[100] = {0};
@@ -151,7 +152,7 @@ static void trace_assault_routes(const W2cTurn *turn, int origin, AssaultRoutes 
             int cost = routes->cost[city];
             for (int i = 6; i-- > 0;) {
                 int next = turn->world_map->neighbour[city][i];
-                if (next >= cities)
+                if (next == 0xff)
                     continue;
                 int travel = cost + turn->world_map->cost[city][i];
                 if (!routes->reached[next] || travel < routes->cost[next]) {
@@ -163,8 +164,8 @@ static void trace_assault_routes(const W2cTurn *turn, int origin, AssaultRoutes 
     } while (changed);
 }
 
-static int select_assault_objectives(const W2cTurn *turn, int stronghold, int opponent, W2cAIPlan *plan,
-                                    AssaultRoutes *routes)
+int w2c_selectAssaultObjectives(const W2cTurn *turn, int stronghold, int opponent, W2cAIPlan *plan,
+                                W2cAssaultRoutes *routes)
 {
     const W2cSearch *map = map_of(turn);
     const W2cAIPlayer *player = &turn->computer->player[map->current_side];
@@ -200,15 +201,15 @@ static int can_rally(const W2cAIPlayer *player, int city)
     return role == 4 || role == 5 || role == 6 || role == 8 || role == 14;
 }
 
-static int choose_assault_rally(const W2cTurn *turn, int opponent, W2cAIPlan *plan)
+int w2c_chooseAssaultRally(const W2cTurn *turn, int opponent, W2cAIPlan *plan)
 {
     const W2cSearch *map = map_of(turn);
     const W2cAIPlayer *player = &turn->computer->player[map->current_side];
     int stronghold = find_enemy_stronghold(turn, opponent);
     if (stronghold < 0)
         return -1;
-    AssaultRoutes routes;
-    trace_assault_routes(turn, stronghold, &routes);
+    W2cAssaultRoutes routes;
+    w2c_traceAssaultRoutes(turn, stronghold, &routes);
     int best = 10000, chosen = -1;
     for (int city = map->city_count; city-- > 0;) {
         if (map->cities[city].owner == map->current_side && can_rally(player, city) &&
@@ -218,8 +219,8 @@ static int choose_assault_rally(const W2cTurn *turn, int opponent, W2cAIPlan *pl
         }
     }
     if (chosen != -1) {
-        trace_assault_routes(turn, chosen, &routes);
-        return select_assault_objectives(turn, stronghold, opponent, plan, &routes) ? chosen : -1;
+        w2c_traceAssaultRoutes(turn, chosen, &routes);
+        return w2c_selectAssaultObjectives(turn, stronghold, opponent, plan, &routes) ? chosen : -1;
     }
     if (player->flags[stronghold] & 1)
         return -1;
@@ -241,9 +242,10 @@ static int choose_assault_rally(const W2cTurn *turn, int opponent, W2cAIPlan *pl
     return chosen;
 }
 
-static int roll_assault_policy(const W2cTurn *turn, const W2cAIPlayer *player)
+void w2c_rollAssaultPolicy(W2cTurn *turn, int slot)
 {
     int side = map_of(turn)->current_side;
+    W2cAIPlayer *player = &turn->computer->player[side];
     int personality = turn->computer->personality[side];
     int base = (int16_t)(uint16_t)((long)player->settings[1] * player->settings[0x2c / 2]);
     if (!turn->levels[side])
@@ -254,10 +256,44 @@ static int roll_assault_policy(const W2cTurn *turn, const W2cAIPlayer *player)
         if (i == 1 && turn->gold[side] < 100)
             base += player->settings[0x36 / 2];
         int chance = player->settings[0x26 / 2 + i];
-        if (chance && w2c_dice(turn->computer->random, 1, 1000, 0) < (int16_t)(uint16_t)(chance + base))
-            return 1 << i;
+        if (chance && w2c_dice(turn->computer->random, 1, 1000, 0) < (int16_t)(uint16_t)(chance + base)) {
+            player->plans[slot].flags = (int16_t)(1 << i);
+            return;
+        }
     }
-    return 0;
+    player->plans[slot].flags = 0;
+}
+
+/* Releases `city` from the donor lists of the active plans and stops the vector that fed them. */
+void w2c_releaseRallyDonors(W2cTurn *turn, int city)
+{
+    W2cAIPlayer *player = &turn->computer->player[map_of(turn)->current_side];
+    for (int i = player->plan_count; i-- > 0;)
+        if (player->plans[i].active)
+            for (int j = 4; j-- > 0;)
+                if (player->plans[i].donor[j] == city) {
+                    player->plans[i].donor[j] = -1;
+                    turn->production[city].vectoring = 0;
+                }
+}
+
+/* Each objective's priority: how many of its neighbours the plan's opponent holds. */
+void w2c_planAssaultMarch(W2cTurn *turn, int slot)
+{
+    const W2cSearch *map = map_of(turn);
+    W2cAIPlan *plan = &turn->computer->player[map->current_side].plans[slot];
+    for (int i = 0; i < 6; ++i) {
+        int city = plan->objectives[i];
+        if (city == -1)
+            continue;
+        int priority = 0;
+        for (int j = 6; j-- > 0;) {
+            int neighbor = turn->world_map->neighbour[city][j];
+            if (neighbor != 0xff && map->cities[neighbor].owner == plan->opponent)
+                ++priority;
+        }
+        plan->objective_priority[i] = (int16_t)priority;
+    }
 }
 
 void w2c_createAssaultPlan(W2cTurn *turn)
@@ -283,7 +319,7 @@ void w2c_createAssaultPlan(W2cTurn *turn)
     int opponent = w2c_pickAssaultOpponent(turn);
     if (opponent == -1)
         return;
-    int rally = choose_assault_rally(turn, opponent, plan);
+    int rally = w2c_chooseAssaultRally(turn, opponent, plan);
     if (rally == -1) {
         w2c_clearAssaultPlan(turn, slot);
         return;
@@ -292,26 +328,9 @@ void w2c_createAssaultPlan(W2cTurn *turn)
     plan->opponent = (int16_t)opponent;
     plan->target = (int16_t)rally;
     player->role[rally] = 7;
-    plan->flags = (int16_t)roll_assault_policy(turn, player);
+    w2c_rollAssaultPolicy(turn, slot);
     turn->diplomacy[side * 8 + opponent] = (turn->diplomacy[side * 8 + opponent] & 0xf3) | 8;
-    for (int i = player->plan_count; i-- > 0;)
-        if (player->plans[i].active)
-            for (int j = 4; j-- > 0;)
-                if (player->plans[i].donor[j] == rally) {
-                    player->plans[i].donor[j] = -1;
-                    turn->production[rally].vectoring = 0;
-                }
-    for (int i = 0; i < 6; ++i) {
-        int city = plan->objectives[i];
-        if (city == -1)
-            continue;
-        int priority = 0;
-        for (int j = 6; j-- > 0;) {
-            int neighbor = turn->world_map->neighbour[city][j];
-            if (neighbor < map->city_count && map->cities[neighbor].owner == opponent)
-                ++priority;
-        }
-        plan->objective_priority[i] = (int16_t)priority;
-    }
+    w2c_releaseRallyDonors(turn, rally);
+    w2c_planAssaultMarch(turn, slot);
     w2c_reviewAssaultSuppliers(turn);
 }

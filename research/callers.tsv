@@ -1715,7 +1715,7 @@ warlords2-classic	1.02a	541a:03f8	FUN_541a_03f8	541a:040e	541a:050b	w2c_udbRecor
 warlords2-classic	1.02a	541a:0427	FUN_541a_0427	541a:046c	541a:0579	w2c_udbIndex	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	554d:0000	FUN_554d_0000	554d:002d	554d:0917	w2c_claimNearbyRegion	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	554d:0000	FUN_554d_0000	554d:0042	5edc:0e04	w2c_pickAssaultOpponent	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	554d:0000	FUN_554d_0000	554d:05cd	554d:0a6e	avoid_human_conflict	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	554d:0000	FUN_554d_0000	554d:05cd	554d:0a6e	w2c_avoidHumanConflict	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	554d:0000	FUN_554d_0000	554d:083e	55fe:066d	w2c_cancelAssaultGroup	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	57aa:1581	FUN_57aa_1581	57aa:15bb	8c11:06eb	w2c_selectArmyGroup	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	57aa:1581	FUN_57aa_1581	57aa:15d1	1a96:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
@@ -1763,7 +1763,7 @@ warlords2-classic	1.02a	5e5a:0080	FUN_5e5a_0080	5e5a:02b6	7ec3:02bf	w2c_dice	UNC
 warlords2-classic	1.02a	5e5a:038d	FUN_5e5a_038d	5e5a:0447	8287:044a	w2c_getCityAt	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5e5a:038d	FUN_5e5a_038d	5e5a:0495	55fe:1864	w2c_assaultConquest	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5e5a:038d	FUN_5e5a_038d	5e5a:04af	4934:1df9	w2c_checkQuest	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	5edc:14e1	FUN_5edc_14e1	5edc:1511	554d:0a6e	avoid_human_conflict	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	5edc:14e1	FUN_5edc_14e1	5edc:1511	554d:0a6e	w2c_avoidHumanConflict	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	5edc:151f	FUN_5edc_151f	5edc:1584	805e:225b	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	604a:0b75	FUN_604a_0b75	604a:0ca1	57aa:0a3e	w2c_nearestArmyDistance	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	604a:0b75	FUN_604a_0b75	604a:0cac	805e:225b	w2c_gameTurn	UNCONDITIONAL_CALL
@@ -2278,7 +2278,7 @@ warlords2-classic	1.11	549a:0e45	FUN_549a_0e45	549a:0f24	8217:02bf	w2c_dice	UNCO
 warlords2-classic	1.11	55e7:0072	FUN_55e7_0072	55e7:008d	1800:0068	board_proc	UNCONDITIONAL_CALL
 warlords2-classic	1.11	571a:0000	FUN_571a_0000	571a:002d	571a:0917	w2c_claimNearbyRegion	UNCONDITIONAL_CALL
 warlords2-classic	1.11	571a:0000	FUN_571a_0000	571a:0042	611e:0e04	w2c_pickAssaultOpponent	UNCONDITIONAL_CALL
-warlords2-classic	1.11	571a:0000	FUN_571a_0000	571a:05cd	571a:0a6e	avoid_human_conflict	UNCONDITIONAL_CALL
+warlords2-classic	1.11	571a:0000	FUN_571a_0000	571a:05cd	571a:0a6e	w2c_avoidHumanConflict	UNCONDITIONAL_CALL
 warlords2-classic	1.11	571a:0000	FUN_571a_0000	571a:083e	57cb:066d	w2c_cancelAssaultGroup	UNCONDITIONAL_CALL
 warlords2-classic	1.11	598c:1585	FUN_598c_1585	598c:15bf	8fc5:06f6	w2c_selectArmyGroup	UNCONDITIONAL_CALL
 warlords2-classic	1.11	598c:1585	FUN_598c_1585	598c:15d5	1b54:000d	w2c_marchComputerStack	UNCONDITIONAL_CALL
@@ -2401,7 +2401,7 @@ warlords2-classic	1.11	6ea1:0e70	FUN_6ea1_0e70	6ea1:0e9b	7803:08dc	w2c_pickUpHer
 warlords2-classic	1.11	6ea1:11dc	FUN_6ea1_11dc	6ea1:123f	1c4e:0085	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6fd7:0000	FUN_6fd7_0000	6fd7:0016	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6fd7:0000	FUN_6fd7_0000	6fd7:0047	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
-warlords2-classic	1.11	6fd7:0165	FUN_6fd7_0165	6fd7:01aa	611e:0271	choose_assault_rally	UNCONDITIONAL_CALL
+warlords2-classic	1.11	6fd7:0165	FUN_6fd7_0165	6fd7:01aa	611e:0271	w2c_chooseAssaultRally	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6fd7:0da1	FUN_6fd7_0da1	6fd7:0daa	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6fd7:0da1	FUN_6fd7_0da1	6fd7:0df8	840c:2276	w2c_gameTurn	UNCONDITIONAL_CALL
 warlords2-classic	1.11	6fd7:0da1	FUN_6fd7_0da1	6fd7:0f14	8637:03f9	w2c_countCitiesOwned	UNCONDITIONAL_CALL

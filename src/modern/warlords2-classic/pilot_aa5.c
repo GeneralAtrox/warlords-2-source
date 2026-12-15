@@ -1,4 +1,5 @@
 #include "pilot_aa5.h"
+#include "image_bridge_b.h"
 
 W2C_CALLEE_HOOK(int16_t, w2c_citySackValueBlocksaa5, (int16_t city))
 W2C_CALLEE_HOOK(void, w2c_beingSackedBlocksaa5, (int16_t city))
@@ -155,6 +156,8 @@ int16_t w2c_findEnemyStrongholdBlock(W2cRandom *r, int16_t opponent, const uint8
 {
     int16_t largest = 0, chosen = -1;
 
+    (void)r; /* the comparison build's dice hook does not take it */
+
     for (uint16_t n = aa5Word(cities, 0); n != 0;) {
         uint8_t ids[6], costs[6];
         int16_t links = 1;
@@ -179,39 +182,15 @@ int16_t w2c_findEnemyStrongholdBlock(W2cRandom *r, int16_t opponent, const uint8
    taking cost + link cost when new or cheaper, until a scan expands nothing. */
 void w2c_traceAssaultRoutesBlock(int16_t origin, const uint8_t *cityCount, uint8_t *routes, const uint8_t *nbr)
 {
-    uint16_t count = aa5Word(cityCount, 0), n;
-    int16_t changed;
-
-    for (n = count; n != 0; --n) {
-        aa5Put(routes, (uint16_t)((n - 1) * 2), 0);
-        aa5Put(routes, (uint16_t)((n - 1) * 2 + 200), 0);
-        aa5Put(routes, (uint16_t)((n - 1) * 2 + 400), 0);
-    }
-    aa5Put(routes, (uint16_t)(origin * 2), 1);
-    do {
-        changed = 0;
-        for (n = count; n != 0;) {
-            --n;
-            if (aa5Word(routes, (uint16_t)(n * 2)) != 0 && aa5Word(routes, (uint16_t)(n * 2 + 400)) == 0) {
-                uint8_t ids[6], costs[6];
-                int16_t base = (int16_t)aa5Word(routes, (uint16_t)(n * 2 + 200));
-                changed = 1;
-                aa5Put(routes, (uint16_t)(n * 2 + 400), 1);
-                aa5Neighbours(nbr, (int16_t)n, ids, costs);
-                for (int k = 5; k >= 0; --k) {
-                    int16_t cost;
-                    if (ids[k] == 0xff)
-                        continue;
-                    cost = (int16_t)(base + costs[k]);
-                    if (aa5Word(routes, (uint16_t)(ids[k] * 2)) == 0)
-                        aa5Put(routes, (uint16_t)(ids[k] * 2), 1);
-                    else if ((int16_t)aa5Word(routes, (uint16_t)(ids[k] * 2 + 200)) <= cost)
-                        continue;
-                    aa5Put(routes, (uint16_t)(ids[k] * 2 + 200), (uint16_t)cost);
-                }
-            }
-        }
-    } while (changed != 0);
+    W2cG5 *g = w2c_g5Reset();
+    W2cAssaultRoutes live;
+    int16_t count = (int16_t)aa5Word(cityCount, 0);
+    g->records = count < 0 ? 0 : count > W2C_GAME_CITIES ? W2C_GAME_CITIES : count;
+    g->b->rules.city_count = count;
+    w2c_g5LinksIn(g, nbr);
+    w2c_bRoutesIn(&live, routes);
+    w2c_traceAssaultRoutes(&g->b->turn, origin, &live);
+    w2c_bRoutesOut(&live, routes, g->records);
 }
 
 /* 1.02 5f19:09ca (FUN_5f19_09ca): for assault plan `slot` (0x5c-byte records from AI +0x24c; opponent word +0x24e,
@@ -219,18 +198,9 @@ void w2c_traceAssaultRoutesBlock(int16_t origin, const uint8_t *cityCount, uint8
    objective city has that belong to the opponent. */
 void w2c_planAssaultMarchBlock(int16_t slot, uint8_t *ai, const uint8_t *cities, const uint8_t *nbr)
 {
-    uint16_t plan = (uint16_t)(slot * 0x5c);
-    int16_t opponent = (int16_t)aa5Word(ai, (uint16_t)(plan + 0x24e));
-
-    for (int k = 0; k < 6; ++k) {
-        int16_t city = (int16_t)aa5Word(ai, (uint16_t)(plan + k * 2 + 0x25a)), count = 0;
-        uint8_t ids[6], costs[6];
-        if (city == -1)
-            continue;
-        aa5Neighbours(nbr, city, ids, costs);
-        for (int j = 5; j >= 0; --j)
-            if (ids[j] != 0xff && AA5_OWNER(cities, ids[j]) == opponent)
-                count++;
-        aa5Put(ai, (uint16_t)(plan + k * 2 + 0x27e), (uint16_t)count);
-    }
+    W2cG5 *g = w2c_bPlayerIn(0, ai, 0x3c0);
+    w2c_g5CitiesIn(g, cities, 8);
+    w2c_g5LinksIn(g, nbr);
+    w2c_planAssaultMarch(&g->b->turn, slot);
+    w2c_bPlayerOut(g, 0, ai, 0x3c0);
 }

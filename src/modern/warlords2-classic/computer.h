@@ -65,6 +65,19 @@ void w2c_clearAssaultPlan(W2cTurn *turn, int index);
 int w2c_revalidateAssault(W2cTurn *turn, int index);
 int w2c_runAssaultParty(W2cTurn *turn, int index);
 int w2c_pickAssaultOpponent(const W2cTurn *turn);
+/* Route costs over the city links from one city (5f19:058a): reached flags and costs per city. */
+typedef struct {
+    uint8_t reached[100];
+    int16_t cost[100];
+} W2cAssaultRoutes;
+int w2c_avoidHumanConflict(const W2cTurn *turn, int opponent);
+void w2c_traceAssaultRoutes(const W2cTurn *turn, int origin, W2cAssaultRoutes *routes);
+int w2c_selectAssaultObjectives(const W2cTurn *turn, int stronghold, int opponent, W2cAIPlan *plan,
+                                W2cAssaultRoutes *routes);
+int w2c_chooseAssaultRally(const W2cTurn *turn, int opponent, W2cAIPlan *plan);
+void w2c_rollAssaultPolicy(W2cTurn *turn, int slot);
+void w2c_releaseRallyDonors(W2cTurn *turn, int city);
+void w2c_planAssaultMarch(W2cTurn *turn, int slot);
 void w2c_createAssaultPlan(W2cTurn *turn);
 int w2c_rankGarrison(W2cTurn *turn, int city, int count, int16_t *input, int16_t *sorted);
 int w2c_positionCityGarrison(W2cTurn *turn, int city, int force);

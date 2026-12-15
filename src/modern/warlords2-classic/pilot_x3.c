@@ -1,4 +1,6 @@
 #include "pilot_x3.h"
+#include "string.h"
+#include "image_bridge_b.h"
 #include "image_bridge_g5.h"
 
 #include "pilot_r.h"
@@ -42,19 +44,11 @@ void w2c_clearAssaultPlanBlock(uint8_t *ai, int16_t index)
    65-byte record (cities block ds 3c04:0x157d), the production vector that fed the plan. */
 void w2c_releaseRallyDonorsBlock(const uint8_t *ai, uint8_t *cities, int16_t city)
 {
-    uint16_t count = word16(ai, 0x24a);
-    while (count != 0) {
-        uint16_t plan = planAt((int16_t)--count);
-        if (word16(ai, (uint16_t)(plan + 0x24c)) == 0)
-            continue;
-        for (uint16_t slot = 4; slot-- != 0;) {
-            uint16_t at = (uint16_t)(plan + 0x252 + slot * 2);
-            if (word16(ai, at) != (uint16_t)city)
-                continue;
-            put16((uint8_t *)ai, at, 0xffff);
-            put16(cities, (uint16_t)(city * 0x41 + 0x31), 0);
-        }
-    }
+    W2cG5 *g = w2c_bPlayerIn(0, ai, 0x440);
+    w2c_g5CitiesRaw(g, cities, W2C_GAME_CITIES);
+    w2c_releaseRallyDonors(&g->b->turn, city);
+    w2c_bPlayerOut(g, 0, (uint8_t *)ai, 0x440);
+    w2c_g5CitiesRawOut(g, cities);
 }
 
 /* 1.02 5f19:06a0 (roll_assault_policy): sets the policy flags (word +0x2a6 of plan `index`) for the current side
@@ -65,42 +59,14 @@ void w2c_releaseRallyDonorsBlock(const uint8_t *ai, uint8_t *cities, int16_t cit
 void w2c_rollAssaultPolicyBlock(W2cRandom *r, int16_t index, const uint8_t *side, const uint8_t *personality,
                                  const uint8_t *levels, const uint8_t *sides, uint8_t *ai)
 {
-    (void)r; /* used only by the comparison build's dice hook */
-    uint16_t current = word16(side, 0);
-    int16_t kind = (int16_t)word16(personality, (uint16_t)(current * 2));
-    uint16_t base = (uint16_t)((int16_t)word16(ai, 2) * (int16_t)word16(ai, 0x2c));
-    uint16_t flags = (uint16_t)(planAt(index) + 0x2a6);
-
-    if (word16(levels, (uint16_t)(current * 2)) == 0)
-        base = (uint16_t)(base + word16(ai, 0x2e));
-    else if (kind == 2)
-        base = (uint16_t)(base + word16(ai, 0x30));
-    else if (kind == 1)
-        base = (uint16_t)(base + word16(ai, 0x32));
-    else if (kind == 0)
-        base = (uint16_t)(base + word16(ai, 0x34));
-    put16(ai, flags, 0);
-    if (word16(ai, 0x26) != 0) {
-        int16_t roll = W2C_ROLL(r, 1, 1000, 0);
-        if (roll < (int16_t)(word16(ai, 0x26) + base)) {
-            put16(ai, flags, (uint16_t)(word16(ai, flags) | 1));
-            return;
-        }
-    }
-    if ((int16_t)word16(sides, (uint16_t)(current * 0x14)) < 0x64)
-        base = (uint16_t)(base + word16(ai, 0x36));
-    if (word16(ai, 0x28) != 0) {
-        int16_t roll = W2C_ROLL(r, 1, 1000, 0);
-        if (roll < (int16_t)(word16(ai, 0x28) + base)) {
-            put16(ai, flags, (uint16_t)(word16(ai, flags) | 2));
-            return;
-        }
-    }
-    if (word16(ai, 0x2a) != 0) {
-        int16_t roll = W2C_ROLL(r, 1, 1000, 0);
-        if (roll < (int16_t)(word16(ai, 0x2a) + base))
-            put16(ai, flags, (uint16_t)(word16(ai, flags) | 4));
-    }
+    int me = word16(side, 0) & 7;
+    W2cG5 *g = w2c_bPlayerIn(me, ai, 0x440);
+    w2c_g5WordsIn(g->ai.personality, personality, 8);
+    w2c_g5WordsIn(g->b->turn.levels, levels, 8);
+    w2c_g5GoldIn(g, sides, 8);
+    g->ai.random = r;
+    w2c_rollAssaultPolicy(&g->b->turn, index);
+    w2c_bPlayerOut(g, me, ai, 0x440);
 }
 
 /* 1.02 5f19:03ff (select_assault_objectives): picks up to six cities owned by `owner` (owner byte +0x15 of the 65-byte
@@ -114,39 +80,19 @@ int16_t w2c_selectAssaultObjectivesBlock(int16_t rally, int16_t owner, uint8_t *
                                          const uint8_t *cityCount, const uint8_t *cities, const uint8_t *ai,
                                          uint8_t *table)
 {
-    int16_t chosen = 0;
-    uint16_t last = 0;
-    for (uint16_t n = 0; (int16_t)n < 6; n++) {
-        int16_t best = 0x2710;
-        int16_t pick = -1;
-        uint16_t city = word16(cityCount, 0);
-        for (;;) {
-            uint16_t was = city--;
-            if (was == 0)
-                break;
-            if (cityOwner(cities, city) != owner || (ai[(uint16_t)(0x11e + city)] & 1) != 0)
-                continue;
-            if (word16(table, (uint16_t)(city * 2)) == 0)
-                continue;
-            int16_t cost = (int16_t)word16(table, (uint16_t)(city * 2 + 0xc8));
-            if (cost < best) {
-                best = cost;
-                pick = (int16_t)city;
-            }
-        }
-        last = city;
-        if (pick == -1)
-            break;
-        put16(objectives, (uint16_t)(n * 2), (uint16_t)pick);
-        put16(costs, (uint16_t)(n * 2), (uint16_t)best);
-        put16(table, (uint16_t)(pick * 2), 0);
-        chosen++;
-    }
-    if (chosen == 0 && (ai[(uint16_t)(0x11e + last)] & 1) == 0) {
-        put16(objectives, 0, (uint16_t)rally);
-        put16(costs, 0, 100);
-        chosen++;
-    }
+    W2cG5 *g = w2c_bPlayerIn(0, ai, 0x400);
+    W2cAssaultRoutes routes;
+    W2cAIPlan plan;
+    int16_t chosen;
+    memset(&plan, 0, sizeof(plan));
+    w2c_g5CitiesRaw(g, cities, (int16_t)word16(cityCount, 0));
+    w2c_bRoutesIn(&routes, table);
+    w2c_g5WordsIn(plan.objectives, objectives, 6);
+    w2c_g5WordsIn(plan.objective_cost, costs, 6);
+    chosen = (int16_t)w2c_selectAssaultObjectives(&g->b->turn, rally, owner, &plan, &routes);
+    w2c_g5WordsOut(objectives, plan.objectives, 6);
+    w2c_g5WordsOut(costs, plan.objective_cost, 6);
+    w2c_bRoutesOut(&routes, table, 0);
     return chosen;
 }
 

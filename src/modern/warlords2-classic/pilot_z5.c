@@ -1,3 +1,5 @@
+#include "image_bridge_g5.h"
+#include <string.h>
 #include "pilot_z.h"
 #include "pilot_z5.h"
 #include "pilot_zw.h"
@@ -122,40 +124,33 @@ void w2c_selectPlanSuppliersBlock(int16_t plan, uint8_t *ai, const uint8_t *citi
     }
 }
 
-/* 1.02 6087:065d (collect_ai_heroes): fills `out` (six words each of: army index at +0, city at +0xc, site at
-   +0x18, flight flag at +0x24) with the current side's heroes (type 0x1c), last army first, up to six, and
-   counts them in the word at ai+0xe. A hero standing on terrain class 10 gets its city (city_at), on class 11
-   its site (site_at), else -1; the flag is 1 when hero_flight_items finds an item. */
+/* 1.02 6087:065d (collect_ai_heroes): runs the live w2c_collectComputerHeroes. `out` holds the four six-word lists
+   (army index, city, site, flight flag) and ai word +0xe the count. The item records (29 bytes from 3c04:0xce9)
+   give the flight items a hero carries; the carried-item list the check leaves behind (count at ds:0x482e, ids at
+   0x4bfc, 32-byte names at 0x483c) is part of the result. */
 void w2c_collectComputerHeroesBlock(uint8_t *out, uint8_t *ai, const uint8_t *armyCount, uint8_t *armies,
                                     const uint8_t *map, const uint8_t *cls, const uint8_t *cities,
-                                    const uint8_t *sites, const uint8_t *side)
+                                    const uint8_t *sites, const uint8_t *side, const uint8_t *items, uint8_t *itemCount,
+                                    uint8_t *itemIds, uint8_t *itemNames)
 {
-    int16_t found = 0, i;
-    uint16_t n;
-    for (i = 0; i < 6; i++)
-        zPut(out, (uint16_t)(2 * i), -1);
-    zPut(ai, 0xe, 0);
-    n = zWord(armyCount, 0);
-    while (n != 0) {
-        uint8_t *a = armies + (uint16_t)(--n * 0x16);
-        int16_t x, y;
-        uint8_t kind;
-        if ((int8_t)a[5] != zSWord(side, 0) || a[4] != 0x1c || found >= 6)
-            continue;
-        zPut(out, (uint16_t)(2 * found), (int16_t)n);
-        x = zSWord(a, 0);
-        y = zSWord(a, 2);
-        zPut(out, (uint16_t)(0x18 + 2 * found), -1);
-        zPut(out, (uint16_t)(0xc + 2 * found), -1);
-        zPut(out, (uint16_t)(0x24 + 2 * found), 0);
-        kind = cls[map[(uint16_t)((uint16_t)(y * 0xe0) + (uint16_t)(x * 2))]];
-        if (kind == 0xa)
-            zPut(out, (uint16_t)(0xc + 2 * found), w2c_getCityAtBlock(x, y, cities));
-        else if (kind == 0xb)
-            zPut(out, (uint16_t)(0x18 + 2 * found), w2c_siteAtBlock(x, y, sites));
-        if (W2C_CALL(w2c_heroFlightItemsBlocks)(a) != 0)
-            zPut(out, (uint16_t)(0x24 + 2 * found), 1);
-        found++;
-        zPut(ai, 0xe, (int16_t)(zSWord(ai, 0xe) + 1));
-    }
+    W2cG5 *g = w2c_g5Reset();
+    W2cAIHeroes heroes;
+    w2c_g5CitiesIn(g, cities, 100);
+    w2c_bridgeSitesIn(g->b, sites);
+    w2c_bridgeArmiesIn(g->b, zSWord(armyCount, 0), armies);
+    w2c_bridgeItemsIn(g->b, items + 9);
+    w2c_g5MapWords(g, map, 384);
+    memcpy(g->b->classes, cls, 16);
+    w2c_g5PlayerIn(g, zSWord(side, 0) & 7, ai);
+    g->b->rules.current_side = zSWord(side, 0) & 7;
+    w2c_g5WordsIn(heroes.index, out, 24);
+    w2c_g5WordsIn(&g->b->turn.economy.carried_count, itemCount, 1);
+    w2c_g5WordsIn(g->b->turn.economy.carried, itemIds, 30);
+    memcpy(g->b->turn.economy.carried_names, itemNames, sizeof(g->b->turn.economy.carried_names));
+    w2c_collectComputerHeroes(&g->b->turn, &heroes);
+    w2c_g5PlayerOut(g, zSWord(side, 0) & 7, ai);
+    w2c_g5WordsOut(out, heroes.index, 24);
+    w2c_g5WordsOut(itemCount, &g->b->turn.economy.carried_count, 1);
+    w2c_g5WordsOut(itemIds, g->b->turn.economy.carried, 30);
+    memcpy(itemNames, g->b->turn.economy.carried_names, sizeof(g->b->turn.economy.carried_names));
 }

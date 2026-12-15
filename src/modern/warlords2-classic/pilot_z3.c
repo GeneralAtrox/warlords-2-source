@@ -2,6 +2,7 @@
 #include "pilot_p.h"
 #include "pilot_z.h"
 #include "pilot_zw.h"
+#include "image_bridge_g5.h"
 
 /* 623c:010b (the AI set-up pass, draws the "setting up game" screen) and 7087:00ff (city_start_chosen_production,
    redraws the city dialog) run as the originals. */
@@ -166,41 +167,19 @@ void w2c_scoreDiplomacyBlock(W2cRandom *r, const uint8_t *side, const uint8_t *r
     }
 }
 
-/* 1.02 558d:0917 (mark_nearest_eligible_city): takes the city at the current side's own spot (side records at
-   3c04:0x185, 0x14 bytes, x +0xe, y +0x10); of the cities on terrain class 10 whose second owner byte (+0x2f) is not
-   this side and is 15 or a side whose word in ownerFlags (3c04:0x137) is 0, finds the one nearest to that city
-   (map_distance below 40, the last city wins ties among equal distances because the scan runs from the last city
-   down and only a strictly smaller distance replaces), and writes this side into its +0x2f. The side's spot is
-   always inside a city in a running game. */
+/* 1.02 558d:0917 (mark_nearest_eligible_city): runs the live w2c_claimNearbyRegion on the side records at
+   3c04:0x185, the city table at 3c04:0x157b (its +0x2f region byte is written back), the tile words at 2e1d:0, the
+   class table at 3c04:0x710 and the owner words at 3c04:0x137. */
 void w2c_claimNearbyRegionBlock(const uint8_t *side, const uint8_t *sides, uint8_t *cities, const uint8_t *map,
                                 const uint8_t *terrainClass, const uint8_t *ownerFlags)
 {
-    int16_t me = zSWord(side, 0), best = -1, bestDistance = 0x2710, i, home;
-    const uint8_t *s = sides + (uint16_t)(me * 0x14);
-    const uint8_t *h;
-    home = w2c_getCityAtBlock(zSWord(s, 0xe), zSWord(s, 0x10), cities);
-    if (home < 0)
-        return;
-    h = cities + 2 + (uint16_t)(home * 0x41);
-    for (i = zSWord(cities, 0); i != 0;) {
-        const uint8_t *c;
-        int owner;
-        int16_t distance;
-        i--;
-        c = cities + 2 + (uint16_t)(i * 0x41);
-        if (terrainClass[map[tileOffset(zSWord(c, 0), zSWord(c, 2))]] != 10)
-            continue;
-        owner = c[0x2f];
-        if (owner == me)
-            continue;
-        if (owner != 0xf && zWord(ownerFlags, (uint16_t)(owner * 2)) != 0)
-            continue;
-        distance = w2c_mapDistance(zSWord(c, 0), zSWord(c, 2), zSWord(h, 0), zSWord(h, 2));
-        if (distance < 0x28 && distance < bestDistance) {
-            bestDistance = distance;
-            best = i;
-        }
-    }
-    if (best != -1)
-        cities[2 + (uint16_t)(best * 0x41) + 0x2f] = (uint8_t)me;
+    W2cG5 *g = w2c_g5Reset();
+    w2c_bridgeSidesIn(g->b, sides);
+    w2c_g5CitiesIn(g, cities, 100);
+    w2c_g5MapWords(g, map, 1100);
+    w2c_bridgeClassesIn(g->b, terrainClass);
+    w2c_g5ActiveIn(g, ownerFlags);
+    g->b->rules.current_side = zSWord(side, 0);
+    w2c_claimNearbyRegion(&g->b->turn);
+    w2c_g5CitiesOut(g, cities);
 }

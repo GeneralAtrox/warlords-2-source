@@ -1,3 +1,4 @@
+#include "image_bridge_g5.h"
 #include "pilot_z.h"
 #include "pilot_z5.h"
 #include "pilot_zw.h"
@@ -9,47 +10,22 @@ W2C_CALLEE_HOOK(void, w2c_setComputerSkillBlocks, (int16_t mode, int16_t player)
 W2C_CALLEE_HOOK(void, w2c_moveArmyAlongPathBlocks, (int16_t army, int16_t flag))
 W2C_CALLEE_HOOK(void, w2c_sendArmyHomeBlocks, (int16_t army))
 
-/* 1.02 59bf:084d (ai_data_init): clears the AI block's counters (words +0, 0xc, 0x16..0x1e, 0x22..0x24,
-   0x26..0x36, 0x4a, 0x4c; +0x20 becomes 10), gives every city the status byte (4 when the word at 3c04:0x128
-   is set, else 0), clears its +0xba byte and sets its +0x11e byte to 1 or 0 by the word at 3c04:0x124, runs
-   0d7b with mode 0 or 1 (by the table word 0xc0+2*player) when the table word 0xd0+2*player is set, else 2,
-   then clears the four plan records' first words and seven arrays of eight words. */
-void w2c_initComputerPlayerBlock(int16_t player, uint8_t *ai, const uint8_t *cities, const uint8_t *flags,
-                                 const uint8_t *modes)
+/* 1.02 59bf:084d (ai_data_init): runs the live w2c_initComputerPlayer for `player` on the AI record. The words at
+   3c04:0x124 and 0x128 are the hidden-map and distribute switches, the table at 3c04:0xc0 holds the personality
+   words (+0) and the level words (+0x10); the dice come from r. */
+void w2c_initComputerPlayerBlock(W2cRandom *r, int16_t player, uint8_t *ai, const uint8_t *cities,
+                                 const uint8_t *flags, const uint8_t *modes)
 {
-    uint16_t n, i;
-    int16_t mode = 2;
-    static const uint16_t zeroed[] = {0x4a, 0, 0xc, 0x16, 0x18, 0x1a, 0x1c, 0x1e, 0x22, 0x24, 0x4c, 0x26,
-                                      0x28, 0x2a, 0x2c, 0x2e, 0x30, 0x32, 0x34, 0x36};
-    static const uint16_t arrays[] = {0x41c, 0x40c, 0x3fc, 0x3ec, 0x3dc, 0x3cc, 0x3bc};
-    for (i = 0; i < sizeof(zeroed) / sizeof(zeroed[0]); i++)
-        zPut(ai, zeroed[i], 0);
-    zPut(ai, 0x20, 10);
-    n = zWord(cities, 0);
-    while (n != 0) {
-        n--;
-        ai[(uint16_t)(0x56 + n)] = zWord(flags, 4) != 0 ? 4 : 0;
-        ai[(uint16_t)(0xba + n)] = 0;
-        ai[(uint16_t)(0x11e + n)] = 0;
-        if (zWord(flags, 0) != 0)
-            ai[(uint16_t)(0x11e + n)] |= 1;
-    }
-    if (zWord(modes, (uint16_t)(0x10 + player * 2)) != 0) {
-        uint16_t kind = zWord(modes, (uint16_t)(player * 2));
-        if (kind == 0)
-            mode = 0;
-        else if (kind == 1)
-            mode = 1;
-    }
-    W2C_CALL(w2c_setComputerSkillBlocks)(mode, player);
-    for (i = 4; i != 0;)
-        zPut(ai, (uint16_t)(--i * 0x5c + 0x24c), 0);
-    for (i = 8; i != 0;) {
-        unsigned k;
-        i--;
-        for (k = 0; k < sizeof(arrays) / sizeof(arrays[0]); k++)
-            zPut(ai, (uint16_t)(i * 2 + arrays[k]), 0);
-    }
+    W2cG5 *g = w2c_g5Reset();
+    w2c_g5CitiesIn(g, cities, 100);
+    w2c_g5PlayerIn(g, player, ai);
+    g->ai.random = r;
+    g->b->rules.hidden_map = zWord(flags, 0) != 0;
+    g->ai.distribute_cities = zSWord(flags, 4);
+    g->ai.personality[player] = zSWord(modes, (uint16_t)(player * 2));
+    g->b->turn.levels[player] = zSWord(modes, (uint16_t)(0x10 + player * 2));
+    w2c_initComputerPlayer(&g->b->turn, player);
+    w2c_g5PlayerOut(g, player, ai);
 }
 
 /* 1.02 5ad0:0284 (ai_phase_move_search): notes whether a city of the side has AI status 7, clears the scout

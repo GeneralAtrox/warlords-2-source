@@ -52,4 +52,12 @@ int w2c_fightComputerFieldArmy(W2cTurn *turn);
 int w2c_attackHostileArmy(W2cTurn *turn);
 int w2c_attackNeutralCity(W2cTurn *turn);
 int w2c_attackCity(W2cTurn *turn);
+/* Exported from the files split from combat.c so the comparison twins call them. */
+int w2c_enterLandBattle(W2cTurn *t, const W2cBattle *battle);
+void w2c_recordBattleLosses(W2cTurn *t, const W2cBattle *battle, int side, int defender);
+void w2c_recordDefenderBattle(W2cTurn *t, const W2cBattle *battle, int side, int defender, int city);
+void w2c_applyBattleOutcome(W2cTurn *t, const W2cBattle *battle, int city, int defender, int fortified);
+void w2c_checkRegularMedals(W2cTurn *t, const W2cBattle *battle);
+void w2c_declareCityWar(W2cTurn *t, int side, int defender);
+
 #endif

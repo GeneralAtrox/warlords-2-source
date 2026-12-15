@@ -97,4 +97,32 @@ void w2c_buyFlyingProduction(W2cTurn *turn, int city);
 void w2c_computerProduction(W2cTurn *turn);
 void w2c_vectorPlanProduction(W2cTurn *turn);
 
+/* Exported from the files split from computer_armies.c so the comparison twins call them. */
+int w2c_assaultCityOwner(const W2cTurn *t, int city);
+void w2c_cancelAssaultGroup(W2cTurn *t, int index);
+void w2c_abandonOldestAssault(W2cTurn *t);
+int w2c_assaultObjectiveSlot(const W2cAIPlan *plan, int city);
+void w2c_adjustIsolatedRally(W2cTurn *t, int index);
+int w2c_replaceAssaultRally(W2cTurn *t, int index);
+int w2c_issueRosterOrder(W2cTurn *t, const int *roster, int count, int order, int target, uint16_t flags);
+int w2c_issueCityOrder(W2cTurn *t, const int *roster, int count, int city, uint16_t flags);
+int w2c_chooseAlternateCity(W2cTurn *t, int war, int16_t scan_distance);
+int w2c_rerouteCityAssault(W2cTurn *t, int city, W2cPoint target);
+void w2c_pruneAssaultLeaders(W2cTurn *t, int index);
+void w2c_registerAssaultLeader(W2cTurn *t, int index, const int roster[8], int count);
+void w2c_assaultSupport(W2cTurn *t, int index);
+void w2c_trackAssaultCapture(W2cTurn *t, int index, int city);
+int w2c_marchAssaultRoster(W2cTurn *t, int index, const int roster[8], int count, int city);
+void w2c_gatherAssaultParties(W2cTurn *t, int index);
+int w2c_attackFromRally(W2cTurn *t, int index);
+void w2c_disbandComputerArmy(W2cTurn *t, int index);
+int w2c_chooseRescueCity(W2cTurn *t, int party_size);
+void w2c_sendStrandedArmyHome(W2cTurn *t, int index);
+void w2c_tryQuickCityAttack(W2cTurn *t, int city);
+void w2c_sendToPassiveNeutral(W2cTurn *t, int city, int army, int8_t reservations[100], int *scout_instead);
+
+/* Exported from the files split from computer_ruins.c so the comparison twins call them. */
+void w2c_sendRuinScout(W2cTurn *turn, int index, int city);
+int w2c_scoutVisitSite(W2cTurn *turn, W2cSelectedArmy *army, W2cPoint nearby);
+
 #endif

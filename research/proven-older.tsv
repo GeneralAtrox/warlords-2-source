@@ -103,14 +103,14 @@ entry	old_name	block_name	proof
 66d4:08b4	w2c_heroFlightItems	w2c_heroFlightItemsBlock	full
 67cc:0522	w2c_enterLandBattle	w2c_enterLandBattleBlock	full
 558d:0851	w2c_mayAttackCity	w2c_mayAttackCityBlock	full
-563e:08b2	register_assault_leader	w2c_registerAssaultLeaderBlock	full
-563e:1251	prune_assault_leaders	w2c_pruneAssaultLeadersBlock	full
-563e:066d	cancel_assault	w2c_cancelAssaultGroupBlock	full
-563e:0607	abandon_oldest_assault	w2c_abandonOldestAssaultBlock	full
+563e:08b2	w2c_registerAssaultLeader	w2c_registerAssaultLeaderBlock	full
+563e:1251	w2c_pruneAssaultLeaders	w2c_pruneAssaultLeadersBlock	full
+563e:066d	w2c_cancelAssaultGroup	w2c_cancelAssaultGroupBlock	full
+563e:0607	w2c_abandonOldestAssault	w2c_abandonOldestAssaultBlock	full
 563e:0c32	find_assault_detour	w2c_assaultTileDetourBlock	stubbed callees
 563e:0b49	find_assault_detour	w2c_assaultCityDetourBlock	stubbed callees
-563e:06e9	attack_from_rally	w2c_attackFromRallyBlock	stubbed callees
-563e:0996	gather_assault_parties	w2c_gatherAssaultPartiesBlock	stubbed callees
+563e:06e9	w2c_attackFromRally	w2c_attackFromRallyBlock	stubbed callees
+563e:0996	w2c_gatherAssaultParties	w2c_gatherAssaultPartiesBlock	stubbed callees
 563e:0000	w2c_prepareComputerAssaults	w2c_prepareComputerAssaultsBlock	full
 5f19:08ba	w2c_clearAssaultPlan	w2c_clearAssaultPlanBlock	full
 5f19:083e	w2c_createAssaultPlan	w2c_releaseRallyDonorsBlock	full
@@ -128,11 +128,11 @@ entry	old_name	block_name	proof
 57ea:0b19	muster_neutral_expeditions	w2c_musterNeutralSinglesBlock	full
 57ea:0e4b	w2c_scoutFromCity	w2c_scoutFromCityBlock	full
 57ea:10a8	w2c_findScoutAssault	w2c_findScoutAssaultBlock	full
-57ea:12eb	visit_scout_temple	w2c_scoutVisitSiteBlock	full
+57ea:12eb	w2c_scoutVisitSite	w2c_scoutVisitSiteBlock	full
 5ad0:0000	w2c_marchComputerArmies	w2c_marchComputerArmiesBlock	stubbed callees
 5ad0:05ff	w2c_retargetCapturedCity	w2c_retargetCapturedCityBlock	stubbed callees
 5ad0:15c3	w2c_visitRuinAfterMarch	w2c_visitRuinAfterMarchBlock	stubbed callees
-623c:0ae7	issue_city_order	w2c_issueCityOrderBlock	full
+623c:0ae7	w2c_issueCityOrder	w2c_issueCityOrderBlock	full
 623c:0c7e	w2c_setArmyOrderTarget	w2c_setArmyOrderTargetBlock	full
 623c:15c5	w2c_estimateComputerCityAttack	w2c_estimateComputerCityAttackBlock	full
 89e0:0d30	w2c_openGroupPanel	w2c_openGroupPanelBlock	full
@@ -143,8 +143,8 @@ entry	old_name	block_name	proof
 623c:16ae	w2c_visibleNearArmy	w2c_visibleNearArmyBlock	full
 623c:0a27	w2c_nearestRegionCity	w2c_nearestRegionCityBlock	full
 623c:0749	w2c_selectCityNeighbours	w2c_selectCityNeighboursBlock	full
-623c:1885	chooseAlternateCity	w2c_chooseAlternateCityBlock	stubbed callees
-623c:1771	rerouteCityAssault	w2c_rerouteCityAssaultBlock	stubbed callees
+623c:1885	w2c_chooseAlternateCity	w2c_chooseAlternateCityBlock	stubbed callees
+623c:1771	w2c_rerouteCityAssault	w2c_rerouteCityAssaultBlock	stubbed callees
 623c:11d5	w2c_buyFlyingProduction	w2c_buyFlyingProductionBlock	full
 623c:0398	w2c_buildCityNeighbours	w2c_buildCityNeighboursBlock	stubbed callees
 623c:010b	w2c_allocateCityRegions	w2c_allocateCityRegionsBlock	stubbed callees
@@ -161,7 +161,7 @@ entry	old_name	block_name	proof
 67cc:16cd	w2c_dropDeadHeroItems	w2c_dropDeadHeroItemsBlock	full
 67cc:1aff	w2c_recordBattleLosses	w2c_recordBattleLossesBlock	full
 67cc:2274	w2c_checkRegularMedals	w2c_checkRegularMedalsBlock	full
-67cc:20a8	declare_city_war	w2c_declareCityWarBlock	full
+67cc:20a8	w2c_declareCityWar	w2c_declareCityWarBlock	full
 7087:0410	w2c_citiesVectoringTo	w2c_citiesVectoringToBlock	full
 7563:04f1	w2c_addHeroExperience	w2c_addHeroExperienceBlock	full
 7087:14ac	w2c_armytypeLookup	w2c_armytypeLookupBlock	full
@@ -209,10 +209,10 @@ entry	old_name	block_name	proof
 563e:1a2a	w2c_assaultConquest	w2c_assaultConquestBlock_1a2a	full
 563e:199c	w2c_assaultConquest	w2c_assaultConquestBlock_199c	full
 563e:1864	w2c_assaultConquest	w2c_assaultConquestBlock_1864	full
-563e:02ed	replace_assault_rally	w2c_replaceAssaultRallyBlock	full
+563e:02ed	w2c_replaceAssaultRally	w2c_replaceAssaultRallyBlock	full
 563e:041c	w2c_revalidateAssault	w2c_revalidateAssaultBlock	full
-563e:1579	adjust_isolated_rally	w2c_adjustIsolatedRallyBlock	full
-563e:134c	track_assault_capture	w2c_trackAssaultCaptureBlock	full
+563e:1579	w2c_adjustIsolatedRally	w2c_adjustIsolatedRallyBlock	full
+563e:134c	w2c_trackAssaultCapture	w2c_trackAssaultCaptureBlock	full
 4976:1c02	w2c_giveQuestReward	w2c_giveQuestRewardBlock	full
 4976:0d7a	w2c_assignTempleQuest	w2c_assignTempleQuestBlock	full
 4976:1ded	w2c_checkQuest	w2c_checkQuestBlock	full
@@ -226,7 +226,7 @@ entry	old_name	block_name	proof
 5db9:09d7	w2c_recordDefenderBattle	w2c_recordDefenderBattleBlock	full
 59bf:0d7b	w2c_applyComputerCard	w2c_applyComputerCardBlock	stubbed callees
 5ad0:0c5b	w2c_sendStrandedArmyHome	w2c_sendStrandedArmyHomeBlock	stubbed callees
-57ea:0f46	send_ruin_scout	w2c_sendRuinScoutBlock	stubbed callees
+57ea:0f46	w2c_sendRuinScout	w2c_sendRuinScoutBlock	stubbed callees
 57ea:177f	w2c_findRuinAllySearch	w2c_findRuinAllySearchBlock	full
 5ca7:023f	w2c_positionCityGarrison	w2c_positionCityGarrisonBlock	stubbed callees
 5f19:058a	trace_assault_routes	w2c_traceAssaultRoutesBlock	full

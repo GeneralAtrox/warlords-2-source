@@ -3,8 +3,6 @@
 #include "map_display.h"
 #include <string.h>
 
-static uint16_t rd(const uint8_t *b, uint32_t at) { return (uint16_t)(b[at] | b[at + 1] << 8); }
-static void wr(uint8_t *b, uint32_t at, uint16_t v) { b[at] = (uint8_t)v; b[at + 1] = (uint8_t)(v >> 8); }
 
 enum { DISPLAY = sizeof(W2cMapDisplay) }; /* 0x2a6: the display block of the view, the original's layout */
 

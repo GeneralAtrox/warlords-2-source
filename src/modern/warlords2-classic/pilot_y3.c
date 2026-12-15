@@ -5,8 +5,6 @@
 
 #define CITY 0x41u /* city record size; fields below are offsets from the cities block (3c04:0x157d) */
 
-static uint16_t rd(const uint8_t *b, uint32_t at) { return (uint16_t)(b[at] | b[at + 1] << 8); }
-static void wr(uint8_t *b, uint32_t at, uint16_t v) { b[at] = (uint8_t)v; b[at + 1] = (uint8_t)(v >> 8); }
 
 /* 1.02 1b62:02e2 (FUN_1b62_02e2): sets bit 0x10 in the second byte of the map tile at the point (x, y) words
    behind `pos` (tiles are words, 112 to a row, in the map segment 1e1d). */
@@ -25,7 +23,7 @@ void w2c_markArmyTileBlock(const uint8_t *pos, uint8_t *tiles)
    or null. The count word at 3c04:0x181 grows to cover it; the record is made the current side's (byte
    3c04:0x110) with flags word +0xc = 1, +0xf and +0xe low bits cleared, +0x10 = 0xff, +0x11 = 0, +0x12 and
    +0x14 = 0xffff. */
-uint8_t *w2c_allocateArmyBlock(uint8_t *armies, uint8_t *armyCount, const uint8_t *side)
+uint32_t w2c_allocateArmyBlockFar(uint8_t *armies, uint8_t *armyCount, const uint8_t *side)
 {
     W2cBridge *b = w2c_bridgeReset();
     w2c_g3ArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
@@ -33,17 +31,15 @@ uint8_t *w2c_allocateArmyBlock(uint8_t *armies, uint8_t *armyCount, const uint8_
     W2cSelectedArmy *army = w2c_allocateArmy(&b->turn);
     w2c_g3ArmiesOut(b, armies);
     w2c_bridgePut(armyCount, 0, b->world.army_count);
-    return army ? armies + (army - b->armies) * W2C_BRIDGE_ARMY : NULL;
+    /* The original's DX:AX: a record of the army block at 1e1d:0x8880. */
+    return army ? (0x1e1du << 16) | (uint32_t)(0x8880 + (army - b->armies) * W2C_BRIDGE_ARMY) : 0;
 }
 
-#ifdef W2C_COMPARE
-/* The checker compares a far pointer result; this gives the original's DX:AX for a record of the army block. */
-uint32_t w2c_allocateArmyBlockFar(uint8_t *armies, uint8_t *armyCount, const uint8_t *side)
+uint8_t *w2c_allocateArmyBlock(uint8_t *armies, uint8_t *armyCount, const uint8_t *side)
 {
-    uint8_t *rec = w2c_allocateArmyBlock(armies, armyCount, side);
-    return rec ? (0x1e1du << 16) | (uint32_t)(0x8880 + (rec - armies)) : 0;
+    uint32_t packed = w2c_allocateArmyBlockFar(armies, armyCount, side);
+    return packed ? armies + ((packed & 0xffffu) - 0x8880u) : NULL;
 }
-#endif
 
 /* 1.02 7087:0000 (city_slot_of_type): which of the city's four production slots (signed bytes at +0x16 in its
    record) holds `type`; 0 when none does. */

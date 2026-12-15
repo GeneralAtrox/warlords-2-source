@@ -9,7 +9,6 @@ W2C_CALLEE_HOOK(void, w2c_showMessageBlocksab6, (uint32_t text, int16_t extra))
 #define COLS 0x70
 
 static uint16_t rd(const uint8_t *b, uint32_t at) { return (uint16_t)(b[at] | b[at + 1] << 8); }
-static void wr(uint8_t *b, uint32_t at, uint16_t v) { b[at] = (uint8_t)v; b[at + 1] = (uint8_t)(v >> 8); }
 
 /* 1.02 8611:1055 (FUN_8611_1055): mask of the eight neighbours of tile (x, y) (offset words at ds:0x2efa / 0x2f0a).
    A neighbour off the map adds edge << direction; one whose seen byte lacks bit 7 (word ds:0x3254 set) or bit 5

@@ -8,7 +8,6 @@ W2C_CALLEE(void, w2c_scrollMapDisplayBlocksy, (int16_t direction));
 #define COLS 0x70 /* map width in tiles; the seen array has one byte per tile, 112 to a row, 156 rows */
 
 static uint16_t rd(const uint8_t *b, uint32_t at) { return (uint16_t)(b[at] | b[at + 1] << 8); }
-static void wr(uint8_t *b, uint32_t at, uint16_t v) { b[at] = (uint8_t)v; b[at + 1] = (uint8_t)(v >> 8); }
 
 /* 1.02 8611:0d39 (FUN_8611_0d39): for each of the 156 x 112 map tiles, bit 5 of its seen byte takes the current side's
    bit (side word at 3c04:0x110) of the matching byte of the exploration buffer (handle ds:0x1270, locked into ds:0x126c). */

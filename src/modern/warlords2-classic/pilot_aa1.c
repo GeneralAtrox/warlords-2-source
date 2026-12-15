@@ -1,4 +1,5 @@
 #include "pilot_aa1.h"
+#include "board_graphics.h"
 #include "pilot_p.h"
 #include "pilot_y.h"
 
@@ -31,18 +32,7 @@ int16_t w2c_setShortDistBlock(uint8_t *move, uint8_t *path, const uint8_t *tiles
 void w2c_blendMaskedPlaneBlock(const uint8_t *source, uint16_t sourceStride, uint8_t *dest, uint16_t destStride,
                                uint16_t width, uint16_t height, const uint8_t *mask, uint16_t maskStride)
 {
-    uint32_t s = 0, d = 0, m = 0;
-    do {
-        uint16_t count = width;
-        do {
-            uint16_t keep = aa1_rd(mask, m);
-            aa1_wr(dest, d, (uint16_t)((aa1_rd(dest, d) & keep) | (~keep & aa1_rd(source, s))));
-            m += 2;
-            d += 2;
-            s += 2;
-        } while (--count != 0);
-        s += 2 * (int32_t)(int16_t)(uint16_t)(sourceStride - width);
-        d += 2 * (int32_t)(int16_t)(uint16_t)(destStride - width);
-        m += 2 * (int32_t)(int16_t)(uint16_t)(maskStride - width);
-    } while (--height != 0);
+    /* The original's strides count words; the live function's count bytes. */
+    w2c_blendMaskedPlane(source, (uint16_t)(2u * sourceStride), dest, (uint16_t)(2u * destStride), mask,
+                         (uint16_t)(2u * maskStride), width, height);
 }

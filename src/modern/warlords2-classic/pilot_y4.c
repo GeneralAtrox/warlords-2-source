@@ -5,8 +5,6 @@
 
 W2C_CALLEE(int16_t, w2c_gameTurnNumberBlocks, (void));
 
-static uint16_t rd(const uint8_t *b, uint32_t at) { return (uint16_t)(b[at] | b[at + 1] << 8); }
-static void wr(uint8_t *b, uint32_t at, uint16_t v) { b[at] = (uint8_t)v; b[at + 1] = (uint8_t)(v >> 8); }
 
 /* The wired bridge with the city table, the side's number, and when given the side records (gold, and the turn
    number from the original's callee), the enhanced flags and the unit traits loaded. */
@@ -65,9 +63,9 @@ int16_t w2c_bestProductionForBlock(int16_t index, int16_t mode, int16_t target, 
    cost (signed +0x26 / 2), clears the city's counter (+0x2d). With vector -1 it stands at (x, y), flagged on the map
    by markArmyTile; otherwise it starts at (-1 or, for a vector from index 100, -2; -1) with the vector in bits 1..7 of
    byte +0xf and 0x65 in +0x10. Null when no record is free. */
-uint8_t *w2c_cityProduceArmyBlock(int16_t index, int16_t x, int16_t y, int16_t vector, uint8_t *cities,
-                                  uint8_t *armies, uint8_t *armyCount, const uint8_t *side, const uint8_t *enhanced,
-                                  uint8_t *tiles)
+uint32_t w2c_cityProduceArmyBlockFar(int16_t index, int16_t x, int16_t y, int16_t vector, uint8_t *cities,
+                                     uint8_t *armies, uint8_t *armyCount, const uint8_t *side,
+                                     const uint8_t *enhanced, uint8_t *tiles)
 {
     W2cBridge *b = production_bridge(cities, side, NULL, enhanced, NULL);
     W2cPoint tile;
@@ -80,18 +78,17 @@ uint8_t *w2c_cityProduceArmyBlock(int16_t index, int16_t x, int16_t y, int16_t v
     w2c_g3ArmiesOut(b, armies);
     w2c_bridgePut(armyCount, 0, b->world.army_count);
     w2c_g3MapOut(b, tiles, W2C_MAP_HEIGHT);
-    return army ? armies + (army - b->armies) * W2C_BRIDGE_ARMY : NULL;
+    /* The original's DX:AX: a record of the army block at 1e1d:0x8880. */
+    return army ? (0x1e1du << 16) | (uint32_t)(0x8880 + (army - b->armies) * W2C_BRIDGE_ARMY) : 0;
 }
 
-#ifdef W2C_COMPARE
-uint32_t w2c_cityProduceArmyBlockFar(int16_t index, int16_t x, int16_t y, int16_t vector, uint8_t *cities,
-                                     uint8_t *armies, uint8_t *armyCount, const uint8_t *side,
-                                     const uint8_t *enhanced, uint8_t *tiles)
+uint8_t *w2c_cityProduceArmyBlock(int16_t index, int16_t x, int16_t y, int16_t vector, uint8_t *cities,
+                                  uint8_t *armies, uint8_t *armyCount, const uint8_t *side, const uint8_t *enhanced,
+                                  uint8_t *tiles)
 {
-    uint8_t *rec = w2c_cityProduceArmyBlock(index, x, y, vector, cities, armies, armyCount, side, enhanced, tiles);
-    return rec ? (0x1e1du << 16) | (uint32_t)(0x8880 + (rec - armies)) : 0;
+    uint32_t packed = w2c_cityProduceArmyBlockFar(index, x, y, vector, cities, armies, armyCount, side, enhanced, tiles);
+    return packed ? armies + ((packed & 0xffffu) - 0x8880u) : NULL;
 }
-#endif
 
 /* 1.02 6bd8:0381 (produce_garrison): the city makes an army at its own tile (vector -1), whose byte +7 is cleared; the
    city's producing type becomes 0xff and its counter 0, and the tile (second byte) gets 0x10. */

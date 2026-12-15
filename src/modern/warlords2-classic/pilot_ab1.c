@@ -115,78 +115,14 @@ int16_t w2c_nearestRegionCityBlock(int16_t x, int16_t y, int16_t region, const u
 int16_t w2c_selectCityNeighboursBlock(int16_t city, uint8_t *neighbours, uint8_t *costs, const uint8_t *pathReady,
                                       uint8_t **pathHandle, uint8_t **pathPointer, const uint8_t *cities)
 {
-    uint8_t candidate[50], distance[50];
-    int16_t reachable = 0, outX = 0, outY = 0, west = 0, east = 0, north = 0, south = 0, k = 0;
-    uint8_t *path;
-    uint16_t i;
+    W2cBridge *bridge = w2c_bridgeReset();
+    int16_t count = (int16_t)word16(cities, 0), reachable;
 
     w2c_lockPathBuffer(pathReady, pathHandle, pathPointer);
-    path = *pathPointer;
-    for (int16_t j = 0; j < 50; j++) {
-        candidate[j] = 0xff;
-        distance[j] = 0;
-    }
-    i = word16(cities, 0);
-    while (i-- != 0) {
-        if ((int16_t)i == city)
-            continue;
-        int16_t cost = W2C_CALL(w2c_cityApproachCostBlocksAb1)((int16_t)i, &outX, &outY, path, 0);
-        if (outX == -1)
-            continue;
-        reachable++;
-        int16_t slot = -1, worst = cost;
-        for (int16_t j = 0; j < 50; j++) {
-            if (candidate[j] == 0xff) {
-                slot = j;
-                break;
-            }
-            if ((int16_t)distance[j] > worst) {
-                slot = j;
-                worst = distance[j];
-            }
-        }
-        if (slot == -1)
-            continue;
-        if (candidate[slot] == 0xff || (int16_t)distance[slot] > cost) {
-            candidate[slot] = (uint8_t)i;
-            distance[slot] = (uint8_t)cost;
-        }
-    }
-    int16_t ox = (int16_t)word16(cities, cityAt(city, 2)), oy = (int16_t)word16(cities, cityAt(city, 4));
-    for (;;) {
-        int16_t best = 10000, pick = -1;
-        for (int16_t j = 50; j-- > 0;) {
-            if (candidate[j] == 0xff)
-                continue;
-            int16_t px = (int16_t)word16(cities, cityAt(candidate[j], 2));
-            int16_t py = (int16_t)word16(cities, cityAt(candidate[j], 4));
-            int16_t cost = distance[j];
-            if ((px < ox && west > 2) || (px > ox && east > 2) || (py < oy && north > 2) || (py > oy && south > 2))
-                cost = (int16_t)(cost + 0x32);
-            if (cost < best) {
-                best = cost;
-                pick = j;
-            }
-        }
-        if (pick == -1)
-            break;
-        neighbours[k] = candidate[pick];
-        int16_t nx = (int16_t)word16(cities, cityAt(neighbours[k], 2));
-        int16_t ny = (int16_t)word16(cities, cityAt(neighbours[k], 4));
-        if (nx < ox)
-            west++;
-        if (nx > ox)
-            east++;
-        if (ny < oy)
-            north++;
-        if (ny > oy)
-            south++;
-        costs[k] = distance[pick];
-        k++;
-        candidate[pick] = 0xff;
-        if (k == 6)
-            break;
-    }
+    w2c_g3CitiesInN(bridge, cities + 2, count);
+    bridge->rules.city_count = count;
+    bridge->movement.weights = (int16_t *)(void *)*pathPointer; /* the path buffer holds the cost words */
+    reachable = w2c_selectCityNeighbours(&bridge->movement, city, neighbours, costs);
     w2c_unlockMapWorkspace();
     return reachable;
 }

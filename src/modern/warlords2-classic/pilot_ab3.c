@@ -2,6 +2,9 @@
 #include <string.h>
 #include "combat.h"
 #include "image_bridge_g5.h"
+#include "image_bridge_g1.h"
+#include "image_bridge_g2.h"
+#include "image_bridge_g4.h"
 
 #include <stddef.h>
 
@@ -39,40 +42,31 @@ void w2c_recordBattleHistoryBlock(int16_t side, int8_t priority, int16_t detail,
    the carrier word (cleared), +5 and +7 the tile. An item whose id is the current side (ds:0x110) is that
    side's standard: the cities vectoring to it (7087:0410 with -2: the current side's cities whose vector flag
    +0x31 is set and vector x +0x33 is -2) lose their vector (flag 0, targets -1). */
-void w2c_dropDeadHeroItemsBlock(uint8_t *hero, int16_t x, int16_t y, uint8_t *heroActive, const uint8_t *tiles,
+void w2c_dropDeadHeroItemsBlock(int16_t h, int16_t x, int16_t y, uint8_t *heroActive, const uint8_t *tiles,
                                 const uint8_t *classes, const uint8_t *side, uint8_t *itemCount, uint8_t *itemIds,
-                                uint8_t *items, uint8_t *cities)
+                                uint8_t *items, uint8_t *cities, const uint8_t *armies, uint8_t *names)
 {
-    uint8_t location = 1;
-    w3Put(heroActive, (uint16_t)((int8_t)hero[10] * 2), 0);
-    W2C_CALL(w2c_listCarriedItemsBlocks)(2, 0, 0, hero);
-    if (w3SWord(itemCount, 0) > 0 && classes[tiles[(uint16_t)(y * 0xe0 + x * 2)]] == 2) {
-        W2C_CALL(w2c_soundSplashBlocksab3)();
-        location = 0;
-    }
-    for (int16_t i = 0; i < w3SWord(itemCount, 0); i++) {
-        int16_t id = w3SWord(itemIds, (uint16_t)(i * 2));
-        uint8_t *item = items + (uint16_t)(id * 0x1d);
-        item[2] = location;
-        w3Put(item, 3, 0);
-        w3Put(item, 5, x);
-        w3Put(item, 7, y);
-        if (id == w3SWord(side, 0)) {
-            int16_t sources[100];
-            int16_t count = 0;
-            for (int16_t c = 0; w3SWord(cities, 0) > c; c++) {
-                const uint8_t *city = cities + 2 + (uint16_t)(c * 0x41);
-                if (w3SWord(city, 0x31) != 0 && (int8_t)city[0x15] == w3SWord(side, 0) && w3SWord(city, 0x33) == -2)
-                    sources[count++] = c;
-            }
-            for (int16_t j = 0; j < count; j++) {
-                uint8_t *city = cities + 2 + (uint16_t)(sources[j] * 0x41);
-                w3Put(city, 0x31, 0);
-                w3Put(city, 0x33, -1);
-                w3Put(city, 0x35, -1);
-            }
-        }
-    }
+    static W2cHeroBattleRecords heroes;
+    W2cBridge *b = w2c_bridgeReset();
+    W2cTurn *t = w2c_g4Turn(b, NULL);
+    W2cPoint contact;
+    contact.x = x;
+    contact.y = y;
+    memset(&heroes, 0, sizeof(heroes));
+    w2c_g5WordsIn(heroes.active, heroActive, 40);
+    t->computer->combat->heroes = &heroes;
+    w2c_bridgeArmiesIn(b, 8, armies);
+    w2c_g2TilesIn(b, tiles, 2);
+    w2c_bridgeClassesIn(b, classes);
+    b->rules.current_side = w2c_bridgeWord(side, 0);
+    w2c_bridgeItemsIn(b, items + 9);
+    w2c_g1CarriedIn(b, itemCount, itemIds, names);
+    w2c_bridgeCitiesIn(b, cities);
+    w2c_dropDeadHeroItems(t, h, contact);
+    w2c_g5WordsOut(heroActive, heroes.active, 40);
+    w2c_bridgeItemsOut(b, items + 9);
+    w2c_g1CarriedOut(b, itemCount, itemIds, names);
+    w2c_bridgeCitiesOut(b, cities);
 }
 
 static void bump(uint8_t *losses, int16_t a, int16_t b, int16_t entry)

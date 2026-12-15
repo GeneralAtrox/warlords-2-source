@@ -30,9 +30,9 @@ static inline void w3Put(uint8_t *block, uint16_t at, int16_t value)
 void w2c_recordBattleHistoryBlock(int16_t side, int8_t priority, int16_t detail, int16_t city, const uint8_t *name,
                                   uint8_t *history);
 /* 1.02 67cc:16cd. */
-void w2c_dropDeadHeroItemsBlock(uint8_t *hero, int16_t x, int16_t y, uint8_t *heroActive, const uint8_t *tiles,
+void w2c_dropDeadHeroItemsBlock(int16_t h, int16_t x, int16_t y, uint8_t *heroActive, const uint8_t *tiles,
                                 const uint8_t *classes, const uint8_t *side, uint8_t *itemCount, uint8_t *itemIds,
-                                uint8_t *items, uint8_t *cities);
+                                uint8_t *items, uint8_t *cities, const uint8_t *armies, uint8_t *names);
 /* 1.02 67cc:1aff. */
 void w2c_recordBattleLossesBlock(const uint8_t *battle, uint8_t *losses, const uint8_t *traits, uint8_t *itemCount,
                                  uint8_t *itemIds, uint8_t *armies);

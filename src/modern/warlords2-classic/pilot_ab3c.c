@@ -10,6 +10,7 @@ W2C_CALLEE_HOOK(void, w2c_pathBuildCostGridBlocksab3, (int16_t side, int16_t fla
 W2C_CALLEE_HOOK(void, w2c_refreshMapOwnersBlocksab3, (void))
 W2C_CALLEE_HOOK(void, w2c_computeUpkeepBlocksab3, (void))
 W2C_CALLEE_HOOK(void, w2c_recalcIncomeBlocksab3, (void))
+W2C_CALLEE_HOOK(void, w2c_dropDeadHeroItemsBlocksab3c, (uint8_t *army, int16_t x, int16_t y))
 W2C_CALLEE_HOOK(void, w2c_showPlunderab3, (int16_t gold))
 
 enum {
@@ -45,7 +46,9 @@ static void heroDied(uint8_t *battle, uint16_t at, int16_t side, int16_t x, int1
     uint8_t *hero = armyOf(battle, at, armies);
     w2c_recordBattleHistoryBlock(side, 1, W2C_CALL(w2c_cityAtTileBlocks)(x, y), 0,
                                  heroNames + (uint16_t)((int8_t)hero[10] * 0x14), history);
-    w2c_dropDeadHeroItemsBlock(hero, x, y, heroActive, tiles, classes, curSide, itemCount, itemIds, items, cities);
+    (void)heroActive; (void)tiles; (void)classes; (void)curSide; (void)itemCount; (void)itemIds; (void)items;
+    (void)cities;
+    W2C_CALL(w2c_dropDeadHeroItemsBlocksab3c)(hero, x, y);
 }
 
 /* 1.02 67cc:0a6b (after_battle(won, x, y), the aftermath of a fight on tile (x, y)): losses are counted

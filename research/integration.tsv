@@ -920,11 +920,11 @@ warlords2-classic	1.02	6087:065d	w2c_collectComputerHeroes	ungated	w2c_collectCo
 warlords2-classic	1.02	6087:07ea	w2c_issueComputerRuinOrder	named	w2c_issueComputerRuinOrder	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c						0
 warlords2-classic	1.02	6087:0b75		set-aside								set aside	0
 warlords2-classic	1.02	6087:0cf3		indexed								open	0
-warlords2-classic	1.02	6087:0efc	w2c_chooseComputerHeroGoal	pilot-only	w2c_chooseComputerHeroGoal	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c	w2c_chooseComputerHeroGoalBlock	src/modern/warlords2-classic/pilot_aa5c.c				0
+warlords2-classic	1.02	6087:0efc	w2c_chooseComputerHeroGoal	ungated	w2c_chooseComputerHeroGoal	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c	w2c_chooseComputerHeroGoalBlock	src/modern/warlords2-classic/pilot_aa5c.c	w2c_chooseComputerHeroGoal			0
 warlords2-classic	1.02	6087:0fda	w2c_findComputerRuin	pilot-only	w2c_findComputerRuin	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c	w2c_findComputerRuinBlock	src/modern/warlords2-classic/pilot_aa5c.c				0
 warlords2-classic	1.02	6087:11f8	w2c_findNearestVisibleArmyTarget	pilot-only			src/modern/warlords2-classic/pilot_s.c	w2c_findNearestVisibleArmyTarget	src/modern/warlords2-classic/pilot_s.c			done	0
 warlords2-classic	1.02	6087:1348	w2c_findHeroEnemyCity	pilot-only	w2c_findHeroEnemyCity	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c	w2c_findHeroEnemyCityBlock	src/modern/warlords2-classic/pilot_aa5c.c				0
-warlords2-classic	1.02	6087:1637	w2c_computerCanSearchSite	pilot-only	w2c_computerCanSearchSite	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c	w2c_computerCanSearchSiteBlock	src/modern/warlords2-classic/pilot_aa5c.c				0
+warlords2-classic	1.02	6087:1637	w2c_computerCanSearchSite	ungated	w2c_computerCanSearchSite	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c	w2c_computerCanSearchSiteBlock	src/modern/warlords2-classic/pilot_aa5c.c	w2c_computerCanSearchSite			0
 warlords2-classic	1.02	6087:1736	w2c_armyRecordVisibleToSide	pilot-only			src/modern/warlords2-classic/pilot_c.c	w2c_armyRecordVisibleToSide	src/modern/warlords2-classic/pilot_c.c			done	0
 warlords2-classic	1.02	6087:17db	w2c_redistributeCarriedItems	pilot-only			src/modern/warlords2-classic/pilot_r2.c	w2c_redistributeCarriedItems	src/modern/warlords2-classic/pilot_r2.c			done	0
 warlords2-classic	1.02	6087:1a3d	w2c_movePlansToEmptySides	pilot-only			src/modern/warlords2-classic/pilot_d.c	w2c_movePlansToEmptySides	src/modern/warlords2-classic/pilot_d.c			done	0
@@ -2519,11 +2519,11 @@ warlords2-classic	1.02a	604a:065d	w2c_collectComputerHeroes	ungated	w2c_collectC
 warlords2-classic	1.02a	604a:07ea	w2c_issueComputerRuinOrder	named	w2c_issueComputerRuinOrder	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c						0
 warlords2-classic	1.02a	604a:0b75		indexed									0
 warlords2-classic	1.02a	604a:0cf3		indexed									0
-warlords2-classic	1.02a	604a:0efc	w2c_chooseComputerHeroGoal	pilot-only	w2c_chooseComputerHeroGoal	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c	w2c_chooseComputerHeroGoalBlock	src/modern/warlords2-classic/pilot_aa5c.c				0
+warlords2-classic	1.02a	604a:0efc	w2c_chooseComputerHeroGoal	ungated	w2c_chooseComputerHeroGoal	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c	w2c_chooseComputerHeroGoalBlock	src/modern/warlords2-classic/pilot_aa5c.c	w2c_chooseComputerHeroGoal			0
 warlords2-classic	1.02a	604a:0fda	w2c_findComputerRuin	pilot-only	w2c_findComputerRuin	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c	w2c_findComputerRuinBlock	src/modern/warlords2-classic/pilot_aa5c.c				0
 warlords2-classic	1.02a	604a:11f8		indexed									0
 warlords2-classic	1.02a	604a:1348	w2c_findHeroEnemyCity	pilot-only	w2c_findHeroEnemyCity	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c	w2c_findHeroEnemyCityBlock	src/modern/warlords2-classic/pilot_aa5c.c				0
-warlords2-classic	1.02a	604a:1637	w2c_computerCanSearchSite	pilot-only	w2c_computerCanSearchSite	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c	w2c_computerCanSearchSiteBlock	src/modern/warlords2-classic/pilot_aa5c.c				0
+warlords2-classic	1.02a	604a:1637	w2c_computerCanSearchSite	ungated	w2c_computerCanSearchSite	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c	w2c_computerCanSearchSiteBlock	src/modern/warlords2-classic/pilot_aa5c.c	w2c_computerCanSearchSite			0
 warlords2-classic	1.02a	604a:1736	w2c_armyRecordVisibleToSide	pilot-only			src/modern/warlords2-classic/pilot_c.c	w2c_armyRecordVisibleToSide	src/modern/warlords2-classic/pilot_c.c				0
 warlords2-classic	1.02a	604a:17db		indexed									0
 warlords2-classic	1.02a	604a:1a3d		indexed									0
@@ -4143,12 +4143,12 @@ warlords2-classic	1.11	628c:06cb	w2c_collectComputerHeroes	ungated	w2c_collectCo
 warlords2-classic	1.11	628c:0858	w2c_issueComputerRuinOrder	named	w2c_issueComputerRuinOrder	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c						0
 warlords2-classic	1.11	628c:0bdd		indexed									0
 warlords2-classic	1.11	628c:0d63		indexed									0
-warlords2-classic	1.11	628c:0f6c	w2c_chooseComputerHeroGoal	pilot-only	w2c_chooseComputerHeroGoal	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c	w2c_chooseComputerHeroGoalBlock	src/modern/warlords2-classic/pilot_aa5c.c				0
+warlords2-classic	1.11	628c:0f6c	w2c_chooseComputerHeroGoal	ungated	w2c_chooseComputerHeroGoal	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c	w2c_chooseComputerHeroGoalBlock	src/modern/warlords2-classic/pilot_aa5c.c	w2c_chooseComputerHeroGoal			0
 warlords2-classic	1.11	628c:1086		indexed									0
 warlords2-classic	1.11	628c:11fd	w2c_findComputerRuin	pilot-only	w2c_findComputerRuin	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c	w2c_findComputerRuinBlock	src/modern/warlords2-classic/pilot_aa5c.c				0
 warlords2-classic	1.11	628c:144f		indexed									0
 warlords2-classic	1.11	628c:15d8	w2c_findHeroEnemyCity	pilot-only	w2c_findHeroEnemyCity	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c	w2c_findHeroEnemyCityBlock	src/modern/warlords2-classic/pilot_aa5c.c				0
-warlords2-classic	1.11	628c:18c7	w2c_computerCanSearchSite	pilot-only	w2c_computerCanSearchSite	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c	w2c_computerCanSearchSiteBlock	src/modern/warlords2-classic/pilot_aa5c.c				0
+warlords2-classic	1.11	628c:18c7	w2c_computerCanSearchSite	ungated	w2c_computerCanSearchSite	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c	w2c_computerCanSearchSiteBlock	src/modern/warlords2-classic/pilot_aa5c.c	w2c_computerCanSearchSite			0
 warlords2-classic	1.11	628c:19da		indexed									0
 warlords2-classic	1.11	628c:1aca		indexed									0
 warlords2-classic	1.11	628c:1d2c		indexed									0

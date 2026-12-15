@@ -1,5 +1,9 @@
 #include "pilot_aa5.h"
+#include "image_bridge_g5.h"
+#include "image_bridge_g1.h"
+#include "image_bridge_g3.h"
 #include <stdio.h>
+#include <string.h>
 
 W2C_CALLEE_HOOK(int16_t, w2c_nearestArmyDistanceBlocksaa5, (int16_t x, int16_t y, int16_t flag))
 W2C_CALLEE_HOOK(void, w2c_stackMovementModeBlocksaa5, (void))
@@ -20,20 +24,19 @@ static int16_t gameTurn(const uint8_t *turn)
    tile (word y * 0x70 + x, low byte) has terrain class 11 and the site is a temple (type 1) or its tile's
    high byte has bit 6 clear. */
 int16_t w2c_computerCanSearchSiteBlock(int16_t site, int16_t army, const uint8_t *sites, const uint8_t *map,
-                                       const uint8_t *classes, const uint8_t *turn)
+                                       const uint8_t *classes, const uint8_t *turn, const uint8_t *vis)
 {
-    int16_t x = (int16_t)aa5Word(sites, AA5_SITE(site)), y = (int16_t)aa5Word(sites, (uint16_t)(AA5_SITE(site) + 2));
-    const uint8_t *a = AA5_ARMY(map, army);
-    int16_t distance = w2c_mapDistance(x, y, (int16_t)aa5Word(a, 0), (int16_t)aa5Word(a, 2));
-    int16_t limit = (int16_t)(gameTurn(turn) * 2 + 3);
-    uint16_t tile = (uint16_t)(y * 0xe0 + x * 2);
-
-    if (aa5Word(sites, (uint16_t)(AA5_SITE(site) + 0x1b)) != 0)
-        limit = (int16_t)(gameTurn(turn) * 2 + 0xf);
-    if (distance < limit && W2C_CALL(w2c_visibleNearArmyBlocks)(x, y) != 0 && classes[map[tile]] == 0xb &&
-        (sites[(uint16_t)(AA5_SITE(site) + 0x18)] == 1 || (map[(uint16_t)(tile + 1)] & 0x40) == 0))
-        return 1;
-    return 0;
+    W2cBridge *b = w2c_g5Reset()->b;
+    uint8_t table[256];
+    memcpy(table, classes, 255); /* the class table's last byte is the low byte of the site count at 3c04:0x80f */
+    table[255] = sites[0];
+    w2c_g1SitesIn(b, 6, sites + 2);
+    w2c_bridgeMapIn(b, map, 6);
+    w2c_bridgeClassesIn(b, table);
+    w2c_bridgeArmiesIn(b, 8, map + 0x8880);
+    w2c_g3VisibilityIn(b, vis);
+    b->turn.round = (int16_t)aa5Word(turn, 0);
+    return (int16_t)w2c_computerCanSearchSite(&b->turn, site, army);
 }
 
 /* 1.02 6087:0efc (ai_choose_target): the goal of hero slot `slot` from its targets (the 0x40-byte record: temple
@@ -43,30 +46,20 @@ int16_t w2c_computerCanSearchSiteBlock(int16_t site, int16_t army, const uint8_t
    is in no city or the city's AI byte (+0x182) is above 4. Returns 0 when there is none. */
 int16_t w2c_chooseComputerHeroGoalBlock(W2cRandom *r, int16_t slot, const uint8_t *targets, const uint8_t *ai)
 {
-    int16_t goal = 0, best = 0, value, city;
-
-    value = (int16_t)(100 - (int16_t)aa5Word(targets, 0x32) + W2C_ROLL(r, 1, 20, 0));
-    if (aa5Word(targets, 0x30) != 0xffff) {
-        goal = 1;
-        best = value;
-    }
-    value = (int16_t)(100 - (int16_t)aa5Word(targets, 0x36) + W2C_ROLL(r, 1, 20, 0));
-    if (aa5Word(targets, 0x34) != 0xffff && best < value) {
-        goal = 3;
-        best = value;
-    }
-    city = (int16_t)aa5Word(targets, (uint16_t)(0xc + slot * 2));
-    if (city == -1 || ai[(uint16_t)(city + 0x182)] > 4) {
-        value = (int16_t)(100 - (int16_t)aa5Word(targets, 0x3a) + W2C_ROLL(r, 1, 20, 0));
-        if (aa5Word(targets, 0x38) != 0xffff && best < value) {
-            goal = 4;
-            best = value;
-        }
-        value = (int16_t)(100 - (int16_t)aa5Word(targets, 0x3e) + W2C_ROLL(r, 1, 20, 0));
-        if (aa5Word(targets, 0x3c) != 0xffff && best < value)
-            goal = 2;
-    }
-    return goal;
+    W2cG5 *g = w2c_g5Reset();
+    W2cHeroTargets t;
+    t.ruins.temple = (int16_t)aa5Word(targets, 0x30);
+    t.ruins.temple_distance = (int16_t)aa5Word(targets, 0x32);
+    t.ruins.site = (int16_t)aa5Word(targets, 0x34);
+    t.ruins.site_distance = (int16_t)aa5Word(targets, 0x36);
+    t.city = (int16_t)aa5Word(targets, 0x38);
+    t.city_distance = (int16_t)aa5Word(targets, 0x3a);
+    t.item = (int16_t)aa5Word(targets, 0x3c);
+    t.item_distance = (int16_t)aa5Word(targets, 0x3e);
+    w2c_g5PlayerIn(g, 0, ai);
+    g->b->rules.current_side = 0;
+    g->ai.random = r;
+    return (int16_t)w2c_chooseComputerHeroGoal(&g->b->turn, &t, (int16_t)aa5Word(targets, (uint16_t)(0xc + 2 * slot)));
 }
 
 /* 1.02 6087:0fda (auto_str_legal_site_dist_current): fills the targets record's temple (+0x30, distance +0x32) and
@@ -78,7 +71,8 @@ int16_t w2c_chooseComputerHeroGoalBlock(W2cRandom *r, int16_t slot, const uint8_
    is already ordered to it (order 3, site number army byte +0xf >> 1). The nearest of the rest becomes the site. */
 void w2c_findComputerRuinBlock(int16_t slot, uint8_t *targets, const uint8_t *side, const uint8_t *flag11e,
                                const uint8_t *quests, const uint8_t *sites, const uint8_t *map,
-                               const uint8_t *classes, const uint8_t *turn, const uint8_t *ranks, char *text)
+                               const uint8_t *classes, const uint8_t *turn, const uint8_t *ranks, char *text,
+                               const uint8_t *vis)
 {
     int16_t hero = (int16_t)aa5Word(targets, (uint16_t)(slot * 2));
     int16_t site = -1, siteDistance = 100, temple = -1, templeDistance = 100, si;
@@ -90,7 +84,7 @@ void w2c_findComputerRuinBlock(int16_t slot, uint8_t *targets, const uint8_t *si
         int taken = 0;
         int16_t distance;
 
-        if (w2c_computerCanSearchSiteBlock(si, hero, sites, map, classes, turn) == 0)
+        if (w2c_computerCanSearchSiteBlock(si, hero, sites, map, classes, turn, vis) == 0)
             continue;
         distance = w2c_mapDistance(x, y, (int16_t)aa5Word(h, 0), (int16_t)aa5Word(h, 2));
         if (sites[(uint16_t)(AA5_SITE(si) + 0x18)] == 1) {

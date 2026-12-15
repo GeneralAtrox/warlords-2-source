@@ -21,6 +21,8 @@ typedef struct W2cG5 {
 
 /* w2c_bridgeReset plus a zeroed W2cNewWorld and W2cComputer wired to the turn. */
 W2cG5 *w2c_g5Reset(void);
+/* The same W2cG5, as last reset. */
+W2cG5 *w2c_g5Self(void);
 void w2c_g5PlayerIn(W2cG5 *g, int side, const uint8_t *record);
 void w2c_g5PlayerOut(const W2cG5 *g, int side, uint8_t *record);
 /* The city table plus the region byte (+0x2f) that lives in W2cNewWorld. records is how many 65-byte records the

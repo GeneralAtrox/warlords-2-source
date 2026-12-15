@@ -1,4 +1,5 @@
 #include "pilot_aa3.h"
+#include "image_bridge_g5.h"
 
 static uint16_t word16(const uint8_t *block, uint16_t at)
 {
@@ -22,33 +23,31 @@ static void set_word(uint8_t *block, uint16_t at, uint16_t value)
 /* 1.02 563e:02ed (FUN_563e_02ed): moves the group's rally to the nearest of the rally city's six neighbours that
    the current side owns and that no group is using already (distance via 1a8b:0acc); with none, cancels the
    group (563e:066d, flag 1) and returns 0, else 1. */
+/* The assault twins' common image: the side word (3c04:0x110), eight city records with no count word
+   (3c04:0x157d), the neighbour and cost table (ds:0x40ea) and the side's player record (ds:0x40ee). */
+static W2cTurn *aa3cImage(const uint8_t *side, const uint8_t *cities, const uint8_t *ai, const uint8_t *table)
+{
+    W2cG5 *g = w2c_g5Reset();
+    int me = side ? (int)(word16(side, 0) & 7) : 0;
+    w2c_g5CitiesRaw(g, cities, 8);
+    w2c_g5LinksIn(g, table);
+    w2c_g5PlayerIn(g, me, ai);
+    g->b->rules.current_side = (int16_t)me;
+    return &g->b->turn;
+}
+
+static void aa3cOut(const W2cTurn *t, uint8_t *ai)
+{
+    w2c_g5PlayerOut((const W2cG5 *)w2c_g5Self(), t->world->selection->movement->search->current_side, ai);
+}
+
 int16_t w2c_replaceAssaultRallyBlock(int16_t group, const uint8_t *side, const uint8_t *cities, uint8_t *ai,
                                      const uint8_t *table)
 {
-    int16_t best = -1, bestDistance = 1000;
-    uint16_t rally = word16(ai, FIELD(group, 0x250));
-    int16_t x = (int16_t)word16(cities, (uint16_t)(rally * 0x41)), y = (int16_t)word16(cities, (uint16_t)(rally * 0x41 + 2));
-    uint8_t neighbours[6], costs[6];
-    w2c_cityNeighbourListBlock((int16_t)rally, 0, neighbours, costs, table);
-    for (int i = 5; i >= 0; --i) {
-        uint16_t city = neighbours[i];
-        if (city == 0xff || OWNER(city) != (int16_t)word16(side, 0))
-            continue;
-        if (W2C_CALL(w2c_assaultCityBusyBlocksaa3)((int16_t)city) != 0)
-            continue;
-        int16_t distance = W2C_CALL(w2c_mapDistanceBlocksaa3)((int16_t)word16(cities, (uint16_t)(city * 0x41)),
-                                                              (int16_t)word16(cities, (uint16_t)(city * 0x41 + 2)), x, y);
-        if (distance < bestDistance) {
-            bestDistance = distance;
-            best = (int16_t)city;
-        }
-    }
-    if (best == -1) {
-        W2C_CALL(w2c_cancelAssaultBlocksaa3)(group, 1);
-        return 0;
-    }
-    set_word(ai, FIELD(group, 0x250), (uint16_t)best);
-    return 1;
+    W2cTurn *t = aa3cImage(side, cities, ai, table);
+    int16_t result = (int16_t)w2c_replaceAssaultRally(t, group);
+    aa3cOut(t, ai);
+    return result;
 }
 
 /* 1.02 563e:041c (ai_assault_revalidate): drops targets that are the AI's avoid city (+0x46) or no longer owned by
@@ -56,50 +55,10 @@ int16_t w2c_replaceAssaultRallyBlock(int16_t group, const uint8_t *side, const u
    are not targets yet, into an empty slot or over a costlier one. Returns the number of targets. */
 int16_t w2c_revalidateAssaultBlock(int16_t group, const uint8_t *cities, uint8_t *ai, const uint8_t *table)
 {
-    int16_t count = 0;
-    int16_t owner = (int16_t)word16(ai, FIELD(group, 0x24e));
-    int16_t rally = (int16_t)word16(ai, FIELD(group, 0x250));
-    uint8_t neighbours[6], costs[6];
-    for (int slot = 0; slot < 6; ++slot) {
-        int16_t city = (int16_t)word16(ai, FIELD(group, 0x25a + slot * 2));
-        if (city == -1)
-            continue;
-        if (word16(ai, 0x46) == (uint16_t)city || OWNER(city) != owner)
-            set_word(ai, FIELD(group, 0x25a + slot * 2), 0xffff);
-        else
-            ++count;
-    }
-    w2c_cityNeighbourListBlock(rally, 0, neighbours, costs, table);
-    for (int i = 5; i >= 0; --i) {
-        uint16_t city = neighbours[i];
-        if (city == 0xff || OWNER(city) != owner || (ai[0x11e + city] & 1))
-            continue;
-        int unused = 1;
-        for (int slot = 5; slot >= 0; --slot)
-            if (word16(ai, FIELD(group, 0x25a + slot * 2)) == city)
-                unused = 0;
-        if (!unused)
-            continue;
-        ++count;
-        int16_t chosen = -1, limit = 0;
-        for (int slot = 5; slot >= 0; --slot) {
-            if (word16(ai, FIELD(group, 0x25a + slot * 2)) == 0xffff) {
-                chosen = (int16_t)slot;
-                limit = -1;
-                break;
-            }
-            int16_t cost = (int16_t)word16(ai, FIELD(group, 0x272 + slot * 2));
-            if (cost > limit) {
-                chosen = (int16_t)slot;
-                limit = cost;
-            }
-        }
-        if (chosen != -1 && (limit == -1 || costs[i] < limit)) {
-            set_word(ai, FIELD(group, 0x25a + chosen * 2), city);
-            set_word(ai, FIELD(group, 0x272 + chosen * 2), costs[i]);
-        }
-    }
-    return count;
+    W2cTurn *t = aa3cImage(NULL, cities, ai, table);
+    int16_t result = (int16_t)w2c_revalidateAssault(t, group);
+    aa3cOut(t, ai);
+    return result;
 }
 
 /* 1.02 563e:1579 (adjust_isolated_rally): when the group has exactly one target, adds that target's unbusy
@@ -108,37 +67,9 @@ int16_t w2c_revalidateAssaultBlock(int16_t group, const uint8_t *cities, uint8_t
 void w2c_adjustIsolatedRallyBlock(int16_t group, const uint8_t *side, const uint8_t *cities, uint8_t *ai,
                                   const uint8_t *table)
 {
-    int16_t targets = 0, rallyFound = 0, firstFree = -1, only = 0;
-    uint16_t rally = word16(ai, FIELD(group, 0x250));
-    int16_t owner = (int16_t)word16(ai, FIELD(group, 0x24e));
-    uint8_t neighbours[6], costs[6];
-    for (int slot = 0; slot < 6; ++slot)
-        if (word16(ai, FIELD(group, 0x25a + slot * 2)) != 0xffff) {
-            only = (int16_t)word16(ai, FIELD(group, 0x25a + slot * 2));
-            ++targets;
-        }
-    if (targets != 1)
-        return;
-    w2c_cityNeighbourListBlock(only, 0, neighbours, costs, table);
-    for (int i = 0; i < 6; ++i) {
-        uint16_t city = neighbours[i];
-        if (city == 0xff || (ai[0x11e + city] & 1))
-            continue;
-        if (OWNER(city) == owner) {
-            for (int slot = 0; slot < 6; ++slot)
-                if (word16(ai, FIELD(group, 0x25a + slot * 2)) == 0xffff) {
-                    set_word(ai, FIELD(group, 0x25a + slot * 2), city);
-                    break;
-                }
-        } else if (OWNER(city) == (int16_t)word16(side, 0)) {
-            if (rally == city)
-                rallyFound = 1;
-            if (W2C_CALL(w2c_assaultCityBusyBlocksaa3)((int16_t)city) == 0 && firstFree == -1)
-                firstFree = (int16_t)city;
-        }
-    }
-    if (rallyFound == 0 && firstFree != -1)
-        set_word(ai, FIELD(group, 0x250), (uint16_t)firstFree);
+    W2cTurn *t = aa3cImage(side, cities, ai, table);
+    w2c_adjustIsolatedRally(t, group);
+    aa3cOut(t, ai);
 }
 
 /* 1.02 563e:134c (update_ai_city_plan_after_capture): `city` has just been taken by the group. Returns 0 when it

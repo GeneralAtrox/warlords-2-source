@@ -1,4 +1,5 @@
 #include "pilot_x3.h"
+#include "image_bridge_g5.h"
 
 #include "pilot_r.h"
 
@@ -30,22 +31,10 @@ static int16_t cityOwner(const uint8_t *cities, uint16_t city)
    donor list at +0x252 and +0x28a, and the six-word lists at +0x25a, +0x272, +0x27e and +0x292, all -1. */
 void w2c_clearAssaultPlanBlock(uint8_t *ai, int16_t index)
 {
-    uint16_t plan = planAt(index);
-    put16(ai, (uint16_t)(plan + 0x24c), 0);
-    put16(ai, (uint16_t)(plan + 0x24e), 0xffff);
-    put16(ai, (uint16_t)(plan + 0x250), 0xffff);
-    put16(ai, (uint16_t)(plan + 0x2a6), 0);
-    put16(ai, (uint16_t)(plan + 0x2a4), 0);
-    for (uint16_t i = 4; i-- != 0;)
-        put16(ai, (uint16_t)(plan + 0x252 + i * 2), 0xffff);
-    for (uint16_t i = 6; i-- != 0;) {
-        put16(ai, (uint16_t)(plan + 0x27e + i * 2), 0xffff);
-        put16(ai, (uint16_t)(plan + 0x272 + i * 2), 0xffff);
-        put16(ai, (uint16_t)(plan + 0x292 + i * 2), 0xffff);
-        put16(ai, (uint16_t)(plan + 0x25a + i * 2), 0xffff);
-    }
-    for (uint16_t i = 4; i-- != 0;)
-        put16(ai, (uint16_t)(plan + 0x28a + i * 2), 0xffff);
+    W2cG5 *g = w2c_g5Reset();
+    w2c_g5PlayerIn(g, 0, ai);
+    w2c_clearAssaultPlan(&g->b->turn, index);
+    w2c_g5PlayerOut(g, 0, ai);
 }
 
 /* 1.02 5f19:083e (clear_city_assignments): for every active plan (word +0x24c nonzero, the count in word +0x24a,
@@ -76,6 +65,7 @@ void w2c_releaseRallyDonorsBlock(const uint8_t *ai, uint8_t *cities, int16_t cit
 void w2c_rollAssaultPolicyBlock(W2cRandom *r, int16_t index, const uint8_t *side, const uint8_t *personality,
                                  const uint8_t *levels, const uint8_t *sides, uint8_t *ai)
 {
+    (void)r; /* used only by the comparison build's dice hook */
     uint16_t current = word16(side, 0);
     int16_t kind = (int16_t)word16(personality, (uint16_t)(current * 2));
     uint16_t base = (uint16_t)((int16_t)word16(ai, 2) * (int16_t)word16(ai, 0x2c));

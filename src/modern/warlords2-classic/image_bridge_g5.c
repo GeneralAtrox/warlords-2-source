@@ -2,18 +2,24 @@
 #include "image_bridge_g5.h"
 #include <string.h>
 
+static W2cG5 the_g5;
+
+W2cG5 *w2c_g5Self(void)
+{
+    return &the_g5;
+}
+
 W2cG5 *w2c_g5Reset(void)
 {
-    static W2cG5 g;
-    memset(&g, 0, sizeof(g));
-    g.b = w2c_bridgeReset();
-    g.b->turn.world_map = &g.nw;
-    g.b->turn.computer = &g.ai;
-    g.ai.random = &g.random;
-    g.ai.unit_grades = g.grades;
-    g.ai.unit_records = g.b->traits;
-    g.ai.city_defence = g.b->defence;
-    return &g;
+    memset(&the_g5, 0, sizeof(the_g5));
+    the_g5.b = w2c_bridgeReset();
+    the_g5.b->turn.world_map = &the_g5.nw;
+    the_g5.b->turn.computer = &the_g5.ai;
+    the_g5.ai.random = &the_g5.random;
+    the_g5.ai.unit_grades = the_g5.grades;
+    the_g5.ai.unit_records = the_g5.b->traits;
+    the_g5.ai.city_defence = the_g5.b->defence;
+    return &the_g5;
 }
 
 static void words_in(int16_t *out, const uint8_t *p, int count)

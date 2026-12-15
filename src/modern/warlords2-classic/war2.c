@@ -1,7 +1,8 @@
 /* WAR2: the Windows program for Warlords II Classic. Like the original
  * WAR2.BAT it plays the opening unless a saved game is named on the command
- * line, then shows the start screen. The opening and the start screen are
- * rebuilt so far.
+ * line, then shows the start screen, and from Begin or a loaded game the game
+ * screen up to the first human turn. A SAVE named on the command line (a
+ * SAVE\SAVEn.DAT file) goes straight to the game screen.
  *
  *   WAR2 [INSTALL] [SAVE] [--headless] [--no-opening] [--shots DIR]
  *        [--key MS] [--input SCRIPT] [--seed N] [--quote N] [--dialog SPEC] [--saves DIR]
@@ -15,6 +16,8 @@
  * as the original seeds them) and --quote picks the setup screen's quote. */
 
 #include "game_dialogs.h"
+#include "game_screen.h"
+#include "load_game.h"
 #include "opening.h"
 #include "script.h"
 #include "start_screen.h"
@@ -79,9 +82,8 @@ static const char usage[] =
     "Usage: WAR2 [INSTALL] [SAVE] [--headless] [--no-opening] [--shots DIR] [--key MS] [--input SCRIPT]\n"
     "            [--seed N] [--quote N] [--dialog SPEC] [--saves DIR]\n";
 
-/* Where the first turn's game screen will start (8065:0000), not rebuilt
- * yet: the choices are reported instead. */
-static void report_new_game(const W2cNewGame *game)
+/* The choices the game screen starts from. */
+static void report_game(const W2cNewGame *game)
 {
     static const char *const level[] = {"Knight", "Lord", "Warlord", "not playing"};
     if (game->from_save)
@@ -98,11 +100,28 @@ static void report_new_game(const W2cNewGame *game)
     }
     printf("  options");
     for (int i = 0; i < W2C_GAME_OPTIONS; ++i) printf(" %d", game->options[i]);
-    printf("\nThe game screen (8065:0000) is not rebuilt yet; stopping here.\n");
+    printf("\n");
+}
+
+/* The start screen and the games it starts; New Game's OK comes back to it. */
+static int play(W2cUi *ui, W2cNewGame *game, int headless, W2cStartResult result)
+{
+    static const char *outcome[] = {"quit", "closed", "a data file is missing", "left for a new game"};
+    static const char *ended[] = {"quit", "closed", "a data file is missing", "left for a new game"};
+    for (;;) {
+        printf("start screen %s at %.1f ms\n", outcome[result], w2_screenMillis(ui->screen));
+        if (result != W2C_START_GAME) return result == W2C_START_MISSING;
+        report_game(game);
+        W2cGameResult r = w2c_runGame(ui, game);
+        printf("game screen %s at %.1f ms\n", ended[r], w2_screenMillis(ui->screen));
+        if (r != W2C_GAME_NEW) return r == W2C_GAME_MISSING;
+        game->from_save = 0;
+        result = w2c_runStartScreen(ui, game, !headless);
+    }
 }
 
 static int start_screen(W2Screen *screen, const char *install, W2cScript *script, int headless,
-                        W2cNewGame *game, const char *dialog, const char *saves)
+                        W2cNewGame *game, const char *dialog, const char *saves, const char *save)
 {
     static W2cUi ui;
     if (!w2c_uiOpen(&ui, screen, install)) {
@@ -119,12 +138,14 @@ static int start_screen(W2Screen *screen, const char *install, W2cScript *script
         w2c_uiClose(&ui);
         return r == W2C_SCREEN_MISSING;
     }
-    W2cStartResult result = w2c_runStartScreen(&ui, game, !headless);
-    static const char *outcome[] = {"quit", "closed", "a data file is missing", "left for a new game"};
-    printf("start screen %s at %.1f ms\n", outcome[result], w2_screenMillis(screen));
-    if (result == W2C_START_GAME) report_new_game(game);
+    W2cStartResult result;
+    if (save) {
+        result = w2c_loadSavedFile(game, save, -1) ? W2C_START_GAME : W2C_START_MISSING;
+        if (result == W2C_START_MISSING) fprintf(stderr, "Cannot read the saved game %s.\n", save);
+    } else result = w2c_runStartScreen(&ui, game, !headless);
+    int status = play(&ui, game, headless, result);
     w2c_uiClose(&ui);
-    return result == W2C_START_MISSING;
+    return status;
 }
 
 int main(int argc, char **argv)
@@ -171,7 +192,6 @@ int main(int argc, char **argv)
     }
     if (key_at >= 0) w2_screenQueueKey(screen, ' ', key_at);
     /* WAR2.BAT runs START.EXE only when no saved game is named. */
-    if (save) printf("Loading %s is not rebuilt yet; showing the start screen.\n", save);
     W2cOpeningResult result = W2C_OPENING_SKIPPED;
     if (opening && !save) {
         if (headless) {
@@ -190,7 +210,7 @@ int main(int argc, char **argv)
         printf("opening %s at %.1f ms\n", outcome[result], w2_screenMillis(screen));
     }
     int status = result == W2C_OPENING_MISSING;
-    if (result != W2C_OPENING_CLOSED && !status) status = start_screen(screen, install, &script, headless, &game, dialog, saves);
+    if (result != W2C_OPENING_CLOSED && !status) status = start_screen(screen, install, &script, headless, &game, dialog, saves, save);
     w2_screenClose(screen);
     return status;
 }

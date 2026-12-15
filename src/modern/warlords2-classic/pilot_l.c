@@ -1,5 +1,7 @@
 #include "pilot_l.h"
 #include "pilot_b.h"
+#include "game_logic.h"
+#include <string.h>
 
 /* The original data is little-endian 16-bit words in byte blocks with its own layout. */
 static uint16_t get16(const uint8_t *p, uint16_t at) { return (uint16_t)(p[at] | p[(uint16_t)(at + 1)] << 8); }
@@ -50,33 +52,19 @@ int16_t w2c_bestHeroCity(W2cRandom *random, int16_t fallback, const uint8_t *cit
 int16_t w2c_sideHasArmyInReach(const uint8_t *army_count, const uint8_t *armies, const uint8_t *current_side,
                                const uint8_t *point)
 {
-    int16_t near_plain = -1, near_marked = -1, limit_plain = 10000, limit_marked = 10000;
+    W2cPoint p = {(int16_t)get16(point, 0), (int16_t)get16(point, 2)};
+    int16_t found = 0;
     for (uint16_t n = get16(army_count, 0); n != 0;) {
-        uint16_t k = --n, at = (uint16_t)(k * 0x16);
-        uint16_t flags = get16(armies, (uint16_t)(at + 0xc));
-        if (armies[(uint16_t)(at + 5)] != current_side[0] || (int16_t)get16(armies, at) < 0 || !(flags & 1) ||
-            (flags & 0x40))
-            continue;
-        uint16_t dx = (uint16_t)(get16(armies, at) - get16(point, 0));
-        uint16_t dy = (uint16_t)(get16(armies, (uint16_t)(at + 2)) - get16(point, 2));
-        if ((int16_t)dx < 0)
-            dx = (uint16_t)(0 - dx);
-        if ((int16_t)dy < 0)
-            dy = (uint16_t)(0 - dy);
-        int16_t distance = (int16_t)(dx + dy);
-        if (distance == 0)
-            distance = 9000;
-        if (flags & 0x200) {
-            if (distance < limit_marked) {
-                near_marked = (int16_t)k;
-                limit_marked = distance;
-            }
-        } else if (distance < limit_plain) {
-            near_plain = (int16_t)k;
-            limit_plain = distance;
-        }
+        uint16_t at = (uint16_t)(--n * 0x16);
+        W2cSelectedArmy a;
+        memset(&a, 0, sizeof(a));
+        a.position.x = (int16_t)get16(armies, at);
+        a.position.y = (int16_t)get16(armies, (uint16_t)(at + 2));
+        a.owner = armies[(uint16_t)(at + 5)];
+        a.flags = get16(armies, (uint16_t)(at + 0xc));
+        found |= w2c_armyInReach(&a, 1, current_side[0], p);
     }
-    return near_plain != -1 || near_marked != -1;
+    return found;
 }
 
 /* 1.02 63f5:0034 (FUN_63f5_0034): does nothing; only the frame is set up and torn down. */

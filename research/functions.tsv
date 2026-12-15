@@ -1409,16 +1409,16 @@ warlords2-classic	1.02	7f77:0cdd	FUN_7f77_0cdd			chooser_page	104
 warlords2-classic	1.02	7f77:0d45	FUN_7f77_0d45			chooser_draw_list	186
 warlords2-classic	1.02	7f77:0dff	auto_file_terrain_dat			terrain_count	78
 warlords2-classic	1.02	7f77:0e4d	auto_file_terrain_dat_2			terrain_text	121
-warlords2-classic	1.02	8065:0000	game_screen_start				287
+warlords2-classic	1.02	8065:0000	game_screen_start			w2c_runGame	287
 warlords2-classic	1.02	8065:011f	FUN_8065_011f				85
-warlords2-classic	1.02	8065:0174	FUN_8065_0174				676
-warlords2-classic	1.02	8065:0418	FUN_8065_0418				257
-warlords2-classic	1.02	8065:0519	FUN_8065_0519				1041
+warlords2-classic	1.02	8065:0174	FUN_8065_0174			w2c_gameButtonLooks	676
+warlords2-classic	1.02	8065:0418	FUN_8065_0418			w2c_gameButtonsOff	257
+warlords2-classic	1.02	8065:0519	FUN_8065_0519			w2c_gameMenuEnables	1041
 warlords2-classic	1.02	8065:092a	auto_err_error_cannot_open_file			w2c_uiDrawQuarters	230
 warlords2-classic	1.02	8065:0a10	FUN_8065_0a10			w2c_setupMarble	94
-warlords2-classic	1.02	8065:0a6e	FUN_8065_0a6e				47
-warlords2-classic	1.02	8065:0a9d	FUN_8065_0a9d				78
-warlords2-classic	1.02	8065:0aeb	FUN_8065_0aeb				80
+warlords2-classic	1.02	8065:0a6e	FUN_8065_0a6e			w2c_gameBlankMaps	47
+warlords2-classic	1.02	8065:0a9d	FUN_8065_0a9d			w2c_gameDrawInfoPanel	78
+warlords2-classic	1.02	8065:0aeb	FUN_8065_0aeb			w2c_gameDrawArmyPanel	80
 warlords2-classic	1.02	8065:0b3b	FUN_8065_0b3b				713
 warlords2-classic	1.02	8065:0e04	FUN_8065_0e04				197
 warlords2-classic	1.02	8065:0ec9	FUN_8065_0ec9				14
@@ -1477,7 +1477,7 @@ warlords2-classic	1.02	828e:0af3	FUN_828e_0af3				10
 warlords2-classic	1.02	828e:0afd	FUN_828e_0afd				42
 warlords2-classic	1.02	828e:0b27	FUN_828e_0b27				42
 warlords2-classic	1.02	828e:0b51	FUN_828e_0b51			w2c_mapScrollDirection	108
-warlords2-classic	1.02	834b:0000	FUN_834b_0000				1235
+warlords2-classic	1.02	834b:0000	FUN_834b_0000			w2c_drawStrategicMap	1235
 warlords2-classic	1.02	834b:04d3	FUN_834b_04d3				273
 warlords2-classic	1.02	834b:05e4	FUN_834b_05e4				763
 warlords2-classic	1.02	834b:08df	draw_vector_map				1528
@@ -1488,14 +1488,14 @@ warlords2-classic	1.02	834b:1817	draw_vector_map_all				1864
 warlords2-classic	1.02	834b:1f5f	draw_map_figure				142
 warlords2-classic	1.02	834b:1fed	FUN_834b_1fed				531
 warlords2-classic	1.02	834b:2200	FUN_834b_2200				299
-warlords2-classic	1.02	834b:232b	auto_ui_creating_strategic_map				1114
+warlords2-classic	1.02	834b:232b	auto_ui_creating_strategic_map			w2c_buildStrategicMap	1114
 warlords2-classic	1.02	834b:2785	FUN_834b_2785				652
-warlords2-classic	1.02	834b:2a11	auto_file_mapcolor_dat				421
+warlords2-classic	1.02	834b:2a11	auto_file_mapcolor_dat			w2c_loadMapColors	421
 warlords2-classic	1.02	834b:2bb6	FUN_834b_2bb6				148
 warlords2-classic	1.02	8611:0000	auto_str_can_t_allocate_os				66
 warlords2-classic	1.02	8611:0042	FUN_8611_0042				17
 warlords2-classic	1.02	8611:0053	FUN_8611_0053			w2c_redrawMapDisplay	25
-warlords2-classic	1.02	8611:006c	FUN_8611_006c				458
+warlords2-classic	1.02	8611:006c	FUN_8611_006c			w2c_gameDrawTactical	458
 warlords2-classic	1.02	8611:0238	FUN_8611_0238				253
 warlords2-classic	1.02	8611:0335	FUN_8611_0335			w2c_paintArmyStack	560
 warlords2-classic	1.02	8611:0565	FUN_8611_0565				79
@@ -1540,7 +1540,7 @@ warlords2-classic	1.02	8961:0698	FUN_8961_0698				323
 warlords2-classic	1.02	89e0:0000	FUN_8961_07f0				10
 warlords2-classic	1.02	89e0:000a	FUN_89e0_000a			w2c_applyGroupPortraits	844
 warlords2-classic	1.02	89e0:0356	FUN_89e0_0356				529
-warlords2-classic	1.02	89e0:0567	FUN_89e0_0567				60
+warlords2-classic	1.02	89e0:0567	FUN_89e0_0567			w2c_stackAllSelected	60
 warlords2-classic	1.02	89e0:05a3	FUN_89e0_05a3				362
 warlords2-classic	1.02	89e0:070d	FUN_89e0_070d				515
 warlords2-classic	1.02	89e0:0910	FUN_89e0_0910			w2c_selectGroupPortrait	83
@@ -1581,7 +1581,7 @@ warlords2-classic	1.02	8c07:05c4	FUN_8c07_05c4			w2c_nextComputerArmy	295
 warlords2-classic	1.02	8c07:06eb	FUN_8c07_06eb			w2c_selectArmyGroup	528
 warlords2-classic	1.02	8c07:08fb	FUN_8c07_08fb			w2c_markSelectedArmiesDone	90
 warlords2-classic	1.02	8c07:0955	FUN_8c07_0955			w2c_selectArmyGroup	144
-warlords2-classic	1.02	8c07:09e7	FUN_8c07_09e7			w2c_sideHasArmyInReach	265
+warlords2-classic	1.02	8c07:09e7	FUN_8c07_09e7			w2c_armyInReach	265
 warlords2-classic	1.02	8c07:0af0	FUN_8c07_0af0			w2c_sideHasArmyInReachAlt	236
 warlords2-classic	1.02	8cc6:0000	start_of_turn			w2c_turnLoop	556
 warlords2-classic	1.02	8cc6:022c	FUN_8cc6_022c				45
@@ -1591,7 +1591,7 @@ warlords2-classic	1.02	8cc6:05fb	reset_movement			w2c_resetMovement	556
 warlords2-classic	1.02	8cc6:0827	apply_income			w2c_applyIncome	118
 warlords2-classic	1.02	8cc6:089d	FUN_8cc6_089d			w2c_disembarkCityArmies	146
 warlords2-classic	1.02	8cc6:092f	FUN_8cc6_092f				35
-warlords2-classic	1.02	8cc6:0952	draw_turn_strip				1082
+warlords2-classic	1.02	8cc6:0952	draw_turn_strip			w2c_gameDrawTurnStrip	1082
 warlords2-classic	1.02a	1000:0000	borland_dos_start				343
 warlords2-classic	1.02a	1000:0157	FUN_1000_0157				19
 warlords2-classic	1.02a	1000:016a	FUN_1000_016a				1

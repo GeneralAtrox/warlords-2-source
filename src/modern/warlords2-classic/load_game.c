@@ -12,8 +12,13 @@ static int last_position;
 int w2c_loadSavedGame(W2cUi *ui, W2cNewGame *game, int slot)
 {
     char path[600];
-    uint8_t record[RECORD];
     w2c_installPath(path, sizeof(path), ui->saves, w2c_getFileString(&ui->text, SAVE_FILES, (int16_t)slot));
+    return w2c_loadSavedFile(game, path, slot);
+}
+
+int w2c_loadSavedFile(W2cNewGame *game, const char *path, int slot)
+{
+    uint8_t record[RECORD];
     FILE *f = fopen(path, "rb");
     int ok = f && fread(record, 1, RECORD, f) == RECORD &&
              fread(game->scenario_data, 1, W2C_SCENARIO_BYTES, f) == W2C_SCENARIO_BYTES;
@@ -24,6 +29,7 @@ int w2c_loadSavedGame(W2cUi *ui, W2cNewGame *game, int slot)
     w2c_newGameAdopt(game);
     game->from_save = 1;
     game->save_slot = slot;
+    snprintf(game->save_path, sizeof(game->save_path), "%s", path);
     return 1;
 }
 

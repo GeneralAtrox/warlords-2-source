@@ -25,6 +25,9 @@ void w2c_drawOutline(W2cUi *ui, int x, int y, int w, int h, int color);
  * picture table (BSCROLL, RMAPBAR): colour 10 is left out. */
 void w2c_setupPicture(W2cUi *ui, int id, int sx, int sy, int w, int h, int dx, int dy);
 void w2c_setupPictureKeyed(W2cUi *ui, int id, int sx, int sy, int w, int h, int dx, int dy);
+/* The same with the picture's own transparent colour (DS 1f56 table: 1 for
+ * picture 9's city markers and turn-strip shields). */
+void w2c_setupPictureKey(W2cUi *ui, int id, int sx, int sy, int w, int h, int dx, int dy, int key);
 
 /* 8065:0a10(0, 0): MARBLE.PCK over the side panel area at (16, 30). */
 void w2c_setupMarble(W2cUi *ui);

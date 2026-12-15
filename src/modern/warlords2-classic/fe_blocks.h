@@ -22,4 +22,8 @@ int16_t w2c_getFileStringBlock(W2cRandom *r, int16_t group, int16_t index, uint8
  * the caller's 8 bytes. */
 void w2c_menuAreaRectBlock(const uint8_t *height, const uint8_t *end_x, uint8_t *rect);
 
+/* 89e0:0567: selected is the far pointer at ds:0x5e62, count ds:0x30f6,
+ * included the eight words at ds:0x6842. */
+int16_t w2c_stackAllSelectedBlock(const uint8_t *selected, const uint8_t *count, const uint8_t *included);
+
 #endif

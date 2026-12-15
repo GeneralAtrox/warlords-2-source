@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "fe_logic.h"
+#include "game_logic.h"
 #include "text_lookup.h"
 
 enum { RING = 0x59a8, WHOLE_SEGMENT = 0x10000 };
@@ -74,4 +75,12 @@ void w2c_menuAreaRectBlock(const uint8_t *height, const uint8_t *end_x, uint8_t 
     int16_t r[4];
     w2c_menuAreaRect(word_of(end_x), word_of(height), r);
     for (int k = 0; k < 4; ++k) put_word(rect + 2 * k, r[k]);
+}
+
+int16_t w2c_stackAllSelectedBlock(const uint8_t *selected, const uint8_t *count, const uint8_t *included)
+{
+    int16_t flags[8];
+    for (int i = 0; i < 8; ++i) flags[i] = (int16_t)(included[2 * i] | included[2 * i + 1] << 8);
+    return w2c_stackAllSelected(selected[0] | selected[1] | selected[2] | selected[3],
+                                (int16_t)(count[0] | count[1] << 8), flags);
 }

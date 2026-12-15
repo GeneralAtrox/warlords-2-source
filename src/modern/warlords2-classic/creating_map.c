@@ -74,12 +74,13 @@ static int step(W2cUi *ui, int percent, double ms)
 
 /* 8344:234b with the dialog already up: the text area put back, the new
  * text, and 10% for each tenth of the 112 columns of the strategic map. */
-static int creating(W2cUi *ui)
+static int creating(W2cUi *ui, W2cNewGame *game)
 {
     restore(ui, 0xc8, 0xaf, 0xf8, 0x69);
     texts(ui, CREATING_GROUP);
     outline(ui);
     if (!step(ui, 0, COLUMN_MS)) return 0;
+    for (int i = 0; i < 256; ++i) w2c_dice(&game->random_state, 3, 1, 1);  /* the water noise, always 4 */
     for (int column = 0, shown = 0; column < MAP_COLUMNS; ++column) {
         if (column * 10 / MAP_COLUMNS > shown) progress(ui, ++shown * 10);
         if (!w2c_uiWait(ui, COLUMN_MS)) return 0;
@@ -107,7 +108,7 @@ W2cScreenResult w2c_runCreatingMap(W2cUi *ui, W2cNewGame *game)
      * scroll's last step: they touch different bytes and nothing between
      * reads them, so the core does both here. */
     w2c_prepareScenarioData(game->scenario_data);
-    if (!step(ui, 100, 10 * TICK_MS) || !creating(ui)) goto done;
+    if (!step(ui, 100, 10 * TICK_MS) || !creating(ui, game)) goto done;
     w2c_newGameAdopt(game);
     result = W2C_SCREEN_DONE;
 done:

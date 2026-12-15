@@ -50,6 +50,11 @@ void w2c_setupPicture(W2cUi *ui, int id, int sx, int sy, int w, int h, int dx, i
 
 void w2c_setupPictureKeyed(W2cUi *ui, int id, int sx, int sy, int w, int h, int dx, int dy)
 {
+    w2c_setupPictureKey(ui, id, sx, sy, w, h, dx, dy, KEY_COLOR);
+}
+
+void w2c_setupPictureKey(W2cUi *ui, int id, int sx, int sy, int w, int h, int dx, int dy, int key)
+{
     const W2cImage *image = w2c_uiPicture(ui, id);
     if (!image) return;
     for (int y = 0; y < h; ++y) {
@@ -59,7 +64,7 @@ void w2c_setupPictureKeyed(W2cUi *ui, int id, int sx, int sy, int w, int h, int 
             int xx = dx + x, xs = sx + x;
             if (xx < 0 || xx >= W2_SCREEN_WIDTH || xs < 0 || xs >= image->width) continue;
             uint8_t v = image->pixels[(size_t)ys * image->width + xs];
-            if (v != KEY_COLOR) ui->scene[yy * W2_SCREEN_WIDTH + xx] = v;
+            if (v != key) ui->scene[yy * W2_SCREEN_WIDTH + xx] = v;
         }
     }
     ui->dirty = 1;

@@ -22,5 +22,7 @@ W2cScreenResult w2c_loadGameChosen(W2cUi *ui, W2cNewGame *game, int position);
  * fill game->record and scenario_data. The rest of the file (army, map and
  * history blocks) belongs to the game screen. Returns 0 if it can't be read. */
 int w2c_loadSavedGame(W2cUi *ui, W2cNewGame *game, int slot);
+/* The same from a named file (WAR2 SAVE on the command line); slot -1. */
+int w2c_loadSavedFile(W2cNewGame *game, const char *path, int slot);
 
 #endif

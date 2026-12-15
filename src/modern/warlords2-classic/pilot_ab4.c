@@ -1,4 +1,5 @@
 #include "image_bridge_g5.h"
+#include "combat.h"
 #include "pilot_ab4.h"
 #include "image_bridge_g3.h"
 
@@ -211,16 +212,14 @@ void w2c_buyProductionTypeBlock(int16_t city, int16_t slot, int16_t typeIndex, u
    the hero's flag byte (3c04:0x5e3 + the army's byte +0xa); a total of 60 or more (unsigned) sets all of them. */
 void w2c_addHeroExperienceBlock(const uint8_t *army, int16_t amount, uint8_t *heroFlags)
 {
-    uint8_t *flag;
-    uint16_t total;
-
-    if (army[4] != 0x1c)
-        return;
-    flag = heroFlags + (int16_t)(int8_t)army[0xa];
-    total = (uint16_t)(((*flag >> 2) & 0x3f) + (uint16_t)amount);
-    if (total >= 0x3c) {
-        *flag = (uint8_t)((*flag & 3) | 0xf0);
-    } else {
-        *flag = (uint8_t)((*flag & 3) | (uint8_t)((total & 0x3f) << 2));
-    }
+    /* The flag bytes at 3c04:0x5e3 are the live records' advancement bytes; the army block holds 16 bytes. */
+    static W2cHeroBattleRecords heroes;
+    uint8_t record[W2C_BRIDGE_ARMY] = {0};
+    W2cSelectedArmy live;
+    memset(&heroes, 0, sizeof(heroes));
+    memcpy(record, army, 16);
+    w2c_bridgeArmyIn(&live, record);
+    memcpy(heroes.advancement, heroFlags, 16);
+    w2c_addHeroExperience(&heroes, &live, amount);
+    memcpy(heroFlags, heroes.advancement, 16);
 }

@@ -1,4 +1,7 @@
 #include "pilot_z.h"
+#include <string.h>
+#include "combat.h"
+#include "image_bridge_g5.h"
 #include "pilot_zw.h"
 #include "image_bridge.h"
 #include "image_bridge_g1.h"
@@ -13,9 +16,10 @@ W2C_CALLEE(void, w2c_listCarriedItemsBlocks, (int16_t mode, int16_t a, int16_t b
 /* 1.02 1b62:0005 (add_army_strength): adds the signed byte to the army's strength (+8), keeping it at most 9. */
 void w2c_addArmyStrengthBlock(uint8_t *army, int8_t amount)
 {
-    army[8] = (uint8_t)(army[8] + (uint8_t)amount);
-    if ((int8_t)army[8] > 9)
-        army[8] = 9;
+    W2cSelectedArmy live;
+    w2c_bridgeArmyIn(&live, army);
+    w2c_addArmyStrength(&live, amount);
+    w2c_bridgeArmyOut(&live, army);
 }
 
 /* 1.02 1b62:03be (mark_army_slot_unused): sets the army's tile to (-1,-1), type and owner to 255, clears every

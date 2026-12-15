@@ -318,7 +318,7 @@ warlords2-classic	1.02	1a8b:0b4d	w2c_lordsCurmv0	ungated	w2c_lordsCurmv0	src/mod
 warlords2-classic	1.02	1a8b:0b9a	w2c_neighbourTerrain	pilot-only			src/modern/warlords2-classic/pilot_a.c	w2c_neighbourTerrain	src/modern/warlords2-classic/pilot_a.c			done	0
 warlords2-classic	1.02	1a8b:0c4f	w2c_moveStack	named	w2c_moveStack	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c						0
 warlords2-classic	1.02	1a8b:0d1a	w2c_spendSeaChangeMoves	ungated	w2c_spendSeaChangeMoves	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c	w2c_spendSeaChangeMovesBlock	src/modern/warlords2-classic/pilot_aa2.c	w2c_spendSeaChangeMoves			0
-warlords2-classic	1.02	1b62:0005	w2c_addArmyStrength	pilot-only	w2c_addArmyStrength	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_addArmyStrengthBlock	src/modern/warlords2-classic/pilot_z.c				0
+warlords2-classic	1.02	1b62:0005	w2c_addArmyStrength	ungated	w2c_addArmyStrength	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_addArmyStrengthBlock	src/modern/warlords2-classic/pilot_z.c	w2c_addArmyStrength	complete		0
 warlords2-classic	1.02	1b62:0024	w2c_armyTypeRecordOffset	pilot-only			src/modern/warlords2-classic/pilot_c.c	w2c_armyTypeRecordOffset	src/modern/warlords2-classic/pilot_c.c			done	0
 warlords2-classic	1.02	1b62:0044	w2c_armyIndexFromFarPointer	pilot-only			src/modern/warlords2-classic/pilot_c.c	w2c_armyIndexFromFarPointer	src/modern/warlords2-classic/pilot_c.c			done	0
 warlords2-classic	1.02	1b62:007d	w2c_armiesAtTile	ungated	w2c_armiesAtTile	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c	w2c_armiesAtTileBlock	src/modern/warlords2-classic/pilot_x1.c	w2c_armiesAtTile			0
@@ -1040,7 +1040,7 @@ warlords2-classic	1.02	6a35:0160		indexed								open	0
 warlords2-classic	1.02	6a35:041c		indexed								open	2
 warlords2-classic	1.02	6a35:04c5		indexed								open	0
 warlords2-classic	1.02	6a35:04f6		indexed								open	0
-warlords2-classic	1.02	6a89:0000	w2c_combatTerrainClass	pilot-only	w2c_combatTerrainClass	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c	w2c_combatTerrainClassBlock	src/modern/warlords2-classic/pilot_z3.c				0
+warlords2-classic	1.02	6a89:0000	w2c_combatTerrainClass	ungated	w2c_combatTerrainClass	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c	w2c_combatTerrainClassBlock	src/modern/warlords2-classic/pilot_z3.c	w2c_combatTerrainClass			0
 warlords2-classic	1.02	6a89:008b	w2c_prepareLandBattle	pilot-only	w2c_prepareLandBattle	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c	w2c_prepareLandBattleBlock	src/modern/warlords2-classic/pilot_z7.c				0
 warlords2-classic	1.02	6a89:0d1a	w2c_heroBattleItems	ungated	w2c_heroBattleItems	src/modern/warlords2-classic/hero_inventory.c	src/modern/warlords2-classic/hero_inventory.c	w2c_heroBattleItemsBlock	src/modern/warlords2-classic/pilot_z.c	w2c_heroBattleItems			0
 warlords2-classic	1.02	6a89:0d71	w2c_heroCommandItems	ungated	w2c_heroCommandItems	src/modern/warlords2-classic/hero_inventory.c	src/modern/warlords2-classic/hero_inventory.c	w2c_heroCommandItemsBlock	src/modern/warlords2-classic/pilot_z.c	w2c_heroCommandItems			0
@@ -1097,7 +1097,7 @@ warlords2-classic	1.02	6d51:1161		indexed								open	0
 warlords2-classic	1.02	6d51:119c		indexed								open	0
 warlords2-classic	1.02	6d51:11d7		indexed								open	0
 warlords2-classic	1.02	6d51:1225		indexed								open	0
-warlords2-classic	1.02	6d51:1244	w2c_recordBattleHistory	pilot-only	w2c_recordBattleHistory	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_recordBattleHistoryBlock	src/modern/warlords2-classic/pilot_ab3.c				0
+warlords2-classic	1.02	6d51:1244	w2c_recordBattleHistory	ungated	w2c_recordBattleHistory	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_recordBattleHistoryBlock	src/modern/warlords2-classic/pilot_ab3.c	w2c_recordBattleHistory			0
 warlords2-classic	1.02	6d51:132f		indexed								open	0
 warlords2-classic	1.02	6d51:1516		indexed								open	0
 warlords2-classic	1.02	6d51:16ba		indexed								open	0
@@ -1196,7 +1196,7 @@ warlords2-classic	1.02	7563:0000	w2c_heroOfferCheck	pilot-only			src/modern/warl
 warlords2-classic	1.02	7563:01fc		indexed								open	0
 warlords2-classic	1.02	7563:0301		indexed								open	0
 warlords2-classic	1.02	7563:031b		indexed								open	0
-warlords2-classic	1.02	7563:04f1	w2c_addHeroExperience	pilot-only	w2c_addHeroExperience	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_addHeroExperienceBlock	src/modern/warlords2-classic/pilot_ab4.c				0
+warlords2-classic	1.02	7563:04f1	w2c_addHeroExperience	ungated	w2c_addHeroExperience	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_addHeroExperienceBlock	src/modern/warlords2-classic/pilot_ab4.c	w2c_addHeroExperience	complete		0
 warlords2-classic	1.02	7563:0579		indexed								open	0
 warlords2-classic	1.02	7563:0672		indexed								open	0
 warlords2-classic	1.02	7563:08c7	w2c_pickUpHeroItem	pilot-only	w2c_pickUpHeroItem	src/modern/warlords2-classic/hero_inventory.c	src/modern/warlords2-classic/hero_inventory.c	w2c_pickUpHeroItemBlock	src/modern/warlords2-classic/pilot_y6.c				0
@@ -1910,7 +1910,7 @@ warlords2-classic	1.02a	1a96:0b59	w2c_lordsCurmv0	ungated	w2c_lordsCurmv0	src/mo
 warlords2-classic	1.02a	1a96:0ba6		indexed									0
 warlords2-classic	1.02a	1a96:0c5b	w2c_moveStack	named	w2c_moveStack	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c						0
 warlords2-classic	1.02a	1a96:0d26	w2c_spendSeaChangeMoves	ungated	w2c_spendSeaChangeMoves	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c	w2c_spendSeaChangeMovesBlock	src/modern/warlords2-classic/pilot_aa2.c	w2c_spendSeaChangeMoves			0
-warlords2-classic	1.02a	1b6e:0001	w2c_addArmyStrength	pilot-only	w2c_addArmyStrength	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_addArmyStrengthBlock	src/modern/warlords2-classic/pilot_z.c				0
+warlords2-classic	1.02a	1b6e:0001	w2c_addArmyStrength	ungated	w2c_addArmyStrength	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_addArmyStrengthBlock	src/modern/warlords2-classic/pilot_z.c	w2c_addArmyStrength	complete		0
 warlords2-classic	1.02a	1b6e:0020		indexed									0
 warlords2-classic	1.02a	1b6e:0040		indexed									0
 warlords2-classic	1.02a	1b6e:0079	w2c_armiesAtTile	named	w2c_armiesAtTile	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c						0
@@ -2639,7 +2639,7 @@ warlords2-classic	1.02a	69f8:0160		indexed									0
 warlords2-classic	1.02a	69f8:041c		indexed									2
 warlords2-classic	1.02a	69f8:04c5		indexed									0
 warlords2-classic	1.02a	69f8:04f6		indexed									0
-warlords2-classic	1.02a	6a4c:0000	w2c_combatTerrainClass	pilot-only	w2c_combatTerrainClass	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c	w2c_combatTerrainClassBlock	src/modern/warlords2-classic/pilot_z3.c				0
+warlords2-classic	1.02a	6a4c:0000	w2c_combatTerrainClass	ungated	w2c_combatTerrainClass	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c	w2c_combatTerrainClassBlock	src/modern/warlords2-classic/pilot_z3.c	w2c_combatTerrainClass			0
 warlords2-classic	1.02a	6a4c:008b	w2c_prepareLandBattle	pilot-only	w2c_prepareLandBattle	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c	w2c_prepareLandBattleBlock	src/modern/warlords2-classic/pilot_z7.c				0
 warlords2-classic	1.02a	6a4c:0d99	w2c_heroBattleItems	ungated	w2c_heroBattleItems	src/modern/warlords2-classic/hero_inventory.c	src/modern/warlords2-classic/hero_inventory.c	w2c_heroBattleItemsBlock	src/modern/warlords2-classic/pilot_z.c	w2c_heroBattleItems			0
 warlords2-classic	1.02a	6a4c:0df0	w2c_heroCommandItems	ungated	w2c_heroCommandItems	src/modern/warlords2-classic/hero_inventory.c	src/modern/warlords2-classic/hero_inventory.c	w2c_heroCommandItemsBlock	src/modern/warlords2-classic/pilot_z.c	w2c_heroCommandItems			0
@@ -2697,7 +2697,7 @@ warlords2-classic	1.02a	6d1c:1161		indexed									0
 warlords2-classic	1.02a	6d1c:119c		indexed									0
 warlords2-classic	1.02a	6d1c:11d7		indexed									0
 warlords2-classic	1.02a	6d1c:1225		indexed									0
-warlords2-classic	1.02a	6d1c:1244	w2c_recordBattleHistory	pilot-only	w2c_recordBattleHistory	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_recordBattleHistoryBlock	src/modern/warlords2-classic/pilot_ab3.c				0
+warlords2-classic	1.02a	6d1c:1244	w2c_recordBattleHistory	ungated	w2c_recordBattleHistory	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_recordBattleHistoryBlock	src/modern/warlords2-classic/pilot_ab3.c	w2c_recordBattleHistory			0
 warlords2-classic	1.02a	6d1c:132f		indexed									0
 warlords2-classic	1.02a	6d1c:1516		indexed									0
 warlords2-classic	1.02a	6d1c:16ba		indexed									0
@@ -3521,7 +3521,7 @@ warlords2-classic	1.11	1b54:0d85	w2c_lordsCurmv0	ungated	w2c_lordsCurmv0	src/mod
 warlords2-classic	1.11	1b54:0dd2		indexed									0
 warlords2-classic	1.11	1b54:0e87	w2c_moveStack	named	w2c_moveStack	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c						0
 warlords2-classic	1.11	1b54:0f52	w2c_spendSeaChangeMoves	ungated	w2c_spendSeaChangeMoves	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c	w2c_spendSeaChangeMovesBlock	src/modern/warlords2-classic/pilot_aa2.c	w2c_spendSeaChangeMoves			0
-warlords2-classic	1.11	1c4e:000d	w2c_addArmyStrength	pilot-only	w2c_addArmyStrength	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_addArmyStrengthBlock	src/modern/warlords2-classic/pilot_z.c				0
+warlords2-classic	1.11	1c4e:000d	w2c_addArmyStrength	ungated	w2c_addArmyStrength	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_addArmyStrengthBlock	src/modern/warlords2-classic/pilot_z.c	w2c_addArmyStrength	complete		0
 warlords2-classic	1.11	1c4e:002c		indexed									0
 warlords2-classic	1.11	1c4e:004c		indexed									0
 warlords2-classic	1.11	1c4e:0085	w2c_armiesAtTile	named	w2c_armiesAtTile	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c						0
@@ -4267,7 +4267,7 @@ warlords2-classic	1.11	6ca7:0160		indexed									0
 warlords2-classic	1.11	6ca7:041c		indexed									2
 warlords2-classic	1.11	6ca7:04c5		indexed									0
 warlords2-classic	1.11	6ca7:04f6		indexed									0
-warlords2-classic	1.11	6cfb:0000	w2c_combatTerrainClass	pilot-only	w2c_combatTerrainClass	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c	w2c_combatTerrainClassBlock	src/modern/warlords2-classic/pilot_z3.c				0
+warlords2-classic	1.11	6cfb:0000	w2c_combatTerrainClass	ungated	w2c_combatTerrainClass	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c	w2c_combatTerrainClassBlock	src/modern/warlords2-classic/pilot_z3.c	w2c_combatTerrainClass			0
 warlords2-classic	1.11	6cfb:008b	w2c_prepareLandBattle	pilot-only	w2c_prepareLandBattle	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c	w2c_prepareLandBattleBlock	src/modern/warlords2-classic/pilot_z7.c				0
 warlords2-classic	1.11	6cfb:0e2d	w2c_heroBattleItems	ungated	w2c_heroBattleItems	src/modern/warlords2-classic/hero_inventory.c	src/modern/warlords2-classic/hero_inventory.c	w2c_heroBattleItemsBlock	src/modern/warlords2-classic/pilot_z.c	w2c_heroBattleItems			0
 warlords2-classic	1.11	6cfb:0e84	w2c_heroCommandItems	ungated	w2c_heroCommandItems	src/modern/warlords2-classic/hero_inventory.c	src/modern/warlords2-classic/hero_inventory.c	w2c_heroCommandItemsBlock	src/modern/warlords2-classic/pilot_z.c	w2c_heroCommandItems			0
@@ -4328,7 +4328,7 @@ warlords2-classic	1.11	6fd7:1179		indexed									0
 warlords2-classic	1.11	6fd7:11b4		indexed									0
 warlords2-classic	1.11	6fd7:11ef		indexed									0
 warlords2-classic	1.11	6fd7:123d		indexed									0
-warlords2-classic	1.11	6fd7:125c	w2c_recordBattleHistory	pilot-only	w2c_recordBattleHistory	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_recordBattleHistoryBlock	src/modern/warlords2-classic/pilot_ab3.c				0
+warlords2-classic	1.11	6fd7:125c	w2c_recordBattleHistory	ungated	w2c_recordBattleHistory	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_recordBattleHistoryBlock	src/modern/warlords2-classic/pilot_ab3.c	w2c_recordBattleHistory			0
 warlords2-classic	1.11	6fd7:1356		indexed									0
 warlords2-classic	1.11	6fd7:140b		indexed									0
 warlords2-classic	1.11	6fd7:153d		indexed									0

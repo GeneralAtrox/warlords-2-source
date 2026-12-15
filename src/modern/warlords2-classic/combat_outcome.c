@@ -152,12 +152,13 @@ void w2c_recordBattleHistory(W2cTurn *t, int side, uint8_t priority, int detail,
 {
     W2cHeroBattleRecords *heroes = t->computer->combat->heroes;
     uint8_t *event = heroes->history[side];
-    int slot = event[0];
+    /* The original compares the count and the priorities as signed bytes. */
+    int slot = (int8_t)event[0];
     if (slot < 2)
         ++event[0];
     else {
-        slot = event[1] <= event[2];
-        if (event[1 + slot] <= priority)
+        slot = (int8_t)event[1] <= (int8_t)event[2];
+        if ((int8_t)event[1 + slot] <= (int8_t)priority)
             return;
     }
     event[1 + slot] = priority;

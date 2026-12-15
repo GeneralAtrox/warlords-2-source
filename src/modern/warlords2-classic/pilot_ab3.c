@@ -1,4 +1,7 @@
 #include "pilot_ab3.h"
+#include <string.h>
+#include "combat.h"
+#include "image_bridge_g5.h"
 
 #include <stddef.h>
 
@@ -14,22 +17,19 @@ W2C_CALLEE_HOOK(void, w2c_soundSplashBlocksab3, (void))
 void w2c_recordBattleHistoryBlock(int16_t side, int8_t priority, int16_t detail, int16_t city, const uint8_t *name,
                                   uint8_t *history)
 {
-    uint8_t *event = history + (uint16_t)(side * 0x2b);
-    int16_t slot;
-    if ((int8_t)event[0] < 2) {
-        slot = (int8_t)event[0];
-        event[0]++;
-    } else {
-        slot = (int8_t)event[2] >= (int8_t)event[1];
-        if ((int8_t)event[1 + slot] <= priority)
-            return;
-    }
-    event[1 + slot] = (uint8_t)priority;
-    w3Put(event, (uint16_t)(3 + slot * 2), detail);
-    w3Put(event, (uint16_t)(7 + slot * 2), city);
-    uint8_t *text = event + 0xb + slot * 16;
-    while ((*text++ = *name++) != 0) {
-    }
+    /* 3c04:0x13e3 holds the eight 43-byte event records, then the relation bytes the name may run into. */
+    static W2cHeroBattleRecords heroes;
+    static W2cCombat combat;
+    W2cG5 *g = w2c_g5Reset();
+    memset(&heroes, 0, sizeof(heroes));
+    memset(&combat, 0, sizeof(combat));
+    combat.heroes = &heroes;
+    g->ai.combat = &combat;
+    memcpy(heroes.history, history, sizeof(heroes.history));
+    memcpy(g->b->diplomacy, history + sizeof(heroes.history), 384 - sizeof(heroes.history));
+    w2c_recordBattleHistory(&g->b->turn, side, (uint8_t)priority, detail, city, (const char *)name);
+    memcpy(history, heroes.history, sizeof(heroes.history));
+    memcpy(history + sizeof(heroes.history), g->b->diplomacy, 384 - sizeof(heroes.history));
 }
 
 /* 1.02 67cc:16cd (hero_drop_items, called when a hero dies): clears the hero's active word (ds:0x543, by its

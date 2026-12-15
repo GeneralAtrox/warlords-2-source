@@ -1,4 +1,5 @@
 #include "pilot_z3.h"
+#include "combat.h"
 #include <string.h>
 #include "new_world.h"
 #include "pilot_p.h"
@@ -47,20 +48,13 @@ int16_t w2c_armyCanArriveBlock(int16_t type, int16_t x, int16_t y, const uint8_t
    7 to 9 -> 1, 10 and 11 -> 0; any class outside 4..11 -> 1. */
 int16_t w2c_combatTerrainClassBlock(int16_t x, int16_t y, const uint8_t *map, const uint8_t *terrainClass)
 {
-    uint16_t at = tileOffset(x, y);
-    uint16_t pick;
-    if ((map[(uint16_t)(at + 1)] >> 5) & 1)
-        return 0;
-    pick = (uint16_t)((int8_t)terrainClass[map[at]] - 4);
-    if (pick > 7)
-        return 1;
-    if (pick == 0)
-        return 2;
-    if (pick <= 2)
-        return 3;
-    if (pick <= 5)
-        return 1;
-    return 0;
+    W2cBridge *b = w2c_bridgeReset();
+    W2cPoint tile;
+    tile.x = x;
+    tile.y = y;
+    w2c_bridgeMapIn(b, map, 7);
+    memcpy(b->classes, terrainClass, 256);
+    return (int16_t)w2c_combatTerrainClass(&b->movement, tile);
 }
 
 /* 1.02 7563:0b47 (standard_planted_at): sets both outputs to -1, then for item `item` (0x1d-byte records at

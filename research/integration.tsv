@@ -826,7 +826,7 @@ warlords2-classic	1.02	57ea:10a8	w2c_findScoutAssault	pilot-only	w2c_findScoutAs
 warlords2-classic	1.02	57ea:12eb	w2c_scoutVisitSite	pilot-only	w2c_scoutVisitSite	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c	w2c_scoutVisitSiteBlock	src/modern/warlords2-classic/pilot_x4b.c				0
 warlords2-classic	1.02	57ea:1581		set-aside								set aside	0
 warlords2-classic	1.02	57ea:164e	w2c_pickNearbyCitySite	pilot-only			src/modern/warlords2-classic/pilot_u.c	w2c_pickNearbyCitySite	src/modern/warlords2-classic/pilot_u.c			done	0
-warlords2-classic	1.02	57ea:177f	w2c_findRuinAllySearch	pilot-only	w2c_findRuinAllySearch	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c	w2c_findRuinAllySearchBlock	src/modern/warlords2-classic/pilot_aa4f.c				0
+warlords2-classic	1.02	57ea:177f	w2c_findRuinAllySearch	ungated	w2c_findRuinAllySearch	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c	w2c_findRuinAllySearchBlock	src/modern/warlords2-classic/pilot_aa4f.c	w2c_findRuinAllySearch			0
 warlords2-classic	1.02	57ea:1bab	w2c_markTargetNearFlaggedTile	pilot-only			src/modern/warlords2-classic/pilot_v.c	w2c_markTargetNearFlaggedTile	src/modern/warlords2-classic/pilot_v.c			done	0
 warlords2-classic	1.02	57ea:1c9d	w2c_findFlaggedNeighbour	pilot-only			src/modern/warlords2-classic/pilot_a.c	w2c_findFlaggedNeighbour	src/modern/warlords2-classic/pilot_a.c			done	0
 warlords2-classic	1.02	59bf:0000	w2c_evaluateComputerCities	ungated	w2c_evaluateComputerCities	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c	w2c_evaluateComputerCitiesBlock	src/modern/warlords2-classic/pilot_z4.c	w2c_evaluateComputerCities			0
@@ -1514,7 +1514,7 @@ warlords2-classic	1.02	8611:0e68	w2c_saveSideExploration	ungated	w2c_saveSideExp
 warlords2-classic	1.02	8611:0f6f	w2c_hiddenNeighbourMask	ungated	w2c_hiddenNeighbourMask	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c	w2c_hiddenNeighbourMaskBlock	src/modern/warlords2-classic/pilot_y5.c	w2c_hiddenNeighbourMask			0
 warlords2-classic	1.02	8611:1055	w2c_hiddenNeighbourMask	pilot-only	w2c_hiddenNeighbourMask	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c	w2c_hiddenNeighbourMaskEdgeBlock	src/modern/warlords2-classic/pilot_ab6.c				0
 warlords2-classic	1.02	8611:113b	w2c_initSeen	ungated	w2c_initSeen	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c	w2c_initSeenBlock	src/modern/warlords2-classic/pilot_y5.c	w2c_initSeen			0
-warlords2-classic	1.02	8611:1298	w2c_revealComputerSearchStep	pilot-only	w2c_revealComputerSearchStep	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c	w2c_revealComputerSearchStepBlock	src/modern/warlords2-classic/pilot_y5.c				0
+warlords2-classic	1.02	8611:1298	w2c_revealComputerSearchStep	ungated	w2c_revealComputerSearchStep	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c	w2c_revealComputerSearchStepBlock	src/modern/warlords2-classic/pilot_y5.c	w2c_revealComputerSearchStep			0
 warlords2-classic	1.02	8611:13c8	w2c_updateFogTiles	ungated	w2c_updateFogTiles	src/modern/warlords2-classic/map_display.c	src/modern/warlords2-classic/map_display.c	w2c_updateFogTilesBlock	src/modern/warlords2-classic/pilot_y5.c	w2c_updateFogTiles			0
 warlords2-classic	1.02	8611:1558	w2c_fillVisibilityGaps	ungated	w2c_fillVisibilityGaps	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c	w2c_fillVisibilityGapsBlock	src/modern/warlords2-classic/pilot_y5.c	w2c_fillVisibilityGaps			0
 warlords2-classic	1.02	8611:15da	w2c_clearFogTiles	ungated	w2c_clearFogTiles	src/modern/warlords2-classic/map_display.c	src/modern/warlords2-classic/map_display.c	w2c_clearFogTilesBlock	src/modern/warlords2-classic/pilot_y3.c	w2c_clearFogTiles			0
@@ -2421,7 +2421,7 @@ warlords2-classic	1.02a	57aa:10a8	w2c_findScoutAssault	named	w2c_findScoutAssaul
 warlords2-classic	1.02a	57aa:12eb	w2c_scoutVisitSite	named	w2c_scoutVisitSite	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c						0
 warlords2-classic	1.02a	57aa:1581		indexed									0
 warlords2-classic	1.02a	57aa:164e		indexed									0
-warlords2-classic	1.02a	57aa:177f	w2c_findRuinAllySearch	pilot-only	w2c_findRuinAllySearch	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c	w2c_findRuinAllySearchBlock	src/modern/warlords2-classic/pilot_aa4f.c				0
+warlords2-classic	1.02a	57aa:177f	w2c_findRuinAllySearch	ungated	w2c_findRuinAllySearch	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c	w2c_findRuinAllySearchBlock	src/modern/warlords2-classic/pilot_aa4f.c	w2c_findRuinAllySearch			0
 warlords2-classic	1.02a	57aa:1bab		indexed									0
 warlords2-classic	1.02a	57aa:1c9d	w2c_findFlaggedNeighbour	pilot-only			src/modern/warlords2-classic/pilot_a.c	w2c_findFlaggedNeighbour	src/modern/warlords2-classic/pilot_a.c				0
 warlords2-classic	1.02a	597f:0000	w2c_evaluateComputerCities	ungated	w2c_evaluateComputerCities	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c	w2c_evaluateComputerCitiesBlock	src/modern/warlords2-classic/pilot_z4.c	w2c_evaluateComputerCities			0
@@ -4045,7 +4045,7 @@ warlords2-classic	1.11	598c:10ac	w2c_findScoutAssault	named	w2c_findScoutAssault
 warlords2-classic	1.11	598c:12ef	w2c_scoutVisitSite	named	w2c_scoutVisitSite	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c						0
 warlords2-classic	1.11	598c:1585		indexed									0
 warlords2-classic	1.11	598c:1652		indexed									0
-warlords2-classic	1.11	598c:1783	w2c_findRuinAllySearch	pilot-only	w2c_findRuinAllySearch	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c	w2c_findRuinAllySearchBlock	src/modern/warlords2-classic/pilot_aa4f.c				0
+warlords2-classic	1.11	598c:1783	w2c_findRuinAllySearch	ungated	w2c_findRuinAllySearch	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c	w2c_findRuinAllySearchBlock	src/modern/warlords2-classic/pilot_aa4f.c	w2c_findRuinAllySearch			0
 warlords2-classic	1.11	598c:1baf		indexed									0
 warlords2-classic	1.11	598c:1ca1	w2c_findFlaggedNeighbour	pilot-only			src/modern/warlords2-classic/pilot_a.c	w2c_findFlaggedNeighbour	src/modern/warlords2-classic/pilot_a.c				0
 warlords2-classic	1.11	5b61:0000	w2c_evaluateComputerCities	ungated	w2c_evaluateComputerCities	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c	w2c_evaluateComputerCitiesBlock	src/modern/warlords2-classic/pilot_z4.c	w2c_evaluateComputerCities			0

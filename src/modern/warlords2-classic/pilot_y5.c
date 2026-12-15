@@ -1,4 +1,5 @@
 #include "pilot_y.h"
+#include "sites.h"
 #include "image_bridge_g3.h"
 #include "map_display.h"
 #include <string.h>
@@ -75,23 +76,15 @@ int16_t w2c_revealComputerSearchStepBlock(int16_t unused, int16_t x, int16_t y, 
                                           const uint8_t *tiles, const uint8_t *classes, const uint8_t *scan,
                                           uint8_t *seen)
 {
+    W2cBridge *b = w2c_bridgeReset();
+    W2cPoint at = {x, y};
     (void)unused;
-    if (rd(hidden, 0) == 0)
-        return 0;
-    int16_t kind = classes[tiles[(uint16_t)(y * 0xe0 + x * 2)]];
-    int16_t r = (rd(scan, 0) == 2 || kind == 10) ? 2 : 1;
-    int unmarked = 0;
-    for (int16_t dx = (int16_t)(x - r); dx <= x + r; ++dx)
-        for (int16_t cx = (int16_t)(y - r); cx <= y + r; ++cx)
-            if (dx >= 0 && dx < COLS && cx >= 0 && cx < 0x9c && !((seen[cx * COLS + dx] >> 5) & 1))
-                unmarked = 1;
-    if (!unmarked)
-        return 0;
-    for (int16_t dx = (int16_t)(x - r); dx <= x + r; ++dx)
-        for (int16_t cx = (int16_t)(y - r); cx <= y + r; ++cx)
-            if (dx >= 0 && dx < COLS && cx >= 0 && cx < 0x9c)
-                seen[cx * COLS + dx] |= 0x20;
-    return 1;
+    w2c_bridgeMapIn(b, tiles, 156);
+    w2c_bridgeClassesIn(b, classes);
+    w2c_g3NewWorld(b, NULL, seen, NULL);
+    b->rules.hidden_map = (int16_t)rd(hidden, 0);
+    b->selection.status = (int16_t)rd(scan, 0);
+    return w2c_revealComputerSearchStep(&b->turn, at);
 }
 
 /* 1.02 8611:13c8 (FUN_8611_13c8): refreshes the 9 x 9 tile cache (ds:0x5ed4) for the viewport (words 3c04:0x175,

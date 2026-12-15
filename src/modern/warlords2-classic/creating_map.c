@@ -1,4 +1,5 @@
 #include "creating_map.h"
+#include "dialog_draw.h"
 #include "scenario_load.h"
 #include "setup_draw.h"
 #include <stdio.h>
@@ -10,7 +11,6 @@
  * from 1 above to 3 below. */
 enum {
     SCROLL_X = 160, SCROLL_Y = 55, SCROLL_W = 336, SCROLL_H = 347,
-    SAVE_X = SCROLL_X - 16, SAVE_Y = SCROLL_Y - 1, SAVE_W = SCROLL_W + 32, SAVE_H = SCROLL_H + 4,
     TEXT_X = 0x148, BAR_X = 0xe8, BAR_Y = 0xff, BAR_W = 0xc0, BAR_H = 0x19,
     LOADING_GROUP = 0x87, CREATING_GROUP = 0x89, MAP_COLUMNS = 0x70
 };
@@ -88,11 +88,7 @@ static int creating(W2cUi *ui)
 
 W2cScreenResult w2c_runCreatingMap(W2cUi *ui, W2cNewGame *game)
 {
-    uint8_t *saved = malloc((size_t)SAVE_W * SAVE_H);
-    if (!saved) return W2C_SCREEN_MISSING;
-    for (int y = 0; y < SAVE_H; ++y)
-        memcpy(saved + (size_t)y * SAVE_W, ui->scene + (SAVE_Y + y) * W2_SCREEN_WIDTH + SAVE_X, SAVE_W);
-    w2c_setupPictureKeyed(ui, W2C_PIC_SCROLL, 0, 0, SCROLL_W, SCROLL_H, SCROLL_X, SCROLL_Y);
+    if (!w2c_dialogOpen(ui, W2C_DIALOG_SCROLL)) return W2C_SCREEN_MISSING;
 
     W2cScreenResult result = W2C_SCREEN_CLOSED;
     texts(ui, LOADING_GROUP);
@@ -116,9 +112,6 @@ W2cScreenResult w2c_runCreatingMap(W2cUi *ui, W2cNewGame *game)
 done:
     if (result == W2C_SCREEN_MISSING)
         fprintf(stderr, "Cannot read the scenario %s (its .SCN, .MAP or .RD).\n", game->record.scenario);
-    for (int y = 0; y < SAVE_H; ++y)
-        memcpy(ui->scene + (SAVE_Y + y) * W2_SCREEN_WIDTH + SAVE_X, saved + (size_t)y * SAVE_W, SAVE_W);
-    ui->dirty = 1;
-    free(saved);
+    w2c_dialogClose(ui);
     return result;
 }

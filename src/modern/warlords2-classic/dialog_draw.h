@@ -11,17 +11,19 @@
  * (MARBLE.PCK for most) over its rectangle with a black outline one pixel
  * outside it and a two-pixel black shadow on the right and below. Closing
  * (54b4:06b8 [54f6:069c]) puts the saved screen back. Up to three can be
- * open at once. Only the plain dialogs are rebuilt: the ones with their own
- * picture (2, 6, 8, 13, 23) draw differently. */
+ * open at once. Dialogs 13 and 23 (BACKUP and SCROLL) are drawn keyed with
+ * no outline or shadow. Dialogs 2 and 6 need the game screen (2 shifts its
+ * picture by the map's offset, DS 0x2a8c, and redraws the map; 6 frames
+ * itself in the current side's colour) and are refused until it exists. */
 
-enum { W2C_DIALOG_SETUP = 4, W2C_DIALOG_DEPTH = 3 };
+enum { W2C_DIALOG_SETUP = 4, W2C_DIALOG_SCROLL = 23, W2C_DIALOG_DEPTH = 3 };
 
 typedef struct {
     int x, y, w, h;
 } W2cRect;
 
 /* Opens a dialog by its number (the tables at DS 0x6a8 and 0x638).
- * Returns 0 if the number is not a plain dialog or three are open. */
+ * Returns 0 for dialogs 2 and 6, an unknown number, or when three are open. */
 int w2c_dialogOpen(W2cUi *ui, int dialog);
 /* 54b4:06b8: closes the last dialog opened. */
 void w2c_dialogClose(W2cUi *ui);

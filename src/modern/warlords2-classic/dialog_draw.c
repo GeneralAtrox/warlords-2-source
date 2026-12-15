@@ -26,7 +26,7 @@ static int open_count; /* DS 0x636 */
 static int open_picture(int dialog)
 {
     static const int pictures[][2] = {{7, 0x20},     {9, 0x2c},     {0x10, 0x38}, {0x11, 0x39}, {0x12, 0x3a},
-                                      {0x13, 0x3b},  {0x14, 0x0c},  {0x15, 0x0e}, {0x16, 0x0d}, {0x18, 0x40},
+                                      {0x13, 0x3b},  {0x14, 0x0c},  {0x0d, 0x45},  {0x17, 0x46},  {0x15, 0x0e}, {0x16, 0x0d}, {0x18, 0x40},
                                       {0x19, 0x41},  {0x1a, 0x42},  {0x1b, 0x43}};
     for (size_t i = 0; i < sizeof(pictures) / sizeof(pictures[0]); ++i)
         if (pictures[i][0] == dialog) return pictures[i][1];
@@ -52,9 +52,7 @@ static W2cRect clipped(W2cRect r)
 
 int w2c_dialogOpen(W2cUi *ui, int dialog)
 {
-    if (open_count >= W2C_DIALOG_DEPTH || dialog < 0 || dialog >= 28 || dialog == 2 || dialog == 6 ||
-        dialog == 10 || dialog == 13 || dialog == 23)
-        return 0;
+    if (open_count >= W2C_DIALOG_DEPTH || dialog < 0 || dialog >= 28 || dialog == 2 || dialog == 6) return 0;
     W2cRect d = dialogs[dialog];
     Open *o = &open_dialogs[open_count];
     o->dialog = dialog;
@@ -65,6 +63,10 @@ int w2c_dialogOpen(W2cUi *ui, int dialog)
         memcpy(o->pixels + (size_t)r * o->saved.w, ui->scene + (o->saved.y + r) * W2_SCREEN_WIDTH + o->saved.x,
                (size_t)o->saved.w);
     ++open_count;
+    if (dialog == 13 || dialog == 23) { /* 1997:027e, keyed; no frame */
+        w2c_setupPictureKeyed(ui, open_picture(dialog), 0, 0, d.w, d.h, d.x, d.y);
+        return 1;
+    }
     w2c_uiBlit(ui, w2c_uiPicture(ui, open_picture(dialog)), 0, 0, d.w, d.h, d.x, d.y);
     W2cRect f = {d.x - 1, d.y - 1, d.w + 2, d.h + 2};
     w2c_drawOutline(ui, f.x, f.y, f.w, f.h, 0);

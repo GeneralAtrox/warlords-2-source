@@ -46,4 +46,8 @@ void w2c_g5CitiesRawOut(W2cG5 *g, uint8_t *records);
 /* City records with no count word in front (3c04:0x157d), count of them. */
 void w2c_g5CitiesRaw(W2cG5 *g, const uint8_t *records, int count);
 
+/* The gold word of the first count 20-byte side records. */
+void w2c_g5GoldIn(W2cG5 *g, const uint8_t *sides, int count);
+void w2c_g5GoldOut(const W2cG5 *g, uint8_t *sides, int count);
+
 #endif

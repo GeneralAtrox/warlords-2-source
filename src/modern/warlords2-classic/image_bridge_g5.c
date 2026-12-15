@@ -128,3 +128,13 @@ void w2c_g5CitiesRawOut(W2cG5 *g, uint8_t *records)
     w2c_g5CitiesOut(g, table);
     memcpy(records, table + 2, (size_t)W2C_BRIDGE_CITY * (size_t)g->records);
 }
+
+void w2c_g5GoldIn(W2cG5 *g, const uint8_t *sides, int count)
+{
+    for (int i = 0; i < count && i < 8; ++i) g->b->turn.gold[i] = w2c_bridgeWord(sides, (unsigned)(W2C_BRIDGE_SIDE * i));
+}
+
+void w2c_g5GoldOut(const W2cG5 *g, uint8_t *sides, int count)
+{
+    for (int i = 0; i < count && i < 8; ++i) w2c_bridgePut(sides, (unsigned)(W2C_BRIDGE_SIDE * i), g->b->turn.gold[i]);
+}

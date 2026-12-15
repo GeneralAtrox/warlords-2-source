@@ -263,29 +263,21 @@ int16_t w2c_rerouteCityAssaultBlock(W2cRandom *r, int16_t city, int16_t x, int16
     return alternate == -1 ? city : alternate;
 }
 
-/* 1.02 623c:11d5 (ai_buy_city_production_type): buys the first affordable flying-eligible army type (unit table
-   byte 0 nonzero, byte +4 zero, ds:0x45c4 rows of 6) into the production slot chosen by replacementProductionSlot.
-   The type's price is the word +0x1e of its record (armytype_get_stats_price 7087:138f, which also returns its
-   record row) plus 30, and the current side's gold word (0x185 + 0x14 * side) must cover it. buy_production_type
-   (7087:1299) fills the slot; then bit 1 of byte +0x11e + city of the AI block is set and the city's byte +0x2d and
-   word +0x31 (production time and vector flag) are cleared. The original does not check the slot for -1. */
+/* 623c:11d5 (buy_flying_production): runs the live w2c_buyFlyingProduction for the side at 3c04:0x110 (the AI record
+   is that side's). unitTable is ds:0x45c4 and recs the army-type records (62 bytes each) the live code searches. */
 void w2c_buyFlyingProductionBlock(int16_t city, const uint8_t *side, uint8_t *sides, uint8_t *cities,
-                                  const uint8_t *unitTable, uint8_t *ai)
+                                  const uint8_t *unitTable, uint8_t *ai, const uint8_t *recs)
 {
-    int16_t slot = w2c_replacementProductionSlotBlock(city, cities, unitTable);
-    for (int16_t type = 0; type < 0x1d; type++) {
-        int16_t a = 0, b = 0, c = 0, d = 0, e = 0;
-        if (unitTable[(uint16_t)(type * 6)] == 0 || unitTable[(uint16_t)(type * 6 + 4)] != 0)
-            continue;
-        int16_t row = W2C_CALL(w2c_armytypeStatsPriceBlocksAb1)(type, &a, &b, &c, &d, &e);
-        d = (int16_t)(d + 0x1e);
-        if ((int16_t)word16(sides, (uint16_t)((int16_t)word16(side, 0) * 0x14)) < d)
-            continue;
-        W2C_CALL(w2c_buyProductionTypeBlocksAb1)(city, slot, row);
-        ai[(uint16_t)(0x11e + city)] |= 2;
-        cities[cityAt(city, 0x2f)] = 0;
-        put16(cities, cityAt(city, 0x33), 0);
-        break;
-    }
-    w2c_armytypeUnlock();
+    W2cG5 *g = w2c_g5Reset();
+    int me = (int)word16(side, 0) & 7;
+    w2c_g5CitiesIn(g, cities, 4);
+    w2c_g5GoldIn(g, sides, 3);
+    memcpy(g->b->traits, unitTable, 174);
+    g->ai.unit_records = recs;
+    w2c_g5PlayerIn(g, me, ai);
+    g->b->rules.current_side = me;
+    w2c_buyFlyingProduction(&g->b->turn, city);
+    w2c_g5PlayerOut(g, me, ai);
+    w2c_g5CitiesOut(g, cities);
+    w2c_g5GoldOut(g, sides, 3);
 }

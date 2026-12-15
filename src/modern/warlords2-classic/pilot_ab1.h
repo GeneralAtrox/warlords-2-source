@@ -42,7 +42,7 @@ int16_t w2c_rerouteCityAssaultBlock(W2cRandom *r, int16_t city, int16_t x, int16
                                     const uint8_t *cities, const uint8_t *terrain, const uint8_t *classes,
                                     const uint8_t *diplomacy, const uint8_t *ai);
 void w2c_buyFlyingProductionBlock(int16_t city, const uint8_t *side, uint8_t *sides, uint8_t *cities,
-                                  const uint8_t *unitTable, uint8_t *ai);
+                                  const uint8_t *unitTable, uint8_t *ai, const uint8_t *recs);
 void w2c_buildCityNeighboursBlock(uint8_t *side, const uint8_t *pathReady, uint8_t **pathHandle,
                                   uint8_t **pathPointer, uint8_t *cities, uint8_t *terrain, uint8_t *ai);
 void w2c_allocateCityRegionsBlock(W2cRandom *r, uint8_t *side, const uint8_t *levels, const uint8_t *active,

@@ -66,7 +66,7 @@ void w2c_doNeutralProductionBlock(const uint8_t *turnWord, const uint8_t *cityCo
                                   uint8_t *tiles, const uint8_t *classes,
                                   uint8_t *armies, uint8_t *armyCount, const uint8_t *side, const uint8_t *sides,
                                   const uint8_t *enhanced, const uint8_t *traits, const uint8_t *timeWeight,
-                                  const uint8_t *strengthWeight, const uint8_t *movementWeight);
+                                  const uint8_t *strengthWeight, const uint8_t *movementWeight, uint8_t *tileList);
 void w2c_loadSideExplorationBlock(uint8_t **handle, uint8_t **buffer, const uint8_t *side, uint8_t *seen);
 void w2c_saveSideExplorationBlock(uint8_t **handle, uint8_t **buffer, const uint8_t *side, const uint8_t *active,
                                   const uint8_t *types, uint8_t *seen);

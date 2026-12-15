@@ -3,6 +3,7 @@
 #include "pilot_p.h"
 #include "pilot_z.h"
 #include "pilot_zw.h"
+#include "image_bridge_g3.h"
 
 /* Original callees (hooks: nearestCity in pilot_zh.c, defined here: the other two). 828e:04fa picks the nearest
    city of an owner; 7563:0b47 (standard_planted_at) says whether the side's standard is planted and where;
@@ -53,20 +54,19 @@ void w2c_applyIncomeBlock(const uint8_t *side, uint8_t *sides, uint8_t *income, 
 
 /* 1.02 828e:0651 (delivery_destination_at): the nearest city of the current side to (x, y); but if the side's
    standard is planted and nearer than that city by map distance, the side number plus 100. */
-int16_t w2c_deliveryDestinationAtBlock(int16_t x, int16_t y, const uint8_t *side, const uint8_t *cities)
+int16_t w2c_deliveryDestinationAtBlock(int16_t x, int16_t y, const uint8_t *side, const uint8_t *cities,
+                                       const uint8_t *items, const uint8_t *fogMap, const uint8_t *hiddenMap)
 {
-    int16_t sd = zSWord(side, 0);
-    int16_t nearest = W2C_CALL(w2c_nearestCityBlocks)(x, y, sd, 0);
-    int16_t px = 0, py = 0;
-    int16_t result = nearest;
-    if (W2C_CALL(w2c_standardPlantedAtBlocks)(sd, &px, &py) != 0) {
-        const uint8_t *c = cities + 2 + (uint16_t)(nearest * 0x41);
-        int16_t toCity = w2c_mapDistance(x, y, zSWord(c, 0), zSWord(c, 2));
-        int16_t toStandard = w2c_mapDistance(x, y, px, py);
-        if (toStandard < toCity)
-            result = (int16_t)(sd + 100);
-    }
-    return result;
+    W2cBridge *b = w2c_bridgeReset();
+    W2cPoint tile;
+    tile.x = x;
+    tile.y = y;
+    w2c_bridgeCitiesIn(b, cities);
+    w2c_bridgeItemsIn(b, items + 9);
+    w2c_g3VisibilityIn(b, fogMap);
+    b->rules.hidden_map = w2c_bridgeWord(hiddenMap, 0);
+    b->rules.current_side = w2c_bridgeWord(side, 0);
+    return w2c_deliveryDestinationAt(&b->turn, tile);
 }
 
 /* 1.02 8cc6:05fb (reset_movement): for each placed army (x not negative) of the current side: the movement

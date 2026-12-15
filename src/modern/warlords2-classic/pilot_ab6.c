@@ -1,5 +1,7 @@
 #include "pilot_ab6.h"
 #include "pilot_y.h"
+#include <string.h>
+#include "image_bridge_g3.h"
 
 W2C_CALLEE_HOOK(uint32_t, w2c_getStringBlocksab6, (int16_t group, int16_t index))
 W2C_CALLEE_HOOK(void, w2c_showMessageBlocksab6, (uint32_t text, int16_t extra))
@@ -36,33 +38,26 @@ void w2c_revealWorldWhenCitiesSeenBlock(uint8_t **handle, uint8_t **buffer, uint
                                         const uint8_t *active, const uint8_t *cityCount, const uint8_t *cities,
                                         const uint8_t *tiles, const uint8_t *classes, uint8_t *cache)
 {
-    if (rd(hidden, 0) == 0)
-        return;
-    int all = 1;
+    W2cBridge *b = w2c_bridgeReset();
+    W2cNewWorld *world;
     int16_t humans = 0;
-    uint16_t inactive = 0;
-    for (int i = 0; i < 8; ++i) {
-        if (rd(types, (uint32_t)i * 2) == 0 && rd(active, (uint32_t)i * 2) != 0)
-            ++humans;
-        if (rd(active, (uint32_t)i * 2) == 0)
-            inactive |= (uint16_t)(1u << i);
-    }
-    *buffer = *handle;
-    for (int16_t c = 0; c < (int16_t)rd(cityCount, 0); ++c) {
-        const uint8_t *city = cities + (uint16_t)(c * 0x41);
-        uint16_t x = rd(city, 0), y = rd(city, 2);
-        if (classes[tiles[(uint16_t)(y * 0xe0 + x * 2)]] != 0xa)
-            continue;
-        const uint8_t *p = *buffer + (uint16_t)(y * 0x70) + x;
-        if ((uint8_t)(p[0] | p[1] | p[0x70] | p[0x71] | (uint8_t)inactive) != 0xff) {
-            all = 0;
-            break;
-        }
-    }
-    if (!all)
+    if (w2c_bridgeWord(hidden, 0) != 0)
+        *buffer = *handle; /* the original locks the buffer only with the hidden map on */
+    world = w2c_g3NewWorld(b, *handle, NULL, cache);
+    w2c_g3CitiesInN(b, cities, 10); /* the block holds ten records */
+    b->rules.city_count = w2c_bridgeWord(cityCount, 0);
+    b->rules.hidden_map = w2c_bridgeWord(hidden, 0);
+    w2c_bridgeWords8(b->turn.active, active);
+    w2c_bridgeMapIn(b, tiles, W2C_MAP_HEIGHT);
+    w2c_bridgeClassesIn(b, classes);
+    w2c_revealWorldWhenCitiesSeen(&b->turn);
+    if (w2c_bridgeWord(hidden, 0) == 0 || b->rules.hidden_map != 0)
         return;
-    wr(hidden, 0, 0);
-    w2c_clearFogTilesBlock(cache);
+    /* The live code reveals the world; the original also announces it (a human side picks the string). */
+    w2c_bridgePut(hidden, 0, 0);
+    memcpy(cache, world->viewport_dirty, sizeof(world->viewport_dirty));
+    for (int i = 0; i < 8; ++i)
+        humans += w2c_bridgeWord(types, 2u * (unsigned)i) == 0 && w2c_bridgeWord(active, 2u * (unsigned)i) != 0;
     uint32_t text = W2C_CALL(w2c_getStringBlocksab6)(0x12, humans > 0 ? 0x19 : 0xf);
     W2C_CALL(w2c_showMessageBlocksab6)(text, 0x12);
 }

@@ -1,4 +1,5 @@
 #include "pilot_ab4.h"
+#include "image_bridge_g3.h"
 
 #include <string.h>
 
@@ -109,23 +110,11 @@ void w2c_stopCityProductionBlock(uint8_t *cities, const uint8_t *selectedCity, u
 void w2c_citiesVectoringToBlock(int16_t destination, int16_t *sources, int16_t *count, const uint8_t *side,
                                 const uint8_t *cities)
 {
-    const uint8_t *target;
-    int16_t i;
-
-    *count = 0;
-    target = cities + 2 + (uint16_t)(destination >= 0 && destination < 100 ? destination * 0x41 : 0);
-    for (i = 0; i < (int16_t)w16(cities, 0); i++) {
-        const uint8_t *q = cities + 2 + (uint16_t)(i * 0x41);
-        if (w16(q, 0x31) == 0)
-            continue;
-        if (destination == -2 || destination >= 100) {
-            if ((int8_t)q[0x15] != (int16_t)w16(side, 0) || (int16_t)w16(q, 0x33) != -2)
-                continue;
-        } else if (w16(q, 0x33) != w16(target, 0) || w16(q, 0x35) != w16(target, 2)) {
-            continue;
-        }
-        sources[(*count)++] = i;
-    }
+    W2cBridge *b = w2c_bridgeReset();
+    w2c_g3CitiesIn(b, cities + 2);
+    b->rules.city_count = w2c_bridgeWord(cities, 0);
+    b->rules.current_side = w2c_bridgeWord(side, 0);
+    *count = w2c_citiesVectoringTo(&b->turn, destination, sources);
 }
 
 /* 7087:028b (FUN_7087_028b): a map click in the city dialog. A plain left click (button 1, no shift keys, ds:0xe94

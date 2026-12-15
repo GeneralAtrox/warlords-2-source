@@ -4,6 +4,8 @@
 #include "pilot_n.h"
 #include "pilot_p.h"
 #include "pilot_r.h"
+#include "image_bridge_g3.h"
+#include <string.h>
 
 W2C_CALLEE_HOOK(int16_t, w2c_cityApproachCostBlocksAb1, (int16_t city, int16_t *outX, int16_t *outY, uint8_t *path,
                                                          int16_t flag))
@@ -88,20 +90,22 @@ int16_t w2c_visibleNearArmyBlock(int16_t x, int16_t y, const uint8_t *flags)
 int16_t w2c_nearestRegionCityBlock(int16_t x, int16_t y, int16_t region, const uint8_t *cities,
                                    const uint8_t *terrain, const uint8_t *classes)
 {
-    int16_t best = -1, distance = 1000;
-    uint16_t city = word16(cities, 0);
-    while (city-- != 0) {
-        int16_t cx = (int16_t)word16(cities, cityAt((int16_t)city, 2));
-        int16_t cy = (int16_t)word16(cities, cityAt((int16_t)city, 4));
-        if (classes[terrain[terrainAt(cx, cy)]] != 10 || cities[cityAt((int16_t)city, 0x31)] != region)
-            continue;
-        int16_t d = w2c_mapDistance(x, y, cx, cy);
-        if (d < distance) {
-            distance = d;
-            best = (int16_t)city;
-        }
-    }
-    return best;
+    static uint8_t rows[2 * W2C_MAP_WIDTH * 9]; /* the block holds the top rows only; the cities lie within them */
+    static W2cStartup start;
+    static W2cNewWorld world;
+    W2cBridge *b = w2c_bridgeReset();
+    W2cPoint point;
+    point.x = x;
+    point.y = y;
+    memset(rows, 0, sizeof(rows));
+    memcpy(rows, terrain, 1900);
+    w2c_bridgeCitiesIn(b, cities);
+    w2c_bridgeMapIn(b, rows, 9);
+    w2c_bridgeClassesIn(b, classes);
+    start.turn = &b->turn;
+    start.cities = b->cities;
+    memcpy(world.region, b->region, sizeof(world.region));
+    return w2c_nearestRegionCity(&start, &world, point, region);
 }
 
 /* 1.02 623c:0749 (select_reachable_city_neighbors): for city `city` collects up to 50 candidate cities (the other

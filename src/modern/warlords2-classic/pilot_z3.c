@@ -1,4 +1,6 @@
 #include "pilot_z3.h"
+#include <string.h>
+#include "new_world.h"
 #include "pilot_p.h"
 #include "pilot_z.h"
 #include "pilot_zw.h"
@@ -106,24 +108,10 @@ void w2c_selectCityProductionSlotBlock(int16_t slot, const uint8_t *chosenCity, 
    +0x38, and copies the owner byte (+0x15) into +0x2f. */
 void w2c_resetScenarioCitiesBlock(uint8_t *cities)
 {
-    int16_t i;
-    for (i = 99; i >= 0; i--) {
-        uint8_t *c = cities + 2 + (uint16_t)(i * 0x41);
-        c[0x2d] = 0;
-        c[0x2e] = 0;
-        c[0x2c] = 0;
-        zPut(c, 0x35, 0);
-        zPut(c, 0x33, 0);
-        zPut(c, 0x31, 0);
-        c[0x38] = 0;
-        c[0x37] = 0;
-        zPut(c, 0x3f, 0);
-        zPut(c, 0x3d, 0);
-        zPut(c, 0x3b, 0);
-        zPut(c, 0x39, 0);
-        c[0x2f] = c[0x15];
-        c[0x30] = 0;
-    }
+    static uint8_t scenario[12001]; /* the scenario segment, of which the city table at 0x157b is the end */
+    memcpy(scenario + 0x157b, cities, sizeof(scenario) - 0x157b);
+    w2c_resetScenarioCities(scenario);
+    memcpy(cities, scenario + 0x157b, sizeof(scenario) - 0x157b);
 }
 
 /* 1.02 63f5:0000 (start_ai): runs the set-up pass 623c:010b, then clears the eight score words at 3c04:0x10e3 and

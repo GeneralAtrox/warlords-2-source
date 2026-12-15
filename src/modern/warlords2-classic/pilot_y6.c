@@ -1,4 +1,8 @@
 #include "pilot_y.h"
+#include <string.h>
+#include "image_bridge_g1.h"
+#include "startup.h"
+#include "turn.h"
 
 W2C_CALLEE(int16_t, w2c_diceBlocks, (int16_t count, int16_t faces, int16_t adjustment));
 
@@ -71,51 +75,48 @@ void w2c_refreshPlanSuppliersBlock(const uint8_t *cityCount, uint8_t *cities, co
             W2C_CALL(w2c_selectPlanSuppliersBlocksy)(si);
 }
 
-/* 1.02 6bd8:00cc (setup_garrisons): for each city (from the last) standing on a city tile: a neutral one (owner 15)
-   gets a production for the level picked by dice(1, 4, turn - 2) capped at 3 (level 3 for other owners; no level at
-   turn 0, which makes the garrison army at once): bestProductionFor mode word [0xd60 + level * 2], then its first
-   production type becomes that of the slot found for it and produceGarrison runs. A city with no production (or turn
-   0) gets an army of type 11 for side 15 at its tile with strength byte +8 = 1. bestProductionFor's fourth word is
-   the caller's saved DI in the original; taken as 0. */
+/* The original dice (7ecb:02bf) on the same random state, as the live start-up rolls. */
+static int16_t garrisonDie(void *context, int16_t faces, int16_t adjustment)
+{
+    (void)context;
+    return W2C_CALL(w2c_diceBlocks)(1, faces, adjustment);
+}
+
+/* 1.02 6bd8:00cc (setup_garrisons): the live w2c_setupGarrisons on the cities (3c04:0x157b), map tiles and classes,
+   the whole army block (2e1d:0x8880, 1000 records; count 3c04:0x181), the current side (0x110), the side golds
+   (0x185), the enhanced words (0xf0), unit traits (ds:0x45c4), the neutral level (0x11a) and the round (0x135).
+   The mode table (ds:0xd60) and the three weight tables are constants of the live code. */
 void w2c_setupGarrisonsBlock(const uint8_t *cityCount, uint8_t *cities, uint8_t *tiles, const uint8_t *classes,
                              const uint8_t *turn, const uint8_t *modes, uint8_t *armies, uint8_t *armyCount,
                              const uint8_t *side, const uint8_t *sides, const uint8_t *enhanced,
                              const uint8_t *traits, const uint8_t *timeWeight, const uint8_t *strengthWeight,
-                             const uint8_t *movementWeight)
+                             const uint8_t *movementWeight, const uint8_t *round)
 {
-    for (int16_t di = (int16_t)rd(cityCount, 0); di-- > 0;) {
-        uint8_t *c = cities + (uint16_t)(di * 0x41);
-        if (classes[tiles[(uint16_t)((int16_t)rd(c, 2) * 0xe0 + rd(c, 0) * 2)]] != 0xa)
-            continue;
-        int16_t makeArmy = 0, level = 3;
-        if (c[0x15] == 0xf) {
-            if (rd(turn, 0) == 0) {
-                makeArmy = 1;
-            } else if ((int16_t)rd(turn, 0) >= 1) {
-                level = W2C_CALL(w2c_diceBlocks)(1, 4, (int16_t)(rd(turn, 0) - 2));
-                if (level > 3)
-                    level = 3;
-            }
-        }
-        if (!makeArmy) {
-            if (w2c_bestProductionForBlock(di, (int16_t)rd(modes, (uint16_t)(level * 2)), -1, 0, cities, side, sides,
-                                           enhanced, traits, timeWeight, strengthWeight, movementWeight)) {
-                int16_t slot = w2c_citySlotOfTypeBlock(di, (int8_t)c[0x2c], cities);
-                c[0x2c] = c[0x16 + slot];
-                w2c_produceGarrisonBlock(di, cities, armies, armyCount, side, enhanced, tiles);
-            } else {
-                makeArmy = 1;
-            }
-        }
-        if (makeArmy) {
-            uint8_t *rec = w2c_allocateArmyBlock(armies, armyCount, side);
-            if (rec != NULL) {
-                rec[5] = 0xf;
-                rec[4] = 0xb;
-                wr(rec, 0, rd(c, 0));
-                wr(rec, 2, rd(c, 2));
-                rec[8] = 1;
-            }
-        }
-    }
+    W2cBridge *b = w2c_bridgeReset();
+    W2cStartup s;
+    (void)modes;
+    (void)timeWeight;
+    (void)strengthWeight;
+    (void)movementWeight;
+    w2c_g1CitiesIn(b, w2c_bridgeWord(cityCount, 0), cities);
+    w2c_g1TilesIn(b, tiles, W2C_GAME_CELLS);
+    w2c_bridgeClassesIn(b, classes);
+    w2c_bridgeArmiesIn(b, 1000, armies);
+    b->world.army_count = w2c_bridgeWord(armyCount, 0);
+    b->rules.current_side = w2c_bridgeWord(side, 0);
+    w2c_bridgeSidesIn(b, sides);
+    w2c_bridgeWords8(b->turn.enhanced, enhanced);
+    memcpy(b->traits, traits, sizeof b->traits);
+    b->turn.neutral_level = w2c_bridgeWord(turn, 0);
+    b->turn.round = (uint16_t)w2c_bridgeWord(round, 0);
+    memset(&s, 0, sizeof s);
+    s.turn = &b->turn;
+    s.cities = b->cities;
+    s.defence = b->defence;
+    s.die = garrisonDie;
+    w2c_setupGarrisons(&s);
+    w2c_g1CitiesOut(b, cities);
+    w2c_g1TilesOut(b, tiles, W2C_GAME_CELLS);
+    w2c_bridgeArmiesOut(b, 1000, armies);
+    w2c_bridgePut(armyCount, 0, b->world.army_count);
 }

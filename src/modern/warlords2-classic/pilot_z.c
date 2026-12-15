@@ -1,6 +1,9 @@
 #include "pilot_z.h"
 #include "pilot_zw.h"
 #include "image_bridge.h"
+#include "image_bridge_g1.h"
+#include "recruitment.h"
+#include "economy.h"
 
 /* 796c:03d9 (list_carried_items) runs as the original (its hook is defined in pilot_r.c): mode 2 lists the items a hero carries into the count word
    at ds:0x482e and the id list at ds:0x4bfc, and their names into ds:0x483c. */
@@ -19,14 +22,10 @@ void w2c_addArmyStrengthBlock(uint8_t *army, int8_t amount)
    movement (+7) to 0. */
 void w2c_releaseArmyBlock(uint8_t *army)
 {
-    army[4] = 0xff;
-    army[5] = 0xff;
-    zPut(army, 0, -1);
-    zPut(army, 2, -1);
-    army[0xe] &= 0x80;
-    army[0xf] &= 1;
-    army[0x10] = 0xff;
-    army[7] = 0;
+    W2cSelectedArmy a;
+    w2c_bridgeArmyIn(&a, army);
+    w2c_releaseArmy(&a);
+    w2c_bridgeArmyOut(&a, army);
 }
 
 /* 1.02 828e:044a (city_at): the first city whose 2x2 footprint holds (x, y), else -1. cities is the block at
@@ -95,24 +94,29 @@ static int16_t carriedItems(const uint8_t *itemCount, const uint8_t *ids, const 
    signed) and is a hero (type +4 is 0x1c), lists its carried items (796c:03d9 mode 2) and adds the amount of
    every item of type 7 to the sum, which is returned. */
 int16_t w2c_sideGoldPerCityBlock(int16_t side, const uint8_t *armyCount, uint8_t *armies, uint8_t *itemCount,
-                                 uint8_t *itemIds, uint8_t *items)
+                                 uint8_t *itemIds, uint8_t *items, uint8_t *names)
 {
-    int16_t sum = 0, i;
-    for (i = (int16_t)(zSWord(armyCount, 0) - 1); i >= 0; i--) {
-        uint8_t *a = armies + (uint16_t)(i * 0x16);
-        if ((int8_t)a[5] != side || a[4] != 0x1c)
-            continue;
-        W2C_CALL(w2c_listCarriedItemsBlocks)(2, 0, 0, a);
-        sum = (int16_t)(sum + carriedItems(itemCount, itemIds, items, 7, 1));
-    }
+    W2cBridge *b = w2c_bridgeReset();
+    int16_t sum;
+    w2c_bridgeArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
+    w2c_bridgeItemsIn(b, items + 9);
+    w2c_g1CarriedIn(b, itemCount, itemIds, names);
+    sum = w2c_sideGoldPerCity(&b->turn, side);
+    w2c_g1CarriedOut(b, itemCount, itemIds, names);
     return sum;
 }
 
 /* 1.02 66d4:0874 (hero_double_move_items): lists the hero's carried items and counts those of type 6. */
-int16_t w2c_heroDoubleMoveItemsBlock(uint8_t *hero, uint8_t *itemCount, uint8_t *itemIds, uint8_t *items)
+int16_t w2c_heroDoubleMoveItemsBlock(uint8_t *hero, uint8_t *itemCount, uint8_t *itemIds, uint8_t *items,
+                                     const uint8_t *armies, uint8_t *names)
 {
-    W2C_CALL(w2c_listCarriedItemsBlocks)(2, 0, 0, hero);
-    return carriedItems(itemCount, itemIds, items, 6, 0);
+    W2cBridge *b = w2c_bridgeReset();
+    int16_t count;
+    w2c_bridgeItemsIn(b, items + 9);
+    w2c_g1CarriedIn(b, itemCount, itemIds, names);
+    count = w2c_heroDoubleMoveItems(&b->turn, (int16_t)((hero - armies) / W2C_BRIDGE_ARMY));
+    w2c_g1CarriedOut(b, itemCount, itemIds, names);
+    return count;
 }
 
 /* 1.02 6a89:0d1a (hero_battle_items): lists the hero's carried items and sums the amounts of those of type 1. */

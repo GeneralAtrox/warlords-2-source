@@ -4,6 +4,8 @@
 #include "pilot_r.h"
 
 #include <string.h>
+#include "image_bridge_g1.h"
+#include "turn.h"
 
 W2C_CALLEE_HOOK(int16_t, w2c_cityVisibleAb5, (int16_t mode, int16_t x, int16_t y))
 W2C_CALLEE_HOOK(void, w2c_eliminateSidesAb5, (void))
@@ -14,22 +16,25 @@ W2C_CALLEE_HOOK(void, w2c_drawTurnStripAb5, (int16_t flag))
 
 static uint16_t rd(const uint8_t *b, uint32_t at) { return (uint16_t)(b[at] | b[at + 1] << 8); }
 static void wr(uint8_t *b, uint32_t at, uint16_t v) { b[at] = (uint8_t)v; b[at + 1] = (uint8_t)(v >> 8); }
+static W2cRandom *turnRandom;
+
+static int16_t rollSide(W2cTurn *turn, W2cTurnEvent event, int16_t faces)
+{
+    (void)turn;
+    return event == W2C_ROLL_SIDE ? W2C_ROLL(turnRandom, 1, faces, -1) : 0;
+}
 
 void w2c_setTurnOrderBlock(W2cRandom *r, const uint8_t *randomOrder, uint8_t *order)
 {
-    int16_t i;
-    for (i = 0; i < 8; i++)
-        wr(order, (uint32_t)(i * 2), (uint16_t)i);
-    if (rd(randomOrder, 0) != 0) {
-        for (i = 0; i < 0x14; i++) {
-            int16_t a = W2C_ROLL(r, 1, 8, -1);
-            int16_t b = W2C_ROLL(r, 1, 8, -1);
-            uint16_t held = rd(order, (uint32_t)(b * 2));
-            wr(order, (uint32_t)(b * 2), rd(order, (uint32_t)(a * 2)));
-            wr(order, (uint32_t)(a * 2), held);
-        }
-    }
-    wr(order, 0x10, 0);
+    W2cBridge *b = w2c_bridgeReset();
+    w2c_bridgeWords8(b->turn.order, order);
+    b->turn.order_index = w2c_bridgeWord(order, 0x10);
+    b->turn.random_order = w2c_bridgeWord(randomOrder, 0);
+    b->turn.service = rollSide;
+    turnRandom = r;
+    w2c_setTurnOrder(&b->turn);
+    w2c_bridgePutWords8(order, b->turn.order);
+    w2c_bridgePut(order, 0x10, b->turn.order_index);
 }
 
 /* 1.02 8065:17f6 (next_side): moves to the next side in the turn order that is still in the game. When the order
@@ -74,69 +79,33 @@ void w2c_nextSideBlock(W2cRandom *r, const uint8_t *randomOrder, uint8_t *curren
 void w2c_refreshMapOwnersBlock(const uint8_t *armyCount, const uint8_t *armies, const uint8_t *cityCount,
                                const uint8_t *cities, uint8_t *map)
 {
-    uint16_t n, x, y;
-    for (x = 0; x < 0x70; x++)
-        for (y = 0; y < 0x9c; y++) {
-            uint16_t at = (uint16_t)(y * 0xe0 + x * 2 + 1);
-            map[at] = (uint8_t)((map[at] & 0xe0) | 0x0f);
-        }
-    for (n = rd(armyCount, 0); n != 0;) {
-        const uint8_t *a;
-        uint16_t at;
-        n--;
-        a = armies + (uint16_t)(n * 0x16);
-        if ((int16_t)rd(a, 2) < 0)
-            continue;
-        at = (uint16_t)((int16_t)rd(a, 2) * 0xe0 + rd(a, 0) * 2 + 1);
-        map[at] |= 0x10;
-        map[at] = (uint8_t)((map[at] & 0xf0) | (a[5] & 0x0f));
-    }
-    for (n = rd(cityCount, 0); n != 0;) {
-        const uint8_t *c;
-        uint16_t at;
-        uint8_t owner;
-        n--;
-        c = cities + (uint16_t)(n * 0x41);
-        owner = c[0x15];
-        if (owner == 0x0f)
-            continue;
-        at = (uint16_t)(rd(c, 2) * 0xe0 + rd(c, 0) * 2 + 1);
-        owner &= 0x0f;
-        map[at] = (uint8_t)((map[at] & 0xf0) | owner);
-        map[(uint16_t)(at + 0xe0)] = (uint8_t)((map[(uint16_t)(at + 0xe0)] & 0xf0) | owner);
-        map[(uint16_t)(at + 2)] = (uint8_t)((map[(uint16_t)(at + 2)] & 0xf0) | owner);
-        map[(uint16_t)(at + 0xe2)] = (uint8_t)((map[(uint16_t)(at + 0xe2)] & 0xf0) | owner);
-    }
-    for (x = 0; x < 0x70; x++)
-        for (y = 0; y < 0x9c; y++) {
-            uint16_t at = (uint16_t)(y * 0xe0 + x * 2 + 1);
-            if ((map[at] & 0x20) != 0 && (map[at] & 0x10) == 0)
-                map[at] &= 0xdf;
-        }
+    W2cBridge *b = w2c_bridgeReset();
+    w2c_bridgeArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
+    w2c_g1CitiesIn(b, w2c_bridgeWord(cityCount, 0), cities);
+    w2c_g1TilesIn(b, map, W2C_GAME_CELLS);
+    w2c_refreshMapOwners(&b->world);
+    w2c_g1TilesOut(b, map, W2C_GAME_CELLS);
 }
 
 /* 1.02 828e:04fa (nearest_city): the index of the city nearest (x, y) by map distance (best under 1000), or -1.
    owner 14 accepts any owner; otherwise the city's owner byte (+0x15, taken as signed) must equal owner. When the
    hidden-map option (3c04:0x124) and visibleOnly are both set, a city counts only if one of its four footprint
    cells is visible (original callee 8611:15ff with mode 1). Ties keep the earlier city. */
+static int cornerSeen(W2cSelection *selection, W2cPoint corner)
+{
+    (void)selection;
+    return W2C_CALL(w2c_cityVisibleAb5)(1, corner.x, corner.y);
+}
+
 int16_t w2c_getNearestCityAtBlock(int16_t x, int16_t y, int16_t owner, int16_t visibleOnly,
                                   const uint8_t *hiddenMap, const uint8_t *cityCount, const uint8_t *cities)
 {
-    int16_t best = -1, bestDistance = 1000, i;
-    for (i = 0; i < (int16_t)rd(cityCount, 0); i++) {
-        const uint8_t *c = cities + (uint16_t)(i * 0x41);
-        int16_t cx = (int16_t)rd(c, 0), cy = (int16_t)rd(c, 2), d;
-        if (rd(hiddenMap, 0) != 0 && visibleOnly != 0) {
-            if (!W2C_CALL(w2c_cityVisibleAb5)(1, cx, cy) && !W2C_CALL(w2c_cityVisibleAb5)(1, (int16_t)(cx + 1), cy) &&
-                !W2C_CALL(w2c_cityVisibleAb5)(1, cx, (int16_t)(cy + 1)) &&
-                !W2C_CALL(w2c_cityVisibleAb5)(1, (int16_t)(cx + 1), (int16_t)(cy + 1)))
-                continue;
-        }
-        d = w2c_mapDistance(x, y, cx, cy);
-        if (d < bestDistance && (owner == 0xe || (int16_t)(int8_t)c[0x15] == owner)) {
-            bestDistance = d;
-            best = i;
-        }
-    }
-    return best;
+    W2cBridge *b = w2c_bridgeReset();
+    W2cPoint origin;
+    origin.x = x;
+    origin.y = y;
+    w2c_g1CitiesIn(b, w2c_bridgeWord(cityCount, 0), cities);
+    b->rules.hidden_map = w2c_bridgeWord(hiddenMap, 0);
+    b->selection.tile_visible = cornerSeen;
+    return w2c_getNearestCityAt(&b->turn, origin, owner, visibleOnly);
 }

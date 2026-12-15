@@ -34,7 +34,8 @@ W2C_CALLEE(uint32_t, w2c_cityProduceArmyBlocksab4, (int16_t index, int16_t x, in
 
 /* 6f8c:0bff: finds a tile at or beside the city with room for another army (fewer than 8). */
 int16_t w2c_cityFreeTileBlock(W2cRandom *r, int16_t city, int16_t nearby, int16_t *x, int16_t *y,
-                              const uint8_t *cities, const uint8_t *deltas, const uint8_t *terrain);
+                              const uint8_t *cities, const uint8_t *deltas, const uint8_t *terrain,
+                              const uint8_t *armies, const uint8_t *armyCount, uint8_t *list);
 /* 7087:00ff and 7087:0185: set or stop the selected city's production (ds:0xe98 city, ds:0xe9e unit). */
 void w2c_applyCityProductionChoiceBlock(uint8_t *cities, const uint8_t *selectedCity, const uint8_t *selectedUnit);
 void w2c_stopCityProductionBlock(uint8_t *cities, const uint8_t *selectedCity, uint8_t *selectedUnit);
@@ -64,8 +65,10 @@ void w2c_plantStandardBlock(uint8_t **armyCell, const uint8_t *terrainTable, con
                             const uint8_t *armyCount, const uint8_t *armies);
 /* pilot_ab4c.c: 6f8c:0000, the side's production step; returns the number of events recorded. */
 int16_t w2c_doSideProductionBlock(W2cRandom *r, uint8_t **recHandle, uint8_t **recPointer, const uint8_t *side,
-                                  const uint8_t *armyCount, uint8_t *armies, uint8_t *cities, const uint8_t *sides,
-                                  const uint8_t *deltas, const uint8_t *terrain);
+                                  uint8_t *armyCount, uint8_t *armies, uint8_t *cities, const uint8_t *sides,
+                                  const uint8_t *deltas, uint8_t *terrain, const uint8_t *enhanced,
+                                  const uint8_t *items, const uint8_t *flags, const uint8_t *traits,
+                                  const uint8_t *classes, const uint8_t *classOk, uint8_t *list);
 W2C_CALLEE(void, w2c_setupRandomSitesBlocksab4, (void));
 W2C_CALLEE(void, w2c_setupCapitalsBlocksab4, (void));
 W2C_CALLEE(void, w2c_newWorldStepABlocksab4, (void));

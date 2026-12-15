@@ -91,7 +91,7 @@ void w2c_setupGarrisonsBlock(const uint8_t *cityCount, uint8_t *cities, uint8_t 
                              const uint8_t *turn, const uint8_t *modes, uint8_t *armies, uint8_t *armyCount,
                              const uint8_t *side, const uint8_t *sides, const uint8_t *enhanced,
                              const uint8_t *traits, const uint8_t *timeWeight, const uint8_t *strengthWeight,
-                             const uint8_t *movementWeight);
+                             const uint8_t *movementWeight, const uint8_t *round);
 int16_t w2c_makeCityRuinsBlock(int16_t x, int16_t y, const uint8_t *cityCount, uint8_t *cities, uint8_t *tiles);
 uint8_t *w2c_createAllyArmyBlock(int16_t type, int16_t x, int16_t y, const uint8_t *side, uint8_t *tiles,
                                  uint8_t *armies, uint8_t *armyCount, uint8_t *scratch);

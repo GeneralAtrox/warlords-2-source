@@ -1,6 +1,8 @@
 #include "pilot_ab4.h"
 
 #include <string.h>
+#include "image_bridge_g1.h"
+#include "startup.h"
 
 static uint16_t w16(const uint8_t *block, uint16_t at)
 {
@@ -34,31 +36,37 @@ static void refreshCityDialog(void)
    takes the first holding fewer than 8 armies. Otherwise, when nearby is set, rolls up to 20 tiles within one
    step of the city (dice 1d3-2 each way) until one has bit 4 of the tile's attribute byte clear. Returns 1 when
    a tile was found; *x and *y are written for every tile tried by the roll. */
-int16_t w2c_cityFreeTileBlock(W2cRandom *r, int16_t city, int16_t nearby, int16_t *x, int16_t *y,
-                              const uint8_t *cities, const uint8_t *deltas, const uint8_t *terrain)
-{
-    const uint8_t *c = cities + (uint16_t)(city * 0x41);
-    int16_t counts[4];
-    int16_t found = 0, tries = 0;
+static const int8_t noStrength[9 * 29];
+static W2cRandom *freeTileRandom;
 
-    for (int16_t i = 0; i < 4; i++) {
-        int16_t tx = (int16_t)(w16(c, 0) + w16(deltas, (uint16_t)(i * 2)));
-        int16_t ty = (int16_t)(w16(c, 2) + w16(deltas, (uint16_t)(8 + i * 2)));
-        W2C_CALL(w2c_armiesAtTileBlocksab4)(tx, ty, &counts[i]);
-        if (counts[i] < 8) {
-            *x = tx;
-            *y = ty;
-            return 1;
-        }
-    }
-    if (nearby == 0)
-        return 0;
-    while (found == 0 && tries < 0x14) {
-        *x = (int16_t)(w16(c, 0) + W2C_ROLL(r, 1, 3, -2));
-        *y = (int16_t)(w16(c, 2) + W2C_ROLL(r, 1, 3, -2));
-        found = ((terrain[(uint16_t)((uint16_t)(*y * 0xe0) + (uint16_t)(*x * 2) + 1)] >> 4) & 1) == 0;
-        tries++;
-    }
+/* The live recruiting rolls, as the original does them: the original dice (W2C_ROLL) for 1d3-2. */
+static int16_t recruitService(W2cTurn *turn, W2cTurnEvent event, int16_t arg)
+{
+    (void)turn;
+    return event == W2C_ROLL_RECRUIT_OFFSET ? W2C_ROLL(freeTileRandom, 1, arg, -2) : 0;
+}
+
+int16_t w2c_cityFreeTileBlock(W2cRandom *r, int16_t city, int16_t nearby, int16_t *x, int16_t *y,
+                              const uint8_t *cities, const uint8_t *deltas, const uint8_t *terrain,
+                              const uint8_t *armies, const uint8_t *armyCount, uint8_t *list)
+{
+    W2cBridge *b = w2c_bridgeReset();
+    W2cPoint tile;
+    int16_t found;
+    (void)deltas;
+    w2c_g1CitiesIn(b, (int16_t)(city + 1), cities);
+    w2c_g1TilesIn(b, terrain, W2C_GAME_CELLS);
+    w2c_bridgeArmiesIn(b, 1000, armies);
+    b->world.army_count = w2c_bridgeWord(armyCount, 0);
+    b->world.strength = noStrength; /* only picks the best army of a tile, which these twins do not return */
+    freeTileRandom = r;
+    b->turn.service = recruitService;
+    tile.x = *x;
+    tile.y = *y;
+    found = w2c_cityFreeTile(&b->turn, city, nearby, &tile);
+    *x = tile.x;
+    *y = tile.y;
+    w2c_g1ArmyList(b, list);
     return found;
 }
 
@@ -179,29 +187,16 @@ void w2c_handleCityDeliveryClickBlock(int16_t x, int16_t y, int16_t button, cons
    62-byte record whose first word is id (of 29) to out; nothing is copied when none matches. */
 void w2c_armytypeLookupBlock(int16_t id, uint8_t *out, uint8_t **handle, uint8_t **pointer)
 {
-    int16_t i;
     *pointer = *handle;
-    for (i = 0; i < 0x1d; i++) {
-        if ((int16_t)w16(*pointer, (uint16_t)(i * 0x3e)) == id) {
-            memcpy(out, *pointer + (uint16_t)(i * 0x3e), 0x3e);
-            break;
-        }
-    }
+    w2c_armytypeLookup(*pointer, id, out);
 }
 
 /* 7715:0000 (build_army_move_flags): for each of the 29 army types copies six flag bytes of its type record (+0x36,
    +0x38, +0x3a, +0x3c, +0x30, +0x34) into the 6-byte rows at ds:0x45c4. */
 void w2c_buildArmyMoveFlagsBlock(uint8_t *flags, uint8_t **handle, uint8_t **pointer)
 {
-    static const uint8_t fields[6] = {0x36, 0x38, 0x3a, 0x3c, 0x30, 0x34};
-    uint8_t row[0x3e] = {0};
-    int16_t i, j;
-
-    for (i = 0; i < 0x1d; i++) {
-        w2c_armytypeLookupBlock(i, row, handle, pointer);
-        for (j = 0; j < 6; j++)
-            flags[(uint16_t)(i * 6 + j)] = row[fields[j]];
-    }
+    *pointer = *handle;
+    w2c_buildArmyMoveFlags(*pointer, flags);
 }
 
 /* 7087:1299 (FUN_7087_1299): puts army-type record typeIndex into the city's production slot (id, +0x18, +0x1a,

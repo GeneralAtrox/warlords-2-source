@@ -2,6 +2,8 @@
 #include "pilot_p.h"
 #include "pilot_z.h"
 #include "pilot_zw.h"
+#include "image_bridge_g1.h"
+#include "recruitment.h"
 
 /* 623c:010b (the AI set-up pass, draws the "setting up game" screen) and 7087:00ff (city_start_chosen_production,
    redraws the city dialog) run as the originals. */
@@ -20,14 +22,19 @@ int16_t w2c_armyCanArriveBlock(int16_t type, int16_t x, int16_t y, const uint8_t
                                const uint8_t *map, const uint8_t *terrainClass, const uint8_t *typeFlags,
                                const uint8_t *classOk)
 {
-    int16_t city = w2c_getCityAtBlock(x, y, cities);
-    int8_t cls;
-    if (city >= 0 && (int8_t)cities[2 + (uint16_t)(city * 0x41) + 0x15] != zSWord(side, 0))
-        return 0;
-    if (typeFlags[(uint16_t)(type * 6)] != 0)
-        return 1;
-    cls = (int8_t)terrainClass[map[tileOffset(x, y)]];
-    return zSWord(classOk, (uint16_t)(cls * 2)) > 0 ? 1 : 0;
+    static int16_t costs[12];
+    W2cBridge *b = w2c_bridgeReset();
+    W2cPoint tile;
+    tile.x = x;
+    tile.y = y;
+    w2c_bridgeCitiesIn(b, cities);
+    w2c_g1TilesIn(b, map, 784);
+    w2c_bridgeClassesIn(b, terrainClass);
+    b->turn.unit_traits = typeFlags;
+    for (int i = 0; i < 12; ++i) costs[i] = w2c_bridgeWord(classOk, 2u * (unsigned)i);
+    b->movement.map.move_cost = costs;
+    b->rules.current_side = w2c_bridgeWord(side, 0);
+    return w2c_armyCanArrive(&b->turn, type, tile);
 }
 
 /* 1.02 6a89:0000 (combat_terrain_class): 0 when the tile's second map byte has bit 5 set; else the terrain class
@@ -57,19 +64,15 @@ int16_t w2c_combatTerrainClassBlock(int16_t x, int16_t y, const uint8_t *map, co
 int16_t w2c_standardPlantedAtBlock(int16_t item, uint8_t *outX, uint8_t *outY, const uint8_t *items,
                                    const uint8_t *flags)
 {
-    const uint8_t *it = items + (uint16_t)(item * 0x1d);
-    int16_t x, y;
-    zPut(outX, 0, -1);
-    zPut(outY, 0, -1);
-    if (it[0x1f] != 1)
-        return 0;
-    x = zSWord(it, 0x22);
-    y = zSWord(it, 0x24);
-    if (((flags[(uint16_t)(y * 0x70 + x)] >> 6) & 1) == 0)
-        return 0;
-    zPut(outX, 0, x);
-    zPut(outY, 0, y);
-    return 1;
+    W2cBridge *b = w2c_bridgeReset();
+    W2cPoint tile;
+    int16_t planted;
+    w2c_bridgeItemsIn(b, items + 9);
+    b->rules.visibility = flags;
+    planted = w2c_standardPlantedAt(&b->turn, item, &tile);
+    w2c_bridgePut(outX, 0, tile.x);
+    w2c_bridgePut(outY, 0, tile.y);
+    return planted;
 }
 
 /* 1.02 7563:0bd9 (cancel_vectors_to_missing_standard): when the current side's standard (item index = side) is not
@@ -78,15 +81,13 @@ int16_t w2c_standardPlantedAtBlock(int16_t item, uint8_t *outX, uint8_t *outY, c
 void w2c_stopMissingStandardVectorsBlock(const uint8_t *side, uint8_t *cities, const uint8_t *items,
                                          const uint8_t *flags)
 {
-    uint8_t x[2], y[2];
-    int16_t i;
-    if (w2c_standardPlantedAtBlock(zSWord(side, 0), x, y, items, flags) != 0)
-        return;
-    for (i = 0; i < zSWord(cities, 0); i++) {
-        uint8_t *c = cities + 2 + (uint16_t)(i * 0x41);
-        if ((int8_t)c[0x15] == zSWord(side, 0) && zSWord(c, 0x31) != 0 && zSWord(c, 0x33) == -2)
-            zPut(c, 0x31, 0);
-    }
+    W2cBridge *b = w2c_bridgeReset();
+    w2c_bridgeCitiesIn(b, cities);
+    w2c_bridgeItemsIn(b, items + 9);
+    b->rules.visibility = flags;
+    b->rules.current_side = w2c_bridgeWord(side, 0);
+    w2c_stopMissingStandardVectors(&b->turn);
+    w2c_bridgeCitiesOut(b, cities);
 }
 
 /* 1.02 7087:00c8 (ui_choose_production): when production slot `slot` (bytes +0x16.. of the chosen city, ds:0xe98)

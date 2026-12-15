@@ -1,6 +1,7 @@
 #include "game_screen.h"
 #include "dialog_kit.h"
 #include "game_draw.h"
+#include "game_orders.h"
 #include "game_world.h"
 #include "text_lookup.h"
 #include "ui_data.h"
@@ -44,6 +45,19 @@ static int16_t service(W2cTurn *t, W2cTurnEvent event, int16_t arg)
         return 0;
     case W2C_HUMAN_TURN:
         if (live) human_turn(live);
+        return 0;
+    case W2C_END_TURN_DISPLAY:          /* 8065:2074: 8065:0418 */
+        w2c_gameSideReport(w2c_game.rules.current_side);
+        if (live) w2c_gameButtonsGrey(live);
+        return 0;
+    case W2C_END_TURN_REDRAW:           /* 8065:2074: 8611:006c and 8065:0aeb */
+        if (live) {
+            w2c_gameDrawTactical(live);
+            w2c_gameDrawArmyPanel(live);
+        }
+        return 0;
+    case W2C_END_COMPUTER_DISPLAY:
+        w2c_gameSideReport(w2c_game.rules.current_side);
         return 0;
     default: return 0;
     }
@@ -154,6 +168,7 @@ static int key(W2cGameScreen *s, int k)
     default: break;
     }
     if (k >= 'A' && k <= 'Z') return -1;
+    if (w2c_gameOrderKey(s, k)) return -1;
     if (item_key(k)) printf("%.1f ms: key %d's command is not rebuilt yet\n", w2_screenMillis(s->ui->screen), k);
     else w2c_uiDing(s->ui);
     return -1;
@@ -178,10 +193,12 @@ static W2cGameResult run(W2cGameScreen *s)
             if (e.y < s->bar.height + 2 && e.x < s->bar.end_x) {
                 k = w2c_menuMouse(&s->bar, ui);
                 if (k < 0) return W2C_GAME_CLOSED;
-            } else w2c_uiPress(ui, w2c_uiButtonAt(ui, e.x, e.y));
+            } else if ((id = w2c_uiButtonAt(ui, e.x, e.y)) >= 0 || !w2c_gameMapClick(s, e.x, e.y))
+                w2c_uiPress(ui, id);
             break;
         case W2_EVENT_LEFT_UP:
             if (ui->held < 0 || (id = w2c_uiRelease(ui)) < 0) break;
+            if (w2c_gameOrderButton(s, id)) break;
             printf("%.1f ms: button %d is not rebuilt yet\n", w2_screenMillis(ui->screen), id);
             w2c_uiSetLook(ui, id, 1);
             break;

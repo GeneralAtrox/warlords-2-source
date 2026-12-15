@@ -1,4 +1,6 @@
 #include "pilot_x5.h"
+#include "image_bridge_g2.h"
+#include "image_bridge_g5.h"
 #include <string.h>
 #include "image_bridge_g1.h"
 
@@ -150,41 +152,16 @@ void w2c_arrangeGroupPortraitsBlock(int16_t sort, const uint8_t *count, const ui
 uint16_t w2c_nextComputerArmyBlock(const uint8_t *armies, const uint8_t *armyCount, const uint8_t *side,
                                    uint8_t *selection)
 {
-    int16_t best = -1;
-    int16_t bestDistance = 0x2710;
-    int16_t i;
-
-    for (i = (int16_t)word16(armyCount, 0); i != 0;) {
-        const uint8_t *army;
-        int16_t dx;
-        int16_t dy;
-        int16_t distance;
-        uint16_t flags;
-
-        i--;
-        army = armies + (uint16_t)(i * 0x16);
-        if (army[5] != (uint8_t)word16(side, 0))
-            continue;
-        if ((int16_t)word16(army, 0) < 0)
-            continue;
-        flags = word16(army, 0xc);
-        if ((flags & 1) == 0 || (flags & 0x40) != 0)
-            continue;
-        dx = (int16_t)(word16(army, 0) - word16(selection, 0));
-        dy = (int16_t)(word16(army, 2) - word16(selection, 2));
-        distance = (int16_t)((dx < 0 ? -dx : dx) + (dy < 0 ? -dy : dy));
-        if (distance == 0)
-            distance = 0x2328;
-        if ((flags & 0x200) != 0 || distance >= bestDistance)
-            continue;
-        best = i;
-        bestDistance = distance;
-    }
-    if (best == -1)
-        return 0;
-    put16(selection, 0, word16(armies + (uint16_t)(best * 0x16), 0));
-    put16(selection, 2, word16(armies + (uint16_t)(best * 0x16), 2));
-    return (uint16_t)(0x8880 + best * 0x16);
+    W2cG5 *g = w2c_g5Reset();
+    int16_t count = w2c_bridgeWord(armyCount, 0);
+    W2cSelectedArmy *found;
+    w2c_bridgeArmiesIn(g->b, count > 8 ? 8 : count, armies);
+    g->b->world.army_count = count;
+    g->b->rules.current_side = w2c_bridgeWord(side, 0);
+    g->ai.last_army = w2c_bridgePoint(selection, 0);
+    found = w2c_nextComputerArmy(&g->b->turn);
+    w2c_bridgePutPoint(selection, 0, g->ai.last_army);
+    return found ? w2c_g2ArmyOffset(g->b, found) : 0;
 }
 
 /* 1.02 8c07:0955 (activateSelectedArmies): state is the block at ds:0x5dfe: the selected list ds:0x5e3e at +0x40
@@ -193,31 +170,29 @@ uint16_t w2c_nextComputerArmyBlock(const uint8_t *armies, const uint8_t *armyCou
    cleared. Mode 0 marks the current army with flag bit 1 and makes it the hero when its type byte +4 is 0x1c;
    any other mode does that for each set list pointer, last to first (the earliest with type 0x1c wins).
    Returns 1. */
+static W2cSelectedArmy *x5Listed(W2cBridge *b, const uint8_t *far)
+{
+    uint16_t offset = word16(far, 0);
+    if (offset == 0 && word16(far, 2) == 0)
+        return NULL;
+    return &b->armies[(uint16_t)(offset - 0x8880) / W2C_BRIDGE_ARMY];
+}
+
 int16_t w2c_activateSelectedArmiesBlock(int16_t mode, uint8_t *activeMode, uint8_t *state, uint8_t *armies)
 {
-    uint8_t *list = state + 0x40;
-
-    put16(activeMode, 0, word16(list, 4) == 0 && word16(list, 6) == 0 ? 0 : (uint16_t)mode);
-    for (int16_t k = 0; k < 4; k++)
-        state[0x60 + k] = 0;
-    if (mode == 0) {
-        armies[(uint16_t)(armyOffset(state + 0x64) + 0xc)] |= 1;
-        if (armies[(uint16_t)(armyOffset(state + 0x64) + 4)] == 0x1c) {
-            for (int16_t k = 0; k < 4; k++)
-                state[0x60 + k] = state[0x64 + k];
-        }
-        return 1;
-    }
-    for (int16_t i = 7; i >= 0; i--) {
-        const uint8_t *slot = list + 4 * i;
-
-        if (word16(slot, 0) == 0 && word16(slot, 2) == 0)
-            continue;
-        armies[(uint16_t)(armyOffset(slot) + 0xc)] |= 1;
-        if (armies[(uint16_t)(armyOffset(slot) + 4)] == 0x1c) {
-            for (int16_t k = 0; k < 4; k++)
-                state[0x60 + k] = slot[k];
-        }
-    }
-    return 1;
+    W2cBridge *b = w2c_bridgeReset();
+    W2cSelection *s = &b->selection;
+    int16_t result;
+    w2c_bridgeArmiesIn(b, 8, armies);
+    for (int i = 0; i < 8; ++i)
+        s->armies[i] = x5Listed(b, state + 0x40 + 4 * i);
+    s->leader = x5Listed(b, state + 0x64);
+    b->turn.selected_hero = x5Listed(b, state + 0x60);
+    s->multiple = w2c_bridgeWord(activeMode, 0);
+    result = (int16_t)w2c_activateSelectedArmies(&b->turn, mode);
+    w2c_bridgeArmiesOut(b, 8, armies);
+    w2c_bridgePut(activeMode, 0, s->multiple);
+    put16(state, 0x60, b->turn.selected_hero ? w2c_g2ArmyOffset(b, b->turn.selected_hero) : 0);
+    put16(state, 0x62, b->turn.selected_hero ? 0x1e1d : 0);
+    return result;
 }

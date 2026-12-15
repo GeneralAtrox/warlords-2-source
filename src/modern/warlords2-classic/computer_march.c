@@ -140,7 +140,23 @@ int w2c_selectArmyGroup(W2cTurn *t, W2cSelectedArmy *leader)
             s->armies[j] = a;
         }
     }
+    w2c_activateSelectedArmies(t, 1);
+    return 1;
+}
+
+/* 1.02 8c07:0955: the selection mode word is mode with two or more armies selected, else 0. Mode 0 marks the
+ * leader alone; any other mode marks every selected army, last first, and the earliest hero is the selected hero. */
+int w2c_activateSelectedArmies(W2cTurn *t, int mode)
+{
+    W2cSelection *s = t->world->selection;
+    s->multiple = (int16_t)(s->armies[1] ? mode : 0);
     t->selected_hero = NULL;
+    if (!mode) {
+        s->leader->flags |= 1;
+        if (s->leader->type == 28)
+            t->selected_hero = s->leader;
+        return 1;
+    }
     for (int i = 8; i-- > 0;) {
         W2cSelectedArmy *a = s->armies[i];
         if (a) {

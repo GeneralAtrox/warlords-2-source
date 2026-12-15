@@ -90,6 +90,7 @@ int w2c_issueSoloExpeditionOrder(W2cTurn *turn, int army, int city);
 int w2c_issueSoloScoutOrder(W2cTurn *turn, int army);
 W2cSelectedArmy *w2c_nextComputerArmy(W2cTurn *turn);
 int w2c_selectArmyGroup(W2cTurn *turn, W2cSelectedArmy *leader);
+int w2c_activateSelectedArmies(W2cTurn *turn, int mode);
 int w2c_marchComputerStack(W2cTurn *turn, W2cPoint destination, int silent);
 int w2c_mayAttackCity(const W2cTurn *turn, int city);
 int w2c_retargetCapturedCity(W2cTurn *turn);

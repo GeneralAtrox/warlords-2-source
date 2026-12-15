@@ -1231,7 +1231,7 @@ warlords2-classic	1.02	w2c_selectArmyGroup	8c07:06eb	8c07:0715	w2c_isComputerTur
 warlords2-classic	1.02	w2c_selectArmyGroup	8c07:06eb	8c07:0728	w2c_sinkUnsupportedArmies	1b62:0ea0	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_selectArmyGroup	8c07:06eb	8c07:0888	w2c_stackMovementMode	1c8c:0529	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_selectArmyGroup	8c07:06eb	8c07:088d	w2c_sortCurrentStackByRank	1b62:09ce	UNCONDITIONAL_CALL
-warlords2-classic	1.02	w2c_selectArmyGroup	8c07:06eb	8c07:08a0	w2c_selectArmyGroup	8c07:0955	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_selectArmyGroup	8c07:06eb	8c07:08a0	w2c_activateSelectedArmies	8c07:0955	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_selectArmyGroup	8c07:06eb	8c07:08de	w2c_hiddenNeighbourMask	8611:1055	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_selectCityNeighbours	623c:0749	623c:0751	w2c_lockPathBuffer	1555:1b0a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_selectCityNeighbours	623c:0749	623c:07b3	w2c_cityApproachCost	59bf:0a85	UNCONDITIONAL_CALL
@@ -2051,7 +2051,7 @@ warlords2-classic	1.02a	w2c_searchRuin	64f9:01ab	64f9:07a1	w2c_recordBattleHisto
 warlords2-classic	1.02a	w2c_selectArmyGroup	8c11:06eb	8c11:0715	w2c_isComputerTurn	5d7b:09ab	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_selectArmyGroup	8c11:06eb	8c11:0728	w2c_sinkUnsupportedArmies	1b6e:0e9c	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_selectArmyGroup	8c11:06eb	8c11:0888	w2c_stackMovementMode	1c98:0525	UNCONDITIONAL_CALL
-warlords2-classic	1.02a	w2c_selectArmyGroup	8c11:06eb	8c11:08a0	w2c_selectArmyGroup	8c11:0955	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	w2c_selectArmyGroup	8c11:06eb	8c11:08a0	w2c_activateSelectedArmies	8c11:0955	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_selectArmyGroup	8c11:06eb	8c11:08de	w2c_hiddenNeighbourMask	860e:1055	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_selectCityNeighbours	61ff:0749	61ff:07b3	w2c_cityApproachCost	597f:0a85	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	w2c_selectCityProductionSlot	7054:00c8	7054:00fa	w2c_applyCityProductionChoice	7054:00ff	UNCONDITIONAL_CALL
@@ -2757,7 +2757,7 @@ warlords2-classic	1.11	w2c_searchRuin	6773:01ab	6773:07d8	w2c_markArmyTile	1c4e:
 warlords2-classic	1.11	w2c_searchRuin	6773:01ab	6773:0808	w2c_recordBattleHistory	6fd7:125c	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_selectArmyGroup	8fc5:06f6	8fc5:0733	w2c_sinkUnsupportedArmies	1c4e:0ea8	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_selectArmyGroup	8fc5:06f6	8fc5:0893	w2c_stackMovementMode	1d78:0531	UNCONDITIONAL_CALL
-warlords2-classic	1.11	w2c_selectArmyGroup	8fc5:06f6	8fc5:08ab	w2c_selectArmyGroup	8fc5:0960	UNCONDITIONAL_CALL
+warlords2-classic	1.11	w2c_selectArmyGroup	8fc5:06f6	8fc5:08ab	w2c_activateSelectedArmies	8fc5:0960	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_selectArmyGroup	8fc5:06f6	8fc5:08e9	w2c_hiddenNeighbourMask	89bc:106d	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_selectCityNeighbours	6470:0749	6470:07b3	w2c_cityApproachCost	5b61:0a85	UNCONDITIONAL_CALL
 warlords2-classic	1.11	w2c_selectCityProductionSlot	7312:00c8	7312:00fa	w2c_applyCityProductionChoice	7312:00ff	UNCONDITIONAL_CALL

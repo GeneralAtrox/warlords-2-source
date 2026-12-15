@@ -1577,10 +1577,10 @@ warlords2-classic	1.02	8c07:0341		indexed								open	0
 warlords2-classic	1.02	8c07:0393	w2c_skipArmyGroup	pilot-only	w2c_skipArmyGroup	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_skipArmyGroupBlock	src/modern/warlords2-classic/pilot_ab7b.c				0
 warlords2-classic	1.02	8c07:03a6	w2c_defendSelectedArmies	pilot-only	w2c_defendSelectedArmies	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_defendSelectedArmiesBlock	src/modern/warlords2-classic/pilot_ab7b.c				0
 warlords2-classic	1.02	8c07:040e	w2c_findNextAvailableArmy	pilot-only	w2c_findNextAvailableArmy	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_findNextAvailableArmyBlock	src/modern/warlords2-classic/pilot_z2.c				0
-warlords2-classic	1.02	8c07:05c4	w2c_nextComputerArmy	pilot-only	w2c_nextComputerArmy	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c	w2c_nextComputerArmyBlock	src/modern/warlords2-classic/pilot_x5.c				0
+warlords2-classic	1.02	8c07:05c4	w2c_nextComputerArmy	ungated	w2c_nextComputerArmy	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c	w2c_nextComputerArmyBlock	src/modern/warlords2-classic/pilot_x5.c	w2c_nextComputerArmy			0
 warlords2-classic	1.02	8c07:06eb	w2c_selectArmyGroup	pilot-only	w2c_selectArmyGroup	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c	w2c_selectArmyGroupBlock	src/modern/warlords2-classic/pilot_ab7b.c				0
 warlords2-classic	1.02	8c07:08fb	w2c_markSelectedArmiesDone	pilot-only	w2c_markSelectedArmiesDone	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_markSelectedArmiesDoneBlock	src/modern/warlords2-classic/pilot_ab7b.c				0
-warlords2-classic	1.02	8c07:0955	w2c_selectArmyGroup	pilot-only	w2c_selectArmyGroup	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c	w2c_activateSelectedArmiesBlock	src/modern/warlords2-classic/pilot_x5.c				0
+warlords2-classic	1.02	8c07:0955	w2c_activateSelectedArmies	ungated	w2c_activateSelectedArmies	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c	w2c_activateSelectedArmiesBlock	src/modern/warlords2-classic/pilot_x5.c	w2c_activateSelectedArmies			0
 warlords2-classic	1.02	8c07:09e7	w2c_armyInReach	pilot-only	w2c_armyInReach	src/modern/warlords2-classic/game_logic.c	src/modern/warlords2-classic/game_logic.c	w2c_sideHasArmyInReach	src/modern/warlords2-classic/pilot_l.c			done	0
 warlords2-classic	1.02	8c07:0af0	w2c_sideHasArmyInReachAlt	pilot-only			src/modern/warlords2-classic/pilot_d.c	w2c_sideHasArmyInReachAlt	src/modern/warlords2-classic/pilot_d.c			done	0
 warlords2-classic	1.02	8cc6:0000	w2c_turnLoop	pilot-only	w2c_turnLoop	src/modern/warlords2-classic/turn.c	src/modern/warlords2-classic/turn.c	w2c_startOfTurnBlock	src/modern/warlords2-classic/pilot_ab7c.c				0
@@ -3180,7 +3180,7 @@ warlords2-classic	1.02a	8c11:040e	w2c_findNextAvailableArmy	pilot-only	w2c_findN
 warlords2-classic	1.02a	8c11:05c4	w2c_nextComputerArmy	named	w2c_nextComputerArmy	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c						0
 warlords2-classic	1.02a	8c11:06eb	w2c_selectArmyGroup	named	w2c_selectArmyGroup	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c						0
 warlords2-classic	1.02a	8c11:08fb	w2c_markSelectedArmiesDone	named	w2c_markSelectedArmiesDone	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c						0
-warlords2-classic	1.02a	8c11:0955	w2c_selectArmyGroup	named	w2c_selectArmyGroup	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c						0
+warlords2-classic	1.02a	8c11:0955	w2c_activateSelectedArmies	named	w2c_activateSelectedArmies	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c						0
 warlords2-classic	1.02a	8c11:09e7		indexed									0
 warlords2-classic	1.02a	8c11:0af0		indexed									0
 warlords2-classic	1.02a	8cd0:0000	w2c_turnLoop	named	w2c_turnLoop	src/modern/warlords2-classic/turn.c	src/modern/warlords2-classic/turn.c						0
@@ -4821,7 +4821,7 @@ warlords2-classic	1.11	8fc5:0419	w2c_findNextAvailableArmy	pilot-only	w2c_findNe
 warlords2-classic	1.11	8fc5:05cf	w2c_nextComputerArmy	named	w2c_nextComputerArmy	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c						0
 warlords2-classic	1.11	8fc5:06f6	w2c_selectArmyGroup	named	w2c_selectArmyGroup	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c						0
 warlords2-classic	1.11	8fc5:0906	w2c_markSelectedArmiesDone	named	w2c_markSelectedArmiesDone	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c						0
-warlords2-classic	1.11	8fc5:0960	w2c_selectArmyGroup	named	w2c_selectArmyGroup	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c						0
+warlords2-classic	1.11	8fc5:0960	w2c_activateSelectedArmies	named	w2c_activateSelectedArmies	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c						0
 warlords2-classic	1.11	8fc5:09f2		indexed									0
 warlords2-classic	1.11	8fc5:0afb		indexed									0
 warlords2-classic	1.11	9085:0000	w2c_turnLoop	named	w2c_turnLoop	src/modern/warlords2-classic/turn.c	src/modern/warlords2-classic/turn.c						0

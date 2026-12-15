@@ -1580,7 +1580,7 @@ warlords2-classic	1.02	8c07:040e	FUN_8c07_040e			w2c_findNextAvailableArmy	438
 warlords2-classic	1.02	8c07:05c4	FUN_8c07_05c4			w2c_nextComputerArmy	295
 warlords2-classic	1.02	8c07:06eb	FUN_8c07_06eb			w2c_selectArmyGroup	528
 warlords2-classic	1.02	8c07:08fb	FUN_8c07_08fb			w2c_markSelectedArmiesDone	90
-warlords2-classic	1.02	8c07:0955	FUN_8c07_0955			w2c_selectArmyGroup	144
+warlords2-classic	1.02	8c07:0955	FUN_8c07_0955			w2c_activateSelectedArmies	144
 warlords2-classic	1.02	8c07:09e7	FUN_8c07_09e7			w2c_armyInReach	265
 warlords2-classic	1.02	8c07:0af0	FUN_8c07_0af0			w2c_sideHasArmyInReachAlt	236
 warlords2-classic	1.02	8cc6:0000	start_of_turn			w2c_turnLoop	556
@@ -3180,7 +3180,7 @@ warlords2-classic	1.02a	8c11:040e	FUN_8c11_040e			w2c_findNextAvailableArmy	438
 warlords2-classic	1.02a	8c11:05c4	FUN_8c11_05c4			w2c_nextComputerArmy	295
 warlords2-classic	1.02a	8c11:06eb	FUN_8c11_06eb			w2c_selectArmyGroup	528
 warlords2-classic	1.02a	8c11:08fb	FUN_8c11_08fb			w2c_markSelectedArmiesDone	90
-warlords2-classic	1.02a	8c11:0955	FUN_8c11_0955			w2c_selectArmyGroup	144
+warlords2-classic	1.02a	8c11:0955	FUN_8c11_0955			w2c_activateSelectedArmies	144
 warlords2-classic	1.02a	8c11:09e7	FUN_8c11_09e7				265
 warlords2-classic	1.02a	8c11:0af0	FUN_8c11_0af0				236
 warlords2-classic	1.02a	8cd0:0000	FUN_8cd0_0000			w2c_turnLoop	578
@@ -4821,7 +4821,7 @@ warlords2-classic	1.11	8fc5:0419	FUN_8fc5_0419			w2c_findNextAvailableArmy	438
 warlords2-classic	1.11	8fc5:05cf	FUN_8fc5_05cf			w2c_nextComputerArmy	295
 warlords2-classic	1.11	8fc5:06f6	FUN_8fc5_06f6			w2c_selectArmyGroup	528
 warlords2-classic	1.11	8fc5:0906	FUN_8fc5_0906			w2c_markSelectedArmiesDone	90
-warlords2-classic	1.11	8fc5:0960	FUN_8fc5_0960			w2c_selectArmyGroup	144
+warlords2-classic	1.11	8fc5:0960	FUN_8fc5_0960			w2c_activateSelectedArmies	144
 warlords2-classic	1.11	8fc5:09f2	FUN_8fc5_09f2				265
 warlords2-classic	1.11	8fc5:0afb	FUN_8fc5_0afb				236
 warlords2-classic	1.11	9085:0000	FUN_9085_0000			w2c_turnLoop	556

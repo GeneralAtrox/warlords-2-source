@@ -1,0 +1,33 @@
+add_compile_definitions(W2C_LANE1_IMPL)
+target_sources(warlords2_classic_core PRIVATE random_map_gen.c random_map_coast.c random_map_hills.c random_map_valleys_rivers.c random_map_forest_marsh.c random_map_smooth.c random_map_io.c random_map_cities.c random_map_prod.c random_map_sites_roads.c)
+if(TARGET warlords2_classic_compare)
+    target_sources(warlords2_classic_compare PRIVATE random_map_gen.c random_map_coast.c random_map_hills.c random_map_valleys_rivers.c random_map_forest_marsh.c random_map_smooth.c random_map_io.c random_map_cities.c random_map_prod.c random_map_sites_roads.c)
+endif()
+
+# A static library pulls in whole object files. Keep the map pilots separate
+# from unrelated callers of unimplemented DOS hooks. The compare DLL keeps
+# the original units. Both native parts come from the same checked source.
+function(w2c_map_partition file prefix_end boundary)
+    set(path "${CMAKE_CURRENT_SOURCE_DIR}/${file}.c")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${path}")
+    file(READ "${path}" body)
+    string(FIND "${body}" "${prefix_end}" prefix)
+    string(FIND "${body}" "${boundary}" cut)
+    if(prefix LESS 0 OR cut LESS_EQUAL prefix)
+        message(FATAL_ERROR "Cannot separate map pilots in ${path}")
+    endif()
+    string(SUBSTRING "${body}" 0 ${prefix} common)
+    string(SUBSTRING "${body}" 0 ${cut} first)
+    string(SUBSTRING "${body}" ${cut} -1 last)
+    set(base "${CMAKE_CURRENT_BINARY_DIR}/random_map_${file}")
+    file(CONFIGURE OUTPUT "${base}_a.c" CONTENT "@first@" @ONLY)
+    file(CONFIGURE OUTPUT "${base}_b.c" CONTENT "@common@@last@" @ONLY)
+    get_target_property(units warlords2_classic_core SOURCES)
+    list(REMOVE_ITEM units "${file}.c")
+    set_property(TARGET warlords2_classic_core PROPERTY SOURCES "${units}" "${base}_a.c" "${base}_b.c")
+endfunction()
+
+w2c_map_partition(pilot_r "static void put16" "/* 1.02 513d:1c1d")
+w2c_map_partition(pilot_r2 "/* 1.02 7563:0000" "static int16_t mapTile")
+w2c_map_partition(pilot_v "static void put16" "/* 1.02 57ea:1bab")
+w2c_map_partition(pilot_z "/* 1.02 1b62:0005" "static int16_t carriedItems")

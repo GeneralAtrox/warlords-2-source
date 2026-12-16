@@ -15,7 +15,7 @@ from verify_linked_symbols import linked_names
 
 ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / "research"
-BASES = {"original-symbol", "runtime-equivalent", "w3-equivalent", "descriptive"}
+BASES = {"original-symbol", "runtime-equivalent", "w3-equivalent", "community-label", "descriptive"}
 
 
 def render(path, columns, rows, write):
@@ -204,6 +204,14 @@ def main():
     recovered = linked_names(args.research, editions, donor_names,
                              read_table(RESEARCH / "linked-donor-symbols.tsv"),
                              read_table(args.research / "Warlords 2/decompilation/symbols/index.tsv"))
+    # Only use descriptive names with a comparison for the same operation.
+    # Hand labels, verified graphics labels and donor symbols take precedence.
+    classic_specs = set()
+    for spec in read_table(RESEARCH / "check-specs.tsv"):
+        entry = dict(item.split("=") for item in spec["entries"].split()).get("1.02", "")
+        classic_specs.add((entry.lower(), spec["name"].partition("~")[0]))
+    adapters = {(r["entry"], r["old_name"]) for r in read_table(RESEARCH / "proven-older.tsv")
+                if (r["entry"], r["block_name"]) in classic_specs}
     maps, codes = {}, {}
     for family in {r["family"] for r in editions}:
         source = ROOT / "src/modern" / family
@@ -296,6 +304,13 @@ def main():
                 label = donor["symbol"]
                 basis = ("Original compiler symbol: " + donor["verification"] + " (donor-symbols.tsv)"
                          if key in donor_names else "Original Borland compiler symbol with matching instructions and named references (linked-donor-symbols.tsv)")
+            if version == "1.02" and not label and "name_basis" in mapped.get(address, {}):
+                row = mapped[address]
+                name = row["name"]
+                if ((address, name) in adapters or ("", name) in classic_specs or
+                        any((address, name + suffix) in classic_specs for suffix in ("", "Block", "Blocks"))):
+                    label = name
+                    basis = f'{row["name_basis"]}: {row["evidence"]} {row["verification"]}'
             inventory.append((family, version, address, item["name"], label, basis,
                               names.get(address, ""), item["body_bytes"]))
         if family.endswith("deluxe"):

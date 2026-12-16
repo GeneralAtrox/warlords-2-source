@@ -77,6 +77,20 @@ SKIP_OVERRIDE = {
     '7ecb:0a7c': 'DOS clock read (gettime)',
 }
 
+# Memory-handle lock and unlock wrappers outside segment 1d28 (DECOMPILE_RULES 4.3, skip runtime). The native game
+# keeps every table in plain memory: a lock is the block's own pointer and an unlock does nothing.
+RUNTIME_STUBS = {
+    '1555:1b0a': 'skip runtime: path handle lock (ds:0x3f86 into 0x3f7a after first-use path_init); '
+                 'replaced by w2c_setMoveMemory plain blocks in path_cache.c',
+    '1555:1b2e': 'skip runtime: path handle unlock (mem_unlock of ds:0x3f86); replaced by plain memory in path_cache.c',
+    '5db9:05b9': 'skip runtime: computer side block unlock (handles at ds:0x40ca); replaced by W2cComputer in computer.c',
+    '5db9:063d': 'skip runtime: computer shared block unlock (ds:0x40c6); replaced by W2cComputer in computer.c',
+    '7087:11e2': 'skip runtime: army type handle unlock (ds:0xe88); replaced by the unit records table of game_files.c',
+    '6f8c:076d': 'skip runtime: record buffer allocate and lock (ds:0xe4c into ds:0x4464); replaced by plain memory',
+    '6f8c:07d3': 'skip runtime: record buffer unlock (ds:0xe4c); replaced by plain memory',
+    '6f8c:07e5': 'skip runtime: record buffer lock returning its last byte; replaced by plain memory',
+}
+
 
 ASIDE = 'set aside'
 FE_CLASS = 'fe-classification.tsv'
@@ -217,7 +231,9 @@ def main():
         seg = f['seg']
         sound = seg in SOUND_SEGS or bool(SOUND_RE.search(f['names']))
         f['area'], f['status'], f['why'] = 'game rules', OPEN, ''
-        if e in done:
+        if e in RUNTIME_STUBS:
+            f['status'], f['why'], f['area'] = SKIP, RUNTIME_STUBS[e], 'DOS/runtime'
+        elif e in done:
             f['status'], f['area'], f['why'] = 'done', prev[e]['area'], prev[e]['notes']
         elif e in prev and reopen(e, prev[e], ASIDE):
             (f['status'], f['why']), f['area'] = reopen(e, prev[e], ASIDE), prev[e]['area']

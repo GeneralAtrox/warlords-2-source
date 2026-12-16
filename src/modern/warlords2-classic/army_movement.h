@@ -42,6 +42,8 @@ typedef struct W2cArmyWorld {
 
 W2cSelectedArmy *w2c_armiesAtTile(W2cArmyWorld *world, W2cPoint tile, int16_t *count);
 W2cSelectedArmy *w2c_updateVacatedTile(W2cArmyWorld *world, W2cPoint tile);
+/* 1.02 1b62:0e9b: an empty hook the original calls while placing a stack. */
+void w2c_emptyHook1b62(void);
 void w2c_placeStackAtStep(W2cArmyWorld *world, const W2cMove *move, int16_t steps);
 void w2c_spendSeaChangeMoves(W2cArmyWorld *world);
 int16_t w2c_siteAt(const W2cArmyWorld *world, W2cPoint tile);

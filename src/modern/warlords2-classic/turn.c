@@ -75,8 +75,13 @@ static void update_active_side(W2cTurn *turn)
     rules->computer_turn = turn->world->player_level == 1 || turn->force_computer;
 }
 
+/* 1.02 63f5:0034 (FUN_63f5_0034): does nothing; only the frame is set up and torn down. 8065:17f6 calls it as
+   the side changes (8065:182d). */
+void w2c_emptyStub63f5(void) {}
+
 void w2c_nextSide(W2cTurn *turn)
 {
+    w2c_emptyStub63f5();
     W2cSearch *rules = turn->world->selection->movement->search;
     do {
         if (turn->new_round) {

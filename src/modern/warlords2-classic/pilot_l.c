@@ -58,8 +58,5 @@ int16_t w2c_armyInReachBlock(const uint8_t *army_count, const uint8_t *armies, c
     return w2c_armyInReach(b->armies, count, current_side[0], w2c_bridgePoint(point, 0));
 }
 
-/* 1.02 63f5:0034 (FUN_63f5_0034): does nothing; only the frame is set up and torn down. */
-void w2c_emptyStub63f5(void) {}
-
-/* 1.02 59bf:0cd2 (FUN_59bf_0cd2): does nothing, the same empty body as w2c_emptyStub63f5. */
+/* 1.02 59bf:0cd2 (FUN_59bf_0cd2): does nothing, the same empty body as w2c_emptyStub63f5 (turn.c). */
 void w2c_emptyStub59bf(void) {}

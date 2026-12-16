@@ -31,11 +31,6 @@ void w2c_unlockMapWorkspace(void)
 {
 }
 
-/* 1.02 1b62:0e9b. A stub: the original returns at once. */
-void w2c_emptyHook1b62(void)
-{
-}
-
 /* 1.02 5132:0014. Fills the 8 side-name slots (20 bytes each, at data offset 0) by copying, for side i, the
    string at workspace +0x764 + i*100 + n*20 where n is a roll of 0..4. */
 void w2c_rollSideNameSlots(W2cRandom *r, uint8_t *names, const uint8_t *workspace)

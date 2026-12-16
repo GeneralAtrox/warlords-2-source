@@ -2,6 +2,7 @@
 #include "creating_map.h"
 #include "game_dialogs.h"
 #include "map_picture.h"
+#include "random_map.h"
 #include "scenario_load.h"
 #include "setup_draw.h"
 #include <stdio.h>
@@ -251,12 +252,36 @@ static void draw_setup(Setup *s)
     buttons_back(s);
 }
 
+/* 7bab:10e8 random_map_setup (w2c_launchRandomMapFromSetup): six random letters name the world, each "(?)"
+ * slider takes a die (0 to 6), then the generator (random_map.h) writes RANDOM\RANDOM.*, which Begin loads like
+ * any scenario. Its scroll (STRING.DAT group 0x88) and the map preview are not drawn yet. */
+static int make_random_world(W2cUi *ui, W2cNewGame *game)
+{
+    char title[7] = {0};
+    int16_t sliders[4];
+    for (int i = 0; i < 6; ++i) title[i] = (char)(w2c_dice(&game->random_state, 1, 90, 0) + ' ');
+    for (int i = 0; i < 4; ++i)
+        sliders[i] = game->random.chosen[i] ? (int16_t)game->random.value[i] : w2c_dice(&game->random_state, 1, 7, -1);
+    W2cRandomMapHost host;
+    memset(&host, 0, sizeof(host));
+    host.install = ui->install;
+    host.terrain = game->random.terrain;
+    host.allies = game->random.allies;
+    if (!w2c_generateRandomMapFiles(&host, &game->random_state, sliders)) return 0;
+    snprintf(game->record.name, sizeof(game->record.name), "%s", title);
+    snprintf(game->record.folder, sizeof(game->record.folder), "RANDOM");
+    snprintf(game->record.scenario, sizeof(game->record.scenario), "RANDOM");
+    printf("random world \"%s\": water %d, hills %d, cities %d, forest %d\n", title, sliders[0], sliders[1],
+           sliders[2], sliders[3]);
+    return 1;
+}
+
 W2cScreenResult w2c_runNewGameSetup(W2cUi *ui, W2cMenuBar *bar, W2cNewGame *game)
 {
     Setup s = {ui, bar, game, -1};
-    if (game->random_map) {
-        say(ui, "Begin with a random map: random_map_setup (7ba0:10ed) is not rebuilt; back to the start screen");
-        return W2C_SCREEN_MAIN_MENU;
+    if (game->random_map && !make_random_world(ui, game)) {
+        say(ui, "Cannot make a random world from RANDOM\\RANDOM.DAT and its template scenario");
+        return W2C_SCREEN_MISSING;
     }
     /* 7ba0:0000(1, 1, 1, 0) as the start screen's Begin calls it. */
     if (!w2c_uiDrawQuarters(ui, SCREEN_GROUP, 17)) return W2C_SCREEN_MISSING;

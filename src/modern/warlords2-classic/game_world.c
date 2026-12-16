@@ -92,11 +92,9 @@ static void connect_combat(void)
     g->computer.quest_game_ended = word(g->scenario + 0x15b);
 }
 
-static int setup_computers(const char *army_path)
+/* Each computer side's card, CARDS\<K|L|W><leader>.CRD beside army_path's folder. */
+static int read_cards(const char *army_path)
 {
-    connect_combat();
-    if (!w2c_configureSetupSides(&g->turn, g->cities))
-        return 0;
     size_t dir = directory_length(army_path, strlen(army_path));
     size_t root = dir ? directory_length(army_path, dir - 1) : 0;
     for (int side = 0; side < 8; ++side) {
@@ -115,6 +113,14 @@ static int setup_computers(const char *army_path)
         if (plans < 0 || plans > 4)
             return 0;
     }
+    return 1;
+}
+
+static int setup_computers(const char *army_path)
+{
+    connect_combat();
+    if (!w2c_configureSetupSides(&g->turn, g->cities) || !read_cards(army_path))
+        return 0;
     w2c_initComputerPlayers(&g->turn);
     return 1;
 }
@@ -234,6 +240,7 @@ int w2c_gameConnect(W2cSearchEdition edition, int saved, int prepared, const cha
     g->turn.tutorial = word(g->scenario + 0x12e);
     g->turn.tutorial_flags = g->scenario[0x134];
     g->turn.service = g->service;
+    g->turn.view_exposed = g->scenario + 0x159;
     g->turn.round = saved ? (uint16_t)word(g->scenario + 0x135) : 1;
     g->turn.random_order = word(g->scenario + 0x122);
     g->rules.hidden_map = word(g->scenario + 0x124);
@@ -255,12 +262,15 @@ int w2c_gameConnect(W2cSearchEdition edition, int saved, int prepared, const cha
         g->turn.levels[g->rules.current_side] == 1)
         return 0;
     if (saved) {
-        int human_only = 1;
+        /* 7721:0414: the computer records and the city links come from the save (623c:0dff), the cards again
+           from CARDS; the eight words at 0x10f3 are the sides' targets. */
         for (int i = 0; i < 8; ++i)
-            if (g->turn.active[i] && g->turn.levels[i] == 1)
-                human_only = 0;
-        if (human_only && g->saved_opponent_records)
+            g->new_world.target[i] = word(g->scenario + 0x10f3 + 2 * i);
+        if (g->saved_opponent_records) {
             connect_combat();
+            if (!read_cards(army_path))
+                return 0;
+        }
         g->new_world.diplomacy_enabled = word(g->scenario + 0x11c);
         g->new_world.viewport = point(g->scenario + 0x17d);
         g->selection.viewport.x = word(g->scenario + 0x177);

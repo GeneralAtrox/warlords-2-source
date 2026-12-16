@@ -102,6 +102,16 @@ void w2c_nextSide(W2cTurn *turn)
     update_active_side(turn);
 }
 
+/* 3c04:0x159 as a side's turn starts: 8cc6:0259 sets it for a human side; 8cc6:0000 copies a computer side's
+   exposed word (0x147), or 1 when no side in play is human. */
+static void set_view_exposed(W2cTurn *turn, int16_t value)
+{
+    if (!turn->view_exposed)
+        return;
+    turn->view_exposed[0] = (uint8_t)value;
+    turn->view_exposed[1] = (uint8_t)((uint16_t)value >> 8);
+}
+
 void w2c_turnLoop(W2cTurn *turn)
 {
     W2cArmyWorld *world = turn->world;
@@ -136,6 +146,7 @@ void w2c_turnLoop(W2cTurn *turn)
                     if (turn->active[i])
                         turn->world_map->exposed[i] = 1;
             }
+            set_view_exposed(turn, 1);
             turn->service(turn, W2C_HUMAN_DIPLOMACY_AND_VISIBILITY, rules->current_side);
             if (turn->world_map)
                 w2c_loadSideExploration(turn);
@@ -159,6 +170,7 @@ void w2c_turnLoop(W2cTurn *turn)
             return;
         }
         turn->service(turn, W2C_PLAY_TURN_MUSIC, 2);
+        set_view_exposed(turn, computer_only ? 1 : turn->world_map ? turn->world_map->exposed[rules->current_side] : 0);
         turn->displayed_side = rules->current_side;
         turn->service(turn, W2C_BEGIN_COMPUTER_DISPLAY, 0);
         turn->service(turn, W2C_COMPUTER_PRESENTATION_AND_DIPLOMACY, rules->current_side);

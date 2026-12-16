@@ -72,6 +72,8 @@ typedef struct W2cTurn {
     struct W2cNewWorld *world_map;
     struct W2cComputer *computer;
     struct W2cRuinState *ruins;
+    /* 3c04:0x159, the scenario word start_of_turn writes (8cc6:0028, 8cc6:0259); NULL keeps no copy. */
+    uint8_t *view_exposed;
 } W2cTurn;
 
 void w2c_refreshMapOwners(W2cArmyWorld *world);

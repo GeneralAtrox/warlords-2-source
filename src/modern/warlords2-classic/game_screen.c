@@ -2,7 +2,9 @@
 #include "dialog_kit.h"
 #include "game_draw.h"
 #include "game_orders.h"
+#include "game_save.h"
 #include "game_world.h"
+#include "sound_device.h"
 #include "text_lookup.h"
 #include "ui_data.h"
 #include <stdio.h>
@@ -14,7 +16,7 @@
 
 enum {
     GAME_BUTTONS = 0, FRAME_GROUP = 0x41, TERRAIN = 0, HERO_LEVEL_HUMAN = 0,
-    QUIT_KEY = 17, ABOUT_KEY = '?', NEW_GAME_KEY = 0x131,
+    QUIT_KEY = 17, ABOUT_KEY = '?', NEW_GAME_KEY = 0x131, SAVE_GAME_KEY = 0x11f, SAVE_GROUP = 0x2e,
     QUIT_GROUP = 0x2c, NEW_GAME_GROUP = 0x2d, ABOUT_GROUP = 0x8b, NO_HUMANS_GROUP = 0xe
 };
 
@@ -145,6 +147,37 @@ static int about(W2cGameScreen *s)
     return answer;
 }
 
+/* The slot Save game opens on (7721:093b's `last`). */
+static int last_save;
+
+/* Save game (Alt+S): 7721:093b lists the ten slots, then 7721:0a46 writes the game (game_save.h). 7721:0995's
+ * name prompt is not drawn natively yet: a used slot keeps its name, an empty one takes the scenario's. */
+static int save_game(W2cGameScreen *s)
+{
+    W2cUi *ui = s->ui;
+    W2cSlots slots;
+    char names[W2C_SLOTS][W2C_PICK_NAME];
+    w2c_readSavedGameNames(ui->saves, &slots);
+    for (int i = 0; i < W2C_SLOTS; ++i) snprintf(names[i], W2C_PICK_NAME, "%s", slots.used[i] ? slots.names[i] : "");
+    int slot = w2c_listPicker(ui, &s->bar, w2c_getString(&ui->text, SAVE_GROUP, 0), names, W2C_SLOTS, last_save);
+    if (slot == W2C_PICK_CLOSED) return W2C_GAME_CLOSED;
+    if (slot >= 0) {
+        const char *name = slots.used[slot] && slots.names[slot][0] ? slots.names[slot] : s->game->record.name;
+        const W2cDataFiles *files = w2c_programFiles(ui->install, ui->saves, &ui->text);
+        int ok = w2c_saveRunningGame(files, slot, name, &s->game->record);
+        printf("save game %d \"%.14s\" %s\n", slot, name, ok ? "written" : "failed");
+        last_save = slot;
+    }
+    if (w2c_uiUseScreen(ui, GAME_BUTTONS)) {
+        w2c_gameDrawTactical(s);
+        w2c_gameDrawStrategic(s);
+        w2c_gameDrawArmyPanel(s);
+        w2c_gameDrawInfoPanel(s);
+        looks_and_bar(s);
+    }
+    return -1;
+}
+
 static int item_key(int k)
 {
     for (int m = 0; m < W2C_MENUS; ++m)
@@ -165,6 +198,7 @@ static int key(W2cGameScreen *s, int k)
         answer = ask(s, NEW_GAME_GROUP, 1);
         return answer == W2C_ANSWER_YES ? W2C_GAME_NEW : answer == W2C_ANSWER_CLOSED ? W2C_GAME_CLOSED : -1;
     case ABOUT_KEY: return about(s) == W2C_ANSWER_CLOSED ? W2C_GAME_CLOSED : -1;
+    case SAVE_GAME_KEY: return save_game(s);
     default: break;
     }
     if (k >= 'A' && k <= 'Z') return -1;
@@ -259,10 +293,6 @@ W2cGameResult w2c_runGame(W2cUi *ui, W2cNewGame *game)
     memset(s, 0, sizeof(*s));
     s->ui = ui;
     s->game = game;
-    if (game->random_map && !game->from_save) {
-        printf("A random world's map is not rebuilt yet; back to the start screen.\n");
-        return W2C_GAME_NEW;
-    }
     if (!read_world(s)) {
         fprintf(stderr, "Cannot read or connect %s's world.\n", game->record.name);
         return W2C_GAME_MISSING;

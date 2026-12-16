@@ -65,10 +65,17 @@ int w2c_gameReadItems(const char *prefix)
 }
 
 /* The loader embeds two length-prefixed files, or four for custom maps, before
- * the optional strategy data. Human battles need the final 56 opponent words
- * of each 1,068-byte player record. The first 956 bytes belong to AI orders. */
+ * what load_ai_data (623c:0dff) reads: the eight 1,068-byte computer records
+ * (W2cAIPlayer's layout: their orders, then the 56 opponent words battles use)
+ * and the shared 0x4b0-byte block, the city links and their costs (5db9:05e6).
+ * Nothing changes unless all of it is there. */
+typedef char check_ai_record[sizeof(W2cAIPlayer) == 0x42c ? 1 : -1];
+typedef char check_shared[sizeof(g->new_world.neighbour) + sizeof(g->new_world.cost) == 0x4b0 ? 1 : -1];
+
 static int w2c_readSavedOpponents(FILE *f)
 {
+    static uint8_t players[sizeof(g->computer.player)];
+    static uint8_t shared[sizeof(g->new_world.neighbour) + sizeof(g->new_world.cost)];
     int chunks = word(g->scenario + 0x120) ? 4 : 2;
     for (int i = 0; i < chunks; ++i) {
         uint8_t size[4];
@@ -79,14 +86,11 @@ static int w2c_readSavedOpponents(FILE *f)
         if (n > 65535 || fseek(f, (long)n, SEEK_CUR))
             return 0;
     }
-    for (int player = 0; player < 8; ++player) {
-        uint8_t opponents[112];
-        if (fseek(f, 956L, SEEK_CUR) || fread(opponents, 1, sizeof(opponents), f) != sizeof(opponents))
-            return 0;
-        for (int k = 0; k < 7; ++k)
-            for (int side = 0; side < 8; ++side)
-                g->computer.player[player].opponent[k][side] = word(opponents + 2 * (8 * k + side));
-    }
+    if (fread(players, 1, sizeof(players), f) != sizeof(players) || fread(shared, 1, sizeof(shared), f) != sizeof(shared))
+        return 0;
+    memcpy(g->computer.player, players, sizeof(players));
+    memcpy(g->new_world.neighbour, shared, sizeof(g->new_world.neighbour));
+    memcpy(g->new_world.cost, shared + sizeof(g->new_world.neighbour), sizeof(g->new_world.cost));
     return 1;
 }
 

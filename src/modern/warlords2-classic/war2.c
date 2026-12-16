@@ -17,8 +17,10 @@
 
 #include "game_dialogs.h"
 #include "game_screen.h"
+#include "game_world.h"
 #include "load_game.h"
 #include "opening.h"
+#include "sound_device.h"
 #include "script.h"
 #include "start_screen.h"
 #include "w2_music.h"
@@ -133,8 +135,11 @@ static int start_screen(W2Screen *screen, const char *install, W2cScript *script
     ui.tick = w2c_scriptTick;
     ui.tick_context = script;
     ui.stop_ms = (script->last_ms > w2_screenMillis(screen) ? script->last_ms : w2_screenMillis(screen)) + 500;
+    /* The game's music and samples (sound_device.h); a headless run stays silent. */
+    if (!headless) w2c_soundOpen(install, ui.saves, &ui.text, w2c_game.scenario + 0xd0);
     if (dialog) {
         W2cScreenResult r = w2c_dialogProof(&ui, game, dialog);
+        if (!headless) w2c_soundClose();
         w2c_uiClose(&ui);
         return r == W2C_SCREEN_MISSING;
     }
@@ -144,6 +149,7 @@ static int start_screen(W2Screen *screen, const char *install, W2cScript *script
         if (result == W2C_START_MISSING) fprintf(stderr, "Cannot read the saved game %s.\n", save);
     } else result = w2c_runStartScreen(&ui, game, !headless);
     int status = play(&ui, game, headless, result);
+    if (!headless) w2c_soundClose();
     w2c_uiClose(&ui);
     return status;
 }

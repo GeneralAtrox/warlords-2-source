@@ -34,22 +34,30 @@ void w2c_recalcIncomeBlock(const uint8_t *cities, uint8_t *income, const uint8_t
     w2c_bridgeCarriedOut(b, itemCount, itemIds, names);
 }
 
-/* 1.02 8cc6:0827 (apply_income): recalculates income and upkeep, adds income minus upkeep of the current side
-   to its gold (word +0 of its 0x14-byte side record at 3c04:0x185) and floors the gold at zero. */
-void w2c_applyIncomeBlock(const uint8_t *side, uint8_t *sides, uint8_t *income, uint8_t *upkeep, const uint8_t *cities,
-                          const uint8_t *counts, const uint8_t *armyCount, uint8_t *armies, uint8_t *itemCount,
-                          uint8_t *itemIds, uint8_t *items, uint8_t *names)
+/* 1.02 8cc6:0827 (apply_income), 1.02a 8cd0:088a, 1.11 9085:085d: the live w2c_applyIncome on the blocks
+   recalc_income and compute_upkeep read and write, the current side (3c04:0x110) and its gold (word +0 of its
+   0x14-byte side record at 3c04:0x185). edition is the W2cSearchEdition the original runs as (1.11 caps). */
+void w2c_applyIncomeBlock(int16_t edition, const uint8_t *side, uint8_t *sides, uint8_t *income, uint8_t *upkeep,
+                          const uint8_t *cities, const uint8_t *counts, const uint8_t *armyCount, uint8_t *armies,
+                          uint8_t *itemCount, uint8_t *itemIds, uint8_t *items, uint8_t *names)
 {
-    uint16_t s = (uint16_t)zSWord(side, 0);
-    uint16_t rec = (uint16_t)(s * 0x14);
-    int16_t gold;
-    w2c_recalcIncomeBlock(cities, income, counts, armyCount, armies, itemCount, itemIds, items, names);
-    w2c_computeUpkeepBlock(armyCount, armies, upkeep);
-    zPut(sides, rec, (int16_t)(zSWord(sides, rec) + (int16_t)(zSWord(income, (uint16_t)(s * 2)) -
-                                                              zSWord(upkeep, (uint16_t)(s * 2)))));
-    gold = zSWord(sides, rec);
-    if (gold < 0)
-        zPut(sides, rec, 0);
+    W2cBridge *b = w2c_bridgeReset();
+    int16_t s = w2c_bridgeWord(side, 0);
+    w2c_bridgeCitiesRawIn(b, w2c_bridgeWord(cities, 0), cities + 2);
+    w2c_bridgeWords8(b->turn.cities_owned, counts);
+    w2c_bridgeArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
+    w2c_bridgeItemsIn(b, items + W2C_BRIDGE_ITEM_BASE);
+    w2c_bridgeCarriedIn(b, itemCount, itemIds, names);
+    w2c_bridgeWords8(b->turn.economy.income, income);
+    w2c_bridgeWords8(b->turn.economy.upkeep, upkeep);
+    w2c_bridgeSidesIn(b, sides);
+    b->rules.current_side = s;
+    b->rules.edition = (W2cSearchEdition)edition;
+    w2c_applyIncome(&b->turn);
+    w2c_bridgePutWords8(income, b->turn.economy.income);
+    w2c_bridgePutWords8(upkeep, b->turn.economy.upkeep);
+    w2c_bridgePut(sides, (unsigned)(uint16_t)(s * W2C_BRIDGE_SIDE), b->turn.gold[s]);
+    w2c_bridgeCarriedOut(b, itemCount, itemIds, names);
 }
 
 /* 1.02 828e:0651 (delivery_destination_at): the nearest city of the current side to (x, y); but if the side's

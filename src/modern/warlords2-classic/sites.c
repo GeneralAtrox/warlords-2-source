@@ -49,7 +49,7 @@ void w2c_createAllyArmy(W2cTurn *turn, int type, W2cPoint p)
     if (!turn->computer->unit_records)
         return;
     uint8_t record[W2C_TYPE_BYTES] = {0};
-    w2c_armytypeLookup(turn->computer->unit_records, type, record);
+    w2c_armytypeLookup(turn->computer->unit_records, (int16_t)type, record);
     for (int attempt = 0; attempt < 10; ++attempt) {
         if (p.x >= 0 && p.x < W2C_MAP_WIDTH && p.y >= 0 && p.y < W2C_MAP_HEIGHT) {
             int16_t count;
@@ -153,7 +153,7 @@ W2cRuinResult w2c_searchRuin(W2cTurn *turn, int16_t *reward)
             return W2C_RUIN_EMPTY;
         W2cItem *item = &turn->economy.items[*reward];
         item->location = search->computer_turn ? 3 : 1;
-        item->carrier = search->computer_turn ? hero_index : 0;
+        item->carrier = search->computer_turn ? (int16_t)hero_index : 0;
         item->x = search->computer_turn ? 0 : p.x;
         item->y = search->computer_turn ? 0 : p.y;
         site->type = 0;
@@ -195,7 +195,7 @@ W2cRuinResult w2c_visitRuinAfterMarch(W2cTurn *turn, int16_t *reward)
     if (result != W2C_RUIN_HERO_LOST) {
         for (int i = 0; i < 8; ++i)
             if (selection->armies[i])
-                selection->armies[i]->flags &= (uint16_t)~64U;
+                selection->armies[i]->flags &= (UINT16_MAX ^ 64u);
     }
     if (result == W2C_RUIN_ALLIES && selection->movement->search->hidden_map)
         w2c_followRuinAllies(turn, hero->position);

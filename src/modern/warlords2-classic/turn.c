@@ -30,7 +30,7 @@ void w2c_refreshMapOwners(W2cArmyWorld *world)
     }
     for (unsigned i = 0; i < W2C_MAP_WIDTH * W2C_MAP_HEIGHT; ++i)
         if (!(world->tiles[i] & 0x1000))
-            world->tiles[i] &= (uint16_t)~0x2000U;
+            world->tiles[i] &= (UINT16_MAX ^ 0x2000u);
 }
 
 void w2c_flagPendingDiplomacy(W2cTurn *turn)

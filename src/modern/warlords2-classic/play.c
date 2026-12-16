@@ -49,7 +49,7 @@ static W2cSelectedArmy *w2c_findNextAvailableArmy(W2cTurn *turn)
         if (!nearest[0])
             for (int i = world->army_count; i-- > 0;)
                 if (world->armies[i].owner == side)
-                    world->armies[i].flags &= (uint16_t)~0x200u;
+                    world->armies[i].flags &= (UINT16_MAX ^ 0x200u);
     }
     return next;
 }
@@ -91,7 +91,7 @@ int w2c_defendSelectedArmies(W2cTurn *turn)
     for (int i = 0; i < (selection->multiple ? 8 : 1); ++i) {
         W2cSelectedArmy *a = selection->multiple ? selection->armies[i] : selection->leader;
         if (a) {
-            a->flags &= (uint16_t)~1u;
+            a->flags &= (UINT16_MAX ^ 1u);
             a->reserved = 1;
         }
     }
@@ -250,7 +250,7 @@ void w2c_resetMovement(W2cTurn *t)
     }
     for (int i = w->army_count; i-- > 0;) {
         W2cSelectedArmy *a = &w->armies[i];
-        if (a->owner != side || a->type != 28 || !w2c_heroDoubleMoveItems(t, i))
+        if (a->owner != side || a->type != 28 || !w2c_heroDoubleMoveItems(t, (int16_t)i))
             continue;
         int16_t count;
         w2c_armiesAtTile(w, a->position, &count);
@@ -285,7 +285,7 @@ void w2c_scoreDiplomacy(W2cTurn *t)
             faces = 2;
         else
             continue;
-        int gain = t->service(t, W2C_ROLL_DIPLOMACY, faces) + (faces == 10 ? 10 : 1);
+        int gain = t->service(t, W2C_ROLL_DIPLOMACY, (int16_t)faces) + (faces == 10 ? 10 : 1);
         t->diplomacy_score[side] = (int16_t)((uint16_t)t->diplomacy_score[side] + (uint16_t)gain);
     }
 }
@@ -295,7 +295,7 @@ void w2c_resetArmyOrderFlags(W2cTurn *t)
     int side = t->world->selection->movement->search->current_side;
     for (int i = t->world->army_count; i-- > 0;)
         if (t->world->armies[i].owner == side)
-            t->world->armies[i].flags &= (uint16_t)~0x240u;
+            t->world->armies[i].flags &= (UINT16_MAX ^ 0x240u);
     if (t->computer)
         t->computer->last_army = t->home[side];
 }

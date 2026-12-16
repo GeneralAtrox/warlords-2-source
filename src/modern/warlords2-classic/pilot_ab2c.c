@@ -142,7 +142,7 @@ void w2c_searchRuinBlock(W2cRandom *r, uint8_t *site, int16_t x, int16_t y, uint
             if (w2c_guardianKillsHeroBlock(r, site, s.hero, itemCount, itemIds, items, armyCount, armies,
                                            strengthTable)) {
                 int16_t i;
-                logRuin(&s, 1, (int16_t)0xfffe);
+                logRuin(&s, 1, -2);
                 wr(stats, at, (uint16_t)(rd(stats, at) + 1));
                 W2C_CALL(w2c_listCarriedItemsBlocks)(2, 0, 0, s.hero);
                 for (i = 0; i < (int16_t)rd(itemCount, 0); i++)

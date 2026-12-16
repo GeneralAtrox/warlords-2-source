@@ -13,7 +13,6 @@ W2cGame w2c_game;
 
 int w2c_gameAllocate(void)
 {
-    W2cGame *g = &w2c_game;
     g->tiles = calloc(W2C_GAME_CELLS, sizeof(*g->tiles));
     g->overlay = calloc(W2C_GAME_CELLS, sizeof(*g->overlay));
     g->new_world.explored = calloc(W2C_GAME_CELLS, 1);

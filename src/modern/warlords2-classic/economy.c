@@ -85,7 +85,7 @@ void w2c_recalcIncome(W2cTurn *turn)
     }
     for (int i = 0; i < 8; ++i)
         income[i] = (int16_t)((uint16_t)income[i] + (uint32_t)(uint16_t)turn->cities_owned[i] *
-                                                        (uint16_t)w2c_sideGoldPerCity(turn, i));
+                                                        (uint16_t)w2c_sideGoldPerCity(turn, (int16_t)i));
 }
 
 void w2c_computeUpkeep(W2cTurn *turn)

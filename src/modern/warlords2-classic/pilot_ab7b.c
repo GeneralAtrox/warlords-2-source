@@ -123,7 +123,7 @@ int16_t w2c_selectNextArmyBlock(uint8_t *armies, const uint8_t *armyCount, const
                                 const uint8_t *dx, const uint8_t *dy, const uint8_t *tiles,
                                 const uint8_t *classes)
 {
-    static const uint8_t nobody[0x20];
+    static const uint8_t nobody[0x20] = {0};
     uint32_t found;
 
     W2C_CALL(w2c_hideStackMarkerBlocksab7)();

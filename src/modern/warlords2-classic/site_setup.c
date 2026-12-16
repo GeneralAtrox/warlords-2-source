@@ -14,7 +14,7 @@ void w2c_markRichSites(W2cTurn *turn, W2cSiteSetup *s)
     for (int j = 0; j < 3 * count / 10; ++j) {
         int i;
         do {
-            i = w2c_dice(s->random, 1, count, -1);
+            i = w2c_dice(s->random, 1, (int16_t)count, -1);
         } while (s->sites[i].type == 1 || s->sites[i].rich);
         s->sites[i].rich = 1;
         if (turn->hide_sites)
@@ -47,7 +47,7 @@ int w2c_loadItemPool(W2cSiteSetup *s, int16_t reserved)
     for (int i = 8; i < 22; ++i) {
         int n;
         do {
-            n = w2c_dice(s->random, 1, entries, -1);
+            n = w2c_dice(s->random, 1, (int16_t)entries, -1);
         } while (used[n] || reserved_item[n] != (i < 8 + reserved));
         used[n] = 1;
         const uint8_t *row = file + 4 + 26 * n;
@@ -77,7 +77,7 @@ void w2c_rankSiteGuardians(const uint8_t *types, uint8_t *rich, uint8_t *distant
     for (int id = 0; id < 29; ++id) {
         if (id == 5 || id == 28)
             continue;
-        w2c_armytypeLookup(types, id, row);
+        w2c_armytypeLookup(types, (int16_t)id, row);
         if (!word(row, 48))
             continue;
         int score = word(row, 22) + 3 * (word(row, 40) + word(row, 42) + word(row, 44) + word(row, 46)) +
@@ -135,7 +135,7 @@ int w2c_setupRandomSites(W2cStartup *startup, W2cSiteSetup *s)
         return 0;
     w2c_markRichSites(t, s);
     int reserved = n * 2 / 10;
-    if (!w2c_loadItemPool(s, reserved))
+    if (!w2c_loadItemPool(s, (int16_t)reserved))
         return 0;
     int active_reserved = w2c_dice(s->random, 2, 3, 1);
     if (active_reserved > reserved)
@@ -169,7 +169,7 @@ int w2c_setupRandomSites(W2cStartup *startup, W2cSiteSetup *s)
             return 0;
         do {
             ++attempts;
-            j = w2c_dice(s->random, 1, n, -1);
+            j = w2c_dice(s->random, 1, (int16_t)n, -1);
             if (rare != (s->sites[j].rich != 0))
                 continue;
             if (!used[j]) {

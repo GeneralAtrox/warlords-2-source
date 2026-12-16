@@ -83,6 +83,7 @@ void w2c_setPlayerMapCoordinates(W2cRandom *r, int16_t player, uint8_t *workspac
 void w2c_scatterSeedTilesOnLand(W2cRandom *r, uint8_t *workspace, const uint8_t *miniMapOn,
                                 const uint8_t *terrain)
 {
+    (void)r;
     for (int16_t i = 0; i < (int16_t)word16(workspace, 0x34); i++) {
         int16_t x, y;
         do {
@@ -113,6 +114,7 @@ static int is357(uint8_t tile)
 void w2c_fillTerrainFourGaps(W2cRandom *r, int16_t callerDi, uint8_t *workspace, const uint8_t *miniMapOn,
                              const uint8_t *terrain)
 {
+    (void)r;
     int16_t x, y;
     for (x = 0; x < 0x70; x++) {
         for (y = 0; y < 0x9c; y++) {

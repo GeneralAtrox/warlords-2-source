@@ -26,8 +26,8 @@ int16_t w2c_getNearestCityAt(const W2cTurn *turn, W2cPoint origin, int16_t owner
             for (int dy = 0; dy < 2 && !seen; ++dy)
                 for (int dx = 0; dx < 2 && !seen; ++dx) {
                     W2cPoint corner;
-                    corner.x = p.x + dx;
-                    corner.y = p.y + dy;
+                    corner.x = (int16_t)(p.x + dx);
+                    corner.y = (int16_t)(p.y + dy);
                     seen = selection->tile_visible(selection, corner);
                 }
             if (!seen)
@@ -90,7 +90,7 @@ void w2c_disembarkCityArmies(W2cTurn *turn)
     for (int i = world->army_count; i-- > 0;) {
         W2cSelectedArmy *army = &world->armies[i];
         if (army->owner == side && army->flags && w2c_getCityAt(turn, army->position) >= 0)
-            army->flags &= (uint16_t)~0x1000U;
+            army->flags &= (UINT16_MAX ^ 0x1000u);
     }
 }
 

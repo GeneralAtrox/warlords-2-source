@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TREES = {"classic": ROOT / "src/modern/warlords2-classic", "deluxe": ROOT / "src/modern/warlords2-deluxe"}
-VCVARS = r"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
+VSWHERE = r"C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe"
 
 
 def sources(family):
@@ -30,12 +30,20 @@ def sources(family):
     return [TREES[family] / n for n in names]
 
 
+def find_vcvars():
+    path = subprocess.run([VSWHERE, "-latest", "-products", "*", "-property", "installationPath"],
+                          capture_output=True, text=True, timeout=60).stdout.strip()
+    return str(Path(path) / "VC/Auxiliary/Build/vcvars64.bat")
+
+
 def msvc(command, out, vcvars):
     """Run one command inside the vcvars environment, bounded, and fail loudly."""
+    env = dict(os.environ, TEMP=str(out), TMP=str(out))
+    env["PATH"] = str(Path(VSWHERE).parent) + os.pathsep + os.environ["PATH"]
     result = subprocess.run(f'call "{vcvars}" >nul && {command}', shell=True, cwd=out, timeout=600,
-                            capture_output=True, text=True, env=dict(os.environ, TEMP=str(out), TMP=str(out)))
+                            capture_output=True, text=True, env=env)
     if result.returncode:
-        sys.exit(result.stdout[-3000:] + result.stderr[-2000:])
+        sys.exit(result.stdout + result.stderr)
     return result.stdout
 
 
@@ -43,13 +51,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("--family", choices=sorted(TREES), default="classic")
-    parser.add_argument("--vcvars", default=VCVARS)
+    parser.add_argument("--vcvars", default=None)
     args = parser.parse_args()
+    args.vcvars = args.vcvars or find_vcvars()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     files, name = " ".join(f'"{s}"' for s in sources(args.family)), f"warlords2_{args.family}_compare"
     (out / "sources.rsp").write_text(files + "\n", encoding="utf-8")
-    msvc(f'cl /nologo /c /O2 /MD /W3 /std:c11 /D_CRT_SECURE_NO_WARNINGS /DW2C_COMPARE /I"{TREES[args.family]}" @sources.rsp',
+    msvc(f'cl /nologo /c /O2 /MD /W4 /WX /MP4 /std:c11 /D_CRT_SECURE_NO_WARNINGS /DW2C_COMPARE /I"{TREES[args.family]}" @sources.rsp',
          out, args.vcvars)
     objects = sorted(out.glob("*.obj"))
     listing = "".join(msvc("dumpbin /nologo /symbols " + " ".join(f'"{o.name}"' for o in objects[i:i + 40]), out,

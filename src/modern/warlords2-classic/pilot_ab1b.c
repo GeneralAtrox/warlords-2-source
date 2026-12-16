@@ -87,6 +87,7 @@ void w2c_allocateCityRegionsBlock(W2cRandom *r, uint8_t *side, const uint8_t *le
                                   uint8_t **pathPointer, uint8_t *cities, uint8_t *terrain,
                                   const uint8_t *classes, uint8_t *ai)
 {
+    (void)r;
     int16_t humans = 0, computers = 0, playing[8], px[8], py[8], pick, cursor;
     int16_t best;
 

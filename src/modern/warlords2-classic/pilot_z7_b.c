@@ -2,7 +2,7 @@
 #include "pilot_z7.h"
 #include "pilot_zw.h"
 
-static const uint8_t z7NoRecord[0x3e];
+static const uint8_t z7NoRecord[0x3e] = {0};
 
 /* 7087:14ac (armytype_lookup) copies the 0x3e-byte army type record whose first word is the type from the
    locked table (abs:10000:0x20 in the checker) and leaves the caller's copy alone when none matches. Its

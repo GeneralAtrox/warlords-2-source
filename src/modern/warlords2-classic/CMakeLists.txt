@@ -90,3 +90,12 @@ target_sources(warlords2_classic_compare PRIVATE image_bridge_world.c image_brid
         endif()
     endif()
 endif()
+
+if(MSVC)
+    foreach(target IN ITEMS warlords2_classic_core warlords2_classic_game warlords2_common warlords2_classic_compare)
+        if(TARGET ${target})
+            target_compile_definitions(${target} PRIVATE _CRT_SECURE_NO_WARNINGS)
+            target_compile_options(${target} PRIVATE /W4 /WX)
+        endif()
+    endforeach()
+endif()

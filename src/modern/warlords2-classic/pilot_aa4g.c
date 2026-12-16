@@ -42,6 +42,7 @@ static int16_t position(W2cRandom *r, int16_t city, int16_t force, uint8_t *ai, 
                         const uint8_t *distribute, const uint8_t *offsets, uint8_t **selected, int16_t *heroes,
                         int16_t *input, int16_t *sorted)
 {
+    (void)r;
     int16_t x = (int16_t)word16(cities, (uint16_t)(2 + city * 0x41)), y = (int16_t)word16(cities, (uint16_t)(4 + city * 0x41));
     int16_t hero = -1, orders = 0, heroCount = 0, specials = 0, fliers = 0, count = 0, front, old = ai[0x182 + city];
     uint16_t sideWord = word16(side, 0);

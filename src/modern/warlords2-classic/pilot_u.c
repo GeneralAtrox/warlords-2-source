@@ -39,13 +39,14 @@ static int isLand(uint8_t tile)
    otherwise the second) into 3. */
 void w2c_smoothMapTerrain(W2cRandom *r, const uint8_t *miniMapOn, const uint8_t *miniTerrain, uint8_t *ws)
 {
+    (void)r;
     uint8_t *tile = ws;
     for (int16_t x = 0; x < 0x70; x++) {
         for (int16_t y = 0; y < 0x9c; y++) {
             uint8_t here = tile[tileAt(x, y)];
             if (here != 7 && here != 5 && here != 6)
                 continue;
-            int16_t water = isWater(tile[tileAt(x, (int16_t)(y + 1))]);
+            int water = isWater(tile[tileAt(x, (int16_t)(y + 1))]);
             water += isWater(tile[tileAt(x, (int16_t)(y - 1))]);
             water += isWater(tile[tileAt((int16_t)(x + 1), y)]);
             water += isWater(tile[tileAt((int16_t)(x - 1), y)]);
@@ -93,6 +94,7 @@ void w2c_smoothMapTerrain(W2cRandom *r, const uint8_t *miniMapOn, const uint8_t 
 void w2c_placeRandomCitySite(W2cRandom *r, const uint8_t *offsets, uint8_t *cityCount, uint8_t *cities,
                              const uint8_t *miniMapOn, const uint8_t *miniTerrain, uint8_t *ws)
 {
+    (void)r;
     int16_t tries = 0, done = 0, x = 0, y = 0;
     while (!done) {
         int ok = 1;
@@ -148,6 +150,7 @@ void w2c_placeRandomCitySite(W2cRandom *r, const uint8_t *offsets, uint8_t *city
 int16_t w2c_pickSpacedCityCandidate(W2cRandom *r, uint8_t *table, int16_t count, const uint8_t *cityCount,
                                     const uint8_t *cities)
 {
+    (void)r;
     int16_t best = -1, bestScore = -1;
     uint16_t i, j;
     if ((int16_t)word16(table, 0x190) == -1) {
@@ -208,6 +211,7 @@ int16_t w2c_pickNearbyCitySite(W2cRandom *r, int16_t army, uint8_t *outX, uint8_
                                const uint8_t *tileKinds, const uint8_t *cityCount, const uint8_t *cities,
                                const uint8_t *ai)
 {
+    (void)r;
     int16_t armyX = (int16_t)word16(map, (uint16_t)(army * 0x16 + 0x8880));
     int16_t armyY = (int16_t)word16(map, (uint16_t)(army * 0x16 + 0x8882));
     int16_t best = 0x2710, found = -1;
@@ -238,6 +242,7 @@ int16_t w2c_pickNearbyCitySite(W2cRandom *r, int16_t army, uint8_t *outX, uint8_
 void w2c_scatterTerrainAroundPoint(W2cRandom *r, int16_t x, int16_t y, const uint8_t *miniMapOn,
                                    const uint8_t *miniTerrain, uint8_t *ws)
 {
+    (void)r;
     int16_t count = W2C_ROLL(r, 1, 5, 3);
     for (int16_t i = 0; i < count; i++) {
         int16_t step = W2C_ROLL(r, 1, 3, 0);

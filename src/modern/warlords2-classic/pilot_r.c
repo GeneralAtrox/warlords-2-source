@@ -7,6 +7,7 @@
 #include "pilot_d.h"
 #include "pilot_g.h"
 #include "pilot_h.h"
+#include "pilot_n.h"
 #include "pilot_i.h"
 #include "pilot_l.h"
 
@@ -152,6 +153,7 @@ void w2c_questCheckAfterCityAssault(int16_t x, int16_t y, const uint8_t *flag, c
 void w2c_grantCapitalUnitType(W2cRandom *r, const uint8_t *sides, uint8_t *cities, const uint8_t *typeFlags,
                               uint8_t **typeHandle, uint8_t **typePointer)
 {
+    (void)r;
     for (int16_t side = 0; side < 8; side++) {
         uint16_t at = (uint16_t)(side * 0x14);
         int16_t city = W2C_CALL(w2c_cityAtTileBlocks)((int16_t)word16(sides, (uint16_t)(at + 4)),

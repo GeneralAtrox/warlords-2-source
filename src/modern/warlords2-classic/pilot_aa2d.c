@@ -17,6 +17,7 @@ int16_t w2c_marchComputerStackBlock(int16_t x, int16_t y, int16_t silent, uint8_
                                     const uint8_t *cities, const uint8_t *side, const uint8_t *armyCount,
                                     const uint8_t *sites, uint8_t *plans)
 {
+    (void)sites;
     int16_t result = 0, fought = 0, city = 0, mode = 0;
     int go = 1;
     uint8_t *lead;

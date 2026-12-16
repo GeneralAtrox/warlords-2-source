@@ -15,6 +15,7 @@ int16_t w2c_attackFromRallyBlock(W2cRandom *r, int16_t group, int16_t *list, uin
                                  const uint8_t *currentSide, const uint8_t *armyCount, uint8_t *armies,
                                  uint8_t *state, uint8_t *twoMarked)
 {
+    (void)r;
     uint16_t home = (uint16_t)(2 + (int16_t)x2Word(ai, x2Group(group, 0x250)) * 0x41);
     int16_t best = -1, bestTotal = -1, found;
 

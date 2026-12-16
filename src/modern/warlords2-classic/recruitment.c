@@ -34,7 +34,7 @@ int16_t w2c_cityFreeTile(W2cTurn *turn, int16_t index, int16_t nearby, W2cPoint 
     for (int i = 0; i < 4; ++i) {
         W2cPoint p = origin;
         p.x += i & 1;
-        p.y += i >> 1;
+        p.y = (int16_t)(p.y + (i >> 1));
         int16_t count;
         w2c_armiesAtTile(turn->world, p, &count);
         if (count < 8) {
@@ -101,7 +101,7 @@ static void advance_transfer(W2cTurn *turn, W2cSelectedArmy *army)
     W2cPoint tile;
     int room;
     if (army->position.x == -1) {
-        room = w2c_cityFreeTile(turn, target, 0, &tile);
+        room = w2c_cityFreeTile(turn, (int16_t)target, 0, &tile);
     } else {
         const W2cSearch *map = turn->world->selection->movement->search;
         int16_t count;
@@ -139,7 +139,7 @@ int16_t w2c_doSideProduction(W2cTurn *turn)
             turn->gold[side] <= 0)
             continue;
         W2cPoint tile = map->cities[i].position;
-        if (!w2c_cityFreeTile(turn, i, 0, &tile) && !city->vectoring)
+        if (!w2c_cityFreeTile(turn, (int16_t)i, 0, &tile) && !city->vectoring)
             continue;
         int16_t target = -1;
         if (city->vectoring) {
@@ -147,7 +147,7 @@ int16_t w2c_doSideProduction(W2cTurn *turn)
             if (target < 0)
                 target = (int16_t)(100 + side);
         }
-        W2cSelectedArmy *army = w2c_cityProduceArmy(turn, i, tile, target);
+        W2cSelectedArmy *army = w2c_cityProduceArmy(turn, (int16_t)i, tile, target);
         record_recruit(turn, city->vectoring ? 1 : 2, army, (uint8_t)i, (uint8_t)target);
     }
     return turn->recruit_count;

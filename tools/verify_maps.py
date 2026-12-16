@@ -15,7 +15,7 @@ from verify_linked_symbols import linked_names
 
 ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / "research"
-BASES = {"original-symbol", "runtime-equivalent", "w3-equivalent", "community-label", "descriptive"}
+BASES = {"original-symbol", "runtime-equivalent", "w3-equivalent", "w3-corroborated", "community-label", "descriptive"}
 
 
 def render(path, columns, rows, write):

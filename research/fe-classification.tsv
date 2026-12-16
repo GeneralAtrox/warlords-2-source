@@ -14,7 +14,7 @@ entry	disposition	subsystem	native_replacement	evidence
 177b:00c1	open	map animation		UI state, dialog logic or game data in segment 177b (map animation); calls dice (RNG order)
 177b:011f	open	map animation		UI state, dialog logic or game data in segment 177b (map animation)
 177b:0161	open	map animation		UI state, dialog logic or game data in segment 177b (map animation)
-177b:01a1	open	map animation		UI state, dialog logic or game data in segment 177b (map animation)
+177b:01a1	skip driver	map animation	WAR2.exe linear renderer	w2c_blitMapAnimFramePlanar: Pure 4-plane EGA/VGA masked sprite row blitter via 1e68:000a/0018/0059; natively replaced by w2_screen.c / map_picture.c.
 177b:03f8	open	map animation		UI state, dialog logic or game data in segment 177b (map animation)
 17be:0001	open	dialog kit		UI state, dialog logic or game data in segment 17be (dialog kit)
 17be:0037	open	dialog kit		UI state, dialog logic or game data in segment 17be (dialog kit)
@@ -65,7 +65,7 @@ entry	disposition	subsystem	native_replacement	evidence
 1997:060a	skip driver	picture cache	ui_kit.c w2c_loadImage, map_picture.c	PCK picture cache: load/lock/draw picture by id (FILES\*.PCK); callers pick the id
 1997:06bb	skip driver	picture cache	ui_kit.c w2c_loadImage, map_picture.c	PCK picture cache: load/lock/draw picture by id (FILES\*.PCK); callers pick the id
 1a0a:0005	open	dialog kit		UI state, dialog logic or game data in segment 1a0a (dialog kit)
-1a0a:02be	open	dialog kit		UI state, dialog logic or game data in segment 1a0a (dialog kit)
+1a0a:02be	skip driver	dialog kit	WAR2.exe linear renderer	w2c_drawBevelTextButtonPlanar: Pure planar bevelled button fill/text primitive via 21e2/24d0/216d; natively replaced by ui_kit.c / dialog_draw.c.
 1a4c:000b	open	start-up		UI state, dialog logic or game data in segment 1a4c (start-up); label main; strings Can_t_init_sound Random_data_not_found Sorry__not_enough_mem; FRONTEND.md lists it
 1a4c:02b5	skip driver	DOS shut-down	war2.c window close	restores DOS vectors (1e8f), mouse and text mode, prints the version banner, exit; label auto_str_warlords_c_strategic_studies; strings Version_1_02 Warlords_______s__c__Strategic_S
 1a4c:030c	skip runtime	memory	malloc	memory-manager diagnostics (Conv %lu MaxBlock %lu Lock %lu); label auto_str_conv_lu_maxblock_lu; strings Conv__lu_MaxBlock__lu_Lock__lu
@@ -269,7 +269,7 @@ entry	disposition	subsystem	native_replacement	evidence
 4976:160e	open	quests		UI state, dialog logic or game data in segment 4976 (quests); label auto_ui_quest_reward_allies; strings Unexplored_
 4976:18a1	open	quests		UI state, dialog logic or game data in segment 4976 (quests)
 4bed:0000	open	random map		UI state, dialog logic or game data in segment 4bed (random map); label random_map_load_params; strings RANDOM_RANDOM_DAT Random_data_not_found
-4bed:01b5	open	random map		UI state, dialog logic or game data in segment 4bed (random map)
+4bed:01b5	skip driver	random map	WAR2.exe linear renderer	w2c_drawProgressBoxFramePlanar: Pure planar progress-dialog border outline primitive via 24d0/216d:01fd; natively replaced by creating_map.c / dialog_draw.c.
 4bed:01ff	open	random map		UI state, dialog logic or game data in segment 4bed (random map); label random_map_progress
 4c49:02f9	open	random map		UI state, dialog logic or game data in segment 4c49 (random map)
 4c49:0dd0	open	random map		UI state, dialog logic or game data in segment 4c49 (random map)
@@ -309,14 +309,14 @@ entry	disposition	subsystem	native_replacement	evidence
 54f6:0000	open	dialog kit		UI state, dialog logic or game data in segment 54f6 (dialog kit); FRONTEND.md lists it; cited by chooser.c dialog_draw.h game_dialogs.h
 54f6:069c	open	dialog kit		UI state, dialog logic or game data in segment 54f6 (dialog kit); FRONTEND.md lists it; cited by dialog_draw.h
 54f6:070b	open	dialog kit		UI state, dialog logic or game data in segment 54f6 (dialog kit); cited by creating_map.c dialog_draw.h
-54f6:07e4	open	dialog kit		UI state, dialog logic or game data in segment 54f6 (dialog kit); cited by pilot_ab4.c
+54f6:07e4	skip driver	dialog kit	WAR2.exe linear renderer	w2c_restoreDialogSubRectPlanar: Pure planar dialog background sub-rect save-under blitter via 1997:0129; natively replaced by dialog_draw.c w2c_dialogRestore.
 54f6:08bf	open	dialog kit		UI state, dialog logic or game data in segment 54f6 (dialog kit)
 54f6:08c7	open	dialog kit		UI state, dialog logic or game data in segment 54f6 (dialog kit)
 54f6:08f6	open	dialog kit		UI state, dialog logic or game data in segment 54f6 (dialog kit)
 54f6:093a	open	dialog kit		UI state, dialog logic or game data in segment 54f6 (dialog kit)
 59bf:0cd7	open	map view		UI state, dialog logic or game data in segment 59bf (map view)
-5c52:0000	open	map text		UI state, dialog logic or game data in segment 5c52 (map text)
-5c52:0099	open	map text		UI state, dialog logic or game data in segment 5c52 (map text); strings _x__Use_extended_memory
+5c52:0000	skip driver	map text	WAR2.exe linear renderer	w2c_drawPaddedRomStringPlanar: Pure VGA ROM-font padded string planar blitter via 5c52:0144; natively replaced by font.c / w2_screen.c.
+5c52:0099	skip driver	map text	WAR2.exe linear renderer	w2c_drawRomInt5Planar: Pure VGA ROM-font 5-digit integer planar blitter via 5c52:0144; natively replaced by font.c / w2_screen.c.
 5c52:026b	open	map text		UI state, dialog logic or game data in segment 5c52 (map text); label caseD_3
 5c52:0478	open	map text		UI state, dialog logic or game data in segment 5c52 (map text); cited by pilot_aa1b.c
 5ca7:10a1	open	map view		UI state, dialog logic or game data in segment 5ca7 (map view); cited by pilot_aa4.c pilot_aa4.h
@@ -426,7 +426,7 @@ entry	disposition	subsystem	native_replacement	evidence
 6d51:132f	open	history		UI state, dialog logic or game data in segment 6d51 (history)
 6d51:1516	open	history		UI state, dialog logic or game data in segment 6d51 (history); label auto_ui_history_events
 6d51:16ba	open	history		UI state, dialog logic or game data in segment 6d51 (history)
-6d51:18da	open	history		UI state, dialog logic or game data in segment 6d51 (history)
+6d51:18da	skip driver	history	WAR2.exe linear renderer	w2c_drawHistoryScrollbarPlanar: Pure planar scrollbar trough/thumb bevel fill primitive via 24d0/216d; natively replaced by dialog_draw.c / chooser.c.
 6ef3:0000	open	reports		UI state, dialog logic or game data in segment 6ef3 (reports)
 6ef3:0030	open	reports		UI state, dialog logic or game data in segment 6ef3 (reports); label auto_ui_reports_menu
 6ef3:026c	open	reports		UI state, dialog logic or game data in segment 6ef3 (reports)
@@ -486,7 +486,7 @@ entry	disposition	subsystem	native_replacement	evidence
 740d:0fd7	open	army info		UI state, dialog logic or game data in segment 740d (army info); label auto_str_blessings_quests; strings Blessings___Quests_ Explored_ Unexplored_
 740d:10e1	open	army info		UI state, dialog logic or game data in segment 740d (army info)
 740d:1158	open	army info		UI state, dialog logic or game data in segment 740d (army info)
-740d:11cf	open	army info		UI state, dialog logic or game data in segment 740d (army info)
+740d:11cf	skip driver	army info	WAR2.exe linear renderer	w2c_restorePopupSaveUnderPlanar: Pure planar popup save-under restore & plane-handle 2012:0975(0x4494) free; natively replaced by dialog_draw.c w2c_dialogClose.
 740d:1201	open	army info		UI state, dialog logic or game data in segment 740d (army info)
 740d:131a	open	army info		UI state, dialog logic or game data in segment 740d (army info)
 740d:1486	open	army info		UI state, dialog logic or game data in segment 740d (army info)
@@ -555,7 +555,7 @@ entry	disposition	subsystem	native_replacement	evidence
 796c:0301	open	list picker		UI state, dialog logic or game data in segment 796c (list picker)
 79de:0000	open	start-up		UI state, dialog logic or game data in segment 79de (start-up); label auto_str_fatal_error; strings fatal_error____s
 79de:004f	open	start-up		UI state, dialog logic or game data in segment 79de (start-up)
-79de:0054	open	start-up		UI state, dialog logic or game data in segment 79de (start-up); label auto_file_stand_pck
+79de:0054	skip driver	start-up	WAR2.exe linear renderer	w2c_initStandCursorPlanesPlanar: Pure planar STAND.PCK cursor & scratch plane-handle 2012 startup setup; natively replaced by ui_kit.c & strategic_map.c.
 79fa:02cd	open	start-up tables		UI state, dialog logic or game data in segment 79fa (start-up tables); label auto_file_area_dat; strings Area_file_not_found Button_file_not_found DATA_AREA_DAT DATA; FRONTEND.md lists it; cited by ui_data.h
 79fa:056a	open	start-up tables		UI state, dialog logic or game data in segment 79fa (start-up tables); label auto_str_join_data_not_found; strings Area_data_not_found Button_data_not_found Join_data_not_foun
 7ae8:0000	open	menu bar		UI state, dialog logic or game data in segment 7ae8 (menu bar)
@@ -706,8 +706,8 @@ entry	disposition	subsystem	native_replacement	evidence
 8065:10fb	open	game screen		UI state, dialog logic or game data in segment 8065 (game screen)
 8065:1160	open	game screen		UI state, dialog logic or game data in segment 8065 (game screen); cited by pilot_ab2b.c
 8065:11d1	open	game screen		UI state, dialog logic or game data in segment 8065 (game screen); cited by pilot_ab7.h pilot_ab7c.c
-8065:1291	open	game screen		UI state, dialog logic or game data in segment 8065 (game screen); cited by pilot_ab7.h pilot_ab7c.c
-8065:131b	open	game screen		UI state, dialog logic or game data in segment 8065 (game screen); cited by pilot_ab7.h pilot_ab7c.c
+8065:1291	skip driver	game screen	WAR2.exe linear renderer	w2c_drawProgressTroughPlanar: Pure planar progress-bar marble trough restore & outline blit via 1997:0129/216d:01fd; natively replaced by creating_map.c.
+8065:131b	skip driver	game screen	WAR2.exe linear renderer	w2c_drawProgressFillPlanar: Pure planar progress-bar keyed fill blit (percent/5) via 1997:027e; natively replaced by creating_map.c.
 8065:137e	open	game screen		UI state, dialog logic or game data in segment 8065 (game screen); label auto_ui_setting_up_game; cited by pilot_ab1b.c
 8065:1452	open	game screen		UI state, dialog logic or game data in segment 8065 (game screen); cited by pilot_ab1b.c
 8065:1463	open	game screen		UI state, dialog logic or game data in segment 8065 (game screen); cited by pilot_ab1b.c
@@ -723,29 +723,29 @@ entry	disposition	subsystem	native_replacement	evidence
 8065:2004	open	game screen		UI state, dialog logic or game data in segment 8065 (game screen)
 8065:2046	open	game screen		UI state, dialog logic or game data in segment 8065 (game screen)
 828e:06fd	open	map overlay		UI state, dialog logic or game data in segment 828e (map overlay)
-828e:08cd	open	map overlay		UI state, dialog logic or game data in segment 828e (map overlay)
-828e:099e	open	map overlay		UI state, dialog logic or game data in segment 828e (map overlay)
-828e:0a3f	open	map overlay		UI state, dialog logic or game data in segment 828e (map overlay)
+828e:08cd	skip driver	map overlay	WAR2.exe linear renderer	w2c_blitStrategicMarker4x4Planar: Pure planar strategic-map 4x4 colored marker + outline on plane 0x6795 via 24d0:0497/2012:0bb7; natively replaced by strategic_map.c (keep thin bridge for 828e:07bf..0899).
+828e:099e	skip driver	map overlay	WAR2.exe linear renderer	w2c_blitStrategicBox8x8Planar: Pure planar strategic-map 8x8 highlight box on plane 0x6795 via 2012:0bb7/0f08; natively replaced by strategic_map.c (keep thin bridge for 828e:0837..08b3).
+828e:0a3f	skip driver	map overlay	WAR2.exe linear renderer	w2c_blitStrategicVectorLinePlanar: Pure planar strategic-map vector line on plane 0x6795 via 2133:00b8; natively replaced by strategic_map.c.
 828e:0af3	open	map overlay		UI state, dialog logic or game data in segment 828e (map overlay); cited by pilot_ab7.h pilot_ab7b.c
 828e:0afd	open	map overlay		UI state, dialog logic or game data in segment 828e (map overlay); cited by pilot_ab7.c pilot_ab7.h
 828e:0b27	open	map overlay		UI state, dialog logic or game data in segment 828e (map overlay); cited by pilot_ab7.c pilot_ab7.h
 834b:0000	open	map drawing		UI state, dialog logic or game data in segment 834b (map drawing); cited by pilot_ab7.h pilot_ab7c.c
-834b:04d3	open	map drawing		UI state, dialog logic or game data in segment 834b (map drawing)
+834b:04d3	skip driver	map drawing	WAR2.exe linear renderer	w2c_presentStrategicPlanePlanar: Pure planar strategic-map plane 0x6795 to VGA screen 0x342a blitter via DAT_451b_2a74; natively replaced by strategic_map.c w2c_drawStrategicMap.
 834b:05e4	open	map drawing		UI state, dialog logic or game data in segment 834b (map drawing)
 834b:08df	open	map drawing		UI state, dialog logic or game data in segment 834b (map drawing); label draw_vector_map
 834b:0ed7	open	map drawing		UI state, dialog logic or game data in segment 834b (map drawing)
 834b:12d3	open	map drawing		UI state, dialog logic or game data in segment 834b (map drawing)
 834b:158d	open	map drawing		UI state, dialog logic or game data in segment 834b (map drawing)
 834b:1817	open	map drawing		UI state, dialog logic or game data in segment 834b (map drawing); label draw_vector_map_all
-834b:1f5f	open	map drawing		UI state, dialog logic or game data in segment 834b (map drawing); label draw_map_figure
-834b:1fed	open	map drawing		UI state, dialog logic or game data in segment 834b (map drawing)
-834b:2200	open	map drawing		UI state, dialog logic or game data in segment 834b (map drawing); cited by pilot_aa3e.c pilot_ab7.h pilot_ab7c.c
+834b:1f5f	skip driver	map drawing	WAR2.exe linear renderer	w2c_blitStrategicFigurePlanar: Pure 8-pixel-aligned masked figure sprite blitter onto plane 0x6795 via DAT_451b_2a68; natively replaced by strategic_map.c / setup_draw.c.
+834b:1fed	skip driver	map drawing	WAR2.exe linear renderer	w2c_clearFogMaskRectPlanar: Pure 1-bit planar fog-mask 0x54e3 rectangle pixel clearer via DAT_451b_2a70; natively replaced by strategic_map.c direct explored-bit check.
+834b:2200	skip driver	map drawing	WAR2.exe linear renderer	w2c_rebuildFogMaskPlanePlanar: Pure 1-bit planar fog-mask 0x54e3 full rebuild via 2012:07cc & DAT_451b_2a70; natively replaced by strategic_map.c direct explored-bit check.
 834b:232b	open	map drawing		UI state, dialog logic or game data in segment 834b (map drawing); label auto_ui_creating_strategic_map
 834b:2785	open	map drawing		UI state, dialog logic or game data in segment 834b (map drawing); calls dice (RNG order); cited by pilot_ab2.c
 834b:2a11	open	map drawing		UI state, dialog logic or game data in segment 834b (map drawing); label auto_file_mapcolor_dat
 834b:2bb6	open	map drawing		UI state, dialog logic or game data in segment 834b (map drawing); cited by pilot_ab2.c
 8611:0000	skip driver	graphics planes	w2_screen.c frame	allocates the off-screen OS bitmap (Can't allocate OS bitmap); label auto_str_can_t_allocate_os; strings Can_t_allocate_OS_bitmap
-8611:0042	open	map view		UI state, dialog logic or game data in segment 8611 (map view)
+8611:0042	skip driver	map view	WAR2.exe linear renderer	w2c_freeStrategicMapPlanePlanar: Frees planar strategic-map surface handle 0x6795 via 2012:0975; natively replaced by game_screen.c linear surface.
 8611:006c	open	map view		UI state, dialog logic or game data in segment 8611 (map view); cited by pilot_aa2.h pilot_ab7.c pilot_ab7.h pilot_ab7b.c
 8611:0238	open	map view		UI state, dialog logic or game data in segment 8611 (map view); cited by pilot_ab7.c pilot_ab7.h
 8611:0565	open	map view		UI state, dialog logic or game data in segment 8611 (map view); cited by pilot_aa2.h pilot_aa2b.c
@@ -753,9 +753,9 @@ entry	disposition	subsystem	native_replacement	evidence
 8611:0629	open	map view		UI state, dialog logic or game data in segment 8611 (map view)
 8611:0723	open	map view		UI state, dialog logic or game data in segment 8611 (map view)
 8611:07f4	open	map view		UI state, dialog logic or game data in segment 8611 (map view)
-8611:0860	open	map view		UI state, dialog logic or game data in segment 8611 (map view)
+8611:0860	skip driver	map view	WAR2.exe linear renderer	w2c_blitTerrainSheetTilePlanar: Pure planar 40x40 terrain-sheet tile blitter via 1997:034a & DAT_451b_2a74; natively replaced by map_picture.c / ui_kit.c w2c_uiBlit.
 8611:08be	open	map view		UI state, dialog logic or game data in segment 8611 (map view)
-8611:0bf7	open	map view		UI state, dialog logic or game data in segment 8611 (map view); cited by dialog_draw.h
+8611:0bf7	skip driver	map view	WAR2.exe linear renderer	w2c_blitSideShieldPlanar: Pure planar side-shield sprite blitter via 1997:034a & DAT_451b_2a74/2a68; natively replaced by dialog_draw.c w2c_drawShield.
 8611:0ccf	skip driver	graphics planes	map_picture.c	allocates the 0x4440-byte 156x112 map picture buffer; FRONTEND.md lists it
 8611:0dc7	open	map view		UI state, dialog logic or game data in segment 8611 (map view)
 8611:0e59	open	map view		UI state, dialog logic or game data in segment 8611 (map view)
@@ -764,8 +764,8 @@ entry	disposition	subsystem	native_replacement	evidence
 8961:0000	skip driver	graphics planes	dialog_draw.c save-under	allocates the VBOX save bitmap (Cannot allocate VBOX saveBM); label auto_str_cannot_allocate_vbox_savebm; strings Cannot_allocate_VBOX_saveBM
 8961:01ff	skip driver	graphics planes	dialog_draw.c save-under	frees the VBOX save bitmap (2012:0975)
 8961:0227	open	info box		UI state, dialog logic or game data in segment 8961 (info box)
-8961:05ec	open	info box		UI state, dialog logic or game data in segment 8961 (info box)
-8961:0698	open	info box		UI state, dialog logic or game data in segment 8961 (info box)
+8961:05ec	skip driver	info box	WAR2.exe linear renderer	w2c_restoreViewBoxSaveUnderPlanar: Pure planar vbox_savebm save-under restore to VGA screen 0x342a via DAT_451b_2a74; natively replaced by strategic_map.c view_box.
+8961:0698	skip driver	info box	WAR2.exe linear renderer	w2c_drawViewBoxWithSaveUnderPlanar: Pure planar vbox_savebm save-under capture + 18x18 white view-box lines; natively replaced by strategic_map.c view_box.
 89e0:0000	open	army selection		UI state, dialog logic or game data in segment 89e0 (army selection); cited by pilot_ab7.h pilot_ab7b.c
 89e0:0356	open	army selection		UI state, dialog logic or game data in segment 89e0 (army selection); cited by pilot_aa2.h pilot_aa2b.c pilot_ab7.c pilot_ab7.h pilot_ab7b.
 89e0:0567	open	army selection		UI state, dialog logic or game data in segment 89e0 (army selection)
@@ -795,5 +795,5 @@ entry	disposition	subsystem	native_replacement	evidence
 8c07:0341	open	turn flow		UI state, dialog logic or game data in segment 8c07 (turn flow)
 8cc6:022c	open	turn loop		UI state, dialog logic or game data in segment 8cc6 (turn loop)
 8cc6:0259	open	turn loop		UI state, dialog logic or game data in segment 8cc6 (turn loop)
-8cc6:092f	open	turn loop		UI state, dialog logic or game data in segment 8cc6 (turn loop)
+8cc6:092f	skip driver	turn loop	WAR2.exe linear renderer	w2c_clearTurnStripRectPlanar: Pure planar turn-strip rectangle clear via 24d0:0002(0xf) & 216d:0288; natively replaced by game_draw.c w2c_gameDrawTurnStrip.
 8cc6:0952	open	turn loop		UI state, dialog logic or game data in segment 8cc6 (turn loop); label draw_turn_strip; cited by pilot_ab5.h pilot_ab7.h

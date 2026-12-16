@@ -86,8 +86,9 @@ static void take_unit(W2cTurn *t, int city, int slot)
     q->units[slot] = -1;
 }
 
-/* 63fa:0941: the production units after the first are taken; the defence is worked out again when any was. */
-static void take_sack(W2cTurn *t, int city)
+/* 63fa:0941 (city_apply_sack): the loot list is cleared with slot 1 as its first; the production units after the
+   first are taken; the defence is worked out again when any was. */
+void w2c_cityApplySack(W2cTurn *t, int city)
 {
     W2cLoot *loot = &t->computer->combat->loot;
     W2cCityProduction *q = &t->production[city];
@@ -101,8 +102,9 @@ static void take_sack(W2cTurn *t, int city)
     t->computer->city_defence[city] = (uint8_t)w2c_cityComputeDefence(q);
 }
 
-/* 63fa:0886: the last production unit is taken; nothing happens when the city has none. */
-static void take_pillage(W2cTurn *t, int city)
+/* 63fa:0886 (city_apply_pillage): the loot list is cleared; the last production unit is taken and the defence
+   worked out again; nothing more happens when the city has none. */
+void w2c_cityApplyPillage(W2cTurn *t, int city)
 {
     W2cLoot *loot = &t->computer->combat->loot;
     W2cCityProduction *q = &t->production[city];
@@ -122,7 +124,7 @@ int16_t w2c_sackCity(W2cTurn *t, int city)
 {
     int side = current_side(t);
     int16_t gold = w2c_citySackValue(t, city);
-    take_sack(t, city);
+    w2c_cityApplySack(t, city);
     pay_capture_loot(t, side, gold);
     if (!t->levels[side]) /* a human's loot dialog closes the capture */
         t->computer->combat->capture_pending = 0;
@@ -138,7 +140,7 @@ int16_t w2c_pillageCity(W2cTurn *t, int city)
     int side = current_side(t);
     int16_t gold = w2c_cityPillageValue(t, city);
     pay_capture_loot(t, side, gold);
-    take_pillage(t, city);
+    w2c_cityApplyPillage(t, city);
     if (!t->levels[side])
         t->computer->combat->capture_pending = 0;
     change_diplomacy(t, side, 5, 0);
@@ -166,7 +168,7 @@ void w2c_computerPillageCity(W2cTurn *t, int city)
     if (!value)
         return;
     pay_loot(t, side, value);
-    take_pillage(t, city);
+    w2c_cityApplyPillage(t, city);
     change_diplomacy(t, side, 5, 0);
 }
 
@@ -182,7 +184,7 @@ void w2c_computerSackCity(W2cTurn *t, int city)
         w2c_computerPillageCity(t, city);
         return;
     }
-    take_sack(t, city);
+    w2c_cityApplySack(t, city);
     change_diplomacy(t, side, 10, 5);
     pay_loot(t, side, value);
 }

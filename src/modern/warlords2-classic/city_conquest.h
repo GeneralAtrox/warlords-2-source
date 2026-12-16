@@ -8,6 +8,8 @@ int16_t w2c_cityPillageValue(const W2cTurn *turn, int city);
 int16_t w2c_citySackValue(const W2cTurn *turn, int city);
 int16_t w2c_sackCity(W2cTurn *turn, int city);
 int16_t w2c_pillageCity(W2cTurn *turn, int city);
+void w2c_cityApplySack(W2cTurn *turn, int city);
+void w2c_cityApplyPillage(W2cTurn *turn, int city);
 void w2c_computerSackCity(W2cTurn *turn, int city);
 void w2c_computerPillageCity(W2cTurn *turn, int city);
 int w2c_computerConquest(W2cTurn *turn, int city, int previous_owner);

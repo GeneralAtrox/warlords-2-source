@@ -1,6 +1,8 @@
 #include "pilot_e.h"
 #include <string.h>
 #include "startup.h"
+#include "image_bridge.h"
+#include "city_conquest.h"
 
 /* The original data is little-endian 16-bit words in byte blocks with its own layout. */
 static uint16_t get16(const uint8_t *p, uint16_t at) { return (uint16_t)(p[at] | p[(uint16_t)(at + 1)] << 8); }
@@ -47,58 +49,27 @@ void w2c_collectCityTopLeftTiles(uint8_t *workspace, uint8_t *city_block)
     }
 }
 
-/* Loot block (data segment 0x410e): words at +0 and +12 are per-unit loot value and unit type (up to 3), +6 the total,
-   +8 the first slot taken, +10 how many units were taken. City records are 65 bytes from segment 0x2c04:0x157d:
-   +20 defence, +22 the production block, production slot k byte at +22+k. */
-static void take_unit(uint8_t *loot, const uint8_t *unit_records, uint8_t *cities, int16_t city, uint16_t slot)
+/* 63fa:0886 (city_apply_pillage) and 63fa:0941 (city_apply_sack): the live w2c_cityApplyPillage and w2c_cityApplySack
+   on the loot list at ds:0x410e (values +0, total +6, first slot +8, count +10, unit types +12), the unit records and
+   the 80 city records (defence +20, production slots +22). */
+void w2c_cityApplyPillageBlock(uint8_t *loot, const uint8_t *unit_records, uint8_t *cities, int16_t city)
 {
-    uint8_t *record = cities + (uint16_t)(city * 0x41);
-    int16_t unit = (int8_t)record[(uint16_t)(slot + 22)];
-    uint8_t row[W2C_TYPE_BYTES] = {0};
-    w2c_armytypeLookup(unit_records, unit, row);
-    uint16_t price = get16(row, 30);
-    if (price & 0x8000)
-        price = (uint16_t)(0u - price);
-    int16_t value = (int16_t)((int16_t)price / 2);
-    uint16_t n = get16(loot, 10);
-    put16(loot, (uint16_t)(12 + n * 2), (uint16_t)unit);
-    put16(loot, (uint16_t)(n * 2), (uint16_t)value);
-    put16(loot, 6, (uint16_t)(get16(loot, 6) + (uint16_t)value));
-    put16(loot, 10, (uint16_t)(n + 1));
-    record[(uint16_t)(slot + 22)] = 0xff;
+    W2cBridge *b = w2c_bridgeReset();
+    W2cTurn *t = w2c_bridgeCombatTurn(b, unit_records);
+    w2c_bridgeCombatCitiesIn(b, NULL, cities, 80);
+    w2c_bridgeLootListIn(t, loot);
+    w2c_cityApplyPillage(t, city);
+    w2c_bridgeCombatCitiesOut(b, cities, 80);
+    w2c_bridgeLootListOut(t, loot);
 }
 
-static void refresh_defence(uint8_t *cities, int16_t city)
+void w2c_cityApplySackBlock(uint8_t *loot, const uint8_t *unit_records, uint8_t *cities, int16_t city)
 {
-    uint8_t *record = cities + (uint16_t)(city * 0x41);
-    record[20] = (uint8_t)w2c_cityComputeDefence((const W2cCityProduction *)(record + 22));
-}
-
-/* 63fa:0886 - pillage: the city's last production unit (slot count-1) is taken, its half-price noted in the loot block,
-   its slot emptied (0xff) and the defence byte worked out again. Does nothing when the city has no units. */
-void w2c_cityApplyPillage(uint8_t *loot, const uint8_t *unit_records, uint8_t *cities, int16_t city)
-{
-    put16(loot, 10, 0);
-    put16(loot, 6, 0);
-    int16_t count = w2c_cityProductionCount((const W2cCityProduction *)(cities + (uint16_t)(city * 0x41) + 22));
-    if (count < 1)
-        return;
-    put16(loot, 8, (uint16_t)(count - 1));
-    take_unit(loot, unit_records, cities, city, (uint16_t)(count - 1));
-    refresh_defence(cities, city);
-}
-
-/* 63fa:0941 - sack: every production unit after the first (slots 1..count-1) is taken the same way. The loot block's
-   +8 word is set to 1 first. Does nothing when the city has fewer than two units. */
-void w2c_cityApplySack(uint8_t *loot, const uint8_t *unit_records, uint8_t *cities, int16_t city)
-{
-    put16(loot, 10, 0);
-    put16(loot, 6, 0);
-    put16(loot, 8, 1);
-    int16_t count = w2c_cityProductionCount((const W2cCityProduction *)(cities + (uint16_t)(city * 0x41) + 22));
-    if (count <= 1)
-        return;
-    for (int16_t slot = 1; slot < count; ++slot)
-        take_unit(loot, unit_records, cities, city, (uint16_t)slot);
-    refresh_defence(cities, city);
+    W2cBridge *b = w2c_bridgeReset();
+    W2cTurn *t = w2c_bridgeCombatTurn(b, unit_records);
+    w2c_bridgeCombatCitiesIn(b, NULL, cities, 80);
+    w2c_bridgeLootListIn(t, loot);
+    w2c_cityApplySack(t, city);
+    w2c_bridgeCombatCitiesOut(b, cities, 80);
+    w2c_bridgeLootListOut(t, loot);
 }

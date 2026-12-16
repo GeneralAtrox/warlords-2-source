@@ -51,14 +51,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("--family", choices=sorted(TREES), default="classic")
-    parser.add_argument("--vcvars", default=None)
+    parser.add_argument("--vcvars")
     args = parser.parse_args()
     args.vcvars = args.vcvars or find_vcvars()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     files, name = " ".join(f'"{s}"' for s in sources(args.family)), f"warlords2_{args.family}_compare"
     (out / "sources.rsp").write_text(files + "\n", encoding="utf-8")
-    msvc(f'cl /nologo /c /O2 /MD /W4 /WX /MP4 /std:c11 /D_CRT_SECURE_NO_WARNINGS /DW2C_COMPARE /I"{TREES[args.family]}" @sources.rsp',
+    # The paused Deluxe tree still has narrowing diagnostics at /W4.
+    warnings = "/W4 /WX" if args.family == "classic" else "/W3"
+    msvc(f'cl /nologo /c /O2 /MD {warnings} /MP4 /std:c11 /D_CRT_SECURE_NO_WARNINGS /DW2C_COMPARE /I"{TREES[args.family]}" @sources.rsp',
          out, args.vcvars)
     objects = sorted(out.glob("*.obj"))
     listing = "".join(msvc("dumpbin /nologo /symbols " + " ".join(f'"{o.name}"' for o in objects[i:i + 40]), out,

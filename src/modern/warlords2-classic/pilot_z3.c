@@ -5,10 +5,8 @@
 #include "pilot_p.h"
 #include "pilot_z.h"
 #include "pilot_zw.h"
-#include "image_bridge_g1.h"
-#include "recruitment.h"
-#include "image_bridge_g5.h"
 #include "image_bridge.h"
+#include "recruitment.h"
 #include <string.h>
 
 /* 623c:010b (the AI set-up pass, draws the "setting up game" screen) and 7087:00ff (city_start_chosen_production,
@@ -34,7 +32,7 @@ int16_t w2c_armyCanArriveBlock(int16_t type, int16_t x, int16_t y, const uint8_t
     tile.x = x;
     tile.y = y;
     w2c_bridgeCitiesIn(b, cities);
-    w2c_g1TilesIn(b, map, 784);
+    w2c_bridgeTilesIn(b, map, 784);
     w2c_bridgeClassesIn(b, terrainClass);
     b->turn.unit_traits = typeFlags;
     for (int i = 0; i < 12; ++i) costs[i] = w2c_bridgeWord(classOk, 2u * (unsigned)i);
@@ -52,7 +50,7 @@ int16_t w2c_combatTerrainClassBlock(int16_t x, int16_t y, const uint8_t *map, co
     W2cPoint tile;
     tile.x = x;
     tile.y = y;
-    w2c_bridgeMapIn(b, map, 7);
+    w2c_bridgeTilesIn(b, map, 7 * W2C_MAP_WIDTH);
     memcpy(b->classes, terrainClass, 256);
     return (int16_t)w2c_combatTerrainClass(&b->movement, tile);
 }
@@ -154,13 +152,13 @@ void w2c_scoreDiplomacyBlock(W2cRandom *r, const uint8_t *side, const uint8_t *r
 void w2c_claimNearbyRegionBlock(const uint8_t *side, const uint8_t *sides, uint8_t *cities, const uint8_t *map,
                                 const uint8_t *terrainClass, const uint8_t *ownerFlags)
 {
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     w2c_bridgeSidesIn(g->b, sides);
-    w2c_g5CitiesIn(g, cities, 100);
-    w2c_g5MapWords(g, map, 14750);
+    w2c_bridgeAiCitiesIn(g, cities, 100);
+    w2c_bridgeTilesIn(g->b, map, 14750);
     w2c_bridgeClassesIn(g->b, terrainClass);
-    w2c_g5ActiveIn(g, ownerFlags);
+    w2c_bridgeAiActiveIn(g, ownerFlags);
     g->b->rules.current_side = zSWord(side, 0);
     w2c_claimNearbyRegion(&g->b->turn);
-    w2c_g5CitiesOut(g, cities);
+    w2c_bridgeAiCitiesOut(g, cities);
 }

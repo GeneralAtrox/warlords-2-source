@@ -1,5 +1,5 @@
 #include "pilot_aa4.h"
-#include "image_bridge_g5.h"
+#include "image_bridge.h"
 #include <string.h>
 
 W2C_CALLEE_HOOK(void, w2c_loadComputerCardBlocksaa4, (int16_t side, uint8_t *buffer))
@@ -31,19 +31,19 @@ static void presetWords(uint8_t *ai, int16_t limitA, int16_t limitB, const int16
 void w2c_applyComputerCardBlock(W2cRandom *r, int16_t mode, int16_t side, uint8_t *ai, const uint8_t *loaded,
                                 const uint8_t *levels, uint8_t *grades, uint8_t *card)
 {
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     int reads = word16(loaded, (uint16_t)(side * 2)) != 0 && word16(levels, (uint16_t)(side * 2)) == 1;
     g->ai.random = r;
-    w2c_g5PlayerIn(g, side, ai);
+    w2c_bridgeAiPlayerIn(g, side, ai);
     memcpy(g->grades, grades, 120);
-    w2c_g5WordsIn(g->b->turn.active, loaded, 8);
-    w2c_g5WordsIn(g->b->turn.levels, levels, 8);
+    w2c_bridgeWordsIn(g->b->turn.active, loaded, 8);
+    w2c_bridgeWordsIn(g->b->turn.levels, levels, 8);
     if (reads) {
         W2C_CALL(w2c_loadComputerCardBlocksaa4)(side, card);
         memcpy(g->ai.card[side], card, W2C_CARD_BYTES);
     }
     w2c_applyComputerCard(&g->b->turn, side, mode);
-    w2c_g5PlayerOut(g, side, ai);
+    w2c_bridgeAiPlayerOut(g, side, ai);
     memcpy(grades, g->grades, 120);
     if (reads)
         memset(card, 0, 0x68);

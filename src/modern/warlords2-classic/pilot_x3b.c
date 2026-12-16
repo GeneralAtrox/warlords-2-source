@@ -1,5 +1,5 @@
 #include "pilot_x3.h"
-#include "image_bridge_b.h"
+#include "image_bridge.h"
 #include <string.h>
 
 #include "pilot_t.h"
@@ -58,13 +58,13 @@ void w2c_reviewAssaultSuppliersBlock(const uint8_t *side, const uint8_t *cityCou
                                      const uint8_t *traits, uint8_t *ai, const uint8_t *enhanced)
 {
     int me = word16(side, 0) & 7;
-    W2cG5 *g = w2c_bPlayerIn(me, ai, 0x440);
-    w2c_g5CitiesRaw(g, cities, W2C_GAME_CITIES);
+    W2cAiImage *g = w2c_bridgeAssaultPlayerIn(me, ai, 0x440);
+    w2c_bridgeAiCitiesRaw(g, cities, W2C_GAME_CITIES);
     g->b->rules.city_count = (int16_t)word16(cityCount, 0);
     memcpy(g->b->traits, traits, 64);
-    w2c_g5WordsIn(g->b->turn.enhanced, enhanced, 8);
+    w2c_bridgeWordsIn(g->b->turn.enhanced, enhanced, 8);
     w2c_reviewAssaultSuppliers(&g->b->turn);
-    w2c_bPlayerOut(g, me, ai, 0x440);
+    w2c_bridgeAssaultPlayerOut(g, me, ai, 0x440);
 }
 
 /* 1.02 5f19:0000 (ai_phase_start_assault): starts an assault plan for the current side when the AI block's first word

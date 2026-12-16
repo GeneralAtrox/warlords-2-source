@@ -1,12 +1,7 @@
 #include "pilot_ab3.h"
 #include <string.h>
 #include "combat.h"
-#include "image_bridge_g5.h"
-#include "image_bridge_g1.h"
-#include "image_bridge_g2.h"
-#include "image_bridge_g4.h"
-#include "image_bridge_g3.h"
-#include "image_bridge_d.h"
+#include "image_bridge.h"
 
 #include <stddef.h>
 
@@ -25,7 +20,7 @@ void w2c_recordBattleHistoryBlock(int16_t side, int8_t priority, int16_t detail,
     /* 3c04:0x13e3 holds the eight 43-byte event records, then the relation bytes the name may run into. */
     static W2cHeroBattleRecords heroes;
     static W2cCombat combat;
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     memset(&heroes, 0, sizeof(heroes));
     memset(&combat, 0, sizeof(combat));
     combat.heroes = &heroes;
@@ -50,42 +45,42 @@ void w2c_dropDeadHeroItemsBlock(int16_t h, int16_t x, int16_t y, uint8_t *heroAc
 {
     static W2cHeroBattleRecords heroes;
     W2cBridge *b = w2c_bridgeReset();
-    W2cTurn *t = w2c_g4Turn(b, NULL);
+    W2cTurn *t = w2c_bridgeCombatTurn(b, NULL);
     W2cPoint contact;
     contact.x = x;
     contact.y = y;
     memset(&heroes, 0, sizeof(heroes));
-    w2c_g5WordsIn(heroes.active, heroActive, 40);
+    w2c_bridgeWordsIn(heroes.active, heroActive, 40);
     t->computer->combat->heroes = &heroes;
     w2c_bridgeArmiesIn(b, 8, armies);
-    w2c_g2TilesIn(b, tiles, 2);
+    w2c_bridgeTilesIn(b, tiles, 2 * W2C_MAP_WIDTH);
     w2c_bridgeClassesIn(b, classes);
     b->rules.current_side = w2c_bridgeWord(side, 0);
     w2c_bridgeItemsIn(b, items + 9);
-    w2c_g1CarriedIn(b, itemCount, itemIds, names);
+    w2c_bridgeCarriedIn(b, itemCount, itemIds, names);
     w2c_bridgeCitiesIn(b, cities);
     w2c_dropDeadHeroItems(t, h, contact);
-    w2c_g5WordsOut(heroActive, heroes.active, 40);
+    w2c_bridgeWordsOut(heroActive, heroes.active, 40);
     w2c_bridgeItemsOut(b, items + 9);
-    w2c_g1CarriedOut(b, itemCount, itemIds, names);
+    w2c_bridgeCarriedOut(b, itemCount, itemIds, names);
     w2c_bridgeCitiesOut(b, cities);
 }
 
-/* 1.02 67cc:1aff (FUN_67cc_1aff, battle losses). battle is the record at ds:0x41fa (w2c_dBattleIn), losses the
+/* 1.02 67cc:1aff (FUN_67cc_1aff, battle losses). battle is the record at ds:0x41fa (w2c_bridgeBattleIn), losses the
    tallies at 3c04:0x1163, traits ds:0x45c4; the carried list at ds:0x482e/0x4bfc/0x483c, items 3c04:0xce0. */
 void w2c_recordBattleLossesBlock(const uint8_t *battle, uint8_t *losses, const uint8_t *traits, uint8_t *itemCount,
                                  uint8_t *itemIds, uint8_t *items, uint8_t *names)
 {
     static W2cBattle fight;
     W2cBridge *b = w2c_bridgeReset();
-    W2cTurn *t = w2c_g4Turn(b, NULL);
-    w2c_dBattleIn(&fight, battle);
-    w2c_g3TraitsIn(b, traits);
+    W2cTurn *t = w2c_bridgeCombatTurn(b, NULL);
+    w2c_bridgeBattleIn(&fight, battle);
+    w2c_bridgeTraitsIn(b, traits);
     w2c_bridgeItemsIn(b, items + 9);
-    w2c_g1CarriedIn(b, itemCount, itemIds, names);
-    w2c_dLossesIn(t, losses);
+    w2c_bridgeCarriedIn(b, itemCount, itemIds, names);
+    w2c_bridgeLossesIn(t, losses);
     w2c_recordBattleLosses(t, &fight, (int8_t)battle[0], (int8_t)battle[1]);
-    w2c_dLossesOut(t, losses);
+    w2c_bridgeLossesOut(t, losses);
     w2c_bridgeItemsOut(b, items + 9);
-    w2c_g1CarriedOut(b, itemCount, itemIds, names);
+    w2c_bridgeCarriedOut(b, itemCount, itemIds, names);
 }

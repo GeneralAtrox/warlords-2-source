@@ -1,8 +1,6 @@
 #include "pilot_x5.h"
-#include "image_bridge_g2.h"
-#include "image_bridge_g5.h"
+#include "image_bridge.h"
 #include <string.h>
-#include "image_bridge_g1.h"
 
 #include "pilot_c.h"
 
@@ -27,8 +25,8 @@ void w2c_setArmyOrderTargetBlock(uint8_t *army, int16_t order, int16_t target, c
 {
     W2cBridge *b = w2c_bridgeReset();
     W2cSelectedArmy live;
-    w2c_g1CitiesIn(b, 6, cities);
-    w2c_g1SitesIn(b, 6, sites);
+    w2c_bridgeCitiesRawIn(b, 6, cities);
+    w2c_bridgeSitesRawIn(b, 6, sites);
     for (int i = 0; i < 6; ++i) {
         b->items[i].x = w2c_bridgeWord(items, (unsigned)(29 * i));
         b->items[i].y = w2c_bridgeWord(items, (unsigned)(29 * i + 2));
@@ -152,7 +150,7 @@ void w2c_arrangeGroupPortraitsBlock(int16_t sort, const uint8_t *count, const ui
 uint16_t w2c_nextComputerArmyBlock(const uint8_t *armies, const uint8_t *armyCount, const uint8_t *side,
                                    uint8_t *selection)
 {
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     int16_t count = w2c_bridgeWord(armyCount, 0);
     W2cSelectedArmy *found;
     w2c_bridgeArmiesIn(g->b, count > 8 ? 8 : count, armies);
@@ -161,7 +159,7 @@ uint16_t w2c_nextComputerArmyBlock(const uint8_t *armies, const uint8_t *armyCou
     g->ai.last_army = w2c_bridgePoint(selection, 0);
     found = w2c_nextComputerArmy(&g->b->turn);
     w2c_bridgePutPoint(selection, 0, g->ai.last_army);
-    return found ? w2c_g2ArmyOffset(g->b, found) : 0;
+    return found ? w2c_bridgeArmyOffset(g->b, found) : 0;
 }
 
 /* 1.02 8c07:0955 (activateSelectedArmies): state is the block at ds:0x5dfe: the selected list ds:0x5e3e at +0x40
@@ -192,7 +190,7 @@ int16_t w2c_activateSelectedArmiesBlock(int16_t mode, uint8_t *activeMode, uint8
     result = (int16_t)w2c_activateSelectedArmies(&b->turn, mode);
     w2c_bridgeArmiesOut(b, 8, armies);
     w2c_bridgePut(activeMode, 0, s->multiple);
-    put16(state, 0x60, b->turn.selected_hero ? w2c_g2ArmyOffset(b, b->turn.selected_hero) : 0);
+    put16(state, 0x60, b->turn.selected_hero ? w2c_bridgeArmyOffset(b, b->turn.selected_hero) : 0);
     put16(state, 0x62, b->turn.selected_hero ? 0x1e1d : 0);
     return result;
 }

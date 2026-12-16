@@ -1,6 +1,6 @@
 #include "pilot_aa5.h"
 #include "string.h"
-#include "image_bridge_b.h"
+#include "image_bridge.h"
 
 /* The owner byte of city `index` of the block with its count word; -1 reads the byte just before the first
    record, which is relations byte +0x16 (3c04:0x1551). */
@@ -40,19 +40,19 @@ int16_t w2c_pickAssaultOpponentBlock(W2cRandom *r, const uint8_t *side, const ui
                                      const uint8_t *ai, const uint8_t *allowed, const uint8_t *turn)
 {
     int me = aa5Word(side, 0) & 7;
-    W2cG5 *g = w2c_bPlayerIn(me, ai, 0x420);
+    W2cAiImage *g = w2c_bridgeAssaultPlayerIn(me, ai, 0x420);
     W2cTurn *t = &g->b->turn;
-    w2c_g5CitiesIn(g, cities, 8);
-    w2c_g5WordsIn(t->levels, sideTypes, 8);
-    w2c_g5WordsIn(g->ai.personality, personality, 8);
+    w2c_bridgeAiCitiesIn(g, cities, 8);
+    w2c_bridgeWordsIn(t->levels, sideTypes, 8);
+    w2c_bridgeWordsIn(g->ai.personality, personality, 8);
     g->nw.human_advantage = (int16_t)aa5Word(flag116, 0);
     g->nw.diplomacy_enabled = (int16_t)aa5Word(flag11c, 0);
     g->ai.distribute_cities = (int16_t)aa5Word(flag128, 0);
-    w2c_g5WordsIn(t->active, present, 8);
+    w2c_bridgeWordsIn(t->active, present, 8);
     w2c_bridgeSidesIn(g->b, sides);
-    w2c_g5WordsIn(t->diplomacy_score, dipScore, 8);
+    w2c_bridgeWordsIn(t->diplomacy_score, dipScore, 8);
     memcpy(g->b->diplomacy, relations, 64);
-    w2c_g5WordsIn(g->ai.side_policy, allowed, 8);
+    w2c_bridgeWordsIn(g->ai.side_policy, allowed, 8);
     t->round = aa5Word(turn, 0);
     g->ai.random = r;
     return (int16_t)w2c_pickAssaultOpponent(t);

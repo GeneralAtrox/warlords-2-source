@@ -1,7 +1,7 @@
 #include "pilot_ab6.h"
 #include "pilot_y.h"
 #include <string.h>
-#include "image_bridge_g3.h"
+#include "image_bridge.h"
 
 W2C_CALLEE_HOOK(uint32_t, w2c_getStringBlocksab6, (int16_t group, int16_t index))
 W2C_CALLEE_HOOK(void, w2c_showMessageBlocksab6, (uint32_t text, int16_t extra))
@@ -42,12 +42,12 @@ void w2c_revealWorldWhenCitiesSeenBlock(uint8_t **handle, uint8_t **buffer, uint
     int16_t humans = 0;
     if (w2c_bridgeWord(hidden, 0) != 0)
         *buffer = *handle; /* the original locks the buffer only with the hidden map on */
-    world = w2c_g3NewWorld(b, *handle, NULL, cache);
-    w2c_g3CitiesInN(b, cities, 10); /* the block holds ten records */
+    world = w2c_bridgeNewWorld(b, *handle, NULL, cache);
+    w2c_bridgeCitiesRawIn(b, 10, cities); /* the block holds ten records */
     b->rules.city_count = w2c_bridgeWord(cityCount, 0);
     b->rules.hidden_map = w2c_bridgeWord(hidden, 0);
     w2c_bridgeWords8(b->turn.active, active);
-    w2c_bridgeMapIn(b, tiles, W2C_MAP_HEIGHT);
+    w2c_bridgeTilesIn(b, tiles, W2C_GAME_CELLS);
     w2c_bridgeClassesIn(b, classes);
     w2c_revealWorldWhenCitiesSeen(&b->turn);
     if (w2c_bridgeWord(hidden, 0) == 0 || b->rules.hidden_map != 0)

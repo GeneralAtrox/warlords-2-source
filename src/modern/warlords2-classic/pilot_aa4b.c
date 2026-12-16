@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "combat.h"
-#include "image_bridge_g5.h"
+#include "image_bridge.h"
 
 W2C_CALLEE_HOOK(int16_t, w2c_neutralTargetsBlocksaa4, (int16_t pass, uint8_t *reservations))
 W2C_CALLEE_HOOK(void, w2c_initComputerPlayerBlocksaa4, (int16_t player))
@@ -100,11 +100,11 @@ void w2c_recordDefenderBattleBlock(int16_t x, int16_t y, const uint8_t *defender
     static W2cBattle battle;
     uint16_t cell = (uint16_t)(y * 0xe0 + x * 2), owner;
     uint8_t *block;
-    W2cG5 *g;
+    W2cAiImage *g;
 
     ensureAiMemory(allocated, slots, ai, 1);
     owner = tiles[(uint16_t)(cell + 1)] & 0xf;
-    g = w2c_g5Reset();
+    g = w2c_bridgeAiReset();
     if (owner == 0xf) { /* nobody's square: the live function must return before it touches any side record */
         static W2cComputer guard[3], clean[3];
         g->b->turn.computer = guard;
@@ -126,8 +126,8 @@ void w2c_recordDefenderBattleBlock(int16_t x, int16_t y, const uint8_t *defender
         battle.defenders[i].type = (int8_t)army[4];
         battle.defenders[i].alive = (int8_t)(deadFlags[i] != 0);
     }
-    w2c_g5PlayerIn(g, owner, block);
+    w2c_bridgeAiPlayerIn(g, owner, block);
     w2c_recordDefenderBattle(&g->b->turn, &battle, (int8_t)armies[(uint16_t)(word16(attackerPointer, 0) - 0x8880 + 5)],
                              owner, classes[tiles[cell]] == 10 ? 0 : -1);
-    w2c_g5PlayerOut(g, owner, block);
+    w2c_bridgeAiPlayerOut(g, owner, block);
 }

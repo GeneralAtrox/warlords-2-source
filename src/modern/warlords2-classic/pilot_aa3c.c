@@ -1,5 +1,5 @@
 #include "pilot_aa3.h"
-#include "image_bridge_g5.h"
+#include "image_bridge.h"
 
 static uint16_t word16(const uint8_t *block, uint16_t at)
 {
@@ -27,18 +27,18 @@ static void set_word(uint8_t *block, uint16_t at, uint16_t value)
    (3c04:0x157d), the neighbour and cost table (ds:0x40ea) and the side's player record (ds:0x40ee). */
 static W2cTurn *aa3cImage(const uint8_t *side, const uint8_t *cities, const uint8_t *ai, const uint8_t *table)
 {
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     int me = side ? (int)(word16(side, 0) & 7) : 0;
-    w2c_g5CitiesRaw(g, cities, 8);
-    w2c_g5LinksIn(g, table);
-    w2c_g5PlayerIn(g, me, ai);
+    w2c_bridgeAiCitiesRaw(g, cities, 8);
+    w2c_bridgeLinksIn(&g->nw, table, g->records);
+    w2c_bridgeAiPlayerIn(g, me, ai);
     g->b->rules.current_side = (int16_t)me;
     return &g->b->turn;
 }
 
 static void aa3cOut(const W2cTurn *t, uint8_t *ai)
 {
-    w2c_g5PlayerOut((const W2cG5 *)w2c_g5Self(), t->world->selection->movement->search->current_side, ai);
+    w2c_bridgeAiPlayerOut((const W2cAiImage *)w2c_bridgeAiSelf(), t->world->selection->movement->search->current_side, ai);
 }
 
 int16_t w2c_replaceAssaultRallyBlock(int16_t group, const uint8_t *side, const uint8_t *cities, uint8_t *ai,

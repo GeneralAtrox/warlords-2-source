@@ -1,7 +1,6 @@
 #include "pilot_aa4.h"
-#include "image_bridge_g3.h"
+#include "image_bridge.h"
 #include <string.h>
-#include "image_bridge_g5.h"
 
 W2C_CALLEE_HOOK(int16_t, w2c_cityNeighboursBlocksaa4, (int16_t city, uint16_t match, uint8_t *list, uint8_t *distances))
 W2C_CALLEE_HOOK(void, w2c_dropDeadHeroItemsBlocksaa4, (uint8_t *army, int16_t x, int16_t y))
@@ -60,14 +59,14 @@ int16_t w2c_wantedGarrisonBlock(int16_t city, const uint8_t *side, const uint8_t
                                 const uint8_t *classes, const uint8_t *tiles, uint8_t *scratch,
                                 uint8_t **links, uint8_t **locked)
 {
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     int me = word16(side, 0) & 7;
-    w2c_g5CitiesIn(g, cities, 6);
+    w2c_bridgeAiCitiesIn(g, cities, 6);
     *locked = *links; /* 5db9:0656 locks the shared block (ds:0x40c6) into ds:0x40ea */
-    w2c_g5LinksIn(g, *links);
+    w2c_bridgeLinksIn(&g->nw, *links, g->records);
     memcpy(g->b->diplomacy, diplomacy, 64);
     memcpy(g->b->classes, classes, 256);
-    w2c_g5MapWords(g, tiles, 512);
+    w2c_bridgeTilesIn(g->b, tiles, 512);
     g->b->rules.current_side = (int16_t)me;
     int16_t result = (int16_t)w2c_wantedGarrison(&g->b->turn, city);
     memset(scratch, 0, 32); /* the original's stack lists for 5db9:0656 end zeroed */
@@ -85,9 +84,9 @@ int16_t w2c_rankGarrisonBlock(int16_t city, int16_t count, int16_t *input, int16
                               const uint8_t *units, const uint8_t *armies)
 {
     /* The front sizes (ds:0x824) are the original's own data; the live table holds the same values. */
-    W2cG5 *g = w2c_g5Reset();
-    w2c_g5PlayerIn(g, 0, ai);
-    w2c_g3TraitsIn(g->b, units);
+    W2cAiImage *g = w2c_bridgeAiReset();
+    w2c_bridgeAiPlayerIn(g, 0, ai);
+    w2c_bridgeTraitsIn(g->b, units);
     w2c_bridgeArmiesIn(g->b, 10, armies);
     return (int16_t)w2c_rankGarrison(&g->b->turn, city, count, input, sorted);
 }

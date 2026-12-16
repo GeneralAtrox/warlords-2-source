@@ -3,7 +3,7 @@
 #include "pilot_z.h"
 #include "pilot_zw.h"
 #include "startup.h"
-#include "image_bridge_g1.h"
+#include "image_bridge.h"
 #include "turn.h"
 
 /* Original callees (see pilot_zh.c for the shared hooks). 828e:04fa nearest_city; 7087:14ac armytype_lookup
@@ -101,7 +101,7 @@ void w2c_repositionCapitolBlock(int16_t side, const uint8_t *active, uint8_t *si
     w2c_bridgeSidesIn(b, sides);
     w2c_bridgeCitiesIn(b, cities);
     w2c_bridgeWords8(b->turn.cities_owned, counts);
-    w2c_g1TilesIn(b, map, 1024);
+    w2c_bridgeTilesIn(b, map, 1024);
     w2c_bridgeClassesIn(b, classes);
     w2c_repositionCapitol(&b->turn, side);
     w2c_bridgeSidesOut(b, sides);
@@ -125,7 +125,7 @@ void w2c_setupCityProductionBlock(W2cRandom *r, uint8_t *cities, uint8_t *row, u
     W2cBridge *b = w2c_bridgeReset();
     W2cStartup s;
     (void)row;
-    w2c_g1CitiesIn(b, w2c_bridgeWord(cities, 0), cities + 2);
+    w2c_bridgeCitiesRawIn(b, w2c_bridgeWord(cities, 0), cities + 2);
     memset(&s, 0, sizeof s);
     s.turn = &b->turn;
     s.cities = b->cities;
@@ -135,7 +135,7 @@ void w2c_setupCityProductionBlock(W2cRandom *r, uint8_t *cities, uint8_t *row, u
     s.die = startupDie;
     s.context = r;
     w2c_setupCityProduction(&s);
-    w2c_g1CitiesOut(b, cities + 2);
+    w2c_bridgeCitiesRawOut(b, b->rules.city_count, cities + 2);
 }
 
 /* 6bd8:0000 (set_city_tiles) runs as the original until its block form is proven: it writes the four map tiles
@@ -153,8 +153,8 @@ void w2c_setupCapitalsBlock(W2cRandom *r, const uint8_t *active, const uint8_t *
     (void)row;
     w2c_bridgeWords8(b->turn.active, active);
     w2c_bridgeSidesIn(b, sides);
-    w2c_g1CitiesIn(b, w2c_bridgeWord(cities, 0), cities + 2);
-    w2c_g1TilesIn(b, map, 1024);
+    w2c_bridgeCitiesRawIn(b, w2c_bridgeWord(cities, 0), cities + 2);
+    w2c_bridgeTilesIn(b, map, 1024);
     memset(&s, 0, sizeof s);
     s.turn = &b->turn;
     s.cities = b->cities;
@@ -166,6 +166,6 @@ void w2c_setupCapitalsBlock(W2cRandom *r, const uint8_t *active, const uint8_t *
     s.context = r;
     w2c_setupCapitals(&s);
     w2c_bridgeSidesOut(b, sides);
-    w2c_g1CitiesOut(b, cities + 2);
-    w2c_g1TilesOut(b, map, 1024);
+    w2c_bridgeCitiesRawOut(b, b->rules.city_count, cities + 2);
+    w2c_bridgeTilesOut(b, map, 1024);
 }

@@ -1,5 +1,5 @@
 #include "pilot_y.h"
-#include "image_bridge_g3.h"
+#include "image_bridge.h"
 #include "map_display.h"
 #include <string.h>
 
@@ -33,7 +33,7 @@ void w2c_initializeMapSquaresBlock(uint8_t *view, const uint8_t *viewport, const
     memset(&live, 0, sizeof(live));
     memcpy(&display, view, DISPLAY);
     view_corners(&live, viewport);
-    w2c_bridgeMapIn(b, tiles, W2C_MAP_HEIGHT);
+    w2c_bridgeTilesIn(b, tiles, W2C_GAME_CELLS);
     live.tiles = b->tiles;
     live.army_bytes = army_bytes;
     live.priorities = table;
@@ -131,7 +131,7 @@ void w2c_constructTerrainDataBlock(uint8_t *view, int16_t fogY, const uint8_t *h
     memset(&live, 0, sizeof(live));
     memcpy(&display, view, DISPLAY);
     view_corners(&live, viewport);
-    w2c_bridgeMapIn(b, tiles, W2C_MAP_HEIGHT);
+    w2c_bridgeTilesIn(b, tiles, W2C_GAME_CELLS);
     live.tiles = b->tiles;
     live.overlay = seen;
     live.hidden = w2c_bridgeWord(hidden, 0);
@@ -166,7 +166,7 @@ void w2c_constructArmyDataBlock(uint8_t *view, const uint8_t *viewport, const ui
     memset(&actors, 0, sizeof(actors));
     memcpy(&display, view, DISPLAY);
     view_corners(&live, viewport);
-    w2c_bridgeMapIn(b, tiles, W2C_MAP_HEIGHT);
+    w2c_bridgeTilesIn(b, tiles, W2C_GAME_CELLS);
     live.tiles = b->tiles;
     live.priorities = table;
     w2c_bridgeArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);

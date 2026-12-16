@@ -1,5 +1,5 @@
 #include "pilot_y.h"
-#include "image_bridge_g3.h"
+#include "image_bridge.h"
 
 #define CITY 0x41u /* city record size; fields are offsets from the cities block (3c04:0x157d) */
 
@@ -12,7 +12,7 @@ static W2cBridge *production_bridge(uint8_t *cities, const uint8_t *side, const 
                                     const uint8_t *enhanced, const uint8_t *traits)
 {
     W2cBridge *b = w2c_bridgeReset();
-    w2c_g3CitiesIn(b, cities);
+    w2c_bridgeCitiesRawIn(b, W2C_GAME_CITIES, cities);
     b->rules.current_side = w2c_bridgeWord(side, 0);
     if (sides != NULL) {
         w2c_bridgeSidesIn(b, sides);
@@ -21,7 +21,7 @@ static W2cBridge *production_bridge(uint8_t *cities, const uint8_t *side, const 
     if (enhanced != NULL)
         w2c_bridgeWords8(b->turn.enhanced, enhanced);
     if (traits != NULL)
-        w2c_g3TraitsIn(b, traits);
+        w2c_bridgeTraitsIn(b, traits);
     return b;
 }
 
@@ -34,7 +34,7 @@ int16_t w2c_setCityProductionBlock(int16_t index, int16_t type, int16_t vectorFl
 {
     W2cBridge *b = production_bridge(cities, side, sides, NULL, NULL);
     int16_t result = w2c_setCityProduction(&b->turn, index, type, vectorFlag, target);
-    w2c_g3CitiesOut(b, cities);
+    w2c_bridgeCitiesRawOut(b, W2C_GAME_CITIES, cities);
     return result;
 }
 
@@ -54,7 +54,7 @@ int16_t w2c_bestProductionForBlock(int16_t index, int16_t mode, int16_t target, 
     (void)timeWeight; /* the live function holds the weight tables the original keeps at ds:0xa10.. */
     (void)strengthWeight;
     (void)movementWeight;
-    w2c_g3CitiesOut(b, cities);
+    w2c_bridgeCitiesRawOut(b, W2C_GAME_CITIES, cities);
     return result;
 }
 
@@ -71,13 +71,13 @@ uint32_t w2c_cityProduceArmyBlockFar(int16_t index, int16_t x, int16_t y, int16_
     W2cPoint tile;
     tile.x = x;
     tile.y = y;
-    w2c_g3ArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
-    w2c_bridgeMapIn(b, tiles, W2C_MAP_HEIGHT);
+    w2c_bridgeFullArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
+    w2c_bridgeTilesIn(b, tiles, W2C_GAME_CELLS);
     W2cSelectedArmy *army = w2c_cityProduceArmy(&b->turn, index, tile, vector);
-    w2c_g3CitiesOut(b, cities);
-    w2c_g3ArmiesOut(b, armies);
+    w2c_bridgeCitiesRawOut(b, W2C_GAME_CITIES, cities);
+    w2c_bridgeArmiesOut(b, 1000, armies);
     w2c_bridgePut(armyCount, 0, b->world.army_count);
-    w2c_g3MapOut(b, tiles, W2C_MAP_HEIGHT);
+    w2c_bridgeTilesOut(b, tiles, W2C_GAME_CELLS);
     /* The original's DX:AX: a record of the army block at 1e1d:0x8880. */
     return army ? (0x1e1du << 16) | (uint32_t)(0x8880 + (army - b->armies) * W2C_BRIDGE_ARMY) : 0;
 }
@@ -96,13 +96,13 @@ void w2c_produceGarrisonBlock(int16_t index, uint8_t *cities, uint8_t *armies, u
                               const uint8_t *side, const uint8_t *enhanced, uint8_t *tiles)
 {
     W2cBridge *b = production_bridge(cities, side, NULL, enhanced, NULL);
-    w2c_g3ArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
-    w2c_bridgeMapIn(b, tiles, W2C_MAP_HEIGHT);
+    w2c_bridgeFullArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
+    w2c_bridgeTilesIn(b, tiles, W2C_GAME_CELLS);
     w2c_produceGarrison(&b->turn, index);
-    w2c_g3CitiesOut(b, cities);
-    w2c_g3ArmiesOut(b, armies);
+    w2c_bridgeCitiesRawOut(b, W2C_GAME_CITIES, cities);
+    w2c_bridgeArmiesOut(b, 1000, armies);
     w2c_bridgePut(armyCount, 0, b->world.army_count);
-    w2c_g3MapOut(b, tiles, W2C_MAP_HEIGHT);
+    w2c_bridgeTilesOut(b, tiles, W2C_GAME_CELLS);
 }
 
 
@@ -123,13 +123,13 @@ void w2c_doNeutralProductionBlock(const uint8_t *turnWord, const uint8_t *cityCo
     (void)movementWeight;
     b->rules.city_count = w2c_bridgeWord(cityCount, 0);
     b->turn.neutral_level = w2c_bridgeWord(turnWord, 0);
-    w2c_g3ArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
-    w2c_bridgeMapIn(b, tiles, W2C_MAP_HEIGHT);
+    w2c_bridgeFullArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
+    w2c_bridgeTilesIn(b, tiles, W2C_GAME_CELLS);
     w2c_bridgeClassesIn(b, classes);
     w2c_doNeutralProduction(&b->turn);
-    w2c_g3TileListOut(b, tileList);
-    w2c_g3CitiesOut(b, cities);
-    w2c_g3ArmiesOut(b, armies);
+    w2c_bridgeArmyListOut(b, tileList);
+    w2c_bridgeCitiesRawOut(b, W2C_GAME_CITIES, cities);
+    w2c_bridgeArmiesOut(b, 1000, armies);
     w2c_bridgePut(armyCount, 0, b->world.army_count);
-    w2c_g3MapOut(b, tiles, W2C_MAP_HEIGHT);
+    w2c_bridgeTilesOut(b, tiles, W2C_GAME_CELLS);
 }

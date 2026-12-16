@@ -1,13 +1,10 @@
 #include "pilot_z.h"
 #include <string.h>
 #include "combat.h"
-#include "image_bridge_g5.h"
-#include "pilot_zw.h"
 #include "image_bridge.h"
-#include "image_bridge_g1.h"
+#include "pilot_zw.h"
 #include "recruitment.h"
 #include "economy.h"
-#include "image_bridge_g2.h"
 
 /* 796c:03d9 (list_carried_items) runs as the original (its hook is defined in pilot_r.c): mode 2 lists the items a hero carries into the count word
    at ds:0x482e and the id list at ds:0x4bfc, and their names into ds:0x483c. */
@@ -105,9 +102,9 @@ int16_t w2c_sideGoldPerCityBlock(int16_t side, const uint8_t *armyCount, uint8_t
     int16_t sum;
     w2c_bridgeArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
     w2c_bridgeItemsIn(b, items + 9);
-    w2c_g1CarriedIn(b, itemCount, itemIds, names);
+    w2c_bridgeCarriedIn(b, itemCount, itemIds, names);
     sum = w2c_sideGoldPerCity(&b->turn, side);
-    w2c_g1CarriedOut(b, itemCount, itemIds, names);
+    w2c_bridgeCarriedOut(b, itemCount, itemIds, names);
     return sum;
 }
 
@@ -118,9 +115,9 @@ int16_t w2c_heroDoubleMoveItemsBlock(uint8_t *hero, uint8_t *itemCount, uint8_t 
     W2cBridge *b = w2c_bridgeReset();
     int16_t count;
     w2c_bridgeItemsIn(b, items + 9);
-    w2c_g1CarriedIn(b, itemCount, itemIds, names);
+    w2c_bridgeCarriedIn(b, itemCount, itemIds, names);
     count = w2c_heroDoubleMoveItems(&b->turn, (int16_t)((hero - armies) / W2C_BRIDGE_ARMY));
-    w2c_g1CarriedOut(b, itemCount, itemIds, names);
+    w2c_bridgeCarriedOut(b, itemCount, itemIds, names);
     return count;
 }
 
@@ -146,7 +143,7 @@ int16_t w2c_heroBattleItemsBlock(uint8_t *hero, uint8_t *itemCount, uint8_t *ite
     W2cBridge *b = w2c_bridgeReset();
 
     W2C_CALL(w2c_listCarriedItemsBlocks)(2, 0, 0, hero);
-    w2c_g2ItemsIn(b, items);
+    w2c_bridgeItemsIn(b, items + W2C_BRIDGE_ITEM_BASE);
     return (int16_t)w2c_heroBattleItems(&b->turn, carrierOfList(b, hero, itemCount, itemIds));
 }
 
@@ -157,6 +154,6 @@ int16_t w2c_heroCommandItemsBlock(uint8_t *hero, uint8_t *itemCount, uint8_t *it
     W2cBridge *b = w2c_bridgeReset();
 
     W2C_CALL(w2c_listCarriedItemsBlocks)(2, 0, 0, hero);
-    w2c_g2ItemsIn(b, items);
+    w2c_bridgeItemsIn(b, items + W2C_BRIDGE_ITEM_BASE);
     return (int16_t)w2c_heroCommandItems(&b->turn, carrierOfList(b, hero, itemCount, itemIds));
 }

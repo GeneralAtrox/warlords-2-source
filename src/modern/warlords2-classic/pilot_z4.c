@@ -1,4 +1,4 @@
-#include "image_bridge_g5.h"
+#include "image_bridge.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -20,25 +20,25 @@ W2C_CALLEE(int16_t, w2c_gameTurnNumberBlocks, (void));
    at 29d9:0 and the AI block (the current side's, here side 0). */
 void w2c_checkCitySeenBlock(int16_t city, const uint8_t *cities, const uint8_t *seen, uint8_t *ai)
 {
-    W2cG5 *g = w2c_g5Reset();
-    w2c_g5CitiesIn(g, cities, 8);
-    w2c_g5PlayerIn(g, 0, ai);
+    W2cAiImage *g = w2c_bridgeAiReset();
+    w2c_bridgeAiCitiesIn(g, cities, 8);
+    w2c_bridgeAiPlayerIn(g, 0, ai);
     g->b->rules.visibility = seen;
     w2c_checkCitySeen(&g->b->turn, city);
-    w2c_g5PlayerOut(g, 0, ai);
+    w2c_bridgeAiPlayerOut(g, 0, ai);
 }
 
 /* 1.02 59bf:0b55 (ai_recheck_city_visibility): runs the live w2c_clearSeenCityFlags; the word at 3c04:0x124 is the
    hidden-map switch. */
 void w2c_clearSeenCityFlagsBlock(const uint8_t *enabled, const uint8_t *cities, const uint8_t *seen, uint8_t *ai)
 {
-    W2cG5 *g = w2c_g5Reset();
-    w2c_g5CitiesIn(g, cities, 8);
-    w2c_g5PlayerIn(g, 0, ai);
+    W2cAiImage *g = w2c_bridgeAiReset();
+    w2c_bridgeAiCitiesIn(g, cities, 8);
+    w2c_bridgeAiPlayerIn(g, 0, ai);
     g->b->rules.visibility = seen;
     g->b->rules.hidden_map = zWord(enabled, 0) != 0;
     w2c_clearSeenCityFlags(&g->b->turn);
-    w2c_g5PlayerOut(g, 0, ai);
+    w2c_bridgeAiPlayerOut(g, 0, ai);
 }
 
 /* 1.02 59bf:09cf (ai_mark_flier_cities): runs the live w2c_markFlyingCities on the cities, the tile words at 2e1d:0,
@@ -46,14 +46,14 @@ void w2c_clearSeenCityFlagsBlock(const uint8_t *enabled, const uint8_t *cities, 
 void w2c_markFlyingCitiesBlock(const uint8_t *cities, const uint8_t *terrain, const uint8_t *classes,
                                const uint8_t *unitTable, uint8_t *ai)
 {
-    W2cG5 *g = w2c_g5Reset();
-    w2c_g5CitiesIn(g, cities, 8);
-    w2c_g5MapWords(g, terrain, 1024);
+    W2cAiImage *g = w2c_bridgeAiReset();
+    w2c_bridgeAiCitiesIn(g, cities, 8);
+    w2c_bridgeTilesIn(g->b, terrain, 1024);
     w2c_bridgeClassesIn(g->b, classes);
     memcpy(g->b->traits, unitTable, 100);
-    w2c_g5PlayerIn(g, 0, ai);
+    w2c_bridgeAiPlayerIn(g, 0, ai);
     w2c_markFlyingCities(&g->b->turn);
-    w2c_g5PlayerOut(g, 0, ai);
+    w2c_bridgeAiPlayerOut(g, 0, ai);
 }
 
 /* 1.02 57ea:02ff (update_neutral_city_status): runs the live w2c_reviewHiddenProduction for the side whose number is
@@ -63,17 +63,17 @@ void w2c_markFlyingCitiesBlock(const uint8_t *cities, const uint8_t *terrain, co
 void w2c_reviewHiddenProductionBlock(const uint8_t *side, const uint8_t *cities, uint8_t *ai, uint8_t *scratch,
                                      const uint8_t *terrain, const uint8_t *classes, const uint8_t *links)
 {
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     (void)scratch;
-    w2c_g5CitiesIn(g, cities, 8);
+    w2c_bridgeAiCitiesIn(g, cities, 8);
     for (int i = 0; i < g->b->rules.city_count && i < W2C_GAME_CITIES; ++i)
         g->b->cities[i].owner = g->b->cities[i].owner == (uint8_t)side[0] ? 0 : g->b->cities[i].owner == 15 ? 15 : 7;
-    w2c_g5LinksIn(g, links);
-    w2c_g5MapWords(g, terrain, 1024);
+    w2c_bridgeLinksIn(&g->nw, links, g->records);
+    w2c_bridgeTilesIn(g->b, terrain, 1024);
     w2c_bridgeClassesIn(g->b, classes);
-    w2c_g5PlayerIn(g, 0, ai);
+    w2c_bridgeAiPlayerIn(g, 0, ai);
     w2c_reviewHiddenProduction(&g->b->turn);
-    w2c_g5PlayerOut(g, 0, ai);
+    w2c_bridgeAiPlayerOut(g, 0, ai);
 }
 
 /* 1.02 59bf:0c1c (ai_phase_update_hide): runs the live w2c_updateHiddenCityPlans; the neighbour links come from
@@ -82,17 +82,17 @@ void w2c_updateHiddenCityPlansBlock(const uint8_t *enabled, const uint8_t *citie
                                     uint8_t *scratch, const uint8_t *terrain, const uint8_t *classes,
                                     const uint8_t *links)
 {
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     (void)scratch;
-    w2c_g5CitiesIn(g, cities, 8);
-    w2c_g5LinksIn(g, links);
-    w2c_g5MapWords(g, terrain, 1024);
+    w2c_bridgeAiCitiesIn(g, cities, 8);
+    w2c_bridgeLinksIn(&g->nw, links, g->records);
+    w2c_bridgeTilesIn(g->b, terrain, 1024);
     w2c_bridgeClassesIn(g->b, classes);
-    w2c_g5PlayerIn(g, 0, ai);
+    w2c_bridgeAiPlayerIn(g, 0, ai);
     g->b->rules.visibility = seen;
     g->b->rules.hidden_map = zWord(enabled, 0) != 0;
     w2c_updateHiddenCityPlans(&g->b->turn);
-    w2c_g5PlayerOut(g, 0, ai);
+    w2c_bridgeAiPlayerOut(g, 0, ai);
 }
 
 /* 1.02 59bf:0000 (ai_phase_evaluate): runs the live w2c_evaluateComputerCities for `side` on the AI block (side 0's
@@ -101,17 +101,17 @@ void w2c_evaluateComputerCitiesBlock(int16_t side, const uint8_t *enabled, const
                                      const uint8_t *terrain, const uint8_t *classes, const uint8_t *unitTable,
                                      const uint8_t *seen, uint8_t *ai, const uint8_t *links)
 {
-    W2cG5 *g = w2c_g5Reset();
-    w2c_g5CitiesIn(g, cities, 8);
-    w2c_g5LinksIn(g, links);
-    w2c_g5MapWords(g, terrain, 1024);
+    W2cAiImage *g = w2c_bridgeAiReset();
+    w2c_bridgeAiCitiesIn(g, cities, 8);
+    w2c_bridgeLinksIn(&g->nw, links, g->records);
+    w2c_bridgeTilesIn(g->b, terrain, 1024);
     w2c_bridgeClassesIn(g->b, classes);
     memcpy(g->b->traits, unitTable, 100);
-    w2c_g5PlayerIn(g, 0, ai);
+    w2c_bridgeAiPlayerIn(g, 0, ai);
     g->b->rules.visibility = seen;
     g->b->rules.hidden_map = zWord(enabled, 0) != 0;
     w2c_evaluateComputerCities(&g->b->turn, side);
-    w2c_g5PlayerOut(g, 0, ai);
+    w2c_bridgeAiPlayerOut(g, 0, ai);
 }
 
 /* 1.02 5db9:0386 (ai_turn_setup): runs the live w2c_prepareComputerCities; the turn number is the original's
@@ -120,16 +120,16 @@ void w2c_evaluateComputerCitiesBlock(int16_t side, const uint8_t *enabled, const
 void w2c_prepareComputerCitiesBlock(const uint8_t *side, const uint8_t *enabled, const uint8_t *enabled2,
                                     const uint8_t *cities, uint8_t *ai, uint8_t *turnTable)
 {
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     int16_t me = zSWord(side, 0);
-    w2c_g5CitiesIn(g, cities, 8);
-    w2c_g5PlayerIn(g, me, ai);
+    w2c_bridgeAiCitiesIn(g, cities, 8);
+    w2c_bridgeAiPlayerIn(g, me, ai);
     g->b->rules.current_side = me;
     g->b->rules.hidden_map = zWord(enabled, 0) != 0;
     g->ai.distribute_cities = zSWord(enabled2, 0);
     g->b->turn.round = (uint16_t)W2C_CALL(w2c_gameTurnNumberBlocks)();
     w2c_prepareComputerCities(&g->b->turn);
-    w2c_g5PlayerOut(g, me, ai);
+    w2c_bridgeAiPlayerOut(g, me, ai);
     zPut(turnTable, (uint16_t)(me * 2), g->ai.side_policy[me]);
 }
 
@@ -137,12 +137,12 @@ void w2c_prepareComputerCitiesBlock(const uint8_t *side, const uint8_t *enabled,
    that side's); the cities' vector fields are written back. */
 void w2c_vectorPlanProductionBlock(const uint8_t *side, uint8_t *cities, uint8_t *ai)
 {
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     int me = zSWord(side, 0) & 7;
-    w2c_g5CitiesIn(g, cities, 8);
-    w2c_g5PlayerIn(g, me, ai);
+    w2c_bridgeAiCitiesIn(g, cities, 8);
+    w2c_bridgeAiPlayerIn(g, me, ai);
     g->b->rules.current_side = (int16_t)me;
     w2c_vectorPlanProduction(&g->b->turn);
-    w2c_g5PlayerOut(g, me, ai);
-    w2c_g5CitiesOut(g, cities);
+    w2c_bridgeAiPlayerOut(g, me, ai);
+    w2c_bridgeAiCitiesOut(g, cities);
 }

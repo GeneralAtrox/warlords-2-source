@@ -3,14 +3,12 @@
 #include "pilot_p.h"
 #include "pilot_z.h"
 #include "pilot_zw.h"
-#include "image_bridge_g1.h"
+#include "image_bridge.h"
 #include "turn.h"
 #include "economy.h"
 #include "startup.h"
-#include "image_bridge_g3.h"
 
 #include <string.h>
-#include "image_bridge_g2.h"
 
 /* Original callees (hooks: nearestCity in pilot_zh.c, defined here: the other two). 828e:04fa picks the nearest
    city of an owner; 7563:0b47 (standard_planted_at) says whether the side's standard is planted and where;
@@ -26,14 +24,14 @@ void w2c_recalcIncomeBlock(const uint8_t *cities, uint8_t *income, const uint8_t
                            uint8_t *armies, uint8_t *itemCount, uint8_t *itemIds, uint8_t *items, uint8_t *names)
 {
     W2cBridge *b = w2c_bridgeReset();
-    w2c_g1CitiesIn(b, w2c_bridgeWord(cities, 0), cities + 2);
+    w2c_bridgeCitiesRawIn(b, w2c_bridgeWord(cities, 0), cities + 2);
     w2c_bridgeWords8(b->turn.cities_owned, counts);
     w2c_bridgeArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
     w2c_bridgeItemsIn(b, items + 9);
-    w2c_g1CarriedIn(b, itemCount, itemIds, names);
+    w2c_bridgeCarriedIn(b, itemCount, itemIds, names);
     w2c_recalcIncome(&b->turn);
     w2c_bridgePutWords8(income, b->turn.economy.income);
-    w2c_g1CarriedOut(b, itemCount, itemIds, names);
+    w2c_bridgeCarriedOut(b, itemCount, itemIds, names);
 }
 
 /* 1.02 8cc6:0827 (apply_income): recalculates income and upkeep, adds income minus upkeep of the current side
@@ -65,7 +63,7 @@ int16_t w2c_deliveryDestinationAtBlock(int16_t x, int16_t y, const uint8_t *side
     tile.y = y;
     w2c_bridgeCitiesIn(b, cities);
     w2c_bridgeItemsIn(b, items + 9);
-    w2c_g3VisibilityIn(b, fogMap);
+    w2c_bridgeVisibilityIn(b, fogMap);
     b->rules.hidden_map = w2c_bridgeWord(hiddenMap, 0);
     b->rules.current_side = w2c_bridgeWord(side, 0);
     return w2c_deliveryDestinationAt(&b->turn, tile);
@@ -84,14 +82,14 @@ void w2c_resetMovementBlock(const uint8_t *side, const uint8_t *armyCount, uint8
     int16_t count = zSWord(armyCount, 0);
 
     w2c_bridgeArmiesIn(b, count, armies);
-    w2c_g2ItemsIn(b, items);
-    w2c_g2CarriedIn(b, itemCount, itemIds, names);
+    w2c_bridgeItemsIn(b, items + W2C_BRIDGE_ITEM_BASE);
+    w2c_bridgeCarriedIn(b, itemCount, itemIds, names);
     b->rules.current_side = zSWord(side, 0);
     b->world.strength = (const int8_t *)typeTable;
     w2c_resetMovement(&b->turn);
     w2c_bridgeArmiesOut(b, count, armies);
-    w2c_g2CarriedOut(b, itemCount, itemIds, names);
-    w2c_g2ArmyListOut(b, list, 0x1e1d);
+    w2c_bridgeCarriedOut(b, itemCount, itemIds, names);
+    w2c_bridgeArmyListOut(b, list);
 }
 
 /* 1.02 8cc6:089d (clear_city_army_movement_flag): for each army of the current side with any flag bit set in
@@ -183,12 +181,12 @@ void w2c_fortifyStationaryArmiesBlock(const uint8_t *side, const uint8_t *armyCo
     W2cBridge *b = w2c_bridgeReset();
 
     w2c_bridgeArmiesIn(b, zSWord(armyCount, 0), armies);
-    w2c_g2TilesIn(b, map, 4);
+    w2c_bridgeTilesIn(b, map, 4 * W2C_MAP_WIDTH);
     w2c_bridgeClassesIn(b, classes);
     b->rules.current_side = zSWord(side, 0);
     b->rules.visibility = flagMap;
     w2c_fortifyStationaryArmies(&b->turn);
-    w2c_g2TilesOut(b, map, 4);
+    w2c_bridgeTilesOut(b, map, 4 * W2C_MAP_WIDTH);
 }
 
 /* 1.02 6bd8:0000 (set_city_tiles): writes the tile numbers of a city's 2x2 footprint at the city's (x, y) (words
@@ -197,7 +195,7 @@ void w2c_fortifyStationaryArmiesBlock(const uint8_t *side, const uint8_t *armyCo
 void w2c_setCityTilesBlock(const uint8_t *city, int16_t tile, uint8_t *map)
 {
     W2cBridge *b = w2c_bridgeReset();
-    w2c_g1TilesIn(b, map, 512);
+    w2c_bridgeTilesIn(b, map, 512);
     w2c_setCityTiles(&b->world, w2c_bridgePoint(city, 0), tile);
-    w2c_g1TilesOut(b, map, 512);
+    w2c_bridgeTilesOut(b, map, 512);
 }

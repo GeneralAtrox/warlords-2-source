@@ -1,6 +1,6 @@
 #include "pilot_z3.h"
 #include "pilot_zw.h"
-#include "image_bridge_g1.h"
+#include "image_bridge.h"
 #include "startup.h"
 
 static const uint8_t *armyTypeRow(const uint8_t *table, int16_t type)

@@ -1,6 +1,5 @@
 #include "pilot_aa3.h"
-#include "image_bridge_b.h"
-#include "image_bridge_g1.h"
+#include "image_bridge.h"
 #include "startup.h"
 #include <string.h>
 
@@ -55,11 +54,11 @@ int16_t w2c_avoidHumanConflictBlock(int16_t opponent, const uint8_t *enabled, co
                                     const uint8_t *diplomacy, const uint8_t *policy)
 {
     int me = word16(side, 0) & 7;
-    W2cG5 *g = w2c_bPlayerIn(me, ai, 0x40);
+    W2cAiImage *g = w2c_bridgeAssaultPlayerIn(me, ai, 0x40);
     g->nw.diplomacy_enabled = (int16_t)word16(enabled, 0);
-    w2c_g5WordsIn(g->b->turn.levels, levels, 8);
-    w2c_g5WordsIn(g->b->turn.active, active, 8);
-    w2c_g5WordsIn(g->ai.side_policy, policy, 8);
+    w2c_bridgeWordsIn(g->b->turn.levels, levels, 8);
+    w2c_bridgeWordsIn(g->b->turn.active, active, 8);
+    w2c_bridgeWordsIn(g->ai.side_policy, policy, 8);
     memcpy(g->b->diplomacy, diplomacy, 64);
     return (int16_t)w2c_avoidHumanConflict(&g->b->turn, opponent);
 }

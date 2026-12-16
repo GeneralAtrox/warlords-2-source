@@ -1,5 +1,4 @@
-#include "image_bridge_g5.h"
-#include "image_bridge_g3.h"
+#include "image_bridge.h"
 #include <string.h>
 #include "pilot_x4.h"
 
@@ -23,12 +22,12 @@ int16_t w2c_neutralNeighboursBlock(int16_t city, uint8_t *firstOut, uint8_t *cos
                                    const uint8_t *ai, const uint8_t *cities, const uint8_t *tiles,
                                    const uint8_t *classes)
 {
-    W2cG5 *g = w2c_g5Reset();
-    w2c_g5CitiesRaw(g, cities, 10);
-    w2c_g5LinksIn(g, links);
-    w2c_g5CityTiles(g, tiles);
+    W2cAiImage *g = w2c_bridgeAiReset();
+    w2c_bridgeAiCitiesRaw(g, cities, 10);
+    w2c_bridgeLinksIn(&g->nw, links, g->records);
+    w2c_bridgeAiCityTiles(g, tiles);
     memcpy(g->b->classes, classes, 8);
-    w2c_g5PlayerIn(g, 0, ai);
+    w2c_bridgeAiPlayerIn(g, 0, ai);
     return (int16_t)w2c_neutralNeighbours(&g->b->turn, city, firstOut, costOut);
 }
 
@@ -39,12 +38,12 @@ int16_t w2c_unreservedNeutralBlock(int16_t city, const uint8_t *reservations, co
                                    const uint8_t *classes)
 {
     int8_t held[100] = {0};
-    W2cG5 *g = w2c_g5Reset();
-    w2c_g5CitiesRaw(g, cities, 10);
-    w2c_g5LinksIn(g, links);
-    w2c_g5CityTiles(g, tiles);
+    W2cAiImage *g = w2c_bridgeAiReset();
+    w2c_bridgeAiCitiesRaw(g, cities, 10);
+    w2c_bridgeLinksIn(&g->nw, links, g->records);
+    w2c_bridgeAiCityTiles(g, tiles);
     memcpy(g->b->classes, classes, 8);
-    w2c_g5PlayerIn(g, 0, ai);
+    w2c_bridgeAiPlayerIn(g, 0, ai);
     memcpy(held, reservations, 16);
     return (int16_t)w2c_unreservedNeutral(&g->b->turn, city, held);
 }
@@ -60,7 +59,7 @@ int16_t w2c_nearestArmyDistanceBlock(int16_t x, int16_t y, int16_t owner, const 
     W2cBridge *b = w2c_bridgeReset();
     W2cPoint from = {x, y};
     w2c_bridgeArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
-    w2c_g3VisibilityIn(b, flags);
+    w2c_bridgeVisibilityIn(b, flags);
     b->rules.current_side = w2c_bridgeWord(side, 0);
     b->rules.hidden_map = w2c_bridgeWord(flag124, 0);
     return (int16_t)w2c_nearestArmyDistance(&b->turn, from, owner);

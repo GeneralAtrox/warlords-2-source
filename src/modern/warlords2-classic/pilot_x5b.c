@@ -1,7 +1,6 @@
 #include "pilot_x5.h"
 #include "computer.h"
-#include "image_bridge_g3.h"
-#include "image_bridge_g1.h"
+#include "image_bridge.h"
 
 #include "pilot_c.h"
 #include "pilot_q.h"
@@ -52,8 +51,8 @@ int16_t w2c_issueRosterOrderBlock(const int16_t *party, int16_t kind, int16_t in
     W2cSelection *s = &b->selection;
     int roster[8];
     int16_t result;
-    w2c_g1CitiesIn(b, 6, cities);
-    w2c_g1SitesIn(b, 6, sites);
+    w2c_bridgeCitiesRawIn(b, 6, cities);
+    w2c_bridgeSitesRawIn(b, 6, sites);
     for (int i = 0; i < 6; ++i) {
         b->items[i].x = w2c_bridgeWord(items, (unsigned)(29 * i));
         b->items[i].y = w2c_bridgeWord(items, (unsigned)(29 * i + 2));
@@ -63,7 +62,7 @@ int16_t w2c_issueRosterOrderBlock(const int16_t *party, int16_t kind, int16_t in
     b->world.army_count = w2c_bridgeWord(armyCount, 0);
     b->world.strength = (const int8_t *)types;
     w2c_bridgeWords8(b->turn.levels, levels);
-    w2c_g3TraitsIn(b, units);
+    w2c_bridgeTraitsIn(b, units);
     s->leader = &b->armies[armyOffset(state + 0x64) / W2C_BRIDGE_ARMY];
     for (int i = 0; i < 8; ++i)
         roster[i] = party[i];

@@ -2,19 +2,19 @@
 #include "path_cache.h"
 #include "pilot_a.h"
 #include "pilot_p.h"
-#include "image_bridge_g4.h"
+#include "image_bridge.h"
 
 /* 1.02 1555:146c (clearStore): zeroes cache slot `slot` (214 bytes: 7 header words, then the 200 path bytes). Locks the cache handle at
    ds:0x3f7e into the far pointer ds:0x3f72. Runs the live w2c_clearStore. */
 void w2c_clearStoreBlock(int16_t slot, uint8_t **cacheHandle, uint8_t **cache)
 {
     W2cBridge *b = w2c_bridgeReset();
-    W2cG4Image image = {0};
+    W2cMovementImage image = {0};
     *cache = *cacheHandle;
     image.cache = *cache;
-    w2c_g4In(b, &image);
+    w2c_bridgeMovementIn(b, &image);
     w2c_clearStore(&b->cache, (unsigned)slot);
-    w2c_g4Out(b, &image);
+    w2c_bridgeMovementOut(b, &image);
 }
 
 /* 1.02 1555:0350 (clearStorePaths): when ds:0xde (movement memory ready) is set, clears slots 19 down to 0. Runs the live
@@ -22,14 +22,14 @@ void w2c_clearStoreBlock(int16_t slot, uint8_t **cacheHandle, uint8_t **cache)
 void w2c_clearStorePathsBlock(const uint8_t *ready, uint8_t **cacheHandle, uint8_t **cache)
 {
     W2cBridge *b = w2c_bridgeReset();
-    W2cG4Image image = {0};
+    W2cMovementImage image = {0};
     int16_t on = w2c_bridgeWord(ready, 0);
     if (on != 0)
         *cache = *cacheHandle;
     image.cache = *cacheHandle;
-    w2c_g4In(b, &image);
+    w2c_bridgeMovementIn(b, &image);
     w2c_clearStorePaths(&b->cache, on);
-    w2c_g4Out(b, &image);
+    w2c_bridgeMovementOut(b, &image);
 }
 
 /* 1.02 1555:02f2 (path_init): allocates the three movement blocks (0x8880 weights at ds:0x3f86, 0x4440 terrain at
@@ -41,12 +41,12 @@ void w2c_setMoveMemoryBlock(uint8_t **gridHandle, uint8_t **terrainHandle, uint8
     W2cBridge *b = w2c_bridgeReset();
     uint8_t **handle[3] = {gridHandle, terrainHandle, cacheHandle};
     uint8_t **lock[3] = {NULL, NULL, cache};
-    W2cG4Image image = {0};
+    W2cMovementImage image = {0};
     image.ready = ready;
-    w2c_g4In(b, &image);
-    w2c_g4Host(b, &image, handle, lock);
+    w2c_bridgeMovementIn(b, &image);
+    w2c_bridgeMovementHost(b, &image, handle, lock);
     w2c_setMoveMemory(&b->movement);
-    w2c_g4Out(b, &image);
+    w2c_bridgeMovementOut(b, &image);
 }
 
 /* 1.02 1555:165c (onStorePath): walks cache slot `slot`'s path from its start (words +6,+8), returns the step at
@@ -55,10 +55,10 @@ void w2c_setMoveMemoryBlock(uint8_t **gridHandle, uint8_t **terrainHandle, uint8
 int16_t w2c_onStorePathBlock(int16_t x, int16_t y, int16_t slot, const uint8_t *cache)
 {
     W2cBridge *b = w2c_bridgeReset();
-    W2cG4Image image = {0};
+    W2cMovementImage image = {0};
     W2cPoint at = {x, y};
     image.cache = (uint8_t *)cache;
-    w2c_g4In(b, &image);
+    w2c_bridgeMovementIn(b, &image);
     return (int16_t)w2c_onStorePath(&b->cache, at, (unsigned)slot);
 }
 
@@ -68,15 +68,15 @@ int16_t w2c_onStorePathBlock(int16_t x, int16_t y, int16_t slot, const uint8_t *
 int16_t w2c_checkThisStoreBlock(const uint8_t *move, uint8_t *path, int16_t slot, uint8_t *cache)
 {
     W2cBridge *b = w2c_bridgeReset();
-    W2cG4Image image = {0};
+    W2cMovementImage image = {0};
     W2cMove m;
     int16_t result;
     image.cache = cache;
-    w2c_g4In(b, &image);
-    w2c_g4MoveIn(&m, move, path, W2C_PATH_LENGTH);
+    w2c_bridgeMovementIn(b, &image);
+    w2c_bridgeMovementMoveIn(&m, move, path, W2C_PATH_LENGTH);
     result = (int16_t)w2c_checkThisStore(&b->cache, &m, (unsigned)slot);
-    w2c_g4Out(b, &image);
-    w2c_g4MoveOut(&m, NULL, path, W2C_PATH_LENGTH);
+    w2c_bridgeMovementOut(b, &image);
+    w2c_bridgeMovementMoveOut(&m, NULL, path, W2C_PATH_LENGTH);
     return result;
 }
 
@@ -86,17 +86,17 @@ int16_t w2c_checkStoreBlock(const uint8_t *move, uint8_t *path, int16_t full, ui
                             uint8_t **cache, uint8_t **gridHandle, uint8_t **grid)
 {
     W2cBridge *b = w2c_bridgeReset();
-    W2cG4Image image = {0};
+    W2cMovementImage image = {0};
     W2cMove m;
     int16_t result;
     *cache = *cacheHandle;
     *grid = *gridHandle;
     image.cache = *cache;
-    w2c_g4In(b, &image);
-    w2c_g4MoveIn(&m, move, path, W2C_PATH_LENGTH);
+    w2c_bridgeMovementIn(b, &image);
+    w2c_bridgeMovementMoveIn(&m, move, path, W2C_PATH_LENGTH);
     result = (int16_t)w2c_checkStore(&b->cache, &m, full);
-    w2c_g4Out(b, &image);
-    w2c_g4MoveOut(&m, NULL, path, W2C_PATH_LENGTH);
+    w2c_bridgeMovementOut(b, &image);
+    w2c_bridgeMovementMoveOut(&m, NULL, path, W2C_PATH_LENGTH);
     return result;
 }
 
@@ -107,12 +107,12 @@ void w2c_setStorePathBlock(int16_t distance, const uint8_t *move, const uint8_t 
                            uint8_t **cacheHandle, uint8_t **cache)
 {
     W2cBridge *b = w2c_bridgeReset();
-    W2cG4Image image = {0};
+    W2cMovementImage image = {0};
     W2cMove m;
     *cache = *cacheHandle;
     image.cache = *cache;
-    w2c_g4In(b, &image);
-    w2c_g4MoveIn(&m, move, path, W2C_PATH_LENGTH);
+    w2c_bridgeMovementIn(b, &image);
+    w2c_bridgeMovementMoveIn(&m, move, path, W2C_PATH_LENGTH);
     w2c_setStorePath(&b->cache, distance, &m, full, NULL);
-    w2c_g4Out(b, &image);
+    w2c_bridgeMovementOut(b, &image);
 }

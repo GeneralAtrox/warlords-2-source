@@ -1,5 +1,5 @@
 #include "pilot_aa1.h"
-#include "image_bridge_g4.h"
+#include "image_bridge.h"
 
 /* 1.02 1555:0373 (path_wavefront, doScan): grows the cost wave outwards from the move's destination, ring by ring.
    Weights are words at weights + x*0x138 + y*2 (30001 untouched, 30000 never legal, 0 or less queued with
@@ -18,7 +18,7 @@ int16_t w2c_doScanBlock(const uint8_t *move, int16_t pass, uint8_t *radius, cons
                         int16_t *lastCost)
 {
     W2cBridge *b = w2c_bridgeReset();
-    W2cG4Image image = {0};
+    W2cMovementImage image = {0};
     W2cMove m;
     int16_t result;
     (void)startTable;
@@ -30,10 +30,10 @@ int16_t w2c_doScanBlock(const uint8_t *move, int16_t pass, uint8_t *radius, cons
     image.sea_penalty = (uint8_t *)seaPenalty;
     image.ai_distance = (uint8_t *)aiDistance;
     image.random_map = (uint8_t *)randomMap;
-    w2c_g4In(b, &image);
-    w2c_g4MoveIn(&m, move, NULL, 0);
+    w2c_bridgeMovementIn(b, &image);
+    w2c_bridgeMovementMoveIn(&m, move, NULL, 0);
     result = w2c_doScan(&b->movement, &m, pass);
-    w2c_g4Out(b, &image);
+    w2c_bridgeMovementOut(b, &image);
     if (lastCost)
         *lastCost = b->rules.last_neighbor_cost;
     return result;

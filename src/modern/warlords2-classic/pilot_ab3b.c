@@ -1,9 +1,7 @@
 #include "pilot_ab3.h"
 #include <string.h>
 #include "combat.h"
-#include "image_bridge_g2.h"
-#include "image_bridge_g3.h"
-#include "image_bridge_g4.h"
+#include "image_bridge.h"
 
 #include "pilot_a.h"
 #include "pilot_r.h"
@@ -30,11 +28,11 @@ void w2c_checkRegularMedalsBlock(W2cRandom *r, const uint8_t *group, const uint8
 {
     static W2cBattle fight;
     W2cBridge *b = w2c_bridgeReset();
-    W2cTurn *t = w2c_g4Turn(b, NULL);
+    W2cTurn *t = w2c_bridgeCombatTurn(b, NULL);
     int16_t count = w2c_bridgeWord(armyCount, 0);
     t->computer->random = r;
     w2c_bridgeArmiesIn(b, count, armies);
-    w2c_g3TraitsIn(b, traits);
+    w2c_bridgeTraitsIn(b, traits);
     b->rules.current_side = w2c_bridgeWord(side, 0);
     t->round = (uint16_t)w2c_bridgeWord(turn, 0);
     for (uint16_t i = 0; i < 8; ++i) {
@@ -58,14 +56,14 @@ void w2c_declareCityWarBlock(W2cRandom *r, const uint8_t *encounter, const uint8
 {
     static W2cHeroBattleRecords heroes;
     W2cBridge *b = w2c_bridgeReset();
-    W2cTurn *t = w2c_g4Turn(b, NULL);
+    W2cTurn *t = w2c_bridgeCombatTurn(b, NULL);
     t->computer->random = r;
     t->computer->combat->heroes = &heroes;
     memset(&heroes, 0, sizeof(heroes));
     memcpy(heroes.history, history, sizeof(heroes.history));
     memcpy(b->diplomacy, history + sizeof(heroes.history), sizeof(b->diplomacy));
     w2c_bridgeWords8(t->diplomacy_score, score);
-    w2c_g2TilesIn(b, map, 2);
+    w2c_bridgeTilesIn(b, map, 2 * W2C_MAP_WIDTH);
     b->world.encounter.y = w2c_bridgeWord(encounter, 0);
     b->world.encounter.x = w2c_bridgeWord(encounter, 2);
     b->rules.current_side = w2c_bridgeWord(side, 0);

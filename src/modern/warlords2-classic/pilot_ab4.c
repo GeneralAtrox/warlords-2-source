@@ -1,10 +1,8 @@
-#include "image_bridge_g5.h"
+#include "image_bridge.h"
 #include "combat.h"
 #include "pilot_ab4.h"
-#include "image_bridge_g3.h"
 
 #include <string.h>
-#include "image_bridge_g1.h"
 #include "startup.h"
 
 static uint16_t w16(const uint8_t *block, uint16_t at)
@@ -57,8 +55,8 @@ int16_t w2c_cityFreeTileBlock(W2cRandom *r, int16_t city, int16_t nearby, int16_
     W2cPoint tile;
     int16_t found;
     (void)deltas;
-    w2c_g1CitiesIn(b, (int16_t)(city + 1), cities);
-    w2c_g1TilesIn(b, terrain, W2C_GAME_CELLS);
+    w2c_bridgeCitiesRawIn(b, (int16_t)(city + 1), cities);
+    w2c_bridgeTilesIn(b, terrain, W2C_GAME_CELLS);
     w2c_bridgeArmiesIn(b, 1000, armies);
     b->world.army_count = w2c_bridgeWord(armyCount, 0);
     b->world.strength = noStrength; /* only picks the best army of a tile, which these twins do not return */
@@ -69,7 +67,7 @@ int16_t w2c_cityFreeTileBlock(W2cRandom *r, int16_t city, int16_t nearby, int16_
     found = w2c_cityFreeTile(&b->turn, city, nearby, &tile);
     *x = tile.x;
     *y = tile.y;
-    w2c_g1ArmyList(b, list);
+    w2c_bridgeArmyListOut(b, list);
     return found;
 }
 
@@ -121,7 +119,7 @@ void w2c_citiesVectoringToBlock(int16_t destination, int16_t *sources, int16_t *
                                 const uint8_t *cities)
 {
     W2cBridge *b = w2c_bridgeReset();
-    w2c_g3CitiesIn(b, cities + 2);
+    w2c_bridgeCitiesRawIn(b, W2C_GAME_CITIES, cities + 2);
     b->rules.city_count = w2c_bridgeWord(cities, 0);
     b->rules.current_side = w2c_bridgeWord(side, 0);
     *count = w2c_citiesVectoringTo(&b->turn, destination, sources);
@@ -197,15 +195,15 @@ void w2c_buildArmyMoveFlagsBlock(uint8_t *flags, uint8_t **handle, uint8_t **poi
 void w2c_buyProductionTypeBlock(int16_t city, int16_t slot, int16_t typeIndex, uint8_t **handle,
                                 uint8_t **pointer, uint8_t *cities, uint8_t *sides, const uint8_t *side)
 {
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     *pointer = *handle;
-    w2c_g5CitiesRaw(g, cities, 100);
-    w2c_g5GoldIn(g, sides, 8);
+    w2c_bridgeAiCitiesRaw(g, cities, 100);
+    w2c_bridgeAiGoldIn(g, sides, 8);
     g->ai.unit_records = *pointer;
     g->b->rules.current_side = (int16_t)w16(side, 0);
     w2c_buyProductionType(&g->b->turn, city, slot, typeIndex);
-    w2c_g5CitiesRawOut(g, cities);
-    w2c_g5GoldOut(g, sides, 8);
+    w2c_bridgeAiCitiesRawOut(g, cities);
+    w2c_bridgeAiGoldOut(g, sides, 8);
 }
 
 /* 7563:04f1 (hero_add_experience): for an army of type 0x1c, adds amount to the 6-bit experience in bits 2..7 of

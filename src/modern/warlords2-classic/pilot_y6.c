@@ -1,10 +1,8 @@
 #include "pilot_y.h"
 #include <string.h>
-#include "image_bridge_g1.h"
+#include "image_bridge.h"
 #include "startup.h"
 #include "turn.h"
-#include "image_bridge_g5.h"
-#include "image_bridge.h"
 
 W2C_CALLEE(int16_t, w2c_diceBlocks, (int16_t count, int16_t faces, int16_t adjustment));
 
@@ -63,18 +61,18 @@ W2C_CALLEE(void, w2c_selectPlanSuppliersBlocksy, (int16_t plan));
 void w2c_refreshPlanSuppliersBlock(const uint8_t *cityCount, uint8_t *cities, const uint8_t *side, uint8_t *ai,
                                    const uint8_t *types, const uint8_t *enhanced)
 {
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     int me = (int)rd(side, 0) & 7;
     int count = (int)rd(cityCount, 0);
-    w2c_g5CitiesRaw(g, cities, 100);
+    w2c_bridgeAiCitiesRaw(g, cities, 100);
     g->b->rules.city_count = (int16_t)(count > 100 ? 100 : count);
     memcpy(g->b->traits, types, 60);
-    w2c_g5WordsIn(g->b->turn.enhanced, enhanced, 8);
-    w2c_g5PlayerIn(g, me, ai);
+    w2c_bridgeWordsIn(g->b->turn.enhanced, enhanced, 8);
+    w2c_bridgeAiPlayerIn(g, me, ai);
     g->b->rules.current_side = (int16_t)me;
     w2c_refreshPlanSuppliers(&g->b->turn);
-    w2c_g5PlayerOut(g, me, ai);
-    w2c_g5CitiesRawOut(g, cities);
+    w2c_bridgeAiPlayerOut(g, me, ai);
+    w2c_bridgeAiCitiesRawOut(g, cities);
 }
 
 /* The original dice (7ecb:02bf) on the same random state, as the live start-up rolls. */
@@ -100,8 +98,8 @@ void w2c_setupGarrisonsBlock(const uint8_t *cityCount, uint8_t *cities, uint8_t 
     (void)timeWeight;
     (void)strengthWeight;
     (void)movementWeight;
-    w2c_g1CitiesIn(b, w2c_bridgeWord(cityCount, 0), cities);
-    w2c_g1TilesIn(b, tiles, W2C_GAME_CELLS);
+    w2c_bridgeCitiesRawIn(b, w2c_bridgeWord(cityCount, 0), cities);
+    w2c_bridgeTilesIn(b, tiles, W2C_GAME_CELLS);
     w2c_bridgeClassesIn(b, classes);
     w2c_bridgeArmiesIn(b, 1000, armies);
     b->world.army_count = w2c_bridgeWord(armyCount, 0);
@@ -117,8 +115,8 @@ void w2c_setupGarrisonsBlock(const uint8_t *cityCount, uint8_t *cities, uint8_t 
     s.defence = b->defence;
     s.die = garrisonDie;
     w2c_setupGarrisons(&s);
-    w2c_g1CitiesOut(b, cities);
-    w2c_g1TilesOut(b, tiles, W2C_GAME_CELLS);
+    w2c_bridgeCitiesRawOut(b, b->rules.city_count, cities);
+    w2c_bridgeTilesOut(b, tiles, W2C_GAME_CELLS);
     w2c_bridgeArmiesOut(b, 1000, armies);
     w2c_bridgePut(armyCount, 0, b->world.army_count);
 }

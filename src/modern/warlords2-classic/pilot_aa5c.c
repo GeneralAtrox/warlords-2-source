@@ -1,7 +1,5 @@
 #include "pilot_aa5.h"
-#include "image_bridge_g5.h"
-#include "image_bridge_g1.h"
-#include "image_bridge_g3.h"
+#include "image_bridge.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -26,15 +24,15 @@ static int16_t gameTurn(const uint8_t *turn)
 int16_t w2c_computerCanSearchSiteBlock(int16_t site, int16_t army, const uint8_t *sites, const uint8_t *map,
                                        const uint8_t *classes, const uint8_t *turn, const uint8_t *vis)
 {
-    W2cBridge *b = w2c_g5Reset()->b;
+    W2cBridge *b = w2c_bridgeAiReset()->b;
     uint8_t table[256];
     memcpy(table, classes, 255); /* the class table's last byte is the low byte of the site count at 3c04:0x80f */
     table[255] = sites[0];
-    w2c_g1SitesIn(b, 6, sites + 2);
-    w2c_bridgeMapIn(b, map, 6);
+    w2c_bridgeSitesRawIn(b, 6, sites + 2);
+    w2c_bridgeTilesIn(b, map, 6 * W2C_MAP_WIDTH);
     w2c_bridgeClassesIn(b, table);
     w2c_bridgeArmiesIn(b, 8, map + 0x8880);
-    w2c_g3VisibilityIn(b, vis);
+    w2c_bridgeVisibilityIn(b, vis);
     b->turn.round = (int16_t)aa5Word(turn, 0);
     return (int16_t)w2c_computerCanSearchSite(&b->turn, site, army);
 }
@@ -46,7 +44,7 @@ int16_t w2c_computerCanSearchSiteBlock(int16_t site, int16_t army, const uint8_t
    is in no city or the city's AI byte (+0x182) is above 4. Returns 0 when there is none. */
 int16_t w2c_chooseComputerHeroGoalBlock(W2cRandom *r, int16_t slot, const uint8_t *targets, const uint8_t *ai)
 {
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     W2cHeroTargets t;
     t.ruins.temple = (int16_t)aa5Word(targets, 0x30);
     t.ruins.temple_distance = (int16_t)aa5Word(targets, 0x32);
@@ -56,7 +54,7 @@ int16_t w2c_chooseComputerHeroGoalBlock(W2cRandom *r, int16_t slot, const uint8_
     t.city_distance = (int16_t)aa5Word(targets, 0x3a);
     t.item = (int16_t)aa5Word(targets, 0x3c);
     t.item_distance = (int16_t)aa5Word(targets, 0x3e);
-    w2c_g5PlayerIn(g, 0, ai);
+    w2c_bridgeAiPlayerIn(g, 0, ai);
     g->b->rules.current_side = 0;
     g->ai.random = r;
     return (int16_t)w2c_chooseComputerHeroGoal(&g->b->turn, &t, (int16_t)aa5Word(targets, (uint16_t)(0xc + 2 * slot)));
@@ -73,22 +71,22 @@ void w2c_findComputerRuinBlock(int16_t slot, uint8_t *targets, const uint8_t *si
                                const uint8_t *quests, const uint8_t *sites, const uint8_t *map,
                                const uint8_t *classes, const uint8_t *turn, char *text, const uint8_t *vis)
 {
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     W2cBridge *b = g->b;
     W2cHeroRuinTargets t;
     int16_t heroes[6];
     uint8_t table[256];
     memcpy(table, classes, 255); /* the class table's last byte is the low byte of the site count at 3c04:0x80f */
     table[255] = sites[0];
-    w2c_g1SitesIn(b, (int16_t)aa5Word(sites, 0), sites + 2);
-    w2c_bridgeMapIn(b, map, 6);
+    w2c_bridgeSitesRawIn(b, (int16_t)aa5Word(sites, 0), sites + 2);
+    w2c_bridgeTilesIn(b, map, 6 * W2C_MAP_WIDTH);
     w2c_bridgeClassesIn(b, table);
     w2c_bridgeArmiesIn(b, 8, map + 0x8880);
-    w2c_g3VisibilityIn(b, vis);
-    w2c_g5WordsIn(g->ai.quest_active, quests, 1);
+    w2c_bridgeVisibilityIn(b, vis);
+    w2c_bridgeWordsIn(g->ai.quest_active, quests, 1);
     for (int i = 1; i < 8; ++i)
         g->ai.quest_active[i] = (int16_t)aa5Word(quests, (uint16_t)(12 * i));
-    w2c_g5WordsIn(heroes, targets, 6);
+    w2c_bridgeWordsIn(heroes, targets, 6);
     b->turn.round = aa5Word(turn, 0);
     b->turn.hide_sites = (int16_t)aa5Word(flag11e, 0);
     b->rules.current_side = (int16_t)aa5Word(side, 0);

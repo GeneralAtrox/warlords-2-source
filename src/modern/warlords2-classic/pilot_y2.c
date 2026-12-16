@@ -1,7 +1,7 @@
 #include "pilot_y.h"
 #include "path_cache.h"
 #include "pilot_a.h"
-#include "image_bridge_g4.h"
+#include "image_bridge.h"
 
 /* 1.02 1555:109d (FUN_1555_109d): 1 when the tile (x, y) touches a city tile on its left or above (moving x or y
    back onto the city's corner) and then a walk along the direction list at ds:0x1f8 (words, ended by -1) reaches
@@ -11,12 +11,12 @@ int16_t w2c_inPortCityBlock(int16_t x, int16_t y, const uint8_t *tiles, const ui
                             const uint8_t *portDirs)
 {
     W2cBridge *b = w2c_bridgeReset();
-    W2cG4Image image = {0};
+    W2cMovementImage image = {0};
     W2cPoint at = {x, y};
     (void)portDirs;
     image.tiles = tiles;
     image.classes = classes;
-    w2c_g4In(b, &image);
+    w2c_bridgeMovementIn(b, &image);
     return w2c_inPortCity(&b->movement.map, at);
 }
 
@@ -31,7 +31,7 @@ void w2c_resetLegalBlock(const uint8_t *move, int16_t entering, uint8_t *flag1de
                          const uint8_t *dy, const uint8_t *portDirs, const uint8_t *randomMap)
 {
     W2cBridge *b = w2c_bridgeReset();
-    W2cG4Image image = {0};
+    W2cMovementImage image = {0};
     W2cMove m;
     (void)dx;
     (void)dy;
@@ -47,10 +47,10 @@ void w2c_resetLegalBlock(const uint8_t *move, int16_t entering, uint8_t *flag1de
     image.cities = cities;
     image.city_records = 10;
     image.side = side;
-    w2c_g4In(b, &image);
-    w2c_g4MoveIn(&m, move, NULL, W2C_PATH_LENGTH);
+    w2c_bridgeMovementIn(b, &image);
+    w2c_bridgeMovementMoveIn(&m, move, NULL, W2C_PATH_LENGTH);
     w2c_resetLegal(&b->movement, &m, entering);
-    w2c_g4Out(b, &image);
+    w2c_bridgeMovementOut(b, &image);
 }
 
 /* 1.02 1555:08bf (path_prepare_grid): sets the sea-crossing penalty ds:0x3f6e (10, 20 when the target is water
@@ -65,7 +65,7 @@ void w2c_setLegalBlock(const uint8_t *move, const uint8_t *hiddenMap, uint8_t *t
                        const uint8_t *fill, const uint8_t *dx, const uint8_t *dy, const uint8_t *portDirs)
 {
     W2cBridge *b = w2c_bridgeReset();
-    W2cG4Image image = {0};
+    W2cMovementImage image = {0};
     W2cMove m;
     (void)dx;
     (void)dy;
@@ -86,10 +86,10 @@ void w2c_setLegalBlock(const uint8_t *move, const uint8_t *hiddenMap, uint8_t *t
     image.city_count = cityCount;
     image.cities = cities;
     image.city_records = 10;
-    w2c_g4In(b, &image);
-    w2c_g4MoveIn(&m, move, NULL, W2C_PATH_LENGTH);
+    w2c_bridgeMovementIn(b, &image);
+    w2c_bridgeMovementMoveIn(&m, move, NULL, W2C_PATH_LENGTH);
     w2c_setLegal(&b->movement, &m, 0);
-    w2c_g4Out(b, &image);
+    w2c_bridgeMovementOut(b, &image);
 }
 
 /* 1.02 1555:0d9e (path_build_cost_grid): rebuilds the terrain block for `player` (unless that player's grid is
@@ -108,7 +108,7 @@ void w2c_setTerrainBlock(int16_t player, int16_t forced, uint8_t *ready, uint8_t
     W2cBridge *b = w2c_bridgeReset();
     uint8_t **handle[3] = {gridHandle, terrainHandle, cacheHandle};
     uint8_t **lock[3] = {grid, terrain, cache};
-    W2cG4Image image = {0};
+    W2cMovementImage image = {0};
     int16_t before = w2c_bridgeWord(lastPlayer, 0);
     (void)portDirs;
     image.weights = *gridHandle;
@@ -126,10 +126,10 @@ void w2c_setTerrainBlock(int16_t player, int16_t forced, uint8_t *ready, uint8_t
     image.city_count = cityCount;
     image.cities = cities;
     image.city_records = 10;
-    w2c_g4In(b, &image);
-    w2c_g4Host(b, &image, handle, lock);
+    w2c_bridgeMovementIn(b, &image);
+    w2c_bridgeMovementHost(b, &image, handle, lock);
     w2c_setTerrain(&b->movement, player, forced);
     if (forced != 0 || before != player)
-        w2c_g4Lock(handle, lock, 0, 1);
-    w2c_g4Out(b, &image);
+        w2c_bridgeMovementLock(handle, lock, 0, 1);
+    w2c_bridgeMovementOut(b, &image);
 }

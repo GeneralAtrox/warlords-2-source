@@ -2,7 +2,7 @@
 #include "board_graphics.h"
 #include "pilot_p.h"
 #include "pilot_y.h"
-#include "image_bridge_g4.h"
+#include "image_bridge.h"
 
 W2C_CALLEE_HOOK(int16_t, w2c_lordsDirection, (int16_t x1, int16_t y1, int16_t x2, int16_t y2))
 
@@ -15,17 +15,17 @@ int16_t w2c_setShortDistBlock(uint8_t *move, uint8_t *path, const uint8_t *tiles
                               const uint8_t *moveCosts)
 {
     W2cBridge *b = w2c_bridgeReset();
-    W2cG4Image image = {0};
+    W2cMovementImage image = {0};
     W2cMove m;
     int16_t result;
     image.tiles = tiles;
     image.classes = classes;
     image.move_costs = moveCosts;
     image.move_cost_words = 10;
-    w2c_g4In(b, &image);
-    w2c_g4MoveIn(&m, move, path, W2C_PATH_LENGTH);
+    w2c_bridgeMovementIn(b, &image);
+    w2c_bridgeMovementMoveIn(&m, move, path, W2C_PATH_LENGTH);
     result = w2c_setShortDist(&m, &b->movement.map);
-    w2c_g4MoveOut(&m, move, path, W2C_PATH_LENGTH);
+    w2c_bridgeMovementMoveOut(&m, move, path, W2C_PATH_LENGTH);
     return result;
 }
 

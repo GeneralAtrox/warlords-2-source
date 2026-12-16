@@ -1,6 +1,5 @@
 #include "pilot_aa4.h"
-#include "image_bridge_g3.h"
-#include "image_bridge_g5.h"
+#include "image_bridge.h"
 #include "sites.h"
 #include <string.h>
 
@@ -20,7 +19,7 @@ int16_t w2c_findRuinAllySearchBlock(W2cRandom *r, int16_t army, int16_t *outX, i
                                     const uint8_t *tiles, const uint8_t *classes, const uint8_t *side,
                                     const uint8_t *scan, const uint8_t *seen, const uint8_t *moveCost)
 {
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     W2cBridge *b = g->b;
     W2cPoint frontier = {*outX, *outY}, target = {*nearX, *nearY};
     uint8_t table[256] = {0};
@@ -28,11 +27,11 @@ int16_t w2c_findRuinAllySearchBlock(W2cRandom *r, int16_t army, int16_t *outX, i
     int found;
     memcpy(table, classes, 8); /* the map bytes are 0..7 */
     w2c_bridgeArmiesIn(b, 3, armies);
-    w2c_g5CitiesIn(g, cities, 6);
-    w2c_bridgeMapIn(b, tiles, 14);
+    w2c_bridgeAiCitiesIn(g, cities, 6);
+    w2c_bridgeTilesIn(b, tiles, 14 * W2C_MAP_WIDTH);
     w2c_bridgeClassesIn(b, table);
-    w2c_g3VisibilityIn(b, seen);
-    w2c_g5WordsIn(costs, moveCost, 12);
+    w2c_bridgeVisibilityIn(b, seen);
+    w2c_bridgeWordsIn(costs, moveCost, 12);
     b->movement.map.move_cost = costs;
     b->rules.current_side = w2c_bridgeWord(side, 0);
     b->selection.bonus = w2c_bridgeWord(scan, 0);

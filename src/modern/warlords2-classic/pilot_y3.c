@@ -1,8 +1,7 @@
 #include "pilot_y.h"
-#include "image_bridge_g3.h"
+#include "image_bridge.h"
 #include <string.h>
 #include "map_display.h"
-#include "image_bridge.h"
 
 #define CITY 0x41u /* city record size; fields below are offsets from the cities block (3c04:0x157d) */
 
@@ -15,9 +14,9 @@ void w2c_markArmyTileBlock(const uint8_t *pos, uint8_t *tiles)
     W2cSelectedArmy army;
     memset(&army, 0, sizeof(army));
     army.position = w2c_bridgePoint(pos, 0);
-    w2c_bridgeMapIn(b, tiles, W2C_MAP_HEIGHT);
+    w2c_bridgeTilesIn(b, tiles, W2C_GAME_CELLS);
     w2c_markArmyTile(&b->world, &army);
-    w2c_g3MapOut(b, tiles, W2C_MAP_HEIGHT);
+    w2c_bridgeTilesOut(b, tiles, W2C_GAME_CELLS);
 }
 
 /* 1.02 1b62:0309 (FUN_1b62_0309): first free army record (byte +5 is 0xff) out of 1000 of 0x16 bytes at 1e1d:0x8880,
@@ -27,10 +26,10 @@ void w2c_markArmyTileBlock(const uint8_t *pos, uint8_t *tiles)
 uint32_t w2c_allocateArmyBlockFar(uint8_t *armies, uint8_t *armyCount, const uint8_t *side)
 {
     W2cBridge *b = w2c_bridgeReset();
-    w2c_g3ArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
+    w2c_bridgeFullArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
     b->rules.current_side = side[0];
     W2cSelectedArmy *army = w2c_allocateArmy(&b->turn);
-    w2c_g3ArmiesOut(b, armies);
+    w2c_bridgeArmiesOut(b, 1000, armies);
     w2c_bridgePut(armyCount, 0, b->world.army_count);
     /* The original's DX:AX: a record of the army block at 1e1d:0x8880. */
     return army ? (0x1e1du << 16) | (uint32_t)(0x8880 + (army - b->armies) * W2C_BRIDGE_ARMY) : 0;
@@ -47,7 +46,7 @@ uint8_t *w2c_allocateArmyBlock(uint8_t *armies, uint8_t *armyCount, const uint8_
 int16_t w2c_citySlotOfTypeBlock(int16_t city, int16_t type, const uint8_t *cities)
 {
     W2cBridge *b = w2c_bridgeReset();
-    w2c_g3CitiesIn(b, cities);
+    w2c_bridgeCitiesRawIn(b, W2C_GAME_CITIES, cities);
     return w2c_citySlotOfType(&b->production[city], type);
 }
 
@@ -56,7 +55,7 @@ int16_t w2c_citySlotOfTypeBlock(int16_t city, int16_t type, const uint8_t *citie
 int16_t w2c_cityIsBuildingBlock(int16_t city, const uint8_t *cities)
 {
     W2cBridge *b = w2c_bridgeReset();
-    w2c_g3CitiesIn(b, cities);
+    w2c_bridgeCitiesRawIn(b, W2C_GAME_CITIES, cities);
     return w2c_cityIsBuilding(&b->production[city]);
 }
 
@@ -66,9 +65,9 @@ int16_t w2c_cityIsBuildingBlock(int16_t city, const uint8_t *cities)
 void w2c_vectorCityToBlock(int16_t city, int16_t target, uint8_t *cities)
 {
     W2cBridge *b = w2c_bridgeReset();
-    w2c_g3WideCitiesIn(b, cities);
+    w2c_bridgeWideCitiesIn(b, cities);
     w2c_vectorCityTo(&b->turn, city, target);
-    w2c_g3WideCitiesOut(b, cities);
+    w2c_bridgeWideCitiesOut(b, cities);
 }
 
 /* 1.02 66d4:08f4 (item_reserved): 1 for a by-value item argument whose kind byte (stack byte +0x14, the low byte

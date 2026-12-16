@@ -1,6 +1,6 @@
 #include "pilot_y.h"
 #include "sites.h"
-#include "image_bridge_g3.h"
+#include "image_bridge.h"
 #include "map_display.h"
 #include <string.h>
 
@@ -16,7 +16,7 @@ void w2c_loadSideExplorationBlock(uint8_t **handle, uint8_t **buffer, const uint
 {
     W2cBridge *b = w2c_bridgeReset();
     *buffer = *handle;
-    w2c_g3NewWorld(b, *buffer, seen, NULL);
+    w2c_bridgeNewWorld(b, *buffer, seen, NULL);
     b->rules.current_side = w2c_bridgeWord(side, 0);
     w2c_loadSideExploration(&b->turn);
 }
@@ -29,7 +29,7 @@ void w2c_saveSideExplorationBlock(uint8_t **handle, uint8_t **buffer, const uint
 {
     W2cBridge *b = w2c_bridgeReset();
     *buffer = *handle;
-    w2c_g3NewWorld(b, *buffer, seen, NULL);
+    w2c_bridgeNewWorld(b, *buffer, seen, NULL);
     b->rules.current_side = w2c_bridgeWord(side, 0);
     w2c_bridgeWords8(b->turn.active, active);
     w2c_bridgeWords8(b->turn.levels, types);
@@ -59,8 +59,8 @@ void w2c_initSeenBlock(uint8_t **handle, uint8_t **buffer, const uint8_t *hidden
     W2cBridge *b = w2c_bridgeReset();
     W2cNewWorld *world;
     *buffer = *handle;
-    world = w2c_g3NewWorld(b, *buffer, seen, NULL);
-    w2c_g3CitiesInN(b, cities, 10); /* the block holds ten records */
+    world = w2c_bridgeNewWorld(b, *buffer, seen, NULL);
+    w2c_bridgeCitiesRawIn(b, 10, cities); /* the block holds ten records */
     b->rules.city_count = w2c_bridgeWord(cityCount, 0);
     b->rules.hidden_map = w2c_bridgeWord(hidden, 0);
     start.turn = &b->turn;
@@ -79,9 +79,9 @@ int16_t w2c_revealComputerSearchStepBlock(int16_t unused, int16_t x, int16_t y, 
     W2cBridge *b = w2c_bridgeReset();
     W2cPoint at = {x, y};
     (void)unused;
-    w2c_bridgeMapIn(b, tiles, 156);
+    w2c_bridgeTilesIn(b, tiles, 156 * W2C_MAP_WIDTH);
     w2c_bridgeClassesIn(b, classes);
-    w2c_g3NewWorld(b, NULL, seen, NULL);
+    w2c_bridgeNewWorld(b, NULL, seen, NULL);
     b->rules.hidden_map = (int16_t)rd(hidden, 0);
     b->selection.status = (int16_t)rd(scan, 0);
     return w2c_revealComputerSearchStep(&b->turn, at);

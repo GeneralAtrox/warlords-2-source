@@ -5,8 +5,7 @@
 #include "pilot_y.h"
 #include "pilot_z.h"
 #include "startup.h"
-#include "image_bridge_g4.h"
-#include "image_bridge_d.h"
+#include "image_bridge.h"
 #include "city_conquest.h"
 
 static uint16_t rd(const uint8_t *b, uint32_t at) { return (uint16_t)(b[at] | b[at + 1] << 8); }
@@ -30,8 +29,8 @@ static int16_t slotValue(const uint8_t *unitRecords, const uint8_t *record, uint
 int16_t w2c_citySackValueBlock(const uint8_t *unitRecords, const uint8_t *cities, int16_t city)
 {
     W2cBridge *b = w2c_bridgeReset();
-    W2cTurn *turn = w2c_g4Turn(b, unitRecords);
-    w2c_g4CitiesIn(b, NULL, cities, 80);
+    W2cTurn *turn = w2c_bridgeCombatTurn(b, unitRecords);
+    w2c_bridgeCombatCitiesIn(b, NULL, cities, 80);
     return w2c_citySackValue(turn, city);
 }
 
@@ -40,8 +39,8 @@ int16_t w2c_citySackValueBlock(const uint8_t *unitRecords, const uint8_t *cities
 int16_t w2c_cityPillageValueBlock(const uint8_t *unitRecords, const uint8_t *cities, int16_t city)
 {
     W2cBridge *b = w2c_bridgeReset();
-    W2cTurn *turn = w2c_g4Turn(b, unitRecords);
-    w2c_g4CitiesIn(b, NULL, cities, 80);
+    W2cTurn *turn = w2c_bridgeCombatTurn(b, unitRecords);
+    w2c_bridgeCombatCitiesIn(b, NULL, cities, 80);
     return w2c_cityPillageValue(turn, city);
 }
 
@@ -140,12 +139,13 @@ void w2c_sackCityBlock(W2cRandom *r, const uint8_t *selected, uint8_t *busy, con
                        const uint8_t *sideTypes, uint8_t *sides, uint8_t *sideWords, uint8_t *loot, const uint8_t *unitRecords,
                        uint8_t *cities)
 {
-    W2cTurn *t = w2c_dLootIn(r, side, sides, sideWords, unitRecords, cities, 80, NULL, loot);
+    W2cBridge *b = w2c_bridgeLootIn(r, side, sides, sideWords, unitRecords, cities, 80, NULL, loot);
+    W2cTurn *t = &b->turn;
     w2c_bridgeWords8(t->levels, sideTypes);
     t->computer->combat->capture_pending = (int16_t)rd(busy, 0);
     w2c_sackCity(t, (int16_t)rd(selected, 0));
     wr(busy, 0, (uint16_t)t->computer->combat->capture_pending);
-    w2c_dLootOut(t, sides, sideWords, cities, 80, loot);
+    w2c_bridgeLootOut(b, sides, sideWords, cities, 80, loot);
 }
 
 /* 1.02 63fa:046b (city_pillage) runs the live w2c_pillageCity the same way. */
@@ -153,10 +153,11 @@ void w2c_pillageCityBlock(W2cRandom *r, const uint8_t *selected, uint8_t *busy, 
                           const uint8_t *sideTypes, uint8_t *sides, uint8_t *sideWords, uint8_t *loot, const uint8_t *unitRecords,
                           uint8_t *cities)
 {
-    W2cTurn *t = w2c_dLootIn(r, side, sides, sideWords, unitRecords, cities, 80, NULL, loot);
+    W2cBridge *b = w2c_bridgeLootIn(r, side, sides, sideWords, unitRecords, cities, 80, NULL, loot);
+    W2cTurn *t = &b->turn;
     w2c_bridgeWords8(t->levels, sideTypes);
     t->computer->combat->capture_pending = (int16_t)rd(busy, 0);
     w2c_pillageCity(t, (int16_t)rd(selected, 0));
     wr(busy, 0, (uint16_t)t->computer->combat->capture_pending);
-    w2c_dLootOut(t, sides, sideWords, cities, 80, loot);
+    w2c_bridgeLootOut(b, sides, sideWords, cities, 80, loot);
 }

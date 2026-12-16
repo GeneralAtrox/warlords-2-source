@@ -1,7 +1,7 @@
 #include "pilot_ab4.h"
 
 #include <string.h>
-#include "image_bridge_g1.h"
+#include "image_bridge.h"
 #include "pilot_n.h"
 #include "recruitment.h"
 #include "turn.h"
@@ -35,9 +35,9 @@ int16_t w2c_doSideProductionBlock(W2cRandom *r, uint8_t **recHandle, uint8_t **r
     int16_t n;
     (void)deltas;
     w2c_openRecordBuffer(recHandle, recPointer);
-    w2c_g1CitiesIn(b, W2C_GAME_CITIES, cities + 2); /* a transfer may name a city past the count */
+    w2c_bridgeCitiesRawIn(b, W2C_GAME_CITIES, cities + 2); /* a transfer may name a city past the count */
     b->rules.city_count = w2c_bridgeWord(cities, 0);
-    w2c_g1TilesIn(b, terrain, W2C_GAME_CELLS);
+    w2c_bridgeTilesIn(b, terrain, W2C_GAME_CELLS);
     w2c_bridgeArmiesIn(b, 1000, armies);
     b->world.army_count = w2c_bridgeWord(armyCount, 0);
     b->world.tile_armies[0] = &untouched; /* stays so when no armies_at_tile call is made */
@@ -59,12 +59,12 @@ int16_t w2c_doSideProductionBlock(W2cRandom *r, uint8_t **recHandle, uint8_t **r
     b->turn.service = sideService;
     n = w2c_doSideProduction(&b->turn);
     b->rules.city_count = W2C_GAME_CITIES;
-    w2c_g1CitiesOut(b, cities + 2);
-    w2c_g1TilesOut(b, terrain, W2C_GAME_CELLS);
+    w2c_bridgeCitiesRawOut(b, b->rules.city_count, cities + 2);
+    w2c_bridgeTilesOut(b, terrain, W2C_GAME_CELLS);
     w2c_bridgeArmiesOut(b, 1000, armies);
     w2c_bridgePut(armyCount, 0, b->world.army_count);
     if (b->world.tile_armies[0] != &untouched)
-        w2c_g1ArmyList(b, list);
+        w2c_bridgeArmyListOut(b, list);
     rec = *recPointer;
     for (int16_t k = 0; k < n && k < 100; ++k) {
         unsigned at = recruits[k].army ? (unsigned)(recruits[k].army - b->armies) * W2C_BRIDGE_ARMY + 0x8880u : 0;

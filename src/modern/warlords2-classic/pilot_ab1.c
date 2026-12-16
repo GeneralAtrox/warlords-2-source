@@ -1,4 +1,4 @@
-#include "image_bridge_g5.h"
+#include "image_bridge.h"
 #include <string.h>
 #include "pilot_ab1.h"
 
@@ -6,7 +6,6 @@
 #include "pilot_n.h"
 #include "pilot_p.h"
 #include "pilot_r.h"
-#include "image_bridge_g3.h"
 #include <string.h>
 
 W2C_CALLEE_HOOK(int16_t, w2c_cityApproachCostBlocksAb1, (int16_t city, int16_t *outX, int16_t *outY, uint8_t *path,
@@ -55,8 +54,8 @@ static uint16_t terrainAt(int16_t x, int16_t y)
    3c04:0x157b and the unit table (6-byte rows) at ds:0x45c4. */
 int16_t w2c_replacementProductionSlotBlock(int16_t city, const uint8_t *cities, const uint8_t *unitTable)
 {
-    W2cG5 *g = w2c_g5Reset();
-    w2c_g5CitiesIn(g, cities, 4);
+    W2cAiImage *g = w2c_bridgeAiReset();
+    w2c_bridgeAiCitiesIn(g, cities, 4);
     memcpy(g->b->traits, unitTable, 174);
     return (int16_t)w2c_replacementProductionSlot(&g->b->turn, city);
 }
@@ -69,7 +68,7 @@ int16_t w2c_visibleNearArmyBlock(int16_t x, int16_t y, const uint8_t *flags)
     W2cPoint tile;
     tile.x = x;
     tile.y = y;
-    w2c_g3VisibilityIn(b, flags);
+    w2c_bridgeVisibilityIn(b, flags);
     return (int16_t)w2c_visibleNearArmy(&b->turn, tile);
 }
 
@@ -89,7 +88,7 @@ int16_t w2c_nearestRegionCityBlock(int16_t x, int16_t y, int16_t region, const u
     memset(rows, 0, sizeof(rows));
     memcpy(rows, terrain, 1900);
     w2c_bridgeCitiesIn(b, cities);
-    w2c_bridgeMapIn(b, rows, 9);
+    w2c_bridgeTilesIn(b, rows, 9 * W2C_MAP_WIDTH);
     w2c_bridgeClassesIn(b, classes);
     start.turn = &b->turn;
     start.cities = b->cities;
@@ -108,7 +107,7 @@ int16_t w2c_selectCityNeighboursBlock(int16_t city, uint8_t *neighbours, uint8_t
     int16_t count = (int16_t)word16(cities, 0), reachable;
 
     w2c_lockPathBuffer(pathReady, pathHandle, pathPointer);
-    w2c_g3CitiesInN(bridge, cities + 2, count);
+    w2c_bridgeCitiesRawIn(bridge, count, cities + 2);
     bridge->rules.city_count = count;
     bridge->movement.weights = (int16_t *)(void *)*pathPointer; /* the path buffer holds the cost words */
     reachable = w2c_selectCityNeighbours(&bridge->movement, city, neighbours, costs);
@@ -208,16 +207,16 @@ int16_t w2c_rerouteCityAssaultBlock(W2cRandom *r, int16_t city, int16_t x, int16
 void w2c_buyFlyingProductionBlock(int16_t city, const uint8_t *side, uint8_t *sides, uint8_t *cities,
                                   const uint8_t *unitTable, uint8_t *ai, const uint8_t *recs)
 {
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     int me = (int)word16(side, 0) & 7;
-    w2c_g5CitiesIn(g, cities, 4);
-    w2c_g5GoldIn(g, sides, 3);
+    w2c_bridgeAiCitiesIn(g, cities, 4);
+    w2c_bridgeAiGoldIn(g, sides, 3);
     memcpy(g->b->traits, unitTable, 174);
     g->ai.unit_records = recs;
-    w2c_g5PlayerIn(g, me, ai);
+    w2c_bridgeAiPlayerIn(g, me, ai);
     g->b->rules.current_side = (int16_t)me;
     w2c_buyFlyingProduction(&g->b->turn, city);
-    w2c_g5PlayerOut(g, me, ai);
-    w2c_g5CitiesOut(g, cities);
-    w2c_g5GoldOut(g, sides, 3);
+    w2c_bridgeAiPlayerOut(g, me, ai);
+    w2c_bridgeAiCitiesOut(g, cities);
+    w2c_bridgeAiGoldOut(g, sides, 3);
 }

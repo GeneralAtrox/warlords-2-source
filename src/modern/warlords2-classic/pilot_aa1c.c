@@ -1,7 +1,7 @@
 #include "pilot_aa1.h"
 #include "pilot_p.h"
 #include "pilot_y.h"
-#include "image_bridge_g4.h"
+#include "image_bridge.h"
 
 /* 1.02 1555:117b (path_trace, generatePath): walks from the move's start to its destination, each step to the
    neighbour with the smallest cost in the weight grid, writing the direction of every step into the path (at most
@@ -78,7 +78,7 @@ void w2c_generatePathBlock(uint8_t *move, uint8_t *path, const uint8_t *randomMa
 
 /* The blocks and scalars the path-finder (1555:000a) reads and writes, as one image of the bridge, and the
    handles and lock cells of the original's memory manager. */
-static void finderImage(W2cG4Image *image, uint8_t **handle[3], uint8_t **lock[3], const W2cAa1Finder *g)
+static void finderImage(W2cMovementImage *image, uint8_t **handle[3], uint8_t **lock[3], const W2cAa1Finder *g)
 {
     handle[0] = g->gridHandle;
     handle[1] = g->terrainHandle;
@@ -131,16 +131,16 @@ int16_t w2c_testMovementBlock(uint8_t *move, uint8_t *path, uint8_t *ready, uint
 {
     W2cBridge *b = w2c_bridgeReset();
     uint8_t **handle[3], **lock[3];
-    W2cG4Image image = {0};
+    W2cMovementImage image = {0};
     W2cMove m;
     int16_t result;
     FINDER(ready, gridHandle, terrainHandle, cacheHandle, cache, grid, terrain, radius, seaPenalty, aiDistance,
            randomMap, startTable, dxTable, dyTable, directions, moveCosts, hiddenMap, seen, side, sideTypes,
            humanOverride, flag1de, marked, tiles, classes, cityCount, cities, fill, dx, dy, portDirs);
     finderImage(&image, handle, lock, &g);
-    w2c_g4In(b, &image);
-    w2c_g4MoveIn(&m, move, path, W2C_PATH_LENGTH);
-    w2c_g4Host(b, &image, handle, lock);
+    w2c_bridgeMovementIn(b, &image);
+    w2c_bridgeMovementMoveIn(&m, move, path, W2C_PATH_LENGTH);
+    w2c_bridgeMovementHost(b, &image, handle, lock);
     result = w2c_testMovement(&b->movement, &m);
     /* The original locks the cache and the weights when it looks in the cache: unless the AI bit is set, and
        only for a target on the map. The host hooks lock the weights and terrain once the grid is built. */
@@ -148,8 +148,8 @@ int16_t w2c_testMovementBlock(uint8_t *move, uint8_t *path, uint8_t *ready, uint
         *lock[2] = *handle[2];
         *lock[0] = *handle[0];
     }
-    w2c_g4Out(b, &image);
-    w2c_g4MoveOut(&m, move, path, W2C_PATH_LENGTH);
+    w2c_bridgeMovementOut(b, &image);
+    w2c_bridgeMovementMoveOut(&m, move, path, W2C_PATH_LENGTH);
     return result;
 }
 
@@ -168,14 +168,14 @@ void w2c_scanThisArmyLocBlock(int16_t distance, int16_t x, int16_t y, int16_t st
 {
     W2cBridge *b = w2c_bridgeReset();
     uint8_t **handle[3], **lock[3];
-    W2cG4Image image = {0};
+    W2cMovementImage image = {0};
     W2cPoint at = {x, y};
     FINDER(ready, gridHandle, terrainHandle, cacheHandle, cache, grid, terrain, radius, seaPenalty, aiDistance,
            randomMap, startTable, dxTable, dyTable, directions, moveCosts, hiddenMap, seen, side, sideTypes,
            humanOverride, flag1de, marked, tiles, classes, cityCount, cities, fill, dx, dy, portDirs);
     finderImage(&image, handle, lock, &g);
-    w2c_g4In(b, &image);
-    w2c_g4Host(b, &image, handle, lock);
+    w2c_bridgeMovementIn(b, &image);
+    w2c_bridgeMovementHost(b, &image, handle, lock);
     w2c_scanThisArmyLoc(&b->movement, distance, at, status, bonus);
-    w2c_g4Out(b, &image);
+    w2c_bridgeMovementOut(b, &image);
 }

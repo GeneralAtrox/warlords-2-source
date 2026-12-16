@@ -4,7 +4,7 @@
 #include "pilot_r.h"
 
 #include <string.h>
-#include "image_bridge_g1.h"
+#include "image_bridge.h"
 #include "turn.h"
 
 W2C_CALLEE_HOOK(int16_t, w2c_cityVisibleAb5, (int16_t mode, int16_t x, int16_t y))
@@ -81,10 +81,10 @@ void w2c_refreshMapOwnersBlock(const uint8_t *armyCount, const uint8_t *armies, 
 {
     W2cBridge *b = w2c_bridgeReset();
     w2c_bridgeArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
-    w2c_g1CitiesIn(b, w2c_bridgeWord(cityCount, 0), cities);
-    w2c_g1TilesIn(b, map, W2C_GAME_CELLS);
+    w2c_bridgeCitiesRawIn(b, w2c_bridgeWord(cityCount, 0), cities);
+    w2c_bridgeTilesIn(b, map, W2C_GAME_CELLS);
     w2c_refreshMapOwners(&b->world);
-    w2c_g1TilesOut(b, map, W2C_GAME_CELLS);
+    w2c_bridgeTilesOut(b, map, W2C_GAME_CELLS);
 }
 
 /* 1.02 828e:04fa (nearest_city): the index of the city nearest (x, y) by map distance (best under 1000), or -1.
@@ -104,7 +104,7 @@ int16_t w2c_getNearestCityAtBlock(int16_t x, int16_t y, int16_t owner, int16_t v
     W2cPoint origin;
     origin.x = x;
     origin.y = y;
-    w2c_g1CitiesIn(b, w2c_bridgeWord(cityCount, 0), cities);
+    w2c_bridgeCitiesRawIn(b, w2c_bridgeWord(cityCount, 0), cities);
     b->rules.hidden_map = w2c_bridgeWord(hiddenMap, 0);
     b->selection.tile_visible = cornerSeen;
     return w2c_getNearestCityAt(&b->turn, origin, owner, visibleOnly);

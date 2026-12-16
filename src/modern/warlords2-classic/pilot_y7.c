@@ -1,7 +1,6 @@
 #include <string.h>
 #include "pilot_y.h"
-#include "image_bridge_g4.h"
-#include "image_bridge_g5.h"
+#include "image_bridge.h"
 W2C_CALLEE(int16_t, w2c_gameTurnNumberBlocks, (void));
 
 W2C_CALLEE(int16_t, w2c_cityAtTileBlocks, (int16_t x, int16_t y));
@@ -23,12 +22,12 @@ int16_t w2c_makeCityRuinsBlock(int16_t x, int16_t y, const uint8_t *cityCount, u
 {
     int16_t si = W2C_CALL(w2c_cityAtTileBlocks)(x, y);
     W2cBridge *b = w2c_bridgeReset();
-    W2cTurn *turn = w2c_g4Turn(b, NULL);
-    w2c_g4CitiesIn(b, cityCount, cities, 10);
-    w2c_bridgeMapIn(b, tiles, W2C_MAP_HEIGHT);
+    W2cTurn *turn = w2c_bridgeCombatTurn(b, NULL);
+    w2c_bridgeCombatCitiesIn(b, cityCount, cities, 10);
+    w2c_bridgeTilesIn(b, tiles, W2C_GAME_CELLS);
     w2c_makeCityRuins(turn, si);
-    w2c_g4CitiesOut(b, cities, 10);
-    w2c_g4TilesOut(b, tiles);
+    w2c_bridgeCombatCitiesOut(b, cities, 10);
+    w2c_bridgeTilesOut(b, tiles, W2C_GAME_CELLS);
     return si;
 }
 
@@ -96,30 +95,30 @@ void w2c_computerProductionBlock(const uint8_t *hidden, const uint8_t *cityCount
                                  const uint8_t *movementWeight, const uint8_t *terrain, const uint8_t *classes,
                                  const uint8_t *links, const uint8_t *recs)
 {
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     int me = (int)rd(side, 0) & 7;
     int count = (int)rd(cityCount, 0);
     (void)timeWeight;
     (void)strengthWeight;
     (void)movementWeight;
-    w2c_g5CitiesRaw(g, cities, 100);
+    w2c_bridgeAiCitiesRaw(g, cities, 100);
     g->b->rules.city_count = (int16_t)(count > 100 ? 100 : count);
-    w2c_g5LinksIn(g, links);
-    w2c_g5CityTiles(g, terrain);
+    w2c_bridgeLinksIn(&g->nw, links, g->records);
+    w2c_bridgeAiCityTiles(g, terrain);
     memcpy(g->b->classes, classes, 16);
-    w2c_g5GoldIn(g, sides, 8);
+    w2c_bridgeAiGoldIn(g, sides, 8);
     memcpy(g->b->traits, traits, 174);
-    w2c_g5WordsIn(g->b->turn.enhanced, enhanced, 8);
-    w2c_g5WordsIn(g->b->turn.economy.income, low, 8);
-    w2c_g5WordsIn(g->b->turn.economy.upkeep, high, 8);
-    w2c_g5PlayerIn(g, me, ai);
+    w2c_bridgeWordsIn(g->b->turn.enhanced, enhanced, 8);
+    w2c_bridgeWordsIn(g->b->turn.economy.income, low, 8);
+    w2c_bridgeWordsIn(g->b->turn.economy.upkeep, high, 8);
+    w2c_bridgeAiPlayerIn(g, me, ai);
     g->ai.unit_records = recs;
     g->b->rules.current_side = (int16_t)me;
     g->b->rules.hidden_map = rd(hidden, 0) != 0;
     g->b->turn.neutral_level = (int16_t)rd(turn, 0);
     g->b->turn.round = (uint16_t)W2C_CALL(w2c_gameTurnNumberBlocks)();
     w2c_computerProduction(&g->b->turn);
-    w2c_g5PlayerOut(g, me, ai);
-    w2c_g5CitiesRawOut(g, cities);
-    w2c_g5GoldOut(g, sides, 8);
+    w2c_bridgeAiPlayerOut(g, me, ai);
+    w2c_bridgeAiCitiesRawOut(g, cities);
+    w2c_bridgeAiGoldOut(g, sides, 8);
 }

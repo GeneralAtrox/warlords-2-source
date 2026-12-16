@@ -1,5 +1,5 @@
 #include "pilot_x2.h"
-#include "image_bridge_g5.h"
+#include "image_bridge.h"
 #include <string.h>
 
 /* 1.02 558d:0851 (check_city_target_diplomacy): whether the computer may attack city `city`. `world` is the block
@@ -12,14 +12,14 @@
 int16_t w2c_mayAttackCityBlock(int16_t city, const uint8_t *currentSide, const uint8_t *present,
                                const uint8_t *world, const uint8_t *ai)
 {
-    uint8_t record[W2C_G5_PLAYER] = {0};
-    W2cG5 *g = w2c_g5Reset();
+    uint8_t record[W2C_AI_PLAYER_BYTES] = {0};
+    W2cAiImage *g = w2c_bridgeAiReset();
     int side = x2Word(currentSide, 0) & 7;
     memcpy(g->b->diplomacy, world, 80); /* owners 8..14 read on into the city count and records */
-    w2c_g5CitiesIn(g, world + 64, city + 1);
-    w2c_g5WordsIn(g->b->turn.active, present, 8);
+    w2c_bridgeAiCitiesIn(g, world + 64, city + 1);
+    w2c_bridgeWordsIn(g->b->turn.active, present, 8);
     memcpy(record, ai, 16);
-    w2c_g5PlayerIn(g, side, record);
+    w2c_bridgeAiPlayerIn(g, side, record);
     g->b->rules.current_side = (int16_t)side;
     return (int16_t)w2c_mayAttackCity(&g->b->turn, city);
 }
@@ -32,14 +32,14 @@ void w2c_registerAssaultLeaderBlock(int16_t group, const int16_t *list, const ui
 {
     /* The original's list keeps -1 holes; the live roster is the same armies packed in the same order. */
     int roster[8], count = 0;
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     for (int k = 0; k < 8; ++k)
         if (list[k] != -1)
             roster[count++] = list[k];
     w2c_bridgeArmiesIn(g->b, 12, armies);
-    w2c_g5PlayerIn(g, 0, ai);
+    w2c_bridgeAiPlayerIn(g, 0, ai);
     w2c_registerAssaultLeader(&g->b->turn, group, roster, count);
-    w2c_g5PlayerOut(g, 0, ai);
+    w2c_bridgeAiPlayerOut(g, 0, ai);
 }
 
 /* 1.02 563e:1251 (prune_assault_leaders): empties the leader slots (+0x28a, four words) of assault group
@@ -47,13 +47,13 @@ void w2c_registerAssaultLeaderBlock(int16_t group, const int16_t *list, const ui
    of byte +0xe) is not group + 1. */
 void w2c_pruneAssaultLeadersBlock(int16_t group, const uint8_t *currentSide, const uint8_t *armies, uint8_t *ai)
 {
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     int side = x2Word(currentSide, 0) & 7;
     w2c_bridgeArmiesIn(g->b, 12, armies);
-    w2c_g5PlayerIn(g, side, ai);
+    w2c_bridgeAiPlayerIn(g, side, ai);
     g->b->rules.current_side = (int16_t)side;
     w2c_pruneAssaultLeaders(&g->b->turn, group);
-    w2c_g5PlayerOut(g, side, ai);
+    w2c_bridgeAiPlayerOut(g, side, ai);
 }
 
 /* 1.02 563e:066d (cancel_assault): gives up assault group `index` (the original takes a second, unused word):
@@ -62,20 +62,20 @@ void w2c_pruneAssaultLeadersBlock(int16_t group, const uint8_t *currentSide, con
 void w2c_cancelAssaultGroupBlock(int16_t index, uint8_t *ai)
 {
     /* The original does not read the city count: every city number names a city. */
-    W2cG5 *g = w2c_g5Reset();
-    w2c_g5PlayerIn(g, 0, ai);
+    W2cAiImage *g = w2c_bridgeAiReset();
+    w2c_bridgeAiPlayerIn(g, 0, ai);
     g->b->rules.city_count = W2C_GAME_CITIES;
     w2c_cancelAssaultGroup(&g->b->turn, index);
-    w2c_g5PlayerOut(g, 0, ai);
+    w2c_bridgeAiPlayerOut(g, 0, ai);
 }
 
 /* 1.02 563e:0607 (abandon_oldest_assaults): cancels the assault group (of the count at +0x24a) with the greatest
    positive signed counter word (+0x24c), the highest index winning no tie; groups with counter 0 are skipped. */
 void w2c_abandonOldestAssaultBlock(uint8_t *ai)
 {
-    W2cG5 *g = w2c_g5Reset();
-    w2c_g5PlayerIn(g, 0, ai);
+    W2cAiImage *g = w2c_bridgeAiReset();
+    w2c_bridgeAiPlayerIn(g, 0, ai);
     g->b->rules.city_count = W2C_GAME_CITIES;
     w2c_abandonOldestAssault(&g->b->turn);
-    w2c_g5PlayerOut(g, 0, ai);
+    w2c_bridgeAiPlayerOut(g, 0, ai);
 }

@@ -118,11 +118,15 @@ void w2c_bridgeArmiesOut(const W2cBridge *b, int16_t count, uint8_t *records)
 
 void w2c_bridgeCitiesIn(W2cBridge *b, const uint8_t *table)
 {
-    int16_t count = w2c_bridgeWord(table, 0);
+    w2c_bridgeCitiesRawIn(b, w2c_bridgeWord(table, 0), table + 2);
+}
+
+void w2c_bridgeCitiesRawIn(W2cBridge *b, int16_t count, const uint8_t *records)
+{
     int n = clamp_count(count, W2C_GAME_CITIES);
     b->rules.city_count = count;
     for (int i = 0; i < n; ++i) {
-        const uint8_t *row = table + 2 + W2C_BRIDGE_CITY * i;
+        const uint8_t *row = records + W2C_BRIDGE_CITY * i;
         W2cCityProduction *q = &b->production[i];
         b->cities[i].position = w2c_bridgePoint(row, 0);
         b->cities[i].owner = row[21];
@@ -144,9 +148,14 @@ void w2c_bridgeCitiesIn(W2cBridge *b, const uint8_t *table)
 
 void w2c_bridgeCitiesOut(const W2cBridge *b, uint8_t *table)
 {
-    int n = clamp_count(b->rules.city_count, W2C_GAME_CITIES);
+    w2c_bridgeCitiesRawOut(b, b->rules.city_count, table + 2);
+}
+
+void w2c_bridgeCitiesRawOut(const W2cBridge *b, int16_t count, uint8_t *records)
+{
+    int n = clamp_count(count, W2C_GAME_CITIES);
     for (int i = 0; i < n; ++i) {
-        uint8_t *row = table + 2 + W2C_BRIDGE_CITY * i;
+        uint8_t *row = records + W2C_BRIDGE_CITY * i;
         const W2cCityProduction *q = &b->production[i];
         w2c_bridgePutPoint(row, 0, b->cities[i].position);
         row[21] = b->cities[i].owner;
@@ -168,11 +177,15 @@ void w2c_bridgeCitiesOut(const W2cBridge *b, uint8_t *table)
 
 void w2c_bridgeSitesIn(W2cBridge *b, const uint8_t *table)
 {
-    int16_t count = w2c_bridgeWord(table, 0);
+    w2c_bridgeSitesRawIn(b, w2c_bridgeWord(table, 0), table + 2);
+}
+
+void w2c_bridgeSitesRawIn(W2cBridge *b, int16_t count, const uint8_t *records)
+{
     int n = clamp_count(count, W2C_GAME_SITES);
     b->world.site_count = count;
     for (int i = 0; i < n; ++i) {
-        const uint8_t *row = table + 2 + W2C_BRIDGE_SITE * i;
+        const uint8_t *row = records + W2C_BRIDGE_SITE * i;
         b->sites[i].position = w2c_bridgePoint(row, 0);
         b->sites[i].type = row[24];
         b->site_contents[i] = row[25];
@@ -246,12 +259,6 @@ void w2c_bridgeSidesOut(const W2cBridge *b, uint8_t *sides)
     }
 }
 
-void w2c_bridgeMapIn(W2cBridge *b, const uint8_t *map, int rows)
-{
-    int n = rows < 0 ? 0 : rows > W2C_MAP_HEIGHT ? W2C_MAP_HEIGHT : rows;
-    for (int i = 0; i < n * W2C_MAP_WIDTH; ++i) b->tiles[i] = (uint16_t)w2c_bridgeWord(map, 2u * (unsigned)i);
-}
-
 void w2c_bridgeClassesIn(W2cBridge *b, const uint8_t *classes)
 {
     memcpy(b->classes, classes, sizeof(b->classes));
@@ -259,10 +266,131 @@ void w2c_bridgeClassesIn(W2cBridge *b, const uint8_t *classes)
 
 void w2c_bridgeWords8(int16_t *out, const uint8_t *words)
 {
-    for (int i = 0; i < 8; ++i) out[i] = w2c_bridgeWord(words, 2u * (unsigned)i);
+    w2c_bridgeWordsIn(out, words, 8);
 }
 
 void w2c_bridgePutWords8(uint8_t *words, const int16_t *in)
 {
-    for (int i = 0; i < 8; ++i) w2c_bridgePut(words, 2u * (unsigned)i, in[i]);
+    w2c_bridgeWordsOut(words, in, 8);
+}
+
+void w2c_bridgeTilesIn(W2cBridge *b, const uint8_t *map, unsigned words)
+{
+    if (words > W2C_GAME_CELLS) words = W2C_GAME_CELLS;
+    for (unsigned i = 0; i < words; ++i) b->tiles[i] = (uint16_t)w2c_bridgeWord(map, 2 * i);
+}
+
+void w2c_bridgeTilesOut(const W2cBridge *b, uint8_t *map, unsigned words)
+{
+    if (words > W2C_GAME_CELLS) words = W2C_GAME_CELLS;
+    for (unsigned i = 0; i < words; ++i) w2c_bridgePut(map, 2 * i, (int16_t)b->tiles[i]);
+}
+
+void w2c_bridgeCarriedIn(W2cBridge *b, const uint8_t *count, const uint8_t *ids, const uint8_t *names)
+{
+    W2cEconomy *e = &b->turn.economy;
+    e->carried_count = w2c_bridgeWord(count, 0);
+    for (int i = 0; i < W2C_BRIDGE_CARRIED; ++i)
+        e->carried[i] = w2c_bridgeWord(ids, 2u * (unsigned)i);
+    memcpy(e->carried_names, names, sizeof(e->carried_names));
+}
+
+void w2c_bridgeCarriedOut(const W2cBridge *b, uint8_t *count, uint8_t *ids, uint8_t *names)
+{
+    const W2cEconomy *e = &b->turn.economy;
+    w2c_bridgePut(count, 0, e->carried_count);
+    for (int i = 0; i < W2C_BRIDGE_CARRIED; ++i)
+        w2c_bridgePut(ids, 2u * (unsigned)i, e->carried[i]);
+    memcpy(names, e->carried_names, sizeof(e->carried_names));
+}
+
+uint16_t w2c_bridgeArmyOffset(const W2cBridge *b, const W2cSelectedArmy *army)
+{
+    return (uint16_t)(0x8880 + (army - b->armies) * W2C_BRIDGE_ARMY);
+}
+
+void w2c_bridgeArmyListOut(const W2cBridge *b, uint8_t *list)
+{
+    for (int i = 0; i < 8; ++i) {
+        const W2cSelectedArmy *a = b->world.tile_armies[i];
+        w2c_bridgePut(list, 4u * (unsigned)i, (int16_t)(a ? w2c_bridgeArmyOffset(b, a) : 0));
+        w2c_bridgePut(list, 4u * (unsigned)i + 2, (int16_t)(a ? 0x1e1d : 0));
+    }
+}
+
+static const uint8_t *visibility_flags;
+
+static int tile_visible(W2cSelection *selection, W2cPoint tile)
+{
+    (void)selection;
+    return (visibility_flags[(unsigned)tile.y * W2C_MAP_WIDTH + (unsigned)tile.x] & 0x20) != 0;
+}
+
+void w2c_bridgeVisibilityIn(W2cBridge *b, const uint8_t *flags)
+{
+    visibility_flags = flags;
+    b->rules.visibility = flags;
+    b->selection.tile_visible = tile_visible;
+}
+
+void w2c_bridgeTraitsIn(W2cBridge *b, const uint8_t *traits)
+{
+    memcpy(b->traits, traits, sizeof(b->traits));
+}
+
+void w2c_bridgeFullArmiesIn(W2cBridge *b, int16_t count, const uint8_t *records)
+{
+    /* The nine owner rows of unit strengths the stack lookup reads; the picked army is not used here. */
+    static const int8_t strengths[9 * W2C_UNIT_TYPES] = {0};
+    b->world.strength = strengths;
+    w2c_bridgeArmiesIn(b, 1000, records);
+    b->world.army_count = count;
+}
+
+W2cNewWorld *w2c_bridgeNewWorld(W2cBridge *b, uint8_t *explored, uint8_t *overlay, uint8_t *fogCache)
+{
+    static W2cNewWorld world;
+    memset(&world, 0, sizeof(world));
+    world.explored = explored;
+    world.overlay = overlay;
+    if (fogCache != NULL)
+        memcpy(world.viewport_dirty, fogCache, sizeof(world.viewport_dirty));
+    b->turn.world_map = &world;
+    return &world;
+}
+
+void w2c_bridgeWordsIn(int16_t *out, const uint8_t *p, int count)
+{
+    for (int i = 0; i < count; ++i) out[i] = w2c_bridgeWord(p, 2u * (unsigned)i);
+}
+
+void w2c_bridgeWordsOut(uint8_t *p, const int16_t *in, int count)
+{
+    for (int i = 0; i < count; ++i) w2c_bridgePut(p, 2u * (unsigned)i, in[i]);
+}
+
+
+/* Five standard producers follow the ordinary city records. */
+enum { WIDE = W2C_GAME_CITIES + 5 };
+static W2cCityProduction wide[WIDE];
+
+void w2c_bridgeWideCitiesIn(W2cBridge *b, const uint8_t *records)
+{
+    w2c_bridgeCitiesRawIn(b, WIDE - W2C_GAME_CITIES, records + (size_t)W2C_GAME_CITIES * W2C_BRIDGE_CITY);
+    memcpy(wide + W2C_GAME_CITIES, b->production, (WIDE - W2C_GAME_CITIES) * sizeof(wide[0]));
+    w2c_bridgeCitiesRawIn(b, W2C_GAME_CITIES, records);
+    memcpy(wide, b->production, W2C_GAME_CITIES * sizeof(wide[0]));
+    b->turn.production = wide;
+}
+
+void w2c_bridgeWideCitiesOut(W2cBridge *b, uint8_t *records)
+{
+    uint8_t *tail = records + (size_t)W2C_GAME_CITIES * W2C_BRIDGE_CITY;
+    int16_t saved = b->rules.city_count;
+    memcpy(b->production, wide, W2C_GAME_CITIES * sizeof(wide[0]));
+    w2c_bridgeCitiesRawOut(b, W2C_GAME_CITIES, records);
+    w2c_bridgeCitiesRawIn(b, WIDE - W2C_GAME_CITIES, tail);
+    memcpy(b->production, wide + W2C_GAME_CITIES, (WIDE - W2C_GAME_CITIES) * sizeof(wide[0]));
+    w2c_bridgeCitiesRawOut(b, WIDE - W2C_GAME_CITIES, tail);
+    b->rules.city_count = saved;
 }

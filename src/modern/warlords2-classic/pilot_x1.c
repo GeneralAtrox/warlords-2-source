@@ -1,7 +1,6 @@
 #include "pilot_x1.h"
 
 #include "path_cache.h"
-#include "image_bridge_g4.h"
 #include "image_bridge.h"
 
 static uint16_t word16(const uint8_t *block, uint16_t at)
@@ -48,7 +47,7 @@ int16_t w2c_terrainCostBlock(const uint8_t *move, int16_t x, int16_t y, int16_t 
                              const uint8_t *table)
 {
     W2cMove m;
-    w2c_g4MoveIn(&m, move, NULL, 0);
+    w2c_bridgeMovementMoveIn(&m, move, NULL, 0);
     return w2c_terrainCost(&m, table[(uint16_t)((uint16_t)(x * 0x9c) + (uint16_t)y)], seaBonus, stop);
 }
 
@@ -65,7 +64,7 @@ int16_t w2c_generateCostingBlock(const uint8_t *move, int16_t budget, uint8_t *c
     W2cMove m;
     *costPointer = *costHandle;
     *mapPointer = *mapHandle;
-    w2c_g4MoveIn(&m, move, path, 104);
+    w2c_bridgeMovementMoveIn(&m, move, path, 104);
     return w2c_generateCosting(&m, *mapPointer, budget, costs);
 }
 

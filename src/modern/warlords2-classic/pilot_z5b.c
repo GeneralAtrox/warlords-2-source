@@ -1,4 +1,4 @@
-#include "image_bridge_g5.h"
+#include "image_bridge.h"
 #include "pilot_z.h"
 #include "pilot_z5.h"
 #include "pilot_zw.h"
@@ -16,16 +16,16 @@ W2C_CALLEE_HOOK(void, w2c_sendArmyHomeBlocks, (int16_t army))
 void w2c_initComputerPlayerBlock(W2cRandom *r, int16_t player, uint8_t *ai, const uint8_t *cities,
                                  const uint8_t *flags, const uint8_t *modes)
 {
-    W2cG5 *g = w2c_g5Reset();
-    w2c_g5CitiesIn(g, cities, 100);
-    w2c_g5PlayerIn(g, player, ai);
+    W2cAiImage *g = w2c_bridgeAiReset();
+    w2c_bridgeAiCitiesIn(g, cities, 100);
+    w2c_bridgeAiPlayerIn(g, player, ai);
     g->ai.random = r;
     g->b->rules.hidden_map = zWord(flags, 0) != 0;
     g->ai.distribute_cities = zSWord(flags, 4);
     g->ai.personality[player] = zSWord(modes, (uint16_t)(player * 2));
     g->b->turn.levels[player] = zSWord(modes, (uint16_t)(0x10 + player * 2));
     w2c_initComputerPlayer(&g->b->turn, player);
-    w2c_g5PlayerOut(g, player, ai);
+    w2c_bridgeAiPlayerOut(g, player, ai);
 }
 
 /* 1.02 5ad0:0284 (ai_phase_move_search): notes whether a city of the side has AI status 7, clears the scout

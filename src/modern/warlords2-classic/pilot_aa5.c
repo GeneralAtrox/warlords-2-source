@@ -1,5 +1,5 @@
 #include "pilot_aa5.h"
-#include "image_bridge_b.h"
+#include "image_bridge.h"
 
 W2C_CALLEE_HOOK(int16_t, w2c_citySackValueBlocksaa5, (int16_t city))
 W2C_CALLEE_HOOK(void, w2c_beingSackedBlocksaa5, (int16_t city))
@@ -182,15 +182,15 @@ int16_t w2c_findEnemyStrongholdBlock(W2cRandom *r, int16_t opponent, const uint8
    taking cost + link cost when new or cheaper, until a scan expands nothing. */
 void w2c_traceAssaultRoutesBlock(int16_t origin, const uint8_t *cityCount, uint8_t *routes, const uint8_t *nbr)
 {
-    W2cG5 *g = w2c_g5Reset();
+    W2cAiImage *g = w2c_bridgeAiReset();
     W2cAssaultRoutes live;
     int16_t count = (int16_t)aa5Word(cityCount, 0);
     g->records = count < 0 ? 0 : count > W2C_GAME_CITIES ? W2C_GAME_CITIES : count;
     g->b->rules.city_count = count;
-    w2c_g5LinksIn(g, nbr);
-    w2c_bRoutesIn(&live, routes);
+    w2c_bridgeLinksIn(&g->nw, nbr, g->records);
+    w2c_bridgeRoutesIn(&live, routes);
     w2c_traceAssaultRoutes(&g->b->turn, origin, &live);
-    w2c_bRoutesOut(&live, routes, g->records);
+    w2c_bridgeRoutesOut(&live, routes, g->records);
 }
 
 /* 1.02 5f19:09ca (FUN_5f19_09ca): for assault plan `slot` (0x5c-byte records from AI +0x24c; opponent word +0x24e,
@@ -198,9 +198,9 @@ void w2c_traceAssaultRoutesBlock(int16_t origin, const uint8_t *cityCount, uint8
    objective city has that belong to the opponent. */
 void w2c_planAssaultMarchBlock(int16_t slot, uint8_t *ai, const uint8_t *cities, const uint8_t *nbr)
 {
-    W2cG5 *g = w2c_bPlayerIn(0, ai, 0x3c0);
-    w2c_g5CitiesIn(g, cities, 8);
-    w2c_g5LinksIn(g, nbr);
+    W2cAiImage *g = w2c_bridgeAssaultPlayerIn(0, ai, 0x3c0);
+    w2c_bridgeAiCitiesIn(g, cities, 8);
+    w2c_bridgeLinksIn(&g->nw, nbr, g->records);
     w2c_planAssaultMarch(&g->b->turn, slot);
-    w2c_bPlayerOut(g, 0, ai, 0x3c0);
+    w2c_bridgeAssaultPlayerOut(g, 0, ai, 0x3c0);
 }

@@ -129,17 +129,7 @@ int w2c_selectArmyGroup(W2cTurn *t, W2cSelectedArmy *leader)
         }
     }
     w2c_stackMovementMode(t);
-    if (s->multiple) {
-        for (int i = 1; i < n; ++i) {
-            W2cSelectedArmy *a = s->armies[i];
-            int j = i;
-            while (j && grade(t, s->armies[j - 1]) < grade(t, a)) {
-                s->armies[j] = s->armies[j - 1];
-                --j;
-            }
-            s->armies[j] = a;
-        }
-    }
+    w2c_sortCurrentStackByRank(t);
     w2c_activateSelectedArmies(t, 1);
     return 1;
 }

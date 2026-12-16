@@ -92,7 +92,9 @@ void w2c_arrangeGroupPortraitsBlock(int16_t sort, const uint8_t *count, const ui
     p.count = (int16_t)word16(count, 0);
     p.first_selected = (int16_t)word16(panel, 0);
     for (int i = 0; i < 8; ++i) {
-        p.army[i] = &b->armies[armyOffset(panel + 0x32 + 4 * i) / W2C_BRIDGE_ARMY];
+        p.army[i] = word16(panel, (uint16_t)(0x32 + 4 * i)) || word16(panel, (uint16_t)(0x34 + 4 * i))
+                        ? &b->armies[armyOffset(panel + 0x32 + 4 * i) / W2C_BRIDGE_ARMY]
+                        : NULL;
         p.border[i] = (int16_t)word16(panel, (uint16_t)(2 + 2 * i));
         p.selected[i] = (int16_t)word16(panel, (uint16_t)(0x12 + 2 * i));
         p.group[i] = (int16_t)word16(panel, (uint16_t)(0x22 + 2 * i));
@@ -100,7 +102,7 @@ void w2c_arrangeGroupPortraitsBlock(int16_t sort, const uint8_t *count, const ui
     w2c_arrangeGroupPortraits(&b->turn, &p, sort);
     put16(panel, 0, (uint16_t)p.first_selected);
     for (int i = 0; i < 8; ++i) {
-        put16(panel, (uint16_t)(0x32 + 4 * i), w2c_bridgeArmyOffset(b, p.army[i]));
+        put16(panel, (uint16_t)(0x32 + 4 * i), p.army[i] ? w2c_bridgeArmyOffset(b, p.army[i]) : 0);
         put16(panel, (uint16_t)(2 + 2 * i), (uint16_t)p.border[i]);
         put16(panel, (uint16_t)(0x12 + 2 * i), (uint16_t)p.selected[i]);
         put16(panel, (uint16_t)(0x22 + 2 * i), (uint16_t)p.group[i]);

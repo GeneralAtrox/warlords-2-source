@@ -4,6 +4,7 @@
 
 #include "pilot_c.h"
 #include "pilot_r.h"
+#include "pilot_h.h"
 #include "pilot_z.h"
 #include "pilot_z2.h"
 
@@ -71,7 +72,7 @@ int16_t w2c_selectArmyGroupBlock(uint8_t *army, uint8_t *armies, const uint8_t *
     }
     *leader = armies + (uint16_t)(best * 0x16);
     W2C_CALL(w2c_stackMovementModeBlocksab7)();
-    w2c_sortCurrentStackByRank(twoMarked, state, armies, types);
+    w2c_sortCurrentStackByRankBlock(twoMarked, state, armies, types);
     W2C_CALL(w2c_clearSelectionMarksBlocksab7)();
     W2C_CALL(w2c_hideStackMarkerBlocksab7)();
     W2C_CALL(w2c_refreshSelectionBlocksab7)(1);

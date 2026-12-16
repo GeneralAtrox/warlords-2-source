@@ -31,8 +31,6 @@ W2C_CALLEE(void, w2c_listCarriedItemsBlocks, (int16_t mode, int16_t a, int16_t b
 #define W2C_ROLL(r, count, faces, adjustment) w2c_dice(r, count, faces, adjustment)
 #endif
 
-void w2c_sortCurrentStackByRank(const uint8_t *twoMarked, uint8_t *state, const uint8_t *armies,
-                                const uint8_t *typeTable);
 int16_t w2c_recordBufferLastByte(uint8_t **handle, uint8_t **pointer);
 void w2c_lockPathBuffer(const uint8_t *ready, uint8_t **handle, uint8_t **pointer);
 int16_t w2c_advisorSimulateWins(int16_t x, int16_t y, const uint8_t *result);

@@ -11,12 +11,6 @@ static void put16(uint8_t *p, uint16_t at, uint16_t v)
     p[(uint16_t)(at + 1)] = (uint8_t)(v >> 8);
 }
 
-/* 1b62:0024 - offset of an army-type record in the data segment: 29 bytes each from 0x60b, type 15 sits at 0x6f3. */
-int w2c_armyTypeRecordOffset(int type)
-{
-    return (int16_t)type == 15 ? 0x6f3 : (int16_t)((int16_t)type * 0x1d + 0x60b);
-}
-
 /* 1b62:0906 - tag byte of an 8-byte record (signed, byte +5), or 0xff when its first two words are both zero. */
 int w2c_signedTagOrEmpty(const uint8_t *record)
 {

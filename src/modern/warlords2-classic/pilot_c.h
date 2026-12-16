@@ -3,8 +3,8 @@
 
 #include <stdint.h>
 #include "random.h"
+#include "groups.h" /* w2c_armyTypeRecordOffset (1b62:0024) is live */
 
-int w2c_armyTypeRecordOffset(int type);
 int w2c_signedTagOrEmpty(const uint8_t *record);
 void w2c_setSideTypesFromFlag(const uint8_t *side_present, uint8_t *side_types, int16_t flag);
 int w2c_armyIndexFromFarPointer(const uint8_t *army_count, uint16_t offset, uint16_t segment, uint16_t army_segment);

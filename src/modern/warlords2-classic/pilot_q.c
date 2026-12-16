@@ -11,15 +11,6 @@ static void wr16(uint8_t *p, uint16_t at, uint16_t v)
     p[(uint16_t)(at + 1)] = (uint8_t)(v >> 8);
 }
 
-/* 1.02 1b62:09ec (FUN_1b62_09ec): sorts the 8 far army pointers at ds:0x5e1e by rank. That list is the 32 bytes at
-   +0x20 of the block at ds:0x5dfe (the marked-pointer state), so it is sortArmyPointersByRank (1b62:0a03) on
-   state+0x20 with that same state. */
-void w2c_sortStackArmyListByRank(int16_t count, int16_t preferMarked, uint8_t *state, const uint8_t *twoMarked,
-                                 const uint8_t *armies, const uint8_t *typeTable)
-{
-    w2c_sortArmyPointersByRank(count, state + 0x20, preferMarked, state, twoMarked, armies, typeTable);
-}
-
 /* 1.02 4fef:0f72 (FUN_4fef_0f72): 1 when the neighbour blocked-mask of map tile (x, y) (4fef:0c9d) maps, through
    the signed byte table at workspace +0x264, to a 4-byte entry at +0x4e4 whose first word is 0x24, 0x20, 0x26 or
    0x28. workspace is the block the far pointer at 451b:002a points at; offsets are 16-bit as in the original. */

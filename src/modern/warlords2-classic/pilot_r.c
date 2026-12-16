@@ -34,17 +34,6 @@ static void put16(uint8_t *block, uint16_t at, uint16_t value)
     block[(uint16_t)(at + 1)] = (uint8_t)(value >> 8);
 }
 
-/* 1.02 1b62:09ce (FUN_1b62_09ce): when the word at ds:0x2bda is set, sorts the current stack's army list
-   (the pointers at ds:0x5e3e, count at ds:0x5dfe) by rank without preferring marked ones. state is the block at
-   ds:0x5dfe, the list inside it at +0x40. */
-void w2c_sortCurrentStackByRank(const uint8_t *twoMarked, uint8_t *state, const uint8_t *armies,
-                                const uint8_t *typeTable)
-{
-    if (word16(twoMarked, 0) != 0)
-        w2c_sortArmyPointersByRank((int16_t)word16(state, 0), state + 0x40, 0, state, twoMarked, armies,
-                                   typeTable);
-}
-
 /* 1.02 6f8c:07e5 (FUN_6f8c_07e5): opens the record buffer (handle ds:0xe4c, far pointer ds:0x4464) and returns
    its last byte (+0x320) as a signed byte. */
 int16_t w2c_recordBufferLastByte(uint8_t **handle, uint8_t **pointer)

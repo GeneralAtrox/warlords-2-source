@@ -4,6 +4,7 @@
 
 #include "pilot_c.h"
 #include "pilot_q.h"
+#include "pilot_h.h"
 #include "pilot_xh.h"
 
 static uint16_t word16(const uint8_t *block, uint16_t at)
@@ -117,7 +118,7 @@ void w2c_openGroupPanelBlock(const uint8_t *twoMarked, uint8_t *state, uint8_t *
     current = armyOffset(state + 0x64);
     W2C_CALL(w2c_armiesAtTileBlocksx5)((int16_t)word16(armies, current), (int16_t)word16(armies, (uint16_t)(current + 2)),
                                        &count);
-    w2c_sortStackArmyListByRank(count, 0, state, twoMarked, armies, types);
+    w2c_sortStackArmyListByRankBlock(count, 0, state, twoMarked, armies, types);
     for (i = 0; i < count; i++) {
         const uint8_t *entry = state + 0x20 + 4 * i;
         int16_t selected = 0;

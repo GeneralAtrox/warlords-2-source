@@ -1,4 +1,6 @@
 #include "pilot_h.h"
+#include "image_bridge.h"
+#include "groups.h"
 
 /* The original data is little-endian 16-bit words in byte blocks with its own layout. */
 static uint16_t get16(const uint8_t *p, uint16_t at) { return (uint16_t)(p[at] | p[(uint16_t)(at + 1)] << 8); }
@@ -67,67 +69,94 @@ void w2c_markStackArmyPointers(const uint8_t *sides, const uint8_t *armies, uint
     put16(state, 0x66, get16(state, 0x42));
 }
 
-/* Army record a far pointer in the list points at; the pointers all point into the block of 22-byte army records
-   that starts at offset 0x8880 of the army segment. */
-static const uint8_t *armyRecord(const uint8_t *armies, const uint8_t *list, int i)
+/* The armies the far pointers name: one bridge army for each distinct offset (the lists hold the one army segment),
+   loaded from armies + offset - 0x8880 as the original reads it, whatever its alignment. */
+typedef struct {
+    W2cBridge *b;
+    const uint8_t *armies;
+    uint16_t offset[32];
+    int n;
+} HPointers;
+
+static W2cSelectedArmy *hArmy(HPointers *p, const uint8_t *far)
 {
-    return armies + (uint16_t)(get16(list, (uint16_t)(i * 4)) - 0x8880);
+    uint16_t offset = get16(far, 0);
+    for (int i = 0; i < p->n; ++i)
+        if (p->offset[i] == offset)
+            return &p->b->armies[i];
+    p->offset[p->n] = offset;
+    w2c_bridgeArmyIn(&p->b->armies[p->n], p->armies + (uint16_t)(offset - 0x8880));
+    return &p->b->armies[p->n++];
 }
 
-/* True when the pointer at position i has to move above the one before it: higher rank byte (+0x11) first, a lower
-   one only when position i is marked and prefer_marked is set; on equal rank the larger signed table byte of the
-   army type (+4) wins. */
-static int mustMoveUp(const uint8_t *list, const uint8_t *armies, const uint8_t *type_table, const int *marked,
-                      int prefer_marked, int row, int i)
+static void hPut(const HPointers *p, uint8_t *far, const W2cSelectedArmy *army)
 {
-    const uint8_t *cur = armyRecord(armies, list, i), *prev = armyRecord(armies, list, i - 1);
-    if (cur[0x11] < prev[0x11] && marked[i] && prefer_marked)
-        return 1;
-    if (cur[0x11] > prev[0x11])
-        return 1;
-    if (cur[0x11] != prev[0x11])
-        return 0;
-    int8_t cur_value = (int8_t)type_table[(uint16_t)(row * 0x1d + (int8_t)cur[4])];
-    int8_t prev_value = (int8_t)type_table[(uint16_t)(row * 0x1d + (int8_t)prev[4])];
-    return cur_value > prev_value;
+    put16(far, 0, p->offset[army - p->b->armies]);
 }
 
-/* 1b62:0a03 (FUN_1b62_0a03) - insertion sort of count far pointers to army records by rank (see mustMoveUp). A
-   pointer is marked when it equals one of the state table's first get16(state, 0) pointers (only while
-   two_marked is set) or the single pointer at +0x64 (state is the block at ds:0x5dfe, see
-   w2c_markStackArmyPointers). The row of the type table (29 bytes each, at ds 0x60b) is the first record's
-   byte +5, 8 for 15. */
-void w2c_sortArmyPointersByRank(int16_t count, uint8_t *list, int16_t prefer_marked, const uint8_t *state,
-                                const uint8_t *two_marked, const uint8_t *armies, const uint8_t *type_table)
+static int hCount(int16_t count)
 {
-    int marked[8] = {0};
-    int row = 0;
-    for (int i = 0; i < count; ++i) {
-        marked[i] = 0;
-        for (int j = 0; j < (int16_t)get16(state, 0) && get16(two_marked, 0) != 0; ++j)
-            if (get16(list, (uint16_t)(i * 4 + 2)) == get16(state, (uint16_t)(0x42 + j * 4)) &&
-                get16(list, (uint16_t)(i * 4)) == get16(state, (uint16_t)(0x40 + j * 4))) {
-                marked[i] = 1;
-                break;
-            }
-        if (get16(list, (uint16_t)(i * 4 + 2)) == get16(state, 0x66) && get16(list, (uint16_t)(i * 4)) == get16(state, 0x64))
-            marked[i] = 1;
-    }
-    if (count > 0) {
-        row = (int8_t)armyRecord(armies, list, 0)[5];
-        if (row == 0xf)
-            row = 8;
-    }
-    for (int i = 1; i < count; ++i) {
-        if (!mustMoveUp(list, armies, type_table, marked, prefer_marked, row, i))
-            continue;
-        for (int d = i; d > 0 && mustMoveUp(list, armies, type_table, marked, prefer_marked, row, d); --d)
-            for (int k = 0; k < 4; ++k) {
-                uint8_t t = list[d * 4 + k];
-                list[d * 4 + k] = list[(d - 1) * 4 + k];
-                list[(d - 1) * 4 + k] = t;
-            }
-    }
+    return count < 0 ? 0 : count > 8 ? 8 : count;
+}
+
+/* The selection in the state block at ds:0x5dfe (group count +0, selected list +0x40 read only with two or more
+   selected, current army +0x64), the mode word at ds:0x2bda and the unit-strength rows (3c04:0x60b). */
+static void hLoad(HPointers *p, const uint8_t *state, const uint8_t *two_marked, const uint8_t *armies,
+                  const uint8_t *type_table)
+{
+    W2cBridge *b = w2c_bridgeReset();
+    W2cSelection *s = &b->selection;
+    p->b = b;
+    p->armies = armies;
+    p->n = 0;
+    b->world.strength = (const int8_t *)type_table;
+    b->world.group_count = (int16_t)get16(state, 0);
+    s->multiple = (int16_t)get16(two_marked, 0);
+    if (s->multiple)
+        for (int j = 0; j < hCount(b->world.group_count); ++j)
+            s->armies[j] = hArmy(p, state + 0x40 + 4 * j);
+    s->leader = hArmy(p, state + 0x64);
+}
+
+/* 1.02 1b62:0a03: the live w2c_sortArmyPointersByRank on count far pointers in list. */
+void w2c_sortArmyPointersByRankBlock(int16_t count, uint8_t *list, int16_t prefer_marked, const uint8_t *state,
+                                     const uint8_t *two_marked, const uint8_t *armies, const uint8_t *type_table)
+{
+    HPointers p;
+    W2cSelectedArmy *sorted[8] = {0};
+    int n = hCount(count);
+    hLoad(&p, state, two_marked, armies, type_table);
+    for (int i = 0; i < n; ++i)
+        sorted[i] = hArmy(&p, list + 4 * i);
+    w2c_sortArmyPointersByRank(&p.b->turn, sorted, n, prefer_marked);
+    for (int i = 0; i < n; ++i)
+        hPut(&p, list + 4 * i, sorted[i]);
+}
+
+/* 1.02 1b62:09ec: the live w2c_sortStackArmyListByRank on the tile list at ds:0x5e1e (state +0x20). */
+void w2c_sortStackArmyListByRankBlock(int16_t count, int16_t preferMarked, uint8_t *state, const uint8_t *twoMarked,
+                                      const uint8_t *armies, const uint8_t *typeTable)
+{
+    HPointers p;
+    int n = hCount(count);
+    hLoad(&p, state, twoMarked, armies, typeTable);
+    for (int i = 0; i < n; ++i)
+        p.b->world.tile_armies[i] = hArmy(&p, state + 0x20 + 4 * i);
+    w2c_sortStackArmyListByRank(&p.b->turn, n, preferMarked);
+    for (int i = 0; i < n; ++i)
+        hPut(&p, state + 0x20 + 4 * i, p.b->world.tile_armies[i]);
+}
+
+/* 1.02 1b62:09ce: the live w2c_sortCurrentStackByRank on the selected list at ds:0x5e3e (state +0x40). */
+void w2c_sortCurrentStackByRankBlock(const uint8_t *twoMarked, uint8_t *state, const uint8_t *armies,
+                                     const uint8_t *typeTable)
+{
+    HPointers p;
+    hLoad(&p, state, twoMarked, armies, typeTable);
+    w2c_sortCurrentStackByRank(&p.b->turn);
+    if (p.b->selection.multiple)
+        for (int j = 0; j < hCount(p.b->world.group_count); ++j)
+            hPut(&p, state + 0x40 + 4 * j, p.b->selection.armies[j]);
 }
 
 /* 484e:0aed (diplomatic_rating) - list the sides whose present word (ds 0x137, 8 words) is set into sides, store

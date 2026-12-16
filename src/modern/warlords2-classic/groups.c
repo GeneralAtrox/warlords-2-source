@@ -31,9 +31,11 @@ static void sort_tile_portraits(W2cTurn *turn, int count)
     }
 }
 
-static void w2c_arrangeGroupPortraits(W2cTurn *turn, W2cGroupPanel *panel, int sort)
+void w2c_arrangeGroupPortraits(W2cTurn *turn, W2cGroupPanel *panel, int sort)
 {
     int side = turn->world->selection->movement->search->current_side;
+    if (side == 15)
+        side = 8;
     if (sort) {
         for (int i = 1; i < panel->count; ++i) {
             W2cSelectedArmy *a = panel->army[i];

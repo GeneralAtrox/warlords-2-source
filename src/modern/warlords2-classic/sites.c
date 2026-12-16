@@ -95,7 +95,7 @@ static void lose_ruin_hero(W2cTurn *turn, W2cCombat *combat, int side, int hero_
     w2c_recordBattleHistory(turn, side, 1, -2, 0, combat->heroes->name[hero->experience]);
     int16_t *losses = combat->losses[side][side];
     losses[2] = (int16_t)(uint16_t)(losses[2] + 1U);
-    w2c_listHeroInventory(turn, hero_index, 0);
+    w2c_listHeroItems(turn, hero_index, 0);
     for (int i = 0; i < turn->economy.carried_count; ++i)
         if (turn->economy.carried[i] < 8)
             losses[4] = (int16_t)(uint16_t)(losses[4] + 1U);

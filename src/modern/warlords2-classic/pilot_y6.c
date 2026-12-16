@@ -3,28 +3,39 @@
 #include "image_bridge.h"
 #include "startup.h"
 #include "turn.h"
+#include "hero_inventory.h"
 
 W2C_CALLEE(int16_t, w2c_diceBlocks, (int16_t count, int16_t faces, int16_t adjustment));
 
 static uint16_t rd(const uint8_t *b, uint32_t at) { return (uint16_t)(b[at] | b[at + 1] << 8); }
 static void wr(uint8_t *b, uint32_t at, uint16_t v) { b[at] = (uint8_t)v; b[at + 1] = (uint8_t)(v >> 8); }
 
-/* 1.02 7563:08c7 (FUN_7563_08c7): `index` >= 0: site record `index` (0x1d bytes from 3c04:0xcff) gets state 3 and,
-   when `rec` is the army record number s of the army block (the last such s, scanning from the army count down), s in
-   its word +1. For an index below 8 the tile (words +0, +2 of `rec`) loses bit 6 of its seen byte. */
+/* 1.02 7563:08c7 (FUN_7563_08c7): the live w2c_pickUpHeroItem. sites is the item table from its location byte
+   (3c04:0xcff, records of 0x1d bytes: location +0, carrier word +1); rec the holder's far pointer, an army record
+   of the block when it lies on one; seen the overlay at 29d9:0. */
 void w2c_pickUpHeroItemBlock(const uint8_t *rec, int16_t index, const uint8_t *armies, const uint8_t *armyCount,
                              uint8_t *sites, uint8_t *seen)
 {
+    W2cBridge *b = w2c_bridgeReset();
+    W2cSelectedArmy other;
+    const W2cSelectedArmy *holder = &other;
+    uintptr_t at = (uintptr_t)rec - (uintptr_t)armies;
+    memset(&other, 0, sizeof(other));
+    other.position.x = (int16_t)rd(rec, 0);
+    other.position.y = (int16_t)rd(rec, 2);
+    w2c_bridgeFullArmiesIn(b, (int16_t)rd(armyCount, 0), armies);
+    if ((uintptr_t)rec >= (uintptr_t)armies && at < 1000u * W2C_BRIDGE_ARMY && at % W2C_BRIDGE_ARMY == 0)
+        holder = &b->armies[at / W2C_BRIDGE_ARMY];
+    for (int i = 0; i < 10; ++i) {
+        b->items[i].location = (int8_t)sites[i * 0x1d];
+        b->items[i].carrier = (int16_t)rd(sites, (uint32_t)(i * 0x1d + 1));
+    }
+    w2c_bridgeNewWorld(b, NULL, seen, NULL);
+    w2c_pickUpHeroItem(&b->turn, holder, index);
     if (index < 0)
         return;
-    sites[(uint16_t)(index * 0x1d)] = 3;
-    for (int16_t si = (int16_t)rd(armyCount, 0); si-- > 0;)
-        if (rec == armies + si * 0x16) {
-            wr(sites, (uint16_t)(index * 0x1d + 1), (uint16_t)si);
-            break;
-        }
-    if (index < 8)
-        seen[(uint16_t)(rd(rec, 2) * 0x70 + rd(rec, 0))] &= 0xbf;
+    sites[(uint16_t)(index * 0x1d)] = (uint8_t)b->items[index].location;
+    wr(sites, (uint16_t)(index * 0x1d + 1), (uint16_t)b->items[index].carrier);
 }
 
 /* 1.02 66d4:091e (mark_rich_sites): site records (0x1f bytes from 3c04:0x829) get flag word +3 = 0 and word +5 = 0xff

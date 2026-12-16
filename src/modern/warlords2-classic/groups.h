@@ -13,6 +13,8 @@ typedef struct {
 } W2cGroupPanel;
 
 void w2c_openGroupPanel(W2cTurn *turn, W2cGroupPanel *panel);
+/* 1.02 89e0:17e7: sorts the rows (sort set), then sets the borders and the first selected row. */
+void w2c_arrangeGroupPortraits(W2cTurn *turn, W2cGroupPanel *panel, int sort);
 void w2c_joinTileGroups(W2cTurn *turn, W2cGroupPanel *panel);
 void w2c_splitTileGroups(W2cTurn *turn, W2cGroupPanel *panel);
 void w2c_toggleGroupArmy(W2cTurn *turn, W2cGroupPanel *panel, int slot);

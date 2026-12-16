@@ -80,7 +80,7 @@ static void refresh_hero_menu(Board *b)
             char label[64];
             snprintf(label, sizeof(label), "Hero %d", hero);
             AppendMenuA(b->hero_menu, MF_POPUP, (UINT_PTR)menu, label);
-            w2c_listHeroInventory(t, hero, 1);
+            w2c_listHeroItems(t, hero, 1);
             for (int j = 0; j < inventory->carried_count; ++j) {
                 unsigned item = inventory->carried[j];
                 int on_ground = inventory->items[item].location == 1;

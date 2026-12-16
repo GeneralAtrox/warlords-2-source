@@ -23,7 +23,7 @@ void w2c_clearSingleArmyGroups(W2cTurn *t)
     }
 }
 
-static W2cSelectedArmy *w2c_findNextAvailableArmy(W2cTurn *turn)
+W2cSelectedArmy *w2c_findNextAvailableArmy(W2cTurn *turn)
 {
     W2cArmyWorld *world = turn->world;
     int side = world->selection->movement->search->current_side;

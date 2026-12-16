@@ -139,7 +139,7 @@ int w2c_orderHero(W2cTurn *t, int hero, W2cHeroOrder order, int item)
     if (order == W2C_HERO_PLANT)
         return w2c_plantStandard(t, hero);
     if (order == W2C_HERO_TAKE)
-        changed = w2c_pickUpHeroItem(t, hero, item);
+        changed = w2c_takeHeroItem(t, hero, item);
     else
         changed = w2c_dropHeroItem(t, hero, item);
     if (changed && s->leader) {

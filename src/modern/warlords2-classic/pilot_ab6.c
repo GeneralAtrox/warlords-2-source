@@ -2,6 +2,7 @@
 #include "pilot_y.h"
 #include <string.h>
 #include "image_bridge.h"
+#include "new_world.h"
 
 W2C_CALLEE_HOOK(uint32_t, w2c_getStringBlocksab6, (int16_t group, int16_t index))
 W2C_CALLEE_HOOK(void, w2c_showMessageBlocksab6, (uint32_t text, int16_t extra))
@@ -10,23 +11,16 @@ W2C_CALLEE_HOOK(void, w2c_showMessageBlocksab6, (uint32_t text, int16_t extra))
 
 static uint16_t rd(const uint8_t *b, uint32_t at) { return (uint16_t)(b[at] | b[at + 1] << 8); }
 
-/* 1.02 8611:1055 (FUN_8611_1055): mask of the eight neighbours of tile (x, y) (offset words at ds:0x2efa / 0x2f0a).
-   A neighbour off the map adds edge << direction; one whose seen byte lacks bit 7 (word ds:0x3254 set) or bit 5
-   (clear) adds 1 << direction. */
+/* 1.02 8611:1055 (FUN_8611_1055): the live w2c_hiddenNeighbourMask with the caller's edge value. The neighbour
+   offsets are the original's direction tables (ds:0x2efa / 0x2f0a, the same as w2c_lordsCurmv0's); the seen byte's
+   bit 7 (word ds:0x3254 set) or bit 5 (clear) shows a tile. */
 int16_t w2c_hiddenNeighbourMaskEdgeBlock(int16_t x, int16_t y, int16_t edge, const uint8_t *flag, const uint8_t *dx,
                                          const uint8_t *dy, const uint8_t *seen)
 {
-    uint16_t mask = 0;
-    int shift = rd(flag, 0) != 0 ? 7 : 5;
-    for (int d = 0; d < 8; ++d) {
-        int16_t cx = (int16_t)(x + (int16_t)rd(dx, (uint32_t)d * 2));
-        int16_t cy = (int16_t)(y + (int16_t)rd(dy, (uint32_t)d * 2));
-        if (cx < 0 || cy < 0 || cx >= COLS || cy >= 0x9c)
-            mask |= (uint16_t)((uint16_t)edge << d);
-        else if (!((seen[cy * COLS + cx] >> shift) & 1))
-            mask |= (uint16_t)(1u << d);
-    }
-    return (int16_t)mask;
+    W2cPoint tile = {x, y};
+    (void)dx;
+    (void)dy;
+    return w2c_hiddenNeighbourMask(seen, tile, rd(flag, 0) != 0, edge);
 }
 
 /* 1.02 8611:175c (FUN_8611_175c): with the hidden map on (word 3c04:0x124), looks at every city whose tile class is

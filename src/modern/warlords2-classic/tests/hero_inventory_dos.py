@@ -52,7 +52,7 @@ def verify(d, lib, r, world, combat, snapshot, end_turn):
                                        ("heroFlightItems","w2c_heroFlightItems",flight)):
             assert d.run(name,*ptr) == getattr(lib,native)(ct.byref(r.turn),5) == expected
         d.run("originalInventory",6,0,0,*ptr)
-        lib.w2c_listHeroInventory(ct.byref(r.turn),5,1)
+        lib.w2c_listHeroItems(ct.byref(r.turn),5,1)
         scratch=d.ds*16+d.word(d.location("originalInventory")+0xf)
         e=r.turn.economy
         assert d.word(scratch)==e.count, (d.version,hex(scratch),d.word(scratch),e.count,ptr)
@@ -72,7 +72,7 @@ def verify(d, lib, r, world, combat, snapshot, end_turn):
     def transfer(index,taking):
         name = "take" if taking else "drop"
         d.run(name,*ptr,index)
-        method=lib.w2c_pickUpHeroItem if taking else lib.w2c_dropHeroItem
+        method=lib.w2c_takeHeroItem if taking else lib.w2c_dropHeroItem
         assert method(ct.byref(r.turn),5,index)
         items(name+" "+str(index))
 

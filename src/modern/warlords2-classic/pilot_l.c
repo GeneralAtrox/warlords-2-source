@@ -1,6 +1,7 @@
 #include "pilot_l.h"
 #include "pilot_b.h"
 #include "game_logic.h"
+#include "image_bridge.h"
 #include <string.h>
 
 /* The original data is little-endian 16-bit words in byte blocks with its own layout. */
@@ -45,26 +46,16 @@ int16_t w2c_bestHeroCity(W2cRandom *random, int16_t fallback, const uint8_t *cit
     return best;
 }
 
-/* 1.02 8c07:09e7 (FUN_8c07_09e7). 1 when the current side (byte at 0x110) has an army record (22 bytes from 0x8880:
-   x +0, y +2, side +5, flags +0xc) with x >= 0, flag 1 set and flag 0x40 clear, whose manhattan distance to the word
-   pair at ds:0x3250 (16-bit arithmetic, 0 counted as 9000) is below 10000; else 0. The original keeps the nearest
-   such army (flag 0x200 apart from the others) in locals it never returns, so only the yes/no leaves. */
-int16_t w2c_sideHasArmyInReach(const uint8_t *army_count, const uint8_t *armies, const uint8_t *current_side,
-                               const uint8_t *point)
+/* 1.02 8c07:09e7 (FUN_8c07_09e7): the live w2c_armyInReach on the army records (22 bytes from 0x8880, count
+   3c04:0x181), the current side's low byte (0x110) and the word pair at ds:0x3250. The original keeps the nearest
+   such army in locals it never returns, so only the yes/no leaves. */
+int16_t w2c_armyInReachBlock(const uint8_t *army_count, const uint8_t *armies, const uint8_t *current_side,
+                             const uint8_t *point)
 {
-    W2cPoint p = {(int16_t)get16(point, 0), (int16_t)get16(point, 2)};
-    int16_t found = 0;
-    for (uint16_t n = get16(army_count, 0); n != 0;) {
-        uint16_t at = (uint16_t)(--n * 0x16);
-        W2cSelectedArmy a;
-        memset(&a, 0, sizeof(a));
-        a.position.x = (int16_t)get16(armies, at);
-        a.position.y = (int16_t)get16(armies, (uint16_t)(at + 2));
-        a.owner = armies[(uint16_t)(at + 5)];
-        a.flags = get16(armies, (uint16_t)(at + 0xc));
-        found |= w2c_armyInReach(&a, 1, current_side[0], p);
-    }
-    return found;
+    W2cBridge *b = w2c_bridgeReset();
+    int16_t count = (int16_t)get16(army_count, 0);
+    w2c_bridgeArmiesIn(b, count, armies);
+    return w2c_armyInReach(b->armies, count, current_side[0], w2c_bridgePoint(point, 0));
 }
 
 /* 1.02 63f5:0034 (FUN_63f5_0034): does nothing; only the frame is set up and torn down. */

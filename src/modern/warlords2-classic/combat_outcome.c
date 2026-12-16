@@ -128,7 +128,7 @@ void w2c_recordBattleLosses(W2cTurn *t, const W2cBattle *battle, int side, int d
     for (int i = 0; i < count; ++i) {
         if (losers[i].type != 28)
             continue;
-        w2c_listHeroInventory(t, losers[i].index, 0);
+        w2c_listHeroItems(t, losers[i].index, 0);
         for (int j = 0; j < t->economy.carried_count; ++j) {
             if (t->economy.carried[j] >= 8 || victim == 15)
                 continue;
@@ -190,7 +190,7 @@ void w2c_dropDeadHeroItems(W2cTurn *t, int army, W2cPoint contact)
 {
     W2cArmyWorld *w = t->world;
     t->computer->combat->heroes->active[w->armies[army].experience] = 0;
-    w2c_listHeroInventory(t, army, 0);
+    w2c_listHeroItems(t, army, 0);
     int side = w->selection->movement->search->current_side;
     int id = (uint8_t)w->tiles[(unsigned)contact.y * W2C_MAP_WIDTH + contact.x];
     int location = w->selection->movement->map.classes[id] == 2 ? 0 : 1;

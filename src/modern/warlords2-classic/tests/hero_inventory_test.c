@@ -39,12 +39,12 @@ static int check_inventory(void)
     items[16].amount = 2;
     items[18].location = 1;
     items[18].x = 1;
-    w2c_listHeroInventory(&turn, 0, 1);
+    w2c_listHeroItems(&turn, 0, 1);
     if (turn.economy.carried_count != 4 || turn.economy.carried[0] != 2 ||
         turn.economy.carried[1] != 3 || turn.economy.carried[2] != 16 || turn.economy.carried[3] != 15)
         return 0;
-    if (w2c_pickUpHeroItem(&turn, 1, 15) || w2c_pickUpHeroItem(&turn, 0, 18) ||
-        !w2c_pickUpHeroItem(&turn, 0, 15) || w2c_heroCommandItems(&turn, 0) != 5 ||
+    if (w2c_takeHeroItem(&turn, 1, 15) || w2c_takeHeroItem(&turn, 0, 18) ||
+        !w2c_takeHeroItem(&turn, 0, 15) || w2c_heroCommandItems(&turn, 0) != 5 ||
         w2c_heroBattleItems(&turn, 0) != 2)
         return 0;
     for (int i = 0; i < 4; ++i) {
@@ -57,7 +57,7 @@ static int check_inventory(void)
     overlay[0] = 0x21;
     if (!w2c_plantStandard(&turn, 0) || overlay[0] != 0x61 || items[2].location != 1 ||
         w2c_plantStandard(&turn, 0) || w2c_heroCommandItems(&turn, 0) != 4 ||
-        !w2c_pickUpHeroItem(&turn, 0, 2) || overlay[0] != 0x21)
+        !w2c_takeHeroItem(&turn, 0, 2) || overlay[0] != 0x21)
         return 0;
     /* A deep-water drop removes only the item's location byte. */
     classes[0] = 2;

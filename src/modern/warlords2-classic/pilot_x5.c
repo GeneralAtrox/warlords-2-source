@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "pilot_c.h"
+#include "groups.h"
 
 static uint16_t word16(const uint8_t *block, uint16_t at)
 {
@@ -75,71 +76,34 @@ static uint16_t armyOffset(const uint8_t *pointer)
     return (uint16_t)(word16(pointer, 0) - 0x8880);
 }
 
-/* 1.02 89e0:17e7 (arrangeGroupPortraits): the group panel (block panel at ds:0x6830) has the picked row (word
-   +0), the mark words (+2), group words (+0x12), rank words (+0x22), each for rows 0..count-1 (ds:0x30f6), and
-   a far army pointer per row (+0x32, 4 each). With sort set, an insertion sort moves a row up past the row
-   above while its rank is lower, or equal with a greater grade; the grade is byte [type] of the table
-   1b62:0024 gives for the current side (types), type being the army byte +4. Then mark[0] = 0 and mark[i] = -1
-   when rank[i] equals the rank above, else 0. picked becomes the first row with a group word when every row
-   with a group word shares its rank and no other row does (that mark becomes 1), else -1. */
+/* 1.02 89e0:17e7 (arrangeGroupPortraits): the live w2c_arrangeGroupPortraits. The group panel (block panel at
+   ds:0x6830) has the first selected row (word +0), the border words (+2), selected words (+0x12), group words
+   (+0x22), each for rows 0..count-1 (ds:0x30f6), and a far army pointer per row (+0x32, 4 each, segment 0x1e1d).
+   The grades are the table at 3c04:0x60b (nine rows of 29 types), read for the current side (ds:0x110). */
 void w2c_arrangeGroupPortraitsBlock(int16_t sort, const uint8_t *count, const uint8_t *side,
                                     const uint8_t *types, uint8_t *panel, const uint8_t *armies)
 {
-    uint8_t *marks = panel + 2;
-    uint8_t *groups = panel + 0x12;
-    uint8_t *rank = panel + 0x22;
-    uint8_t *rows = panel + 0x32;
-    const uint8_t *table = types + (uint16_t)(w2c_armyTypeRecordOffset((int16_t)word16(side, 0)) - 0x60b);
-    int16_t n = (int16_t)word16(count, 0);
-    int16_t i;
-    int16_t j;
-    int16_t clean;
-
-    if (sort != 0) {
-        for (i = 1; i < n; i++) {
-            for (j = i; j > 0; j--) {
-                int16_t here = (int16_t)word16(rank, (uint16_t)(2 * j));
-                int16_t above = (int16_t)word16(rank, (uint16_t)(2 * j - 2));
-                int more = (int8_t)table[(int8_t)armies[(uint16_t)(armyOffset(rows + 4 * j) + 4)]] >
-                           (int8_t)table[(int8_t)armies[(uint16_t)(armyOffset(rows + 4 * j - 4) + 4)]];
-                uint8_t swapByte;
-
-                if (!(here < above || (here == above && more)))
-                    break;
-                for (int16_t k = 0; k < 4; k++) {
-                    swapByte = rows[4 * j + k];
-                    rows[4 * j + k] = rows[4 * j - 4 + k];
-                    rows[4 * j - 4 + k] = swapByte;
-                }
-                swapWords(rank, (uint16_t)(2 * j));
-                swapWords(groups, (uint16_t)(2 * j));
-            }
-        }
+    W2cBridge *b = w2c_bridgeReset();
+    W2cGroupPanel p;
+    memset(&p, 0, sizeof(p));
+    w2c_bridgeArmiesIn(b, 8, armies);
+    b->world.strength = (const int8_t *)types;
+    b->rules.current_side = (int16_t)word16(side, 0);
+    p.count = (int16_t)word16(count, 0);
+    p.first_selected = (int16_t)word16(panel, 0);
+    for (int i = 0; i < 8; ++i) {
+        p.army[i] = &b->armies[armyOffset(panel + 0x32 + 4 * i) / W2C_BRIDGE_ARMY];
+        p.border[i] = (int16_t)word16(panel, (uint16_t)(2 + 2 * i));
+        p.selected[i] = (int16_t)word16(panel, (uint16_t)(0x12 + 2 * i));
+        p.group[i] = (int16_t)word16(panel, (uint16_t)(0x22 + 2 * i));
     }
-    put16(marks, 0, 0);
-    for (i = 1; i < n; i++) {
-        put16(marks, (uint16_t)(2 * i),
-              word16(rank, (uint16_t)(2 * i)) == word16(rank, (uint16_t)(2 * i - 2)) ? 0xffff : 0);
-    }
-    clean = 0;
-    for (i = 0; i < n; i++) {
-        if (word16(groups, (uint16_t)(2 * i)) == 0)
-            continue;
-        clean = 1;
-        for (j = 0; j < n; j++) {
-            int inGroup = word16(groups, (uint16_t)(2 * j)) != 0;
-            int sameRank = word16(rank, (uint16_t)(2 * j)) == word16(rank, (uint16_t)(2 * i));
-
-            if (inGroup != sameRank)
-                clean = 0;
-        }
-        break;
-    }
-    if (clean) {
-        put16(panel, 0, (uint16_t)i);
-        put16(marks, (uint16_t)(2 * i), 1);
-    } else {
-        put16(panel, 0, 0xffff);
+    w2c_arrangeGroupPortraits(&b->turn, &p, sort);
+    put16(panel, 0, (uint16_t)p.first_selected);
+    for (int i = 0; i < 8; ++i) {
+        put16(panel, (uint16_t)(0x32 + 4 * i), w2c_bridgeArmyOffset(b, p.army[i]));
+        put16(panel, (uint16_t)(2 + 2 * i), (uint16_t)p.border[i]);
+        put16(panel, (uint16_t)(0x12 + 2 * i), (uint16_t)p.selected[i]);
+        put16(panel, (uint16_t)(0x22 + 2 * i), (uint16_t)p.group[i]);
     }
 }
 

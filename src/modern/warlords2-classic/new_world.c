@@ -99,18 +99,6 @@ void w2c_revealWorldWhenCitiesSeen(W2cTurn *turn)
     memset(turn->world_map->viewport_dirty, 255, sizeof(turn->world_map->viewport_dirty));
 }
 
-int16_t w2c_hiddenNeighbourMask(const uint8_t *overlay, W2cPoint pos, int16_t previous_view)
-{
-    int16_t mask = 0;
-    uint8_t flag = previous_view ? 128 : 32;
-    for (int d = 0; d < 8; ++d) {
-        W2cPoint p = pos;
-        if (!w2c_lordsCurmv0(&p, (uint8_t)d) || !(overlay[(unsigned)p.y * W2C_MAP_WIDTH + p.x] & flag))
-            mask |= (int16_t)(1u << d);
-    }
-    return mask;
-}
-
 /* The original human map uses a cached fog sprite inside the viewport. Only
    mask 255 produces sprite 14 (completely hidden) in each edition. Outside
    that viewport, the world-coordinate query reads only the tile's own bit. */
@@ -124,7 +112,7 @@ int w2c_humanRouteTileVisible(const W2cTurn *turn, W2cPoint tile)
         return 1;
     int dx = tile.x - selection->viewport.x, dy = tile.y - selection->viewport.y;
     return dx >= 0 && dx < 9 && dy >= 0 && dy < 9 &&
-           w2c_hiddenNeighbourMask(overlay, tile, 0) != 255;
+           w2c_hiddenNeighbourMask(overlay, tile, 0, 1) != 255;
 }
 
 /* The original makes two passes, but a tile left hidden by the first pass sits in a block of hidden tiles (the map
@@ -139,7 +127,7 @@ void w2c_fillVisibilityGaps(uint8_t *overlay)
             W2cPoint p;
             p.x = (int16_t)x;
             p.y = (int16_t)y;
-            int mask = w2c_hiddenNeighbourMask(overlay, p, 0);
+            int mask = w2c_hiddenNeighbourMask(overlay, p, 0, 1);
             /* All 256 original lookup entries reveal the tile unless a corner's
                three adjoining neighbours (e.g. N, NE, E) are all hidden. */
             if ((mask & 7) != 7 && (mask & 28) != 28 && (mask & 112) != 112 && (mask & 193) != 193)

@@ -127,48 +127,22 @@ int16_t w2c_resetArmyOrderFlagsBlock(const uint8_t *side, const uint8_t *armyCou
     return 1;
 }
 
-/* 1.02 8c07:040e (cycle_to_nearest_eligible_army): among the current side's armies (owner byte equal to the
-   side's low byte) that are placed (x not negative), have flag 1 and not flag 0x40, finds the one nearest
-   (|dx| + |dy|, zero counted as 9000) to the position at ds:0x3250/0x3252: the nearest without flag 0x200
-   first, else the nearest with it (then the 0x200 flag is cleared on all the side's armies). The position
-   becomes the chosen army's tile and its far pointer (armySegment:offset) is returned, or 0 for none. */
+/* 1.02 8c07:040e (cycle_to_nearest_eligible_army): the live w2c_findNextAvailableArmy on the armies (22-byte
+   records at 2e1d:0x8880, count 3c04:0x181), the side's low byte (3c04:0x110) and the last position at
+   ds:0x3250/0x3252. Returns the chosen army's far pointer (armySegment:offset), or 0 for none. */
 uint32_t w2c_findNextAvailableArmyBlock(const uint8_t *side, const uint8_t *armyCount, uint8_t *armies, uint8_t *pos,
                                         uint16_t armySegment)
 {
-    int16_t plain = -1, marked = -1, plainDist = 10000, markedDist = 10000, i, chosen;
-    for (i = (int16_t)(zSWord(armyCount, 0) - 1); i >= 0; i--) {
-        const uint8_t *a = armies + (uint16_t)(i * 0x16);
-        int16_t dx, dy, dist;
-        if (a[5] != side[0] || zSWord(a, 0) < 0 || (zWord(a, 0xc) & 1) == 0 || (zWord(a, 0xc) & 0x40) != 0)
-            continue;
-        dx = (int16_t)(zSWord(a, 0) - zSWord(pos, 0));
-        dy = (int16_t)(zSWord(a, 2) - zSWord(pos, 2));
-        dist = (int16_t)((dx < 0 ? -dx : dx) + (dy < 0 ? -dy : dy));
-        if (dist == 0)
-            dist = 0x2328;
-        if ((zWord(a, 0xc) & 0x200) != 0) {
-            if (dist < markedDist) {
-                marked = i;
-                markedDist = dist;
-            }
-        } else if (dist < plainDist) {
-            plain = i;
-            plainDist = dist;
-        }
-    }
-    if (plain == -1 && marked == -1)
-        return 0;
-    chosen = plain != -1 ? plain : marked;
-    zPut(pos, 0, zSWord(armies + (uint16_t)(chosen * 0x16), 0));
-    zPut(pos, 2, zSWord(armies + (uint16_t)(chosen * 0x16), 2));
-    if (plain == -1) {
-        for (i = (int16_t)(zSWord(armyCount, 0) - 1); i >= 0; i--) {
-            uint8_t *a = armies + (uint16_t)(i * 0x16);
-            if (a[5] == side[0])
-                zPut(a, 0xc, (int16_t)(zWord(a, 0xc) & 0xfdff));
-        }
-    }
-    return ((uint32_t)armySegment << 16) | (uint16_t)(chosen * 0x16 + 0x8880);
+    W2cAiImage *g = w2c_bridgeAiReset();
+    int16_t count = zSWord(armyCount, 0);
+    W2cSelectedArmy *found;
+    w2c_bridgeArmiesIn(g->b, count, armies);
+    g->b->rules.current_side = side[0];
+    g->ai.last_army = w2c_bridgePoint(pos, 0);
+    found = w2c_findNextAvailableArmy(&g->b->turn);
+    w2c_bridgeArmiesOut(g->b, count, armies);
+    w2c_bridgePutPoint(pos, 0, g->ai.last_army);
+    return found ? ((uint32_t)armySegment << 16) | w2c_bridgeArmyOffset(g->b, found) : 0;
 }
 
 /* 1.02 8c07:0000 (mark_eligible_army_tiles): for each army of the current side (owner byte equals the side's low

@@ -3,6 +3,8 @@
 #include <string.h>
 
 #include "pilot_a.h"
+#include "image_bridge.h"
+#include "hero_inventory.h"
 
 static uint16_t w16(const uint8_t *block, uint16_t at)
 {
@@ -43,57 +45,32 @@ void w2c_dropHeroItemBlock(const uint8_t *pos, int16_t item, const uint8_t *terr
     }
 }
 
-/* 796c:03d9 (list_carried_items): fills the list (30 words at ds:0x4bfc, item indices), the names (30 strings of
-   32 bytes at ds:0x483c) and the count (ds:0x482e) by mode: 0 clears the lists; 2 the items carried by the army
-   (kind 3, carrier word = the army's index, found by its place in the army block, -1 when it is not there);
-   3 the lying items (kind 1) at (x, y); 6 the carried items then the lying items at the army's own position;
-   1, 4 and 5 leave the count 0. Mode 7 (card texts read from files) is not here. army is the far pointer
-   argument, armies the block at 2e1d:0x8880 (22 bytes an army). */
+/* 796c:03d9 (list_carried_items): the live w2c_listHeroInventory on the list (30 words at ds:0x4bfc, item
+   indices), the names (30 strings of 32 bytes at ds:0x483c) and the count (ds:0x482e). army is the far pointer
+   argument, an army of the block at 2e1d:0x8880 (22 bytes an army, count 3c04:0x181) when it lies on one;
+   items the 22 records at 3c04:0xce9. */
 void w2c_listHeroInventoryBlock(int16_t mode, int16_t x, int16_t y, const uint8_t *army, uint8_t *count,
                                 uint8_t *names, uint8_t *list, const uint8_t *items, const uint8_t *armyCount,
                                 const uint8_t *armies)
 {
-    int16_t di = 0, i;
-    int pass;
+    W2cBridge *b = w2c_bridgeReset();
+    int16_t n = (int16_t)w16(armyCount, 0);
+    uintptr_t at = (uintptr_t)army - (uintptr_t)armies;
+    W2cSelectedArmy other;
+    const W2cSelectedArmy *holder = &other;
+    W2cPoint where = {x, y};
 
-    p16(count, 0, 0);
-    if ((uint16_t)mode > 7 || mode == 1 || mode == 4 || mode == 5 || mode == 7)
-        return;
-    if (mode == 0) {
-        for (i = 0; i < 0x1e; i++) {
-            p16(list, (uint16_t)(i * 2), 0);
-            names[i * 32] = 0;
-        }
-        return;
-    }
-    if (mode == 2 || mode == 6) {
-        for (di = (int16_t)w16(armyCount, 0); di != 0;) {
-            di--;
-            if (army == armies + (uint16_t)(di * 0x16))
-                goto found;
-        }
-        di = -1;
-found:
-        if (mode == 6) {
-            x = (int16_t)w16(army, 0);
-            y = (int16_t)w16(army, 2);
-        }
-    }
-    for (pass = 0; pass < 2; pass++) {
-        if (pass == 0 && mode == 3)
-            continue;
-        if (pass == 1 && mode == 2)
-            break;
-        for (i = 0; i < 0x16; i++) {
-            const uint8_t *it = items + (uint16_t)(i * 0x1d);
-            if (pass == 0 ? (it[0x16] != 3 || (int16_t)w16(it, 0x17) != di)
-                          : (it[0x16] != 1 || (int16_t)w16(it, 0x19) != x || (int16_t)w16(it, 0x1b) != y))
-                continue;
-            p16(list, (uint16_t)(w16(count, 0) * 2), (uint16_t)i);
-            strcpy((char *)names + (uint16_t)(w16(count, 0) * 32), (const char *)it);
-            p16(count, 0, (uint16_t)(w16(count, 0) + 1));
-        }
-    }
+    w2c_bridgeItemsIn(b, items);
+    w2c_bridgeArmiesIn(b, n > 8 ? 8 : n, armies);
+    b->world.army_count = n;
+    w2c_bridgeCarriedIn(b, count, list, names);
+    memset(&other, 0, sizeof(other));
+    other.position.x = (int16_t)w16(army, 0);
+    other.position.y = (int16_t)w16(army, 2);
+    if ((uintptr_t)army >= (uintptr_t)armies && at < 8u * W2C_BRIDGE_ARMY && at % W2C_BRIDGE_ARMY == 0)
+        holder = &b->armies[at / W2C_BRIDGE_ARMY];
+    w2c_listHeroInventory(&b->turn, mode, where, holder);
+    w2c_bridgeCarriedOut(b, count, list, names);
 }
 
 /* 7563:09f7 (FUN_7563_09f7): the selected army (far pointer ds:0x5e5e, x and y words first) puts down the standard

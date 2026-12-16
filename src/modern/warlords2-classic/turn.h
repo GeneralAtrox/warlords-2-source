@@ -87,6 +87,8 @@ int16_t w2c_heroDoubleMoveItems(W2cTurn *turn, int16_t army_index);
 void w2c_resetMovement(W2cTurn *turn);
 void w2c_fortifyStationaryArmies(W2cTurn *turn);
 int w2c_selectNextArmy(W2cTurn *turn);
+/* 1.02 8c07:040e: the current side's nearest ready army to the last army position (computer->last_army). */
+W2cSelectedArmy *w2c_findNextAvailableArmy(W2cTurn *turn);
 int w2c_defendSelectedArmies(W2cTurn *turn);
 int w2c_markSelectedArmiesDone(W2cSelection *selection);
 void w2c_skipArmyGroup(W2cTurn *turn);

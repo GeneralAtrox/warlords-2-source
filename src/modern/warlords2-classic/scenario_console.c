@@ -106,7 +106,7 @@ void w2c_consoleLoop(void)
             int flight = w2c_heroFlightItems(&g->turn, (int16_t)index);
             printf("Hero %d: item bonuses battle %d, command %d, flight items %d.\n",
                    index, battle, command, flight);
-            w2c_listHeroInventory(&g->turn, index, 1);
+            w2c_listHeroItems(&g->turn, index, 1);
             for (int j = 0; j < g->turn.economy.carried_count; ++j) {
                 int item = g->turn.economy.carried[j];
                 printf("Item %d: %.20s (%s).\n", item, g->items[item].name,
@@ -117,7 +117,7 @@ void w2c_consoleLoop(void)
         if (sscanf(line, "drop %d %d %c", &index, &x, &tail) == 2 ||
             sscanf(line, "take %d %d %c", &index, &x, &tail) == 2) {
             int take = line[0] == 't';
-            int changed = take ? w2c_pickUpHeroItem(&g->turn, index, x) : w2c_dropHeroItem(&g->turn, index, x);
+            int changed = take ? w2c_takeHeroItem(&g->turn, index, x) : w2c_dropHeroItem(&g->turn, index, x);
             if (changed)
                 printf("Hero %d %s item %d.\n", index, take ? "picked up" : "dropped", x);
             else

@@ -5,6 +5,7 @@
 #include "startup.h"
 #include "image_bridge.h"
 #include "turn.h"
+#include "combat.h"
 
 /* Original callees (see pilot_zh.c for the shared hooks). 828e:04fa nearest_city; 7087:14ac armytype_lookup
    copies the 0x3e-byte army type row whose first word is `type` to dest (nothing when no row has it). */
@@ -35,57 +36,38 @@ W2C_CALLEE(int16_t, w2c_diceBlocks, (int16_t count, int16_t faces, int16_t adjus
 int16_t w2c_resolveBattleBlock(W2cRandom *r, const uint8_t *rules, const uint8_t *heroSides, uint8_t *casualties,
                                const uint8_t *hero, uint8_t *stacks)
 {
-    int16_t result = 1, d = 0, s = 0;
-    int done = 0;
-    casualties[2] = 0;
-    zPut(casualties, 0, 0);
-    if ((int8_t)stacks[0xa0] == s || (int8_t)stacks[0xa1] == d) {
-        done = 1;
-        zPut(casualties, 0, 1);
+    W2cBattle b;
+    int16_t result;
+    int protect = zSWord(rules, 8) != 0 && zSWord(heroSides, (uint16_t)((int8_t)hero[0] * 2)) == 0 && hero[1] == 0xf;
+    memset(&b, 0, sizeof(b));
+    b.attacker_count = (int8_t)stacks[0xa0];
+    b.defender_count = (int8_t)stacks[0xa1];
+    b.empty_battle = zSWord(casualties, 0); /* both are reset by the live code first */
+    b.death_count = casualties[2];
+    for (int i = 0; i < W2C_ATTACKERS; ++i) {
+        b.attackers[i].alive = (int8_t)stacks[i];
+        b.attackers[i].type = (int8_t)stacks[0x28 + i];
+        b.attackers[i].wounds = (int8_t)stacks[0x50 + i];
+        b.attackers[i].strength = (int8_t)stacks[0x78 + i];
     }
-    while (!done) {
-        int killed = 0;
-        int16_t tries = 0;
-        int16_t a = (int8_t)stacks[0x80 + d] < 1 ? 1 : (int8_t)stacks[0x80 + d];
-        int16_t b = (int8_t)stacks[0x78 + s] < 1 ? 1 : (int8_t)stacks[0x78 + s];
-        while (!killed) {
-            int16_t r1 = w2c_dice(r, 1, zSWord(rules, 0) ? 0x18 : 0x14, 0);
-            int16_t r2 = w2c_dice(r, 1, zSWord(rules, 0) ? 0x18 : 0x14, 0);
-            if (tries++ > 10000) {
-                r1 = 0;
-                r2 = 100;
-            }
-            if ((r1 <= a && r2 <= b) || (r1 > a && r2 > b))
-                continue;
-            if (r1 <= a) {
-                int prot = zSWord(rules, 8) != 0 && stacks[0x28 + s] == 0x1c &&
-                           zSWord(heroSides, (uint16_t)((int8_t)hero[0] * 2)) == 0 && hero[1] == 0xf;
-                if (!prot) {
-                    stacks[0x50 + s]--;
-                    if ((int8_t)stacks[0x50 + s] < 0) {
-                        killed = 1;
-                        stacks[s] = 0;
-                        s++;
-                        casualties[(uint16_t)(3 + (int8_t)casualties[2])] = 1;
-                        casualties[2]++;
-                    }
-                }
-            } else {
-                stacks[0x58 + d]--;
-                if ((int8_t)stacks[0x58 + d] < 0) {
-                    killed = 1;
-                    stacks[8 + d] = 0;
-                    d++;
-                    casualties[(uint16_t)(3 + (int8_t)casualties[2])] = 0;
-                    casualties[2]++;
-                }
-            }
-            if ((int8_t)stacks[0xa1] == d || (int8_t)stacks[0xa0] == s) {
-                done = 1;
-                result = (int8_t)stacks[0xa1] == d;
-            }
-        }
+    for (int i = 0; i < W2C_DEFENDERS; ++i) {
+        b.defenders[i].alive = (int8_t)stacks[8 + i];
+        b.defenders[i].wounds = (int8_t)stacks[0x58 + i];
+        b.defenders[i].strength = (int8_t)stacks[0x80 + i];
     }
+    result = (int16_t)w2c_resolveBattle(&b, r, zSWord(rules, 0) != 0, protect);
+    for (int i = 0; i < W2C_ATTACKERS; ++i) {
+        stacks[i] = (uint8_t)b.attackers[i].alive;
+        stacks[0x50 + i] = (uint8_t)b.attackers[i].wounds;
+    }
+    for (int i = 0; i < W2C_DEFENDERS; ++i) {
+        stacks[8 + i] = (uint8_t)b.defenders[i].alive;
+        stacks[0x58 + i] = (uint8_t)b.defenders[i].wounds;
+    }
+    zPut(casualties, 0, b.empty_battle);
+    casualties[2] = (uint8_t)b.death_count;
+    for (int i = 0; i < b.death_count; ++i)
+        casualties[3 + i] = b.death_order[i];
     return result;
 }
 

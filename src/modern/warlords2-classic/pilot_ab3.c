@@ -79,6 +79,13 @@ void w2c_recordBattleLossesBlock(const uint8_t *battle, uint8_t *losses, const u
     w2c_bridgeItemsIn(b, items + 9);
     w2c_bridgeCarriedIn(b, itemCount, itemIds, names);
     w2c_bridgeLossesIn(t, losses);
+    /* The original finds a fallen hero by scanning its army count down for the fighter's pointer; the count
+       covers every fighter, so the live count is one past the highest fighter index. */
+    for (int i = 0; i < fight.attacker_count + fight.defender_count; ++i) {
+        int index = i < fight.attacker_count ? fight.attackers[i].index : fight.defenders[i - fight.attacker_count].index;
+        if (index >= b->world.army_count)
+            b->world.army_count = (int16_t)(index + 1);
+    }
     w2c_recordBattleLosses(t, &fight, (int8_t)battle[0], (int8_t)battle[1]);
     w2c_bridgeLossesOut(t, losses);
     w2c_bridgeItemsOut(b, items + 9);

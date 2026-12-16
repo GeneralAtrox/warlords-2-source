@@ -227,8 +227,8 @@ warlords2-classic	1.02	1555:1868	w2c_setMoveData	complete	w2c_setMoveData	src/mo
 warlords2-classic	1.02	1555:18be	w2c_generateCosting	complete	w2c_generateCosting	src/modern/warlords2-classic/movement.c	src/modern/warlords2-classic/movement.c	w2c_generateCostingBlock	src/modern/warlords2-classic/pilot_x1.c	w2c_generateCosting	complete		0	matches
 warlords2-classic	1.02	1555:19e4	w2c_terrainCost	complete	w2c_terrainCost	src/modern/warlords2-classic/movement.c	src/modern/warlords2-classic/movement.c	w2c_terrainCostBlock	src/modern/warlords2-classic/pilot_x1.c	w2c_terrainCost	complete		0	matches
 warlords2-classic	1.02	1555:1ab9	w2c_scanThisArmyLoc	complete	w2c_scanThisArmyLoc	src/modern/warlords2-classic/movement.c	src/modern/warlords2-classic/movement.c	w2c_scanThisArmyLocBlock	src/modern/warlords2-classic/pilot_aa1c.c	w2c_scanThisArmyLoc	complete		0	matches
-warlords2-classic	1.02	1555:1b0a	w2c_lockPathBuffer	pilot-only			src/modern/warlords2-classic/pilot_r.c	w2c_lockPathBuffer	src/modern/warlords2-classic/pilot_r.c			done	0	matches
-warlords2-classic	1.02	1555:1b2e	w2c_unlockMapWorkspace	pilot-only			src/modern/warlords2-classic/pilot_i.c	w2c_unlockMapWorkspace	src/modern/warlords2-classic/pilot_i.c			done	0	matches
+warlords2-classic	1.02	1555:1b0a	w2c_lockPathBuffer	skip			src/modern/warlords2-classic/pilot_r.c	w2c_lockPathBuffer	src/modern/warlords2-classic/pilot_r.c			replaced natively — skip	0	
+warlords2-classic	1.02	1555:1b2e	w2c_unlockMapWorkspace	skip			src/modern/warlords2-classic/pilot_i.c	w2c_unlockMapWorkspace	src/modern/warlords2-classic/pilot_i.c			replaced natively — skip	0	
 warlords2-classic	1.02	1709:0000		skip								replaced natively — skip	0	
 warlords2-classic	1.02	170b:0006		skip								replaced natively — skip	0	
 warlords2-classic	1.02	170b:003a		skip								replaced natively — skip	0	
@@ -319,7 +319,7 @@ warlords2-classic	1.02	1a8b:0b9a	w2c_neighbourTerrain	pilot-only			src/modern/wa
 warlords2-classic	1.02	1a8b:0c4f	w2c_moveStack	named	w2c_moveStack	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c						0	
 warlords2-classic	1.02	1a8b:0d1a	w2c_spendSeaChangeMoves	complete	w2c_spendSeaChangeMoves	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c	w2c_spendSeaChangeMovesBlock	src/modern/warlords2-classic/pilot_aa2.c	w2c_spendSeaChangeMoves	complete		0	matches
 warlords2-classic	1.02	1b62:0005	w2c_addArmyStrength	complete	w2c_addArmyStrength	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_addArmyStrengthBlock	src/modern/warlords2-classic/pilot_z.c	w2c_addArmyStrength	complete		0	matches
-warlords2-classic	1.02	1b62:0024	w2c_armyTypeRecordOffset	pilot-only			src/modern/warlords2-classic/pilot_c.c	w2c_armyTypeRecordOffset	src/modern/warlords2-classic/pilot_c.c			done	0	matches
+warlords2-classic	1.02	1b62:0024	w2c_armyTypeRecordOffset	complete	w2c_armyTypeRecordOffset	src/modern/warlords2-classic/groups.c	src/modern/warlords2-classic/groups.c	w2c_armyTypeRecordOffset	src/modern/warlords2-classic/groups.c	w2c_armyTypeRecordOffset	complete	done	0	matches
 warlords2-classic	1.02	1b62:0044	w2c_armyIndexFromFarPointer	pilot-only			src/modern/warlords2-classic/pilot_c.c	w2c_armyIndexFromFarPointer	src/modern/warlords2-classic/pilot_c.c			done	0	matches
 warlords2-classic	1.02	1b62:007d	w2c_armiesAtTile	complete	w2c_armiesAtTile	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c	w2c_armiesAtTileBlock	src/modern/warlords2-classic/pilot_x1.c	w2c_armiesAtTile	complete		0	matches
 warlords2-classic	1.02	1b62:01a7	w2c_updateVacatedTile	complete	w2c_updateVacatedTile	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c	w2c_updateVacatedTileBlock	src/modern/warlords2-classic/pilot_aa2.c	w2c_updateVacatedTile	complete		0	matches
@@ -335,12 +335,12 @@ warlords2-classic	1.02	1b62:076a		indexed								open	0
 warlords2-classic	1.02	1b62:08b3		indexed								open	0	
 warlords2-classic	1.02	1b62:0906	w2c_signedTagOrEmpty	pilot-only			src/modern/warlords2-classic/pilot_c.c	w2c_signedTagOrEmpty	src/modern/warlords2-classic/pilot_c.c			done	0	weak_spec
 warlords2-classic	1.02	1b62:0928	w2c_sortArmiesByType	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_sortArmiesByType	src/modern/warlords2-classic/pilot_b.c			done	0	matches
-warlords2-classic	1.02	1b62:09ce	w2c_sortCurrentStackByRank	pilot-only			src/modern/warlords2-classic/pilot_r.c	w2c_sortCurrentStackByRank	src/modern/warlords2-classic/pilot_r.c			done	0	matches
-warlords2-classic	1.02	1b62:09ec	w2c_sortStackArmyListByRank	pilot-only			src/modern/warlords2-classic/pilot_q.c	w2c_sortStackArmyListByRank	src/modern/warlords2-classic/pilot_q.c			done	0	matches
-warlords2-classic	1.02	1b62:0a03	w2c_sortArmyPointersByRank	pilot-only			src/modern/warlords2-classic/pilot_h.c	w2c_sortArmyPointersByRank	src/modern/warlords2-classic/pilot_h.c			done	0	weak_spec
+warlords2-classic	1.02	1b62:09ce	w2c_sortCurrentStackByRank	complete	w2c_sortCurrentStackByRank	src/modern/warlords2-classic/groups.c	src/modern/warlords2-classic/groups.c	w2c_sortCurrentStackByRankBlock	src/modern/warlords2-classic/pilot_h.c	w2c_sortCurrentStackByRank	complete	done	0	matches
+warlords2-classic	1.02	1b62:09ec	w2c_sortStackArmyListByRank	complete	w2c_sortStackArmyListByRank	src/modern/warlords2-classic/groups.c	src/modern/warlords2-classic/groups.c	w2c_sortStackArmyListByRankBlock	src/modern/warlords2-classic/pilot_h.c	w2c_sortStackArmyListByRank	complete	done	0	matches
+warlords2-classic	1.02	1b62:0a03	w2c_sortArmyPointersByRank	complete	w2c_sortArmyPointersByRank	src/modern/warlords2-classic/groups.c	src/modern/warlords2-classic/groups.c	w2c_sortArmyPointersByRankBlock	src/modern/warlords2-classic/pilot_h.c	w2c_sortArmyPointersByRank	complete	done	0	matches
 warlords2-classic	1.02	1b62:0cde	w2c_freeArmyGroupId	complete	w2c_freeArmyGroupId	src/modern/warlords2-classic/groups.c	src/modern/warlords2-classic/groups.c	w2c_freeArmyGroupIdBlock	src/modern/warlords2-classic/pilot_x1.c	w2c_freeArmyGroupId	complete		0	matches
 warlords2-classic	1.02	1b62:0d85	w2c_clearSingleArmyGroups	complete	w2c_clearSingleArmyGroups	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_clearSingleArmyGroupsBlock	src/modern/warlords2-classic/pilot_aa2.c	w2c_clearSingleArmyGroups	complete		0	matches
-warlords2-classic	1.02	1b62:0e9b	w2c_emptyHook1b62	pilot-only			src/modern/warlords2-classic/pilot_i.c	w2c_emptyHook1b62	src/modern/warlords2-classic/pilot_i.c			done	0	matches
+warlords2-classic	1.02	1b62:0e9b	w2c_emptyHook1b62	complete	w2c_emptyHook1b62	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c	w2c_emptyHook1b62	src/modern/warlords2-classic/army_movement.c	w2c_emptyHook1b62	complete	done	0	matches
 warlords2-classic	1.02	1b62:0ea0	w2c_sinkUnsupportedArmies	named	w2c_sinkUnsupportedArmies	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c						0	
 warlords2-classic	1.02	1c8c:0007	w2c_setSelectedArmyDestination	unreachable			src/modern/warlords2-classic/army_orders.c						0	
 warlords2-classic	1.02	1c8c:0197		indexed								open	0	
@@ -348,7 +348,7 @@ warlords2-classic	1.02	1c8c:01fd	w2c_moveHumanSelection	pilot-only	w2c_moveHuman
 warlords2-classic	1.02	1c8c:041f	w2c_stepSelectedGroup	named	w2c_stepSelectedGroup	src/modern/warlords2-classic/group_movement.c	src/modern/warlords2-classic/group_movement.c						0	
 warlords2-classic	1.02	1c8c:04c4	w2c_moveAssignedGroups	pilot-only	w2c_moveAssignedGroups	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_moveAssignedGroupsBlock	src/modern/warlords2-classic/pilot_aa2b.c		block-proven		0	ungated
 warlords2-classic	1.02	1c8c:0529	w2c_stackMovementMode	named	w2c_stackMovementMode	src/modern/warlords2-classic/group_movement.c	src/modern/warlords2-classic/group_movement.c						0	
-warlords2-classic	1.02	1c8c:07fa	w2c_armyGroupCanFly	weak_spec	w2c_armyGroupCanFly	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_armyGroupCanFlyBlock	src/modern/warlords2-classic/pilot_aa2.c		block-proven		0	weak_spec
+warlords2-classic	1.02	1c8c:07fa	w2c_armyGroupCanFly	block-proven	w2c_armyGroupCanFly	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_armyGroupCanFlyBlock	src/modern/warlords2-classic/pilot_aa2.c		block-proven		0	matches
 warlords2-classic	1.02	1c8c:0912		indexed								open	0	
 warlords2-classic	1.02	1c8c:0963	w2c_projectRoute	complete	w2c_projectRoute	src/modern/warlords2-classic/army_orders.c	src/modern/warlords2-classic/army_orders.c	w2c_projectRouteBlock	src/modern/warlords2-classic/pilot_x1.c	w2c_projectRoute	complete		0	matches
 warlords2-classic	1.02	1d28:000e		skip								replaced natively — skip	2	
@@ -658,7 +658,7 @@ warlords2-classic	1.02	4bed:01b5		indexed								open	0
 warlords2-classic	1.02	4bed:01ff		indexed								open	0	
 warlords2-classic	1.02	4bed:036b	w2c_resetMapWorkspaceTiles	pilot-only			src/modern/warlords2-classic/pilot_g.c	w2c_resetMapWorkspaceTiles	src/modern/warlords2-classic/pilot_g.c			done	0	matches
 warlords2-classic	1.02	4bed:03aa	w2c_drawMiniMapCell	pilot-only			src/modern/warlords2-classic/pilot_p.c	w2c_drawMiniMapCell	src/modern/warlords2-classic/pilot_p.c			done	0	matches
-warlords2-classic	1.02	4bed:0449	w2c_redrawWholeMiniMap	pilot-only			src/modern/warlords2-classic/pilot_v.c	w2c_redrawWholeMiniMap	src/modern/warlords2-classic/pilot_v.c			done	0	ungated
+warlords2-classic	1.02	4bed:0449	w2c_redrawWholeMiniMap	pilot-only			src/modern/warlords2-classic/pilot_v.c	w2c_redrawWholeMiniMap	src/modern/warlords2-classic/pilot_v.c			done	0	matches
 warlords2-classic	1.02	4bed:0470	w2c_clampMapPoint	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_clampMapPoint	src/modern/warlords2-classic/pilot_b.c			done	0	matches
 warlords2-classic	1.02	4bed:04ae	w2c_wanderMapPoint	pilot-only			src/modern/warlords2-classic/pilot_g.c	w2c_wanderMapPoint	src/modern/warlords2-classic/pilot_g.c			done	0	matches
 warlords2-classic	1.02	4c49:0000		indexed								open	0	
@@ -669,7 +669,7 @@ warlords2-classic	1.02	4c49:05c7		indexed								open	0
 warlords2-classic	1.02	4c49:0867		indexed								open	0	
 warlords2-classic	1.02	4c49:0a0e		indexed								open	0	
 warlords2-classic	1.02	4c49:0b0e		indexed								open	0	
-warlords2-classic	1.02	4c49:0ce7	w2c_convertTile2NearTypes5To7	pilot-only			src/modern/warlords2-classic/pilot_s.c	w2c_convertTile2NearTypes5To7	src/modern/warlords2-classic/pilot_s.c			done	0	matches
+warlords2-classic	1.02	4c49:0ce7	w2c_convertTile2NearTypes5To7	pilot-only			src/modern/warlords2-classic/pilot_s.c	w2c_convertTile2NearTypes5To7	src/modern/warlords2-classic/pilot_s.c			done	0	matched_low_coverage
 warlords2-classic	1.02	4c49:0daa		indexed								open	0	
 warlords2-classic	1.02	4c49:0dd0		indexed								open	0	
 warlords2-classic	1.02	4c49:0fed	w2c_chebyshevDistance	pilot-only			src/modern/warlords2-classic/pilot_a.c	w2c_chebyshevDistance	src/modern/warlords2-classic/pilot_a.c			done	0	weak_spec
@@ -791,7 +791,7 @@ warlords2-classic	1.02	558d:0000	w2c_aiDiplomacyPhase	pilot-only			src/modern/wa
 warlords2-classic	1.02	558d:0851	w2c_mayAttackCity	complete	w2c_mayAttackCity	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c	w2c_mayAttackCityBlock	src/modern/warlords2-classic/pilot_x2.c	w2c_mayAttackCity	complete		0	matches
 warlords2-classic	1.02	558d:0917	w2c_claimNearbyRegion	complete	w2c_claimNearbyRegion	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c	w2c_claimNearbyRegionBlock	src/modern/warlords2-classic/pilot_z3.c	w2c_claimNearbyRegion	complete		0	matches
 warlords2-classic	1.02	558d:0a6e	w2c_avoidHumanConflict	complete	w2c_avoidHumanConflict	src/modern/warlords2-classic/computer_plans.c	src/modern/warlords2-classic/computer_plans.c	w2c_avoidHumanConflictBlock	src/modern/warlords2-classic/pilot_aa3.c	w2c_avoidHumanConflict	complete		0	matches
-warlords2-classic	1.02	563e:0000	w2c_prepareComputerAssaults	weak_spec	w2c_prepareComputerAssaults	src/modern/warlords2-classic/computer_armies.c	src/modern/warlords2-classic/computer_armies.c	w2c_prepareComputerAssaultsBlock	src/modern/warlords2-classic/pilot_x2c.c		block-proven		0	weak_spec
+warlords2-classic	1.02	563e:0000	w2c_prepareComputerAssaults	block-proven	w2c_prepareComputerAssaults	src/modern/warlords2-classic/computer_armies.c	src/modern/warlords2-classic/computer_armies.c	w2c_prepareComputerAssaultsBlock	src/modern/warlords2-classic/pilot_x2c.c		block-proven		0	matches
 warlords2-classic	1.02	563e:00ca	w2c_runAssaultParty	pilot-only	w2c_runAssaultParty	src/modern/warlords2-classic/computer_assaults.c	src/modern/warlords2-classic/computer_assaults.c	w2c_runAssaultPartyBlock	src/modern/warlords2-classic/pilot_x2c.c				0	ungated
 warlords2-classic	1.02	563e:02ed	w2c_replaceAssaultRally	complete	w2c_replaceAssaultRally	src/modern/warlords2-classic/computer_armies.c	src/modern/warlords2-classic/computer_armies.c	w2c_replaceAssaultRallyBlock	src/modern/warlords2-classic/pilot_aa3c.c	w2c_replaceAssaultRally	complete		0	matches
 warlords2-classic	1.02	563e:041c	w2c_revalidateAssault	complete	w2c_revalidateAssault	src/modern/warlords2-classic/computer_armies.c	src/modern/warlords2-classic/computer_armies.c	w2c_revalidateAssaultBlock	src/modern/warlords2-classic/pilot_aa3c.c	w2c_revalidateAssault	complete		0	matches
@@ -806,11 +806,11 @@ warlords2-classic	1.02	563e:0f1b	w2c_marchAssaultRoster	pilot-only	w2c_marchAssa
 warlords2-classic	1.02	563e:1251	w2c_pruneAssaultLeaders	complete	w2c_pruneAssaultLeaders	src/modern/warlords2-classic/computer_assaults.c	src/modern/warlords2-classic/computer_assaults.c	w2c_pruneAssaultLeadersBlock	src/modern/warlords2-classic/pilot_x2.c	w2c_pruneAssaultLeaders	complete		0	matches
 warlords2-classic	1.02	563e:134c	w2c_trackAssaultCapture	block-proven	w2c_trackAssaultCapture	src/modern/warlords2-classic/computer_assaults.c	src/modern/warlords2-classic/computer_assaults.c	w2c_trackAssaultCaptureBlock	src/modern/warlords2-classic/pilot_aa3c.c		block-proven		0	matches
 warlords2-classic	1.02	563e:1579	w2c_adjustIsolatedRally	complete	w2c_adjustIsolatedRally	src/modern/warlords2-classic/computer_armies.c	src/modern/warlords2-classic/computer_armies.c	w2c_adjustIsolatedRallyBlock	src/modern/warlords2-classic/pilot_aa3c.c	w2c_adjustIsolatedRally	complete		0	matches
-warlords2-classic	1.02	563e:16fd	w2c_assaultSupport	matched_low_coverage	w2c_assaultSupport	src/modern/warlords2-classic/computer_assaults.c	src/modern/warlords2-classic/computer_assaults.c	w2c_assaultSupportBlock	src/modern/warlords2-classic/pilot_aa3c.c		block-proven		0	matched_low_coverage
+warlords2-classic	1.02	563e:16fd	w2c_assaultSupport	block-proven	w2c_assaultSupport	src/modern/warlords2-classic/computer_assaults.c	src/modern/warlords2-classic/computer_assaults.c	w2c_assaultSupportBlock	src/modern/warlords2-classic/pilot_aa3c.c		block-proven		0	matches
 warlords2-classic	1.02	563e:1864	w2c_computerRazeCity	complete	w2c_computerRazeCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_computerRazeCityBlock	src/modern/warlords2-classic/pilot_aa3b.c	w2c_computerRazeCity	complete		0	matches
 warlords2-classic	1.02	563e:199c	w2c_computerSackCity	complete	w2c_computerSackCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_computerSackCityBlock	src/modern/warlords2-classic/pilot_aa3b.c	w2c_computerSackCity	complete		0	matches
 warlords2-classic	1.02	563e:1a2a	w2c_computerPillageCity	complete	w2c_computerPillageCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_computerPillageCityBlock	src/modern/warlords2-classic/pilot_aa3b.c	w2c_computerPillageCity	complete		0	matches
-warlords2-classic	1.02	57ea:0000	w2c_dispatchNeutralExpeditions	weak_spec	w2c_dispatchNeutralExpeditions	src/modern/warlords2-classic/computer_neutrals.c	src/modern/warlords2-classic/computer_neutrals.c	w2c_dispatchNeutralExpeditionsBlock57ea0000	src/modern/warlords2-classic/pilot_aa4b.c		block-proven		0	weak_spec
+warlords2-classic	1.02	57ea:0000	w2c_dispatchNeutralExpeditions	block-proven	w2c_dispatchNeutralExpeditions	src/modern/warlords2-classic/computer_neutrals.c	src/modern/warlords2-classic/computer_neutrals.c	w2c_dispatchNeutralExpeditionsBlock57ea0000	src/modern/warlords2-classic/pilot_aa4b.c		block-proven		0	matches
 warlords2-classic	1.02	57ea:00b5	w2c_dispatchNeutralExpeditions	pilot-only	w2c_dispatchNeutralExpeditions	src/modern/warlords2-classic/computer_neutrals.c	src/modern/warlords2-classic/computer_neutrals.c	w2c_dispatchNeutralExpeditionsBlock	src/modern/warlords2-classic/pilot_x4b.c		block-proven		0	ungated
 warlords2-classic	1.02	57ea:01f6	w2c_neutralNeighbours	complete	w2c_neutralNeighbours	src/modern/warlords2-classic/computer_production.c	src/modern/warlords2-classic/computer_production.c	w2c_neutralNeighboursBlock	src/modern/warlords2-classic/pilot_x4.c	w2c_neutralNeighbours	complete		0	matches
 warlords2-classic	1.02	57ea:02ff	w2c_reviewHiddenProduction	complete	w2c_reviewHiddenProduction	src/modern/warlords2-classic/computer_production.c	src/modern/warlords2-classic/computer_production.c	w2c_reviewHiddenProductionBlock	src/modern/warlords2-classic/pilot_z4.c	w2c_reviewHiddenProduction	complete		0	matches
@@ -820,10 +820,10 @@ warlords2-classic	1.02	57ea:0935	w2c_unreservedNeutral	complete	w2c_unreservedNe
 warlords2-classic	1.02	57ea:0981	w2c_nearestTerrainClassTenDistance	pilot-only			src/modern/warlords2-classic/pilot_s.c	w2c_nearestTerrainClassTenDistance	src/modern/warlords2-classic/pilot_s.c			done	0	matches
 warlords2-classic	1.02	57ea:0a3e	w2c_nearestArmyDistance	complete	w2c_nearestArmyDistance	src/modern/warlords2-classic/computer_orders.c	src/modern/warlords2-classic/computer_orders.c	w2c_nearestArmyDistanceBlock	src/modern/warlords2-classic/pilot_x4.c	w2c_nearestArmyDistance	complete		0	matches
 warlords2-classic	1.02	57ea:0b19	muster_neutral_expeditions	matched_low_coverage	muster_neutral_expeditions	src/modern/warlords2-classic/computer_neutrals.c	src/modern/warlords2-classic/computer_neutrals.c	w2c_musterNeutralSinglesBlock	src/modern/warlords2-classic/pilot_x4.c		block-proven		0	matched_low_coverage
-warlords2-classic	1.02	57ea:0e4b	w2c_scoutFromCity	weak_spec	w2c_scoutFromCity	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c	w2c_scoutFromCityBlock	src/modern/warlords2-classic/pilot_x4.c		block-proven		0	weak_spec
-warlords2-classic	1.02	57ea:0f46	w2c_sendRuinScout	weak_spec	w2c_sendRuinScout	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c	w2c_sendRuinScoutBlock	src/modern/warlords2-classic/pilot_aa4e.c		block-proven		0	weak_spec
+warlords2-classic	1.02	57ea:0e4b	w2c_scoutFromCity	block-proven	w2c_scoutFromCity	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c	w2c_scoutFromCityBlock	src/modern/warlords2-classic/pilot_x4.c		block-proven		0	matches
+warlords2-classic	1.02	57ea:0f46	w2c_sendRuinScout	block-proven	w2c_sendRuinScout	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c	w2c_sendRuinScoutBlock	src/modern/warlords2-classic/pilot_aa4e.c		block-proven		0	matches
 warlords2-classic	1.02	57ea:10a8	w2c_findScoutAssault	block-proven	w2c_findScoutAssault	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c	w2c_findScoutAssaultBlock	src/modern/warlords2-classic/pilot_x4b.c		block-proven		0	matches
-warlords2-classic	1.02	57ea:12eb	w2c_scoutVisitSite	matched_low_coverage	w2c_scoutVisitSite	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c	w2c_scoutVisitSiteBlock	src/modern/warlords2-classic/pilot_x4b.c		block-proven		0	matched_low_coverage
+warlords2-classic	1.02	57ea:12eb	w2c_scoutVisitSite	block-proven	w2c_scoutVisitSite	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c	w2c_scoutVisitSiteBlock	src/modern/warlords2-classic/pilot_x4b.c		block-proven		0	matches
 warlords2-classic	1.02	57ea:1581		set-aside								set aside	0	
 warlords2-classic	1.02	57ea:164e	w2c_pickNearbyCitySite	pilot-only			src/modern/warlords2-classic/pilot_u.c	w2c_pickNearbyCitySite	src/modern/warlords2-classic/pilot_u.c			done	0	matches
 warlords2-classic	1.02	57ea:177f	w2c_findRuinAllySearch	complete	w2c_findRuinAllySearch	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c	w2c_findRuinAllySearchBlock	src/modern/warlords2-classic/pilot_aa4f.c	w2c_findRuinAllySearch	complete		0	matches
@@ -849,12 +849,12 @@ warlords2-classic	1.02	5ad0:0284	w2c_resumeComputerScouts	block-proven	w2c_resum
 warlords2-classic	1.02	5ad0:0458		indexed								open	0	
 warlords2-classic	1.02	5ad0:05ff	w2c_retargetCapturedCity	block-proven	w2c_retargetCapturedCity	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c	w2c_retargetCapturedCityBlock	src/modern/warlords2-classic/pilot_x5c.c		block-proven		0	matches
 warlords2-classic	1.02	5ad0:0888	w2c_rescueStrandedArmies	block-proven	w2c_rescueStrandedArmies	src/modern/warlords2-classic/computer_stranded.c	src/modern/warlords2-classic/computer_stranded.c	w2c_rescueStrandedArmiesBlock	src/modern/warlords2-classic/pilot_z5b.c		block-proven		0	matches
-warlords2-classic	1.02	5ad0:0b4d	w2c_reviewStrandedArmies	weak_spec	w2c_reviewStrandedArmies	src/modern/warlords2-classic/computer_stranded.c	src/modern/warlords2-classic/computer_stranded.c	w2c_reviewStrandedArmiesBlock	src/modern/warlords2-classic/pilot_z5b.c		block-proven		0	weak_spec
-warlords2-classic	1.02	5ad0:0c5b	w2c_sendStrandedArmyHome	matched_low_coverage	w2c_sendStrandedArmyHome	src/modern/warlords2-classic/computer_stranded.c	src/modern/warlords2-classic/computer_stranded.c	w2c_sendStrandedArmyHomeBlock	src/modern/warlords2-classic/pilot_aa4d.c		block-proven		0	matched_low_coverage
-warlords2-classic	1.02	5ad0:0f3c	w2c_chooseRescueCity	weak_spec	w2c_chooseRescueCity	src/modern/warlords2-classic/computer_stranded.c	src/modern/warlords2-classic/computer_stranded.c	w2c_chooseRescueCityBlock	src/modern/warlords2-classic/pilot_aa4.c		block-proven		0	weak_spec
+warlords2-classic	1.02	5ad0:0b4d	w2c_reviewStrandedArmies	block-proven	w2c_reviewStrandedArmies	src/modern/warlords2-classic/computer_stranded.c	src/modern/warlords2-classic/computer_stranded.c	w2c_reviewStrandedArmiesBlock	src/modern/warlords2-classic/pilot_z5b.c		block-proven		0	matches
+warlords2-classic	1.02	5ad0:0c5b	w2c_sendStrandedArmyHome	block-proven	w2c_sendStrandedArmyHome	src/modern/warlords2-classic/computer_stranded.c	src/modern/warlords2-classic/computer_stranded.c	w2c_sendStrandedArmyHomeBlock	src/modern/warlords2-classic/pilot_aa4d.c		block-proven		0	matches
+warlords2-classic	1.02	5ad0:0f3c	w2c_chooseRescueCity	block-proven	w2c_chooseRescueCity	src/modern/warlords2-classic/computer_stranded.c	src/modern/warlords2-classic/computer_stranded.c	w2c_chooseRescueCityBlock	src/modern/warlords2-classic/pilot_aa4.c		block-proven		0	matches
 warlords2-classic	1.02	5ad0:10e3		indexed								open	0	
 warlords2-classic	1.02	5ad0:11a6		set-aside				w2c_aiSendHeroParty	src/modern/warlords2-classic/pilot_v.c			set aside	0	
-warlords2-classic	1.02	5ad0:15c3	w2c_visitRuinAfterMarch	matched_low_coverage	w2c_visitRuinAfterMarch	src/modern/warlords2-classic/sites.c	src/modern/warlords2-classic/sites.c	w2c_visitRuinAfterMarchBlock	src/modern/warlords2-classic/pilot_x5b.c		block-proven		0	matched_low_coverage
+warlords2-classic	1.02	5ad0:15c3	w2c_visitRuinAfterMarch	block-proven	w2c_visitRuinAfterMarch	src/modern/warlords2-classic/sites.c	src/modern/warlords2-classic/sites.c	w2c_visitRuinAfterMarchBlock	src/modern/warlords2-classic/pilot_x5b.c		block-proven		0	matches
 warlords2-classic	1.02	5c52:0000		indexed								open	0	
 warlords2-classic	1.02	5c52:005a	w2c_drawRomString	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_drawRomString	src/modern/warlords2-classic/pilot_fe.c			done	0	weak_spec
 warlords2-classic	1.02	5c52:0099		indexed								open	0	
@@ -866,7 +866,7 @@ warlords2-classic	1.02	5ca7:0000		indexed								open	0
 warlords2-classic	1.02	5ca7:00ca		indexed								open	0	
 warlords2-classic	1.02	5ca7:015e	w2c_disbandComputerArmy	matched_low_coverage	w2c_disbandComputerArmy	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_disbandComputerArmyBlock	src/modern/warlords2-classic/pilot_aa4.c	w2c_disbandComputerArmy	complete		0	matched_low_coverage
 warlords2-classic	1.02	5ca7:01f1	w2c_reviewGarrisons	block-proven	w2c_reviewGarrisons	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_reviewGarrisonsBlock	src/modern/warlords2-classic/pilot_aa4.c		block-proven		0	matches
-warlords2-classic	1.02	5ca7:023f	w2c_positionCityGarrison	matched_low_coverage	w2c_positionCityGarrison	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_positionCityGarrisonBlock	src/modern/warlords2-classic/pilot_aa4g.c		block-proven		0	matched_low_coverage
+warlords2-classic	1.02	5ca7:023f	w2c_positionCityGarrison	pilot-only	w2c_positionCityGarrison	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_positionCityGarrisonBlock	src/modern/warlords2-classic/pilot_aa4g.c		block-proven		0	ungated
 warlords2-classic	1.02	5ca7:0a3d	w2c_wantedGarrison	complete	w2c_wantedGarrison	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_wantedGarrisonBlock	src/modern/warlords2-classic/pilot_aa4.c	w2c_wantedGarrison	complete		0	matches
 warlords2-classic	1.02	5ca7:0b5c	w2c_rankGarrison	complete	w2c_rankGarrison	src/modern/warlords2-classic/computer_garrisons.c	src/modern/warlords2-classic/computer_garrisons.c	w2c_rankGarrisonBlock	src/modern/warlords2-classic/pilot_aa4.c	w2c_rankGarrison	complete		0	matches
 warlords2-classic	1.02	5ca7:10a1		indexed								open	0	
@@ -876,11 +876,11 @@ warlords2-classic	1.02	5db9:045e		indexed								open	0
 warlords2-classic	1.02	5db9:0481	w2c_setSideTypesFromFlag	pilot-only			src/modern/warlords2-classic/pilot_c.c	w2c_setSideTypesFromFlag	src/modern/warlords2-classic/pilot_c.c			done	0	matches
 warlords2-classic	1.02	5db9:04c0	w2c_doNothingAt5db9	pilot-only			src/modern/warlords2-classic/pilot_m.c	w2c_doNothingAt5db9	src/modern/warlords2-classic/pilot_m.c			done	0	matches
 warlords2-classic	1.02	5db9:04c5		indexed								open	0	
-warlords2-classic	1.02	5db9:0519	w2c_initComputerPlayers	weak_spec	w2c_initComputerPlayers	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c	w2c_initComputerPlayersBlock	src/modern/warlords2-classic/pilot_aa4b.c		block-proven		0	weak_spec
+warlords2-classic	1.02	5db9:0519	w2c_initComputerPlayers	block-proven	w2c_initComputerPlayers	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c	w2c_initComputerPlayersBlock	src/modern/warlords2-classic/pilot_aa4b.c		block-proven		0	matches
 warlords2-classic	1.02	5db9:056c		indexed								open	0	
-warlords2-classic	1.02	5db9:05b9	w2c_unlockSideBlock	pilot-only			src/modern/warlords2-classic/pilot_n.c	w2c_unlockSideBlock	src/modern/warlords2-classic/pilot_n.c			done	0	weak_spec
+warlords2-classic	1.02	5db9:05b9	w2c_unlockSideBlock	skip			src/modern/warlords2-classic/pilot_n.c	w2c_unlockSideBlock	src/modern/warlords2-classic/pilot_n.c			replaced natively — skip	0	
 warlords2-classic	1.02	5db9:05e6		indexed								open	0	
-warlords2-classic	1.02	5db9:063d	w2c_unlockSharedBlock	pilot-only			src/modern/warlords2-classic/pilot_n.c	w2c_unlockSharedBlock	src/modern/warlords2-classic/pilot_n.c			done	0	matches
+warlords2-classic	1.02	5db9:063d	w2c_unlockSharedBlock	skip			src/modern/warlords2-classic/pilot_n.c	w2c_unlockSharedBlock	src/modern/warlords2-classic/pilot_n.c			replaced natively — skip	0	
 warlords2-classic	1.02	5db9:0656		indexed								open	0	
 warlords2-classic	1.02	5db9:06d4	w2c_computerProduction	complete	w2c_computerProduction	src/modern/warlords2-classic/computer_production.c	src/modern/warlords2-classic/computer_production.c	w2c_computerProductionBlock	src/modern/warlords2-classic/pilot_y7.c	w2c_computerProduction	complete		0	matches
 warlords2-classic	1.02	5db9:085f	w2c_vectorPlanProduction	complete	w2c_vectorPlanProduction	src/modern/warlords2-classic/computer_production.c	src/modern/warlords2-classic/computer_production.c	w2c_vectorPlanProductionBlock	src/modern/warlords2-classic/pilot_z4.c	w2c_vectorPlanProduction	complete		0	matches
@@ -896,7 +896,7 @@ warlords2-classic	1.02	5e97:0080		indexed								open	0
 warlords2-classic	1.02	5e97:038d	w2c_questCheckAfterCityAssault	pilot-only			src/modern/warlords2-classic/pilot_r.c	w2c_questCheckAfterCityAssault	src/modern/warlords2-classic/pilot_r.c			done	0	matched_low_coverage
 warlords2-classic	1.02	5e97:04ba	w2c_quickCityAttacks	block-proven	w2c_quickCityAttacks	src/modern/warlords2-classic/computer_stranded.c	src/modern/warlords2-classic/computer_stranded.c	w2c_quickCityAttacksBlock	src/modern/warlords2-classic/pilot_aa5.c		block-proven		0	matches
 warlords2-classic	1.02	5e97:053f	w2c_tryQuickCityAttack	matched_low_coverage	w2c_tryQuickCityAttack	src/modern/warlords2-classic/computer_stranded.c	src/modern/warlords2-classic/computer_stranded.c	w2c_tryQuickCityAttackBlock	src/modern/warlords2-classic/pilot_aa5.c		block-proven		0	matched_low_coverage
-warlords2-classic	1.02	5f19:0000	w2c_createAssaultPlan	weak_spec	w2c_createAssaultPlan	src/modern/warlords2-classic/computer_plans.c	src/modern/warlords2-classic/computer_plans.c	w2c_createAssaultPlanBlock	src/modern/warlords2-classic/pilot_x3b.c		block-proven		0	weak_spec
+warlords2-classic	1.02	5f19:0000	w2c_createAssaultPlan	block-proven	w2c_createAssaultPlan	src/modern/warlords2-classic/computer_plans.c	src/modern/warlords2-classic/computer_plans.c	w2c_createAssaultPlanBlock	src/modern/warlords2-classic/pilot_x3b.c		block-proven		0	matches
 warlords2-classic	1.02	5f19:01bb	w2c_chooseAssaultRally	complete	w2c_chooseAssaultRally	src/modern/warlords2-classic/computer_plans.c	src/modern/warlords2-classic/computer_plans.c	w2c_chooseAssaultRallyBlock	src/modern/warlords2-classic/pilot_x3.c	w2c_chooseAssaultRally	complete		0	matches
 warlords2-classic	1.02	5f19:03ff	w2c_selectAssaultObjectives	complete	w2c_selectAssaultObjectives	src/modern/warlords2-classic/computer_plans.c	src/modern/warlords2-classic/computer_plans.c	w2c_selectAssaultObjectivesBlock	src/modern/warlords2-classic/pilot_x3.c	w2c_selectAssaultObjectives	complete		0	matches
 warlords2-classic	1.02	5f19:04d2	find_enemy_stronghold	named	find_enemy_stronghold	src/modern/warlords2-classic/computer_plans.c	src/modern/warlords2-classic/computer_plans.c						0	
@@ -929,7 +929,7 @@ warlords2-classic	1.02	6087:1736	w2c_armyRecordVisibleToSide	pilot-only			src/mo
 warlords2-classic	1.02	6087:17db	w2c_redistributeCarriedItems	pilot-only			src/modern/warlords2-classic/pilot_r2.c	w2c_redistributeCarriedItems	src/modern/warlords2-classic/pilot_r2.c			done	0	weak_spec
 warlords2-classic	1.02	6087:1a3d	w2c_movePlansToEmptySides	pilot-only			src/modern/warlords2-classic/pilot_d.c	w2c_movePlansToEmptySides	src/modern/warlords2-classic/pilot_d.c			done	0	matches
 warlords2-classic	1.02	623c:0000	w2c_resetScenarioCities	complete	w2c_resetScenarioCities	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c	w2c_resetScenarioCitiesBlock	src/modern/warlords2-classic/pilot_z3.c	w2c_resetScenarioCities	complete		0	matches
-warlords2-classic	1.02	623c:010b	w2c_allocateCityRegions	weak_spec	w2c_allocateCityRegions	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c	w2c_allocateCityRegionsBlock	src/modern/warlords2-classic/pilot_ab1b.c		block-proven		0	weak_spec
+warlords2-classic	1.02	623c:010b	w2c_allocateCityRegions	block-proven	w2c_allocateCityRegions	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c	w2c_allocateCityRegionsBlock	src/modern/warlords2-classic/pilot_ab1b.c		block-proven		0	matches
 warlords2-classic	1.02	623c:0398	w2c_buildCityNeighbours	block-proven	w2c_buildCityNeighbours	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c	w2c_buildCityNeighboursBlock	src/modern/warlords2-classic/pilot_ab1b.c		block-proven		0	matches
 warlords2-classic	1.02	623c:0749	w2c_selectCityNeighbours	complete	w2c_selectCityNeighbours	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c	w2c_selectCityNeighboursBlock	src/modern/warlords2-classic/pilot_ab1.c	w2c_selectCityNeighbours	complete		0	matches
 warlords2-classic	1.02	623c:0a27	w2c_nearestRegionCity	complete	w2c_nearestRegionCity	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c	w2c_nearestRegionCityBlock	src/modern/warlords2-classic/pilot_ab1.c	w2c_nearestRegionCity	complete		0	matches
@@ -952,11 +952,11 @@ warlords2-classic	1.02	623c:16ae	w2c_visibleNearArmy	complete	w2c_visibleNearArm
 warlords2-classic	1.02	623c:170c		indexed								open	0	
 warlords2-classic	1.02	623c:1771	w2c_rerouteCityAssault	block-proven	w2c_rerouteCityAssault	src/modern/warlords2-classic/computer_orders.c	src/modern/warlords2-classic/computer_orders.c	w2c_rerouteCityAssaultBlock	src/modern/warlords2-classic/pilot_ab1.c		block-proven		0	matches
 warlords2-classic	1.02	623c:1851	w2c_rescanLeaderAlternate	pilot-only			src/modern/warlords2-classic/pilot_n.c	w2c_rescanLeaderAlternate	src/modern/warlords2-classic/pilot_n.c			done	0	matches
-warlords2-classic	1.02	623c:1885	w2c_chooseAlternateCity	weak_spec	w2c_chooseAlternateCity	src/modern/warlords2-classic/computer_orders.c	src/modern/warlords2-classic/computer_orders.c	w2c_chooseAlternateCityBlock	src/modern/warlords2-classic/pilot_ab1.c		block-proven		0	weak_spec
+warlords2-classic	1.02	623c:1885	w2c_chooseAlternateCity	block-proven	w2c_chooseAlternateCity	src/modern/warlords2-classic/computer_orders.c	src/modern/warlords2-classic/computer_orders.c	w2c_chooseAlternateCityBlock	src/modern/warlords2-classic/pilot_ab1.c		block-proven		0	matches
 warlords2-classic	1.02	623c:1a4d	w2c_armySlotForPlan	complete	w2c_armySlotForPlan	src/modern/warlords2-classic/computer_production.c	src/modern/warlords2-classic/computer_production.c	w2c_armySlotForPlanBlock	src/modern/warlords2-classic/pilot_z5.c	w2c_armySlotForPlan	complete		0	matches
 warlords2-classic	1.02	623c:1ae9	w2c_replacementProductionSlot	complete	w2c_replacementProductionSlot	src/modern/warlords2-classic/computer_production.c	src/modern/warlords2-classic/computer_production.c	w2c_replacementProductionSlotBlock	src/modern/warlords2-classic/pilot_ab1.c	w2c_replacementProductionSlot	complete		0	matches
 warlords2-classic	1.02	63f5:0000	w2c_startAI	named	w2c_startAI	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c						0	
-warlords2-classic	1.02	63f5:0034	w2c_emptyStub63f5	pilot-only			src/modern/warlords2-classic/pilot_l.c	w2c_emptyStub63f5	src/modern/warlords2-classic/pilot_l.c			done	0	matches
+warlords2-classic	1.02	63f5:0034	w2c_emptyStub63f5	complete	w2c_emptyStub63f5	src/modern/warlords2-classic/turn.c	src/modern/warlords2-classic/turn.c	w2c_emptyStub63f5	src/modern/warlords2-classic/turn.c	w2c_emptyStub63f5	complete	done	0	matches
 warlords2-classic	1.02	63fa:0000		indexed								open	0	
 warlords2-classic	1.02	63fa:029f	w2c_razeCity	named	w2c_razeCity	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c						0	
 warlords2-classic	1.02	63fa:035e	w2c_sackCity	block-proven			src/modern/warlords2-classic/city_conquest.c	w2c_sackCityBlock	src/modern/warlords2-classic/pilot_ab2.c		block-proven		0	matches
@@ -966,8 +966,8 @@ warlords2-classic	1.02	63fa:046b	w2c_pillageCity	block-proven			src/modern/warlo
 warlords2-classic	1.02	63fa:0508		indexed								open	0	
 warlords2-classic	1.02	63fa:07d0	w2c_citySackValue	complete	w2c_citySackValue	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_citySackValueBlock	src/modern/warlords2-classic/pilot_ab2.c	w2c_citySackValue	complete		0	matches
 warlords2-classic	1.02	63fa:0834	w2c_cityPillageValue	complete	w2c_cityPillageValue	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_cityPillageValueBlock	src/modern/warlords2-classic/pilot_ab2.c	w2c_cityPillageValue	complete		0	matches
-warlords2-classic	1.02	63fa:0886	w2c_cityApplyPillage	pilot-only			src/modern/warlords2-classic/pilot_e.c	w2c_cityApplyPillage	src/modern/warlords2-classic/pilot_e.c			done	0	matches
-warlords2-classic	1.02	63fa:0941	w2c_cityApplySack	pilot-only			src/modern/warlords2-classic/pilot_e.c	w2c_cityApplySack	src/modern/warlords2-classic/pilot_e.c			done	0	matches
+warlords2-classic	1.02	63fa:0886	w2c_cityApplyPillage	complete	w2c_cityApplyPillage	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_cityApplyPillageBlock	src/modern/warlords2-classic/pilot_e.c	w2c_cityApplyPillage	complete	done	0	matches
+warlords2-classic	1.02	63fa:0941	w2c_cityApplySack	complete	w2c_cityApplySack	src/modern/warlords2-classic/city_conquest.c	src/modern/warlords2-classic/city_conquest.c	w2c_cityApplySackBlock	src/modern/warlords2-classic/pilot_e.c	w2c_cityApplySack	complete	done	0	matches
 warlords2-classic	1.02	649c:0000		indexed								open	0	
 warlords2-classic	1.02	649c:0061		indexed								open	0	
 warlords2-classic	1.02	649c:00d3		indexed								open	0	
@@ -981,10 +981,10 @@ warlords2-classic	1.02	64d2:04cc		indexed								open	0
 warlords2-classic	1.02	64d2:0508		indexed								open	0	
 warlords2-classic	1.02	64d2:053f		indexed								open	0	
 warlords2-classic	1.02	64d2:0576		indexed								open	0	
-warlords2-classic	1.02	6536:0000	w2c_selectedTemple	matched_low_coverage	w2c_selectedTemple	src/modern/warlords2-classic/sites.c	src/modern/warlords2-classic/sites.c	w2c_selectedTempleBlock	src/modern/warlords2-classic/pilot_ab2d.c		block-proven		0	matched_low_coverage
+warlords2-classic	1.02	6536:0000	w2c_selectedTemple	block-proven	w2c_selectedTemple	src/modern/warlords2-classic/sites.c	src/modern/warlords2-classic/sites.c	w2c_selectedTempleBlock	src/modern/warlords2-classic/pilot_ab2d.c		block-proven		0	matches
 warlords2-classic	1.02	6536:01ab	w2c_searchRuin	named	w2c_searchRuin	src/modern/warlords2-classic/sites.c	src/modern/warlords2-classic/sites.c						0	
-warlords2-classic	1.02	6536:07ad	w2c_guardianKillsHero	matched_low_coverage	w2c_guardianKillsHero	src/modern/warlords2-classic/sites.c	src/modern/warlords2-classic/sites.c	w2c_guardianKillsHeroBlock	src/modern/warlords2-classic/pilot_ab2.c		block-proven		0	matched_low_coverage
-warlords2-classic	1.02	6536:08a1	w2c_blessArmiesAtTemple	weak_spec	w2c_blessArmiesAtTemple	src/modern/warlords2-classic/sites.c	src/modern/warlords2-classic/sites.c	w2c_blessArmiesAtTempleBlock	src/modern/warlords2-classic/pilot_ab2b.c		block-proven		0	weak_spec
+warlords2-classic	1.02	6536:07ad	w2c_guardianKillsHero	block-proven	w2c_guardianKillsHero	src/modern/warlords2-classic/sites.c	src/modern/warlords2-classic/sites.c	w2c_guardianKillsHeroBlock	src/modern/warlords2-classic/pilot_ab2.c		block-proven		0	matches
+warlords2-classic	1.02	6536:08a1	w2c_blessArmiesAtTemple	block-proven	w2c_blessArmiesAtTemple	src/modern/warlords2-classic/sites.c	src/modern/warlords2-classic/sites.c	w2c_blessArmiesAtTempleBlock	src/modern/warlords2-classic/pilot_ab2b.c		block-proven		0	matches
 warlords2-classic	1.02	6536:0aa0		indexed								open	0	
 warlords2-classic	1.02	6536:0b1a		indexed								open	0	
 warlords2-classic	1.02	6536:0bcf		indexed								open	0	
@@ -1019,7 +1019,7 @@ warlords2-classic	1.02	66d4:0f4e		indexed								open	0
 warlords2-classic	1.02	67cc:0000	w2c_attackHumanLand	named	w2c_attackHumanLand	src/modern/warlords2-classic/combat_fight.c	src/modern/warlords2-classic/combat_fight.c						0	
 warlords2-classic	1.02	67cc:04f7		indexed								open	0	
 warlords2-classic	1.02	67cc:0522	w2c_enterLandBattle	block-proven	w2c_enterLandBattle	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_enterLandBattleBlock	src/modern/warlords2-classic/pilot_x1b.c		block-proven		0	matches
-warlords2-classic	1.02	67cc:08a6	w2c_resolveBattle	block-proven	w2c_resolveBattle	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c	w2c_resolveBattleBlock	src/modern/warlords2-classic/pilot_z6.c		block-proven		0	matches
+warlords2-classic	1.02	67cc:08a6	w2c_resolveBattle	complete	w2c_resolveBattle	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c	w2c_resolveBattleBlock	src/modern/warlords2-classic/pilot_z6.c	w2c_resolveBattle	complete		0	matches
 warlords2-classic	1.02	67cc:0a6b	w2c_applyBattleOutcome	matched_low_coverage	w2c_applyBattleOutcome	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_applyBattleOutcomeBlock	src/modern/warlords2-classic/pilot_ab3c.c		block-proven		0	matched_low_coverage
 warlords2-classic	1.02	67cc:10d7	w2c_repositionCapitol	complete	w2c_repositionCapitol	src/modern/warlords2-classic/side_upkeep.c	src/modern/warlords2-classic/side_upkeep.c	w2c_repositionCapitolBlock	src/modern/warlords2-classic/pilot_z6.c	w2c_repositionCapitol	complete		0	matches
 warlords2-classic	1.02	67cc:124a	fight_land	named	fight_land	src/modern/warlords2-classic/combat_fight.c	src/modern/warlords2-classic/combat_fight.c						0	
@@ -1041,7 +1041,7 @@ warlords2-classic	1.02	6a35:041c		indexed								open	0
 warlords2-classic	1.02	6a35:04c5		indexed								open	0	
 warlords2-classic	1.02	6a35:04f6		indexed								open	0	
 warlords2-classic	1.02	6a89:0000	w2c_combatTerrainClass	complete	w2c_combatTerrainClass	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c	w2c_combatTerrainClassBlock	src/modern/warlords2-classic/pilot_z3.c	w2c_combatTerrainClass	complete		0	matches
-warlords2-classic	1.02	6a89:008b	w2c_prepareLandBattle	weak_spec	w2c_prepareLandBattle	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c	w2c_prepareLandBattleBlock	src/modern/warlords2-classic/pilot_z7.c		block-proven		0	weak_spec
+warlords2-classic	1.02	6a89:008b	w2c_prepareLandBattle	block-proven	w2c_prepareLandBattle	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c	w2c_prepareLandBattleBlock	src/modern/warlords2-classic/pilot_z7.c		block-proven		0	matches
 warlords2-classic	1.02	6a89:0d1a	w2c_heroBattleItems	complete	w2c_heroBattleItems	src/modern/warlords2-classic/hero_inventory.c	src/modern/warlords2-classic/hero_inventory.c	w2c_heroBattleItemsBlock	src/modern/warlords2-classic/pilot_z.c	w2c_heroBattleItems	complete		0	matches
 warlords2-classic	1.02	6a89:0d71	w2c_heroCommandItems	complete	w2c_heroCommandItems	src/modern/warlords2-classic/hero_inventory.c	src/modern/warlords2-classic/hero_inventory.c	w2c_heroCommandItemsBlock	src/modern/warlords2-classic/pilot_z.c	w2c_heroCommandItems	complete		0	matches
 warlords2-classic	1.02	6a89:0de1		indexed								open	0	
@@ -1113,9 +1113,9 @@ warlords2-classic	1.02	6ef3:093d		indexed								open	0
 warlords2-classic	1.02	6ef3:0947		indexed								open	0	
 warlords2-classic	1.02	6f8c:0000	w2c_doSideProduction	integrated	w2c_doSideProduction	src/modern/warlords2-classic/recruitment.c	src/modern/warlords2-classic/recruitment.c	w2c_doSideProductionBlock	src/modern/warlords2-classic/pilot_ab4c.c	w2c_doSideProduction	integrated		5	matches
 warlords2-classic	1.02	6f8c:06bd		indexed								open	1	
-warlords2-classic	1.02	6f8c:076d	w2c_openRecordBuffer	pilot-only			src/modern/warlords2-classic/pilot_n.c	w2c_openRecordBuffer	src/modern/warlords2-classic/pilot_n.c			done	0	matches
-warlords2-classic	1.02	6f8c:07d3	w2c_releaseRecordBuffer	pilot-only			src/modern/warlords2-classic/pilot_n.c	w2c_releaseRecordBuffer	src/modern/warlords2-classic/pilot_n.c			done	0	matches
-warlords2-classic	1.02	6f8c:07e5	w2c_recordBufferLastByte	pilot-only			src/modern/warlords2-classic/pilot_r.c	w2c_recordBufferLastByte	src/modern/warlords2-classic/pilot_r.c			done	0	matches
+warlords2-classic	1.02	6f8c:076d	w2c_openRecordBuffer	skip			src/modern/warlords2-classic/pilot_n.c	w2c_openRecordBuffer	src/modern/warlords2-classic/pilot_n.c			replaced natively — skip	0	
+warlords2-classic	1.02	6f8c:07d3	w2c_releaseRecordBuffer	skip			src/modern/warlords2-classic/pilot_n.c	w2c_releaseRecordBuffer	src/modern/warlords2-classic/pilot_n.c			replaced natively — skip	0	
+warlords2-classic	1.02	6f8c:07e5	w2c_recordBufferLastByte	skip			src/modern/warlords2-classic/pilot_r.c	w2c_recordBufferLastByte	src/modern/warlords2-classic/pilot_r.c			replaced natively — skip	0	
 warlords2-classic	1.02	6f8c:0805		indexed								open	0	
 warlords2-classic	1.02	6f8c:086e		indexed								open	0	
 warlords2-classic	1.02	6f8c:0a33		indexed								open	0	
@@ -1153,7 +1153,7 @@ warlords2-classic	1.02	7087:0eca		indexed								open	0
 warlords2-classic	1.02	7087:0ee3		indexed								open	0	
 warlords2-classic	1.02	7087:1112		indexed								open	0	
 warlords2-classic	1.02	7087:1128		indexed								open	0	
-warlords2-classic	1.02	7087:11e2	w2c_armytypeUnlock	pilot-only			src/modern/warlords2-classic/pilot_n.c	w2c_armytypeUnlock	src/modern/warlords2-classic/pilot_n.c			done	0	matches
+warlords2-classic	1.02	7087:11e2	w2c_armytypeUnlock	skip			src/modern/warlords2-classic/pilot_n.c	w2c_armytypeUnlock	src/modern/warlords2-classic/pilot_n.c			replaced natively — skip	0	
 warlords2-classic	1.02	7087:11f4		indexed								open	0	
 warlords2-classic	1.02	7087:1299	w2c_buyProductionType	complete	w2c_buyProductionType	src/modern/warlords2-classic/computer_production.c	src/modern/warlords2-classic/computer_production.c	w2c_buyProductionTypeBlock	src/modern/warlords2-classic/pilot_ab4.c	w2c_buyProductionType	complete		0	matches
 warlords2-classic	1.02	7087:138f		indexed								open	0	
@@ -1199,7 +1199,7 @@ warlords2-classic	1.02	7563:031b		indexed								open	0
 warlords2-classic	1.02	7563:04f1	w2c_addHeroExperience	complete	w2c_addHeroExperience	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_addHeroExperienceBlock	src/modern/warlords2-classic/pilot_ab4.c	w2c_addHeroExperience	complete		0	matches
 warlords2-classic	1.02	7563:0579		indexed								open	0	
 warlords2-classic	1.02	7563:0672		indexed								open	0	
-warlords2-classic	1.02	7563:08c7	w2c_pickUpHeroItem	pilot-only	w2c_pickUpHeroItem	src/modern/warlords2-classic/hero_inventory.c	src/modern/warlords2-classic/hero_inventory.c	w2c_pickUpHeroItemBlock	src/modern/warlords2-classic/pilot_y6.c		block-proven		0	ungated
+warlords2-classic	1.02	7563:08c7	w2c_pickUpHeroItem	complete	w2c_pickUpHeroItem	src/modern/warlords2-classic/hero_inventory.c	src/modern/warlords2-classic/hero_inventory.c	w2c_pickUpHeroItemBlock	src/modern/warlords2-classic/pilot_y6.c	w2c_pickUpHeroItem	complete		0	matches
 warlords2-classic	1.02	7563:0943	w2c_dropHeroItem	block-proven	w2c_dropHeroItem	src/modern/warlords2-classic/hero_inventory.c	src/modern/warlords2-classic/hero_inventory.c	w2c_dropHeroItemBlock	src/modern/warlords2-classic/pilot_ab4b.c		block-proven		0	matches
 warlords2-classic	1.02	7563:09f7	w2c_plantStandard	named	w2c_plantStandard	src/modern/warlords2-classic/hero_inventory.c	src/modern/warlords2-classic/hero_inventory.c						0	
 warlords2-classic	1.02	7563:0b47	w2c_standardPlantedAt	complete	w2c_standardPlantedAt	src/modern/warlords2-classic/recruitment.c	src/modern/warlords2-classic/recruitment.c	w2c_standardPlantedAtBlock	src/modern/warlords2-classic/pilot_z3.c	w2c_standardPlantedAt	complete		0	matches
@@ -1267,7 +1267,7 @@ warlords2-classic	1.02	796c:023e	w2c_listPickerLineForward	named	w2c_listPickerL
 warlords2-classic	1.02	796c:0286	w2c_listPickerPageBack	named	w2c_listPickerPageBack	src/modern/warlords2-classic/dialog_kit.c	src/modern/warlords2-classic/dialog_kit.c					done	0	
 warlords2-classic	1.02	796c:02be	w2c_listPickerPageForward	named	w2c_listPickerPageForward	src/modern/warlords2-classic/dialog_kit.c	src/modern/warlords2-classic/dialog_kit.c					done	0	
 warlords2-classic	1.02	796c:0301	w2c_listPickerLooks	named	w2c_listPickerLooks	src/modern/warlords2-classic/dialog_kit.c	src/modern/warlords2-classic/dialog_kit.c					done	0	
-warlords2-classic	1.02	796c:03d9	w2c_listHeroInventory	weak_spec	w2c_listHeroInventory	src/modern/warlords2-classic/economy.c	src/modern/warlords2-classic/economy.c	w2c_listHeroInventoryBlock	src/modern/warlords2-classic/pilot_ab4b.c		block-proven		0	weak_spec
+warlords2-classic	1.02	796c:03d9	w2c_listHeroInventory	complete	w2c_listHeroInventory	src/modern/warlords2-classic/economy.c	src/modern/warlords2-classic/economy.c	w2c_listHeroInventoryBlock	src/modern/warlords2-classic/pilot_ab4b.c	w2c_listHeroInventory	complete		0	matches
 warlords2-classic	1.02	79de:0000		indexed								open	0	
 warlords2-classic	1.02	79de:004f		indexed								open	0	
 warlords2-classic	1.02	79de:0054		indexed								open	0	
@@ -1511,8 +1511,8 @@ warlords2-classic	1.02	8611:0d39	w2c_loadSideExploration	complete	w2c_loadSideEx
 warlords2-classic	1.02	8611:0dc7		indexed								open	0	
 warlords2-classic	1.02	8611:0e59		indexed								open	0	
 warlords2-classic	1.02	8611:0e68	w2c_saveSideExploration	complete	w2c_saveSideExploration	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c	w2c_saveSideExplorationBlock	src/modern/warlords2-classic/pilot_y5.c	w2c_saveSideExploration	complete		0	matches
-warlords2-classic	1.02	8611:0f6f	w2c_hiddenNeighbourMask	complete	w2c_hiddenNeighbourMask	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c	w2c_hiddenNeighbourMaskBlock	src/modern/warlords2-classic/pilot_y5.c	w2c_hiddenNeighbourMask	complete		0	matches
-warlords2-classic	1.02	8611:1055	w2c_hiddenNeighbourMask	block-proven	w2c_hiddenNeighbourMask	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c	w2c_hiddenNeighbourMaskEdgeBlock	src/modern/warlords2-classic/pilot_ab6.c		block-proven		0	matches
+warlords2-classic	1.02	8611:0f6f	w2c_hiddenNeighbourMask	complete	w2c_hiddenNeighbourMask	src/modern/warlords2-classic/map_display.c	src/modern/warlords2-classic/map_display.c	w2c_hiddenNeighbourMaskBlock	src/modern/warlords2-classic/pilot_y5.c	w2c_hiddenNeighbourMask	complete		0	matches
+warlords2-classic	1.02	8611:1055	w2c_hiddenNeighbourMask	complete	w2c_hiddenNeighbourMask	src/modern/warlords2-classic/map_display.c	src/modern/warlords2-classic/map_display.c	w2c_hiddenNeighbourMaskEdgeBlock	src/modern/warlords2-classic/pilot_ab6.c	w2c_hiddenNeighbourMask	complete		0	matches
 warlords2-classic	1.02	8611:113b	w2c_initSeen	complete	w2c_initSeen	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c	w2c_initSeenBlock	src/modern/warlords2-classic/pilot_y5.c	w2c_initSeen	complete		0	matches
 warlords2-classic	1.02	8611:1298	w2c_revealComputerSearchStep	complete	w2c_revealComputerSearchStep	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c	w2c_revealComputerSearchStepBlock	src/modern/warlords2-classic/pilot_y5.c	w2c_revealComputerSearchStep	complete		0	matches
 warlords2-classic	1.02	8611:13c8	w2c_updateFogTiles	complete	w2c_updateFogTiles	src/modern/warlords2-classic/map_display.c	src/modern/warlords2-classic/map_display.c	w2c_updateFogTilesBlock	src/modern/warlords2-classic/pilot_y5.c	w2c_updateFogTiles	complete		0	matches
@@ -1527,7 +1527,7 @@ warlords2-classic	1.02	8611:1972	w2c_skipUnchangedMapSquares	matched_low_coverag
 warlords2-classic	1.02	8611:1a79	w2c_drawMapDisplay	named	w2c_drawMapDisplay	src/modern/warlords2-classic/map_draw.c	src/modern/warlords2-classic/map_draw.c						0	
 warlords2-classic	1.02	8611:2593	w2c_buildMapDisplay	named	w2c_buildMapDisplay	src/modern/warlords2-classic/map_display.c	src/modern/warlords2-classic/map_display.c						0	
 warlords2-classic	1.02	8611:25ec	w2c_initializeMapSquares	complete	w2c_initializeMapSquares	src/modern/warlords2-classic/map_display.c	src/modern/warlords2-classic/map_display.c	w2c_initializeMapSquaresBlock	src/modern/warlords2-classic/pilot_y8.c	w2c_initializeMapSquares	complete		0	matches
-warlords2-classic	1.02	8611:2756	w2c_constructTerrainData	weak_spec	w2c_constructTerrainData	src/modern/warlords2-classic/map_display.c	src/modern/warlords2-classic/map_display.c	w2c_constructTerrainDataBlock	src/modern/warlords2-classic/pilot_y8.c	w2c_constructTerrainData	complete		0	weak_spec
+warlords2-classic	1.02	8611:2756	w2c_constructTerrainData	complete	w2c_constructTerrainData	src/modern/warlords2-classic/map_display.c	src/modern/warlords2-classic/map_display.c	w2c_constructTerrainDataBlock	src/modern/warlords2-classic/pilot_y8.c	w2c_constructTerrainData	complete		0	matches
 warlords2-classic	1.02	8611:2985	w2c_constructArmyData	complete	w2c_constructArmyData	src/modern/warlords2-classic/map_display.c	src/modern/warlords2-classic/map_display.c	w2c_constructArmyDataBlock	src/modern/warlords2-classic/pilot_y8.c	w2c_constructArmyData	complete		0	matches
 warlords2-classic	1.02	8611:2d7c	w2c_constructItemData	complete	w2c_constructItemData	src/modern/warlords2-classic/map_display.c	src/modern/warlords2-classic/map_display.c	w2c_constructItemDataBlock	src/modern/warlords2-classic/pilot_y8.c	w2c_constructItemData	complete		0	matches
 warlords2-classic	1.02	8611:2ef5	w2c_constructMovePathData	complete	w2c_constructMovePathData	src/modern/warlords2-classic/map_display.c	src/modern/warlords2-classic/map_display.c	w2c_constructMovePathDataBlock	src/modern/warlords2-classic/pilot_y8.c	w2c_constructMovePathData	complete		0	matches
@@ -1559,7 +1559,7 @@ warlords2-classic	1.02	89e0:166f		indexed								open	0
 warlords2-classic	1.02	89e0:16c5		indexed								open	0	
 warlords2-classic	1.02	89e0:1704		indexed								open	0	
 warlords2-classic	1.02	89e0:1747		indexed								open	0	
-warlords2-classic	1.02	89e0:17e7	w2c_arrangeGroupPortraits	block-proven	w2c_arrangeGroupPortraits	src/modern/warlords2-classic/groups.c	src/modern/warlords2-classic/groups.c	w2c_arrangeGroupPortraitsBlock	src/modern/warlords2-classic/pilot_x5.c		block-proven		0	matches
+warlords2-classic	1.02	89e0:17e7	w2c_arrangeGroupPortraits	complete	w2c_arrangeGroupPortraits	src/modern/warlords2-classic/groups.c	src/modern/warlords2-classic/groups.c	w2c_arrangeGroupPortraitsBlock	src/modern/warlords2-classic/pilot_x5.c	w2c_arrangeGroupPortraits	complete		0	matches
 warlords2-classic	1.02	89e0:1a07		indexed								open	0	
 warlords2-classic	1.02	89e0:1b9c		indexed								open	0	
 warlords2-classic	1.02	89e0:1e3b		indexed								open	0	
@@ -1572,23 +1572,23 @@ warlords2-classic	1.02	89e0:1f51		indexed								open	0
 warlords2-classic	1.02	89e0:1fd2		indexed								open	0	
 warlords2-classic	1.02	8c07:0000	w2c_fortifyStationaryArmies	complete	w2c_fortifyStationaryArmies	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_fortifyStationaryArmiesBlock	src/modern/warlords2-classic/pilot_z2.c	w2c_fortifyStationaryArmies	complete		0	matches
 warlords2-classic	1.02	8c07:0113	w2c_resetArmyOrderFlags	complete	w2c_resetArmyOrderFlags	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_resetArmyOrderFlagsBlock	src/modern/warlords2-classic/pilot_z2.c	w2c_resetArmyOrderFlags	complete		0	matches
-warlords2-classic	1.02	8c07:019b	w2c_selectNextArmy	matched_low_coverage	w2c_selectNextArmy	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_selectNextArmyBlock	src/modern/warlords2-classic/pilot_ab7b.c		block-proven		0	matched_low_coverage
+warlords2-classic	1.02	8c07:019b	w2c_selectNextArmy	block-proven	w2c_selectNextArmy	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_selectNextArmyBlock	src/modern/warlords2-classic/pilot_ab7b.c		block-proven		0	matches
 warlords2-classic	1.02	8c07:0341		indexed								open	0	
 warlords2-classic	1.02	8c07:0393	w2c_skipArmyGroup	block-proven	w2c_skipArmyGroup	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_skipArmyGroupBlock	src/modern/warlords2-classic/pilot_ab7b.c		block-proven		0	matches
-warlords2-classic	1.02	8c07:03a6	w2c_defendSelectedArmies	weak_spec	w2c_defendSelectedArmies	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_defendSelectedArmiesBlock	src/modern/warlords2-classic/pilot_ab7b.c		block-proven		0	weak_spec
-warlords2-classic	1.02	8c07:040e	w2c_findNextAvailableArmy	block-proven	w2c_findNextAvailableArmy	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_findNextAvailableArmyBlock	src/modern/warlords2-classic/pilot_z2.c		block-proven		0	matches
+warlords2-classic	1.02	8c07:03a6	w2c_defendSelectedArmies	block-proven	w2c_defendSelectedArmies	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_defendSelectedArmiesBlock	src/modern/warlords2-classic/pilot_ab7b.c		block-proven		0	matches
+warlords2-classic	1.02	8c07:040e	w2c_findNextAvailableArmy	complete	w2c_findNextAvailableArmy	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_findNextAvailableArmyBlock	src/modern/warlords2-classic/pilot_z2.c	w2c_findNextAvailableArmy	complete		0	matches
 warlords2-classic	1.02	8c07:05c4	w2c_nextComputerArmy	complete	w2c_nextComputerArmy	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c	w2c_nextComputerArmyBlock	src/modern/warlords2-classic/pilot_x5.c	w2c_nextComputerArmy	complete		0	matches
 warlords2-classic	1.02	8c07:06eb	w2c_selectArmyGroup	block-proven	w2c_selectArmyGroup	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c	w2c_selectArmyGroupBlock	src/modern/warlords2-classic/pilot_ab7b.c		block-proven		0	matches
-warlords2-classic	1.02	8c07:08fb	w2c_markSelectedArmiesDone	weak_spec	w2c_markSelectedArmiesDone	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_markSelectedArmiesDoneBlock	src/modern/warlords2-classic/pilot_ab7b.c		block-proven		0	weak_spec
+warlords2-classic	1.02	8c07:08fb	w2c_markSelectedArmiesDone	block-proven	w2c_markSelectedArmiesDone	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_markSelectedArmiesDoneBlock	src/modern/warlords2-classic/pilot_ab7b.c		block-proven		0	matches
 warlords2-classic	1.02	8c07:0955	w2c_activateSelectedArmies	complete	w2c_activateSelectedArmies	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c	w2c_activateSelectedArmiesBlock	src/modern/warlords2-classic/pilot_x5.c	w2c_activateSelectedArmies	complete		0	matches
-warlords2-classic	1.02	8c07:09e7	w2c_armyInReach	pilot-only	w2c_armyInReach	src/modern/warlords2-classic/game_logic.c	src/modern/warlords2-classic/game_logic.c	w2c_sideHasArmyInReach	src/modern/warlords2-classic/pilot_l.c			done	0	weak_spec
+warlords2-classic	1.02	8c07:09e7	w2c_armyInReach	complete	w2c_armyInReach	src/modern/warlords2-classic/game_logic.c	src/modern/warlords2-classic/game_logic.c	w2c_armyInReachBlock	src/modern/warlords2-classic/pilot_l.c	w2c_armyInReach	complete	done	0	matches
 warlords2-classic	1.02	8c07:0af0	w2c_sideHasArmyInReachAlt	pilot-only			src/modern/warlords2-classic/pilot_d.c	w2c_sideHasArmyInReachAlt	src/modern/warlords2-classic/pilot_d.c			done	0	weak_spec
 warlords2-classic	1.02	8cc6:0000	w2c_turnLoop	block-proven	w2c_turnLoop	src/modern/warlords2-classic/turn.c	src/modern/warlords2-classic/turn.c	w2c_startOfTurnBlock	src/modern/warlords2-classic/pilot_ab7c.c		block-proven		0	matches
 warlords2-classic	1.02	8cc6:022c		indexed								open	0	
 warlords2-classic	1.02	8cc6:0259		indexed								open	0	
 warlords2-classic	1.02	8cc6:04bd	w2c_humanProductionPhase	block-proven	w2c_humanProductionPhase	src/modern/warlords2-classic/recruitment.c	src/modern/warlords2-classic/recruitment.c	w2c_humanProductionPhaseBlock	src/modern/warlords2-classic/pilot_ab7c.c		block-proven		0	matches
 warlords2-classic	1.02	8cc6:05fb	w2c_resetMovement	complete	w2c_resetMovement	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_resetMovementBlock	src/modern/warlords2-classic/pilot_z2.c	w2c_resetMovement	complete		0	matches
-warlords2-classic	1.02	8cc6:0827	w2c_applyIncome	block-proven	w2c_applyIncome	src/modern/warlords2-classic/economy.c	src/modern/warlords2-classic/economy.c	w2c_applyIncomeBlock	src/modern/warlords2-classic/pilot_z2.c		block-proven		0	matches
+warlords2-classic	1.02	8cc6:0827	w2c_applyIncome	complete	w2c_applyIncome	src/modern/warlords2-classic/economy.c	src/modern/warlords2-classic/economy.c	w2c_applyIncomeBlock	src/modern/warlords2-classic/pilot_z2.c	w2c_applyIncome	complete		0	matches
 warlords2-classic	1.02	8cc6:089d	w2c_disembarkCityArmies	complete	w2c_disembarkCityArmies	src/modern/warlords2-classic/side_upkeep.c	src/modern/warlords2-classic/side_upkeep.c	w2c_disembarkCityArmiesBlock	src/modern/warlords2-classic/pilot_z2.c	w2c_disembarkCityArmies	complete		0	matches
 warlords2-classic	1.02	8cc6:092f		indexed								open	0	
 warlords2-classic	1.02	8cc6:0952	w2c_gameDrawTurnStrip	named	w2c_gameDrawTurnStrip	src/modern/warlords2-classic/game_draw.c	src/modern/warlords2-classic/game_draw.c					done	0	
@@ -1687,8 +1687,8 @@ warlords2-classic	1.02a	1000:1f78		indexed									0
 warlords2-classic	1.02a	1000:1f98		indexed									0	
 warlords2-classic	1.02a	1000:1fc1		indexed									0	
 warlords2-classic	1.02a	1000:1fd8		indexed									0	
-warlords2-classic	1.02a	1000:1ff9	w2c_srand	ungated	w2c_srand	src/modern/warlords2-classic/random.c	src/modern/warlords2-classic/random.c	w2c_srand	src/modern/warlords2-classic/random.c	w2c_srand			0	ungated
-warlords2-classic	1.02a	1000:200a	w2c_rand	ungated	w2c_rand	src/modern/warlords2-classic/random.c	src/modern/warlords2-classic/random.c	w2c_rand	src/modern/warlords2-classic/random.c	w2c_rand			0	ungated
+warlords2-classic	1.02a	1000:1ff9	w2c_srand	ungated	w2c_srand	src/modern/warlords2-classic/random.c	src/modern/warlords2-classic/random.c	w2c_srand	src/modern/warlords2-classic/random.c	w2c_srand			0	matches
+warlords2-classic	1.02a	1000:200a	w2c_rand	ungated	w2c_rand	src/modern/warlords2-classic/random.c	src/modern/warlords2-classic/random.c	w2c_rand	src/modern/warlords2-classic/random.c	w2c_rand			0	matches
 warlords2-classic	1.02a	1000:2030		indexed									0	
 warlords2-classic	1.02a	1000:2044		indexed									0	
 warlords2-classic	1.02a	1000:205f		indexed									9	
@@ -1798,7 +1798,7 @@ warlords2-classic	1.02a	1000:5271		indexed									0
 warlords2-classic	1.02a	152a:0009	w2c_copyMapTile	named	w2c_copyMapTile	src/modern/warlords2-classic/map_picture.c	src/modern/warlords2-classic/map_picture.c						1	
 warlords2-classic	1.02a	152a:017f		indexed									0	
 warlords2-classic	1.02a	152a:0251		indexed									0	
-warlords2-classic	1.02a	1550:002e	w2c_copyFiveByteRecords	pilot-only			src/modern/warlords2-classic/pilot_a.c	w2c_copyFiveByteRecords	src/modern/warlords2-classic/pilot_a.c				0	ungated
+warlords2-classic	1.02a	1550:002e	w2c_copyFiveByteRecords	pilot-only			src/modern/warlords2-classic/pilot_a.c	w2c_copyFiveByteRecords	src/modern/warlords2-classic/pilot_a.c				0	matches
 warlords2-classic	1.02a	1555:000a	w2c_testMovement	ungated	w2c_testMovement	src/modern/warlords2-classic/movement.c	src/modern/warlords2-classic/movement.c	w2c_testMovementBlock	src/modern/warlords2-classic/pilot_aa1c.c	w2c_testMovement			0	ungated
 warlords2-classic	1.02a	1555:020e	w2c_setShortDist	ungated	w2c_setShortDist	src/modern/warlords2-classic/movement.c	src/modern/warlords2-classic/movement.c	w2c_setShortDistBlock	src/modern/warlords2-classic/pilot_aa1.c	w2c_setShortDist			0	ungated
 warlords2-classic	1.02a	1555:02f2	w2c_setMoveMemory	named	w2c_setMoveMemory	src/modern/warlords2-classic/movement.c	src/modern/warlords2-classic/movement.c						0	
@@ -1906,11 +1906,11 @@ warlords2-classic	1.02a	1a96:04d4	w2c_placeStackAtStep	named	w2c_placeStackAtSte
 warlords2-classic	1.02a	1a96:0805	w2c_walkPath	named	w2c_walkPath	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c						0	
 warlords2-classic	1.02a	1a96:0ad8		indexed									0	
 warlords2-classic	1.02a	1a96:0af0	w2c_lordsDirection	named	w2c_lordsDirection	src/modern/warlords2-classic/movement.c	src/modern/warlords2-classic/movement.c						0	
-warlords2-classic	1.02a	1a96:0b59	w2c_lordsCurmv0	ungated	w2c_lordsCurmv0	src/modern/warlords2-classic/path_cache.c	src/modern/warlords2-classic/path_cache.c	w2c_lordsCurmv0	src/modern/warlords2-classic/path_cache.c	w2c_lordsCurmv0			0	ungated
+warlords2-classic	1.02a	1a96:0b59	w2c_lordsCurmv0	ungated	w2c_lordsCurmv0	src/modern/warlords2-classic/path_cache.c	src/modern/warlords2-classic/path_cache.c	w2c_lordsCurmv0	src/modern/warlords2-classic/path_cache.c	w2c_lordsCurmv0			0	matches
 warlords2-classic	1.02a	1a96:0ba6		indexed									0	
 warlords2-classic	1.02a	1a96:0c5b	w2c_moveStack	named	w2c_moveStack	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c						0	
 warlords2-classic	1.02a	1a96:0d26	w2c_spendSeaChangeMoves	ungated	w2c_spendSeaChangeMoves	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c	w2c_spendSeaChangeMovesBlock	src/modern/warlords2-classic/pilot_aa2.c	w2c_spendSeaChangeMoves			0	ungated
-warlords2-classic	1.02a	1b6e:0001	w2c_addArmyStrength	ungated	w2c_addArmyStrength	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_addArmyStrengthBlock	src/modern/warlords2-classic/pilot_z.c	w2c_addArmyStrength	complete		0	ungated
+warlords2-classic	1.02a	1b6e:0001	w2c_addArmyStrength	complete	w2c_addArmyStrength	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_addArmyStrengthBlock	src/modern/warlords2-classic/pilot_z.c	w2c_addArmyStrength	complete		0	matches
 warlords2-classic	1.02a	1b6e:0020		indexed									0	
 warlords2-classic	1.02a	1b6e:0040		indexed									0	
 warlords2-classic	1.02a	1b6e:0079	w2c_armiesAtTile	named	w2c_armiesAtTile	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c						0	
@@ -1918,14 +1918,14 @@ warlords2-classic	1.02a	1b6e:01a3	w2c_updateVacatedTile	ungated	w2c_updateVacate
 warlords2-classic	1.02a	1b6e:024a		indexed									0	
 warlords2-classic	1.02a	1b6e:02de	w2c_markArmyTile	named	w2c_markArmyTile	src/modern/warlords2-classic/production.c	src/modern/warlords2-classic/production.c						0	
 warlords2-classic	1.02a	1b6e:0305	w2c_allocateArmy	named	w2c_allocateArmy	src/modern/warlords2-classic/production.c	src/modern/warlords2-classic/production.c						0	
-warlords2-classic	1.02a	1b6e:03ba	w2c_releaseArmy	ungated	w2c_releaseArmy	src/modern/warlords2-classic/recruitment.c	src/modern/warlords2-classic/recruitment.c	w2c_releaseArmyBlock	src/modern/warlords2-classic/pilot_z.c	w2c_releaseArmy			0	ungated
+warlords2-classic	1.02a	1b6e:03ba	w2c_releaseArmy	ungated	w2c_releaseArmy	src/modern/warlords2-classic/recruitment.c	src/modern/warlords2-classic/recruitment.c	w2c_releaseArmyBlock	src/modern/warlords2-classic/pilot_z.c	w2c_releaseArmy			0	matches
 warlords2-classic	1.02a	1b6e:0401		indexed									0	
 warlords2-classic	1.02a	1b6e:0648		indexed									0	
 warlords2-classic	1.02a	1b6e:06bb		indexed									0	
 warlords2-classic	1.02a	1b6e:0756		indexed									0	
 warlords2-classic	1.02a	1b6e:0766		indexed									0	
 warlords2-classic	1.02a	1b6e:08af		indexed									0	
-warlords2-classic	1.02a	1b6e:0902	w2c_signedTagOrEmpty	pilot-only			src/modern/warlords2-classic/pilot_c.c	w2c_signedTagOrEmpty	src/modern/warlords2-classic/pilot_c.c				0	ungated
+warlords2-classic	1.02a	1b6e:0902	w2c_signedTagOrEmpty	pilot-only			src/modern/warlords2-classic/pilot_c.c	w2c_signedTagOrEmpty	src/modern/warlords2-classic/pilot_c.c				0	weak_spec
 warlords2-classic	1.02a	1b6e:0924		indexed									0	
 warlords2-classic	1.02a	1b6e:09ca		indexed									0	
 warlords2-classic	1.02a	1b6e:09e8		indexed									0	
@@ -1972,11 +1972,11 @@ warlords2-classic	1.02a	1d34:0be3		indexed									0
 warlords2-classic	1.02a	1d34:0d78		indexed									0	
 warlords2-classic	1.02a	1d34:1310		indexed									0	
 warlords2-classic	1.02a	1e74:0006		indexed									0	
-warlords2-classic	1.02a	1e74:0014	w2c_selectVgaPlane	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_selectVgaPlane	src/modern/warlords2-classic/pilot_fe.c				0	ungated
+warlords2-classic	1.02a	1e74:0014	w2c_selectVgaPlane	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_selectVgaPlane	src/modern/warlords2-classic/pilot_fe.c				0	matches
 warlords2-classic	1.02a	1e74:0036		indexed									0	
-warlords2-classic	1.02a	1e74:0043	w2c_setVgaGcMode	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_setVgaGcMode	src/modern/warlords2-classic/pilot_fe.c				0	ungated
+warlords2-classic	1.02a	1e74:0043	w2c_setVgaGcMode	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_setVgaGcMode	src/modern/warlords2-classic/pilot_fe.c				0	matches
 warlords2-classic	1.02a	1e74:0055		indexed									0	
-warlords2-classic	1.02a	1e74:00ef	w2c_blendMaskedPlane	ungated	w2c_blendMaskedPlane	src/modern/warlords2-classic/board_graphics.c	src/modern/warlords2-classic/board_graphics.c	w2c_blendMaskedPlaneBlock	src/modern/warlords2-classic/pilot_aa1.c	w2c_blendMaskedPlane			0	ungated
+warlords2-classic	1.02a	1e74:00ef	w2c_blendMaskedPlane	ungated	w2c_blendMaskedPlane	src/modern/warlords2-classic/board_graphics.c	src/modern/warlords2-classic/board_graphics.c	w2c_blendMaskedPlaneBlock	src/modern/warlords2-classic/pilot_aa1.c	w2c_blendMaskedPlane			0	matches
 warlords2-classic	1.02a	1e74:0170		indexed									0	
 warlords2-classic	1.02a	1e74:01e4		indexed									0	
 warlords2-classic	1.02a	1e74:0214		indexed									0	
@@ -1994,10 +1994,10 @@ warlords2-classic	1.02a	1eae:01c2		indexed									0
 warlords2-classic	1.02a	1ecb:000c		indexed									0	
 warlords2-classic	1.02a	1ecb:0018		indexed									0	
 warlords2-classic	1.02a	1ecb:0040		indexed									0	
-warlords2-classic	1.02a	1ecb:0050	w2c_setMousePosition	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_setMousePosition	src/modern/warlords2-classic/pilot_fe.c				0	ungated
+warlords2-classic	1.02a	1ecb:0050	w2c_setMousePosition	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_setMousePosition	src/modern/warlords2-classic/pilot_fe.c				0	matches
 warlords2-classic	1.02a	1ecb:0060		indexed									0	
-warlords2-classic	1.02a	1ecb:0071	w2c_setMouseRange	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_setMouseRange	src/modern/warlords2-classic/pilot_fe.c				0	ungated
-warlords2-classic	1.02a	1ecb:008c	w2c_showMouseCursor	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_showMouseCursor	src/modern/warlords2-classic/pilot_fe.c				0	ungated
+warlords2-classic	1.02a	1ecb:0071	w2c_setMouseRange	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_setMouseRange	src/modern/warlords2-classic/pilot_fe.c				0	matches
+warlords2-classic	1.02a	1ecb:008c	w2c_showMouseCursor	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_showMouseCursor	src/modern/warlords2-classic/pilot_fe.c				0	matches
 warlords2-classic	1.02a	1ecb:00a1		indexed									0	
 warlords2-classic	1.02a	1ed8:0003		indexed									0	
 warlords2-classic	1.02a	1ed8:0042		indexed									0	
@@ -2027,7 +2027,7 @@ warlords2-classic	1.02a	2011:09bb		indexed									0
 warlords2-classic	1.02a	2011:09d3		indexed									0	
 warlords2-classic	1.02a	2011:0b85		indexed									0	
 warlords2-classic	1.02a	2011:0ed1		indexed									0	
-warlords2-classic	1.02a	2011:1160	w2c_lordsDistance	ungated	w2c_lordsDistance	src/modern/warlords2-classic/path_cache.c	src/modern/warlords2-classic/path_cache.c	w2c_lordsDistanceBlock	src/modern/warlords2-classic/pilot_aa2.c	w2c_lordsDistance			0	ungated
+warlords2-classic	1.02a	2011:1160	w2c_lordsDistance	ungated	w2c_lordsDistance	src/modern/warlords2-classic/path_cache.c	src/modern/warlords2-classic/path_cache.c	w2c_lordsDistanceBlock	src/modern/warlords2-classic/pilot_aa2.c	w2c_lordsDistance			0	matches
 warlords2-classic	1.02a	212f:0011		indexed									0	
 warlords2-classic	1.02a	212f:0024		indexed									0	
 warlords2-classic	1.02a	212f:0050		indexed									0	
@@ -2254,7 +2254,7 @@ warlords2-classic	1.02a	4bab:01ff		indexed									0
 warlords2-classic	1.02a	4bab:036b		indexed									0	
 warlords2-classic	1.02a	4bab:03aa		indexed									0	
 warlords2-classic	1.02a	4bab:0449		indexed									0	
-warlords2-classic	1.02a	4bab:0470	w2c_clampMapPoint	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_clampMapPoint	src/modern/warlords2-classic/pilot_b.c				0	ungated
+warlords2-classic	1.02a	4bab:0470	w2c_clampMapPoint	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_clampMapPoint	src/modern/warlords2-classic/pilot_b.c				0	matches
 warlords2-classic	1.02a	4bab:04ae		indexed									0	
 warlords2-classic	1.02a	4c07:0000		indexed									0	
 warlords2-classic	1.02a	4c07:0087		indexed									0	
@@ -2267,8 +2267,8 @@ warlords2-classic	1.02a	4c07:0b0e		indexed									0
 warlords2-classic	1.02a	4c07:0ce7		indexed									0	
 warlords2-classic	1.02a	4c07:0daa		indexed									0	
 warlords2-classic	1.02a	4c07:0dd0		indexed									0	
-warlords2-classic	1.02a	4c07:0fed	w2c_chebyshevDistance	pilot-only			src/modern/warlords2-classic/pilot_a.c	w2c_chebyshevDistance	src/modern/warlords2-classic/pilot_a.c				0	ungated
-warlords2-classic	1.02a	4c07:1016	w2c_mapEdgeSide	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_mapEdgeSide	src/modern/warlords2-classic/pilot_b.c				0	ungated
+warlords2-classic	1.02a	4c07:0fed	w2c_chebyshevDistance	pilot-only			src/modern/warlords2-classic/pilot_a.c	w2c_chebyshevDistance	src/modern/warlords2-classic/pilot_a.c				0	weak_spec
+warlords2-classic	1.02a	4c07:1016	w2c_mapEdgeSide	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_mapEdgeSide	src/modern/warlords2-classic/pilot_b.c				0	matches
 warlords2-classic	1.02a	4c07:104a		indexed									0	
 warlords2-classic	1.02a	4c07:10bd		indexed									0	
 warlords2-classic	1.02a	4c07:117d		indexed									0	
@@ -2325,7 +2325,7 @@ warlords2-classic	1.02a	50fb:0331		indexed									0
 warlords2-classic	1.02a	50fb:05e3		indexed									0	
 warlords2-classic	1.02a	50fb:0689		indexed									0	
 warlords2-classic	1.02a	50fb:08f0		indexed									0	
-warlords2-classic	1.02a	50fb:09b3	w2c_placeMapTileBlock	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_placeMapTileBlock	src/modern/warlords2-classic/pilot_b.c				0	ungated
+warlords2-classic	1.02a	50fb:09b3	w2c_placeMapTileBlock	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_placeMapTileBlock	src/modern/warlords2-classic/pilot_b.c				0	matches
 warlords2-classic	1.02a	50fb:0a77		indexed									0	
 warlords2-classic	1.02a	50fb:0ce0		indexed									0	
 warlords2-classic	1.02a	50fb:1104		indexed									0	
@@ -2430,7 +2430,7 @@ warlords2-classic	1.02a	597f:084d	w2c_initComputerPlayer	ungated	w2c_initCompute
 warlords2-classic	1.02a	597f:09cf	w2c_markFlyingCities	ungated	w2c_markFlyingCities	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c	w2c_markFlyingCitiesBlock	src/modern/warlords2-classic/pilot_z4.c	w2c_markFlyingCities			0	ungated
 warlords2-classic	1.02a	597f:0a85	w2c_cityApproachCost	named	w2c_cityApproachCost	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c						0	
 warlords2-classic	1.02a	597f:0b55	w2c_clearSeenCityFlags	ungated	w2c_clearSeenCityFlags	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c	w2c_clearSeenCityFlagsBlock	src/modern/warlords2-classic/pilot_z4.c	w2c_clearSeenCityFlags			0	ungated
-warlords2-classic	1.02a	597f:0b95	w2c_checkCitySeen	ungated	w2c_checkCitySeen	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c	w2c_checkCitySeenBlock	src/modern/warlords2-classic/pilot_z4.c	w2c_checkCitySeen			0	ungated
+warlords2-classic	1.02a	597f:0b95	w2c_checkCitySeen	ungated	w2c_checkCitySeen	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c	w2c_checkCitySeenBlock	src/modern/warlords2-classic/pilot_z4.c	w2c_checkCitySeen			0	matched_low_coverage
 warlords2-classic	1.02a	597f:0c1c	w2c_updateHiddenCityPlans	ungated	w2c_updateHiddenCityPlans	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c	w2c_updateHiddenCityPlansBlock	src/modern/warlords2-classic/pilot_z4.c	w2c_updateHiddenCityPlans			0	ungated
 warlords2-classic	1.02a	597f:0c92		indexed									0	
 warlords2-classic	1.02a	597f:0cc3		indexed									0	
@@ -2512,8 +2512,8 @@ warlords2-classic	1.02a	5edc:151f		indexed									0
 warlords2-classic	1.02a	5edc:15a7		indexed									0	
 warlords2-classic	1.02a	604a:0000	w2c_prepareComputerHeroes	named	w2c_prepareComputerHeroes	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c						0	
 warlords2-classic	1.02a	604a:0427		indexed									0	
-warlords2-classic	1.02a	604a:056d	w2c_siteAtTileUnlessFlagged	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_siteAtTileUnlessFlagged	src/modern/warlords2-classic/pilot_b.c				0	ungated
-warlords2-classic	1.02a	604a:0600	w2c_siteRankBeforeSite	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_siteRankBeforeSite	src/modern/warlords2-classic/pilot_b.c				0	ungated
+warlords2-classic	1.02a	604a:056d	w2c_siteAtTileUnlessFlagged	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_siteAtTileUnlessFlagged	src/modern/warlords2-classic/pilot_b.c				0	matches
+warlords2-classic	1.02a	604a:0600	w2c_siteRankBeforeSite	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_siteRankBeforeSite	src/modern/warlords2-classic/pilot_b.c				0	matches
 warlords2-classic	1.02a	604a:063c	w2c_siteRankValue	pilot-only			src/modern/warlords2-classic/pilot_l.c	w2c_siteRankValue	src/modern/warlords2-classic/pilot_l.c				0	ungated
 warlords2-classic	1.02a	604a:065d	w2c_collectComputerHeroes	ungated	w2c_collectComputerHeroes	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c	w2c_collectComputerHeroesBlock	src/modern/warlords2-classic/pilot_z5.c	w2c_collectComputerHeroes			0	ungated
 warlords2-classic	1.02a	604a:07ea	w2c_issueComputerRuinOrder	named	w2c_issueComputerRuinOrder	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c						0	
@@ -2534,7 +2534,7 @@ warlords2-classic	1.02a	61ff:0749	w2c_selectCityNeighbours	named	w2c_selectCityN
 warlords2-classic	1.02a	61ff:0a27	w2c_nearestRegionCity	named	w2c_nearestRegionCity	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c						0	
 warlords2-classic	1.02a	61ff:0ae7	w2c_issueRosterOrder	named	w2c_issueRosterOrder	src/modern/warlords2-classic/computer_orders.c	src/modern/warlords2-classic/computer_orders.c						0	
 warlords2-classic	1.02a	61ff:0c7e	w2c_setArmyOrderTarget	named	w2c_setArmyOrderTarget	src/modern/warlords2-classic/computer_orders.c	src/modern/warlords2-classic/computer_orders.c						0	
-warlords2-classic	1.02a	61ff:0d88	w2c_stepCellsTowardLimits	pilot-only			src/modern/warlords2-classic/pilot_a.c	w2c_stepCellsTowardLimits	src/modern/warlords2-classic/pilot_a.c				0	ungated
+warlords2-classic	1.02a	61ff:0d88	w2c_stepCellsTowardLimits	pilot-only			src/modern/warlords2-classic/pilot_a.c	w2c_stepCellsTowardLimits	src/modern/warlords2-classic/pilot_a.c				0	matches
 warlords2-classic	1.02a	61ff:0da9		indexed									0	
 warlords2-classic	1.02a	61ff:0dff	w2c_readSavedOpponents	named	w2c_readSavedOpponents	src/modern/warlords2-classic/game_files.c	src/modern/warlords2-classic/game_files.c						0	
 warlords2-classic	1.02a	61ff:0e5a	w2c_setCityProduction	named	w2c_setCityProduction	src/modern/warlords2-classic/production.c	src/modern/warlords2-classic/production.c						0	
@@ -2546,7 +2546,7 @@ warlords2-classic	1.02a	61ff:12d0		indexed									0
 warlords2-classic	1.02a	61ff:13b9		indexed									0	
 warlords2-classic	1.02a	61ff:14da		indexed									0	
 warlords2-classic	1.02a	61ff:15cc	w2c_estimateComputerCityAttack	named	w2c_estimateComputerCityAttack	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c						0	
-warlords2-classic	1.02a	61ff:162d	w2c_armyTileTotals	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_armyTileTotals	src/modern/warlords2-classic/pilot_b.c				0	ungated
+warlords2-classic	1.02a	61ff:162d	w2c_armyTileTotals	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_armyTileTotals	src/modern/warlords2-classic/pilot_b.c				0	matches
 warlords2-classic	1.02a	61ff:16b5	w2c_visibleNearArmy	named	w2c_visibleNearArmy	src/modern/warlords2-classic/computer_orders.c	src/modern/warlords2-classic/computer_orders.c						0	
 warlords2-classic	1.02a	61ff:1713		indexed									0	
 warlords2-classic	1.02a	61ff:1778	w2c_rerouteCityAssault	named	w2c_rerouteCityAssault	src/modern/warlords2-classic/computer_orders.c	src/modern/warlords2-classic/computer_orders.c						0	
@@ -2618,7 +2618,7 @@ warlords2-classic	1.02a	6697:0f4e		indexed									0
 warlords2-classic	1.02a	678f:0000	w2c_attackHumanLand	named	w2c_attackHumanLand	src/modern/warlords2-classic/combat_fight.c	src/modern/warlords2-classic/combat_fight.c						0	
 warlords2-classic	1.02a	678f:04f7		indexed									0	
 warlords2-classic	1.02a	678f:0522	w2c_enterLandBattle	named	w2c_enterLandBattle	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c						0	
-warlords2-classic	1.02a	678f:08a6	w2c_resolveBattle	pilot-only	w2c_resolveBattle	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c	w2c_resolveBattleBlock	src/modern/warlords2-classic/pilot_z6.c				0	ungated
+warlords2-classic	1.02a	678f:08a6	w2c_resolveBattle	ungated	w2c_resolveBattle	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c	w2c_resolveBattleBlock	src/modern/warlords2-classic/pilot_z6.c	w2c_resolveBattle			0	ungated
 warlords2-classic	1.02a	678f:0a6b	w2c_applyBattleOutcome	pilot-only	w2c_applyBattleOutcome	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_applyBattleOutcomeBlock	src/modern/warlords2-classic/pilot_ab3c.c				0	ungated
 warlords2-classic	1.02a	678f:10d7	w2c_repositionCapitol	ungated	w2c_repositionCapitol	src/modern/warlords2-classic/side_upkeep.c	src/modern/warlords2-classic/side_upkeep.c	w2c_repositionCapitolBlock	src/modern/warlords2-classic/pilot_z6.c	w2c_repositionCapitol			0	ungated
 warlords2-classic	1.02a	678f:124a	fight_land	named	fight_land	src/modern/warlords2-classic/combat_fight.c	src/modern/warlords2-classic/combat_fight.c						0	
@@ -2740,8 +2740,8 @@ warlords2-classic	1.02a	7054:050e		indexed									0
 warlords2-classic	1.02a	7054:0638		indexed									0	
 warlords2-classic	1.02a	7054:072e		indexed									0	
 warlords2-classic	1.02a	7054:08e4		indexed									0	
-warlords2-classic	1.02a	7054:0930	w2c_cityComputeDefence	ungated	w2c_cityComputeDefence	src/modern/warlords2-classic/startup.c	src/modern/warlords2-classic/startup.c	w2c_cityComputeDefence	src/modern/warlords2-classic/startup.c	w2c_cityComputeDefence	complete		0	ungated
-warlords2-classic	1.02a	7054:094f	w2c_cityProductionCount	ungated	w2c_cityProductionCount	src/modern/warlords2-classic/startup.c	src/modern/warlords2-classic/startup.c	w2c_cityProductionCount	src/modern/warlords2-classic/startup.c	w2c_cityProductionCount	complete		0	ungated
+warlords2-classic	1.02a	7054:0930	w2c_cityComputeDefence	complete	w2c_cityComputeDefence	src/modern/warlords2-classic/startup.c	src/modern/warlords2-classic/startup.c	w2c_cityComputeDefence	src/modern/warlords2-classic/startup.c	w2c_cityComputeDefence	complete		0	matches
+warlords2-classic	1.02a	7054:094f	w2c_cityProductionCount	complete	w2c_cityProductionCount	src/modern/warlords2-classic/startup.c	src/modern/warlords2-classic/startup.c	w2c_cityProductionCount	src/modern/warlords2-classic/startup.c	w2c_cityProductionCount	complete		0	matches
 warlords2-classic	1.02a	7054:0978		indexed									0	
 warlords2-classic	1.02a	7054:09da		indexed									0	
 warlords2-classic	1.02a	7054:0dae		indexed									0	
@@ -2961,7 +2961,7 @@ warlords2-classic	1.02a	7ec3:015e		indexed									0
 warlords2-classic	1.02a	7ec3:01dc		indexed									0	
 warlords2-classic	1.02a	7ec3:01f1		indexed									0	
 warlords2-classic	1.02a	7ec3:020d		indexed									0	
-warlords2-classic	1.02a	7ec3:02bf	w2c_dice	ungated	w2c_dice	src/modern/warlords2-classic/random.c	src/modern/warlords2-classic/random.c	w2c_dice	src/modern/warlords2-classic/random.c	w2c_dice			0	ungated
+warlords2-classic	1.02a	7ec3:02bf	w2c_dice	ungated	w2c_dice	src/modern/warlords2-classic/random.c	src/modern/warlords2-classic/random.c	w2c_dice	src/modern/warlords2-classic/random.c	w2c_dice			0	matches
 warlords2-classic	1.02a	7ec3:0356		indexed									0	
 warlords2-classic	1.02a	7ec3:0375		indexed									0	
 warlords2-classic	1.02a	7ec3:03a0		indexed									0	
@@ -3111,8 +3111,8 @@ warlords2-classic	1.02a	860e:0d39	w2c_loadSideExploration	named	w2c_loadSideExpl
 warlords2-classic	1.02a	860e:0dc7		indexed									0	
 warlords2-classic	1.02a	860e:0e59		indexed									0	
 warlords2-classic	1.02a	860e:0e68	w2c_saveSideExploration	named	w2c_saveSideExploration	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c						0	
-warlords2-classic	1.02a	860e:0f6f	w2c_hiddenNeighbourMask	named	w2c_hiddenNeighbourMask	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c						0	
-warlords2-classic	1.02a	860e:1055	w2c_hiddenNeighbourMask	named	w2c_hiddenNeighbourMask	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c						0	
+warlords2-classic	1.02a	860e:0f6f	w2c_hiddenNeighbourMask	named	w2c_hiddenNeighbourMask	src/modern/warlords2-classic/map_display.c	src/modern/warlords2-classic/map_display.c						0	
+warlords2-classic	1.02a	860e:1055	w2c_hiddenNeighbourMask	named	w2c_hiddenNeighbourMask	src/modern/warlords2-classic/map_display.c	src/modern/warlords2-classic/map_display.c						0	
 warlords2-classic	1.02a	860e:113b	w2c_initSeen	named	w2c_initSeen	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c						0	
 warlords2-classic	1.02a	860e:1298	w2c_revealComputerSearchStep	named	w2c_revealComputerSearchStep	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c						0	
 warlords2-classic	1.02a	860e:13c8	w2c_updateFogTiles	named	w2c_updateFogTiles	src/modern/warlords2-classic/map_display.c	src/modern/warlords2-classic/map_display.c						0	
@@ -3176,7 +3176,7 @@ warlords2-classic	1.02a	8c11:019b	w2c_selectNextArmy	named	w2c_selectNextArmy	sr
 warlords2-classic	1.02a	8c11:0341		indexed									0	
 warlords2-classic	1.02a	8c11:0393	w2c_skipArmyGroup	named	w2c_skipArmyGroup	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c						0	
 warlords2-classic	1.02a	8c11:03a6	w2c_defendSelectedArmies	named	w2c_defendSelectedArmies	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c						0	
-warlords2-classic	1.02a	8c11:040e	w2c_findNextAvailableArmy	pilot-only	w2c_findNextAvailableArmy	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_findNextAvailableArmyBlock	src/modern/warlords2-classic/pilot_z2.c				0	ungated
+warlords2-classic	1.02a	8c11:040e	w2c_findNextAvailableArmy	ungated	w2c_findNextAvailableArmy	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_findNextAvailableArmyBlock	src/modern/warlords2-classic/pilot_z2.c	w2c_findNextAvailableArmy			0	ungated
 warlords2-classic	1.02a	8c11:05c4	w2c_nextComputerArmy	named	w2c_nextComputerArmy	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c						0	
 warlords2-classic	1.02a	8c11:06eb	w2c_selectArmyGroup	named	w2c_selectArmyGroup	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c						0	
 warlords2-classic	1.02a	8c11:08fb	w2c_markSelectedArmiesDone	named	w2c_markSelectedArmiesDone	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c						0	
@@ -3188,7 +3188,7 @@ warlords2-classic	1.02a	8cd0:0242		indexed									0
 warlords2-classic	1.02a	8cd0:026f		indexed									0	
 warlords2-classic	1.02a	8cd0:04e6	w2c_humanProductionPhase	named	w2c_humanProductionPhase	src/modern/warlords2-classic/recruitment.c	src/modern/warlords2-classic/recruitment.c						0	
 warlords2-classic	1.02a	8cd0:062a	w2c_resetMovement	ungated	w2c_resetMovement	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_resetMovementBlock	src/modern/warlords2-classic/pilot_z2.c	w2c_resetMovement			0	ungated
-warlords2-classic	1.02a	8cd0:088a	w2c_applyIncome	pilot-only	w2c_applyIncome	src/modern/warlords2-classic/economy.c	src/modern/warlords2-classic/economy.c	w2c_applyIncomeBlock	src/modern/warlords2-classic/pilot_z2.c				0	ungated
+warlords2-classic	1.02a	8cd0:088a	w2c_applyIncome	ungated	w2c_applyIncome	src/modern/warlords2-classic/economy.c	src/modern/warlords2-classic/economy.c	w2c_applyIncomeBlock	src/modern/warlords2-classic/pilot_z2.c	w2c_applyIncome			0	matches
 warlords2-classic	1.02a	8cd0:0904	w2c_disembarkCityArmies	ungated	w2c_disembarkCityArmies	src/modern/warlords2-classic/side_upkeep.c	src/modern/warlords2-classic/side_upkeep.c	w2c_disembarkCityArmiesBlock	src/modern/warlords2-classic/pilot_z2.c	w2c_disembarkCityArmies			0	ungated
 warlords2-classic	1.02a	8cd0:0998		indexed									0	
 warlords2-classic	1.02a	8cd0:09bd		indexed									0	
@@ -3285,8 +3285,8 @@ warlords2-classic	1.11	1000:1f78		indexed									0
 warlords2-classic	1.11	1000:1f98		indexed									0	
 warlords2-classic	1.11	1000:1fc1		indexed									0	
 warlords2-classic	1.11	1000:1fd8		indexed									0	
-warlords2-classic	1.11	1000:1ff9	w2c_srand	ungated	w2c_srand	src/modern/warlords2-classic/random.c	src/modern/warlords2-classic/random.c	w2c_srand	src/modern/warlords2-classic/random.c	w2c_srand			0	ungated
-warlords2-classic	1.11	1000:200a	w2c_rand	ungated	w2c_rand	src/modern/warlords2-classic/random.c	src/modern/warlords2-classic/random.c	w2c_rand	src/modern/warlords2-classic/random.c	w2c_rand			0	ungated
+warlords2-classic	1.11	1000:1ff9	w2c_srand	ungated	w2c_srand	src/modern/warlords2-classic/random.c	src/modern/warlords2-classic/random.c	w2c_srand	src/modern/warlords2-classic/random.c	w2c_srand			0	matches
+warlords2-classic	1.11	1000:200a	w2c_rand	ungated	w2c_rand	src/modern/warlords2-classic/random.c	src/modern/warlords2-classic/random.c	w2c_rand	src/modern/warlords2-classic/random.c	w2c_rand			0	matches
 warlords2-classic	1.11	1000:2030		indexed									0	
 warlords2-classic	1.11	1000:2044		indexed									0	
 warlords2-classic	1.11	1000:205f		indexed									9	
@@ -3404,7 +3404,7 @@ warlords2-classic	1.11	1000:563a		indexed									0
 warlords2-classic	1.11	1567:0002	w2c_copyMapTile	named	w2c_copyMapTile	src/modern/warlords2-classic/map_picture.c	src/modern/warlords2-classic/map_picture.c						1	
 warlords2-classic	1.11	1567:0178		indexed									0	
 warlords2-classic	1.11	1567:024a		indexed									0	
-warlords2-classic	1.11	158c:0038	w2c_copyFiveByteRecords	pilot-only			src/modern/warlords2-classic/pilot_a.c	w2c_copyFiveByteRecords	src/modern/warlords2-classic/pilot_a.c				0	ungated
+warlords2-classic	1.11	158c:0038	w2c_copyFiveByteRecords	pilot-only			src/modern/warlords2-classic/pilot_a.c	w2c_copyFiveByteRecords	src/modern/warlords2-classic/pilot_a.c				0	matches
 warlords2-classic	1.11	1592:0004	w2c_testMovement	ungated	w2c_testMovement	src/modern/warlords2-classic/movement.c	src/modern/warlords2-classic/movement.c	w2c_testMovementBlock	src/modern/warlords2-classic/pilot_aa1c.c	w2c_testMovement			0	ungated
 warlords2-classic	1.11	1592:020b	w2c_setShortDist	ungated	w2c_setShortDist	src/modern/warlords2-classic/movement.c	src/modern/warlords2-classic/movement.c	w2c_setShortDistBlock	src/modern/warlords2-classic/pilot_aa1.c	w2c_setShortDist			0	ungated
 warlords2-classic	1.11	1592:02ef	w2c_setMoveMemory	named	w2c_setMoveMemory	src/modern/warlords2-classic/movement.c	src/modern/warlords2-classic/movement.c						0	
@@ -3517,11 +3517,11 @@ warlords2-classic	1.11	1b54:086d	w2c_walkPath	named	w2c_walkPath	src/modern/warl
 warlords2-classic	1.11	1b54:0b52	w2c_canUseLastMovePoint	named	w2c_canUseLastMovePoint	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c						0	
 warlords2-classic	1.11	1b54:0d04		indexed									0	
 warlords2-classic	1.11	1b54:0d1c	w2c_lordsDirection	named	w2c_lordsDirection	src/modern/warlords2-classic/movement.c	src/modern/warlords2-classic/movement.c						0	
-warlords2-classic	1.11	1b54:0d85	w2c_lordsCurmv0	ungated	w2c_lordsCurmv0	src/modern/warlords2-classic/path_cache.c	src/modern/warlords2-classic/path_cache.c	w2c_lordsCurmv0	src/modern/warlords2-classic/path_cache.c	w2c_lordsCurmv0			0	ungated
+warlords2-classic	1.11	1b54:0d85	w2c_lordsCurmv0	ungated	w2c_lordsCurmv0	src/modern/warlords2-classic/path_cache.c	src/modern/warlords2-classic/path_cache.c	w2c_lordsCurmv0	src/modern/warlords2-classic/path_cache.c	w2c_lordsCurmv0			0	matches
 warlords2-classic	1.11	1b54:0dd2		indexed									0	
 warlords2-classic	1.11	1b54:0e87	w2c_moveStack	named	w2c_moveStack	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c						0	
 warlords2-classic	1.11	1b54:0f52	w2c_spendSeaChangeMoves	ungated	w2c_spendSeaChangeMoves	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c	w2c_spendSeaChangeMovesBlock	src/modern/warlords2-classic/pilot_aa2.c	w2c_spendSeaChangeMoves			0	ungated
-warlords2-classic	1.11	1c4e:000d	w2c_addArmyStrength	ungated	w2c_addArmyStrength	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_addArmyStrengthBlock	src/modern/warlords2-classic/pilot_z.c	w2c_addArmyStrength	complete		0	ungated
+warlords2-classic	1.11	1c4e:000d	w2c_addArmyStrength	complete	w2c_addArmyStrength	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_addArmyStrengthBlock	src/modern/warlords2-classic/pilot_z.c	w2c_addArmyStrength	complete		0	matches
 warlords2-classic	1.11	1c4e:002c		indexed									0	
 warlords2-classic	1.11	1c4e:004c		indexed									0	
 warlords2-classic	1.11	1c4e:0085	w2c_armiesAtTile	named	w2c_armiesAtTile	src/modern/warlords2-classic/army_movement.c	src/modern/warlords2-classic/army_movement.c						0	
@@ -3529,7 +3529,7 @@ warlords2-classic	1.11	1c4e:01af	w2c_updateVacatedTile	ungated	w2c_updateVacated
 warlords2-classic	1.11	1c4e:0256		indexed									0	
 warlords2-classic	1.11	1c4e:02ea	w2c_markArmyTile	named	w2c_markArmyTile	src/modern/warlords2-classic/production.c	src/modern/warlords2-classic/production.c						0	
 warlords2-classic	1.11	1c4e:0311	w2c_allocateArmy	named	w2c_allocateArmy	src/modern/warlords2-classic/production.c	src/modern/warlords2-classic/production.c						0	
-warlords2-classic	1.11	1c4e:03c6	w2c_releaseArmy	ungated	w2c_releaseArmy	src/modern/warlords2-classic/recruitment.c	src/modern/warlords2-classic/recruitment.c	w2c_releaseArmyBlock	src/modern/warlords2-classic/pilot_z.c	w2c_releaseArmy			0	ungated
+warlords2-classic	1.11	1c4e:03c6	w2c_releaseArmy	ungated	w2c_releaseArmy	src/modern/warlords2-classic/recruitment.c	src/modern/warlords2-classic/recruitment.c	w2c_releaseArmyBlock	src/modern/warlords2-classic/pilot_z.c	w2c_releaseArmy			0	matches
 warlords2-classic	1.11	1c4e:040d		indexed									0	
 warlords2-classic	1.11	1c4e:0654		indexed									0	
 warlords2-classic	1.11	1c4e:06c7		indexed									0	
@@ -3537,7 +3537,7 @@ warlords2-classic	1.11	1c4e:0762		indexed									0
 warlords2-classic	1.11	1c4e:0772		indexed									0	
 warlords2-classic	1.11	1c4e:0824		indexed									0	
 warlords2-classic	1.11	1c4e:08bb		indexed									0	
-warlords2-classic	1.11	1c4e:090e	w2c_signedTagOrEmpty	pilot-only			src/modern/warlords2-classic/pilot_c.c	w2c_signedTagOrEmpty	src/modern/warlords2-classic/pilot_c.c				0	ungated
+warlords2-classic	1.11	1c4e:090e	w2c_signedTagOrEmpty	pilot-only			src/modern/warlords2-classic/pilot_c.c	w2c_signedTagOrEmpty	src/modern/warlords2-classic/pilot_c.c				0	weak_spec
 warlords2-classic	1.11	1c4e:0930		indexed									0	
 warlords2-classic	1.11	1c4e:09d6		indexed									0	
 warlords2-classic	1.11	1c4e:09f4		indexed									0	
@@ -3582,11 +3582,11 @@ warlords2-classic	1.11	1e17:0ba3		indexed									0
 warlords2-classic	1.11	1e17:0bdf		indexed									0	
 warlords2-classic	1.11	1e17:0d28		indexed									0	
 warlords2-classic	1.11	1f57:0002		indexed									0	
-warlords2-classic	1.11	1f57:0010	w2c_selectVgaPlane	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_selectVgaPlane	src/modern/warlords2-classic/pilot_fe.c				0	ungated
+warlords2-classic	1.11	1f57:0010	w2c_selectVgaPlane	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_selectVgaPlane	src/modern/warlords2-classic/pilot_fe.c				0	matches
 warlords2-classic	1.11	1f57:0032		indexed									0	
-warlords2-classic	1.11	1f57:003f	w2c_setVgaGcMode	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_setVgaGcMode	src/modern/warlords2-classic/pilot_fe.c				0	ungated
+warlords2-classic	1.11	1f57:003f	w2c_setVgaGcMode	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_setVgaGcMode	src/modern/warlords2-classic/pilot_fe.c				0	matches
 warlords2-classic	1.11	1f57:0051		indexed									0	
-warlords2-classic	1.11	1f57:00eb	w2c_blendMaskedPlane	ungated	w2c_blendMaskedPlane	src/modern/warlords2-classic/board_graphics.c	src/modern/warlords2-classic/board_graphics.c	w2c_blendMaskedPlaneBlock	src/modern/warlords2-classic/pilot_aa1.c	w2c_blendMaskedPlane			0	ungated
+warlords2-classic	1.11	1f57:00eb	w2c_blendMaskedPlane	ungated	w2c_blendMaskedPlane	src/modern/warlords2-classic/board_graphics.c	src/modern/warlords2-classic/board_graphics.c	w2c_blendMaskedPlaneBlock	src/modern/warlords2-classic/pilot_aa1.c	w2c_blendMaskedPlane			0	matches
 warlords2-classic	1.11	1f57:016c		indexed									0	
 warlords2-classic	1.11	1f57:01e0		indexed									0	
 warlords2-classic	1.11	1f57:0210		indexed									0	
@@ -3604,10 +3604,10 @@ warlords2-classic	1.11	1f91:01be		indexed									0
 warlords2-classic	1.11	1fae:0008		indexed									0	
 warlords2-classic	1.11	1fae:0014		indexed									0	
 warlords2-classic	1.11	1fae:003c		indexed									0	
-warlords2-classic	1.11	1fae:004c	w2c_setMousePosition	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_setMousePosition	src/modern/warlords2-classic/pilot_fe.c				0	ungated
+warlords2-classic	1.11	1fae:004c	w2c_setMousePosition	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_setMousePosition	src/modern/warlords2-classic/pilot_fe.c				0	matches
 warlords2-classic	1.11	1fae:005c		indexed									0	
-warlords2-classic	1.11	1fae:006d	w2c_setMouseRange	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_setMouseRange	src/modern/warlords2-classic/pilot_fe.c				0	ungated
-warlords2-classic	1.11	1fae:0088	w2c_showMouseCursor	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_showMouseCursor	src/modern/warlords2-classic/pilot_fe.c				0	ungated
+warlords2-classic	1.11	1fae:006d	w2c_setMouseRange	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_setMouseRange	src/modern/warlords2-classic/pilot_fe.c				0	matches
+warlords2-classic	1.11	1fae:0088	w2c_showMouseCursor	block-only			src/modern/warlords2-classic/pilot_fe.c	w2c_showMouseCursor	src/modern/warlords2-classic/pilot_fe.c				0	matches
 warlords2-classic	1.11	1fae:009d		indexed									0	
 warlords2-classic	1.11	1fba:000f		indexed									0	
 warlords2-classic	1.11	1fba:0044		indexed									0	
@@ -3638,7 +3638,7 @@ warlords2-classic	1.11	20fb:0a19		indexed									0
 warlords2-classic	1.11	20fb:0a31		indexed									0	
 warlords2-classic	1.11	20fb:0bed		indexed									0	
 warlords2-classic	1.11	20fb:0f4e		indexed									0	
-warlords2-classic	1.11	20fb:11ef	w2c_lordsDistance	ungated	w2c_lordsDistance	src/modern/warlords2-classic/path_cache.c	src/modern/warlords2-classic/path_cache.c	w2c_lordsDistanceBlock	src/modern/warlords2-classic/pilot_aa2.c	w2c_lordsDistance			0	ungated
+warlords2-classic	1.11	20fb:11ef	w2c_lordsDistance	ungated	w2c_lordsDistance	src/modern/warlords2-classic/path_cache.c	src/modern/warlords2-classic/path_cache.c	w2c_lordsDistanceBlock	src/modern/warlords2-classic/pilot_aa2.c	w2c_lordsDistance			0	matches
 warlords2-classic	1.11	2222:0014		indexed									0	
 warlords2-classic	1.11	2222:0027		indexed									0	
 warlords2-classic	1.11	2222:0053		indexed									0	
@@ -3869,7 +3869,7 @@ warlords2-classic	1.11	4d70:01ff		indexed									0
 warlords2-classic	1.11	4d70:036b		indexed									0	
 warlords2-classic	1.11	4d70:03aa		indexed									0	
 warlords2-classic	1.11	4d70:0449		indexed									0	
-warlords2-classic	1.11	4d70:0470	w2c_clampMapPoint	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_clampMapPoint	src/modern/warlords2-classic/pilot_b.c				0	ungated
+warlords2-classic	1.11	4d70:0470	w2c_clampMapPoint	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_clampMapPoint	src/modern/warlords2-classic/pilot_b.c				0	matches
 warlords2-classic	1.11	4d70:04ae		indexed									0	
 warlords2-classic	1.11	4dcc:0000		indexed									0	
 warlords2-classic	1.11	4dcc:0087		indexed									0	
@@ -3882,8 +3882,8 @@ warlords2-classic	1.11	4dcc:0b0e		indexed									0
 warlords2-classic	1.11	4dcc:0ce7		indexed									0	
 warlords2-classic	1.11	4dcc:0daa		indexed									0	
 warlords2-classic	1.11	4dcc:0dd0		indexed									0	
-warlords2-classic	1.11	4dcc:0fed	w2c_chebyshevDistance	pilot-only			src/modern/warlords2-classic/pilot_a.c	w2c_chebyshevDistance	src/modern/warlords2-classic/pilot_a.c				0	ungated
-warlords2-classic	1.11	4dcc:1016	w2c_mapEdgeSide	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_mapEdgeSide	src/modern/warlords2-classic/pilot_b.c				0	ungated
+warlords2-classic	1.11	4dcc:0fed	w2c_chebyshevDistance	pilot-only			src/modern/warlords2-classic/pilot_a.c	w2c_chebyshevDistance	src/modern/warlords2-classic/pilot_a.c				0	weak_spec
+warlords2-classic	1.11	4dcc:1016	w2c_mapEdgeSide	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_mapEdgeSide	src/modern/warlords2-classic/pilot_b.c				0	matches
 warlords2-classic	1.11	4dcc:104a		indexed									0	
 warlords2-classic	1.11	4dcc:10bd		indexed									0	
 warlords2-classic	1.11	4dcc:117d		indexed									0	
@@ -3949,7 +3949,7 @@ warlords2-classic	1.11	52c6:0336		indexed									0
 warlords2-classic	1.11	52c6:05e8		indexed									0	
 warlords2-classic	1.11	52c6:068e		indexed									0	
 warlords2-classic	1.11	52c6:08f5		indexed									0	
-warlords2-classic	1.11	52c6:09b8	w2c_placeMapTileBlock	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_placeMapTileBlock	src/modern/warlords2-classic/pilot_b.c				0	ungated
+warlords2-classic	1.11	52c6:09b8	w2c_placeMapTileBlock	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_placeMapTileBlock	src/modern/warlords2-classic/pilot_b.c				0	matches
 warlords2-classic	1.11	52c6:0a7c		indexed									0	
 warlords2-classic	1.11	52c6:0ce5		indexed									0	
 warlords2-classic	1.11	52c6:1109		indexed									0	
@@ -4054,7 +4054,7 @@ warlords2-classic	1.11	5b61:084d	w2c_initComputerPlayer	ungated	w2c_initComputer
 warlords2-classic	1.11	5b61:09cf	w2c_markFlyingCities	ungated	w2c_markFlyingCities	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c	w2c_markFlyingCitiesBlock	src/modern/warlords2-classic/pilot_z4.c	w2c_markFlyingCities			0	ungated
 warlords2-classic	1.11	5b61:0a85	w2c_cityApproachCost	named	w2c_cityApproachCost	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c						0	
 warlords2-classic	1.11	5b61:0b55	w2c_clearSeenCityFlags	ungated	w2c_clearSeenCityFlags	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c	w2c_clearSeenCityFlagsBlock	src/modern/warlords2-classic/pilot_z4.c	w2c_clearSeenCityFlags			0	ungated
-warlords2-classic	1.11	5b61:0b95	w2c_checkCitySeen	ungated	w2c_checkCitySeen	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c	w2c_checkCitySeenBlock	src/modern/warlords2-classic/pilot_z4.c	w2c_checkCitySeen			0	ungated
+warlords2-classic	1.11	5b61:0b95	w2c_checkCitySeen	ungated	w2c_checkCitySeen	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c	w2c_checkCitySeenBlock	src/modern/warlords2-classic/pilot_z4.c	w2c_checkCitySeen			0	matched_low_coverage
 warlords2-classic	1.11	5b61:0c1c	w2c_updateHiddenCityPlans	ungated	w2c_updateHiddenCityPlans	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c	w2c_updateHiddenCityPlansBlock	src/modern/warlords2-classic/pilot_z4.c	w2c_updateHiddenCityPlans			0	ungated
 warlords2-classic	1.11	5b61:0c92		indexed									0	
 warlords2-classic	1.11	5b61:0cc3		indexed									0	
@@ -4136,8 +4136,8 @@ warlords2-classic	1.11	611e:0b72	w2c_selectPlanSuppliers	ungated	w2c_selectPlanS
 warlords2-classic	1.11	611e:0e04	w2c_pickAssaultOpponent	ungated	w2c_pickAssaultOpponent	src/modern/warlords2-classic/computer_plans.c	src/modern/warlords2-classic/computer_plans.c	w2c_pickAssaultOpponentBlock	src/modern/warlords2-classic/pilot_aa5b.c	w2c_pickAssaultOpponent			0	ungated
 warlords2-classic	1.11	628c:0000	w2c_prepareComputerHeroes	named	w2c_prepareComputerHeroes	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c						0	
 warlords2-classic	1.11	628c:0438		indexed									0	
-warlords2-classic	1.11	628c:05db	w2c_siteAtTileUnlessFlagged	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_siteAtTileUnlessFlagged	src/modern/warlords2-classic/pilot_b.c				0	ungated
-warlords2-classic	1.11	628c:066e	w2c_siteRankBeforeSite	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_siteRankBeforeSite	src/modern/warlords2-classic/pilot_b.c				0	ungated
+warlords2-classic	1.11	628c:05db	w2c_siteAtTileUnlessFlagged	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_siteAtTileUnlessFlagged	src/modern/warlords2-classic/pilot_b.c				0	matches
+warlords2-classic	1.11	628c:066e	w2c_siteRankBeforeSite	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_siteRankBeforeSite	src/modern/warlords2-classic/pilot_b.c				0	matches
 warlords2-classic	1.11	628c:06aa		indexed									0	
 warlords2-classic	1.11	628c:06cb	w2c_collectComputerHeroes	ungated	w2c_collectComputerHeroes	src/modern/warlords2-classic/computer.c	src/modern/warlords2-classic/computer.c	w2c_collectComputerHeroesBlock	src/modern/warlords2-classic/pilot_z5.c	w2c_collectComputerHeroes			0	ungated
 warlords2-classic	1.11	628c:0858	w2c_issueComputerRuinOrder	named	w2c_issueComputerRuinOrder	src/modern/warlords2-classic/computer_ruins.c	src/modern/warlords2-classic/computer_ruins.c						0	
@@ -4159,7 +4159,7 @@ warlords2-classic	1.11	6470:0749	w2c_selectCityNeighbours	named	w2c_selectCityNe
 warlords2-classic	1.11	6470:0a27	w2c_nearestRegionCity	named	w2c_nearestRegionCity	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c						0	
 warlords2-classic	1.11	6470:0ae7	w2c_issueRosterOrder	named	w2c_issueRosterOrder	src/modern/warlords2-classic/computer_orders.c	src/modern/warlords2-classic/computer_orders.c						0	
 warlords2-classic	1.11	6470:0c7e	w2c_setArmyOrderTarget	named	w2c_setArmyOrderTarget	src/modern/warlords2-classic/computer_orders.c	src/modern/warlords2-classic/computer_orders.c						0	
-warlords2-classic	1.11	6470:0d88	w2c_stepCellsTowardLimits	pilot-only			src/modern/warlords2-classic/pilot_a.c	w2c_stepCellsTowardLimits	src/modern/warlords2-classic/pilot_a.c				0	ungated
+warlords2-classic	1.11	6470:0d88	w2c_stepCellsTowardLimits	pilot-only			src/modern/warlords2-classic/pilot_a.c	w2c_stepCellsTowardLimits	src/modern/warlords2-classic/pilot_a.c				0	matches
 warlords2-classic	1.11	6470:0da9		indexed									0	
 warlords2-classic	1.11	6470:0dff	w2c_readSavedOpponents	named	w2c_readSavedOpponents	src/modern/warlords2-classic/game_files.c	src/modern/warlords2-classic/game_files.c						0	
 warlords2-classic	1.11	6470:0e5a	w2c_setCityProduction	named	w2c_setCityProduction	src/modern/warlords2-classic/production.c	src/modern/warlords2-classic/production.c						0	
@@ -4171,7 +4171,7 @@ warlords2-classic	1.11	6470:12d0		indexed									0
 warlords2-classic	1.11	6470:13b9		indexed									0	
 warlords2-classic	1.11	6470:14da		indexed									0	
 warlords2-classic	1.11	6470:15cc	w2c_estimateComputerCityAttack	named	w2c_estimateComputerCityAttack	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c						0	
-warlords2-classic	1.11	6470:162d	w2c_armyTileTotals	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_armyTileTotals	src/modern/warlords2-classic/pilot_b.c				0	ungated
+warlords2-classic	1.11	6470:162d	w2c_armyTileTotals	pilot-only			src/modern/warlords2-classic/pilot_b.c	w2c_armyTileTotals	src/modern/warlords2-classic/pilot_b.c				0	matches
 warlords2-classic	1.11	6470:16b5	w2c_visibleNearArmy	named	w2c_visibleNearArmy	src/modern/warlords2-classic/computer_orders.c	src/modern/warlords2-classic/computer_orders.c						0	
 warlords2-classic	1.11	6470:1713		indexed									0	
 warlords2-classic	1.11	6470:1778	w2c_rerouteCityAssault	named	w2c_rerouteCityAssault	src/modern/warlords2-classic/computer_orders.c	src/modern/warlords2-classic/computer_orders.c						0	
@@ -4244,7 +4244,7 @@ warlords2-classic	1.11	6920:0fc3	w2c_rankSiteGuardians	named	w2c_rankSiteGuardia
 warlords2-classic	1.11	6a39:0000	w2c_attackHumanLand	named	w2c_attackHumanLand	src/modern/warlords2-classic/combat_fight.c	src/modern/warlords2-classic/combat_fight.c						0	
 warlords2-classic	1.11	6a39:04f7		indexed									0	
 warlords2-classic	1.11	6a39:0522	w2c_enterLandBattle	named	w2c_enterLandBattle	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c						0	
-warlords2-classic	1.11	6a39:08a6	w2c_resolveBattle	pilot-only	w2c_resolveBattle	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c	w2c_resolveBattleBlock	src/modern/warlords2-classic/pilot_z6.c				0	ungated
+warlords2-classic	1.11	6a39:08a6	w2c_resolveBattle	ungated	w2c_resolveBattle	src/modern/warlords2-classic/combat.c	src/modern/warlords2-classic/combat.c	w2c_resolveBattleBlock	src/modern/warlords2-classic/pilot_z6.c	w2c_resolveBattle			0	ungated
 warlords2-classic	1.11	6a39:0a6b	w2c_applyBattleOutcome	pilot-only	w2c_applyBattleOutcome	src/modern/warlords2-classic/combat_outcome.c	src/modern/warlords2-classic/combat_outcome.c	w2c_applyBattleOutcomeBlock	src/modern/warlords2-classic/pilot_ab3c.c				0	ungated
 warlords2-classic	1.11	6a39:1134	w2c_repositionCapitol	ungated	w2c_repositionCapitol	src/modern/warlords2-classic/side_upkeep.c	src/modern/warlords2-classic/side_upkeep.c	w2c_repositionCapitolBlock	src/modern/warlords2-classic/pilot_z6.c	w2c_repositionCapitol			0	ungated
 warlords2-classic	1.11	6a39:11e1		indexed									0	
@@ -4371,8 +4371,8 @@ warlords2-classic	1.11	7312:050e		indexed									0
 warlords2-classic	1.11	7312:0638		indexed									0	
 warlords2-classic	1.11	7312:072e		indexed									0	
 warlords2-classic	1.11	7312:08e4		indexed									0	
-warlords2-classic	1.11	7312:0930	w2c_cityComputeDefence	ungated	w2c_cityComputeDefence	src/modern/warlords2-classic/startup.c	src/modern/warlords2-classic/startup.c	w2c_cityComputeDefence	src/modern/warlords2-classic/startup.c	w2c_cityComputeDefence	complete		0	ungated
-warlords2-classic	1.11	7312:094f	w2c_cityProductionCount	ungated	w2c_cityProductionCount	src/modern/warlords2-classic/startup.c	src/modern/warlords2-classic/startup.c	w2c_cityProductionCount	src/modern/warlords2-classic/startup.c	w2c_cityProductionCount	complete		0	ungated
+warlords2-classic	1.11	7312:0930	w2c_cityComputeDefence	complete	w2c_cityComputeDefence	src/modern/warlords2-classic/startup.c	src/modern/warlords2-classic/startup.c	w2c_cityComputeDefence	src/modern/warlords2-classic/startup.c	w2c_cityComputeDefence	complete		0	matches
+warlords2-classic	1.11	7312:094f	w2c_cityProductionCount	complete	w2c_cityProductionCount	src/modern/warlords2-classic/startup.c	src/modern/warlords2-classic/startup.c	w2c_cityProductionCount	src/modern/warlords2-classic/startup.c	w2c_cityProductionCount	complete		0	matches
 warlords2-classic	1.11	7312:0978		indexed									0	
 warlords2-classic	1.11	7312:09da		indexed									0	
 warlords2-classic	1.11	7312:0db6		indexed									0	
@@ -4598,7 +4598,7 @@ warlords2-classic	1.11	8217:015e		indexed									0
 warlords2-classic	1.11	8217:01dc		indexed									0	
 warlords2-classic	1.11	8217:01f1		indexed									0	
 warlords2-classic	1.11	8217:020d		indexed									0	
-warlords2-classic	1.11	8217:02bf	w2c_dice	ungated	w2c_dice	src/modern/warlords2-classic/random.c	src/modern/warlords2-classic/random.c	w2c_dice	src/modern/warlords2-classic/random.c	w2c_dice			0	ungated
+warlords2-classic	1.11	8217:02bf	w2c_dice	ungated	w2c_dice	src/modern/warlords2-classic/random.c	src/modern/warlords2-classic/random.c	w2c_dice	src/modern/warlords2-classic/random.c	w2c_dice			0	matches
 warlords2-classic	1.11	8217:0356		indexed									0	
 warlords2-classic	1.11	8217:0375		indexed									0	
 warlords2-classic	1.11	8217:03a0		indexed									0	
@@ -4748,8 +4748,8 @@ warlords2-classic	1.11	89bc:0d51	w2c_loadSideExploration	named	w2c_loadSideExplo
 warlords2-classic	1.11	89bc:0ddf		indexed									0	
 warlords2-classic	1.11	89bc:0e71		indexed									0	
 warlords2-classic	1.11	89bc:0e80	w2c_saveSideExploration	named	w2c_saveSideExploration	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c						0	
-warlords2-classic	1.11	89bc:0f87	w2c_hiddenNeighbourMask	named	w2c_hiddenNeighbourMask	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c						0	
-warlords2-classic	1.11	89bc:106d	w2c_hiddenNeighbourMask	named	w2c_hiddenNeighbourMask	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c						0	
+warlords2-classic	1.11	89bc:0f87	w2c_hiddenNeighbourMask	named	w2c_hiddenNeighbourMask	src/modern/warlords2-classic/map_display.c	src/modern/warlords2-classic/map_display.c						0	
+warlords2-classic	1.11	89bc:106d	w2c_hiddenNeighbourMask	named	w2c_hiddenNeighbourMask	src/modern/warlords2-classic/map_display.c	src/modern/warlords2-classic/map_display.c						0	
 warlords2-classic	1.11	89bc:1153	w2c_initSeen	named	w2c_initSeen	src/modern/warlords2-classic/new_world.c	src/modern/warlords2-classic/new_world.c						0	
 warlords2-classic	1.11	89bc:12b0	w2c_revealComputerSearchStep	named	w2c_revealComputerSearchStep	src/modern/warlords2-classic/computer_scouts.c	src/modern/warlords2-classic/computer_scouts.c						0	
 warlords2-classic	1.11	89bc:13e0	w2c_updateFogTiles	named	w2c_updateFogTiles	src/modern/warlords2-classic/map_display.c	src/modern/warlords2-classic/map_display.c						0	
@@ -4817,7 +4817,7 @@ warlords2-classic	1.11	8fc5:019b	w2c_selectNextArmy	named	w2c_selectNextArmy	src
 warlords2-classic	1.11	8fc5:034c		indexed									2	
 warlords2-classic	1.11	8fc5:039e	w2c_skipArmyGroup	named	w2c_skipArmyGroup	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c						0	
 warlords2-classic	1.11	8fc5:03b1	w2c_defendSelectedArmies	named	w2c_defendSelectedArmies	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c						0	
-warlords2-classic	1.11	8fc5:0419	w2c_findNextAvailableArmy	pilot-only	w2c_findNextAvailableArmy	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_findNextAvailableArmyBlock	src/modern/warlords2-classic/pilot_z2.c				0	ungated
+warlords2-classic	1.11	8fc5:0419	w2c_findNextAvailableArmy	ungated	w2c_findNextAvailableArmy	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_findNextAvailableArmyBlock	src/modern/warlords2-classic/pilot_z2.c	w2c_findNextAvailableArmy			0	ungated
 warlords2-classic	1.11	8fc5:05cf	w2c_nextComputerArmy	named	w2c_nextComputerArmy	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c						0	
 warlords2-classic	1.11	8fc5:06f6	w2c_selectArmyGroup	named	w2c_selectArmyGroup	src/modern/warlords2-classic/computer_march.c	src/modern/warlords2-classic/computer_march.c						0	
 warlords2-classic	1.11	8fc5:0906	w2c_markSelectedArmiesDone	named	w2c_markSelectedArmiesDone	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c						0	
@@ -4829,7 +4829,7 @@ warlords2-classic	1.11	9085:022c		indexed									0
 warlords2-classic	1.11	9085:0259		indexed									0	
 warlords2-classic	1.11	9085:04bd	w2c_humanProductionPhase	named	w2c_humanProductionPhase	src/modern/warlords2-classic/recruitment.c	src/modern/warlords2-classic/recruitment.c						0	
 warlords2-classic	1.11	9085:05fb	w2c_resetMovement	ungated	w2c_resetMovement	src/modern/warlords2-classic/play.c	src/modern/warlords2-classic/play.c	w2c_resetMovementBlock	src/modern/warlords2-classic/pilot_z2.c	w2c_resetMovement			0	ungated
-warlords2-classic	1.11	9085:085d	w2c_applyIncome	pilot-only	w2c_applyIncome	src/modern/warlords2-classic/economy.c	src/modern/warlords2-classic/economy.c	w2c_applyIncomeBlock	src/modern/warlords2-classic/pilot_z2.c				0	ungated
+warlords2-classic	1.11	9085:085d	w2c_applyIncome	ungated	w2c_applyIncome	src/modern/warlords2-classic/economy.c	src/modern/warlords2-classic/economy.c	w2c_applyIncomeBlock	src/modern/warlords2-classic/pilot_z2.c	w2c_applyIncome			0	ungated
 warlords2-classic	1.11	9085:08ef	w2c_disembarkCityArmies	ungated	w2c_disembarkCityArmies	src/modern/warlords2-classic/side_upkeep.c	src/modern/warlords2-classic/side_upkeep.c	w2c_disembarkCityArmiesBlock	src/modern/warlords2-classic/pilot_z2.c	w2c_disembarkCityArmies			0	ungated
 warlords2-classic	1.11	9085:0981		indexed									0	
 warlords2-classic	1.11	9085:09a4		indexed									0	
@@ -9842,8 +9842,8 @@ warlords2-deluxe	2.2.4	1000:283d		indexed									0
 warlords2-deluxe	2.2.4	1000:289a		indexed									0	
 warlords2-deluxe	2.2.4	1000:28f3		indexed									0	
 warlords2-deluxe	2.2.4	1000:290a		indexed									0	
-warlords2-deluxe	2.2.4	1000:292b	w2d_srand	ungated	w2d_srand	src/modern/warlords2-deluxe/combat.c	src/modern/warlords2-deluxe/combat.c	w2d_srand	src/modern/warlords2-deluxe/combat.c	w2d_srand	complete		0	ungated
-warlords2-deluxe	2.2.4	1000:293c	w2d_rand	ungated	w2d_rand	src/modern/warlords2-deluxe/combat.c	src/modern/warlords2-deluxe/combat.c	w2d_rand	src/modern/warlords2-deluxe/combat.c	w2d_rand	complete		0	ungated
+warlords2-deluxe	2.2.4	1000:292b	w2d_srand	complete	w2d_srand	src/modern/warlords2-deluxe/combat.c	src/modern/warlords2-deluxe/combat.c	w2d_srand	src/modern/warlords2-deluxe/combat.c	w2d_srand	complete		0	matches
+warlords2-deluxe	2.2.4	1000:293c	w2d_rand	complete	w2d_rand	src/modern/warlords2-deluxe/combat.c	src/modern/warlords2-deluxe/combat.c	w2d_rand	src/modern/warlords2-deluxe/combat.c	w2d_rand	complete		0	matches
 warlords2-deluxe	2.2.4	1000:2962		indexed									0	
 warlords2-deluxe	2.2.4	1000:2991		indexed									0	
 warlords2-deluxe	2.2.4	1000:29a9		indexed									0	
@@ -10233,10 +10233,10 @@ warlords2-deluxe	2.2.4	1f05:0b87		indexed									0
 warlords2-deluxe	2.2.4	1f05:0cda		indexed									0	
 warlords2-deluxe	2.2.4	1f05:0d33		indexed									0	
 warlords2-deluxe	2.2.4	1f05:0e59		indexed									0	
-warlords2-deluxe	2.2.4	1f05:0f34	w2d_xorChecksumWords	pilot-only			src/modern/warlords2-deluxe/deluxe.c	w2d_xorChecksumWordsBlocks	src/modern/warlords2-deluxe/pilot_dy.c				0	ungated
+warlords2-deluxe	2.2.4	1f05:0f34	w2d_xorChecksumWords	pilot-only			src/modern/warlords2-deluxe/deluxe.c	w2d_xorChecksumWordsBlocks	src/modern/warlords2-deluxe/pilot_dy.c				0	matches
 warlords2-deluxe	2.2.4	1f05:0f84	w2d_xFileCRC32	unreachable			src/modern/warlords2-deluxe/deluxe.c						0	
 warlords2-deluxe	2.2.4	1f05:0fcd	w2d_xHandleCRC32	unreachable			src/modern/warlords2-deluxe/deluxe.c						0	
-warlords2-deluxe	2.2.4	1f05:1026	w2d_xDataCRC32	unreachable			src/modern/warlords2-deluxe/deluxe.c	w2d_xDataCRC32	src/modern/warlords2-deluxe/deluxe.c		block-proven		0	ungated
+warlords2-deluxe	2.2.4	1f05:1026	w2d_xDataCRC32	weak_spec			src/modern/warlords2-deluxe/deluxe.c	w2d_xDataCRC32	src/modern/warlords2-deluxe/deluxe.c		block-proven		0	weak_spec
 warlords2-deluxe	2.2.4	200e:000f		indexed									0	
 warlords2-deluxe	2.2.4	200e:002e		indexed									0	
 warlords2-deluxe	2.2.4	200e:00f8		indexed									0	
@@ -10952,7 +10952,7 @@ warlords2-deluxe	2.2.4	6e89:0a31	w2d_executeArmyRoute	named	w2d_executeArmyRoute
 warlords2-deluxe	2.2.4	6e89:0ec3	w2d_canUseLastArmyMove	named	w2d_canUseLastArmyMove	src/modern/warlords2-deluxe/army.c	src/modern/warlords2-deluxe/army.c						0	
 warlords2-deluxe	2.2.4	6e89:104f	w2d_lordsDistance	complete	w2d_lordsDistance	src/modern/warlords2-deluxe/deluxe.c	src/modern/warlords2-deluxe/deluxe.c	w2d_lordsDistance	src/modern/warlords2-deluxe/deluxe.c	w2d_lordsDistance	complete		0	matches
 warlords2-deluxe	2.2.4	6e89:10d3	w2d_lordsDirection	complete	w2d_lordsDirection	src/modern/warlords2-deluxe/deluxe.c	src/modern/warlords2-deluxe/deluxe.c	w2d_lordsDirection	src/modern/warlords2-deluxe/deluxe.c	w2d_lordsDirection	complete		0	matches
-warlords2-deluxe	2.2.4	6e89:113e	w2d_lordsCurmv0	ungated	w2d_lordsCurmv0	src/modern/warlords2-deluxe/deluxe.c	src/modern/warlords2-deluxe/deluxe.c	w2d_lordsCurmv0	src/modern/warlords2-deluxe/deluxe.c	w2d_lordsCurmv0	complete		0	ungated
+warlords2-deluxe	2.2.4	6e89:113e	w2d_lordsCurmv0	complete	w2d_lordsCurmv0	src/modern/warlords2-deluxe/deluxe.c	src/modern/warlords2-deluxe/deluxe.c	w2d_lordsCurmv0	src/modern/warlords2-deluxe/deluxe.c	w2d_lordsCurmv0	complete		0	matches
 warlords2-deluxe	2.2.4	6e89:1191		indexed									0	
 warlords2-deluxe	2.2.4	6e89:1243	w2d_orderSelectedArmy	named	w2d_orderSelectedArmy	src/modern/warlords2-deluxe/orders.c	src/modern/warlords2-deluxe/orders.c						0	
 warlords2-deluxe	2.2.4	6e89:134d	w2d_syncSelectedArmyGroup	named	w2d_syncSelectedArmyGroup	src/modern/warlords2-deluxe/orders.c	src/modern/warlords2-deluxe/orders.c						0	
@@ -11048,7 +11048,7 @@ warlords2-deluxe	2.2.4	76ab:0338	w2d_installNewArmy	named	w2d_installNewArmy	src
 warlords2-deluxe	2.2.4	76ab:0426		indexed									0	
 warlords2-deluxe	2.2.4	76ab:044c		indexed									0	
 warlords2-deluxe	2.2.4	76ab:0518	w2d_prepareNewArmy	named	w2d_prepareNewArmy	src/modern/warlords2-deluxe/production.c	src/modern/warlords2-deluxe/production.c						0	
-warlords2-deluxe	2.2.4	76ab:05da	w2d_clearArmyRecord	ungated	w2d_clearArmyRecord	src/modern/warlords2-deluxe/combat.c	src/modern/warlords2-deluxe/combat.c	w2d_clearArmyRecord	src/modern/warlords2-deluxe/combat.c	w2d_clearArmyRecord			0	ungated
+warlords2-deluxe	2.2.4	76ab:05da	w2d_clearArmyRecord	ungated	w2d_clearArmyRecord	src/modern/warlords2-deluxe/combat.c	src/modern/warlords2-deluxe/combat.c	w2d_clearArmyRecord	src/modern/warlords2-deluxe/combat.c	w2d_clearArmyRecord			0	matches
 warlords2-deluxe	2.2.4	76ab:068e		indexed									0	
 warlords2-deluxe	2.2.4	76ab:0886		indexed									0	
 warlords2-deluxe	2.2.4	76ab:090a		indexed									0	
@@ -11225,7 +11225,7 @@ warlords2-deluxe	2.2.4	81e1:02e7		indexed									0
 warlords2-deluxe	2.2.4	81e1:039c		indexed									0	
 warlords2-deluxe	2.2.4	81e1:0428	w2d_countCitiesBySide	ungated	w2d_countCitiesBySide	src/modern/warlords2-deluxe/saved_turn.c	src/modern/warlords2-deluxe/saved_turn.c	w2d_countCitiesBySideBlocks	src/modern/warlords2-deluxe/pilot_dy.c	w2d_countCitiesBySide			0	ungated
 warlords2-deluxe	2.2.4	81e1:047e	w2d_getCityAt	ungated	w2d_getCityAt	src/modern/warlords2-deluxe/combat.c	src/modern/warlords2-deluxe/combat.c	w2d_getCityAtBlocks	src/modern/warlords2-deluxe/pilot_dy.c	w2d_getCityAt			0	ungated
-warlords2-deluxe	2.2.4	81e1:04f1	w2d_getRuinAt	ungated	w2d_getRuinAt	src/modern/warlords2-deluxe/army.c	src/modern/warlords2-deluxe/army.c	w2d_getRuinAtBlocks	src/modern/warlords2-deluxe/pilot_dx.c	w2d_getRuinAt			0	ungated
+warlords2-deluxe	2.2.4	81e1:04f1	w2d_getRuinAt	ungated	w2d_getRuinAt	src/modern/warlords2-deluxe/army.c	src/modern/warlords2-deluxe/army.c	w2d_getRuinAtBlocks	src/modern/warlords2-deluxe/pilot_dx.c	w2d_getRuinAt			0	matches
 warlords2-deluxe	2.2.4	81e1:0538		indexed									0	
 warlords2-deluxe	2.2.4	81e1:0609		indexed									0	
 warlords2-deluxe	2.2.4	81e1:0623		indexed									0	
@@ -11603,7 +11603,7 @@ warlords2-deluxe	2.2.4	98d6:0000	w2d_setupRandomMoveCost	unreachable			src/moder
 warlords2-deluxe	2.2.4	98d6:0139	w2d_testMovement	named	w2d_testMovement	src/modern/warlords2-deluxe/movement.c	src/modern/warlords2-deluxe/movement.c						0	
 warlords2-deluxe	2.2.4	98d6:033f	w2d_setShortDist	named	w2d_setShortDist	src/modern/warlords2-deluxe/movement.c	src/modern/warlords2-deluxe/movement.c						0	
 warlords2-deluxe	2.2.4	98d6:0449	w2d_setMoveMemory	named	w2d_setMoveMemory	src/modern/warlords2-deluxe/movement.c	src/modern/warlords2-deluxe/movement.c						0	
-warlords2-deluxe	2.2.4	98d6:0469	w2d_clearStorePaths	ungated	w2d_clearStorePaths	src/modern/warlords2-deluxe/movement.c	src/modern/warlords2-deluxe/movement.c	w2d_clearStorePathsBlocks	src/modern/warlords2-deluxe/pilot_dm.c	w2d_clearStorePaths			0	ungated
+warlords2-deluxe	2.2.4	98d6:0469	w2d_clearStorePaths	ungated	w2d_clearStorePaths	src/modern/warlords2-deluxe/movement.c	src/modern/warlords2-deluxe/movement.c	w2d_clearStorePathsBlocks	src/modern/warlords2-deluxe/pilot_dm.c	w2d_clearStorePaths			0	matches
 warlords2-deluxe	2.2.4	98d6:048c	w2d_doScan	named	w2d_doScan	src/modern/warlords2-deluxe/search.c	src/modern/warlords2-deluxe/search.c						0	
 warlords2-deluxe	2.2.4	98d6:0883	w2d_trySweep1	named	w2d_trySweep1	src/modern/warlords2-deluxe/search.c	src/modern/warlords2-deluxe/search.c						0	
 warlords2-deluxe	2.2.4	98d6:0b30	w2d_trySweep2	named	w2d_trySweep2	src/modern/warlords2-deluxe/search.c	src/modern/warlords2-deluxe/search.c						0	
@@ -11616,15 +11616,15 @@ warlords2-deluxe	2.2.4	98d6:177c	w2d_setTerrain	named	w2d_setTerrain	src/modern/
 warlords2-deluxe	2.2.4	98d6:1ab2	w2d_inPortCity	ungated	w2d_inPortCity	src/modern/warlords2-deluxe/movement.c	src/modern/warlords2-deluxe/movement.c	w2d_inPortCityBlocks	src/modern/warlords2-deluxe/pilot_dy.c	w2d_inPortCity			0	ungated
 warlords2-deluxe	2.2.4	98d6:1b8e	w2d_generatePath	named	w2d_generatePath	src/modern/warlords2-deluxe/search.c	src/modern/warlords2-deluxe/search.c						0	
 warlords2-deluxe	2.2.4	98d6:1e32	w2d_andTrackIt	unreachable			src/modern/warlords2-deluxe/movement.c						0	
-warlords2-deluxe	2.2.4	98d6:1eb4	w2d_clearStore	ungated	w2d_clearStore	src/modern/warlords2-deluxe/movement.c	src/modern/warlords2-deluxe/movement.c	w2d_clearStoreBlocks	src/modern/warlords2-deluxe/pilot_dm.c	w2d_clearStore			0	ungated
+warlords2-deluxe	2.2.4	98d6:1eb4	w2d_clearStore	ungated	w2d_clearStore	src/modern/warlords2-deluxe/movement.c	src/modern/warlords2-deluxe/movement.c	w2d_clearStoreBlocks	src/modern/warlords2-deluxe/pilot_dm.c	w2d_clearStore			0	matches
 warlords2-deluxe	2.2.4	98d6:1f6f	w2d_checkStore	named	w2d_checkStore	src/modern/warlords2-deluxe/movement.c	src/modern/warlords2-deluxe/movement.c						0	
 warlords2-deluxe	2.2.4	98d6:1fc0	w2d_checkThisStore	named	w2d_checkThisStore	src/modern/warlords2-deluxe/movement.c	src/modern/warlords2-deluxe/movement.c						0	
-warlords2-deluxe	2.2.4	98d6:20c8	w2d_onStorePath	ungated	w2d_onStorePath	src/modern/warlords2-deluxe/movement.c	src/modern/warlords2-deluxe/movement.c	w2d_onStorePathBlocks	src/modern/warlords2-deluxe/pilot_dm.c	w2d_onStorePath			0	ungated
+warlords2-deluxe	2.2.4	98d6:20c8	w2d_onStorePath	ungated	w2d_onStorePath	src/modern/warlords2-deluxe/movement.c	src/modern/warlords2-deluxe/movement.c	w2d_onStorePathBlocks	src/modern/warlords2-deluxe/pilot_dm.c	w2d_onStorePath			0	matches
 warlords2-deluxe	2.2.4	98d6:2173	w2d_setStorePath	named	w2d_setStorePath	src/modern/warlords2-deluxe/movement.c	src/modern/warlords2-deluxe/movement.c						0	
 warlords2-deluxe	2.2.4	98d6:2354	w2d_setMoveData	named	w2d_setMoveData	src/modern/warlords2-deluxe/legality.c	src/modern/warlords2-deluxe/legality.c						0	
 warlords2-deluxe	2.2.4	98d6:23b3	w2d_generateCosting	named	w2d_generateCosting	src/modern/warlords2-deluxe/movement.c	src/modern/warlords2-deluxe/movement.c						0	
-warlords2-deluxe	2.2.4	98d6:24a6	w2d_terrainCost	ungated	w2d_terrainCost	src/modern/warlords2-deluxe/movement.c	src/modern/warlords2-deluxe/movement.c	w2d_terrainCostBlocks	src/modern/warlords2-deluxe/pilot_dm.c	w2d_terrainCost			0	ungated
-warlords2-deluxe	2.2.4	98d6:259c	w2d_terrainInfo	ungated	w2d_terrainInfo	src/modern/warlords2-deluxe/movement.c	src/modern/warlords2-deluxe/movement.c	w2d_terrainInfoBlocks	src/modern/warlords2-deluxe/pilot_dm.c	w2d_terrainInfo			0	ungated
+warlords2-deluxe	2.2.4	98d6:24a6	w2d_terrainCost	ungated	w2d_terrainCost	src/modern/warlords2-deluxe/movement.c	src/modern/warlords2-deluxe/movement.c	w2d_terrainCostBlocks	src/modern/warlords2-deluxe/pilot_dm.c	w2d_terrainCost			0	matches
+warlords2-deluxe	2.2.4	98d6:259c	w2d_terrainInfo	ungated	w2d_terrainInfo	src/modern/warlords2-deluxe/movement.c	src/modern/warlords2-deluxe/movement.c	w2d_terrainInfoBlocks	src/modern/warlords2-deluxe/pilot_dm.c	w2d_terrainInfo			0	matches
 warlords2-deluxe	2.2.4	98d6:25e8	w2d_scanThisArmyLoc	named	w2d_scanThisArmyLoc	src/modern/warlords2-deluxe/movement.c	src/modern/warlords2-deluxe/movement.c						0	
 warlords2-deluxe	2.2.4	98d6:2639	w2d_lockMapSystem	unreachable			src/modern/warlords2-deluxe/movement.c						0	
 warlords2-deluxe	2.2.4	98d6:265c	w2d_unlockMapSystem	unreachable			src/modern/warlords2-deluxe/movement.c						0	
@@ -11678,7 +11678,7 @@ warlords2-deluxe	2.2.4	9d28:0470		indexed									0
 warlords2-deluxe	2.2.4	9d28:059f		indexed									0	
 warlords2-deluxe	2.2.4	9d28:0724		indexed									0	
 warlords2-deluxe	2.2.4	9d28:0779	w2d_cityProductionLevel	ungated	w2d_cityProductionLevel	src/modern/warlords2-deluxe/victory.c	src/modern/warlords2-deluxe/victory.c	w2d_cityProductionLevelBlocks	src/modern/warlords2-deluxe/pilot_dy.c	w2d_cityProductionLevel			0	ungated
-warlords2-deluxe	2.2.4	9d28:079c	w2d_countCityProduction	ungated	w2d_countCityProduction	src/modern/warlords2-deluxe/victory.c	src/modern/warlords2-deluxe/victory.c	w2d_countCityProductionBlocks	src/modern/warlords2-deluxe/pilot_dx.c	w2d_countCityProduction			0	ungated
+warlords2-deluxe	2.2.4	9d28:079c	w2d_countCityProduction	ungated	w2d_countCityProduction	src/modern/warlords2-deluxe/victory.c	src/modern/warlords2-deluxe/victory.c	w2d_countCityProductionBlocks	src/modern/warlords2-deluxe/pilot_dx.c	w2d_countCityProduction			0	matches
 warlords2-deluxe	2.2.4	9d28:07c7		indexed									0	
 warlords2-deluxe	2.2.4	9d28:0845		indexed									0	
 warlords2-deluxe	2.2.4	9d28:0969		indexed									0	

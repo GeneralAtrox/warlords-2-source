@@ -4,16 +4,11 @@ warlords2-classic	1.02	1555:1b0a	w2c_lockPathBuffer
 warlords2-classic	1.02	1555:1b2e	w2c_unlockMapWorkspace
 warlords2-classic	1.02	1a8b:0acc	w2c_mapDistance
 warlords2-classic	1.02	1a8b:0b9a	w2c_neighbourTerrain
-warlords2-classic	1.02	1b62:0024	w2c_armyTypeRecordOffset
 warlords2-classic	1.02	1b62:0044	w2c_armyIndexFromFarPointer
 warlords2-classic	1.02	1b62:024e	w2c_armyAtTileOrClearFlag
 warlords2-classic	1.02	1b62:064c	w2c_armyOfTypeAtTile
 warlords2-classic	1.02	1b62:0906	w2c_signedTagOrEmpty
 warlords2-classic	1.02	1b62:0928	w2c_sortArmiesByType
-warlords2-classic	1.02	1b62:09ce	w2c_sortCurrentStackByRank
-warlords2-classic	1.02	1b62:09ec	w2c_sortStackArmyListByRank
-warlords2-classic	1.02	1b62:0a03	w2c_sortArmyPointersByRank
-warlords2-classic	1.02	1b62:0e9b	w2c_emptyHook1b62
 warlords2-classic	1.02	1e68:000a	w2c_waitVerticalRetrace
 warlords2-classic	1.02	1e68:0018	w2c_selectVgaPlane
 warlords2-classic	1.02	1e68:003a	w2c_enableAllVgaPlanes
@@ -114,9 +109,6 @@ warlords2-classic	1.02	623c:13b2	w2c_collectStackAtTileByOrder
 warlords2-classic	1.02	623c:14d3	w2c_markStackArmyPointers
 warlords2-classic	1.02	623c:1626	w2c_armyTileTotals
 warlords2-classic	1.02	623c:1851	w2c_rescanLeaderAlternate
-warlords2-classic	1.02	63f5:0034	w2c_emptyStub63f5
-warlords2-classic	1.02	63fa:0886	w2c_cityApplyPillage
-warlords2-classic	1.02	63fa:0941	w2c_cityApplySack
 warlords2-classic	1.02	6536:1610	w2c_sageBuildOfferList
 warlords2-classic	1.02	66d4:0b36	w2c_orderTargetTile
 warlords2-classic	1.02	67cc:2065	w2c_advisorSimulateWins

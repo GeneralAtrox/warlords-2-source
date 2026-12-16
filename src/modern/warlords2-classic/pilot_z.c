@@ -113,10 +113,12 @@ int16_t w2c_heroDoubleMoveItemsBlock(uint8_t *hero, uint8_t *itemCount, uint8_t 
                                      const uint8_t *armies, uint8_t *names)
 {
     W2cBridge *b = w2c_bridgeReset();
-    int16_t count;
+    int16_t count, index = (int16_t)((hero - armies) / W2C_BRIDGE_ARMY);
+    /* The original finds the hero by scanning the army count (3c04:0x181, at least 4 in the spec) down. */
+    w2c_bridgeArmiesIn(b, (int16_t)(index + 1), armies);
     w2c_bridgeItemsIn(b, items + 9);
     w2c_bridgeCarriedIn(b, itemCount, itemIds, names);
-    count = w2c_heroDoubleMoveItems(&b->turn, (int16_t)((hero - armies) / W2C_BRIDGE_ARMY));
+    count = w2c_heroDoubleMoveItems(&b->turn, index);
     w2c_bridgeCarriedOut(b, itemCount, itemIds, names);
     return count;
 }

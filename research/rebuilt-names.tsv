@@ -81,6 +81,7 @@ warlords2-classic	1.02a	4bab:0470	w2c_clampMapPoint
 warlords2-classic	1.02a	4c07:0fed	w2c_chebyshevDistance
 warlords2-classic	1.02a	4c07:1016	w2c_mapEdgeSide
 warlords2-classic	1.02a	50fb:09b3	w2c_placeMapTileBlock
+warlords2-classic	1.02a	541a:04ac	w2c_readUdbCommandName
 warlords2-classic	1.02a	541a:050b	w2c_udbRecord
 warlords2-classic	1.02a	541a:0579	w2c_udbIndex
 warlords2-classic	1.02a	57aa:1c9d	w2c_findFlaggedNeighbour
@@ -117,6 +118,7 @@ warlords2-classic	1.11	628c:066e	w2c_siteRankBeforeSite
 warlords2-classic	1.11	6470:0d88	w2c_stepCellsTowardLimits
 warlords2-classic	1.11	6470:162d	w2c_armyTileTotals
 warlords2-classic	1.11	6fd7:123d	w2c_clearTurnHistoryEvents
+warlords2-classic	1.11	76a9:135d	w2c_measureFloatingPopupBox
 warlords2-classic	1.11	76a9:14c9	w2c_clampPopupCoordsToMapViewBlock
 warlords2-classic	1.11	8217:08e9	w2c_parseInlineDecimalInt
 warlords2-classic	1.11	8217:0924	w2c_parseInlineRectCoords

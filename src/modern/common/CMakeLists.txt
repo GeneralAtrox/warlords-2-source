@@ -4,3 +4,5 @@ target_include_directories(warlords2_common PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
 if(WIN32)
     target_link_libraries(warlords2_common PUBLIC user32 gdi32 winmm)
 endif()
+
+include("${CMAKE_CURRENT_SOURCE_DIR}/lane4_common.cmake" OPTIONAL)

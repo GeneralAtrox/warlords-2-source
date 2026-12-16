@@ -26,7 +26,8 @@ def sources(family):
         names = re.search(r"add_library\(warlords2_deluxe_objects OBJECT ([^)]*)\)", text).group(1).split()
         return [TREES[family] / n for n in names]
     names = re.search(r"add_library\(warlords2_classic_compare SHARED EXCLUDE_FROM_ALL ([^)]*)\)", text).group(1).split()
-    names += re.search(r"target_sources\(warlords2_classic_compare PRIVATE ([^)]*)\)", text).group(1).split()
+    for more in re.findall(r"target_sources\(warlords2_classic_compare PRIVATE ([^)]*)\)", text):
+        names.extend(more.split())
     return [TREES[family] / n for n in names]
 
 
@@ -56,8 +57,14 @@ def main():
     args.vcvars = args.vcvars or find_vcvars()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    files, name = " ".join(f'"{s}"' for s in sources(args.family)), f"warlords2_{args.family}_compare"
-    (out / "sources.rsp").write_text(files + "\n", encoding="utf-8")
+    files, flags = sources(args.family), []
+    if args.family == "classic":
+        sys.path.insert(0, str(ROOT / "tools/dos_check"))
+        from dos_check.build import classic_lanes
+        _, extra, flags = classic_lanes(TREES["classic"])
+        files.extend(TREES["classic"] / n for n in extra)
+    name = f"warlords2_{args.family}_compare"
+    (out / "sources.rsp").write_text(subprocess.list2cmdline([*flags, *map(str, files)]) + "\n", encoding="utf-8")
     # The paused Deluxe tree still has narrowing diagnostics at /W4.
     warnings = "/W4 /WX" if args.family == "classic" else "/W3"
     msvc(f'cl /nologo /c /O2 /MD {warnings} /MP4 /std:c11 /D_CRT_SECURE_NO_WARNINGS /DW2C_COMPARE /I"{TREES[args.family]}" @sources.rsp',

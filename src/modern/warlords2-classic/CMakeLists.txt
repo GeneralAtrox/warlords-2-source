@@ -1,5 +1,6 @@
 add_library(warlords2_classic_core STATIC board_graphics.c map_display.c map_draw.c map_picture.c path_cache.c movement.c search.c army_orders.c army_movement.c turn.c side_upkeep.c production.c economy.c recruitment.c startup.c random.c play.c group_movement.c sites.c site_setup.c new_world.c game_world.c game_files.c computer.c computer_production.c computer_armies.c computer_garrisons.c computer_orders.c computer_march.c computer_stranded.c computer_assaults.c computer_neutrals.c combat.c combat_outcome.c combat_fight.c city_conquest.c hero_inventory.c groups.c human_orders.c)
 target_sources(warlords2_classic_core PRIVATE image_bridge_world.c image_bridge_ai.c image_bridge_combat.c computer_plans.c computer_ruins.c computer_scouts.c quests.c quest_events.c pilot_a.c pilot_b.c pilot_c.c pilot_far.c pilot_d.c pilot_e.c pilot_f.c pilot_g.c pilot_h.c pilot_i.c pilot_j.c pilot_k.c pilot_l.c pilot_m.c block_hooks.c pilot_n.c pilot_p.c pilot_q.c pilot_r.c pilot_r2.c pilot_s.c pilot_t.c pilot_u.c pilot_v.c pilot_w.c pilot_y.c pilot_y2.c pilot_y3.c pilot_y4.c pilot_y5.c pilot_y6.c pilot_y7.c pilot_y8.c pilot_yh.c pilot_z.c pilot_z2.c pilot_z3.c pilot_z3_b.c pilot_z4.c pilot_z5.c pilot_z5b.c pilot_z6.c pilot_z7.c pilot_z7_b.c pilot_zh.c pilot_x.c pilot_x1.c pilot_x1b.c pilot_x2.c pilot_x2b.c pilot_x2c.c pilot_x3.c pilot_x3b.c pilot_x4.c pilot_x4b.c pilot_x5.c pilot_x5b.c pilot_x5c.c pilot_xh.c pilot_ab1.c pilot_ab1b.c pilot_ab2.c pilot_ab2b.c pilot_ab2c.c pilot_ab2d.c pilot_ab2h.c pilot_ab3.c pilot_ab3b.c pilot_ab3c.c pilot_ab4.c pilot_ab4b.c pilot_ab4c.c pilot_ab4h.c pilot_ab5.c pilot_ab6.c pilot_ab7.c pilot_ab7b.c pilot_ab7c.c pilot_aa1.c pilot_aa1b.c pilot_aa1c.c pilot_aa2.c pilot_aa2b.c pilot_aa2c.c pilot_aa2d.c pilot_aa3.c pilot_aa3b.c pilot_aa3c.c pilot_aa3d.c pilot_aa3e.c pilot_aa3h.c pilot_aa3q.c pilot_aa3q2.c pilot_aa3qh.c pilot_aa4.c pilot_aa4b.c pilot_aa4c.c pilot_aa4d.c pilot_aa4e.c pilot_aa4f.c pilot_aa4g.c pilot_aa5.c pilot_aa5b.c pilot_aa5c.c pilot_aa5d.c)
+target_sources(warlords2_classic_core PRIVATE in_game_lanes_stub.c)
 target_include_directories(warlords2_classic_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 if(UNIX)
     target_link_libraries(warlords2_classic_core PRIVATE m)
@@ -83,6 +84,7 @@ if(BUILD_TESTING)
         # ctypes loads the same source for the optional comparison against DOS.
         add_library(warlords2_classic_compare SHARED EXCLUDE_FROM_ALL board_graphics.c map_display.c map_draw.c map_picture.c path_cache.c movement.c search.c army_orders.c army_movement.c turn.c side_upkeep.c production.c economy.c recruitment.c startup.c random.c play.c group_movement.c sites.c site_setup.c new_world.c computer.c computer_production.c computer_armies.c computer_garrisons.c computer_orders.c computer_march.c computer_stranded.c computer_assaults.c computer_neutrals.c combat.c combat_outcome.c combat_fight.c city_conquest.c hero_inventory.c groups.c)
 target_sources(warlords2_classic_compare PRIVATE image_bridge_world.c image_bridge_ai.c image_bridge_combat.c game_logic.c fe_devices.c fe_input.c pilot_fe.c text_lookup.c fe_logic.c fe_blocks.c fe_game_blocks.c computer_plans.c computer_ruins.c computer_scouts.c quests.c quest_events.c pilot_a.c pilot_b.c pilot_c.c pilot_far.c pilot_d.c pilot_e.c pilot_f.c pilot_g.c pilot_h.c pilot_i.c pilot_j.c pilot_k.c pilot_l.c pilot_m.c block_hooks.c pilot_n.c pilot_p.c pilot_q.c pilot_r.c pilot_r2.c pilot_s.c pilot_t.c pilot_u.c pilot_v.c pilot_w.c pilot_y.c pilot_y2.c pilot_y3.c pilot_y4.c pilot_y5.c pilot_y6.c pilot_y7.c pilot_y8.c pilot_yh.c pilot_z.c pilot_z2.c pilot_z3.c pilot_z3_b.c pilot_z4.c pilot_z5.c pilot_z5b.c pilot_z6.c pilot_z7.c pilot_z7_b.c pilot_zh.c pilot_x.c pilot_x1.c pilot_x1b.c pilot_x2.c pilot_x2b.c pilot_x2c.c pilot_x3.c pilot_x3b.c pilot_x4.c pilot_x4b.c pilot_x5.c pilot_x5b.c pilot_x5c.c pilot_xh.c pilot_ab1.c pilot_ab1b.c pilot_ab2.c pilot_ab2b.c pilot_ab2c.c pilot_ab2d.c pilot_ab2h.c pilot_ab3.c pilot_ab3b.c pilot_ab3c.c pilot_ab4.c pilot_ab4b.c pilot_ab4c.c pilot_ab4h.c pilot_ab5.c pilot_ab6.c pilot_ab7.c pilot_ab7b.c pilot_ab7c.c pilot_aa1.c pilot_aa1b.c pilot_aa1c.c pilot_aa2.c pilot_aa2b.c pilot_aa2c.c pilot_aa2d.c pilot_aa3.c pilot_aa3b.c pilot_aa3c.c pilot_aa3d.c pilot_aa3e.c pilot_aa3h.c pilot_aa3q.c pilot_aa3q2.c pilot_aa3qh.c pilot_aa4.c pilot_aa4b.c pilot_aa4c.c pilot_aa4d.c pilot_aa4e.c pilot_aa4f.c pilot_aa4g.c pilot_aa5.c pilot_aa5b.c pilot_aa5c.c pilot_aa5d.c)
+        target_sources(warlords2_classic_compare PRIVATE in_game_lanes_stub.c)
         set_target_properties(warlords2_classic_compare PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
         target_compile_definitions(warlords2_classic_compare PRIVATE W2C_COMPARE)
         if(UNIX)
@@ -90,6 +92,14 @@ target_sources(warlords2_classic_compare PRIVATE image_bridge_world.c image_brid
         endif()
     endif()
 endif()
+
+# Fragments can extend core, game and compare once each available target exists.
+# Use literal PRIVATE source lists and add_compile_definitions(W2C_LANEn_IMPL)
+# so the two direct MSVC builds can read the same compare inputs.
+include("${CMAKE_CURRENT_SOURCE_DIR}/lane1.cmake" OPTIONAL)
+include("${CMAKE_CURRENT_SOURCE_DIR}/lane2.cmake" OPTIONAL)
+include("${CMAKE_CURRENT_SOURCE_DIR}/lane3.cmake" OPTIONAL)
+include("${CMAKE_CURRENT_SOURCE_DIR}/lane4.cmake" OPTIONAL)
 
 if(MSVC)
     foreach(target IN ITEMS warlords2_classic_core warlords2_classic_game warlords2_common warlords2_classic_compare)

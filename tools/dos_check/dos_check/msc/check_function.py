@@ -44,6 +44,7 @@ so is the return value (AL, AX or DX:AX by the C return type). Stack frames that
 arenas and the declared blocks is a difference: the spec must list that global. x87 code runs (check_dos.py).
 """
 import ctypes as ct
+import re
 import time
 from pathlib import Path
 
@@ -71,12 +72,20 @@ RUNTIME_SCRATCH = ([(0x8722, 1), (0x8115, 8)] if EDITION == "demo-1.02"
                    else [(0x924C, 1), (0x8C3F, 8)])
 
 
+# A planted fault can subtract a 16-bit anchor from a null or wrapped
+# offset. Keep those writes out of Python's heap and check both margins.
+# Alternate the out-of-range bytes so a bad read cannot rely on every
+# invalid pointer yielding a nonzero count. DOS junk fill is independent.
+MARGINS = (bytes([0xa7]) * 65536, bytes(65536))
+
+
 class Checker:
     def __init__(self, spec, research, library, install=None, c_symbol=None):
         self.gates = None
         self.spec, self.install = spec, install
         self.symbol, self.result, self.params = parse_prototype(spec["prototype"])
         self.symbol = c_symbol or self.symbol
+        self.guard_mutant = EDITION == "demo-1.02" and c_symbol and "__mut_" in c_symbol
         own = split(spec.get("setup"), " ")
         tokens, env, steps, env_tokens = check_env.merge(own)
         self.setup, self.base = dict((s.split("=", 1) + [""])[:2] for s in tokens), None
@@ -176,6 +185,8 @@ class Checker:
             cpu.emu_stop()
 
     def make_case(self, rng, edge, k):
+        self.margins = []
+        self.margin = MARGINS[k % 2]
         values, blocks, self.globals, self.stray, self.far, self.global_names = {}, [], [], [], [], set()
         video = any(item.partition("@")[2].strip().startswith("video:")
                     for item in split(self.spec.get("globals"), ";"))
@@ -204,8 +215,19 @@ class Checker:
                 blocks.append(far.target)
                 values[name] = far.target
                 continue
-            data = generate(calls.codes(self, gen, name), rng, None, self.install)
+            prefix = re.fullmatch(r"prefix\((\w+),(\d+)\)", gen)
+            if prefix:
+                source, count = values.get(prefix[1]), int(prefix[2])
+                if not isinstance(source, Block) or source.guard or not 0 < count <= source.size:
+                    raise SpecError(f"invalid global prefix {gen}")
+                data = bytes(source.c[:count])
+            else:
+                data = generate(calls.codes(self, gen, name), rng, None, self.install)
             block = Block(name, *self.location(place), data, False)
+            if self.guard_mutant:
+                storage = bytearray(self.margin + data + self.margin)
+                block.c = type(block.c).from_buffer(storage, len(self.margin))
+                self.margins.append((name, storage))
             self.globals.append(block)
             values[name] = block
         if self.gates:
@@ -299,6 +321,9 @@ class Checker:
             if original_io[:count] != self.io.log[:count]:
                 return shown, self.io.difference(original_io)
             raise error
+        for name, storage in self.margins:
+            if not storage.startswith(self.margin) or not storage.endswith(self.margin):
+                return shown, f"rebuilt wrote outside global {name}"
         problem = self.bridge_problem or self.io.problem or self.io.difference(original_io) or (
             files and check_files.file_difference(original_files, files.written_files()))
         rebuilt = hooks.snapshot(cpu) if before else None

@@ -1,0 +1,19 @@
+edition	pointer	initializer	store	target	purpose
+1.02	ds:0x69b8	2012:0043	2012:016e	2012:1199	lordsDistance
+1.02	ds:0x69c4	2012:0043	2012:014a	1e68:024a	VGA driver
+1.02	ds:0x69c8	2012:0043	2012:0122	1f00:0c4d	VGA driver
+1.02	ds:0x69cc	2012:0043	2012:013a	1f00:019c	VGA driver
+1.02	ds:0x69d0	2012:0043	2012:012e	1f00:000c	VGA driver
+1.02	ds:0x69d4	2012:0043	2012:0116	1f00:03a1	VGA driver
+1.02a	ds:0x69ea	2011:004b	2011:0171	2011:1160	lordsDistance
+1.02a	ds:0x69f6	2011:004b	2011:014d	1e74:0244	VGA driver
+1.02a	ds:0x69fa	2011:004b	2011:0129	1f08:0bbf	VGA driver
+1.02a	ds:0x69fe	2011:004b	2011:0141	1f08:018c	VGA driver
+1.02a	ds:0x6a02	2011:004b	2011:0135	1f08:0007	VGA driver
+1.02a	ds:0x6a06	2011:004b	2011:011d	1f08:038c	VGA driver
+1.11	ds:0x71f4	20fb:0048	20fb:0173	20fb:11ef	lordsDistance
+1.11	ds:0x7200	20fb:0048	20fb:014f	1f57:0240	VGA driver
+1.11	ds:0x7204	20fb:0048	20fb:0127	1feb:0c11	VGA driver
+1.11	ds:0x7208	20fb:0048	20fb:013f	1feb:019e	VGA driver
+1.11	ds:0x720c	20fb:0048	20fb:0133	1feb:000f	VGA driver
+1.11	ds:0x7210	20fb:0048	20fb:011b	1feb:03aa	VGA driver

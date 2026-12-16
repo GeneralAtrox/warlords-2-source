@@ -247,6 +247,7 @@ def main():
         if "verify_neutral_orders.py" in row["comparison"]:
             scope = (int(row["original_file_offset"], 16), int(row["full_routine_bytes"]), row["full_routine_sha256"])
             strategy_ranges.setdefault(row["edition"], {})[row["full_routine_entry"]] = scope
+    dispatch = read_table(RESEARCH / "indirect-calls.tsv")
     classic_near_calls = read_table(ROOT / "src/modern/warlords2-classic/near-calls.tsv")
     classic_jumps = read_table(ROOT / "src/modern/warlords2-classic/internal-jumps.tsv")
     inventory, graph, ported, callers, coverage = [], [], [], [], []
@@ -317,7 +318,7 @@ def main():
             calls = deluxe_calls(folder, image, index, deluxe_sites[version],
                                  deluxe_checksum_calls(image, names, index, mapped), strategy_ranges[version])
         elif family.endswith("classic"):
-            calls = classic_calls(folder, version, image, index, classic_near_calls, jumps, block_parents)
+            calls = classic_calls(folder, version, image, index, classic_near_calls, jumps, block_parents, dispatch)
         else:
             calls = normalize_calls(folder, family)
         incoming = set()

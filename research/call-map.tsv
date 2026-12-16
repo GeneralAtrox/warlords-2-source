@@ -810,6 +810,7 @@ warlords2-classic	1.02	w2c_loadSavedGame	7721:0414	7721:0929	w2c_setGamePalette	
 warlords2-classic	1.02	w2c_lockPathBuffer	1555:1b0a	1555:1b15	w2c_setMoveMemory	1555:02f2	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_makeCityRuins	649c:016b	649c:0179	w2c_getCityAt	828e:044a	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_mapBlockedMaskTileKindListed	4fef:0f72	4fef:0f7c	w2c_mapNeighbourTerrainBlockedMask	4fef:0c9d	UNCONDITIONAL_CALL
+warlords2-classic	1.02	w2c_mapDistance	1a8b:0acc	1a8b:0adb	w2c_lordsDistance	2012:1199	CALL FAR [ds:0x69b8]
 warlords2-classic	1.02	w2c_marchAssaultRoster	563e:0f1b	563e:0ff3	w2c_mapDistance	1a8b:0acc	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_marchAssaultRoster	563e:0f1b	563e:10f2	w2c_issueRosterOrder	623c:0ae7	UNCONDITIONAL_CALL
 warlords2-classic	1.02	w2c_marchAssaultRoster	563e:0f1b	563e:1108	w2c_marchComputerStack	1a8b:0001	UNCONDITIONAL_CALL

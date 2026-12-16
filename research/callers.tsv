@@ -1494,6 +1494,7 @@ warlords2-classic	1.02a	199b:0425	FUN_199b_0425	199b:04f9	197e:0006	w2c_loadPack
 warlords2-classic	1.02a	199b:0425	FUN_199b_0425	199b:058a	24d5:00bd	w2c_makePictureMask	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1a58:0007	FUN_1a58_0007	1a58:0236	7b15:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1a58:0007	FUN_1a58_0007	1a58:0246	7b15:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
+warlords2-classic	1.02a	1a96:0ad8	FUN_1a96_0ad8	1a96:0ae7	2011:1160	w2c_lordsDistance	CALL FAR [ds:0x69ea]
 warlords2-classic	1.02a	1b6e:0401	FUN_1b6e_0401	1b6e:04ac	89e7:0a55	w2c_joinTileGroups	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1b6e:0401	FUN_1b6e_0401	1b6e:04bc	1b6e:0079	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.02a	1b6e:0401	FUN_1b6e_0401	1b6e:04dc	8c11:06eb	w2c_selectArmyGroup	UNCONDITIONAL_CALL
@@ -2059,6 +2060,7 @@ warlords2-classic	1.11	19de:0a46	FUN_19de_0a46	19de:0b6f	25ed:00d5	w2c_makePictu
 warlords2-classic	1.11	19de:0a46	FUN_19de_0a46	19de:0f43	25ed:00d5	w2c_makePictureMask	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1b16:0007	FUN_1b16_0007	1b16:0236	7e55:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1b16:0007	FUN_1b16_0007	1b16:0246	7e55:0000	w2c_setGamePalette	UNCONDITIONAL_CALL
+warlords2-classic	1.11	1b54:0d04	FUN_1b54_0d04	1b54:0d13	20fb:11ef	w2c_lordsDistance	CALL FAR [ds:0x71f4]
 warlords2-classic	1.11	1c4e:040d	FUN_1c4e_040d	1c4e:04b8	8d9b:0a55	w2c_joinTileGroups	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1c4e:040d	FUN_1c4e_040d	1c4e:04c8	1c4e:0085	w2c_armiesAtTile	UNCONDITIONAL_CALL
 warlords2-classic	1.11	1c4e:040d	FUN_1c4e_040d	1c4e:04e8	8fc5:06f6	w2c_selectArmyGroup	UNCONDITIONAL_CALL

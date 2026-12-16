@@ -1,4 +1,4 @@
-"""Classic call-graph helpers for verify_maps.py (moved unchanged)."""
+"""Classic call-graph helpers shared by the map verifier and integration audit."""
 import csv
 import hashlib
 import struct
@@ -75,7 +75,36 @@ def classic_routine_blocks(version, image, index, records):
     return canonical, jumps, parents
 
 
-def classic_calls(folder, version, image, index, records, jumps, parents):
+def indirect_calls(records, version, image=None, index=None):
+    """Key fixed DS far pointers by their instruction evidence in calls.tsv."""
+    targets = {}
+    for row in records:
+        if row["edition"] != version:
+            continue
+        ptr = int(row["pointer"].removeprefix("ds:"), 0)
+        key = f"CALL FAR [ds:{ptr:#06x}]"
+        if key in targets:
+            raise ValueError(f"Duplicate dispatch pointer {version} {key}")
+        targets[key] = row["target"]
+        if image is None:
+            continue
+        entry, store = row["initializer"], row["store"]
+        fn = index[entry]
+        delta = int(store[5:], 16) - int(entry[5:], 16)
+        pos = int(fn["original_file_offset"], 16) + delta
+        # Startup stores the unrelocated segment first, then the offset.
+        # Ghidra adds 1000h to resident segment addresses.
+        seg, off = (int(x, 16) for x in row["target"].split(":"))
+        expected = struct.pack("<6H", 0x06c7, ptr + 2, seg - 0x1000, 0x06c7, ptr, off)
+        if (entry[:4] != store[:4] or not 0 <= delta <= int(fn["body_bytes"]) - 12
+                or image[pos:pos + 12] != expected):
+            raise ValueError(f"Incorrect {version} dispatch initialization at {store}")
+    return targets
+
+
+def classic_calls(folder, version, image, index, records, jumps, parents, dispatch):
+    targets = indirect_calls(dispatch, version, image, index)
+    used = set()
     overrides = {(r["caller"], r["site"]): r for r in records if r["edition"] == version}
     if len(overrides) != sum(r["edition"] == version for r in records):
         raise ValueError(f"Duplicate Classic near call for {version}")
@@ -101,10 +130,45 @@ def classic_calls(folder, version, image, index, records, jumps, parents):
             if target != row["runtime_target"] or target not in index:
                 raise ValueError(f"Incorrect Classic near-call target at {version} {site}")
             proof = "Original PUSH CS; CALL rel16, executed by " + row["comparison"]
+        if not target:
+            # Ghidra also exports software interrupts as unresolved call sites.
+            fn = index[caller]
+            # Body size excludes gaps between ranges. Resident sites can
+            # also be expressed through an equivalent segment:offset pair.
+            delta = 16 * (int(site[:4], 16) - int(caller[:4], 16)) + int(site[5:], 16) - int(caller[5:], 16)
+            pos = int(fn["original_file_offset"], 16) + delta
+            if not 0 <= pos < len(image) or (fn["ranges"] == "1" and not 0 <= delta < int(fn["body_bytes"])):
+                raise ValueError(f"Unknown Classic site {version} {site}")
+            if image[pos] in (0xcc, 0xcd):  # INT3 or INT imm8
+                continue
+            if image[pos:pos + 2] == bytes.fromhex("ff 1e"):  # CALL FAR m16:16, direct DS displacement
+                ptr, = struct.unpack_from("<H", image, pos + 2)
+                key = f"CALL FAR [ds:{ptr:#06x}]"
+                if key in targets:
+                    target, proof = targets[key], key
+                    used.add(key)
         if target in parents and target != parents[target]:
             raise ValueError(f"Unexpected call into a recovered Classic routine at {version} {site}")
         yield parents.get(caller, caller), site, target, proof
+    if targets.keys() - used:
+        raise ValueError(f"Unused dispatch pointers in {version}: {sorted(targets.keys() - used)}")
     if overrides:
         raise ValueError(f"Classic near-call site absent from the export for {version}: {sorted(overrides)}")
     if jumps:
         raise ValueError(f"Classic internal jump absent from the export for {version}: {sorted(jumps)}")
+
+
+def unresolved_calls(calls, dispatch, editions):
+    """A verified dispatch may point at a driver omitted from the function export."""
+    from collections import Counter
+    unresolved = Counter()
+    targets = {edition: indirect_calls(dispatch, edition) for _, edition in editions}
+    for row in calls:
+        edition, target = row["edition"], row["callee_entry"].lower()
+        proof = row["evidence"]
+        if proof.startswith("CALL FAR [ds:"):
+            if not target or targets[edition].get(proof) != target:
+                raise ValueError(f"Stale dispatch at {edition} {row['site']}")
+        elif target not in editions[row["family"], edition]:
+            unresolved[edition, row["caller_entry"].lower()] += 1
+    return unresolved

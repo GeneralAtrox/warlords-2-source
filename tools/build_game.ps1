@@ -31,17 +31,57 @@ function Invoke-BuildStep($tool, $arguments, $seconds) {
     if ($process.ExitCode -ne 0) { throw "$tool failed with exit code $($process.ExitCode)." }
 }
 
+function Refresh-ProcessPath {
+    $machine = [Environment]::GetEnvironmentVariable('Path', 'Machine')
+    $user = [Environment]::GetEnvironmentVariable('Path', 'User')
+    $env:Path = (@($machine, $user) | Where-Object { $_ }) -join ';'
+}
+
+function Install-WingetPackage($id, $label, $extraArgs = @()) {
+    $winget = Get-Command winget.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $winget) {
+        throw "$label is missing and winget is not available. Install $label manually and re-run play game.bat."
+    }
+    Write-Host "Installing missing dependency: $label ($id)..." -ForegroundColor Cyan
+    & $winget.Source install --id $id -e --accept-package-agreements --accept-source-agreements @extraArgs
+    if ($LASTEXITCODE -ne 0) {
+        throw "Failed to install $label via winget (exit code $LASTEXITCODE)."
+    }
+    Refresh-ProcessPath
+}
+
 function Initialize-Build {
     $where = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
-    if (-not (Test-Path -LiteralPath $where)) { throw 'Install Visual Studio 2022 or later with C++ Build Tools.' }
-    $vs = & $where -latest -products '*' -version '[17.0,)' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -format json |
-        ConvertFrom-Json | Select-Object -First 1
-    if (-not $vs) { throw 'Visual Studio C++ x64 Build Tools are missing.' }
+    $vs = $null
+    if (Test-Path -LiteralPath $where) {
+        $vs = & $where -latest -products '*' -version '[17.0,)' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -format json |
+            ConvertFrom-Json | Select-Object -First 1
+    }
+    if (-not $vs) {
+        Install-WingetPackage 'Microsoft.VisualStudio.2022.BuildTools' 'Visual Studio 2022 C++ Build Tools' @(
+            '--override', '--wait --passive --add Microsoft.VisualStudio.Workload.VCTools --add Microsoft.VisualStudio.Component.VC.CMake.Project --includeRecommended'
+        )
+        if (Test-Path -LiteralPath $where) {
+            $vs = & $where -latest -products '*' -version '[17.0,)' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -format json |
+                ConvertFrom-Json | Select-Object -First 1
+        }
+        if (-not $vs) { throw 'Visual Studio C++ x64 Build Tools are missing.' }
+    }
     $major = $vs.installationVersion.Split('.')[0]
     $generator = "Visual Studio $major $($vs.catalog.productLineVersion)"
     $bundled = Join-Path $vs.installationPath 'Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe'
     $onPath = Get-Command cmake.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
     foreach ($candidate in @($onPath.Source, $bundled)) {
+        if ($candidate -and (Test-Path -LiteralPath $candidate) -and
+            ((& $candidate --help) -match [regex]::Escape($generator))) {
+            Invoke-BuildStep $candidate "-S `"$root`" -B `"$build`" -G `"$generator`" -A x64 -DCMAKE_GENERATOR_INSTANCE=`"$($vs.installationPath)`"" 120
+            return $candidate
+        }
+    }
+    Install-WingetPackage 'Kitware.CMake' 'CMake'
+    $onPath = Get-Command cmake.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    $defaultCmake = Join-Path $env:ProgramFiles 'CMake\bin\cmake.exe'
+    foreach ($candidate in @($onPath.Source, $defaultCmake, $bundled)) {
         if ($candidate -and (Test-Path -LiteralPath $candidate) -and
             ((& $candidate --help) -match [regex]::Escape($generator))) {
             Invoke-BuildStep $candidate "-S `"$root`" -B `"$build`" -G `"$generator`" -A x64 -DCMAKE_GENERATOR_INSTANCE=`"$($vs.installationPath)`"" 120

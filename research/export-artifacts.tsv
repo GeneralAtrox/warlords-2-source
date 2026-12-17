@@ -7,3 +7,23 @@ edition	entry	inside_entry	inside_name	real_target	reason
 1.02	6f8c:0cfd	6f8c:0bff	w2c_cityFreeTile	7f77:0e4d	Not a function: a split basic block of city_free_tile 6f8c:0bff. Ghidra resolved the CALL NEAR (e8 84 09) at 7f77:04c6 64 KiB low; its real target is 7f77:0e4d.
 1.02	6f8c:0d39	6f8c:0bff	w2c_cityFreeTile		Not a function: a split basic block of city_free_tile 6f8c:0bff, reached by the JMP SHORT at 6f8c:0cbd.
 1.02	6f8c:0d48	6f8c:0bff	w2c_cityFreeTile		Not a function: the MOV AX,[BP-0Ch]; RETF exit of city_free_tile 6f8c:0bff, reached by the JMP NEAR at 6f8c:0cb5.
+2.2.4	1bb7:0420	1bb7:0367	w2d_measureCpu		Shared x87 store to the speed local in the frame of 1bb7:0367.
+2.2.4	1bb7:051e	1bb7:0367	w2d_measureCpu		Class 4 arithmetic beginning at 050c reaches this x87 store with an existing stack value in the frame of 1bb7:0367.
+2.2.4	1bb7:05a4	1bb7:0367	w2d_measureCpu		Default CPU branch from 03cd writes zero speed and falls through to rounding and the common epilogue of 1bb7:0367.
+2.2.4	200e:01fd	200e:01df	w2d_xStringRBM		Inside PUSH [BP+8] at 01fb. The right aligned bitmap wrapper returns at 020e.
+2.2.4	200e:0219	200e:020f	w2d_xSetFont		Loads the third argument after the 020f prologue saved SI.
+2.2.4	200e:0237	200e:020f	w2d_xSetFont		Second DX sign test in xSetFont. Reuses its saved SI.
+2.2.4	200e:026d	200e:024c	w2d_drawScreenText		Tests the character loaded at 0269. Reuses the 024c frame.
+2.2.4	200e:02de	200e:024c	w2d_drawScreenText		Continues the aligned rectangle calculation using [BP-0c].
+2.2.4	200e:02f2	200e:024c	w2d_drawScreenText		Consumes the four rectangle arguments pushed at 02e2 through 02f1.
+2.2.4	200e:0301	200e:024c	w2d_drawScreenText		Adds the view origin to DI after translating SI.
+2.2.4	200e:0318	200e:024c	w2d_drawScreenText		Branches on the drawing mode with SI and DI already translated.
+2.2.4	200e:0328	200e:024c	w2d_drawScreenText		Internal jump to 053e from the mode switch.
+2.2.4	200e:0444	200e:024c	w2d_drawScreenText		Buffered rendering branch entered by the jump at 0325.
+2.2.4	200e:053e	200e:024c	w2d_drawScreenText		Common cleanup restores cursor, color, DI, SI and the frame.
+2.2.4	880f:022f	880f:00fb	w2d_frptEvent		Not a function: bytes of the jump table after 880f:00fb, whose RETF is at 880f:0210.
+2.2.4	8d32:140e	8d32:13da	w2d_eventText		Not a function: the PUSH 5Fh inside a switch arm of 8d32:13da.
+2.2.4	8d32:15e3	8d32:13da	w2d_eventText		Not a function: the last byte of the PUSH at 8d32:15e1, inside 8d32:13da.
+2.2.4	8d32:167a	8d32:13da	w2d_eventText		Not a function: the last byte of the PUSH at 8d32:1678, inside 8d32:13da.
+2.2.4	8d32:1685	8d32:13da	w2d_eventText		Not a function: the shared end of 8d32:13da, which loads the text's address and returns.
+2.2.4	b18b:0655	b18b:050c	w2d_startupEvent		Dispatch data after RETF at 064c. MOV BX,064d at 0532 selects the four keys 5,9,10,18. JMP CS:[BX+8] at 0545 indexes the four target words 0549,0560,0557,0623 at 0655..065c. No separate function.

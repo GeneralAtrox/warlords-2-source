@@ -41,23 +41,25 @@ def sources(family):
     """
     targets = collections.defaultdict(set)
     for directory in (SOURCE / family, SOURCE / "common"):
-        cmake = (directory / "CMakeLists.txt").read_text(encoding="utf-8")
+        cmake_files = [directory / "CMakeLists.txt", *sorted(directory.glob("lane*.cmake"))]
+        cmake = "\n".join(p.read_text(encoding="utf-8") for p in cmake_files if p.exists())
         for args in re.findall(r"(?:add_library|add_executable|target_sources)\s*\(([^()]*)\)",
                                re.sub(r"#.*", "", cmake)):
             target, *words = args.replace('"', '').split()
             targets[target].update(directory / w for w in words if w.endswith(".c"))
     if family == CLASSIC:
         live = ("warlords2_classic_game", "warlords2_classic_core", "warlords2_common")
-        compare = "warlords2_classic_compare"
+        compare = ("warlords2_classic_compare",)
     else:
         live = ("w2dplay", "warlords2_deluxe_objects")
-        compare = "warlords2_deluxe_objects"
-    for target in (*live, compare):
+        compare = ("warlords2_deluxe_objects", "warlords2_deluxe_compare")
+    for target in live:
         if not targets[target]:
             raise ValueError(f"missing CMake sources for {target}")
     game = set.union(*(targets[t] for t in live))
+    comp = set.union(*(targets[t] for t in compare))
     start = targets["warlords2_classic_start"] if family == CLASSIC else set()
-    return sorted(game), sorted(targets[compare]), sorted(start - game)
+    return sorted(game), sorted(comp), sorted(start - game)
 
 
 def compiler():
@@ -162,7 +164,11 @@ def comparisons(family, edition, functions):
         if row["compiled_name"]:
             names[row["compiled_name"]].append(entry)
     specs = collections.defaultdict(set)
-    for row in table("check-specs" if family == CLASSIC else "check-specs-deluxe"):
+    spec_tables = ["check-specs"] if family == CLASSIC else [
+        "check-specs-deluxe",
+        *(p.stem for p in sorted(RESEARCH.glob("check-specs-deluxe-lane*.tsv"))),
+    ]
+    for row in (r for st in spec_tables for r in table(st)):
         name = row["name"].partition("~")[0]
         if name.startswith("#"):
             continue

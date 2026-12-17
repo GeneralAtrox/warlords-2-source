@@ -29,8 +29,8 @@ static void read_move(W2DMove *move, const uint8_t *record)
     move->status = (int16_t)word16(record, 10);
 }
 
-/* 2.2.6 9901:033f (FUN_9901_033f): the move record (words from, to, bonus, status; the far pointer to the path
-   buffer at +12 is passed as path), the tile rows, the class table (4a4b:0x710) and the movement cost words (ds:0x12c4). */
+/* 2.2.4 98d6:033f (2.2.6 9901:033f): the move record (words from, to, bonus, status; the far pointer to the path
+   buffer at +12 is passed as path), the tile rows, the class table (4a4b:0x710) and the movement cost words (ds:0x123a). */
 int16_t w2d_setShortDistBlocks(const uint8_t *move, uint8_t *path, const uint8_t *tiles, const uint8_t *classes,
                                const uint8_t *costs)
 {
@@ -45,8 +45,8 @@ int16_t w2d_setShortDistBlocks(const uint8_t *move, uint8_t *path, const uint8_t
     return result;
 }
 
-/* 2.2.6 9901:16fc (FUN_9901_16fc): the frame (terrain bytes from the handle ds:0x2166, locked through ds:0x8df8),
-   the city table of 4a4b from 0x157d (x, y words in 65-byte records) and the cost word of class 10 (ds:0x12d8). */
+/* 2.2.4 98d6:16fc (2.2.6 9901:16fc): the frame (terrain bytes from the handle ds:0x20dc, locked through ds:0x8d68),
+   the city table of 4a4b from 0x157d (x, y words in 65-byte records) and the cost word of class 10 (ds:0x124e). */
 void w2d_resetCityBlocks(uint8_t *frame, const uint8_t *cities, const uint8_t *cost, int16_t city, int16_t setup)
 {
     static W2DPathfinder state;
@@ -65,7 +65,7 @@ void w2d_resetCityBlocks(uint8_t *frame, const uint8_t *cities, const uint8_t *c
     w2d_resetCity(&state, city, setup);
 }
 
-/* 2.2.6 9901:1fc0 (FUN_9901_1fc0): route slot `slot` of the frame's cache (frame + 0x4440, 214 bytes a slot) against
+/* 2.2.4 98d6:1fc0 (2.2.6 9901:1fc0): route slot `slot` of the frame's cache (frame + 0x4440, 214 bytes a slot) against
    the move record; on a hit the rest of the slot's path goes to the move's path buffer. */
 int16_t w2d_checkThisStoreBlocks(uint8_t *frame, const uint8_t *move, uint8_t *path, int16_t slot)
 {
@@ -80,7 +80,7 @@ int16_t w2d_checkThisStoreBlocks(uint8_t *frame, const uint8_t *move, uint8_t *p
     return result;
 }
 
-/* 2.2.6 9901:2639 (FUN_9901_2639): with the movement memory ready (word ds:0x2168) the frame is locked and its
+/* 2.2.4 98d6:2639 (2.2.6 9901:2639): with the movement memory ready (word ds:0x20de) the frame is locked and its
    pointer returned; the original's result is that pointer's offset in the segment. */
 int16_t w2d_lockMapSystemBlocks(uint8_t *frame, const uint8_t *ready)
 {
@@ -109,9 +109,10 @@ static void sweep_state(W2DScanState *s, const uint8_t *active, const uint8_t *l
     s->port_penalty = (int16_t)word16(penalty, 0);
 }
 
-/* 2.2.6 9901:0883 and 9901:1090 (FUN_9901_0883, FUN_9901_1090): the scan window (ds:0x8dd8: high y, high x, low y,
+/* 2.2.4 98d6:0883 and 98d6:1090 (2.2.6 9901:0883 and 9901:1090; ds offsets here are 2.2.6, 2.2.4 is 0x90 lower, e.g.
+   window ds:0x8d48): `reached` is the destination flag (2.2.4 ds:0x8d5c), `scanned` the progress flag (0x8d64). The scan window (ds:0x8dd8: high y, high x, low y,
    low x), the clip (ds:0x8de4: low y, low x, high y, high x), the move (ds:0x8de0, a far pointer to the record),
-   the progress and destination flags (ds:0x8df4, 0x8dec), the random-map flag (ds:0x216a) and the port penalty
+   the destination and progress flags (ds:0x8dec, 0x8df4), the random-map flag (ds:0x216a) and the port penalty
    (ds:0x216c); frame is the whole movement frame (terrain, route cache, weights). */
 static void sweep_blocks(int fourth, uint8_t *frame, const uint8_t *active, const uint8_t *limit, uint8_t *reached,
                          uint8_t *scanned, const uint8_t *random_map, const uint8_t *penalty, const uint8_t *move)
@@ -149,9 +150,9 @@ static void read_viewport(W2DMapViewport *view, const uint8_t *state)
     view->bounds.high.x = (int16_t)word16(state, 0x17b);
 }
 
-/* 2.2.6 bb69:1c55 (FUN_bb69_1c55): refreshes the 9 x 9 fog cache (ds:0x9d63, counter ds:0x9d62) when the hidden map
-   word (4a4b:0x124) is set. The road bytes (3820) carry the visibility bits; bit 7 stands in for bit 5 when
-   either flag byte (ds:0x2ffe, ds:0xaf) is set. The original reads its fog sprite table (ds:0x32c5) from the
+/* 2.2.4 bb3d:1c55 (2.2.6 bb69:1c55): refreshes the 9 x 9 fog cache (ds:0x9cd5, counter ds:0x9cd4) when the hidden map
+   word (3ba8:0x124) is set. The road bytes (297d) carry the visibility bits; bit 7 stands in for bit 5 when
+   either flag byte (ds:0x2f6e, ds:0xae) is set. The original reads its fog sprite table (ds:0x32c5) from the
    data segment; the rebuilt function works the same sprites out. */
 void w2d_updateFogTilesBlocks(int16_t x, int16_t y, const uint8_t *state, const uint8_t *roads,
                               const uint8_t *flag_a, const uint8_t *flag_b, uint8_t *counter)
@@ -171,8 +172,8 @@ void w2d_updateFogTilesBlocks(int16_t x, int16_t y, const uint8_t *state, const 
         counter[1 + i] = view.fog[i / 9][i % 9];
 }
 
-/* 2.2.6 bb69:2d34 (FUN_bb69_2d34): display is the 669-byte buffer the argument points at, state the game-state
-   segment (viewport 0x175, per-side unit ranks 0x60b), tiles the tile segment. */
+/* 2.2.4 bb3d:2d34 (2.2.6 bb69:2d34): display is the 669-byte buffer the argument points at, state the game-state
+   segment 3ba8 (viewport 0x175, per-side unit ranks 0x60b), tiles the tile segment 2dc1. */
 void w2d_initializeMapSquaresBlocks(uint8_t *display, const uint8_t *state, const uint8_t *tiles)
 {
     static W2DMapViewport view;
@@ -188,8 +189,8 @@ void w2d_initializeMapSquaresBlocks(uint8_t *display, const uint8_t *state, cons
     memcpy(display, &shown, sizeof shown);
 }
 
-/* 2.2.6 bb69:34ac (FUN_bb69_34ac): the 22 map items (state + 0xcff, 29 bytes each) against the viewport, and the
-   road bytes (3820) for the planted-standard bit. */
+/* 2.2.4 bb3d:34ac (2.2.6 bb69:34ac): the 22 map items (state + 0xcff, 29 bytes each) against the viewport, and the
+   road bytes (297d) for the planted-standard bit. */
 void w2d_constructItemDisplayDataBlocks(uint8_t *display, const uint8_t *state, const uint8_t *roads)
 {
     static W2DMapViewport view;

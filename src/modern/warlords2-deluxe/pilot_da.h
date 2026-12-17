@@ -14,10 +14,13 @@ int16_t w2d_canUseLastArmyMoveBlocks(const uint8_t *state, const uint8_t *tiles,
                                      const uint8_t *selected, int16_t points);
 int16_t w2d_clearVacatedArmyTileBlocks(uint8_t *tiles, const uint8_t *state, int16_t x, int16_t y);
 void w2d_rebuildOccupancyBlocks(uint8_t *tiles, const uint8_t *state);
-int16_t w2d_canVectorArmyLandBlocks(const uint8_t *state, const uint8_t *tiles, const uint8_t *attributes,
+uint8_t w2d_canVectorArmyLandBlocks(const uint8_t *state, const uint8_t *tiles, const uint8_t *attributes,
                                     const uint8_t *costs, int16_t type, int16_t x, int16_t y);
 int16_t w2d_heroItemStrengthBlocks(const uint8_t *state, int16_t offset, int16_t segment, uint8_t *count,
-                                   uint8_t *list, uint8_t *names);
+                                   uint8_t *list, uint8_t *names, uint16_t army_segment);
+/* Shared with pilot_dc2.c: the item query's scratch writes and the army a far pointer names (-1 for none). */
+void w2d_itemQueryScratch(const uint8_t *state, int16_t army, uint8_t *count, uint8_t *list, uint8_t *names);
+int16_t w2d_armyIndexFromFar(const uint8_t *state, uint16_t offset, uint16_t segment, uint16_t army_segment);
 void w2d_collectComputerHeroesBlocks(uint8_t *out, uint8_t *plan, const uint8_t *state, const uint8_t *tiles,
                                      uint8_t *count, uint8_t *list, uint8_t *names);
 #endif

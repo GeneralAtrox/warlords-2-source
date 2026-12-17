@@ -104,7 +104,7 @@ warlords2-classic	1.02a	1b6e:0924	w2c_sortArmiesByType
 warlords2-classic	1.02a	1b6e:09ca	w2c_sortCurrentStackByRank
 warlords2-classic	1.02a	1b6e:09e8	w2c_sortStackArmyListByRank
 warlords2-classic	1.02a	1b6e:09ff	w2c_sortArmyPointersByRank
-warlords2-classic	1.02a	1b6e:0e97	w2c_emptyHook1b62
+warlords2-classic	1.02a	1b6e:0e97	w2c_noopPlaceStackHook
 warlords2-classic	1.02a	1c98:090e	w2c_calcMinimumGroupMoves
 warlords2-classic	1.02a	1e74:0006	w2c_waitVerticalRetrace
 warlords2-classic	1.02a	1e74:0014	w2c_selectVgaPlane
@@ -115,7 +115,7 @@ warlords2-classic	1.02a	1ecb:0050	w2c_setMousePosition
 warlords2-classic	1.02a	1ecb:0060	w2c_readMouseMotion
 warlords2-classic	1.02a	1ecb:0071	w2c_setMouseRange
 warlords2-classic	1.02a	1ecb:008c	w2c_showMouseCursor
-warlords2-classic	1.02a	234a:115b	w2c_layoutMenuDropdowns
+warlords2-classic	1.02a	234a:115b	w2c_enableAllMenuItems
 warlords2-classic	1.02a	480c:0aed	w2c_sortPresentSidesByRating
 warlords2-classic	1.02a	4bab:036b	w2c_resetMapWorkspaceTiles
 warlords2-classic	1.02a	4bab:0470	w2c_clampMapPoint
@@ -212,7 +212,7 @@ warlords2-classic	1.02a	61ff:13b9	w2c_collectStackAtTileByOrder
 warlords2-classic	1.02a	61ff:14da	w2c_markStackArmyPointers
 warlords2-classic	1.02a	61ff:162d	w2c_armyTileTotals
 warlords2-classic	1.02a	61ff:1858	w2c_rescanLeaderAlternate
-warlords2-classic	1.02a	63b8:0034	w2c_emptyStub63f5
+warlords2-classic	1.02a	63b8:0034	w2c_noopNextSideHook
 warlords2-classic	1.02a	63bd:0886	w2c_cityApplyPillage
 warlords2-classic	1.02a	63bd:0941	w2c_cityApplySack
 warlords2-classic	1.02a	64f9:1610	w2c_sageBuildOfferList
@@ -254,7 +254,7 @@ warlords2-classic	1.02a	7b41:035a	w2c_invokeMessageBoxCancel
 warlords2-classic	1.02a	7b41:0363	w2c_invokeTextPromptOk
 warlords2-classic	1.02a	7b41:0373	w2c_invokeTextPromptCancel
 warlords2-classic	1.02a	7ba0:1246	w2c_setupPresetMatch
-warlords2-classic	1.02a	7ba0:20e1	description_line
+warlords2-classic	1.02a	7ba0:20e1	w2c_readCharacterDescriptionLine
 warlords2-classic	1.02a	7ba0:21c6	w2c_formatCharacterFilePath
 warlords2-classic	1.02a	7ba0:2240	w2c_readOptions
 warlords2-classic	1.02a	7ba0:228e	w2c_writeOptions
@@ -280,8 +280,8 @@ warlords2-classic	1.02a	7ec3:0995	w2c_parseInlinePointCoords
 warlords2-classic	1.02a	7ec3:09e0	w2c_parseInlineStringToken
 warlords2-classic	1.02a	7ec3:0a16	w2c_noopTextHook
 warlords2-classic	1.02a	7f6f:06c8	w2c_readScenario
-warlords2-classic	1.02a	7f6f:0e0f	terrain_count
-warlords2-classic	1.02a	7f6f:0e5d	terrain_text
+warlords2-classic	1.02a	7f6f:0e0f	w2c_readRandomTerrainSetCount
+warlords2-classic	1.02a	7f6f:0e5d	w2c_readRandomTerrainSetName
 warlords2-classic	1.02a	8287:06fd	w2c_getNearestSiteAtBlock
 warlords2-classic	1.02a	8344:2a49	w2c_loadMapColors
 warlords2-classic	1.02a	8344:2bee	w2c_freeStrategicMapColors
@@ -289,7 +289,7 @@ warlords2-classic	1.02a	860e:0dc7	w2c_switchActiveSideExploration
 warlords2-classic	1.02a	860e:0e59	w2c_restoreActiveSideExploration
 warlords2-classic	1.02a	860e:15ff	w2c_isFootprintVisibleToSide
 warlords2-classic	1.02a	860e:1931	w2c_dirtyAllTacticalSquaresBlock
-warlords2-classic	1.02a	89e7:0000	w2c_openGroupPanelThunk
+warlords2-classic	1.02a	89e7:0000	w2c_setInfoAreaStack
 warlords2-classic	1.02a	89e7:0567	w2c_stackAllSelected
 warlords2-classic	1.02a	8c11:09e7	w2c_armyInReach
 warlords2-classic	1.02a	8c11:0af0	w2c_sideHasArmyInReachAlt
@@ -329,7 +329,7 @@ warlords2-classic	1.11	1c4e:0930	w2c_sortArmiesByType
 warlords2-classic	1.11	1c4e:09d6	w2c_sortCurrentStackByRank
 warlords2-classic	1.11	1c4e:09f4	w2c_sortStackArmyListByRank
 warlords2-classic	1.11	1c4e:0a0b	w2c_sortArmyPointersByRank
-warlords2-classic	1.11	1c4e:0ea3	w2c_emptyHook1b62
+warlords2-classic	1.11	1c4e:0ea3	w2c_noopPlaceStackHook
 warlords2-classic	1.11	1d78:093a	w2c_calcMinimumGroupMoves
 warlords2-classic	1.11	1f57:0002	w2c_waitVerticalRetrace
 warlords2-classic	1.11	1f57:0010	w2c_selectVgaPlane
@@ -434,7 +434,7 @@ warlords2-classic	1.11	6470:12d0	w2c_collectStackAtTile
 warlords2-classic	1.11	6470:13b9	w2c_collectStackAtTileByOrder
 warlords2-classic	1.11	6470:14da	w2c_markStackArmyPointers
 warlords2-classic	1.11	6470:162d	w2c_armyTileTotals
-warlords2-classic	1.11	6629:0034	w2c_emptyStub63f5
+warlords2-classic	1.11	6629:0034	w2c_noopNextSideHook
 warlords2-classic	1.11	662e:0910	w2c_cityApplyPillage
 warlords2-classic	1.11	662e:09cb	w2c_cityApplySack
 warlords2-classic	1.11	6920:0b8a	w2c_orderTargetTile
@@ -471,7 +471,7 @@ warlords2-classic	1.11	7e81:0351	w2c_invokeMessageBoxOk
 warlords2-classic	1.11	7e81:035a	w2c_invokeMessageBoxCancel
 warlords2-classic	1.11	7e81:0363	w2c_invokeTextPromptOk
 warlords2-classic	1.11	7e81:0373	w2c_invokeTextPromptCancel
-warlords2-classic	1.11	7ee0:221c	description_line
+warlords2-classic	1.11	7ee0:221c	w2c_readCharacterDescriptionLine
 warlords2-classic	1.11	7ee0:2301	w2c_formatCharacterFilePath
 warlords2-classic	1.11	8123:0000	w2c_playMusicCueBlock
 warlords2-classic	1.11	8123:0181	w2c_playCasualtySoundBlock
@@ -495,8 +495,8 @@ warlords2-classic	1.11	8217:0995	w2c_parseInlinePointCoords
 warlords2-classic	1.11	8217:09e0	w2c_parseInlineStringToken
 warlords2-classic	1.11	8217:0a16	w2c_noopTextHook
 warlords2-classic	1.11	82c3:0c51	w2c_readScenario
-warlords2-classic	1.11	82c3:13ae	terrain_count
-warlords2-classic	1.11	82c3:13fc	terrain_text
+warlords2-classic	1.11	82c3:13ae	w2c_readRandomTerrainSetCount
+warlords2-classic	1.11	82c3:13fc	w2c_readRandomTerrainSetName
 warlords2-classic	1.11	8637:06fd	w2c_getNearestSiteAtBlock
 warlords2-classic	1.11	86f4:2a2b	w2c_loadMapColors
 warlords2-classic	1.11	86f4:2bd0	w2c_freeStrategicMapColors
@@ -504,7 +504,7 @@ warlords2-classic	1.11	89bc:0ddf	w2c_switchActiveSideExploration
 warlords2-classic	1.11	89bc:0e71	w2c_restoreActiveSideExploration
 warlords2-classic	1.11	89bc:1617	w2c_isFootprintVisibleToSide
 warlords2-classic	1.11	89bc:1949	w2c_dirtyAllTacticalSquaresBlock
-warlords2-classic	1.11	8d9b:0000	w2c_openGroupPanelThunk
+warlords2-classic	1.11	8d9b:0000	w2c_setInfoAreaStack
 warlords2-classic	1.11	8d9b:0567	w2c_stackAllSelected
 warlords2-classic	1.11	8fc5:09f2	w2c_armyInReach
 warlords2-classic	1.11	8fc5:0afb	w2c_sideHasArmyInReachAlt

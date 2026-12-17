@@ -2,6 +2,7 @@
 
 #include <string.h>
 
+#include "computer_assault.h"
 #include "computer_neutral.h"
 #include "deluxe.h"
 #include "saved_player.h"
@@ -50,7 +51,7 @@ static int open_session(const uint8_t *state, const uint8_t *plan, const uint8_t
     return side;
 }
 
-/* 2.2.6 6576:09cb (FUN_6576_09cb): scores the side's cities by their plan posture (plan byte 0x56 + city: 7, 2 or
+/* 2.2.4 654d:09cb (2.2.6 6576:09cb): scores the side's cities by their plan posture (plan byte 0x56 + city: 7, 2 or
    3) with a dice roll (1a59:0684, the generator state seed) and returns the best, or the fallback. */
 int16_t w2d_rankRecruitmentCityBlocks(const uint8_t *state, const uint8_t *plan, uint8_t *seed, int16_t fallback)
 {
@@ -62,7 +63,7 @@ int16_t w2d_rankRecruitmentCityBlocks(const uint8_t *state, const uint8_t *plan,
     return city;
 }
 
-/* 2.2.6 665d:0622 (FUN_665d_0622): scratch (the block ds:0x802a points at) holds three 100-word arrays: reached
+/* 2.2.4 6634:0622 (2.2.6 665d:0622): scratch (the block ds:0x7f9a points at) holds three 100-word arrays: reached
    (+0), cost (+200) and visited (+400) per city. The rebuilt function returns the distances, 10000 where no route
    reached, so the arrays are made from them: reached and visited where a distance exists, the cost zero otherwise. */
 void w2d_measureAssaultRoutesBlocks(const uint8_t *state, uint8_t *scratch, const uint8_t *routes, int16_t start)
@@ -79,7 +80,7 @@ void w2d_measureAssaultRoutesBlocks(const uint8_t *state, uint8_t *scratch, cons
     }
 }
 
-/* 2.2.6 665d:0aff (FUN_665d_0aff): for assault slot `slot` of the plan (records of 0x5c bytes from 0x24c: rival at
+/* 2.2.4 6634:0aff (2.2.6 665d:0aff): for assault slot `slot` of the plan (records of 0x5c bytes from 0x24c: rival at
    +2, six target cities from +0xe), counts each target's neighbours held by the rival and stores them at +0x32. */
 void w2d_countRivalNeighborsBlocks(const uint8_t *state, uint8_t *plan, const uint8_t *routes, int16_t slot)
 {
@@ -94,7 +95,7 @@ void w2d_countRivalNeighborsBlocks(const uint8_t *state, uint8_t *plan, const ui
     memcpy(plan, plans[side].bytes, PLAN);
 }
 
-/* 2.2.6 71f6:047f (FUN_71f6_047f): refreshes assault slot `slot`'s target list as above and returns the count. */
+/* 2.2.4 71cd:047f (2.2.6 71f6:047f): refreshes assault slot `slot`'s target list as above and returns the count. */
 int16_t w2d_refreshAssaultTargetsBlocks(const uint8_t *state, uint8_t *plan, const uint8_t *routes, int16_t slot)
 {
     int side = open_session(state, plan, routes);

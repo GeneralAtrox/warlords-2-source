@@ -5,6 +5,7 @@
 #include "computer_assault.h"
 #include "computer_cities.h"
 #include "computer_hero.h"
+#include "first_turn.h"
 #include "saved_player.h"
 #include "victory.h"
 
@@ -47,9 +48,9 @@ static W2DSavedCitySession *open_session(int count, const uint8_t *block, int si
     return &session;
 }
 
-/* 2.2.6 665d:046a: up to six cities of `rival` (owner byte at +0x15 of the city table, count word 4a4b:0x157b
-   in front of it) not flagged in the plan (far pointer ds:0xbac, flags at +0x11e) whose cost is lowest. The
-   original keeps its reachability words (ds:0x802a points at 100 markers, then 100 costs) and zeroes a marker
+/* 2.2.4 6634:046a (2.2.6 665d:046a): up to six cities of `rival` (owner byte at +0x15 of the city table, count word 4ba8:0x157b
+   in front of it) not flagged in the plan (far pointer ds:0xb22, flags at +0x11e) whose cost is lowest. The
+   original keeps its reachability words (ds:0x7f9a points at 100 markers, then 100 costs) and zeroes a marker
    once its city is chosen; out_cities and out_costs are the two output word arrays. With no city chosen and the
    flag of plan byte 0x11d clear it stores `fallback` with cost 100, which the rebuilt C leaves to its caller. */
 int16_t w2d_rankAssaultTargetsBlocks(const uint8_t *cities, uint8_t *plan, uint8_t *distance, int16_t fallback,
@@ -81,9 +82,9 @@ int16_t w2d_rankAssaultTargetsBlocks(const uint8_t *cities, uint8_t *plan, uint8
     return goals;
 }
 
-/* 2.2.6 665d:0793: sets option word +0x2a6 of the plan's slot to the first of bits 1, 2 and 4 whose roll
-   succeeds. modes and humans are the word tables at 4a4b:0xc0 and 0xd0, gold the words from 4a4b:0x185 (20 bytes
-   a side), side the word 4a4b:0x110. */
+/* 2.2.4 6634:0793 (2.2.6 665d:0793): sets option word +0x2a6 of the plan's slot to the first of bits 1, 2 and 4 whose roll
+   succeeds. modes and humans are the word tables at 4ba8:0xc0 and 0xd0, gold the words from 4ba8:0x185 (20 bytes
+   a side), side the word 4ba8:0x110. */
 void w2d_rollAssaultPolicyBlocks(uint8_t *plan, int16_t slot, const uint8_t *side, const uint8_t *modes,
                                  const uint8_t *humans, const uint8_t *gold, uint32_t *seed)
 {
@@ -104,7 +105,7 @@ void w2d_rollAssaultPolicyBlocks(uint8_t *plan, int16_t slot, const uint8_t *sid
     option[1] = (uint8_t)((unsigned)mask >> 8);
 }
 
-/* 2.2.6 6fee:024a: the six cities of route row `origin` (ds:0x7dbe: six bytes a city, then six distances at
+/* 2.2.4 6fc5:024a (2.2.6 6fee:024a): the six cities of route row `origin` (ds:0x7dbe: six bytes a city, then six distances at
    +600) that are neutral (owner 15), on city terrain (class 10), not the plan's word at +0x46 and, once one is
    taken, within 20 for entries 2 to 5. cities are the records, tiles the tile map (224 bytes a row), classes the
    terrain class table (4a4b:0x710). */
@@ -120,7 +121,7 @@ int16_t w2d_findNearbyNeutralCitiesBlocks(const uint8_t *cities, const uint8_t *
     return w2d_findNearbyNeutralCities(s, origin, nearby, distances);
 }
 
-/* 2.2.6 6c97:1cbd: item `item` of the ground-item table (4a4b:0xce9, 29-byte records) is a planted standard
+/* 2.2.4 6c6e:1cbd (2.2.6 6c97:1cbd): item `item` of the ground-item table (4a4b:0xce9, 29-byte records) is a planted standard
    (+22 is 1) near a visible tile (roads, segment 3820) on a square the player may use: a city of its own side
    (city table with count word, from 4a4b:0x157b), or a square with no army or one of its own side (tile byte 1). */
 int w2d_isComputerHeroItemEligibleBlocks(const uint8_t *items, const uint8_t *roads, const uint8_t *tiles,
@@ -138,7 +139,7 @@ int w2d_isComputerHeroItemEligibleBlocks(const uint8_t *items, const uint8_t *ro
     return w2d_isComputerHeroItemEligible(s, item);
 }
 
-/* 2.2.6 a427:00e9: cities are the count word and 65-byte records (4a4b:0x157b), tiles the tile map (3c64). */
+/* 2.2.4 a3fc:00e9 (2.2.6 a427:00e9): cities are the count word and 65-byte records (4a4b:0x157b), tiles the tile map (3c64). */
 int16_t w2d_razeCityMapBlocks(uint8_t *cities, uint8_t *tiles, int16_t x, int16_t y)
 {
     static W2DVictory world;
@@ -161,7 +162,7 @@ int16_t w2d_razeCityMapBlocks(uint8_t *cities, uint8_t *tiles, int16_t x, int16_
     return index;
 }
 
-/* 2.2.6 8a12:11f6: attributes are the 29 six-byte unit records at ds:0x81f0 (byte 4 marks a unit a hero can
+/* 2.2.4 89e7:11f6 (2.2.6 8a12:11f6): attributes are the 29 six-byte unit records at ds:0x8160 (2.2.6 0x81f0) (byte 4 marks a unit a hero can
    recruit). The original picks the roll helper by selector; the rebuilt C has the Borland-seed one only. */
 int16_t w2d_chooseHeroAllyTypeBlocks(const uint8_t *attributes, int8_t selector, uint32_t *seed)
 {

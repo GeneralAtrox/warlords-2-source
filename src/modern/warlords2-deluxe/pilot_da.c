@@ -7,6 +7,7 @@
 #include "computer_hero.h"
 #include "computer_neutral.h"
 #include "deluxe.h"
+#include "first_turn.h"
 #include "map_display.h"
 #include "palette_cycle.h"
 #include "production.h"
@@ -82,9 +83,9 @@ static int8_t side_of(const uint8_t *state)
     return (int8_t)state[0x110];
 }
 
-/* 2.2.6 6eb2:0ec3 (FUN_6eb2_0ec3): state is the game-state segment (4a4b: side 0x110, class table 0x710, ruin
+/* 2.2.4 6e89:0ec3 (2.2.6 6eb2:0ec3): state is the game-state segment (4a4b: side 0x110, class table 0x710, ruin
    count 0x80f then 31-byte records with the kind at +24), tiles and roads the map segments, selected the selected
-   army record (the far pointer ds:0x80dc, here the 22 bytes it points at). */
+   army record (the far pointer ds:0x804c, 2.2.6 0x80dc, here the 22 bytes it points at). */
 int16_t w2d_canUseLastArmyMoveBlocks(const uint8_t *state, const uint8_t *tiles, const uint8_t *roads,
                                      const uint8_t *selected, int16_t points)
 {
@@ -117,7 +118,7 @@ int16_t w2d_canUseLastArmyMoveBlocks(const uint8_t *state, const uint8_t *tiles,
     return w2d_canUseLastArmyMove(&map, points);
 }
 
-/* 2.2.6 76d4:01b8 (FUN_76d4_01b8): the tile segment holds the tile rows then the 22-byte army records at 0x8880;
+/* 2.2.4 76ab:01b8 (2.2.6 76d4:01b8): the tile segment holds the tile rows then the 22-byte army records at 0x8880;
    the count is the word at 4a4b:0x181. Returns the army's offset in the segment, or 0 for none. */
 int16_t w2d_clearVacatedArmyTileBlocks(uint8_t *tiles, const uint8_t *state, int16_t x, int16_t y)
 {
@@ -133,7 +134,7 @@ int16_t w2d_clearVacatedArmyTileBlocks(uint8_t *tiles, const uint8_t *state, int
     return found ? (int16_t)(ARMY_BANK + ARMY_RECORD * (found - map.armies)) : 0;
 }
 
-/* 2.2.6 820d:0000 (FUN_820d_0000): the tile segment and army bank as above, the city table of 4a4b (count 0x157b,
+/* 2.2.4 81e1:0000 (2.2.6 820d:0000): the tile segment and army bank as above, the city table of 4a4b (count 0x157b,
    65-byte records from 0x157d, owner at +0x15) and the army count (0x181). */
 void w2d_rebuildOccupancyBlocks(uint8_t *tiles, const uint8_t *state)
 {
@@ -157,13 +158,14 @@ void w2d_rebuildOccupancyBlocks(uint8_t *tiles, const uint8_t *state)
     w2d_rebuildOccupancy(&production);
 }
 
-/* 2.2.6 9ee3:0c56 (FUN_9ee3_0c56): can a unit of `type` be vectored to (x, y)? The original first refuses a city
+/* 2.2.4 9eb8:0c56 (2.2.6 9ee3:0c56): can a unit of `type` be vectored to (x, y)? The original first refuses a city
    (found through the city table, owner byte at +0x15) not held by the current side (4a4b:0x110); the rebuilt
-   helper holds the rest. attributes is the 6-byte-per-type table (ds:0x81f0, byte 0 the transport flag) and
-   costs the movement cost words per terrain class (ds:0x12c4). */
+   helper holds the rest (the live caller, standard_has_space in production.c, makes the same city-owner test).
+   attributes is the 6-byte-per-type table (ds:0x8160, byte 0 the transport flag) and costs the movement cost words
+   per terrain class (ds:0x123a). The original returns in AL. */
 extern int can_vector_army_land(const W2DArmyMap *map, const W2DArmy *army, W2DPoint at);
 
-int16_t w2d_canVectorArmyLandBlocks(const uint8_t *state, const uint8_t *tiles, const uint8_t *attributes,
+uint8_t w2d_canVectorArmyLandBlocks(const uint8_t *state, const uint8_t *tiles, const uint8_t *attributes,
                                     const uint8_t *costs, int16_t type, int16_t x, int16_t y)
 {
     static W2DArmyMap map;
@@ -198,15 +200,16 @@ int16_t w2d_canVectorArmyLandBlocks(const uint8_t *state, const uint8_t *tiles, 
     map.tiles = (uint8_t *)tiles;
     map.type_transport = transport;
     W2DPoint at = {x, y};
-    return (int16_t)can_vector_army_land(&map, &army, at);
+    return (uint8_t)can_vector_army_land(&map, &army, at);
 }
 
-/* 2.2.6 90c0:00cf mode 2 (the item query the two functions below call): sets ds:0x8854 to the number of the 22
-   item records (state+0xce9, 29 bytes each) that are carried (byte 22 == 3) by the army (word at +23), lists their
-   slots from ds:0x8c22 and copies each record as a C string to ds:0x8862 + 32 * k. The army is found by its far
-   pointer in the army bank (highest index first), else -1. The rebuilt functions scan the items themselves, so the
-   block form reproduces the query's scratch writes. */
-static void item_query(const uint8_t *state, int16_t army, uint8_t *count, uint8_t *list, uint8_t *names)
+/* 2.2.4 9095:00cf mode 2 (2.2.6 90c0:00cf; the item query the functions below and countHeroFlightItems call): sets
+   ds:0x87c4 (2.2.6 0x8854) to the number of the 22 item records (state+0xce9, 29 bytes each) that are carried
+   (byte 22 == 3) by the army (word at +23), lists their slots from ds:0x8b92 (0x8c22) and copies each record as a
+   C string to ds:0x87d2 + 32 * k (0x8862). The army is found by its far pointer in the army bank (highest index
+   first), else -1. The rebuilt functions scan the items themselves, so the block form reproduces the query's
+   scratch writes. */
+void w2d_itemQueryScratch(const uint8_t *state, int16_t army, uint8_t *count, uint8_t *list, uint8_t *names)
 {
     int16_t n = 0;
     put_word16(count, 0, 0);
@@ -224,27 +227,28 @@ static void item_query(const uint8_t *state, int16_t army, uint8_t *count, uint8
     }
 }
 
-static int16_t army_index(const uint8_t *state, uint16_t offset, uint16_t segment)
+/* army_segment is the tile segment of the edition (2.2.4 0x2dc1, 2.2.6 0x2c64), passed by the caller. */
+int16_t w2d_armyIndexFromFar(const uint8_t *state, uint16_t offset, uint16_t segment, uint16_t army_segment)
 {
     for (int16_t i = (int16_t)word16(state, 0x181); i-- > 0;)
-        if (segment == 0x2c64 && offset == (uint16_t)(ARMY_BANK + ARMY_RECORD * i))
+        if (segment == army_segment && offset == (uint16_t)(ARMY_BANK + ARMY_RECORD * i))
             return i;
     return -1;
 }
 
-/* 2.2.6 8643:1081 (FUN_8643_1081): the argument is a far pointer to the army record (offset, segment). */
+/* 2.2.4 8618:1081 (2.2.6 8643:1081): the argument is a far pointer to the army record (offset, segment). */
 int16_t w2d_heroItemStrengthBlocks(const uint8_t *state, int16_t offset, int16_t segment, uint8_t *count,
-                                   uint8_t *list, uint8_t *names)
+                                   uint8_t *list, uint8_t *names, uint16_t army_segment)
 {
-    int16_t army = army_index(state, (uint16_t)offset, (uint16_t)segment);
-    item_query(state, army, count, list, names);
+    int16_t army = w2d_armyIndexFromFar(state, (uint16_t)offset, (uint16_t)segment, army_segment);
+    w2d_itemQueryScratch(state, army, count, list, names);
     return w2d_heroItemStrength(state, army);
 }
 
-/* 2.2.6 6c97:08db (FUN_6c97_08db): out is the 48 bytes (army, city, ruin, flight words) of the hero list, plan
-   the AI plan the far pointer ds:0xbac points at (its count word at +0xe), tiles the tile segment with the army
+/* 2.2.4 6c6e:08db (2.2.6 6c97:08db): out is the 48 bytes (army, city, ruin, flight words) of the hero list, plan
+   the AI plan the far pointer ds:0xb22 (2.2.6 0xbac) points at (its count word at +0xe), tiles the tile segment with the army
    bank, state the game-state segment (cities 0x157b, ruins 0x80f, items 0xce9, army count 0x181). The original
-   calls the item query (8f45:0999) for each hero it collects, so the scratch it writes is reproduced. */
+   calls the item query (8f1a:0999) for each hero it collects, so the scratch it writes is reproduced. */
 void w2d_collectComputerHeroesBlocks(uint8_t *out, uint8_t *plan, const uint8_t *state, const uint8_t *tiles,
                                      uint8_t *count, uint8_t *list, uint8_t *names)
 {
@@ -297,5 +301,5 @@ void w2d_collectComputerHeroesBlocks(uint8_t *out, uint8_t *plan, const uint8_t 
         put_word16(out, 2u * (uint32_t)i, (uint16_t)((int16_t *)&heroes)[i]);
     memcpy(plan, strategy.bytes, 16);
     for (int i = 0; i < 6 && heroes.army[i] >= 0; ++i)
-        item_query(state, heroes.army[i], count, list, names);
+        w2d_itemQueryScratch(state, heroes.army[i], count, list, names);
 }

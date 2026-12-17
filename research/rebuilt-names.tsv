@@ -161,6 +161,8 @@ warlords2-classic	1.02a	52cf:0a7f	w2c_mapWorkspaceTileIs457
 warlords2-classic	1.02a	52cf:0ad0	w2c_randomNearbyTileIs457
 warlords2-classic	1.02a	52cf:0e22	w2c_pickDistantSitePair
 warlords2-classic	1.02a	52cf:0f4b	w2c_markNearbyLocations
+warlords2-classic	1.02a	53cb:0000	w2c_readCurrentSignpostLines
+warlords2-classic	1.02a	53cb:0103	w2c_copyScenarioSignpostsToCurrent
 warlords2-classic	1.02a	541a:03f8	w2c_getUserButtonHelpTitle
 warlords2-classic	1.02a	541a:0427	w2c_udbLoad
 warlords2-classic	1.02a	541a:047b	w2c_udbSave
@@ -199,6 +201,7 @@ warlords2-classic	1.02a	604a:0427	w2c_assignPlansAtTile
 warlords2-classic	1.02a	604a:056d	w2c_siteAtTileUnlessFlagged
 warlords2-classic	1.02a	604a:0600	w2c_siteRankBeforeSite
 warlords2-classic	1.02a	604a:063c	w2c_siteRankValue
+warlords2-classic	1.02a	604a:0b75	w2c_sendComputerHeroAssault
 warlords2-classic	1.02a	604a:11f8	w2c_findNearestVisibleArmyTarget
 warlords2-classic	1.02a	604a:1736	w2c_armyRecordVisibleToSide
 warlords2-classic	1.02a	604a:17db	w2c_redistributeCarriedItems
@@ -384,6 +387,8 @@ warlords2-classic	1.11	549a:0aa2	w2c_mapWorkspaceTileIs457
 warlords2-classic	1.11	549a:0af3	w2c_randomNearbyTileIs457
 warlords2-classic	1.11	549a:0e45	w2c_pickDistantSitePair
 warlords2-classic	1.11	549a:0f6e	w2c_markNearbyLocations
+warlords2-classic	1.11	5598:0000	w2c_readCurrentSignpostLines
+warlords2-classic	1.11	5598:0103	w2c_copyScenarioSignpostsToCurrent
 warlords2-classic	1.11	55e7:03f8	w2c_getUserButtonHelpTitle
 warlords2-classic	1.11	55e7:047b	w2c_udbSave
 warlords2-classic	1.11	55e7:04ac	w2c_readUdbCommandName

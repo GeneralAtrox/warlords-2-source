@@ -272,6 +272,7 @@ int w2c_gameConnect(W2cSearchEdition edition, int saved, int prepared, const cha
                 return 0;
         }
         g->new_world.diplomacy_enabled = word(g->scenario + 0x11c);
+        g->new_world.military_advisor = word(g->scenario + 0x12c);
         g->new_world.viewport = point(g->scenario + 0x17d);
         g->selection.viewport.x = word(g->scenario + 0x177);
         g->selection.viewport.y = word(g->scenario + 0x175);
@@ -303,6 +304,7 @@ int w2c_gameConnect(W2cSearchEdition edition, int saved, int prepared, const cha
     g->new_world.unit_traits = g->traits;
     g->new_world.human_advantage = word(g->scenario + 0x116);
     g->new_world.diplomacy_enabled = word(g->scenario + 0x11c);
+    g->new_world.military_advisor = word(g->scenario + 0x12c);
     if (!w2c_startNewWorld(&start, &site_setup, &g->new_world))
         return 0;
     for (int i = 0; i < 29; ++i)

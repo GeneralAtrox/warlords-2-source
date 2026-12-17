@@ -229,7 +229,27 @@ int w2c_issueComputerRuinOrder(W2cTurn *turn, int hero_index, int site, int curr
     return turn->world->selection->leader != NULL;
 }
 
-static void send_hero_assault(W2cTurn *turn, int hero_index, int current_city, int target)
+#ifdef W2C_COMPARE
+/* The dos_check build (research/check-specs-lane9c.tsv) runs the original's march (1a8b:0001) as a logging stub,
+   so the live call below goes through its hook there. Game builds call w2c_marchComputerStack itself. */
+#include "pilot_r.h"
+static int hero_assault_march(W2cTurn *turn, W2cPoint to, int silent)
+{
+    (void)turn;
+    return W2C_CALL(w2c_marchComputerStackBlocks)(to.x, to.y, (int16_t)silent);
+}
+#define w2c_marchComputerStack hero_assault_march
+#endif
+
+/* 1.02 6087:0b75 (auto_str_hero_assault; 1.02a 604a:0b75, 1.11 628c:0bdd): sends the hero's stack to attack city
+   `target` (order 1) and marches it. A stack of none returns at once. DOS trap (DECOMPILE_RULES 3.3, the DOS
+   binary wins): at 6087:0c52 the original calls ai_collect_stack without keeping its result in `count`, so the
+   test at 6087:0c75 (mov al, es:[bx+0x182]; mov ah, 0; cmp ax, [bp-2]) compares the city's garrison byte with an
+   uninitialised stack word. The test below (garrison == party size, enemy within 10 or 15) is what the original
+   intends; the original takes it only when that stale word happens to equal the garrison byte, never under the
+   checker's non-zero stack fill. So 6087:0c7a..0cc1 are waived in research/check-specs-lane9c.tsv and the
+   checker's inputs keep the garrison byte away from the party size. */
+void w2c_sendComputerHeroAssault(W2cTurn *turn, int hero_index, int current_city, int target)
 {
     W2cSelectedArmy *hero = &turn->world->armies[hero_index], *party[8] = {0};
     int count = collect_hero_party(turn, hero_index, party);
@@ -243,6 +263,9 @@ static void send_hero_assault(W2cTurn *turn, int hero_index, int current_city, i
     if (leader)
         w2c_marchComputerStack(turn, leader->destination, 0);
 }
+#ifdef W2C_COMPARE
+#undef w2c_marchComputerStack
+#endif
 
 void w2c_findHeroEnemyCity(W2cTurn *turn, int hero_index, int16_t *city, int16_t *range)
 {
@@ -355,7 +378,7 @@ void w2c_runComputerRuinGoals(W2cTurn *turn, const W2cAIHeroes *heroes)
             w2c_findHeroEnemyCity(turn, index, &targets.city, &targets.city_distance);
             int goal = w2c_chooseComputerHeroGoal(turn, &targets, city);
             if (goal == 4)
-                send_hero_assault(turn, index, city, targets.city);
+                w2c_sendComputerHeroAssault(turn, index, city, targets.city);
             if (goal != 3)
                 break;
             int site = targets.ruins.site;

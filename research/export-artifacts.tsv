@@ -1,0 +1,9 @@
+edition	entry	inside_entry	inside_name	real_target	reason
+1.02	17be:07f3	17be:04d8	w2c_dispatchButtonCallback		Not a function: the 3-byte JMP NEAR 17be:0b0a (e9 14 03) ending one switch arm of 17be:04d8 (case 2 of the button-id jump table at cs:0x0b0c).
+1.02	17be:0b0a	17be:04d8	w2c_dispatchButtonCallback		Not a function: the shared POP BP; RETF epilogue (5d cb) of 17be:04d8, just before its jump table at cs:0x0b0c. Ghidra exported the 111 intra-function JMP NEARs to it as calls.
+1.02	7f77:081d	7f77:0725	w2c_runChooser	6f8c:06cd	Not a function: linear 7FF8Dh starts 2 bytes inside LES BX,[5CE2h] at 7f77:081b of 7f77:0725 (body 0x75e25..0x76052, ends POP DI; POP SI; LEAVE; RETF). Ghidra resolved the JMP NEAR (e9 72 ff) at 6f8c:0758 64 KiB high; its real target is 6f8c:06cd, a loop back edge inside 6f8c:06bd.
+1.02	6f8c:0caf	6f8c:0bff	w2c_cityFreeTile	7f77:0dff	Not a function: a split basic block of city_free_tile 6f8c:0bff (body 0x64eff..0x6504e, 336 bytes as in 1.02a 6f59:0bff), no prologue, uses the caller's BP frame. Ghidra resolved the CALL NEAR (e8 ba 07) at 7f77:0642 64 KiB low; its real target is 7f77:0dff.
+1.02	6f8c:0cbf	6f8c:0bff	w2c_cityFreeTile		Not a function: the random nearby-tile retry loop of city_free_tile 6f8c:0bff (no prologue, uses the caller's BP frame); reached only by the JMP NEAR at 6f8c:0d45.
+1.02	6f8c:0cfd	6f8c:0bff	w2c_cityFreeTile	7f77:0e4d	Not a function: a split basic block of city_free_tile 6f8c:0bff. Ghidra resolved the CALL NEAR (e8 84 09) at 7f77:04c6 64 KiB low; its real target is 7f77:0e4d.
+1.02	6f8c:0d39	6f8c:0bff	w2c_cityFreeTile		Not a function: a split basic block of city_free_tile 6f8c:0bff, reached by the JMP SHORT at 6f8c:0cbd.
+1.02	6f8c:0d48	6f8c:0bff	w2c_cityFreeTile		Not a function: the MOV AX,[BP-0Ch]; RETF exit of city_free_tile 6f8c:0bff, reached by the JMP NEAR at 6f8c:0cb5.

@@ -256,9 +256,7 @@ warlords2-classic	1.02	17be:0064	FUN_17be_0064			board_proc	295
 warlords2-classic	1.02	17be:03ef	FUN_17be_03ef	w2c_handleModalDialogKey	w3-corroborated: src/versions/0.10b/Sage4.1/button.cpp:540 xcButtonSys::xHandleShortcuts. A key no button of an open dialog wants: Escape and Delete cancel (button 1), others beep. dos_check --edition 1.02 w2c_handleModalDialogKey: matches (200 cases, all blocks, all planted faults killed).	w2c_handleModalDialogKey	65
 warlords2-classic	1.02	17be:0430	FUN_17be_0430	w2c_isCtrlWKey	descriptive: Whether a key is Ctrl-W. dos_check --edition 1.02 w2c_isCtrlWKey: matches (200 cases, all blocks, all planted faults killed).	w2c_isCtrlWKey	20
 warlords2-classic	1.02	17be:0444	FUN_17be_0444	w2c_dispatchGameScreenShortcut	w3-corroborated: src/versions/0.10b/War3/shortcut.cpp:185 doShortcut. The map keys while no dialog is open: digits move the army, arrows move the view. 0 for another key. dos_check --edition 1.02 w2c_dispatchGameScreenShortcut: matches (200 cases, all blocks, all planted faults killed).	w2c_dispatchGameScreenShortcut	66
-warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	w2c_dispatchButtonCallback	w3-corroborated: War3/Mainscr.cpp:365 mainscrEvent; jump table cs:0xb0c over button ids 100..496 (397 entries, 170 routines, 151 callees), other ids do nothing dos_check 1.02 matches 200 cases (14 rows: 13 variants cover all 394 table ids, each drawn 3+ times, plus the do-nothing row), blocks 3/3, 3/3 mutants killed	w2c_dispatchButtonCallback	1575
-warlords2-classic	1.02	17be:07f3	caseD_2				3
-warlords2-classic	1.02	17be:0b0a	FUN_17be_0b0a				2
+warlords2-classic	1.02	17be:04d8	FUN_17be_04d8	w2c_dispatchButtonCallback	w3-corroborated: War3/Mainscr.cpp:365 mainscrEvent; jump table cs:0xb0c over button ids 100..496 (397 entries, 170 routines, 151 callees), other ids do nothing dos_check 1.02 matches 200 cases (14 rows: 13 variants cover all 394 table ids, each drawn 3+ times, plus the do-nothing row), blocks 3/3, 3/3 mutants killed	w2c_dispatchButtonCallback	1588
 warlords2-classic	1.02	17be:0e26	FUN_17be_0e26	w2c_triggerKeyboardButtonPress	w3-corroborated: src/versions/0.10b/Sage4.1/button.cpp:540 xcButtonSys::xHandleShortcuts. Presses the chosen button; a button that is hidden or switched off beeps. dos_check --edition 1.02 w2c_triggerKeyboardButtonPress: matches (200 cases, all blocks, all planted faults killed).	w2c_triggerKeyboardButtonPress	152
 warlords2-classic	1.02	18a9:000e	FUN_18a9_000e	w2c_runUiEventLoop	w3-corroborated: Sage4.1/event.cpp:224 xEventPump; sets the idle routine, polls events forever: idle work, button under the mouse, presses, releases, keys to 17be:0064 until a routine ends it dos_check 1.02 matches 200 cases, blocks 10/11 (18a9:0044 waived: trim after 30000 turns), 2/4 mutants killed, 2 explained equivalent	w2c_runUiEventLoop	270
 warlords2-classic	1.02	18a9:012c	FUN_18a9_012c	w2c_handleUiMousePress	w3-corroborated: src/versions/0.10b/Sage4.1/button.cpp:234 xcButtonSys::xHandleLButtonDown. A mouse press: the right button explains what it hits, the left one presses it. dos_check --edition 1.02 w2c_handleUiMousePress: matches (200 cases, all blocks, all planted faults killed).	w2c_handleUiMousePress	66
@@ -285,7 +283,7 @@ warlords2-classic	1.02	18a9:0756	FUN_18a9_0756			w2c_uiButtonAt	151
 warlords2-classic	1.02	18a9:07ed	FUN_18a9_07ed			w2c_uiEnableArea	76
 warlords2-classic	1.02	18a9:0839	FUN_18a9_0839	w2c_uiDisableArea	w3-corroborated: src/versions/0.10b/Sage4.1/sage3.cpp:39 xDisableButton. Switches a mouse area off; the last of that number when there are several. dos_check --edition 1.02 w2c_uiDisableArea: matches (200 cases, all blocks, all planted faults killed).	w2c_uiDisableArea	76
 warlords2-classic	1.02	18a9:0885	FUN_18a9_0885	w2c_updateMousePointer	descriptive: Proposed as w2c_initUiSystemOrDie, which is not what the DOS code does. Shows the mouse pointer that fits what lies under it. dos_check --edition 1.02 w2c_updateMousePointer: matches (200 cases, all blocks, all planted faults killed).	w2c_updateMousePointer	17
-warlords2-classic	1.02	18a9:0896	FUN_18a9_0896				1155
+warlords2-classic	1.02	18a9:0896	FUN_18a9_0896	w2c_chooseMousePointer	descriptive: The mouse pointer's shape for what is under the mouse: 0 under a menu, popup or busy loop or off the game screen or on a computer side's turn; 4 while panning, 11 while an order waits; 1 over the strategic map (11 with Alt); on the tactical map the live w2c_mapClickModeModifiers mode with the BIOS Shift/Ctrl/Alt flags (0:0x417); 4 in the pan area. Original 1155 bytes at 0xb326, SHA-256 4200c094ee1c9c18c860130da07d6b620193d5e2c38dfc5af66dca6a6ca40803. dos_check 1.02 matches 200 cases (+ variants ~plain ~alt ~ctrl ~none ~own ~board ~land ~screen ~guards), blocks 127/127, 5/5 mutants killed	w2c_chooseMousePointer	1155
 warlords2-classic	1.02	197b:0005	auto_str_cannot_allocate_this_newbm			w2c_loadPackedPicture	457
 warlords2-classic	1.02	1997:003a	FUN_1997_003a				44
 warlords2-classic	1.02	1997:0066	FUN_1997_0066				60
@@ -530,7 +528,7 @@ warlords2-classic	1.02	2372:111b	FUN_2372_111b			shortcut	226
 warlords2-classic	1.02	2372:11fd	FUN_2372_11fd			w2c_menuIdle	50
 warlords2-classic	1.02	2372:122f	FUN_2372_122f	w2c_initMenuBar	descriptive: Starts the menu bar. dos_check --edition 1.02 w2c_initMenuBar: matches (200 cases, all blocks, all planted faults killed).	w2c_initMenuBar	87
 warlords2-classic	1.02	2372:1286	FUN_2372_1286	w2c_layoutMenuDropdowns	descriptive: Lets every item be chosen: one bit an item, counting neither rules (%) nor key names (&). dos_check --edition 1.02 w2c_layoutMenuDropdowns: matches (200 cases, all blocks, all planted faults killed).	w2c_layoutMenuDropdowns	169
-warlords2-classic	1.02	2372:132f	FUN_2372_132f				186
+warlords2-classic	1.02	2372:132f	FUN_2372_132f			w2c_menuDrawBar	186
 warlords2-classic	1.02	2372:13e9	FUN_2372_13e9	w2c_noopMenuHook	descriptive: Does nothing. dos_check --edition 1.02 w2c_noopMenuHook: matches (200 cases, all blocks, nothing to plant a fault in).	w2c_noopMenuHook	1
 warlords2-classic	1.02	24b0:000a	FUN_24b0_000a				75
 warlords2-classic	1.02	24b0:00f3	FUN_24b0_00f3				34
@@ -752,8 +750,8 @@ warlords2-classic	1.02	5311:0b86	FUN_5311_0b86	w2c_connectTwoCitiesWithRoad	w3-e
 warlords2-classic	1.02	5311:0c1c	FUN_5311_0c1c	w2c_runRoad	w3-equivalent: src/versions/0.10b/War3/rm_struc.cpp:1278 runRoad. Walks the movement path, sets road flags, updates the marker position at 017dh for unexpected terrain and marks nearby locations every sixth step. dos_check 1.02 matches (200 cases, blocks 35/37, unhit=5311:0c99,5311:0cb3, killed 6/6).	w2c_runRoad	518
 warlords2-classic	1.02	5311:0e22	FUN_5311_0e22	w2c_pickDistantSitePair	w3-corroborated: src/versions/0.10b/War3/rm_struc.cpp:1049 createRoadsAround. Finds pair of unlinked cities within road-linking range. dos_check 1.02 matches (200 cases, blocks 20/22, unhit=5311:0e69,5311:0f23, killed 5/5).	w2c_pickDistantSitePair	297
 warlords2-classic	1.02	5311:0f4b	FUN_5311_0f4b	w2c_markNearbyLocations	w3-corroborated: src/versions/0.10b/War3/rm_struc.cpp:1049 createRoadsAround. Marks cities within distance threshold as connected in road-component table. dos_check 1.02 matches (200 cases, blocks 6/6, killed 4/4).	w2c_markNearbyLocations	86
-warlords2-classic	1.02	540d:0000	auto_file_current_sgn				259
-warlords2-classic	1.02	540d:0103	auto_file_x_sgn				161
+warlords2-classic	1.02	540d:0000	auto_file_current_sgn	w2c_readCurrentSignpostLines	"descriptive: Reads CURRENT.SGN's count and 0x68-byte records for the signpost at x, y and copies its two lines (default ""x, y"" text when both are empty); calls 1000:4944/4a70/4a40 and 170b:0006/006d/003a. Original 259 bytes at 0x46c80, SHA-256 45dbf99829aed8892ddd89a1835f7a8b8e68b247bf10c973b98d14725c22b4d2. dos_check 1.02 matches 200 cases, blocks 26/26, 5/5 mutants killed"	w2c_readCurrentSignpostLines	259
+warlords2-classic	1.02	540d:0103	auto_file_x_sgn	w2c_copyScenarioSignpostsToCurrent	descriptive: Copies <scenario>.sgn to current.sgn (sprintf, open, filelength, alloc, read, write, close, free); calls 1000:4944, 170b:0006/00a9/006d/003a/004e, 1d28:01d5/050d. Original 161 bytes at 0x46d83, SHA-256 b6e3d2a9c735f05482199db188aa64e605b3cc9f3305610db8226c7c14fa04e1. dos_check 1.02 matches 200 cases, blocks 15/15, 3/3 mutants killed	w2c_copyScenarioSignpostsToCurrent	161
 warlords2-classic	1.02	540d:01a4	auto_file_current_sgn_2	w2c_openSignpostDialog	w3-corroborated: War3/Textinf.cpp:46 openTextinf; reads CURRENT.SGN, finds the record at the selected stack's signpost tile, opens dialog 1 dos_check 1.02 matches 200 cases, all blocks but the waived null-pointer block (540d:01b6), 6/6 mutants killed	w2c_openSignpostDialog	307
 warlords2-classic	1.02	540d:02d7	auto_str_type_the_new_message	w2c_drawSignpostDialog	"w3-corroborated: War3/Textinf.cpp:201 draw_textinf; title ""A Signpost!"", prompt, the record's two lines dos_check 1.02 matches 200 cases, all blocks, 3/3 mutants killed"	w2c_drawSignpostDialog	215
 warlords2-classic	1.02	540d:03ae	FUN_540d_03ae	w2c_setSignpostDialogLooksBlock	w3-corroborated: src/versions/0.10b/War3/Textinf.cpp:122 textinfLegal (proposed w2c_setSignpostDialogLooks). Signpost dialog looks: its three buttons normal from any starting look. dos_check --edition 1.02 w2c_setSignpostDialogLooksBlock: matches (200 cases, all blocks, all planted faults killed).	w2c_setSignpostDialogLooksBlock	47
@@ -918,7 +916,7 @@ warlords2-classic	1.02	6087:0600	FUN_6087_0600			w2c_siteRankBeforeSite	60
 warlords2-classic	1.02	6087:063c	FUN_6087_063c			w2c_siteRankValue	33
 warlords2-classic	1.02	6087:065d	FUN_6087_065d	w2c_collectComputerHeroes	descriptive: Hero roster scans 22-byte army records, classifies city/site positions and calls the flight-item check. Original 397 bytes at 0x5466d, SHA-256 57749b941d4075449c3a33425774e8991ae69892d53f114bee21ae2e775ec785. tests/computer_dos.py executes through the original computer dispatcher on the Tutorial and checks controlled city records.	w2c_collectComputerHeroes	397
 warlords2-classic	1.02	6087:07ea	auto_str_scan_dist_status_bonus			w2c_issueComputerRuinOrder	907
-warlords2-classic	1.02	6087:0b75	FUN_6087_0b75				382
+warlords2-classic	1.02	6087:0b75	FUN_6087_0b75	w2c_sendComputerHeroAssault	descriptive: Orders the hero's stack to attack the target city (623c:0ae7, order 1) and marches it (1a8b:0001); returns at once for a stack of none. The original compares the garrison byte with an uninitialised stack word (DOS trap, see computer_ruins.c). Original 382 bytes at 0x54b85, SHA-256 c606029eb6ff2aef694ed00dc90d590a926417ea02a2d0ea3f711a8bf26fdb40. dos_check 1.02 matches 200 cases (w2c_sendComputerHeroAssaultBlock), blocks 10/16 (6 waived: 6087:0c7a 0ca6 0cb1 0cb6 0cbb 0cbe, unreachable under the uninitialised [bp-2]), 2/3 mutants killed (1 reviewed equivalent)	w2c_sendComputerHeroAssault	382
 warlords2-classic	1.02	6087:0cf3	auto_str_quest_city_going_dist	w2c_issueComputerQuestCityOrder	"w3-corroborated: War3/aiquest.cpp:620 carryOutHardQuest: for a kind 4 or 5 quest (3c04:0x1103 records) sends the hero's stack (623c:12c9, 1 or 2 armies by turn 8065:225b) to the quest city when it already marches there or the attack estimate (623c:15c5) reaches 75; prints the ""Quest city %d GOING"" debug line (623c:170c), orders (623c:0ae7) and marches (1a8b:0001). w2c_issueComputerQuestCityOrder + ~direct (200 cases, blocks 24/24, mutants 5/6, 1 equivalent)"	w2c_issueComputerQuestCityOrder	521
 warlords2-classic	1.02	6087:0efc	ai_choose_target	ai_choose_target	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_chooseComputerHeroGoal	222
 warlords2-classic	1.02	6087:0fda	auto_str_legal_site_dist_current	w2c_findComputerRuin	descriptive: Ranks quest temples and unclaimed search sites by distance. Existing orders shorten the range, and the 1.11 policy can shorten it further. Original span 542 bytes at 0x54fea, SHA-256 a6c23372b1c613ad418d621e1232d1a4262ea2a7f0b9db866ff986b7c3ec9ca8. tests/computer_ruins_dos.py compares 12 candidate scans per edition.	w2c_findComputerRuin	542
@@ -1123,12 +1121,7 @@ warlords2-classic	1.02	6f8c:0abd	FUN_6f8c_0abd	w2c_scrollProductionLineUp	descri
 warlords2-classic	1.02	6f8c:0af5	FUN_6f8c_0af5	w2c_scrollProductionLineDown	descriptive: Proposed as w2c_scrollHeroRankingsLineDown, which is not what the DOS code does. One row down. dos_check --edition 1.02 w2c_scrollProductionLineDown: matches (200 cases, all blocks, all planted faults killed).	w2c_scrollProductionLineDown	52
 warlords2-classic	1.02	6f8c:0b29	FUN_6f8c_0b29	w2c_scrollProductionPageUp	descriptive: Proposed as w2c_scrollHeroRankingsPageUp, which is not what the DOS code does. Five rows up. dos_check --edition 1.02 w2c_scrollProductionPageUp: matches (200 cases, all blocks, all planted faults killed).	w2c_scrollProductionPageUp	104
 warlords2-classic	1.02	6f8c:0b91	FUN_6f8c_0b91	w2c_scrollProductionPageDown	descriptive: Proposed as w2c_scrollHeroRankingsPageDown, which is not what the DOS code does. Five rows down. dos_check --edition 1.02 w2c_scrollProductionPageDown: matches (200 cases, all blocks, all planted faults killed).	w2c_scrollProductionPageDown	110
-warlords2-classic	1.02	6f8c:0bff	city_free_tile	city_free_tile	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_cityFreeTile	176
-warlords2-classic	1.02	6f8c:0caf	FUN_6f8c_0caf			w2c_cityFreeTile	16
-warlords2-classic	1.02	6f8c:0cbf	FUN_6f8c_0cbf			w2c_cityFreeTile	60
-warlords2-classic	1.02	6f8c:0cfd	FUN_6f8c_0cfd			w2c_cityFreeTile	5
-warlords2-classic	1.02	6f8c:0d39	FUN_6f8c_0d39			w2c_cityFreeTile	15
-warlords2-classic	1.02	6f8c:0d48	FUN_6f8c_0d48			w2c_cityFreeTile	7
+warlords2-classic	1.02	6f8c:0bff	city_free_tile	city_free_tile	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_cityFreeTile	336
 warlords2-classic	1.02	6f8c:0d4f	army_can_arrive	army_can_arrive	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_armyCanArrive	136
 warlords2-classic	1.02	6f8c:0dd7	city_produce_army	city_produce_army	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_cityProduceArmy	448
 warlords2-classic	1.02	7087:0000	city_slot_of_type	city_slot_of_type	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_citySlotOfType	51
@@ -1300,7 +1293,7 @@ warlords2-classic	1.02	7b4c:037c	FUN_7b4c_037c	w2c_activateTextPromptField	w3-co
 warlords2-classic	1.02	7b4c:03a6	FUN_7b4c_03a6			w2c_textInput	555
 warlords2-classic	1.02	7bab:0000	auto_ui_options_menu	w2c_openPlayerSetupScreen	w3-corroborated: src/versions/0.10b/War3/Setup.cpp:107 openSetup. Opens the setup screen, after making or reading the scenario; the quick start only shows help and begins. dos_check --edition 1.02 w2c_openPlayerSetupScreen: matches (200 cases, all blocks, all planted faults killed).	w2c_openPlayerSetupScreen	404
 warlords2-classic	1.02	7bab:0194	auto_file_x_scn_2			w2c_prepareScenarioData	399
-warlords2-classic	1.02	7bab:0323	load_scenario_map				243
+warlords2-classic	1.02	7bab:0323	load_scenario_map			w2c_gameReadScenarioFile	243
 warlords2-classic	1.02	7bab:0416	FUN_7bab_0416			w2c_setupLooks	542
 warlords2-classic	1.02	7bab:0634	FUN_7bab_0634			w2c_setupSide	1050
 warlords2-classic	1.02	7bab:0a4e	FUN_7bab_0a4e			cycle	349
@@ -1380,7 +1373,7 @@ warlords2-classic	1.02	7ecb:09e0	FUN_7ecb_09e0	w2c_parseInlineStringToken	descri
 warlords2-classic	1.02	7ecb:0a16	FUN_7ecb_0a16	w2c_noopTextHook	descriptive: Does nothing. dos_check --edition 1.02 w2c_noopTextHook: matches (200 cases, all blocks, nothing to plant a fault in).	w2c_noopTextHook	5
 warlords2-classic	1.02	7ecb:0a1b	FUN_7ecb_0a1b				97
 warlords2-classic	1.02	7ecb:0a7c	FUN_7ecb_0a7c				46
-warlords2-classic	1.02	7f77:0000	FUN_7f77_0000				286
+warlords2-classic	1.02	7f77:0000	FUN_7f77_0000			w2c_runStartScreen	286
 warlords2-classic	1.02	7f77:011e	FUN_7f77_011e			set_buttons	417
 warlords2-classic	1.02	7f77:02bf	auto_ui_random_world			draw_title	115
 warlords2-classic	1.02	7f77:0332	auto_ui_random_map_terrain			draw_panel	480
@@ -1394,8 +1387,7 @@ warlords2-classic	1.02	7f77:063a	FUN_7f77_063a	w2c_cycleRandomMapClimate	w3-corr
 warlords2-classic	1.02	7f77:0661	FUN_7f77_0661	w2c_toggleRandomMapPreview	w3-equivalent: src/versions/0.10b/War3/Randmap.cpp:897 msgRandomView. Shows or hides the new world's map. dos_check --edition 1.02 w2c_toggleRandomMapPreview: matches (200 cases, all blocks, all planted faults killed).	w2c_toggleRandomMapPreview	27
 warlords2-classic	1.02	7f77:067c	FUN_7f77_067c	w2c_applyChosenScenarioSlot	w3-corroborated: src/versions/0.10b/War3/Newscen.cpp:56 newscenEvent. Takes a scenario, or none for a negative number, and goes back to the first screen. dos_check --edition 1.02 w2c_applyChosenScenarioSlot: matches (200 cases, all blocks, all planted faults killed).	w2c_applyChosenScenarioSlot	76
 warlords2-classic	1.02	7f77:06c8	auto_file_scenario_dat			w2c_readScenario	93
-warlords2-classic	1.02	7f77:0725	FUN_7f77_0725				246
-warlords2-classic	1.02	7f77:081d	FUN_7f77_081d				310
+warlords2-classic	1.02	7f77:0725	FUN_7f77_0725			w2c_runChooser	558
 warlords2-classic	1.02	7f77:0953	FUN_7f77_0953	w2c_closeChooserDialog	w3-corroborated: src/versions/0.10b/War3/Newscen.cpp:155 newscenPrePost. Closes the chooser and frees its lists. dos_check --edition 1.02 w2c_closeChooserDialog: matches (200 cases, all blocks, all planted faults killed).	w2c_closeChooserDialog	67
 warlords2-classic	1.02	7f77:0996	FUN_7f77_0996			draw_info	240
 warlords2-classic	1.02	7f77:0a86	FUN_7f77_0a86			chooser_set_looks	186
@@ -2347,8 +2339,8 @@ warlords2-classic	1.02a	52cf:0b86	FUN_52cf_0b86				150
 warlords2-classic	1.02a	52cf:0c1c	FUN_52cf_0c1c				518
 warlords2-classic	1.02a	52cf:0e22	FUN_52cf_0e22			w2c_pickDistantSitePair	297
 warlords2-classic	1.02a	52cf:0f4b	FUN_52cf_0f4b			w2c_markNearbyLocations	86
-warlords2-classic	1.02a	53cb:0000	auto_file_current_sgn	auto_file_current_sgn	upstream heuristic		259
-warlords2-classic	1.02a	53cb:0103	FUN_53cb_0103				161
+warlords2-classic	1.02a	53cb:0000	auto_file_current_sgn	auto_file_current_sgn	upstream heuristic	w2c_readCurrentSignpostLines	259
+warlords2-classic	1.02a	53cb:0103	FUN_53cb_0103			w2c_copyScenarioSignpostsToCurrent	161
 warlords2-classic	1.02a	53cb:01a4	FUN_53cb_01a4				307
 warlords2-classic	1.02a	53cb:02d7	FUN_53cb_02d7				215
 warlords2-classic	1.02a	53cb:03ae	FUN_53cb_03ae				47
@@ -2517,7 +2509,7 @@ warlords2-classic	1.02a	604a:0600	FUN_604a_0600			w2c_siteRankBeforeSite	60
 warlords2-classic	1.02a	604a:063c	FUN_604a_063c			w2c_siteRankValue	33
 warlords2-classic	1.02a	604a:065d	FUN_604a_065d			w2c_collectComputerHeroes	397
 warlords2-classic	1.02a	604a:07ea	FUN_604a_07ea			w2c_issueComputerRuinOrder	907
-warlords2-classic	1.02a	604a:0b75	FUN_604a_0b75				382
+warlords2-classic	1.02a	604a:0b75	FUN_604a_0b75			w2c_sendComputerHeroAssault	382
 warlords2-classic	1.02a	604a:0cf3	FUN_604a_0cf3				521
 warlords2-classic	1.02a	604a:0efc	FUN_604a_0efc	ai_choose_target	Community hand label in 1.02; verified instruction and callee match (classic-edition-matches.tsv)	w2c_chooseComputerHeroGoal	222
 warlords2-classic	1.02a	604a:0fda	FUN_604a_0fda			w2c_findComputerRuin	542
@@ -3971,8 +3963,8 @@ warlords2-classic	1.11	549a:0ba9	FUN_549a_0ba9				150
 warlords2-classic	1.11	549a:0c3f	FUN_549a_0c3f				518
 warlords2-classic	1.11	549a:0e45	FUN_549a_0e45			w2c_pickDistantSitePair	297
 warlords2-classic	1.11	549a:0f6e	FUN_549a_0f6e			w2c_markNearbyLocations	86
-warlords2-classic	1.11	5598:0000	FUN_5598_0000				259
-warlords2-classic	1.11	5598:0103	FUN_5598_0103				161
+warlords2-classic	1.11	5598:0000	FUN_5598_0000			w2c_readCurrentSignpostLines	259
+warlords2-classic	1.11	5598:0103	FUN_5598_0103			w2c_copyScenarioSignpostsToCurrent	161
 warlords2-classic	1.11	5598:01a4	FUN_5598_01a4				307
 warlords2-classic	1.11	5598:02d7	FUN_5598_02d7				215
 warlords2-classic	1.11	5598:03ae	FUN_5598_03ae				47

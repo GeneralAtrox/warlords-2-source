@@ -104,6 +104,7 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/lane5.cmake" OPTIONAL)
 include("${CMAKE_CURRENT_SOURCE_DIR}/lane6.cmake" OPTIONAL)
 include("${CMAKE_CURRENT_SOURCE_DIR}/lane7.cmake" OPTIONAL)
 include("${CMAKE_CURRENT_SOURCE_DIR}/lane8.cmake" OPTIONAL)
+include("${CMAKE_CURRENT_SOURCE_DIR}/lane9.cmake" OPTIONAL)
 
 if(MSVC)
     foreach(target IN ITEMS warlords2_classic_core warlords2_classic_game warlords2_common warlords2_classic_compare)

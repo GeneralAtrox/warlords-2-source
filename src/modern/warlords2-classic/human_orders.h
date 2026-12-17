@@ -69,14 +69,16 @@ int w2c_orderDelivery(W2cTurn *turn, int city, W2cPoint tile);
 /* 8065:2074: End Turn; the computer sides play up to the next human turn. */
 int w2c_orderEndTurn(W2cTurn *turn);
 
-/* 18a9:0896's mode for a left click on the tactical map with no Shift,
- * Ctrl or Alt held, and 740d:0000 doing it. */
+/* 18a9:0896's mode for the mouse pointer: 1 over the strategic map, else for a left click on the
+ * tactical map (w2c_mapClickMode with no Shift, Ctrl or Alt held), and 740d:0000 doing it. */
 typedef enum {
-    W2C_CLICK_NONE = 0, W2C_CLICK_SAIL = 2, W2C_CLICK_CITY = 3, W2C_CLICK_DRAG = 4,
+    W2C_CLICK_NONE = 0, W2C_CLICK_STRATEGIC = 1, W2C_CLICK_SAIL = 2, W2C_CLICK_CITY = 3, W2C_CLICK_DRAG = 4,
     W2C_CLICK_SELECT = 5, W2C_CLICK_MOVE = 6, W2C_CLICK_SITE = 7, W2C_CLICK_ATTACK = 8,
     W2C_CLICK_ADVISOR = 9, W2C_CLICK_ATTACK_ALLY = 10, W2C_CLICK_ROUTE = 11
 } W2cClickMode;
 W2cClickMode w2c_mapClickMode(const W2cTurn *turn, W2cPoint tile);
+/* The same with the BIOS keyboard flags (0:0x417): Shift 3 (advisor), Ctrl 4 (select), Alt 8 (route). */
+W2cClickMode w2c_mapClickModeModifiers(const W2cTurn *turn, W2cPoint tile, uint8_t bios_mods);
 /* Selects, moves (1c8c:01fd) or attacks (67cc:0000); other modes change nothing. */
 W2cClickMode w2c_orderMapClick(W2cTurn *turn, W2cPoint tile);
 

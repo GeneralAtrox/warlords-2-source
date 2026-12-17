@@ -10,6 +10,7 @@ typedef struct W2cNewWorld {
     uint8_t *explored, *overlay, *unit_traits;
     uint8_t viewport_dirty[81];
     int16_t human_advantage, diplomacy_enabled, expose_on_human_turn;
+    int16_t military_advisor; /* 3c04:0x12c, the game option */
 } W2cNewWorld;
 
 void w2c_resetScenarioCities(uint8_t scenario[12001]);

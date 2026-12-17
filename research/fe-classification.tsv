@@ -22,8 +22,6 @@ entry	disposition	subsystem	native_replacement	evidence
 17be:0430	open	dialog kit		UI state, dialog logic or game data in segment 17be (dialog kit)
 17be:0444	open	dialog kit		UI state, dialog logic or game data in segment 17be (dialog kit)
 17be:04d8	open	dialog kit		UI state, dialog logic or game data in segment 17be (dialog kit)
-17be:07f3	open	dialog kit		UI state, dialog logic or game data in segment 17be (dialog kit); label caseD_2
-17be:0b0a	open	dialog kit		UI state, dialog logic or game data in segment 17be (dialog kit)
 17be:0e26	open	dialog kit		UI state, dialog logic or game data in segment 17be (dialog kit); cited by ui_kit.h
 18a9:000e	open	main UI loop		UI state, dialog logic or game data in segment 18a9 (main UI loop); FRONTEND.md lists it; cited by game_dialogs.h
 18a9:012c	open	main UI loop		UI state, dialog logic or game data in segment 18a9 (main UI loop)
@@ -66,7 +64,7 @@ entry	disposition	subsystem	native_replacement	evidence
 1997:06bb	skip driver	picture cache	ui_kit.c w2c_loadImage, map_picture.c	PCK picture cache: load/lock/draw picture by id (FILES\*.PCK); callers pick the id
 1a0a:0005	open	dialog kit		UI state, dialog logic or game data in segment 1a0a (dialog kit)
 1a0a:02be	skip driver	dialog kit	WAR2.exe linear renderer	w2c_drawBevelTextButtonPlanar: Pure planar bevelled button fill/text primitive via 21e2/24d0/216d; natively replaced by ui_kit.c / dialog_draw.c.
-1a4c:000b	open	start-up		UI state, dialog logic or game data in segment 1a4c (start-up); label main; strings Can_t_init_sound Random_data_not_found Sorry__not_enough_mem; FRONTEND.md lists it
+1a4c:000b	skip runtime	start-up	war2.c	DOS start-up entry (label main): parses far **argv switches, probes 100000 bytes of memory, boots the FBOV overlay manager (25de:08ef/0ab9), VGA, IRQ and MIDPAK; war2.c main replaces it natively (DECOMPILE_RULES 4.3; Carbon ruling 2026-12-17); strings Can_t_init_sound Random_data_not_found Sorry__not_enough_mem
 1a4c:02b5	skip driver	DOS shut-down	war2.c window close	restores DOS vectors (1e8f), mouse and text mode, prints the version banner, exit; label auto_str_warlords_c_strategic_studies; strings Version_1_02 Warlords_______s__c__Strategic_S
 1a4c:030c	skip runtime	memory	malloc	memory-manager diagnostics (Conv %lu MaxBlock %lu Lock %lu); label auto_str_conv_lu_maxblock_lu; strings Conv__lu_MaxBlock__lu_Lock__lu
 1a4c:0348	skip runtime	memory	malloc	memory-manager diagnostics (Conv %lu MaxBlock %lu Lock %lu); label auto_str_conv_lu_maxblock_lu_2; strings Conv__lu_MaxBlock__lu_Lock__lu
@@ -553,7 +551,7 @@ entry	disposition	subsystem	native_replacement	evidence
 796c:0286	open	list picker		UI state, dialog logic or game data in segment 796c (list picker)
 796c:02be	open	list picker		UI state, dialog logic or game data in segment 796c (list picker)
 796c:0301	open	list picker		UI state, dialog logic or game data in segment 796c (list picker)
-79de:0000	open	start-up		UI state, dialog logic or game data in segment 79de (start-up); label auto_str_fatal_error; strings fatal_error____s
+79de:0000	skip runtime	start-up	war2.c	non-returning DOS fatal-error exit (label auto_str_fatal_error): video reset 24d0:0002, printf fatal error: %s, key wait 7ecb:012b, DOS exit 1a4c:02b5; a dos_check stop hub (check_stops.py HUBS); war2.c reports the error and exits natively (DECOMPILE_RULES 4.3; Carbon ruling 2026-12-17)
 79de:004f	open	start-up		UI state, dialog logic or game data in segment 79de (start-up)
 79de:0054	skip driver	start-up	WAR2.exe linear renderer	w2c_initStandCursorPlanesPlanar: Pure planar STAND.PCK cursor & scratch plane-handle 2012 startup setup; natively replaced by ui_kit.c & strategic_map.c.
 79fa:02cd	open	start-up tables		UI state, dialog logic or game data in segment 79fa (start-up tables); label auto_file_area_dat; strings Area_file_not_found Button_file_not_found DATA_AREA_DAT DATA; FRONTEND.md lists it; cited by ui_data.h
@@ -668,7 +666,6 @@ entry	disposition	subsystem	native_replacement	evidence
 7f77:067c	open	scenario load		UI state, dialog logic or game data in segment 7f77 (scenario load); strings Illuria_
 7f77:06c8	open	scenario load		UI state, dialog logic or game data in segment 7f77 (scenario load); label auto_file_scenario_dat; cited by ui_data.h
 7f77:0725	open	scenario load		UI state, dialog logic or game data in segment 7f77 (scenario load)
-7f77:081d	open	scenario load		UI state, dialog logic or game data in segment 7f77 (scenario load)
 7f77:0953	open	scenario load		UI state, dialog logic or game data in segment 7f77 (scenario load)
 7f77:0996	open	scenario load		UI state, dialog logic or game data in segment 7f77 (scenario load)
 7f77:0a86	open	scenario load		UI state, dialog logic or game data in segment 7f77 (scenario load)

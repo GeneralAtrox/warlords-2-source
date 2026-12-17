@@ -2,6 +2,9 @@
 import csv
 import hashlib
 import struct
+from pathlib import Path
+
+ARTIFACTS = Path(__file__).resolve().parents[1] / "research/export-artifacts.tsv"
 
 def read_table(path):
     with path.open(encoding="utf-8-sig", newline="") as stream:
@@ -18,6 +21,60 @@ def normalize_calls(folder, family):
     else:
         for r in read_table(folder / "calls.tsv"):
             yield r["caller"], r["call_site"], r["callee"], r["resolution"]
+
+
+def export_artifacts(version):
+    """Entries the export split off inside another function (research/export-artifacts.tsv, as in Warlords I)."""
+    if not ARTIFACTS.exists():
+        return {}
+    return {r["entry"].lower(): r for r in read_table(ARTIFACTS) if r["edition"] == version}
+
+
+def fold_artifacts(version, index):
+    """Drop export artifacts from the index and extend the function each lies in over it."""
+    artifacts, canonical, ends = export_artifacts(version), dict(index), {}
+    for entry, row in artifacts.items():
+        inside = row["inside_entry"].lower()
+        if entry not in index or inside not in index or inside in artifacts or entry[:4] != inside[:4]:
+            raise ValueError(f"Unknown export artifact at {version} {entry}")
+        start = int(index[inside]["original_file_offset"], 16)
+        pos = int(index[entry]["original_file_offset"], 16)
+        if pos <= start or pos - start != int(entry[5:], 16) - int(inside[5:], 16):
+            raise ValueError(f"Export artifact {version} {entry} is not inside {inside}")
+        end = max(ends.get(inside, start + int(index[inside]["body_bytes"])), pos + int(index[entry]["body_bytes"]))
+        ends[inside] = end
+        del canonical[entry]
+    for inside, end in ends.items():
+        start = int(canonical[inside]["original_file_offset"], 16)
+        if any(start < int(r["original_file_offset"], 16) < end for a, r in canonical.items() if a != inside):
+            raise ValueError(f"A function lies inside the folded body of {version} {inside}")
+        canonical[inside] = dict(canonical[inside], body_bytes=str(end - start))
+    return canonical
+
+
+def artifact_target(version, image, index, row, owner, site, target):
+    """Where an exported edge into an artifact really goes: '' for a jump inside the calling function."""
+    fn = index[owner]
+    seg, ip = int(site[:4], 16), int(site[5:], 16)
+    pos = int(fn["original_file_offset"], 16) + 16 * (seg - int(owner[:4], 16)) + ip - int(owner[5:], 16)
+    code = image[pos:pos + 3]
+    if code[:1] in (b"\xe8", b"\xe9"):
+        dest = (ip + 3 + struct.unpack("<h", code[1:])[0]) & 0xffff
+    elif code[:1] == b"\xeb":
+        dest = (ip + 2 + struct.unpack("<b", code[1:2])[0]) & 0xffff
+    else:
+        raise ValueError(f"Unexpected instruction at {version} {site} into export artifact {target}")
+    real, jump = f"{seg:04x}:{dest:04x}", code[:1] != b"\xe8"
+    begin = int(owner[5:], 16)
+    if jump and real == target and owner == row["inside_entry"].lower():
+        return ""
+    if real != row["real_target"].lower():
+        raise ValueError(f"Export artifact edge {version} {site} resolves to {real}, not {row['real_target']}")
+    if jump and seg == int(owner[:4], 16) and begin <= dest < begin + int(fn["body_bytes"]):
+        return ""  # The export wrapped a jump inside the caller 64 KiB into another segment.
+    if real not in index:
+        raise ValueError(f"Real target {real} of {version} {site} is not a function")
+    return real
 
 
 def classic_routine_blocks(version, image, index, records):
@@ -72,7 +129,7 @@ def classic_routine_blocks(version, image, index, records):
         if cursor != start + length:
             raise ValueError(f"Classic fragments do not span the recovered routine at {version} {entry}")
         canonical[entry] = dict(index[entry], body_bytes=str(length))
-    return canonical, jumps, parents
+    return fold_artifacts(version, canonical), jumps, parents
 
 
 def indirect_calls(records, version, image=None, index=None):
@@ -104,6 +161,7 @@ def indirect_calls(records, version, image=None, index=None):
 
 def classic_calls(folder, version, image, index, records, jumps, parents, dispatch):
     targets = indirect_calls(dispatch, version, image, index)
+    artifacts = export_artifacts(version)
     used = set()
     overrides = {(r["caller"], r["site"]): r for r in records if r["edition"] == version}
     if len(overrides) != sum(r["edition"] == version for r in records):
@@ -130,6 +188,13 @@ def classic_calls(folder, version, image, index, records, jumps, parents, dispat
             if target != row["runtime_target"] or target not in index:
                 raise ValueError(f"Incorrect Classic near-call target at {version} {site}")
             proof = "Original PUSH CS; CALL rel16, executed by " + row["comparison"]
+        if caller in artifacts:
+            caller = artifacts[caller]["inside_entry"].lower()
+        if target in artifacts:
+            owner = parents.get(caller, caller)
+            target = artifact_target(version, image, index, artifacts[target], owner, site, target)
+            if not target:
+                continue
         if not target:
             # Ghidra also exports software interrupts as unresolved call sites.
             fn = index[caller]

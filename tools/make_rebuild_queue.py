@@ -184,7 +184,9 @@ def main():
     allfuncs = tsv('functions.tsv')
     funcs = [r for r in allfuncs if r['family'] == FAMILY and r['edition'] == EDITION]
     out_path = os.path.join(RES, 'rebuild-queue.tsv')
-    prev = previous_queue(out_path)
+    # Export artifacts (research/export-artifacts.tsv) leave functions.tsv; their old queue rows go with them.
+    known = {r['entry'] for r in funcs}
+    prev = {e: r for e, r in previous_queue(out_path).items() if e in known}
     compiled = {r['entry']: r['compiled_name'] for r in funcs if r['compiled_name']}
     # Done rows keep their hand-written notes. A queue row whose function has since been compiled is done too.
     done = {e for e, r in prev.items() if r['status'] == 'done'} | {e for e in compiled if e in prev}

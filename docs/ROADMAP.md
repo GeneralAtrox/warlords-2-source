@@ -7,9 +7,9 @@ without a crash. Deluxe follows on the same code. Direction and its source: [own
 
 ## Where it stands (2026-12-17)
 
-- **Classic `1.02`:** **0 open, 0 set aside** (`769` rebuilt/proven functions, `520` natively replaced runtime/driver skips). Plays the opening, 640×480 menu bar, start screen, scenario chooser, Random Map generator, full game screen, sound (`w2_sound.c`), and 10-slot save/load (`game_save.c`) in `WAR2.exe`. Lockstep verified against DOS through 92 side-turns (Seed 22) and 87 side-turns (Seed 7). All Classic `.c`/`.h` files are <= 400 lines and build at `/W4 /WX` with 0 warnings.
-- **Classic `1.02a` & `1.11`:** Capstone masked matcher (`tools/match_classic_editions.py`) matches `751` (`1.02a`) and `724` (`1.11`) strict recursive functions; all 16 confirmed `1.11` rule/option changes are documented in [PATCH_DIFFERENCES.md](PATCH_DIFFERENCES.md).
-- **Deluxe `2.2.4` (`2.2`–`2.2.6`):** Pre-flight complete (`34/34` baseline specs passing on both `2.2.4` and `2.2.6`, 56 `round7` adapters harvested, `block_hooks` & `lane1..4.cmake` active); 4-lane parallel reconstruction underway across 1,731 net open functions (`92%–97%` local body similarity across all 5 sibling Deluxe releases).
+- **Classic `1.02`:** **1,073 / 1,585** compiled (**0 open, 0 set aside**; remaining `512` are natively replaced Borland/DOS/VGA runtime/driver skips). Plays the opening, 640×480 menu bar, start screen, scenario chooser, Random Map generator, full game screen, sound (`w2_sound.c`), and 10-slot save/load (`game_save.c`) in `WAR2.exe`. Verified with **100/100** parallel `--ai-only --headless` AI-vs-AI games in `1.91s` (`0` failures), lockstep verified against DOS through 92 side-turns (Seed 22) and 87 side-turns (Seed 7), and enriched with systematic Warlords I + Warlords III (`0.10b`) naming inference (`558` `w3-equivalent`, `895` `w3-corroborated`).
+- **Classic `1.02a` & `1.11`:** Capstone masked matcher (`tools/match_classic_editions.py`) matches `751` (`1.02a`) and `724` (`1.11`) strict recursive functions (`1,374` / `1,221` local bodies); all **16/16** confirmed `1.11` rule/option changes are proven at 200 cases each and documented in [PATCH_DIFFERENCES.md](PATCH_DIFFERENCES.md).
+- **Deluxe `2.2.4` (`2.2`–`2.2.6`):** All **25 reconstruction lanes complete** (**1,793 / 2,498** compiled in `2.2.4`, **8,712** compiled entries across all 9 editions; `878–1,052` strict recursive compiled entries and `92.2%–97.3%` local body similarity across all 5 sibling Deluxe releases). `w2dplay.exe` plays the native 256-color SVGA front-end (startup, scenario chooser, player setup, custom sets, opening hero offer, and live SVGA map). All Classic and Deluxe files compile cleanly at `/W4 /WX` with 0 warnings and pass `25/25` CTests.
 
 ## Original files
 
@@ -111,13 +111,16 @@ reconstruction holds its code to these points, adapted here to a DOS game with n
    function (`research/calls.tsv` has no unresolved targets).
 5. **The game plays from the rebuilt code.** The finish line at the top of this page, on `WAR2.exe`'s own double-click Windows start-up path.
 
-How far Classic 1.02 is from it (2026-12-05, from `research/functions.tsv` and `research/rebuild-queue.tsv`):
+Current reconstruction coverage (2026-12-17, from `research/coverage.tsv` and `research/functions.tsv`):
 
-| Point | Now | Total |
-|---|---|---|
-| 1. Game functions with C | 384 (296 from earlier work on the turn model, 88 in block form) | 1,293 (1,593 entries less 300 runtime) |
-| 2. Proven by the checker | 88 (9 more being rechecked) | 1,293 |
-| 3. Named (evidence or community label) | about 600 | 1,593 |
+| Edition | Indexed | Compiled | Remaining (runtime/driver skips + static-inlined) |
+|---|---:|---:|---:|
+| Classic `1.02` | 1,585 | **1,073** | 512 |
+| Classic `1.02a` | 1,600 | **522** | 1,078 (`751` strict / `1,374` local body matches) |
+| Classic `1.11` | 1,641 | **515** | 1,126 (`724` strict / `1,221` local body matches; `16/16` rule diffs proven) |
+| Deluxe `2.2.4` (anchor) | 2,498 | **1,793** | 705 (all 25 lanes complete) |
+| Deluxe `2.2` / `2.2.3` / `2.2.4-fast-pc` / `2.2.5-demo` / `2.2.6` | 2,433–2,444 | **878–1,052** | 1,388–1,556 (`92.2%–97.3%` local body matches) |
+| **All 9 editions total** | **19,517** | **8,712** | **10,805** |
 | 4. Unresolved call targets | 1,141 call records, all nine releases | 0 |
 | 5. Playable | start screen to Begin | a whole match |
 

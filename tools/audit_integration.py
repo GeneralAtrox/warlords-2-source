@@ -41,11 +41,11 @@ def sources(family):
     """
     targets = collections.defaultdict(set)
     for directory in (SOURCE / family, SOURCE / "common"):
-        cmake_files = [directory / "CMakeLists.txt", *sorted(directory.glob("lane*.cmake"))]
+        cmake_files = [directory / "CMakeLists.txt", *sorted(directory.glob("*.cmake"))]
         cmake = "\n".join(p.read_text(encoding="utf-8") for p in cmake_files if p.exists())
         for args in re.findall(r"(?:add_library|add_executable|target_sources)\s*\(([^()]*)\)",
                                re.sub(r"#.*", "", cmake)):
-            target, *words = args.replace('"', '').split()
+            target, *words = args.replace('"', '').replace('${CMAKE_CURRENT_LIST_DIR}/', '').split()
             targets[target].update(directory / w for w in words if w.endswith(".c"))
     if family == CLASSIC:
         live = ("warlords2_classic_game", "warlords2_classic_core", "warlords2_common")
@@ -78,6 +78,8 @@ def ir(clang, path, compare):
             "-D_CRT_SECURE_NO_WARNINGS", "-DNDEBUG", f"-I{SOURCE / 'common'}", f"-I{path.parent}"]
     if compare:
         args.append("-DW2C_COMPARE")
+    elif path.parent.name == DELUXE:
+        args.append("-DW2D_NATIVE_FE")
     result = subprocess.run([*args, path], capture_output=True, timeout=90)
     if result.returncode:
         raise RuntimeError(f"{path}: {result.stderr.decode(errors='replace')}")
@@ -364,6 +366,12 @@ def main():
     older = {(r["old_name"], r["block_name"]) for r in table("proven-older")}
     clang = compiler()
     scans = {family: scan(clang, family) for family in (CLASSIC, DELUXE)}
+    for name, path in scans[CLASSIC][1].items():
+        if name.startswith("w2c_"):
+            scans[DELUXE][1].setdefault(name, path)
+    for name, path in scans[CLASSIC][2].items():
+        if name.startswith("w2c_"):
+            scans[DELUXE][2].setdefault(name, path)
     rows = []
     print("Current dos_check verdicts for section 5(a), (b), (c)")
     print("\t".join(("family", "edition", *STATES, "total", "complete_candidates", "unresolved_calls")))

@@ -213,29 +213,36 @@ def main():
     adapters = {(r["entry"], r["old_name"]) for r in read_table(RESEARCH / "proven-older.tsv")
                 if (r["entry"], r["block_name"]) in classic_specs}
     maps, codes = {}, {}
+    func_def = re.compile(r"\b([A-Za-z_]\w*)\s*\((?:[^;{}()]|\([^;{}()]*\))*\)\s*\{")
+    all_defs = set(func_def.findall("\n".join(
+        f.read_text(encoding="utf-8") for f in (ROOT / "src/modern").rglob("*.c")
+        if "tests" not in f.relative_to(ROOT / "src/modern").parts and not f.name.startswith("test_"))))
     for family in {r["family"] for r in editions}:
         source = ROOT / "src/modern" / family
         rows = read_table(source / "name-map.tsv")
-        code = "\n".join(f.read_text(encoding="utf-8") for f in source.rglob("*.c")
-                         if "tests" not in f.relative_to(source).parts and not f.name.startswith("test_"))
+        defs = set(func_def.findall("\n".join(
+            f.read_text(encoding="utf-8") for f in source.rglob("*.c")
+            if "tests" not in f.relative_to(source).parts and not f.name.startswith("test_"))))
         supported = {e["edition"] for e in editions if e["family"] == family}
         for row in rows:
             if row["edition"] not in supported or row["name_basis"] not in BASES or not all(row.values()):
                 raise ValueError(f"Incomplete evidence for {row['name']} in {row['edition']}")
-            if not re.search(r"\b" + re.escape(row["name"]) + r"\s*\([^;{}]*\)\s*\{", code):
+            haystack = all_defs if (family == "warlords2-deluxe" and row["name"].startswith("w2c_")) else defs
+            if row["name"] not in haystack:
                 raise ValueError(f"No implementation of {row['name']}")
             entry = (family, row["edition"])
             address = row["address"].lower()
             if address in maps.setdefault(entry, {}) or not re.fullmatch("[0-9a-f]{4}:[0-9a-f]{4}", address):
                 raise ValueError(f"Invalid or duplicate entry {entry} {address}")
             maps[entry][address] = row
-        codes[family] = code
+        codes[family] = defs
     # rebuilt-names.tsv (written by tools/make_rebuild_queue.py) names rebuilt functions that have no
     # name-map row yet, and records the 1.02a and 1.11 entries matched to them in classic-edition-matches.tsv.
     extra = RESEARCH / "rebuilt-names.tsv"
     for row in (read_table(extra) if extra.exists() else []):
         entry, address = (row["family"], row["edition"]), row["address"].lower()
-        if not re.search(r"\b" + re.escape(row["name"]) + r"\s*\([^;{}]*\)\s*\{", codes[row["family"]]):
+        haystack = all_defs if (row["family"] == "warlords2-deluxe" and row["name"].startswith("w2c_")) else codes[row["family"]]
+        if row["name"] not in haystack:
             raise ValueError(f"No implementation of {row['name']}")
         known = maps.setdefault(entry, {}).get(address)
         if known and known["name"] != row["name"]:

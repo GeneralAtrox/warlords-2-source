@@ -75,3 +75,10 @@ Compiled from SSG's official `READ.ME` version history, `.RTPatch` logs, and bin
 | **`2.2.4-fast-pc`** | **2-byte community/fast-CPU patch** (`f7 f1` `div cx` → `90 90` `nop; nop`) in Borland/Fastgraph timing calibration (`W2.EXE` file offset `0x21926`, and matching 2-byte patches in `CONVERT.EXE`, `INSTALL.EXE`, `W2DS.EXE`, `W2GEO.EXE`, `W2TERR.EXE`, `WARSCEN.EXE`) to prevent `Runtime error 200` divide-by-zero on fast CPUs. Every other instruction in `W2.EXE` matches `2.2.4` (`2,426` local matches). |
 | **`2.2.5-demo`** | `2,433` indexed functions (`2,300` local body matches with `2.2.4`). Official `2.2.5` changes: added `-nv` (disable VESA) and `-ncd` (ignore CD) switches, removed `/Y` from `INSPROB.BAT`, fixed army upkeep display at turn start, and fixed `CONVERT.EXE` ground items & movement-path graphics. |
 | **`2.2.6` (Retail)** | `2,444` indexed functions (`2,333` local body matches / `1,399` strict with `2.2.4`). Shifts `DGROUP` by `+0x90` relative to `2.2.4` (`abs:4ba8` → `abs:4a4b`, `abs:3dc1` → `abs:3c64`, `abs:397d` → `abs:3820`), handled automatically via `segref:`/`ref:` in [research/check-specs-deluxe.tsv](../research/check-specs-deluxe.tsv). |
+
+---
+
+## 5. Verification Coverage Across All Nine Editions (`2026-12-17`)
+
+- **Classic `1.11` rule proofs:** All **16/16** `1.11` behavioral differences listed in Section 2 match DOS `1.11` at 200 randomized cases each in [research/check-specs.tsv](../research/check-specs.tsv).
+- **Compiled coverage ([research/coverage.tsv](../research/coverage.tsv)):** **8,712** compiled entries across **19,517** indexed function entries (`81,794` original call records) — `1,073` in Classic `1.02`, `522` in `1.02a`, `515` in `1.11`, `1,793` in Deluxe `2.2.4`, and `878–1,052` strict recursive propagated entries in each of the five sibling Deluxe releases (`2.2`, `2.2.3`, `2.2.4-fast-pc`, `2.2.5-demo`, `2.2.6`).

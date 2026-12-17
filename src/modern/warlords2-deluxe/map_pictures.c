@@ -80,7 +80,7 @@ void w2d_drawMapArmyStack(const W2DMapPainter *p, int16_t dest, int16_t side, in
         p->fill(p->context, dest, x, y, x, y + 39, 99);
         p->fill(p->context, dest, x + 2, y, x + 2, y + 39, 99);
     } else {
-        for (int i = 0; i < 3; ++i)
+        for (int16_t i = 0; i < 3; ++i)
             p->fill(p->context, dest, x + i, y, x + i, y + 40, i == 1 ? 102 : 99);
     }
     p->overlay(p->context, sheet, (unit % 16) * 32, (unit / 16) * 30, 32, 29, dest, x + 8, y + 7);
@@ -160,19 +160,19 @@ W2DMapPainter w2d_mapPicturePainter(W2DMapPictures *pictures)
 static void composite_cities(W2DMapPictures *pictures)
 {
     static const int cells[] = {14, 14, 4, 4, 16, 16};
-    for (int strip = 0; strip < 6; ++strip)
-        for (int x = 0; x < cells[strip]; ++x)
+    for (int16_t strip = 0; strip < 6; ++strip)
+        for (int16_t x = 0; x < cells[strip]; ++x)
             copy_picture(pictures, 133, 600, 0, 40, 40, 138 + strip, 40*x, 0);
-    for (int row = 0; row < 2; ++row)
+    for (int16_t row = 0; row < 2; ++row)
         overlay_picture(pictures, 166, 0, 40*row, 80, 40, 138 + row, 0, 0);
-    for (int part = 0; part < 4; ++part)
-        for (int row = 0; row < 2; ++row)
+    for (int16_t part = 0; part < 4; ++part)
+        for (int16_t row = 0; row < 2; ++row)
             overlay_picture(pictures, 164, 160*part, 40*row, 160, 40,
                             (part == 3 ? 140 : 138) + row, part == 3 ? 0 : 80 + 160*part, 0);
-    for (int part = 0; part < 4; ++part)
-        for (int row = 0; row < 2; ++row)
+    for (int16_t part = 0; part < 4; ++part)
+        for (int16_t row = 0; row < 2; ++row)
             overlay_picture(pictures, 165, 160*part, 40*row, 160, 40, 142 + row, 160*part, 0);
-    for (int side = 0; side < 8; ++side)
+    for (int16_t side = 0; side < 8; ++side)
         copy_picture(pictures, 166, 80 + 40*(side % 4), 40*(side / 4), 40, 40, 145, 192 + 48*side, 0);
 }
 
@@ -189,7 +189,7 @@ static int open_picture(W2DMapPictures *bank, int id, int width, int height, FIL
     uint8_t *pixels = (uint8_t *)calloc(size, 1);
     int ok = pixels != NULL;
     if (file) {
-        ok = ok && w2d_fg_readpcx(file, pixels, size, width, height) == 0;
+        ok = ok && w2d_fg_readpcx(file, pixels, size, (uint16_t)width, (uint16_t)height) == 0;
         fclose(file);
     }
     if (ok) {

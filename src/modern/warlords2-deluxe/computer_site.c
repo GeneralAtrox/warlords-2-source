@@ -91,7 +91,7 @@ int w2d_consultComputerSage(W2DSavedCitySession *s, int16_t hero_id, int16_t sit
     W2DArmy *hero=s->map.armies+hero_id;
     W2DPoint at=hero->position;
     unsigned tile=2u*(112u*at.y+at.x)+1;
-    int side=s->world.side, name=hero->bytes8to11[2];
+    int16_t side=s->world.side, name=hero->bytes8to11[2];
     if (name>=40 || w2d_savedWord(p->state+0x124)) return 0;
     for (int i=0; i<s->map.ruin_count; ++i) {
         const uint8_t *ruin=p->state+0x811+31*i;
@@ -123,7 +123,7 @@ static void lose_hero_to_guardian(W2DSavedCitySession *s, int hero_id, uint32_t 
 {
     W2DSavedPlayer *p=s->player;
     W2DArmy *hero=s->map.armies+hero_id;
-    int side=s->world.side;
+    int16_t side=s->world.side;
     int16_t packed_location=(int16_t)((uint8_t)hero->position.x+(uint16_t)((uint16_t)hero->position.y<<8));
     const char *name=(const char *)p->state+0x223+20*hero->bytes8to11[2];
     w2d_awardHeroExperience(p->state,hero,3);
@@ -159,10 +159,10 @@ int w2d_searchGoldSite(W2DSavedCitySession *s, int16_t hero_id, int16_t site)
         }
         ruin[26]=0;
     }
-    int grade=w2d_savedWord(ruin+27) ? 1000 : 500;
+    int16_t grade=w2d_savedWord(ruin+27) ? 1000 : 500;
     int amount=w2d_xDice(&seed,3,grade,grade);
     p->seed=seed;
-    int side=s->world.side;
+    int16_t side=s->world.side;
     add_site_gold(s,amount);
     s->map.tiles[tile]|=64;
     w2d_awardHeroExperience(p->state,hero,3);
@@ -272,7 +272,7 @@ static int assign_hero_party(W2DSavedCitySession *s, W2DArmy *hero, int task, in
             }
         }
     } else {
-        unsigned current_task = hero->bytes14to17[0] & 0x7f;
+        int current_task = hero->bytes14to17[0] & 0x7f;
         for (int i = map->army_count; i-- > 0 && n < 8;) {
             W2DArmy *a = map->armies + i;
             if (a->position.x == hero->position.x && a->position.y == hero->position.y &&

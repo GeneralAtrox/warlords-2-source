@@ -61,9 +61,9 @@ static void sweep(W2DScanState *s, W2DMovementFrame *frame, const W2DMove *move,
 {
     /* Reverse loops first decrement the original high bound, then apply the clip. */
     int x0 = greater(s->active.low.x, s->limit.low.x);
-    int x1 = lesser(s->active.high.x - reverse_x, s->limit.high.x);
+    int x1 = lesser((int16_t)(s->active.high.x - reverse_x), s->limit.high.x);
     int y0 = greater(s->active.low.y, s->limit.low.y);
-    int y1 = lesser(s->active.high.y - reverse_y, s->limit.high.y);
+    int y1 = lesser((int16_t)(s->active.high.y - reverse_y), s->limit.high.y);
     if (x0 > x1 || y0 > y1) return;
     for (int x = reverse_x ? x1 : x0; x >= x0 && x <= x1; x += reverse_x ? -1 : 1)
         for (int y = reverse_y ? y1 : y0; y >= y0 && y <= y1; y += reverse_y ? -1 : 1)

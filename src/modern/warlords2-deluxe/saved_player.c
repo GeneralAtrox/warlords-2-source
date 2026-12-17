@@ -233,9 +233,9 @@ void w2d_prepareGroupMovement(W2DSavedCitySession *s, int n)
     o->group_count = (int16_t)n;
     s->map.group_mode = n > 1;
     o->status = special ? 0 : (flying_item || all_fly || (hero_or_wings && free_wings) ? 2 : 1);
-    o->bonus = ship             ? (8 | (unmounted ? 32 : 0))
-               : o->status == 1 ? ((unmounted ? 32 : 0) | terrain1 | (terrain2 << 1))
-                                : 0;
+    o->bonus = (int16_t)(ship ? (8 | (unmounted ? 32 : 0))
+                         : o->status == 1 ? ((unmounted ? 32 : 0) | terrain1 | (terrain2 << 1))
+                                          : 0);
 }
 
 int w2d_selectArmyGroup(W2DSavedCitySession *s, int16_t index)

@@ -16,8 +16,8 @@ void w2d_tutorialArmyPosition(W2DSavedCitySession *s)
     if (!army || !w2d_savedWord(p->state + 0x12e)) return;
     if (army->position.x < 0 || army->position.x >= 112 || army->position.y < 0 || army->position.y >= 156) return;
     if (!(p->state[0x134] & 16)) {
-        for (int y = -1; y <= 1; ++y) {
-            for (int x = -1; x <= 1; ++x) {
+        for (int16_t y = -1; y <= 1; ++y) {
+            for (int16_t x = -1; x <= 1; ++x) {
                 if (!x && !y) continue;
                 int city = w2d_getCityAt(s->game.movement_cities,s->game.city_count,
                                          army->position.x + x,army->position.y + y);

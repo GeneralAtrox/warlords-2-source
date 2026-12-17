@@ -1,4 +1,5 @@
-add_library(warlords2_deluxe_objects OBJECT map_display.c map_pictures.c palette_cycle.c picture.c deluxe.c movement.c search.c legality.c army.c orders.c combat.c assault.c victory.c production.c saved_city.c saved_player.c saved_turn.c scenario.c scenario_world.c scenario_garrison.c first_turn.c tutorial.c local_battle.c strategy.c computer_site.c computer_hero.c computer_cities.c computer_neutral.c computer_assault.c pilot_dx.c pilot_dy.c pilot_dm.c)
+add_library(warlords2_deluxe_objects OBJECT map_display.c map_pictures.c palette_cycle.c picture.c deluxe.c movement.c search.c legality.c army.c orders.c combat.c assault.c victory.c production.c saved_city.c saved_player.c saved_turn.c scenario.c scenario_world.c scenario_garrison.c first_turn.c tutorial.c local_battle.c strategy.c computer_site.c computer_hero.c computer_cities.c computer_neutral.c computer_assault.c pilot_dx.c pilot_dy.c pilot_dm.c
+    block_hooks.c army_install.c battle_casualties.c saved_end_turn.c computer_hero_orders.c)
 set_target_properties(warlords2_deluxe_objects PROPERTIES POSITION_INDEPENDENT_CODE ON)
 add_library(warlords2_deluxe_core STATIC $<TARGET_OBJECTS:warlords2_deluxe_objects>)
 target_include_directories(warlords2_deluxe_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -47,12 +48,33 @@ if(BUILD_TESTING)
     add_executable(warlords2_deluxe_scenario_test test_scenario.c)
     target_link_libraries(warlords2_deluxe_scenario_test PRIVATE warlords2_deluxe_core)
     add_test(NAME warlords2_deluxe_scenario COMMAND warlords2_deluxe_scenario_test)
-    # The original-program comparison loads the same compiled objects via ctypes.
     if(NOT CMAKE_SYSTEM_NAME STREQUAL "DOS")
-        add_library(warlords2_deluxe_probe SHARED $<TARGET_OBJECTS:warlords2_deluxe_objects>)
-        set_target_properties(warlords2_deluxe_probe PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
-        if(UNIX)
-            target_link_libraries(warlords2_deluxe_probe PRIVATE m)
-        endif()
+        # Recompile the game sources with callee and allocation hooks enabled.
+        add_library(warlords2_deluxe_compare SHARED EXCLUDE_FROM_ALL
+                    $<TARGET_PROPERTY:warlords2_deluxe_objects,SOURCES>)
+        add_library(warlords2_deluxe_probe SHARED
+                    $<TARGET_PROPERTY:warlords2_deluxe_objects,SOURCES>)
+        foreach(dll IN ITEMS warlords2_deluxe_compare warlords2_deluxe_probe)
+            set_target_properties(${dll} PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
+            target_compile_definitions(${dll} PRIVATE W2C_COMPARE
+                                       $<TARGET_PROPERTY:warlords2_deluxe_objects,COMPILE_DEFINITIONS>)
+            if(UNIX)
+                target_link_libraries(${dll} PRIVATE m)
+            endif()
+        endforeach()
     endif()
+endif()
+
+# Keep lane source lists literal for dos_check's direct MSVC build.
+include("${CMAKE_CURRENT_SOURCE_DIR}/lane1.cmake" OPTIONAL)
+include("${CMAKE_CURRENT_SOURCE_DIR}/lane2.cmake" OPTIONAL)
+include("${CMAKE_CURRENT_SOURCE_DIR}/lane3.cmake" OPTIONAL)
+include("${CMAKE_CURRENT_SOURCE_DIR}/lane4.cmake" OPTIONAL)
+
+if(MSVC)
+    get_property(deluxe_targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+    foreach(target IN LISTS deluxe_targets)
+        target_compile_definitions(${target} PRIVATE _CRT_SECURE_NO_WARNINGS)
+        target_compile_options(${target} PRIVATE /W4 /WX)
+    endforeach()
 endif()

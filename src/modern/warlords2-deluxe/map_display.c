@@ -139,8 +139,8 @@ void w2d_drawMapDisplay(const W2DMapDisplay *display, int hidden_map, const W2DM
 {
     DisplayCell dirty[W2D_VIEW_TILES * W2D_VIEW_TILES];
     unsigned count = 0;
-    for (int x = 0; x < W2D_VIEW_TILES; ++x) {
-        for (int y = 0; y < W2D_VIEW_TILES; ++y) {
+    for (int16_t x = 0; x < W2D_VIEW_TILES; ++x) {
+        for (int16_t y = 0; y < W2D_VIEW_TILES; ++y) {
             const uint8_t *square = display->squares[x][y];
             if (!(square[0] & 1)) continue;
             if ((square[4] & 31) == 14) {
@@ -152,7 +152,7 @@ void w2d_drawMapDisplay(const W2DMapDisplay *display, int hidden_map, const W2DM
         }
     }
     for (unsigned i = 0; i < count; ++i) {
-        int x = dirty[i].x, y = dirty[i].y;
+        int16_t x = dirty[i].x, y = dirty[i].y;
         const uint8_t *square = display->squares[x][y];
         int16_t tile = (int16_t)((square[0] >> 2) | ((square[1] & 3) << 6));
         w2d_drawTerrainTile(painter->copy,painter->context,tile,146+y,40*x,0);
@@ -160,24 +160,24 @@ void w2d_drawMapDisplay(const W2DMapDisplay *display, int hidden_map, const W2DM
     /* Every cell of one layer is drawn before the next layer starts. */
     if (display->layers[0] & 8) {
         for (unsigned i = 0; i < count; ++i) {
-            int x = dirty[i].x, y = dirty[i].y;
+            int16_t x = dirty[i].x, y = dirty[i].y;
             const uint8_t *square = display->squares[x][y];
             if (square[4] & 0x20) {
-                int road = (square[4] >> 6) | ((square[5] & 7) << 2);
+                int16_t road = (square[4] >> 6) | ((square[5] & 7) << 2);
                 painter->overlay(painter->context,144+road/13,48*(road%13),0,40,40,146+y,40*x,0);
             }
         }
     }
     if (display->layers[0] & 0x10) {
         for (unsigned i = 0; i < count; ++i) {
-            int x = dirty[i].x, y = dirty[i].y;
+            int16_t x = dirty[i].x, y = dirty[i].y;
             if (display->squares[x][y][3] & 0x20)
                 painter->overlay(painter->context,141,360,0,40,40,146+y,40*x,0);
         }
     }
     if (display->layers[0] & 4) {
         for (unsigned i = 0; i < count; ++i) {
-            int x = dirty[i].x, y = dirty[i].y;
+            int16_t x = dirty[i].x, y = dirty[i].y;
             const uint8_t *square = display->squares[x][y];
             if (square[5] & 8)
                 painter->overlay(painter->context,145,192+48*(square[2] >> 4),0,40,40,146+y,40*x,0);
@@ -185,24 +185,24 @@ void w2d_drawMapDisplay(const W2DMapDisplay *display, int hidden_map, const W2DM
     }
     if (display->layers[0] & 0x20) {
         for (unsigned i = 0; i < count; ++i) {
-            int x = dirty[i].x, y = dirty[i].y;
+            int16_t x = dirty[i].x, y = dirty[i].y;
             if (display->squares[x][y][3] & 0x40)
                 painter->overlay(painter->context,131,464,32,30,22,146+y,40*x+5,18);
         }
     }
-    for (int side = 0; side < 9; ++side) {
+    for (int16_t side = 0; side < 9; ++side) {
         if (!display->army_sides[side]) continue;
         for (unsigned i = 0; i < count; ++i) {
-            int x = dirty[i].x, y = dirty[i].y;
+            int16_t x = dirty[i].x, y = dirty[i].y;
             const uint8_t *square = display->squares[x][y];
-            int number = (square[1] >> 7) | ((square[2] & 15) << 1);
+            int16_t number = (square[1] >> 7) | ((square[2] & 15) << 1);
             if (number && (square[2] >> 4) == side && (!(square[5] & 8) || (square[6] & 0x10)))
                 painter->army(painter->context,146+y,side,(square[1] >> 2) & 31,number,x,0);
         }
     }
     if (display->layers[0] & 0x80) {
         for (unsigned i = 0; i < count; ++i) {
-            int x = dirty[i].x, y = dirty[i].y;
+            int16_t x = dirty[i].x, y = dirty[i].y;
             unsigned step = display->squares[x][y][5] & 0x30;
             if (step)
                 painter->overlay(painter->context,131,496,step == 0x10 ? 31 : 48,16,14,146+y,40*x+16,13);
@@ -216,10 +216,10 @@ void w2d_drawMapDisplay(const W2DMapDisplay *display, int hidden_map, const W2DM
     }
     if (hidden_map) {
         for (unsigned i = 0; i < count; ++i) {
-            int x = dirty[i].x, y = dirty[i].y;
+            int16_t x = dirty[i].x, y = dirty[i].y;
             const uint8_t *square = display->squares[x][y];
             if (square[3] & 0x80) {
-                int fog = square[4] & 31;
+                int16_t fog = square[4] & 31;
                 painter->overlay(painter->context,112,48*(fog%7),41*(fog/7),40,40,146+y,40*x,0);
             }
         }

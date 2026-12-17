@@ -61,7 +61,7 @@ static void check_ruin_diplomacy(W2DArmyOrders *o, W2DPoint at, unsigned tile,
                                  int owner, int terrain_class, uint8_t *tail)
 {
     W2DArmyMap *map = o->map;
-    int side = map->finder->world.side;
+    int16_t side = map->finder->world.side;
     if (owner == 0 || owner == side || owner == 15 || o->player_levels[side] != 1 ||
         o->player_modes[side] != 2 || (o->relations[side*8+owner] & 3) ||
         terrain_class != 11 || o->player_levels[owner] != 0) return;
@@ -76,7 +76,7 @@ static void check_ruin_diplomacy(W2DArmyOrders *o, W2DPoint at, unsigned tile,
 
 static int16_t spend(int16_t points, int cost)
 {
-    return points < cost ? 0 : points - cost;
+    return points < cost ? 0 : (int16_t)(points - cost);
 }
 
 int16_t w2d_executeArmyRoute(W2DArmyOrders *o, const W2DMove *move)

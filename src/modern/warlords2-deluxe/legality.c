@@ -27,9 +27,9 @@ void w2d_resetLegal(W2DPathfinder *state, const W2DMove *move, int16_t setup)
         if (city->owner == world->side) continue;
         if (city_target && city->position.x <= move->to.x && move->to.x <= city->position.x + 1 &&
                            city->position.y <= move->to.y && move->to.y <= city->position.y + 1)
-            w2d_resetCity(state, i - 1, setup);
+            w2d_resetCity(state, (int16_t)(i - 1), setup);
         if (world->computer_controlled && city->owner == 15 && move->status == 1)
-            w2d_resetCity(state, i - 1, setup);
+            w2d_resetCity(state, (int16_t)(i - 1), setup);
     }
     world->legality_set = setup;
 }
@@ -77,7 +77,7 @@ void w2d_setTerrain(W2DPathfinder *state, int16_t player, int16_t forced)
                 case 5: value |= 48; break;
                 case 10:
                     if ((owner_port & 15) != player) value = 0;
-                    if (w2d_inPortCity(&state->table, x, y)) value |= 8;
+                    if (w2d_inPortCity(&state->table, (int16_t)x, (int16_t)y)) value |= 8;
                     value |= 144;
                     break;
                 default: value |= 16; break;

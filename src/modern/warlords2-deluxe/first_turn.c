@@ -149,7 +149,7 @@ static int recruit_hero(W2DSavedCitySession *s, W2DPoint *arrival)
 {
     W2DSavedPlayer *p = s->player;
     uint8_t *g = p->state;
-    int side = s->world.side, slot = 0, city = p->hero_city;
+    int16_t side = s->world.side, slot = 0, city = p->hero_city;
     while (slot < 40 && w2d_savedWord(g + 0x543 + 2*slot)) ++slot;
     int16_t id = 0;
     while (id < s->production.capacity && s->map.armies[id].owner != -1) ++id;

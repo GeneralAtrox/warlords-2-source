@@ -5,11 +5,27 @@
 
 int w2d_startWorld(const char *install, W2DScenario *s, W2DSavedCitySession *session, uint32_t seed, int console);
 int w2d_newScenario(const char *install, const char *folder, W2DSavedCitySession *session, uint32_t seed);
+int w2d_isAiOnlyRequest(int argc, char **argv);
+int w2d_runAiOnly(int argc, char **argv);
+int w2d_stepComputerTurn(W2DSavedCitySession *s, const char *install);
 
 #ifdef _WIN32
 #include "w2_screen.h"
 #include "dlane10_setup.h"
 #include "map_pictures.h"
+
+typedef struct {
+    W2DSavedCitySession *session;
+    W2DPoint *center;
+    void (*redraw)(void *ctx, W2DPoint target);
+    int (*frame)(void *ctx);
+    void (*blit_present)(void *ctx);
+    void (*status)(void *ctx, const char *msg, const W2DArmy *a);
+    void *ctx;
+} W2DFeGameHost;
+
+int fe_handleGameKey(const W2DFeGameHost *h, int key);
+void fe_handleGameClick(const W2DFeGameHost *h, W2DPoint pos, int right_click);
 
 enum { FE_START, FE_SCENARIO, FE_SETUP, FE_SETS, FE_MAP, FE_EXIT };
 enum { ARMY_SET, CITY_SET, SHIELD_SET, TERRAIN_SET, SET_COUNT };

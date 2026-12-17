@@ -161,6 +161,7 @@ static void show_conquest_choices(W2DVictory *victory)
 int main(int argc, char **argv)
 {
 #ifdef _WIN32
+    if (w2d_isAiOnlyRequest(argc, argv)) return w2d_runAiOnly(argc, argv);
     if (w2d_frontRequest(argc, argv)) return w2d_runFrontEnd(argc, argv);
 #endif
     static W2DSavedCitySession s;

@@ -1,6 +1,6 @@
 # Warlords II Deluxe DOS
 
-The C99 library reconstructs **1,793** routines in Deluxe `2.2.4` (all 25 reconstruction lanes complete) and propagates `878–1,052` strict recursive matches across Deluxe `2.2`, `2.2.3`, `2.2.4-fast-pc`, `2.2.5-demo`, and `2.2.6` (`92.2%–97.3%` local body similarity). The [name map](name-map.tsv) records `2,913` edition-specific entries with segmented addresses, naming evidence, and verification notes, and `w2dplay.exe` runs the native 256-color SVGA front-end (startup, scenario chooser, player setup, custom sets, hero offer, and live SVGA map). Segmented addresses use Ghidra load segment `1000h`.
+The C99 library reconstructs **1,793** routines in Deluxe `2.2.4` (all 25 reconstruction lanes complete) and propagates `878–1,052` strict recursive matches across Deluxe `2.2`, `2.2.3`, `2.2.4-fast-pc`, `2.2.5-demo`, and `2.2.6` (`92.2%–97.3%` local body similarity). The [name map](name-map.tsv) records `2,913` edition-specific entries with segmented addresses, naming evidence, and verification notes. `w2dplay.exe` runs the native 256-color SVGA front-end and full interactive in-game loop (startup, scenario chooser, player setup, custom sets, hero offers, city production, combat/conquest modals, empire status, end-turn AI progression, and victory dialog) and supports `--ai-only --headless` batch testing (**100/100** passed in `0.28s`). Segmented addresses use Ghidra load segment `1000h`.
 
 ## Movement and gameplay
 

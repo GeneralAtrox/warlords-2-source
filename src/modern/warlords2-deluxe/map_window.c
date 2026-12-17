@@ -162,21 +162,15 @@ static void order_square(HWND window, BoardWindow *b, W2DPoint pos, int move)
 static LRESULT CALLBACK map_proc(HWND window, UINT msg, WPARAM key, LPARAM arg)
 {
     BoardWindow *b = (BoardWindow *)GetWindowLongPtr(window, GWLP_USERDATA);
-    if (msg == WM_NCCREATE) {
-        b = ((CREATESTRUCT *)arg)->lpCreateParams;
-        SetWindowLongPtr(window, GWLP_USERDATA, (LONG_PTR)b);
-    }
+    if (msg == WM_NCCREATE) { b = ((CREATESTRUCT *)arg)->lpCreateParams; SetWindowLongPtr(window, GWLP_USERDATA, (LONG_PTR)b); }
     if (!b) return DefWindowProc(window, msg, key, arg);
     switch (msg) {
     case WM_TIMER:
         if (key == 1 && w2d_xUpdateColorCycle(&b->cycles, &b->pictures.palette, bios_ticks_today())) {
-            set_display_colors(b);
-            InvalidateRect(window, NULL, FALSE);
+            set_display_colors(b); InvalidateRect(window, NULL, FALSE);
         }
         return 0;
-    case WM_DESTROY:
-        PostThreadMessage(GetCurrentThreadId(), WM_NULL, 0, 0);
-        return 0;
+    case WM_DESTROY: PostThreadMessage(GetCurrentThreadId(), WM_NULL, 0, 0); return 0;
     case WM_PAINT: {
         PAINTSTRUCT ps;
         HDC dc = BeginPaint(window, &ps);
@@ -302,7 +296,7 @@ static int map_frame(BoardWindow *b)
              fe.scenario.title, s->turn, (char *)s->player->state + s->world.side*20, s->game.gold[s->world.side]);
     fe_text(0, 0, 640, info, 0);
     fe_rect(18, 440, 351, 22, 0);
-    fe_text(18, 442, 351, "Arrows   Pan      Left   Select      Right   Move", 95);
+    fe_text(18, 442, 351, "N:Next  C:City  D:Status  E:End  L:Sel  R:Move", 95);
     fe_rect(404, 374, 215, 56, 0);
     fe_text(404, 380, 215, fe.scenario.title, 95);
     fe_text(404, 403, 215, s->player->turn_dialog ? "Opening hero" : "Esc   Exit", 255);
@@ -316,36 +310,41 @@ static int map_frame(BoardWindow *b)
     return 1;
 }
 
+static void host_redraw(void *ctx, W2DPoint target) { redraw((BoardWindow *)ctx, target); }
+static int host_frame(void *ctx) { return map_frame((BoardWindow *)ctx); }
+static void host_blit(void *ctx) {
+    BoardWindow *b = (BoardWindow *)ctx;
+    fe_blit(b->frame, BOARD_SIZE, 16, 30, BOARD_SIZE, BOARD_SIZE);
+    w2d_xSetPalette(&b->pictures.palette.colors[0][0]);
+}
+static void host_status(void *ctx, const char *msg, const W2DArmy *a) { set_caption(NULL, (BoardWindow *)ctx, msg, a); }
+
 static int map_loop(BoardWindow *b)
 {
+    W2DFeGameHost host = {b->session, &b->center, host_redraw, host_frame, host_blit, host_status, b};
     for (;;) {
-        fe_blit(b->frame, BOARD_SIZE, 16, 30, BOARD_SIZE, BOARD_SIZE);
-        w2d_xSetPalette(&b->pictures.palette.colors[0][0]);
+        host_blit(b);
         w2_screenPresent(fe.screen);
         if (w2_screenHeadless(fe.screen)) {
-            unsigned colors = 0;
-            uint8_t used[256] = {0};
+            unsigned colors = 0; uint8_t used[256] = {0};
             for (size_t i = 0; i < sizeof(b->frame); ++i) used[b->frame[i]] = 1;
             for (int i = 0; i < 256; ++i) colors += used[i];
             printf("Deluxe %s: 640x480 indexed, 256 colors, %u map indices at %d,%d.\n",
                    fe.scenario.prefix, colors, b->center.x, b->center.y);
             return colors > 1 && !fe.failed && fe_shot("map");
         }
-        W2Event e;
-        W2EventType type = w2_screenNextEvent(fe.screen, &e);
+        W2Event e; W2EventType type = w2_screenNextEvent(fe.screen, &e);
         if (type == W2_EVENT_CLOSED || e.key == 27 || e.key == 17) return 1;
-        if (type == W2_EVENT_KEY) {
+        if (type == W2_EVENT_KEY && !fe_handleGameKey(&host, e.key)) {
             W2DPoint p = b->center;
-            if (e.key == W2_KEY_LEFT) --p.x;
-            if (e.key == W2_KEY_RIGHT) ++p.x;
-            if (e.key == W2_KEY_UP) --p.y;
-            if (e.key == W2_KEY_DOWN) ++p.y;
+            if (e.key == W2_KEY_LEFT) --p.x; else if (e.key == W2_KEY_RIGHT) ++p.x;
+            else if (e.key == W2_KEY_UP) --p.y; else if (e.key == W2_KEY_DOWN) ++p.y;
             redraw(b, p);
         } else if ((type == W2_EVENT_LEFT_DOWN || type == W2_EVENT_RIGHT_DOWN) &&
                    e.x >= 16 && e.x < 376 && e.y >= 30 && e.y < 390) {
             W2DPoint p = {(int16_t)(b->view.bounds.low.x + (e.x-16)/40),
                           (int16_t)(b->view.bounds.low.y + (e.y-30)/40)};
-            order_square(NULL, b, p, type == W2_EVENT_RIGHT_DOWN);
+            fe_handleGameClick(&host, p, type == W2_EVENT_RIGHT_DOWN);
         } else if (type == W2_EVENT_NONE) {
             w2_screenWaitUntil(fe.screen, w2_screenMillis(fe.screen) + 20);
             w2d_xUpdateColorCycle(&b->cycles, &b->pictures.palette, bios_ticks_today());

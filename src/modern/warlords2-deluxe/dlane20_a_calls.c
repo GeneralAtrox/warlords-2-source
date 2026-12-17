@@ -1,0 +1,16 @@
+#include "dlane20_a_calls.h"
+
+W2D_CALLEE_HOOK(void, w2d_l20_a_format, (uint8_t *a, uint32_t b, uint32_t c))
+W2D_CALLEE_HOOK(void, w2d_l20_a_sendRaze, (int16_t a, int16_t b))
+W2D_CALLEE_HOOK(void, w2d_l20_a_popupBody, (int16_t a, int16_t b, int16_t c, int16_t d, int16_t e, int16_t f, int16_t g))
+W2D_CALLEE_HOOK(void, w2d_l20_a_infoMode, (void))
+W2D_CALLEE_HOOK(void, w2d_l20_a_refreshCities, (void))
+W2D_CALLEE_HOOK(void, w2d_l20_a_treasury, (void))
+W2D_CALLEE_HOOK(void, w2d_l20_a_countCities, (void))
+W2D_CALLEE_HOOK(void, w2d_l20_a_lockUnits, (void))
+W2D_CALLEE_HOOK(void, w2d_l20_a_unlockUnits, (void))
+W2D_CALLEE_HOOK(void, w2d_l20_a_razeRedraw, (int16_t a, int16_t b))
+W2D_CALLEE_HOOK(void, w2d_l20_a_razeMap, (int16_t a, int16_t b))
+W2D_CALLEE_HOOK(void, w2d_l20_a_strategicMap, (int16_t a, int16_t b, int16_t c, int16_t d))
+W2D_CALLEE_HOOK(void, w2d_l20_a_redrawMap, (void))
+W2D_CALLEE_HOOK(uint8_t, w2d_l20_a_confirm, (uint32_t a, uint32_t b, uint32_t c, const uint8_t *d, uint32_t e))

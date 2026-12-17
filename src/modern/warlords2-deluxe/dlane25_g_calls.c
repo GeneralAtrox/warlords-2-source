@@ -1,0 +1,18 @@
+#include "dlane25_g_calls.h"
+
+W2D_CALLEE_HOOK(void, w2d_l25_g_paintRect, (int16_t a, int16_t b, int16_t c, int16_t d))
+W2D_CALLEE_HOOK(int16_t, w2d_l25_g_fileRead, (int16_t a, uint8_t *b, uint16_t nb))
+W2D_CALLEE_HOOK(void, w2d_l25_g_fileSeek, (int16_t a, uint32_t b, int16_t c))
+W2D_CALLEE_HOOK(void, w2d_l25_g_drawText, (int16_t a, int16_t b, const uint8_t *c))
+W2D_CALLEE_HOOK(void, w2d_l25_g_setFont, (int16_t a, int16_t b, int16_t c, int16_t d, int16_t e))
+W2D_CALLEE_HOOK(int16_t, w2d_l25_g_textWidth, (const uint8_t *a, int16_t b))
+W2D_CALLEE_HOOK(int16_t, w2d_l25_g_textHeight, (uint32_t a, int16_t b))
+W2D_CALLEE_HOOK(void, w2d_l25_g_restoreRect, (int16_t a, int16_t b, int16_t c, int16_t d))
+W2D_CALLEE_HOOK(void, w2d_l25_g_clearLines, (const uint8_t *a))
+W2D_CALLEE_HOOK(void, w2d_l25_g_startPage, (const uint8_t *a))
+W2D_CALLEE_HOOK(int16_t, w2d_l25_g_layoutLine, (const uint8_t *a))
+W2D_CALLEE_HOOK(int16_t, w2d_l25_g_readWord, (const uint8_t *a, uint8_t *b))
+W2D_CALLEE_HOOK(int16_t, w2d_l25_g_tagCode, (const uint8_t *a))
+W2D_CALLEE_HOOK(int16_t, w2d_l25_g_applyTag, (const uint8_t *a, const uint8_t *b, int16_t c, uint8_t *d))
+W2D_CALLEE_HOOK(int16_t, w2d_l25_g_countPages, (const uint8_t *a))
+W2D_CALLEE_HOOK(void, w2d_l25_g_drawPage, (const uint8_t *a))

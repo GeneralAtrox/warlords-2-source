@@ -1,0 +1,16 @@
+#include "dlane18_d_calls.h"
+
+W2D_CALLEE_HOOK(void, w2d_l18d_format, (uint8_t *a, uint32_t b, uint32_t c))
+W2D_CALLEE_HOOK(void, w2d_l18d_notifyView, (void))
+W2D_CALLEE_HOOK(void, w2d_l18d_setButton, (int16_t a, int16_t b))
+W2D_CALLEE_HOOK(void, w2d_l18d_openDialog, (int16_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t f))
+W2D_CALLEE_HOOK(void, w2d_l18d_closeDialog, (void))
+W2D_CALLEE_HOOK(void, w2d_l18d_setCursor, (int16_t a))
+W2D_CALLEE_HOOK(void, w2d_l18d_enableArea, (int16_t a))
+W2D_CALLEE_HOOK(void, w2d_l18d_refresh, (void))
+W2D_CALLEE_HOOK(void, w2d_l18d_setStrv, (int16_t a, uint32_t b))
+W2D_CALLEE_HOOK(uint32_t, w2d_l18d_stringText, (int16_t a, int16_t b, int16_t c))
+W2D_CALLEE_HOOK(void, w2d_l18d_tutorial, (int16_t a, uint32_t b))
+W2D_CALLEE_HOOK(void, w2d_l18d_redrawMain, (int16_t a, int16_t b, int16_t c))
+W2D_CALLEE_HOOK(void, w2d_l18d_screenCapture, (void))
+W2D_CALLEE_HOOK(void, w2d_l18d_dropShadow, (int16_t a))

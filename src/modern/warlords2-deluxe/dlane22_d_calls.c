@@ -1,0 +1,16 @@
+#include "dlane22_d_calls.h"
+
+W2D_CALLEE_HOOK(int16_t, w2d_l22_d_playerCount, (void))
+W2D_CALLEE_HOOK(int16_t, w2d_l22_d_myNumber, (void))
+W2D_CALLEE_HOOK(void, w2d_l22_d_sendData, (int16_t a, const uint32_t *b, uint16_t nb))
+W2D_CALLEE_HOOK(void, w2d_l22_d_commPoll, (void))
+W2D_CALLEE_HOOK(void, w2d_l22_d_closeDialog, (void))
+W2D_CALLEE_HOOK(void, w2d_l22_d_pollEvents, (void))
+W2D_CALLEE_HOOK(void, w2d_l22_d_setCursor, (int16_t a))
+W2D_CALLEE_HOOK(void, w2d_l22_d_enableArea, (int16_t a))
+W2D_CALLEE_HOOK(void, w2d_l22_d_redrawMain, (int16_t a, int16_t b, int16_t c))
+W2D_CALLEE_HOOK(void, w2d_l22_d_screenCapture, (void))
+W2D_CALLEE_HOOK(void, w2d_l22_d_dropShadow, (int16_t a))
+W2D_CALLEE_HOOK(void, w2d_l22_d_continueSideTurn, (int16_t a))
+W2D_CALLEE_HOOK(void, w2d_l22_d_clearFogTiles, (void))
+W2D_CALLEE_HOOK(void, w2d_l22_d_waitForPlayers, (int16_t a))

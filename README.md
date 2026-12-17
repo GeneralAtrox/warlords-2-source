@@ -1,5 +1,7 @@
 # Warlords II source reconstruction
 
+> **Original game required for assets:** [Buy Warlords I + II on GOG](https://www.gog.com/en/game/warlords_i_ii) · [Buy Warlords I + II on Steam](https://store.steampowered.com/app/2916210/Warlords_I_II/)
+
 A standalone C99 reconstruction of **Warlords II Classic** (`1.02`, `1.02a`, `1.11`) and **Warlords II Deluxe** (`2.2`–`2.2.6`) for Windows and 16-bit DOS.
 
 Run **`play game.bat`** on Windows to build and launch the game (auto-installs missing Visual Studio Build Tools and CMake via `winget`, auto-detects your original Steam or GOG Warlords II folder, and creates runtime files right in the folder where `play game.bat` is run).

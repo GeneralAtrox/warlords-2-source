@@ -83,7 +83,7 @@ int w2c_issueRosterOrder(W2cTurn *t, const int *roster, int count, int order, in
     /* 1b62:0cde never clears its word for group 1; called from here (623c:0b3e) it reads what deeper calls
        left on the stack. The seed-22 lockstep match saw 0x8000 (round 11, sp fd18) and then 0 (round 12,
        sp fd1c): it depends on stack history. Taken (1) matches the first and more common case. */
-    int group = members > 1 ? w2c_freeArmyGroupId(t, 1) : 0;
+    int group = members > 1 ? w2c_findUnusedGroup(t, 1) : 0;
     memset(s->armies, 0, sizeof(s->armies));
     for (int i = 0; i < count; ++i) {
         if (roster[i] < 0)

@@ -26,7 +26,7 @@ int16_t w2c_isMenuCommandEnabled(int16_t command, const uint8_t *tables, const u
 void w2c_initMenuBar(uint32_t place, int32_t colours, uint8_t *colour_routine, const uint8_t *tables,
     uint8_t *menus, uint8_t *state);
 /* 2372:1286: Lets every item be chosen: one bit an item, counting neither rules (%) nor key names (&). */
-void w2c_layoutMenuDropdowns(const uint8_t *tables, uint8_t *menus, const uint8_t *segment);
+void w2c_enableAllMenuItems(const uint8_t *tables, uint8_t *menus, const uint8_t *segment);
 /* 2372:049b: Measures and draws an open menu and notes where each item starts. */
 void w2c_menuOpenDropdown(int16_t menu, uint8_t *menus, const uint8_t *segment, uint8_t *open, uint8_t *item_tops,
     const uint8_t *tick, uint8_t *work);

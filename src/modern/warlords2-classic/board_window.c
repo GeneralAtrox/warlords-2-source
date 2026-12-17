@@ -155,6 +155,42 @@ static void paint_client(HDC dc, const Board *b)
     SetDIBitsToDevice(dc, 0, 0, SIZE_PX, SIZE_PX, 0, 0, 0, SIZE_PX, b->pixels, &b->bitmap, DIB_RGB_COLORS);
 }
 
+static int w2c_handleGameKeyPress(Board *b, WPARAM key)
+{
+    switch (key) {
+    case VK_ESCAPE:
+        b->choosing_delivery = 0;
+        break;
+    case VK_LEFT:
+        --b->center.x;
+        break;
+    case VK_RIGHT:
+        ++b->center.x;
+        break;
+    case VK_UP:
+        --b->center.y;
+        break;
+    case VK_DOWN:
+        ++b->center.y;
+        break;
+    case 'N':
+        order(b, NEXT);
+        break;
+    case 'M':
+        order(b, MOVE);
+        break;
+    case 'Z':
+        order(b, SEARCH_RUIN);
+        break;
+    case 'E':
+        order(b, END_TURN);
+        break;
+    default:
+        return 0;
+    }
+    return 1;
+}
+
 static LRESULT CALLBACK board_proc(HWND window, UINT message, WPARAM key, LPARAM param)
 {
     Board *b = (Board *)GetWindowLongPtr(window, GWLP_USERDATA);
@@ -218,37 +254,8 @@ static LRESULT CALLBACK board_proc(HWND window, UINT message, WPARAM key, LPARAM
             w2c_boardGroupMenu(b);
         return 0;
     case WM_KEYDOWN:
-        switch (key) {
-        case VK_ESCAPE:
-            b->choosing_delivery = 0;
-            break;
-        case VK_LEFT:
-            --b->center.x;
-            break;
-        case VK_RIGHT:
-            ++b->center.x;
-            break;
-        case VK_UP:
-            --b->center.y;
-            break;
-        case VK_DOWN:
-            ++b->center.y;
-            break;
-        case 'N':
-            order(b, NEXT);
-            break;
-        case 'M':
-            order(b, MOVE);
-            break;
-        case 'Z':
-            order(b, SEARCH_RUIN);
-            break;
-        case 'E':
-            order(b, END_TURN);
-            break;
-        default:
+        if (!w2c_handleGameKeyPress(b, key))
             return DefWindowProc(window, message, key, param);
-        }
         break;
     case WM_DESTROY:
         PostQuitMessage(0);

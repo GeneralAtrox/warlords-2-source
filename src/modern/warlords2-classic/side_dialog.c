@@ -56,7 +56,7 @@ static void list_leaders(W2cUi *ui, int level)
  * scan steps over the LF and does not look at the character after it, so of
  * two CRs in a row the second stays in the line before. Too few lines give
  * "". */
-static void description_line(W2cUi *ui, int level, int leader, int n, char *out, size_t size)
+static void w2c_readCharacterDescriptionLine(W2cUi *ui, int level, int leader, int n, char *out, size_t size)
 {
     char relative[32], path[600];
     out[0] = 0;
@@ -112,7 +112,7 @@ static const char *leader_name(int index)
 
 /* 1beb: the list box (cleared when asked) and a computer side's rows, the
  * shown leader in white. */
-static void side_draw_list(W2cUi *ui, W2cNewGame *game, int clear)
+static void w2c_drawSetupLeaderList(W2cUi *ui, W2cNewGame *game, int clear)
 {
     const W2cSideChoice *side = side_of(game);
     if (clear) {
@@ -129,7 +129,7 @@ static void side_draw_list(W2cUi *ui, W2cNewGame *game, int clear)
 }
 
 /* 1d14: the shown leader's name and six lines of description. */
-static void draw_description(W2cUi *ui, W2cNewGame *game)
+static void w2c_drawSetupLeaderDescription(W2cUi *ui, W2cNewGame *game)
 {
     const W2cSideChoice *side = side_of(game);
     if (side->controller != W2C_COMPUTER) {
@@ -144,7 +144,7 @@ static void draw_description(W2cUi *ui, W2cNewGame *game)
     w2c_dialogRestore(ui, 264, 174, 112, 120);
     for (int n = 1; n <= DESCRIPTION_LINES; ++n) {
         char line[256];
-        description_line(ui, side->level, s.current, n, line, sizeof(line));
+        w2c_readCharacterDescriptionLine(ui, side->level, s.current, n, line, sizeof(line));
         w2c_uiText(ui, font, 384, 224 + 20 * (n - 1), line);
     }
 }
@@ -168,7 +168,7 @@ static void heading(W2cUi *ui, W2cFont *font, int x, int y, const char *text)
 }
 
 /* 1810(0). */
-static void side_draw(W2cUi *ui, W2cNewGame *game)
+static void w2c_drawSetupSideDialog(W2cUi *ui, W2cNewGame *game)
 {
     const W2cSideChoice *side = side_of(game);
     w2c_uiTextCentred(ui, w2c_uiFont(ui, W2C_FONT_CHANCE36, 15, 0, 3), 320, 55, "Setup Side");
@@ -187,13 +187,13 @@ static void side_draw(W2cUi *ui, W2cNewGame *game)
     w2c_drawHline(ui, 384, 218, 96, 0);
     w2c_uiText(ui, font, 196, 203, "Name");
     w2c_uiText(ui, font, 384, 203, "Description");
-    side_draw_list(ui, game, 1);
-    draw_description(ui, game);
+    w2c_drawSetupLeaderList(ui, game, 1);
+    w2c_drawSetupLeaderDescription(ui, game);
 }
 
 /* 1ae9: rows with a leader can be picked; the arrows only where the list
  * can move, and never for a human side. */
-static void side_set_looks(W2cUi *ui, W2cNewGame *game)
+static void w2c_setSetupSideLooks(W2cUi *ui, W2cNewGame *game)
 {
     for (int i = 0; i < ROWS; ++i) w2c_uiSetLook(ui, FIRST_ROW + i, s.rows[i] < 0 ? 2 : 1);
     w2c_uiSetLook(ui, OK, 1);
@@ -211,37 +211,37 @@ static void side_set_looks(W2cUi *ui, W2cNewGame *game)
 }
 
 /* 1ed6: every row one leader on; rows past either end become empty. */
-static void side_scroll(W2cUi *ui, W2cNewGame *game, int step)
+static void w2c_scrollSetupLeaderList(W2cUi *ui, W2cNewGame *game, int step)
 {
     for (int i = 0; i < ROWS; ++i) {
         s.rows[i] += step;
         if (s.rows[i] < 0 || s.rows[i] >= name_count) s.rows[i] = -1;
     }
-    side_draw_list(ui, game, 1);
-    side_set_looks(ui, game);
+    w2c_drawSetupLeaderList(ui, game, 1);
+    w2c_setSetupSideLooks(ui, game);
 }
 
 /* 1f28: up to five leaders on, as far as the list goes. */
-static void side_page(W2cUi *ui, W2cNewGame *game, int direction)
+static void w2c_pageSetupLeaderList(W2cUi *ui, W2cNewGame *game, int direction)
 {
     int last = name_count - s.rows[ROWS - 1] - 1;
     int step = direction < 0 ? -(s.rows[0] > 5 ? 5 : s.rows[0]) : (last > 5 ? 5 : last);
     s.rows[0] += step;
     for (int i = 1; i < ROWS; ++i) s.rows[i] = s.rows[i - 1] + 1;
-    side_draw_list(ui, game, 1);
-    side_set_looks(ui, game);
+    w2c_drawSetupLeaderList(ui, game, 1);
+    w2c_setSetupSideLooks(ui, game);
 }
 
 /* 1e8f. */
-static void pick(W2cUi *ui, W2cNewGame *game, int row)
+static void w2c_pickSetupLeaderRow(W2cUi *ui, W2cNewGame *game, int row)
 {
     if (s.rows[row] >= 0) {
         s.current = s.rows[row];
         set_leader(game, s.current);
-        side_draw_list(ui, game, 0);
-        draw_description(ui, game);
+        w2c_drawSetupLeaderList(ui, game, 0);
+        w2c_drawSetupLeaderDescription(ui, game);
     }
-    side_set_looks(ui, game);
+    w2c_setSetupSideLooks(ui, game);
 }
 
 W2cScreenResult w2c_runSetupSide(W2cUi *ui, W2cMenuBar *bar, W2cNewGame *game, int side)
@@ -260,12 +260,12 @@ W2cScreenResult w2c_runSetupSide(W2cUi *ui, W2cMenuBar *bar, W2cNewGame *game, i
             for (int i = 0; i < ROWS; ++i) s.rows[i] += choice->leader - (ROWS - 1);
     }
     if (!w2c_dialogOpen(ui, W2C_DIALOG_SETUP)) return W2C_SCREEN_MISSING;
-    side_draw(ui, game);
+    w2c_drawSetupSideDialog(ui, game);
     if (!w2c_uiUseScreen(ui, SCREEN_SIDE)) {
         w2c_dialogClose(ui);
         return W2C_SCREEN_MISSING;
     }
-    side_set_looks(ui, game);
+    w2c_setSetupSideLooks(ui, game);
     w2c_drawDefaultFrame(ui, OK);
     for (;;) {
         int id = w2c_dialogNextButton(ui, bar, CANCEL, OK);
@@ -284,15 +284,15 @@ W2cScreenResult w2c_runSetupSide(W2cUi *ui, W2cMenuBar *bar, W2cNewGame *game, i
             int ok = w2c_textInput(ui, name_field.x, name_field.y, name_field.w, name_field.h, name, 15, 128);
             set_name(game, name);
             if (!ok) return W2C_SCREEN_CLOSED;
-            side_set_looks(ui, game);
+            w2c_setSetupSideLooks(ui, game);
             break;
         }
-        case ONE_UP: side_scroll(ui, game, -1); break;
-        case ONE_DOWN: side_scroll(ui, game, 1); break;
-        case PAGE_UP: side_page(ui, game, -1); break;
-        case PAGE_DOWN: side_page(ui, game, 1); break;
+        case ONE_UP: w2c_scrollSetupLeaderList(ui, game, -1); break;
+        case ONE_DOWN: w2c_scrollSetupLeaderList(ui, game, 1); break;
+        case PAGE_UP: w2c_pageSetupLeaderList(ui, game, -1); break;
+        case PAGE_DOWN: w2c_pageSetupLeaderList(ui, game, 1); break;
         default:
-            if (id >= FIRST_ROW && id < FIRST_ROW + ROWS) pick(ui, game, id - FIRST_ROW);
+            if (id >= FIRST_ROW && id < FIRST_ROW + ROWS) w2c_pickSetupLeaderRow(ui, game, id - FIRST_ROW);
             break;
         }
     }

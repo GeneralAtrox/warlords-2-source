@@ -1,13 +1,15 @@
 #ifndef WARLORDS2_CLASSIC_PILOT_AA3Q_H
 #define WARLORDS2_CLASSIC_PILOT_AA3Q_H
 #include <stdint.h>
+#include "random.h"
 
 #include "block_hooks.h"
 
 /* Round 6, group aa3 (sub-agent aa3q): block forms of the temple quest routines (assign, check, temple dialog).
    Globals are passed as pointers to blocks with the original byte layout; original callees follow block_hooks.h. */
 
-void w2c_assignTempleQuestBlock(int16_t urgent, const uint8_t *side, uint8_t *quests, const uint8_t *hero,
+void w2c_assignTempleQuestBlock(const uint8_t *rules, const uint8_t *relations, W2cRandom *random,
+                                int16_t urgent, const uint8_t *side, uint8_t *quests, const uint8_t *hero,
                                 const uint8_t *names, const uint8_t *choices, const uint8_t *count,
                                 const uint8_t *armies, const uint8_t *items, uint8_t *sites, const uint8_t *ended,
                                 const uint8_t *active, const uint8_t *ncities, const uint8_t *cities,

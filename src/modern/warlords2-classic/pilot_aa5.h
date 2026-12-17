@@ -84,7 +84,7 @@ int16_t w2c_pickAssaultOpponentBlock(W2cRandom *r, const uint8_t *side, const ui
                                      const uint8_t *flag128, const uint8_t *present, const uint8_t *sides,
                                      const uint8_t *dipScore, const uint8_t *relations, const uint8_t *cities,
                                      const uint8_t *ai, const uint8_t *allowed, const uint8_t *turn);
-int16_t w2c_computerCanSearchSiteBlock(int16_t site, int16_t army, const uint8_t *sites, const uint8_t *map,
+int16_t w2c_computerCanSearchSiteBlock(int16_t edition, const uint8_t *ai, int16_t site, int16_t army, const uint8_t *sites, const uint8_t *map,
                                        const uint8_t *classes, const uint8_t *turn, const uint8_t *vis);
 int16_t w2c_chooseComputerHeroGoalBlock(W2cRandom *r, int16_t slot, const uint8_t *targets, const uint8_t *ai);
 void w2c_findComputerRuinBlock(int16_t slot, uint8_t *targets, const uint8_t *side, const uint8_t *flag11e,

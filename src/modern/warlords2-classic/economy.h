@@ -4,6 +4,9 @@
 #include <stdint.h>
 
 struct W2cTurn;
+
+/* Signed DOS treasury, with the 1.11 ceiling applied before narrowing. */
+int16_t w2c_awardGold(int16_t edition, int16_t balance, int16_t amount);
 typedef struct {
     char name[20];
     int8_t power, amount, location;

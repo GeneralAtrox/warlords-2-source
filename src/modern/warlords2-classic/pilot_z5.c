@@ -22,7 +22,7 @@ int16_t w2c_canSupplyPlanBlock(int16_t city, int16_t third, const uint8_t *ai)
 
 /* 1.02 623c:1a4d (check_best_production_slot): runs the live w2c_armySlotForPlan for the side at 3c04:0x110 (the AI
    record is that side's, ds:0x40ee) with the unit table at ds:0x45c4 and the enhanced words at 3c04:0xf0. */
-int16_t w2c_armySlotForPlanBlock(int16_t city, int16_t *slot, const uint8_t *cities, const uint8_t *ai,
+int16_t w2c_armySlotForPlanBlock(int16_t edition, int16_t city, int16_t *slot, const uint8_t *cities, const uint8_t *ai,
                                  const uint8_t *types, const uint8_t *side, const uint8_t *enhanced)
 {
     W2cAiImage *g = w2c_bridgeAiReset();
@@ -32,6 +32,7 @@ int16_t w2c_armySlotForPlanBlock(int16_t city, int16_t *slot, const uint8_t *cit
     w2c_bridgeWordsIn(g->b->turn.enhanced, enhanced, 8);
     w2c_bridgeAiPlayerIn(g, me, ai);
     g->b->rules.current_side = (int16_t)me;
+    g->b->rules.edition = (W2cSearchEdition)edition;
     return (int16_t)w2c_armySlotForPlan(&g->b->turn, city, slot);
 }
 

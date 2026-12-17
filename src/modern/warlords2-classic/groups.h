@@ -25,6 +25,6 @@ int w2c_armyTypeRecordOffset(int type);
 void w2c_sortArmyPointersByRank(W2cTurn *turn, W2cSelectedArmy **list, int count, int prefer_marked);
 void w2c_sortCurrentStackByRank(W2cTurn *turn);
 void w2c_sortStackArmyListByRank(W2cTurn *turn, int count, int prefer_marked);
-int16_t w2c_freeArmyGroupId(const W2cTurn *turn, int16_t original_slot_one);
+int16_t w2c_findUnusedGroup(const W2cTurn *turn, int16_t original_slot_one);
 
 #endif

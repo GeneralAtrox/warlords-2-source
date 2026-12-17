@@ -1,4 +1,7 @@
 #include "pilot_aa3q.h"
+#include "image_bridge.h"
+#include "quests.h"
+#include <string.h>
 
 static uint16_t word16(const uint8_t *block, uint16_t at)
 {
@@ -92,7 +95,8 @@ static int16_t roll_city(int16_t reach, int16_t current, const uint8_t *hero, co
    (random_magical_type, 5 tries, someone else's army of that type on the map), 3 armies (an active enemy side,
    goal dice(1,12,10)), 4 occupy / 5 raze (roll_city), 6 gold (goal dice(3,300,500)); a type above 6 ends at once.
    Types 3, 4 and 5 are refused while word 3c04:0x15b is set. */
-void w2c_assignTempleQuestBlock(int16_t urgent, const uint8_t *side, uint8_t *quests, const uint8_t *hero,
+void w2c_assignTempleQuestBlock(const uint8_t *rules, const uint8_t *relations, W2cRandom *random,
+                                int16_t urgent, const uint8_t *side, uint8_t *quests, const uint8_t *hero,
                                 const uint8_t *names, const uint8_t *choices, const uint8_t *count,
                                 const uint8_t *armies, const uint8_t *items, uint8_t *sites, const uint8_t *ended,
                                 const uint8_t *active, const uint8_t *ncities, const uint8_t *cities,
@@ -101,14 +105,28 @@ void w2c_assignTempleQuestBlock(int16_t urgent, const uint8_t *side, uint8_t *qu
     int16_t current = (int16_t)word16(side, 0);
     uint16_t q = (uint16_t)(current * 0xc);
     int16_t attempt = 0, type = 0, x = 0, y = 0;
+    /* 4ad2:0d97 adds a razing option, an army quota and ranked occupation targets. */
+    int can_raze = !rules || word16(rules, 0) != 0;
+    W2cAiImage *g = NULL;
+    if (rules) {
+        g = w2c_bridgeAiReset();
+        g->b->rules.edition = W2C_CLASSIC_111;
+        g->ai.random = random;
+        g->nw.diplomacy_enabled = (int16_t)word16(rules, 8);
+        memcpy(g->b->diplomacy, relations, 64);
+        memcpy(g->b->classes, classes, 256);
+        w2c_bridgeArmiesIn(g->b, (int16_t)word16(count, 0), armies);
+        w2c_bridgeAiCitiesRaw(g, cities, word16(ncities, 0));
+        w2c_bridgeAiCityTiles(g, tiles);
+    }
     W2C_CALL(w2c_questHistoryBlocksaa3q)(current, 3, 0L, names + (int16_t)(int8_t)hero[10] * 0x14);
     for (;;) {
         ++attempt;
         int16_t heroIndex = W2C_CALL(w2c_armyIndexBlocksaa3q)(hero);
         if (urgent == 0)
-            type = (int16_t)word16(choices, (uint16_t)(W2C_CALL(w2c_diceBlocksaa3q)(1, 10, -1) * 2));
+            type = (int16_t)word16(choices, (uint16_t)(W2C_CALL(w2c_diceBlocksaa3q)(1, rules ? 11 : 10, -1) * 2));
         else if (attempt == 1)
-            type = W2C_CALL(w2c_diceBlocksaa3q)(1, 5, -1) != 0 ? 4 : 5;
+            type = W2C_CALL(w2c_diceBlocksaa3q)(1, 5, -1) != 0 || !can_raze ? 4 : 5;
         else if (attempt == 2)
             type = 3;
         else if (attempt == 3)
@@ -183,8 +201,11 @@ void w2c_assignTempleQuestBlock(int16_t urgent, const uint8_t *side, uint8_t *qu
             }
             if (n >= 200)
                 continue;
+            int16_t goal = W2C_CALL(w2c_diceBlocksaa3q)(1, 12, 10);
+            if (g && w2c_questArmyCount(&g->b->world, enemy) < goal)
+                continue;
             set_word(quests, (uint16_t)(q + 6), (uint16_t)enemy);
-            set_word(quests, (uint16_t)(q + 8), (uint16_t)W2C_CALL(w2c_diceBlocksaa3q)(1, 12, 10));
+            set_word(quests, (uint16_t)(q + 8), (uint16_t)goal);
             set_word(quests, (uint16_t)(q + 10), 0);
             return;
         }
@@ -192,7 +213,11 @@ void w2c_assignTempleQuestBlock(int16_t urgent, const uint8_t *side, uint8_t *qu
             if (word16(ended, 0) != 0)
                 continue;
             int16_t reach = type == 5 ? 0x3c : urgent ? 0x28 : 0x3c;
-            int16_t city = roll_city(reach, current, hero, ncities, cities, tiles, classes);
+            if (type == 5 && !can_raze)
+                continue;
+            W2cPoint origin = {(int16_t)word16(hero, 0), (int16_t)word16(hero, 2)};
+            int16_t city = g ? (int16_t)w2c_selectQuestCity(&g->b->turn, current, origin, urgent, (W2cQuestType)type)
+                             : roll_city(reach, current, hero, ncities, cities, tiles, classes);
             if (city < 0)
                 continue;
             set_word(quests, (uint16_t)(q + 6), (uint16_t)city);

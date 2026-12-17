@@ -49,7 +49,7 @@ static void begin(Setup *s)
         w2c_setupLooks(s->ui, s->bar, g);
         return;
     }
-    if (!w2c_writeOptions(s->ui->install, g->options)) say(s->ui, "Begin: cannot write DATA\\OPTIONS.DAT");
+    if (!w2c_writeOptions(s->ui->install, s->ui->edition, g->options)) say(s->ui, "Begin: cannot write DATA\\OPTIONS.DAT");
     for (int i = 0; i < W2C_SIDES; ++i) {
         W2cSideChoice *side = &g->sides[i];
         if (!side->in_play) {
@@ -71,6 +71,7 @@ static void begin(Setup *s)
     /* The options into 3c04 in opt_* order (7ba0:0e39). */
     static const int at[W2C_GAME_OPTIONS] = {0x11a, 0x11c, 0x11e, 0x124, 0x12a, 0x132, 0x126, 0x128, 0x12c, 0x122};
     for (int i = 0; i < W2C_GAME_OPTIONS; ++i) w2c_scnSetWord(g, at[i], g->options[i]);
+    if (s->ui->edition == W2C_CLASSIC_111) w2c_scnSetWord(g, 0x114, g->options[W2C_OPT_RAZING]);
     w2c_scnSetWord(g, W2C_SCN_ALL_COMPUTER, g->all_computer);
     w2c_scnSetWord(g, W2C_SCN_STARTED, 0);
     s->result = W2C_SCREEN_START_GAME;
@@ -78,7 +79,7 @@ static void begin(Setup *s)
 
 /* 7ba0:0a53: the side's player goes human, Knight, Lord, Warlord, not
  * playing, human; the old look rolls down three frames, a tick apart. */
-static void cycle(Setup *s, int i)
+static void w2c_cycleSetupSideDifficulty(Setup *s, int i)
 {
     W2cSideChoice *side = &s->game->sides[i];
     if (!side->in_play) {
@@ -110,7 +111,7 @@ static void cycle(Setup *s, int i)
 }
 
 /* 7ba0:0eed: "I am the Greatest" makes every side a computer Warlord. */
-static void greatest(Setup *s, int on)
+static void w2c_toggleGreatestChallenge(Setup *s, int on)
 {
     if (on)
         for (int i = 0; i < W2C_SIDES; ++i) {
@@ -127,7 +128,7 @@ static void greatest(Setup *s, int on)
 }
 
 /* 7ba0:2056: each playing computer side a random leader card. */
-static void random_characters(Setup *s)
+static void w2c_assignRandomCharacters(Setup *s)
 {
     for (int i = 0; i < W2C_SIDES; ++i) {
         W2cSideChoice *side = &s->game->sides[i];
@@ -147,7 +148,7 @@ static void dialog_ended(Setup *s, W2cScreenResult r)
 static void act(Setup *s, int id)
 {
     W2cNewGame *g = s->game;
-    if (id >= CYCLE && id < CYCLE + 8) cycle(s, id - CYCLE);
+    if (id >= CYCLE && id < CYCLE + 8) w2c_cycleSetupSideDifficulty(s, id - CYCLE);
     else if ((id >= SETUP_SIDE && id < SETUP_SIDE + 8) || (id >= CHARACTER && id < CHARACTER + 8)) {
         /* 7ba0:16ef; after the dialog 1fdc / 2029: 7ba0:0000(0,0,0,1), 0639(side, 1). */
         int side = id >= CHARACTER ? id - CHARACTER : id - SETUP_SIDE;
@@ -162,9 +163,9 @@ static void act(Setup *s, int id)
         if (r == W2C_SCREEN_DONE) w2c_setupSide(s->ui, g, side, 1);  /* OK only: 1fdc skips it */
     } else if (id == BEGIN) begin(s);
     else if (id == MAIN_MENU) s->result = W2C_SCREEN_MAIN_MENU;
-    else if (id == GREATEST_ON || id == GREATEST_OFF) greatest(s, id == GREATEST_ON);
+    else if (id == GREATEST_ON || id == GREATEST_OFF) w2c_toggleGreatestChallenge(s, id == GREATEST_ON);
     else if (id >= PRESET && id < PRESET + 3) {
-        memcpy(g->options, w2c_optionPresets[id - PRESET], 6 * sizeof(g->options[0]));
+        w2c_applySetupPreset(g, id - PRESET, s->ui->edition);
         w2c_setupRating(s->ui, g);
         w2c_setupLooks(s->ui, s->bar, g);
     } else if (id == EDIT_OPTIONS) {
@@ -174,10 +175,10 @@ static void act(Setup *s, int id)
         buttons_back(s);
         w2c_setupRating(s->ui, g);
     } else if (id == RECALL) {
-        w2c_readOptions(s->ui->install, g->options);
+        w2c_readOptions(s->ui->install, s->ui->edition, g->options);
         w2c_setupRating(s->ui, g);
         w2c_setupLooks(s->ui, s->bar, g);
-    } else if (id == RANDOM_CHARACTERS) random_characters(s);
+    } else if (id == RANDOM_CHARACTERS) w2c_assignRandomCharacters(s);
 }
 
 /* 17c0:0064 on this screen: Enter is Begin, Esc is Main Menu. */
@@ -185,11 +186,12 @@ static void key(Setup *s, int k)
 {
     int saved_games = w2c_countSavedGames(s->ui->saves), saved_maps = w2c_countSavedMaps(s->ui->saves);
     int target = k == 13 ? BEGIN : k == 27 ? MAIN_MENU : 0;
-    W2cButton *b = target ? w2c_uiButton(s->ui, target) : NULL;
+    int button = target + w2c_setupButtonShift(s->ui);
+    W2cButton *b = target ? w2c_uiButton(s->ui, button) : NULL;
     if (k == QUIT_KEY) s->result = W2C_SCREEN_QUIT;
     else if (k >= 'A' && k <= 'Z') return;
     else if (b && b->active && b->look == 1) {
-        w2c_uiSetLook(s->ui, target, 0);
+        w2c_uiSetLook(s->ui, button, 0);
         act(s, target);
     } else if (k == ALT_LOAD_GAME && saved_games) say(s->ui, "Load game: would open the saved game list");
     else if (k == ALT_LOAD_MAP && saved_maps) say(s->ui, "Load map: would open the saved map list");
@@ -220,7 +222,7 @@ static W2cScreenResult run(Setup *s)
             } else w2c_uiPress(ui, w2c_uiButtonAt(ui, e.x, e.y));
             break;
         case W2_EVENT_LEFT_UP:
-            if (ui->held >= 0) act(s, w2c_uiRelease(ui));
+            if (ui->held >= 0) act(s, w2c_uiRelease(ui) - w2c_setupButtonShift(ui));
             break;
         case W2_EVENT_RIGHT_DOWN:
             if (ui->held < 0) say(ui, "Right button: would show help for what is under the mouse");
@@ -239,7 +241,7 @@ static W2cScreenResult run(Setup *s)
 static void draw_setup(Setup *s)
 {
     W2cUi *ui = s->ui;
-    w2c_readOptions(ui->install, s->game->options);
+    w2c_readOptions(ui->install, ui->edition, s->game->options);
     w2c_setupMarble(ui);
     w2c_setupSide(ui, s->game, -1, 0);
     w2c_setupRating(ui, s->game);
@@ -299,7 +301,7 @@ W2cScreenResult w2c_runNewGameSetup(W2cUi *ui, W2cMenuBar *bar, W2cNewGame *game
     w2c_installPath(path, sizeof(path), ui->install, "STANDARD.PAL");
     if (w2c_loadPaletteFile(path, rgb)) w2_screenSetPalette(ui->screen, (const uint8_t (*)[3])rgb);
     if (w2c_scnWord(game, W2C_SCN_TUTORIAL)) {
-        memcpy(game->options, w2c_optionPresets[0], sizeof(game->options));
+        memcpy(game->options, w2c_optionPresets[0], sizeof(w2c_optionPresets[0]));
         say(ui, "Tutorial: would show TUTORIA\\TWARLORD.GFX (8065:168d), not rebuilt");
         begin(&s);
         return s.result >= 0 ? (W2cScreenResult)s.result : W2C_SCREEN_MAIN_MENU;

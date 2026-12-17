@@ -100,7 +100,6 @@ void w2c_assaultSupport(W2cTurn *t, int index)
             return;
     }
 }
-
 static int rank_assault_city(const W2cTurn *t, int city, int opponent)
 {
     int score = 0;
@@ -204,13 +203,10 @@ int w2c_marchAssaultRoster(W2cTurn *t, int index, const int roster[8], int count
             return 1;
     }
 }
-
 enum { ASSAULT_KEEP_ORDER = -2, ASSAULT_RESCAN = -1 };
-
-static int find_assault_detour(W2cTurn *t, int opponent, int roster[8], int *count)
+static int w2c_findAssaultCityDetour(W2cTurn *t, int opponent)
 {
-    W2cArmyWorld *world = t->world;
-    W2cSelection *s = world->selection;
+    W2cSelection *s = t->world->selection;
     W2cPoint from = s->leader->position;
     int moves = s->group_movement_points;
     w2c_scanThisArmyLoc(s->movement, 15, from, s->status, s->bonus);
@@ -228,6 +224,14 @@ static int find_assault_detour(W2cTurn *t, int opponent, int roster[8], int *cou
             chosen = city;
         }
     }
+    return chosen;
+}
+static int w2c_findAssaultFieldDetour(W2cTurn *t, int opponent, int roster[8], int *count, int chosen)
+{
+    W2cArmyWorld *world = t->world;
+    W2cSelection *s = world->selection;
+    W2cPoint from = s->leader->position;
+    int moves = s->group_movement_points;
     if (s->leader->flags & 0x1000)
         return ASSAULT_KEEP_ORDER;
     int best_odds = 0;
@@ -282,7 +286,6 @@ static int find_assault_detour(W2cTurn *t, int opponent, int roster[8], int *cou
     *count = still_owned;
     return chosen;
 }
-
 void w2c_gatherAssaultParties(W2cTurn *t, int index)
 {
     W2cAIPlan *plan = &player(t)->plans[index];
@@ -297,7 +300,8 @@ void w2c_gatherAssaultParties(W2cTurn *t, int index)
             if (!count)
                 break;
             w2c_stackMovementMode(t);
-            int destination = find_assault_detour(t, plan->opponent, roster, &count);
+            int city = w2c_findAssaultCityDetour(t, plan->opponent);
+            int destination = w2c_findAssaultFieldDetour(t, plan->opponent, roster, &count, city);
             if (t->computer->encounter_result)
                 return;
             if (!count)

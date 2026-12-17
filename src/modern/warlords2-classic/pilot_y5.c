@@ -46,7 +46,7 @@ int16_t w2c_hiddenNeighbourMaskBlock(int16_t x, int16_t y, const uint8_t *flag, 
     tile.y = y;
     (void)dx; /* the live function holds the direction tables the original keeps at ds:0x2eda and ds:0x2eea */
     (void)dy;
-    return w2c_hiddenNeighbourMask(seen, tile, rd(flag, 0) != 0, 1);
+    return w2c_hiddenNeighbourMask(seen, tile, rd(flag, 0) != 0);
 }
 
 /* 1.02 8611:113b (FUN_8611_113b): clears the exploration buffer to 0 (hidden map, word 3c04:0x124) or 0xff, sets bit

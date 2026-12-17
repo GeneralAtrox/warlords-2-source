@@ -62,10 +62,10 @@ void w2c_updateSiteTilesBlock(int16_t player, const uint8_t *drawFlag, const uin
 void w2c_razeCityBlock(W2cRandom *r, const uint8_t *selected, uint8_t *busy, const uint8_t *format,
                        const uint8_t *cityCount, uint8_t *cities, uint8_t *tiles, const uint8_t *side,
                        uint8_t *sideWords, uint8_t *scratch);
-void w2c_sackCityBlock(W2cRandom *r, const uint8_t *selected, uint8_t *busy, const uint8_t *side,
+void w2c_sackCityBlock(int16_t edition, W2cRandom *r, const uint8_t *selected, uint8_t *busy, const uint8_t *side,
                        const uint8_t *sideTypes, uint8_t *sides, uint8_t *sideWords, uint8_t *loot,
                        const uint8_t *unitRecords, uint8_t *cities);
-void w2c_pillageCityBlock(W2cRandom *r, const uint8_t *selected, uint8_t *busy, const uint8_t *side,
+void w2c_pillageCityBlock(int16_t edition, W2cRandom *r, const uint8_t *selected, uint8_t *busy, const uint8_t *side,
                           const uint8_t *sideTypes, uint8_t *sides, uint8_t *sideWords, uint8_t *loot,
                           const uint8_t *unitRecords, uint8_t *cities);
 void w2c_blessArmiesAtTempleBlock(int16_t temple, const uint8_t *twoMarked, const uint8_t *siteCount,

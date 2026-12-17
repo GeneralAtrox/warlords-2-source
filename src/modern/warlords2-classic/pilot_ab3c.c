@@ -1,3 +1,5 @@
+#include "economy.h"
+#include "search.h"
 #include "pilot_ab3.h"
 
 #include "pilot_r.h"
@@ -64,7 +66,7 @@ static void heroDied(uint8_t *battle, uint16_t at, int16_t side, int16_t x, int1
    (half of its share per city, never below 0, only against sides below 8; shown to a human attacker),
    transfers the city (owner, previous owner, its four tiles, the roads and vectors of cities aimed at it, the
    armies of the old owner waiting to arrive there), recalculates again and returns 0x21; else it returns 1. */
-int16_t w2c_applyBattleOutcomeBlock(int16_t won, int16_t x, int16_t y, uint8_t *battle, uint8_t *group, uint8_t *map,
+int16_t w2c_applyBattleOutcomeBlock(int16_t edition, int16_t won, int16_t x, int16_t y, uint8_t *battle, uint8_t *group, uint8_t *map,
                                     uint8_t *armies, const uint8_t *armyCount, const uint8_t *side,
                                     const uint8_t *sideTypes, const uint8_t *classes, uint8_t *sides,
                                     const uint8_t *heroNames, const uint8_t *defaultName, uint8_t *history,
@@ -152,8 +154,9 @@ int16_t w2c_applyBattleOutcomeBlock(int16_t won, int16_t x, int16_t y, uint8_t *
     if (w3SWord(sideTypes, (uint16_t)(a * 2)) == 0 && share > 0)
         W2C_CALL(w2c_showPlunderab3)(share);
     if ((int8_t)battle[B_D] < 8) {
-        w3Put(sides, (uint16_t)(a * 0x14), (int16_t)(w3SWord(sides, (uint16_t)(a * 0x14)) + share));
-        w3Put(sides, (uint16_t)(d * 0x14), (int16_t)(w3SWord(sides, (uint16_t)(d * 0x14)) - share * 2));
+        w3Put(sides, (uint16_t)(a * 0x14), w2c_awardGold(edition, w3SWord(sides, (uint16_t)(a * 0x14)), share));
+        int16_t left = (int16_t)(w3SWord(sides, (uint16_t)(d * 0x14)) - share * 2);
+        w3Put(sides, (uint16_t)(d * 0x14), edition == W2C_CLASSIC_111 && left < 0 ? 0 : left);
     }
     uint8_t *taken = cities + (uint16_t)(w3Word(battle, B_CITY) - 0x157b);
     if (taken[0x15] != 0xf)

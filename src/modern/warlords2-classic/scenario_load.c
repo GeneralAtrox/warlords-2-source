@@ -65,18 +65,20 @@ void w2c_newGameEncodeSides(W2cNewGame *game)
     }
 }
 
-int w2c_writeOptions(const char *install, const int16_t options[W2C_GAME_OPTIONS])
+int w2c_writeOptions(const char *install, W2cSearchEdition edition, const int16_t *options)
 {
     char path[600];
-    uint8_t out[2 * W2C_GAME_OPTIONS];
+    uint8_t out[2 * W2C_OPTION_CAPACITY];
+    int count = w2c_optionWordCount(edition);
     w2c_installPath(path, sizeof(path), install, "DATA/OPTIONS.DAT");
-    for (int i = 0; i < W2C_GAME_OPTIONS; ++i) {
-        out[2 * i] = (uint8_t)options[i];
-        out[2 * i + 1] = (uint8_t)((uint16_t)options[i] >> 8);
+    for (int i = 0; i < count; ++i) {
+        int index = w2c_optionIndex(edition, i);
+        out[2 * i] = (uint8_t)options[index];
+        out[2 * i + 1] = (uint8_t)((uint16_t)options[index] >> 8);
     }
     FILE *f = fopen(path, "r+b");
     if (!f) return 0;
-    int ok = fwrite(out, 1, sizeof(out), f) == sizeof(out);
+    int ok = fwrite(out, 2, (size_t)count, f) == (size_t)count;
     return fclose(f) == 0 && ok;
 }
 

@@ -42,7 +42,7 @@ int w2c_issueComputerRuinOrder(W2cTurn *turn, int hero_index, int site, int curr
 void w2c_sendComputerHeroAssault(W2cTurn *turn, int hero_index, int current_city, int target);
 void w2c_findHeroEnemyCity(W2cTurn *turn, int hero_index, int16_t *city, int16_t *range);
 int w2c_findScoutAssault(W2cTurn *turn, int army, W2cPoint nearby);
-int w2c_findRuinAllySearch(W2cTurn *turn, int army, W2cPoint *frontier, int16_t *priority, W2cPoint *target);
+int w2c_scanSearchMap(W2cTurn *turn, int army, W2cPoint *frontier, int16_t *priority, W2cPoint *target);
 void w2c_followRuinAllies(W2cTurn *turn, W2cPoint position);
 int16_t w2c_revealComputerSearchStep(W2cTurn *turn, W2cPoint position);
 int16_t w2c_blessArmiesAtTemple(W2cTurn *turn, int16_t site);

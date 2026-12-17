@@ -4,6 +4,14 @@
 #include "search.h"
 #include <string.h>
 
+int16_t w2c_awardGold(int16_t edition, int16_t balance, int16_t amount)
+{
+    int32_t total = (int32_t)balance + amount;
+    if (edition == W2C_CLASSIC_111 && total > 30000)
+        total = 30000;
+    return (int16_t)(uint16_t)total;
+}
+
 static void append_item(W2cEconomy *economy, int16_t index)
 {
     int slot = economy->carried_count++;

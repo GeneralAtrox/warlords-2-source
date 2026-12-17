@@ -56,6 +56,6 @@ int main(void)
     CHECK(panel.border[0] == 1 && panel.border[1] == -1 && !panel.border[2]);
     w2c_selectGroupPortrait(&turn, &panel, 2);
     CHECK(world.group_count == 1 && selection.leader == &armies[1]);
-    CHECK(w2c_freeArmyGroupId(&turn, 0) == 1 && w2c_freeArmyGroupId(&turn, 1) == 2);
+    CHECK(w2c_findUnusedGroup(&turn, 0) == 1 && w2c_findUnusedGroup(&turn, 1) == 2);
     return 0;
 }

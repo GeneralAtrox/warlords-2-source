@@ -11,8 +11,18 @@ enum { KEY_COLOR = 10, LABEL_COLOR = 3, CMD_SETTINGS = 0x1f2, CMD_NEW_GAME = 0x1
 typedef struct { int x, y, w, h; } Rect;
 typedef struct { int x, y; } Point;
 
-const int16_t w2c_optionPresets[3][W2C_GAME_OPTIONS] = {
-    {0, 0, 0, 0, 1, 0, 0, 0, 1, 0}, {1, 1, 1, 0, 0, 0, 0, 0, 1, 0}, {2, 1, 1, 1, 0, 1, 0, 0, 1, 0}};
+const int16_t w2c_optionPresets[3][W2C_OPTION_CAPACITY] = {
+    {0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15},
+    {1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1},
+    {2, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0}};
+
+/* 7ee0:1348. The seventh rating option is stored after the original ten. */
+void w2c_applySetupPreset(W2cNewGame *game, int preset, W2cSearchEdition edition)
+{
+    memcpy(game->options, w2c_optionPresets[preset], 6 * sizeof(game->options[0]));
+    if (edition == W2C_CLASSIC_111)
+        game->options[W2C_OPT_RAZING] = w2c_optionPresets[preset][W2C_OPT_RAZING];
+}
 
 static const Rect side_rect[8] = {{24, 40, 160, 70}, {24, 130, 160, 70}, {24, 220, 160, 70}, {24, 310, 160, 70},
                                   {208, 40, 160, 70}, {208, 130, 160, 70}, {208, 220, 160, 70}, {208, 310, 160, 70}};
@@ -131,6 +141,11 @@ int w2c_setupRating(W2cUi *ui, const W2cNewGame *game)
 {
     const int16_t *o = game->options;
     int options = o[0] * 4 + o[1] * 4 + o[2] * 3 + o[3] * 4 - o[4] + o[5];
+    if (ui->edition == W2C_CLASSIC_111) {
+        int raze = o[W2C_OPT_RAZING];
+        options -= o[0] + o[1] + o[3];
+        options += raze == 1 ? 3 : raze == 0 ? 6 : 0;
+    }
     if (options >= 20) options = 20;
     int levels = 0, computers = 0;
     for (int i = 0; i < W2C_SIDES; ++i) {
@@ -144,7 +159,7 @@ int w2c_setupRating(W2cUi *ui, const W2cNewGame *game)
     if (sides >= 78) sides = 80;
     int rating = sides + options;
     char text[64];
-    const char *format = w2c_string(&ui->strings, 6, 0);
+    const char *format = w2c_string(&ui->strings, ui->edition == W2C_CLASSIC_111 ? 7 : 6, 0);
     snprintf(text, sizeof(text), format ? format : "%d", rating);
     W2cFont *font = w2c_uiFont(ui, W2C_FONT_CHANCE17, 15, 0, 3);
     w2c_setupPicture(ui, W2C_PIC_MARBLE, 104 - 16, 426 - 0x193 + 0x3c, 184, 20, 104, 426);
@@ -209,31 +224,32 @@ void w2c_setupQuote(W2cUi *ui, W2cNewGame *game)
         }
 }
 
-int w2c_setupPresetMatch(const W2cNewGame *game, int preset)
+int w2c_setupPresetMatch(const W2cNewGame *game, int preset, W2cSearchEdition edition)
 {
     for (int i = 0; i < 6; ++i)
         if (w2c_optionPresets[preset][i] != game->options[i]) return 0;
-    return 1;
+    return edition != W2C_CLASSIC_111 || w2c_optionPresets[preset][W2C_OPT_RAZING] == game->options[W2C_OPT_RAZING];
 }
 
 void w2c_setupLooks(W2cUi *ui, W2cMenuBar *bar, const W2cNewGame *game)
 {
+    int shift = w2c_setupButtonShift(ui);
     int computers = 0;
     for (int i = 0; i < W2C_SIDES; ++i) {
         const W2cSideChoice *s = &game->sides[i];
-        w2c_uiSetLook(ui, 125 + i, 1);
-        w2c_uiSetLook(ui, 133 + i, 1);
-        w2c_uiSetLook(ui, 149 + i, 1);
+        w2c_uiSetLook(ui, shift + 125 + i, 1);
+        w2c_uiSetLook(ui, shift + 133 + i, 1);
+        w2c_uiSetLook(ui, shift + 149 + i, 1);
         if (s->in_play && s->controller == W2C_COMPUTER && s->level != W2C_NOT_PLAYING) ++computers;
     }
-    for (int k = 0; k < 3; ++k) w2c_uiSetLook(ui, 145 + k, w2c_setupPresetMatch(game, k) ? 0 : 1);
-    w2c_uiSetLook(ui, 148, 1);
-    w2c_uiHide(ui, game->all_computer ? 143 : 144);
-    w2c_uiSetLook(ui, game->all_computer ? 144 : 143, 1);
-    w2c_uiSetLook(ui, 141, 1);
-    w2c_uiSetLook(ui, 142, 1);
-    w2c_uiSetLook(ui, 157, 1);
-    w2c_uiSetLook(ui, 158, computers ? 1 : 2);
+    for (int k = 0; k < 3; ++k) w2c_uiSetLook(ui, shift + 145 + k, w2c_setupPresetMatch(game, k, ui->edition) ? 0 : 1);
+    w2c_uiSetLook(ui, shift + 148, 1);
+    w2c_uiHide(ui, shift + (game->all_computer ? 143 : 144));
+    w2c_uiSetLook(ui, shift + (game->all_computer ? 144 : 143), 1);
+    w2c_uiSetLook(ui, shift + 141, 1);
+    w2c_uiSetLook(ui, shift + 142, 1);
+    w2c_uiSetLook(ui, shift + 157, 1);
+    w2c_uiSetLook(ui, shift + 158, computers ? 1 : 2);
     w2c_menuEnable(bar, 0, 0);
     w2c_menuEnableCommand(bar, CMD_SETTINGS, 0);
     w2c_menuEnableCommand(bar, CMD_NEW_GAME, 0);

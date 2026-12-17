@@ -17,7 +17,7 @@
  * 7bab:0194 reads it. The setup screens change only the side fields below in
  * it; sides[] holds the same values decoded, and is what a game start reads. */
 
-enum { W2C_SIDES = 8, W2C_GAME_OPTIONS = 10, W2C_SCENARIO_BYTES = 12001 };
+enum { W2C_SIDES = 8, W2C_GAME_OPTIONS = 10, W2C_OPT_RAZING = 10, W2C_OPTION_CAPACITY = 11, W2C_SCENARIO_BYTES = 12001 };
 
 typedef enum { W2C_HUMAN = 0, W2C_COMPUTER = 1 } W2cController;
 
@@ -58,7 +58,7 @@ typedef struct {
     int random_map;             /* Random Map chosen instead (DS 28c8 in 1.02) */
     W2cRandomMap random;
     W2cSideChoice sides[W2C_SIDES];
-    int16_t options[W2C_GAME_OPTIONS];
+    int16_t options[W2C_OPTION_CAPACITY];
     int all_computer;           /* "I am the Greatest": every side a computer Warlord */
     uint8_t scenario_data[W2C_SCENARIO_BYTES]; /* 3c04 as loaded by Begin */
     int loaded;                 /* scenario_data and sides[] are filled */

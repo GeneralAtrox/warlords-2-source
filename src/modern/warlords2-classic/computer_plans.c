@@ -26,6 +26,21 @@ int w2c_avoidHumanConflict(const W2cTurn *turn, int opponent)
     return 0;
 }
 
+static int w2c_applyAssaultOpponentLimits(const W2cAIPlayer *player, int side, int occupier,
+                                         const int plans[8], const int seen[8], int chosen)
+{
+    if ((unsigned)occupier < 8 && occupier != side) {
+        /* The capital override checks the first plan-count entries of the
+         * rival campaign counters against the occupier's side number. */
+        int blocked = 0;
+        for (int i = player->plan_count; i-- > 0;)
+            blocked |= plans[i] == occupier;
+        if (!blocked)
+            chosen = occupier;
+    }
+    return chosen >= 0 && seen[chosen] ? chosen : -1;
+}
+
 int w2c_pickAssaultOpponent(const W2cTurn *turn)
 {
     const W2cSearch *map = map_of(turn);
@@ -101,19 +116,10 @@ int w2c_pickAssaultOpponent(const W2cTurn *turn)
             chosen = i;
         }
     }
-    if ((unsigned)occupier < 8 && occupier != side) {
-        /* The capital override checks the first plan-count entries of the
-         * rival campaign counters against the occupier's side number. */
-        int blocked = 0;
-        for (int i = player->plan_count; i-- > 0;)
-            blocked |= plans[i] == occupier;
-        if (!blocked)
-            chosen = occupier;
-    }
-    return chosen >= 0 && seen[chosen] ? chosen : -1;
+    return w2c_applyAssaultOpponentLimits(player, side, occupier, plans, seen, chosen);
 }
 
-static int find_enemy_stronghold(const W2cTurn *turn, int opponent)
+static int w2c_findEnemyStronghold(const W2cTurn *turn, int opponent)
 {
     const W2cSearch *map = map_of(turn);
     int chosen = -1, largest = 0;
@@ -208,7 +214,7 @@ int w2c_chooseAssaultRally(const W2cTurn *turn, int opponent, W2cAIPlan *plan)
     const W2cAIPlayer *player = &turn->computer->player[map->current_side];
     memset(plan->objective_cost, 0xff, sizeof(plan->objective_cost));
     memset(plan->objectives, 0xff, sizeof(plan->objectives));
-    int stronghold = find_enemy_stronghold(turn, opponent);
+    int stronghold = w2c_findEnemyStronghold(turn, opponent);
     if (stronghold < 0)
         return -1;
     W2cAssaultRoutes routes;

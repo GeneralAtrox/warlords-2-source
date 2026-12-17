@@ -112,7 +112,7 @@ int w2c_humanRouteTileVisible(const W2cTurn *turn, W2cPoint tile)
         return 1;
     int dx = tile.x - selection->viewport.x, dy = tile.y - selection->viewport.y;
     return dx >= 0 && dx < 9 && dy >= 0 && dy < 9 &&
-           w2c_hiddenNeighbourMask(overlay, tile, 0, 1) != 255;
+           w2c_selectionHiddenNeighbourMask(overlay, tile, 0, 1) != 255;
 }
 
 /* The original makes two passes, but a tile left hidden by the first pass sits in a block of hidden tiles (the map
@@ -127,7 +127,7 @@ void w2c_fillVisibilityGaps(uint8_t *overlay)
             W2cPoint p;
             p.x = (int16_t)x;
             p.y = (int16_t)y;
-            int mask = w2c_hiddenNeighbourMask(overlay, p, 0, 1);
+            int mask = w2c_hiddenNeighbourMask(overlay, p, 0);
             /* All 256 original lookup entries reveal the tile unless a corner's
                three adjoining neighbours (e.g. N, NE, E) are all hidden. */
             if ((mask & 7) != 7 && (mask & 28) != 28 && (mask & 112) != 112 && (mask & 193) != 193)

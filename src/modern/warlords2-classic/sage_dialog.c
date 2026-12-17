@@ -1,4 +1,6 @@
 #include "sage_dialog.h"
+#include "economy.h"
+#include "search.h"
 #include "lane4_calls.h"
 #include <string.h>
 
@@ -69,12 +71,14 @@ static void redraw_map(void)
     W2C_CALL(w2c_l4MouseShow)();
 }
 
-void w2c_doComputerSage(uint8_t *scenario, uint8_t **known, const uint8_t *quiet, uint8_t *work)
+void w2c_doComputerSage(int16_t edition, uint8_t *scenario, uint8_t **known, const uint8_t *quiet, uint8_t *work)
 {
     int16_t side = l4_word(scenario, SCN_SIDE), gold = W2C_CALL(w2c_l4DiceSmall)(3, 500, 500);
+    if (edition == W2C_CLASSIC_111 && W2C_CALL(w2c_l4SageSiteOffer)()) return;
     const uint8_t *city = best_neutral(scenario, *known, work);
     if (!l4_word(scenario, HIDDEN_MAP) || !city || l4_word(city, 0) == -1) {
-        l4_put(scenario, GOLD + 20 * side, l4_word(scenario, GOLD + 20 * side) + gold);
+        int at = GOLD + 20 * side;
+        l4_put(scenario, at, w2c_awardGold(edition, l4_word(scenario, at), gold));
         return;
     }
     int x = l4_word(city, 0) + W2C_CALL(w2c_l4DiceSmall)(1, 11, -6);
@@ -103,25 +107,27 @@ void w2c_openSageDialog(int16_t picture, uint8_t **army, uint8_t *line, const ui
 }
 
 /* Takes the three offers away. */
-static void hide_offers(void)
+static void hide_offers(int16_t shift)
 {
     W2C_CALL(w2c_l4RestoreArea)(8, 0x116, 0xf0, 0x17);
-    W2C_CALL(w2c_l4Hide)(TAKE_GOLD);
-    W2C_CALL(w2c_l4Hide)(TAKE_MAP);
-    W2C_CALL(w2c_l4Hide)(TAKE_ITEM);
+    W2C_CALL(w2c_l4Hide)((int16_t)(TAKE_GOLD + shift));
+    W2C_CALL(w2c_l4Hide)((int16_t)(TAKE_MAP + shift));
+    W2C_CALL(w2c_l4Hide)((int16_t)(TAKE_ITEM + shift));
 }
 
-void w2c_grantSageGold(uint8_t *scenario, uint8_t *line)
+void w2c_grantSageGold(int16_t edition, uint8_t *scenario, uint8_t *line)
 {
     int at = GOLD + 20 * l4_word(scenario, SCN_SIDE);
     W2C_CALL(w2c_l4MouseHide)();
     int16_t gold = W2C_CALL(w2c_l4Dice)(3, 500, 500);
-    l4_put(scenario, at, l4_word(scenario, at) + gold);
-    W2C_CALL(w2c_l4AddLine)(W2C_CALL(w2c_l4Text)(0x3b, 0));
-    W2C_CALL(w2c_l4FormatCount)(line, W2C_CALL(w2c_l4Text)(0x3b, 1), gold);
+    int16_t shift = edition == W2C_CLASSIC_111 ? 3 : 0;
+    int16_t text = edition == W2C_CLASSIC_111 ? 0x3c : 0x3b;
+    l4_put(scenario, at, w2c_awardGold(edition, l4_word(scenario, at), gold));
+    W2C_CALL(w2c_l4AddLine)(W2C_CALL(w2c_l4Text)(text, 0));
+    W2C_CALL(w2c_l4FormatCount)(line, W2C_CALL(w2c_l4Text)(text, 1), gold);
     W2C_CALL(w2c_l4AddLineOwn)(line);
-    hide_offers();
-    W2C_CALL(w2c_l4SetLook)(SAGE_DONE, 1);
+    hide_offers(shift);
+    W2C_CALL(w2c_l4SetLook)((int16_t)(SAGE_DONE + shift), 1);
     W2C_CALL(w2c_l4MouseShow)();
 }
 
@@ -174,7 +180,7 @@ void w2c_revealMapSector(int16_t x, int16_t y, const uint8_t *scenario)
     W2C_CALL(w2c_l4Frame)(&area);
     W2C_CALL(w2c_l4Wait)(10);
     W2C_CALL(w2c_l4DrawMap)(1, 1, 0, 0);
-    hide_offers();
+    hide_offers(0);
     W2C_CALL(w2c_l4DisableArea)(15);
     W2C_CALL(w2c_l4SetLook)(SAGE_DONE, 1);
     W2C_CALL(w2c_l4MouseShow)();
@@ -249,6 +255,6 @@ void w2c_showSageKnowledgeResult(int16_t chosen, uint8_t *menu_locked, const uin
     W2C_CALL(w2c_l4MapLine)(hero_x, hero_y, x, y, 8);
     W2C_CALL(w2c_l4Figure)(hero_x, hero_y, 1);
     W2C_CALL(w2c_l4ShowMap)(0, 0);
-    hide_offers();
+    hide_offers(0);
     W2C_CALL(w2c_l4SetLook)(SAGE_DONE, 1);
 }

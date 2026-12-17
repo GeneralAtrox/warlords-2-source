@@ -14,8 +14,15 @@ enum {
     W2C_SCREEN_SETUP = 3
 };
 
-/* The three option presets (DS 239a): Beginner, Intermediate, Advanced. */
-extern const int16_t w2c_optionPresets[3][W2C_GAME_OPTIONS];
+/* The three option presets (1.02a DS 239a, 1.11 DS 26e8 with razing in the last slot here): Beginner, Intermediate, Advanced. */
+extern const int16_t w2c_optionPresets[3][W2C_OPTION_CAPACITY];
+/* 7ee0:047a shifts the complete setup button range from 125..158 to 127..160. */
+static inline int w2c_setupButtonShift(const W2cUi *ui)
+{
+    return ui->edition == W2C_CLASSIC_111 ? 2 : 0;
+}
+
+void w2c_applySetupPreset(W2cNewGame *game, int preset, W2cSearchEdition edition);
 
 /* 212f:02bb / 02f2 lines, 2163:01bf outline, all in one colour. */
 void w2c_drawHline(W2cUi *ui, int x, int y, int length, int color);
@@ -43,7 +50,7 @@ void w2c_setupLogo(W2cUi *ui);
  * dice, or game->quote when that is 1 or more. */
 void w2c_setupQuote(W2cUi *ui, W2cNewGame *game);
 /* 7ba0:1246: the first six options equal preset n. */
-int w2c_setupPresetMatch(const W2cNewGame *game, int preset);
+int w2c_setupPresetMatch(const W2cNewGame *game, int preset, W2cSearchEdition edition);
 /* 7ba0:041b: every button's look and the menu items the screen allows. */
 void w2c_setupLooks(W2cUi *ui, W2cMenuBar *bar, const W2cNewGame *game);
 

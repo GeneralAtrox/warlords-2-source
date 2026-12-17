@@ -57,7 +57,7 @@ static int first_scenario(Start *s)
 }
 
 /* 7f6f:0332: the scenario's picture, or the random map's panel. */
-static int draw_panel(Start *s, int part)
+static int w2c_drawStartScreenPanel(Start *s, int part)
 {
     W2cUi *ui = s->ui;
     if (s->game->random_map) {
@@ -75,7 +75,7 @@ static int draw_panel(Start *s, int part)
 }
 
 /* 7f6f:02bf: the dark title box with the description or "A Random World". */
-static void draw_title(Start *s)
+static void w2c_drawStartScreenTitle(Start *s)
 {
     W2cUi *ui = s->ui;
     const char *text = s->game->random_map ? w2c_getString(&ui->text, RANDOM_TITLE_GROUP, 0)
@@ -85,7 +85,7 @@ static void draw_title(Start *s)
 }
 
 /* 7f6f:011e: button looks and the menus. */
-static void set_buttons(Start *s)
+static void w2c_setStartScreenLooks(Start *s)
 {
     W2cUi *ui = s->ui;
     s->saved_games = w2c_countSavedGames(ui->saves);
@@ -123,9 +123,9 @@ static int draw(Start *s, int full)
     w2c_uiFill(ui, 437, 0, 202, 17, 15);    /* 8cd0:0998 */
     if (!w2c_uiUseScreen(ui, SCREEN_START)) return 0;
     if (full && !w2c_uiDrawQuarters(ui, STARTUP_GROUP, 17)) return 0;
-    if (!draw_panel(s, W2C_PANEL_ALL)) return 0;
-    draw_title(s);
-    set_buttons(s);
+    if (!w2c_drawStartScreenPanel(s, W2C_PANEL_ALL)) return 0;
+    w2c_drawStartScreenTitle(s);
+    w2c_setStartScreenLooks(s);
     return 1;
 }
 
@@ -165,9 +165,9 @@ static void act(Start *s, int id, int x)
         break;
     case RANDOM_MAP:                        /* 05f5 */
         s->game->random_map = 1;
-        draw_panel(s, W2C_PANEL_ALL);
-        draw_title(s);
-        set_buttons(s);
+        w2c_drawStartScreenPanel(s, W2C_PANEL_ALL);
+        w2c_drawStartScreenTitle(s);
+        w2c_setStartScreenLooks(s);
         break;
     case BEGIN:                             /* 060f */
         w2c_uiSetLook(s->ui, id, 1);
@@ -176,8 +176,8 @@ static void act(Start *s, int id, int x)
     default:
         if (id >= FIRST_PANEL_BUTTON && id <= LAST_PANEL_BUTTON) {
             int part = w2c_randomPanelAct(s->ui, &s->game->random, id, x);
-            if (part > -2) draw_panel(s, part);
-            set_buttons(s);
+            if (part > -2) w2c_drawStartScreenPanel(s, part);
+            w2c_setStartScreenLooks(s);
         }
         break;
     }

@@ -96,13 +96,13 @@ static void update_ships(W2cArmyWorld *world, const W2cMove *move)
 }
 
 /* 1.02 1b62:0e9b. A stub: the original returns at once. 1a8b:04c8 calls it while placing the stack (1a8b:05b4). */
-void w2c_emptyHook1b62(void)
+void w2c_noopPlaceStackHook(void)
 {
 }
 
 void w2c_placeStackAtStep(W2cArmyWorld *world, const W2cMove *move, int16_t steps)
 {
-    w2c_emptyHook1b62();
+    w2c_noopPlaceStackHook();
     W2cSelection *s = world->selection;
     W2cPoint position = move->from;
     event(world, W2C_HIDE_POINTER, position);

@@ -22,7 +22,7 @@ W2C_CALLEE(int16_t, w2c_lordsDirection, (int16_t x1, int16_t y1, int16_t x2, int
 
 int16_t w2c_setShortDistBlock(uint8_t *move, uint8_t *path, const uint8_t *tiles, const uint8_t *classes,
                               const uint8_t *moveCosts);
-int16_t w2c_doScanBlock(const uint8_t *move, int16_t pass, uint8_t *radius, const uint8_t *seaPenalty,
+int16_t w2c_doScanBlock(int16_t edition, const uint8_t *move, int16_t pass, uint8_t *radius, const uint8_t *seaPenalty,
                         const uint8_t *aiDistance, const uint8_t *randomMap, const uint8_t *startTable,
                         const uint8_t *dxTable, const uint8_t *dyTable, const uint8_t *terrain, uint8_t *weights,
                         int16_t *lastCost);

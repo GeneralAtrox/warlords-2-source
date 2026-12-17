@@ -107,7 +107,7 @@ int16_t w2c_freeArmyGroupIdBlock(const uint8_t *side, const uint8_t *armyCount, 
 
     w2c_bridgeArmiesIn(b, w2c_bridgeWord(armyCount, 0), armies);
     b->rules.current_side = w2c_bridgeWord(side, 0);
-    id = w2c_freeArmyGroupId(&b->turn, (int16_t)slotOne);
+    id = w2c_findUnusedGroup(&b->turn, (int16_t)slotOne);
     slotOne = id != 1;
     return id;
 }

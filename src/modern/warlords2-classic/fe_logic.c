@@ -2,6 +2,18 @@
 
 #include <string.h>
 
+/* 7ee0:0efc inserts razing before intense combat. Keep the ten UI indices stable. */
+int w2c_optionIndex(W2cSearchEdition edition, int word)
+{
+    if (edition != W2C_CLASSIC_111 || word < 6) return word;
+    return word == 6 ? 10 : word - 1;
+}
+
+int w2c_optionWordCount(W2cSearchEdition edition)
+{
+    return edition == W2C_CLASSIC_111 ? 11 : 10;
+}
+
 void w2c_menuAreaRect(int16_t end_x, int16_t height, int16_t rect[4])
 {
     rect[0] = 0;

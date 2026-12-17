@@ -135,12 +135,13 @@ void w2c_razeCityBlock(W2cRandom *r, const uint8_t *selected, uint8_t *busy, con
 
 /* 1.02 63fa:035e (city_sack) runs the live w2c_sackCity on the city selected at ds:0xa3c (the capture word at
    ds:0xa3e is the live capture_pending; the side types at 3c04:0xd0 the live levels). */
-void w2c_sackCityBlock(W2cRandom *r, const uint8_t *selected, uint8_t *busy, const uint8_t *side,
+void w2c_sackCityBlock(int16_t edition, W2cRandom *r, const uint8_t *selected, uint8_t *busy, const uint8_t *side,
                        const uint8_t *sideTypes, uint8_t *sides, uint8_t *sideWords, uint8_t *loot, const uint8_t *unitRecords,
                        uint8_t *cities)
 {
     W2cBridge *b = w2c_bridgeLootIn(r, side, sides, sideWords, unitRecords, cities, 80, NULL, loot);
     W2cTurn *t = &b->turn;
+    b->rules.edition = (W2cSearchEdition)edition;
     w2c_bridgeWords8(t->levels, sideTypes);
     t->computer->combat->capture_pending = (int16_t)rd(busy, 0);
     w2c_sackCity(t, (int16_t)rd(selected, 0));
@@ -149,12 +150,13 @@ void w2c_sackCityBlock(W2cRandom *r, const uint8_t *selected, uint8_t *busy, con
 }
 
 /* 1.02 63fa:046b (city_pillage) runs the live w2c_pillageCity the same way. */
-void w2c_pillageCityBlock(W2cRandom *r, const uint8_t *selected, uint8_t *busy, const uint8_t *side,
+void w2c_pillageCityBlock(int16_t edition, W2cRandom *r, const uint8_t *selected, uint8_t *busy, const uint8_t *side,
                           const uint8_t *sideTypes, uint8_t *sides, uint8_t *sideWords, uint8_t *loot, const uint8_t *unitRecords,
                           uint8_t *cities)
 {
     W2cBridge *b = w2c_bridgeLootIn(r, side, sides, sideWords, unitRecords, cities, 80, NULL, loot);
     W2cTurn *t = &b->turn;
+    b->rules.edition = (W2cSearchEdition)edition;
     w2c_bridgeWords8(t->levels, sideTypes);
     t->computer->combat->capture_pending = (int16_t)rd(busy, 0);
     w2c_pillageCity(t, (int16_t)rd(selected, 0));

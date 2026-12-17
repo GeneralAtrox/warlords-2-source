@@ -107,7 +107,7 @@ static int select_quest_unit(const W2cTurn *turn, int side)
     return -1;
 }
 
-static int select_quest_city(const W2cTurn *turn, int side, W2cPoint hero, int16_t urgent, W2cQuestType type)
+int w2c_selectQuestCity(const W2cTurn *turn, int side, W2cPoint hero, int16_t urgent, W2cQuestType type)
 {
     const W2cArmyWorld *world = turn->world;
     const W2cMovement *movement = world->selection->movement;
@@ -138,6 +138,16 @@ static int select_quest_city(const W2cTurn *turn, int side, W2cPoint hero, int16
         }
     }
     return chosen;
+}
+
+int w2c_questArmyCount(const W2cArmyWorld *world, int enemy)
+{
+    int count = 0;
+    for (int i = 0; i < world->army_count; ++i) {
+        const W2cSelectedArmy *army = &world->armies[i];
+        count += army->owner == enemy && army->position.x >= 0 && army->position.y >= 0;
+    }
+    return count;
 }
 
 int w2c_assignTempleQuest(W2cTurn *turn, int16_t urgent)
@@ -196,12 +206,7 @@ int w2c_assignTempleQuest(W2cTurn *turn, int16_t urgent)
                     if (enemy == side || !turn->active[enemy] || n == 199)
                         continue;
                     goal = w2c_dice(ai->random, 1, 12, 10);
-                    int count = 0;
-                    for (int i = 0; later && i < world->army_count; ++i) {
-                        const W2cSelectedArmy *army = &world->armies[i];
-                        count += army->owner == enemy && army->position.x >= 0 && army->position.y >= 0;
-                    }
-                    if (!later || count >= goal) {
+                    if (!later || w2c_questArmyCount(world, enemy) >= goal) {
                         target = enemy;
                         progress = 0;
                     }
@@ -212,7 +217,7 @@ int w2c_assignTempleQuest(W2cTurn *turn, int16_t urgent)
         case W2C_QUEST_OCCUPY:
         case W2C_QUEST_RAZE:
             if (!ai->quest_game_ended && (type != W2C_QUEST_RAZE || can_raze))
-                target = select_quest_city(turn, side, hero->position, urgent, type);
+                target = w2c_selectQuestCity(turn, side, hero->position, urgent, type);
             break;
         case W2C_QUEST_GOLD:
             target = progress = 0;
@@ -326,10 +331,7 @@ void w2c_giveQuestReward(W2cTurn *turn, W2cQuestReward reward, int16_t amount)
         }
         break;
     case W2C_QUEST_REWARD_GOLD: {
-        int32_t sum = (int32_t)turn->gold[side] + amount;
-        if (edition == W2C_CLASSIC_111 && sum > 30000)
-            sum = 30000;
-        turn->gold[side] = (int16_t)(uint16_t)sum;
+        turn->gold[side] = w2c_awardGold((int16_t)edition, turn->gold[side], amount);
         break;
     }
     case W2C_QUEST_REWARD_ARMIES: {

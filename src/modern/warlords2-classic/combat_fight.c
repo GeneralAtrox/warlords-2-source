@@ -27,7 +27,7 @@ void w2c_declareCityWar(W2cTurn *t)
     w2c_recordBattleHistory(t, side, 8, side, defender, "");
 }
 
-static int fight_land(W2cTurn *t, int city, int human, int entry_cost)
+static int w2c_fightCityBattle(W2cTurn *t, int city, int human, int entry_cost)
 {
     W2cBattle battle;
     if (!w2c_prepareLandBattle(t, &battle, city))
@@ -87,7 +87,7 @@ static int fight_land(W2cTurn *t, int city, int human, int entry_cost)
 
 int w2c_fightComputerFieldArmy(W2cTurn *t)
 {
-    if (!fight_land(t, -1, 0, 0))
+    if (!w2c_fightCityBattle(t, -1, 0, 0))
         return -1;
     int survivors = t->world->group_count;
     if (survivors)
@@ -152,7 +152,7 @@ static int w2c_attackHumanLand(W2cTurn *t, int field)
         (s->status != 2 && cost < 1 && !(s->movement->search->visibility[index] & 31)))
         return 0;
     W2cPoint from = s->leader->position;
-    if (!fight_land(t, city, 1, cost < 2 ? 2 : cost))
+    if (!w2c_fightCityBattle(t, city, 1, cost < 2 ? 2 : cost))
         return 0;
     t->computer->combat->capture_pending = !field && t->computer->combat->attacker_won;
     t->stop_after_computer = t->computer->combat->capture_pending;
@@ -185,7 +185,7 @@ int w2c_fightComputerCity(W2cTurn *t, int city)
     if (city < 0 || city >= map->city_count || w2c_getCityAt(t, w->encounter) != city)
         return 0;
     int previous = map->cities[city].owner;
-    if (!fight_land(t, city, 0, 0))
+    if (!w2c_fightCityBattle(t, city, 0, 0))
         return 0;
     if (previous == 15 && map->cities[city].owner == side)
         t->computer->player[side].role[city] = 1;

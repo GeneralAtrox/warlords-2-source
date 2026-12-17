@@ -110,12 +110,12 @@ static int read_world(W2cGameScreen *s)
     snprintf(army, sizeof(army), "%s/TERRAIN%d/ARMYTYPE.DAT", s->ui->install, TERRAIN);
     if (!w2c_gameReadFile(army, g->types, sizeof(g->types))) return 0;
     if (game->from_save)
-        return w2c_gameReadSave(game->save_path) && w2c_gameConnect(W2C_CLASSIC_102A, 1, 1, army);
+        return w2c_gameReadSave(game->save_path) && w2c_gameConnect(s->ui->edition, 1, 1, army);
     memcpy(g->scenario, game->scenario_data, sizeof(g->scenario));
     snprintf(prefix, sizeof(prefix), "%s/%s/%s", s->ui->install, game->record.folder, game->record.folder);
     return w2c_gameReadScenarioFile(prefix, ".MAP", g->tiles, W2C_GAME_CELLS * sizeof(*g->tiles)) &&
            w2c_gameReadScenarioFile(prefix, ".RD", g->overlay, W2C_GAME_CELLS) && w2c_gameReadItems(prefix) &&
-           w2c_gameConnect(W2C_CLASSIC_102A, 0, 1, army);
+           w2c_gameConnect(s->ui->edition, 0, 1, army);
 }
 
 /* 8065:0174, 0519 and 545c:00aa, then 2372:132f(0): every title black. */
@@ -299,7 +299,7 @@ W2cGameResult w2c_runGame(W2cUi *ui, W2cNewGame *game)
     }
     W2cGame *g = &w2c_game;
     ui->text.random = &g->random_state;
-    if (!w2c_loadBoardGraphics(&s->graphics, ui->install, TERRAIN, W2C_CLASSIC_102A) ||
+    if (!w2c_loadBoardGraphics(&s->graphics, ui->install, TERRAIN, ui->edition) ||
         !w2c_loadMapColors(&s->colors, ui->install, TERRAIN)) {
         fprintf(stderr, "Cannot read the map pictures or colours in %s.\n", ui->install);
         ui->text.random = &game->random_state;

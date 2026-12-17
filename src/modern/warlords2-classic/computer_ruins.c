@@ -160,7 +160,7 @@ static void select_hero_party(W2cTurn *turn, W2cSelectedArmy *party[8], int coun
     W2cArmyWorld *world = turn->world;
     W2cSelection *selection = world->selection;
     int side = selection->movement->search->current_side;
-    int group = count > 1 ? w2c_freeArmyGroupId(turn, 0) : 0;
+    int group = count > 1 ? w2c_findUnusedGroup(turn, 0) : 0;
     int grade = -1;
     selection->leader = 0;
     memcpy(selection->armies, party, sizeof(selection->armies));

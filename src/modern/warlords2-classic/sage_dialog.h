@@ -7,11 +7,11 @@
 
 /* 5e97:0080: On a hidden map the computer sees the part with the most neutral cities near its own; otherwise it takes
  * gold. */
-void w2c_doComputerSage(uint8_t *scenario, uint8_t **known, const uint8_t *quiet, uint8_t *work);
+void w2c_doComputerSage(int16_t edition, uint8_t *scenario, uint8_t **known, const uint8_t *quiet, uint8_t *work);
 /* 6536:0aa0: The hero meets a sage. */
 void w2c_openSageDialog(int16_t picture, uint8_t **army, uint8_t *line, const uint8_t *scenario);
 /* 6536:0b1a: Gives the side the dice's gold. */
-void w2c_grantSageGold(uint8_t *scenario, uint8_t *line);
+void w2c_grantSageGold(int16_t edition, uint8_t *scenario, uint8_t *line);
 /* 6536:0bcf: Back to the game. */
 void w2c_closeSageAndRefreshMap(void);
 /* 6536:0bf5: Asks which item the sage should find. */

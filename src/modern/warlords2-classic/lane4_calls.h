@@ -173,6 +173,7 @@ W2C_CALLEE(void, w2c_l4RevealSector, (int16_t a, int16_t b));  /* 6536:0cd6 reve
 W2C_CALLEE(void, w2c_l4RuinDialog, (int16_t a));  /* 6536:146f openRuinEncounterDialog */
 W2C_CALLEE(void, w2c_l4AddLine, (uint32_t a));  /* 6536:15d5 appendRuinDialogLine */
 W2C_CALLEE(void, w2c_l4AddLineOwn, (const uint8_t *a));  /* 6536:15d5 appendRuinDialogLine */
+W2C_CALLEE(int16_t, w2c_l4SageSiteOffer, (void));  /* 1.11 6073:0857 */
 W2C_CALLEE(void, w2c_l4SageOffers, (void));  /* 6536:1610 sageBuildOfferList */
 W2C_CALLEE(void, w2c_l4SitePicture, (int16_t a));  /* 6536:175b openSitePictureDialog */
 W2C_CALLEE(void, w2c_l4SiteLine, (const uint8_t *a));  /* 6536:17c9 drawSiteDialogLineSlot */

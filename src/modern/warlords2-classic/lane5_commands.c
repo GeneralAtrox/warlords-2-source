@@ -1,7 +1,7 @@
 #include "lane5_calls.h"
 
 /* 89e0:0000 */
-void w2c_openGroupPanelThunk(void)
+void w2c_setInfoAreaStack(void)
 {
     W2C_CALL(w2c_l5OpenGroup)();
 }

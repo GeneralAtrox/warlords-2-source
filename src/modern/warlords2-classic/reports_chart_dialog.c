@@ -214,7 +214,7 @@ void w2c_drawReportBarChart(const uint8_t *layout, uint8_t *ranks, uint8_t *pict
     memset(work, 0, 8);
 }
 
-void w2c_cleanupReportsTabData(void)
+void w2c_showReportsProductionTab(void)
 {
     W2C_CALL(w2c_l4FreeProduction)();
 }

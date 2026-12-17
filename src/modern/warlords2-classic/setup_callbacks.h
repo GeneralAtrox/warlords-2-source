@@ -3,6 +3,8 @@
 
 #include <stdint.h>
 
+void w2c_readOptionsBlock(int16_t edition, uint8_t *options);
+
 /* What the buttons of the setup screen and of its two dialogs do (7bab, WARLORD2.EXE 1.02) in block form.
  * options is ds:0x23b4; side is ds:0x2563, the side whose dialog is open. */
 

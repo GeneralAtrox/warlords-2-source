@@ -1,4 +1,5 @@
 #include "combat.h"
+#include "economy.h"
 #include "sites.h"
 #include "hero_inventory.h"
 #include "quests.h"
@@ -15,11 +16,10 @@ static void capture_city(W2cTurn *t, int city, int side)
         int owned = t->cities_owned[previous];
         int share = owned < 2 ? t->gold[previous] : t->gold[previous] / owned;
         int loot = share > 0 ? share / 2 : 0;
-        int32_t balance = (int32_t)t->gold[side] + loot;
-        int late = t->world->selection->movement->search->edition == W2C_CLASSIC_111;
-        t->gold[side] = (int16_t)(uint16_t)(late && balance > 30000 ? 30000 : balance);
+        int16_t edition = (int16_t)t->world->selection->movement->search->edition;
+        t->gold[side] = w2c_awardGold(edition, t->gold[side], (int16_t)loot);
         t->gold[previous] = (int16_t)((uint16_t)t->gold[previous] - 2u * (uint16_t)loot);
-        if (late && t->gold[previous] < 0)
+        if (edition == W2C_CLASSIC_111 && t->gold[previous] < 0)
             t->gold[previous] = 0;
         if (t->world_map)
             t->world_map->region[city] = t->world_map->region[city] == side ? 15 : (uint8_t)previous;

@@ -21,7 +21,7 @@ static int16_t gameTurn(const uint8_t *turn)
    2 * turn + 3 (2 * turn + 15 for a rich site), a visible army is near it (623c:16ae, the original), its map
    tile (word y * 0x70 + x, low byte) has terrain class 11 and the site is a temple (type 1) or its tile's
    high byte has bit 6 clear. */
-int16_t w2c_computerCanSearchSiteBlock(int16_t site, int16_t army, const uint8_t *sites, const uint8_t *map,
+int16_t w2c_computerCanSearchSiteBlock(int16_t edition, const uint8_t *ai, int16_t site, int16_t army, const uint8_t *sites, const uint8_t *map,
                                        const uint8_t *classes, const uint8_t *turn, const uint8_t *vis)
 {
     W2cBridge *b = w2c_bridgeAiReset()->b;
@@ -34,6 +34,8 @@ int16_t w2c_computerCanSearchSiteBlock(int16_t site, int16_t army, const uint8_t
     w2c_bridgeArmiesIn(b, 8, map + 0x8880);
     w2c_bridgeVisibilityIn(b, vis);
     b->turn.round = (int16_t)aa5Word(turn, 0);
+    b->rules.edition = (W2cSearchEdition)edition;
+    if (ai) b->turn.computer->player[0].settings[0x48 / 2] = (int16_t)aa5Word(ai, 0x48);
     return (int16_t)w2c_computerCanSearchSite(&b->turn, site, army);
 }
 

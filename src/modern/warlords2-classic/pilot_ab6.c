@@ -20,7 +20,7 @@ int16_t w2c_hiddenNeighbourMaskEdgeBlock(int16_t x, int16_t y, int16_t edge, con
     W2cPoint tile = {x, y};
     (void)dx;
     (void)dy;
-    return w2c_hiddenNeighbourMask(seen, tile, rd(flag, 0) != 0, edge);
+    return w2c_selectionHiddenNeighbourMask(seen, tile, rd(flag, 0) != 0, edge);
 }
 
 /* 1.02 8611:175c (FUN_8611_175c): with the hidden map on (word 3c04:0x124), looks at every city whose tile class is

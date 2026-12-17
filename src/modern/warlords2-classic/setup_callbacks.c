@@ -1,5 +1,6 @@
 #include "setup_callbacks.h"
 #include "lane4_calls.h"
+#include "fe_logic.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -157,6 +158,17 @@ void w2c_cancelSetupSideDialog(const uint8_t *side, uint8_t *menu_locked)
 {
     back_to_setup(menu_locked);
     W2C_CALL(w2c_l4SetupSide)(l4_word(side, 0), 1);
+}
+
+/* 7bab:223b / 7ee0:237b. Each option is a separate two-byte read. */
+void w2c_readOptionsBlock(int16_t edition, uint8_t *options)
+{
+    int16_t file = W2C_CALL(w2c_l4Open)(W2C_CALL(w2c_l4FileText)(0x43, 0), 2);
+    if (file < 0) return;
+    int count = w2c_optionWordCount((W2cSearchEdition)edition);
+    for (int i = 0; i < count; ++i)
+        W2C_CALL(w2c_l4ReadInto)(file, options + 2 * i, 2);
+    W2C_CALL(w2c_l4Close)(file);
 }
 
 void w2c_reloadSavedGameOptions(void)

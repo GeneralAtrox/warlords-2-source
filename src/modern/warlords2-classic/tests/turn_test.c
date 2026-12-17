@@ -121,7 +121,7 @@ static int play_fixture(W2cSearchEdition edition)
     if (turn.gold[5] != (edition == W2C_CLASSIC_111 ? 30000 : 0))
         return 1;
     world.army_count = 1;
-    armies[0].owner = rules.current_side;
+    armies[0].owner = (uint8_t)rules.current_side;
     armies[0].flags = 0;
     armies[0].base_movement = armies[0].movement_points = 12;
     unsigned square = (unsigned)armies[0].position.y * W2C_MAP_WIDTH + armies[0].position.x;
@@ -163,7 +163,7 @@ static int play_fixture(W2cSearchEdition edition)
     armies[0].flags = 0;
     armies[1].flags = 0x1000;
     armies[1].position = armies[0].position;
-    armies[1].owner = rules.current_side;
+    armies[1].owner = (uint8_t)rules.current_side;
     classes[2] = 2;
     tiles[square] = 2;
     W2cPoint all_tiles = {-1,-1};

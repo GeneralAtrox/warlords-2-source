@@ -27,6 +27,7 @@ W2C_CALLEE(void, w2c_showMessageBlocksaa3, (const uint8_t *text));
 W2C_CALLEE(void, w2c_makeCityRuinsBlocksaa3, (int16_t x, int16_t y, int16_t flag));
 W2C_CALLEE(void, w2c_cityFocusBlocksaa3, (int16_t x, int16_t y));
 W2C_CALLEE(int16_t, w2c_rescanLeaderAlternateBlocksaa3, (void));
+W2C_CALLEE(int16_t, w2c_rescanRazedCity, (int16_t x, int16_t y));
 
 W2C_CALLEE(int16_t, w2c_assaultCityBusyBlocksaa3, (int16_t city));
 W2C_CALLEE(int16_t, w2c_mapDistanceBlocksaa3, (int16_t x1, int16_t y1, int16_t x2, int16_t y2));
@@ -53,11 +54,11 @@ W2C_CALLEE(void, w2c_heroExperienceBlocksaa3, (uint8_t *hero, int16_t amount));
 int16_t w2c_cityNeighbourListBlock(int16_t city, uint16_t key, uint8_t *neighbours, uint8_t *costs,
                                    const uint8_t *table);
 
-void w2c_computerPillageCityBlock(W2cRandom *r, int16_t city, const uint8_t *side, uint8_t *cities, uint8_t *income,
+void w2c_computerPillageCityBlock(const uint8_t *policy, const uint8_t *razing, W2cRandom *r, int16_t city, const uint8_t *side, uint8_t *cities, uint8_t *income,
                                   uint8_t *sides, uint8_t *loot, const uint8_t *unitRecords);
-void w2c_computerSackCityBlock(W2cRandom *r, int16_t city, const uint8_t *side, uint8_t *cities, uint8_t *income,
+void w2c_computerSackCityBlock(const uint8_t *policy, const uint8_t *razing, W2cRandom *r, int16_t city, const uint8_t *side, uint8_t *cities, uint8_t *income,
                                uint8_t *sides, uint8_t *loot, const uint8_t *unitRecords);
-int16_t w2c_computerRazeCityBlock(W2cRandom *r, int16_t city, int16_t anyNeighbours, const uint8_t *side,
+int16_t w2c_computerRazeCityBlock(const uint8_t *policy, const uint8_t *razing, W2cRandom *r, int16_t city, int16_t anyNeighbours, const uint8_t *side,
                                   uint8_t *cities, uint8_t *income, uint8_t *sides, uint8_t *loot, const uint8_t *table,
                                   const uint8_t *unitRecords, uint8_t *map);
 
@@ -74,7 +75,7 @@ int16_t w2c_marchAssaultRosterBlock(int16_t group, int16_t *list, int16_t city, 
                                     uint8_t *cities, uint8_t *sides, uint8_t *income, uint8_t *msg,
                                     const uint8_t *text, uint8_t *ai, const uint8_t *table, const uint8_t *tiles,
                                     const uint8_t *classes, const uint8_t *armies, uint8_t **leader);
-void w2c_giveQuestRewardBlock(int16_t type, int16_t amount, const uint8_t *side, uint8_t *sides,
+void w2c_giveQuestRewardBlock(int16_t edition, uint8_t *ally, int16_t type, int16_t amount, const uint8_t *side, uint8_t *sides,
                               const uint8_t *names, uint8_t *items, const uint8_t *quests, uint8_t *sites,
                               const uint8_t *flag159, const uint8_t *flag3254, const uint8_t *levels,
                               uint8_t *armies);

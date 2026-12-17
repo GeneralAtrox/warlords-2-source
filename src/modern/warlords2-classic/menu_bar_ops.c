@@ -122,7 +122,7 @@ void w2c_initMenuBar(uint32_t place, int32_t colours, uint8_t *colour_routine, c
     W2C_CALL(w2c_l4MouseShow)();
 }
 
-void w2c_layoutMenuDropdowns(const uint8_t *tables, uint8_t *menus, const uint8_t *segment)
+void w2c_enableAllMenuItems(const uint8_t *tables, uint8_t *menus, const uint8_t *segment)
 {
     for (int i = 0; i < l4_word(tables, BAR_MENUS); i++) {
         uint8_t *row = menus + i * MENU_BYTES;

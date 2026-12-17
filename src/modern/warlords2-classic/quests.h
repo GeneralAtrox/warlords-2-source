@@ -13,6 +13,8 @@ typedef enum { W2C_QUEST_VALIDATE = -1, W2C_QUEST_BATTLE, W2C_QUEST_PILLAGE, W2C
                W2C_QUEST_TAKE_ITEM, W2C_QUEST_OCCUPIED } W2cQuestEvent;
 
 int w2c_canRequestTempleQuest(const W2cTurn *turn);
+int w2c_questArmyCount(const W2cArmyWorld *world, int enemy);
+int w2c_selectQuestCity(const W2cTurn *turn, int side, W2cPoint hero, int16_t urgent, W2cQuestType type);
 int w2c_assignTempleQuest(W2cTurn *turn, int16_t urgent);
 int w2c_hasActiveQuest(const W2cTurn *turn);
 W2cQuestReward w2c_chooseQuestReward(W2cTurn *turn, int16_t *amount);

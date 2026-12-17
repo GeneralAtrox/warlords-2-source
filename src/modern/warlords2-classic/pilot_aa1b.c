@@ -12,7 +12,7 @@
    through sprintf and 5c52:0478 (never reached with the original's tables), left out here.
    *lastCost is CX at the return: the original's generatePath reads it as the first heading. Runs the live
    w2c_doScan, whose neighbour tables are the three tables at ds:0xe2, 0xf6 and 0x162 built in. */
-int16_t w2c_doScanBlock(const uint8_t *move, int16_t pass, uint8_t *radius, const uint8_t *seaPenalty,
+int16_t w2c_doScanBlock(int16_t edition, const uint8_t *move, int16_t pass, uint8_t *radius, const uint8_t *seaPenalty,
                         const uint8_t *aiDistance, const uint8_t *randomMap, const uint8_t *startTable,
                         const uint8_t *dxTable, const uint8_t *dyTable, const uint8_t *terrain, uint8_t *weights,
                         int16_t *lastCost)
@@ -32,6 +32,7 @@ int16_t w2c_doScanBlock(const uint8_t *move, int16_t pass, uint8_t *radius, cons
     image.random_map = (uint8_t *)randomMap;
     w2c_bridgeMovementIn(b, &image);
     w2c_bridgeMovementMoveIn(&m, move, NULL, 0);
+    b->rules.edition = (W2cSearchEdition)edition;
     result = w2c_doScan(&b->movement, &m, pass);
     w2c_bridgeMovementOut(b, &image);
     if (lastCost)

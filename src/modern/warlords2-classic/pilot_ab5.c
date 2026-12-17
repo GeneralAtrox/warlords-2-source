@@ -56,7 +56,7 @@ void w2c_nextSideBlock(W2cRandom *r, const uint8_t *randomOrder, uint8_t *curren
             wr(newRound, 0, 0);
             W2C_CALL(w2c_eliminateSidesAb5)();
             W2C_CALL(w2c_endGameCheckAb5)();
-            w2c_emptyStub63f5();
+            w2c_noopNextSideHook();
             W2C_CALL(w2c_neutralProductionAb5)();
             W2C_CALL(w2c_writeHistoryAb5)();
             W2C_CALL(w2c_drawTurnStripAb5)(1);

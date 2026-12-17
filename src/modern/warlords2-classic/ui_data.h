@@ -1,6 +1,7 @@
 #ifndef WARLORDS2_CLASSIC_UI_DATA_H
 #define WARLORDS2_CLASSIC_UI_DATA_H
 
+#include "fe_logic.h"
 #include <stddef.h>
 #include <stdint.h>
 
@@ -77,7 +78,7 @@ void w2c_parseScenario(const uint8_t record[84], W2cScenario *scenario);
 int w2c_readScenario(const char *install, int index, W2cScenario *scenario);
 
 /* The ten game options, in OPTIONS.DAT order. */
-int w2c_readOptions(const char *install, int16_t options[10]);
+int w2c_readOptions(const char *install, W2cSearchEdition edition, int16_t *options);
 
 /* The ten save (or map) slots: per slot a flag byte ('1' used), two digits
  * of length n and n + 1 bytes of which the first n - 1 are the name, '_'

@@ -40,7 +40,7 @@ int16_t w2c_revealComputerSearchStep(W2cTurn *turn, W2cPoint position)
     return revealed;
 }
 
-int w2c_findRuinAllySearch(W2cTurn *turn, int army, W2cPoint *frontier, int16_t *priority, W2cPoint *target)
+int w2c_scanSearchMap(W2cTurn *turn, int army, W2cPoint *frontier, int16_t *priority, W2cPoint *target)
 {
     W2cArmyWorld *world = turn->world;
     W2cSelection *selection = world->selection;
@@ -211,7 +211,7 @@ void w2c_sendRuinScout(W2cTurn *turn, int index, int city)
     w2c_stackMovementMode(turn);
     if (army->movement_points < 2)
         return;
-    int frontier = w2c_findRuinAllySearch(turn, index, &destination, &priority, &nearby);
+    int frontier = w2c_scanSearchMap(turn, index, &destination, &priority, &nearby);
     if (priority == 1 && frontier) {
         int assault = w2c_findScoutAssault(turn, index, nearby);
         if (assault >= 0 && w2c_issueSoloExpeditionOrder(turn, index, assault)) {

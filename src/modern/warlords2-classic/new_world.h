@@ -25,7 +25,8 @@ void w2c_loadSideExploration(W2cTurn *turn);
 void w2c_revealWorldWhenCitiesSeen(W2cTurn *turn);
 void w2c_saveSideExploration(W2cTurn *turn);
 /* 1.02 8611:1055 (8611:0f6f is the same with edge 1): bit d set for neighbour d hidden, edge << d off the map. */
-int16_t w2c_hiddenNeighbourMask(const uint8_t *overlay, W2cPoint position, int16_t previous_view, int16_t edge);
+int16_t w2c_hiddenNeighbourMask(const uint8_t *overlay, W2cPoint position, int16_t previous_view);
+int16_t w2c_selectionHiddenNeighbourMask(const uint8_t *overlay, W2cPoint position, int16_t previous_view, int16_t edge);
 int w2c_humanRouteTileVisible(const W2cTurn *turn, W2cPoint tile);
 void w2c_fillVisibilityGaps(uint8_t *overlay);
 int16_t w2c_cityApproachCost(const W2cMovement *movement, int16_t city, W2cPoint *best, int16_t long_range);

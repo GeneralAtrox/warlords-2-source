@@ -35,8 +35,8 @@ int w2c_scnCityAt(const W2cNewGame *game, int x, int y);
 /* sides[] back into the side fields of scenario_data (names as strcpy). */
 void w2c_newGameEncodeSides(W2cNewGame *game);
 
-/* 7ba0:228e: the ten options into DATA\OPTIONS.DAT (FILE.DAT group 0x43). */
-int w2c_writeOptions(const char *install, const int16_t options[W2C_GAME_OPTIONS]);
+/* 7ba0:228e: the edition-specific options into DATA\OPTIONS.DAT (FILE.DAT group 0x43). */
+int w2c_writeOptions(const char *install, W2cSearchEdition edition, const int16_t *options);
 /* 796c:03d9 list 7: how many leader cards CARDS\<K|L|W>nnn.DSC exist for a
  * computer level, counting from 000 until one is missing (at most 30). */
 int w2c_leaderCards(const char *install, int level);

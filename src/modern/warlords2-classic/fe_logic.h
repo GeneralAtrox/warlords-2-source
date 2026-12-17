@@ -1,11 +1,15 @@
 #ifndef WARLORDS2_CLASSIC_FE_LOGIC_H
 #define WARLORDS2_CLASSIC_FE_LOGIC_H
 
+#include "search.h"
 #include <stddef.h>
 #include <stdint.h>
 
 /* Front-end rules with no screen of their own, shared by WAR2 and the
  * comparison library. */
+
+int w2c_optionIndex(W2cSearchEdition edition, int word);
+int w2c_optionWordCount(W2cSearchEdition edition);
 
 /* 7ae8:0341: the menu bar's hit rectangle {0, 0, end_x, height + 2} (DS
  * 0x4c52 and 0x4c50), as x, y, w, h. */

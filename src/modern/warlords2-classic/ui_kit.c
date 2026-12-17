@@ -190,7 +190,7 @@ W2cButton *w2c_uiButton(W2cUi *ui, int id)
 }
 
 /* 1771:0001: picture buttons copy their look from the source picture. */
-static void draw_button(W2cUi *ui, const W2cButton *b)
+static void w2c_drawPictureButton(W2cUi *ui, const W2cButton *b)
 {
     if (b->picture <= 0 || b->look < 0 || b->look > 2) return;
     w2c_uiBlit(ui, w2c_uiPicture(ui, b->picture), b->src[b->look][0], b->src[b->look][1], b->w, b->h,
@@ -203,7 +203,7 @@ void w2c_uiSetLook(W2cUi *ui, int id, int look)
     if (!b || (b->look == look && b->active == 1)) return;
     b->look = look;
     b->active = 1;
-    draw_button(ui, b);
+    w2c_drawPictureButton(ui, b);
 }
 
 void w2c_uiHide(W2cUi *ui, int id)
@@ -308,12 +308,28 @@ static void load_ding(W2cUi *ui)
     if (f) fclose(f);
 }
 
+/* The 1.11 update changes the MZ load size, relocation count and initial SS.
+ * A data-only installation keeps the default Classic 1.02a layout. */
+static W2cSearchEdition install_edition(const char *install)
+{
+    static const uint8_t update[] = {0x4d,0x5a,0x90,0,0xde,1,0xc5,6,0,2,0,0,0xff,0xff,0x98,0x39};
+    char path[600];
+    uint8_t header[sizeof(update)];
+    w2c_installPath(path, sizeof(path), install, "WARLORD2.EXE");
+    FILE *file = fopen(path, "rb");
+    if (!file) return W2C_CLASSIC_102A;
+    size_t n = fread(header, 1, sizeof(header), file);
+    fclose(file);
+    return n == sizeof(header) && !memcmp(header, update, n) ? W2C_CLASSIC_111 : W2C_CLASSIC_102A;
+}
+
 int w2c_uiOpen(W2cUi *ui, W2Screen *screen, const char *install)
 {
     static const char *const fonts[3] = {"TEXT", "CHANCE36", "CHANCE17"};
     memset(ui, 0, sizeof(*ui));
     ui->screen = screen;
     ui->install = install;
+    ui->edition = install_edition(install);
     ui->saves = install;
     ui->held = -1;
     int ok = w2c_loadStrings(&ui->strings, install, "STRING.DAT") &&

@@ -49,7 +49,7 @@ void w2c_declareCityWarBlock(W2cRandom *r, const uint8_t *encounter, const uint8
    armyCount/side/sideTypes/classes/sides/heroNames at 3c04:0x181/0x110/0xd0/0x710/0x185/0x223, defaultName
    ds:0xd12, history 3c04:0x13e3, losses 3c04:0x1163, traits ds:0x45c8, itemCount ds:0x482e, itemIds ds:0x4bfc,
    items 3c04:0xcfd, cities 3c04:0x157b, heroActive 3c04:0x543. Returns 0x21 when a city was taken, else 1. */
-int16_t w2c_applyBattleOutcomeBlock(int16_t won, int16_t x, int16_t y, uint8_t *battle, uint8_t *group, uint8_t *map,
+int16_t w2c_applyBattleOutcomeBlock(int16_t edition, int16_t won, int16_t x, int16_t y, uint8_t *battle, uint8_t *group, uint8_t *map,
                                     uint8_t *armies, const uint8_t *armyCount, const uint8_t *side,
                                     const uint8_t *sideTypes, const uint8_t *classes, uint8_t *sides,
                                     const uint8_t *heroNames, const uint8_t *defaultName, uint8_t *history,

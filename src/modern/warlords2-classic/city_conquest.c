@@ -56,10 +56,8 @@ static void pay_loot(W2cTurn *t, int side, int16_t gold)
 /* The capture menu's handlers cap the treasury at 30,000 in 1.11. */
 static void pay_capture_loot(W2cTurn *t, int side, int16_t gold)
 {
-    int32_t total = (int32_t)t->gold[side] + gold;
-    if (t->world->selection->movement->search->edition == W2C_CLASSIC_111 && total > 30000)
-        total = 30000;
-    t->gold[side] = (int16_t)(uint16_t)total;
+    int16_t edition = (int16_t)t->world->selection->movement->search->edition;
+    t->gold[side] = w2c_awardGold(edition, t->gold[side], gold);
 }
 
 static void change_diplomacy(W2cTurn *t, int side, int faces, int extra)

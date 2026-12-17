@@ -145,7 +145,7 @@ void w2c_openGroupPanel(W2cTurn *turn, W2cGroupPanel *panel)
     w2c_arrangeGroupPortraits(turn, panel, 0);
 }
 
-int16_t w2c_freeArmyGroupId(const W2cTurn *turn, int16_t original_slot_one)
+int16_t w2c_findUnusedGroup(const W2cTurn *turn, int16_t original_slot_one)
 {
     /* DOS initializes entries 2..254. Word 1 is inherited stack data until
        an army using the defend group marks it. */
@@ -200,7 +200,7 @@ static void w2c_applyGroupPortraits(W2cTurn *turn, W2cGroupPanel *panel)
             else if (--remaining > 0)
                 id = reusable[remaining];
             else
-                id = (uint8_t)w2c_freeArmyGroupId(turn, panel->allocator_slot_one);
+                id = (uint8_t)w2c_findUnusedGroup(turn, panel->allocator_slot_one);
         }
         for (int i = first; i < end; ++i)
             panel->army[i]->reserved = id;

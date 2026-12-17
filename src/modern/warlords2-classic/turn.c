@@ -77,11 +77,11 @@ static void update_active_side(W2cTurn *turn)
 
 /* 1.02 63f5:0034 (FUN_63f5_0034): does nothing; only the frame is set up and torn down. 8065:17f6 calls it as
    the side changes (8065:182d). */
-void w2c_emptyStub63f5(void) {}
+void w2c_noopNextSideHook(void) {}
 
 void w2c_nextSide(W2cTurn *turn)
 {
-    w2c_emptyStub63f5();
+    w2c_noopNextSideHook();
     W2cSearch *rules = turn->world->selection->movement->search;
     do {
         if (turn->new_round) {
@@ -110,6 +110,71 @@ static void set_view_exposed(W2cTurn *turn, int16_t value)
         return;
     turn->view_exposed[0] = (uint8_t)value;
     turn->view_exposed[1] = (uint8_t)((uint16_t)value >> 8);
+}
+
+static int w2c_runSideTurnWorker(W2cTurn *turn, int computer_only)
+{
+    W2cSearch *rules = turn->world->selection->movement->search;
+    turn->service(turn, W2C_PLAY_TURN_MUSIC, 2);
+    set_view_exposed(turn, computer_only ? 1 : turn->world_map ? turn->world_map->exposed[rules->current_side] : 0);
+    turn->displayed_side = rules->current_side;
+    turn->service(turn, W2C_BEGIN_COMPUTER_DISPLAY, 0);
+    turn->service(turn, W2C_COMPUTER_PRESENTATION_AND_DIPLOMACY, rules->current_side);
+    if (turn->world_map && rules->hidden_map) {
+        w2c_loadSideExploration(turn);
+        w2c_fillVisibilityGaps(turn->world_map->overlay);
+    }
+    w2c_countCitiesOwned(turn);
+    if (turn->cities_owned[rules->current_side] < 1) {
+        turn->service(turn, W2C_COMPUTER_WITHOUT_CITY, rules->current_side);
+    } else {
+        turn->service(turn, W2C_COMPUTER_HERO_PREPARATION, rules->current_side);
+        w2c_applyIncome(turn);
+        w2c_doSideProduction(turn);
+        turn->service(turn, W2C_COMPUTER_ARMY_PREPARATION, rules->current_side);
+        w2c_clearSingleArmyGroups(turn);
+        w2c_resetMovement(turn);
+        w2c_fortifyStationaryArmies(turn);
+        w2c_resetArmyOrderFlags(turn);
+        w2c_countCitiesOwned(turn);
+        if (turn->computer) {
+            turn->diplomacy[rules->current_side * 9] &= 0xf0;
+            w2c_prepareComputerCities(turn);
+            w2c_claimNearbyRegion(turn);
+            w2c_prepareComputerHeroes(turn);
+            if (turn->computer->encounter_result) return 0;
+            w2c_resumeComputerScouts(turn);
+            if (turn->computer->encounter_result) return 0;
+            w2c_prepareComputerAssaults(turn);
+            if (turn->computer->encounter_result) return 0;
+            w2c_marchComputerArmies(turn);
+            if (turn->computer->encounter_result) return 0;
+            w2c_rescueStrandedArmies(turn);
+            if (turn->computer->encounter_result) return 0;
+        }
+        turn->service(turn, W2C_COMPUTER_TURN, rules->current_side);
+        if (turn->computer) {
+            w2c_evaluateComputerCities(turn, rules->current_side);
+            w2c_reviewGarrisons(turn);
+            w2c_neutralCityScan(turn);
+            if (turn->computer->encounter_result) return 0;
+            w2c_marchComputerArmies(turn);
+            if (turn->computer->encounter_result) return 0;
+            w2c_quickCityAttacks(turn);
+            if (turn->computer->encounter_result) return 0;
+            w2c_updateHiddenCityPlans(turn);
+            w2c_createAssaultPlan(turn);
+            w2c_reviewStrandedArmies(turn);
+            if (turn->computer->encounter_result) return 0;
+            w2c_computerProduction(turn);
+            w2c_vectorPlanProduction(turn);
+            w2c_scoreDiplomacy(turn);
+        }
+    }
+    if (turn->world_map && rules->hidden_map)
+        w2c_saveSideExploration(turn);
+    turn->service(turn, W2C_END_COMPUTER_DISPLAY, 0);
+    return 1;
 }
 
 void w2c_turnLoop(W2cTurn *turn)
@@ -169,65 +234,8 @@ void w2c_turnLoop(W2cTurn *turn)
             turn->displayed_side = rules->current_side;
             return;
         }
-        turn->service(turn, W2C_PLAY_TURN_MUSIC, 2);
-        set_view_exposed(turn, computer_only ? 1 : turn->world_map ? turn->world_map->exposed[rules->current_side] : 0);
-        turn->displayed_side = rules->current_side;
-        turn->service(turn, W2C_BEGIN_COMPUTER_DISPLAY, 0);
-        turn->service(turn, W2C_COMPUTER_PRESENTATION_AND_DIPLOMACY, rules->current_side);
-        if (turn->world_map && rules->hidden_map) {
-            w2c_loadSideExploration(turn);
-            w2c_fillVisibilityGaps(turn->world_map->overlay);
-        }
-        w2c_countCitiesOwned(turn);
-        if (turn->cities_owned[rules->current_side] < 1) {
-            turn->service(turn, W2C_COMPUTER_WITHOUT_CITY, rules->current_side);
-        } else {
-            turn->service(turn, W2C_COMPUTER_HERO_PREPARATION, rules->current_side);
-            w2c_applyIncome(turn);
-            w2c_doSideProduction(turn);
-            turn->service(turn, W2C_COMPUTER_ARMY_PREPARATION, rules->current_side);
-            w2c_clearSingleArmyGroups(turn);
-            w2c_resetMovement(turn);
-            w2c_fortifyStationaryArmies(turn);
-            w2c_resetArmyOrderFlags(turn);
-            w2c_countCitiesOwned(turn);
-            if (turn->computer) {
-                turn->diplomacy[rules->current_side * 9] &= 0xf0;
-                w2c_prepareComputerCities(turn);
-                w2c_claimNearbyRegion(turn);
-                w2c_prepareComputerHeroes(turn);
-                if (turn->computer->encounter_result) return;
-                w2c_resumeComputerScouts(turn);
-                if (turn->computer->encounter_result) return;
-                w2c_prepareComputerAssaults(turn);
-                if (turn->computer->encounter_result) return;
-                w2c_marchComputerArmies(turn);
-                if (turn->computer->encounter_result) return;
-                w2c_rescueStrandedArmies(turn);
-                if (turn->computer->encounter_result) return;
-            }
-            turn->service(turn, W2C_COMPUTER_TURN, rules->current_side);
-            if (turn->computer) {
-                w2c_evaluateComputerCities(turn, rules->current_side);
-                w2c_reviewGarrisons(turn);
-                w2c_dispatchNeutralExpeditions(turn);
-                if (turn->computer->encounter_result) return;
-                w2c_marchComputerArmies(turn);
-                if (turn->computer->encounter_result) return;
-                w2c_quickCityAttacks(turn);
-                if (turn->computer->encounter_result) return;
-                w2c_updateHiddenCityPlans(turn);
-                w2c_createAssaultPlan(turn);
-                w2c_reviewStrandedArmies(turn);
-                if (turn->computer->encounter_result) return;
-                w2c_computerProduction(turn);
-                w2c_vectorPlanProduction(turn);
-                w2c_scoreDiplomacy(turn);
-            }
-        }
-        if (turn->world_map && rules->hidden_map)
-            w2c_saveSideExploration(turn);
-        turn->service(turn, W2C_END_COMPUTER_DISPLAY, 0);
+        if (!w2c_runSideTurnWorker(turn, computer_only))
+            return;
         w2c_nextSide(turn);
         turn->service(turn, W2C_POLL_SOUND, 0);
         if (turn->stop_after_computer)

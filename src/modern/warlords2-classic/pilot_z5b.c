@@ -116,7 +116,7 @@ void w2c_rescueStrandedArmiesBlock(const uint8_t *side, const uint8_t *armyCount
 /* 1.02 5ad0:0b4d (ai_phase_last_rescue): every placed army of the side, last first, whose byte +7 is exactly
    byte +6 plus 2 and that is not on class 10 terrain loses flag bits 0x80 and 0x20 outside 0xff5f of +0xc and its
    order nibble, gets destination words +0x12 and +0x14 of -1, and is sent home (0c5b). */
-void w2c_reviewStrandedArmiesBlock(const uint8_t *side, const uint8_t *armyCount, uint8_t *armies,
+void w2c_reviewStrandedArmiesBlock(int16_t edition, const uint8_t *side, const uint8_t *armyCount, uint8_t *armies,
                                    const uint8_t *map, const uint8_t *cls)
 {
     uint16_t n = zWord(armyCount, 0);
@@ -124,7 +124,9 @@ void w2c_reviewStrandedArmiesBlock(const uint8_t *side, const uint8_t *armyCount
         uint8_t *a = armies + (uint16_t)(--n * 0x16);
         if ((int8_t)a[5] != zSWord(side, 0) || zSWord(a, 0) == -1)
             continue;
-        if ((int8_t)a[7] != (int16_t)((int8_t)a[6] + 2) || terrainClass(map, cls, zSWord(a, 0), zSWord(a, 2)) == 0xa)
+        int extra = (int8_t)a[7] - (int8_t)a[6];
+        if (extra < 2 || (edition != W2C_CLASSIC_111 && extra != 2) ||
+            terrainClass(map, cls, zSWord(a, 0), zSWord(a, 2)) == 0xa)
             continue;
         zPut(a, 0xc, (int16_t)(zWord(a, 0xc) & 0xff5f));
         a[0xe] &= 0xf0;

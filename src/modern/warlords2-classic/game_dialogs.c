@@ -96,7 +96,7 @@ W2cScreenResult w2c_dialogProof(W2cUi *ui, W2cNewGame *game, const char *spec)
         return W2C_SCREEN_MISSING;
     }
     if (!w2c_readScenario(ui->install, 3, &game->record) || !w2c_newGameLoad(ui->install, game) ||
-        !w2c_readOptions(ui->install, game->options))
+        !w2c_readOptions(ui->install, ui->edition, game->options))
         return W2C_SCREEN_MISSING;
     if (level >= 0) {
         /* 7ba0:0a53 cycles a side this way; the scenario's copy follows. */

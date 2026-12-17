@@ -12,12 +12,13 @@ static int16_t horizontal_distance(int16_t to_x, int16_t to_y, int16_t from_x, i
     return (int16_t)(to_x - from_x);
 }
 
+typedef char StoreEntryMustBe214Bytes[sizeof(W2cStoreEntry) == 214 ? 1 : -1];
+
 int main(void)
 {
     static W2cPathCache cache;
     W2cMove move = {{4, 8}, {7, 8}, 17, 23, {2, 2, 2, W2C_END_OF_PATH}};
     W2cPoint corner = {111, 155};
-    CHECK(sizeof(W2cStoreEntry) == 214);
     CHECK(!w2c_lordsCurmv0(&corner, 3));
     CHECK(corner.x == 111 && corner.y == 155);
     CHECK(w2c_lordsCurmv0(&corner, 7));

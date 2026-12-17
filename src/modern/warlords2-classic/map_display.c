@@ -18,7 +18,7 @@ static uint8_t fog_sprite(unsigned mask)
 
 /* 1.02 8611:1055 (8611:0f6f is the same with edge 1): the eight neighbours clockwise from north; one off the map
    adds edge << d, one whose overlay byte lacks bit 7 (previous view) or bit 5 adds 1 << d. */
-int16_t w2c_hiddenNeighbourMask(const uint8_t *overlay, W2cPoint pos, int16_t previous_view, int16_t edge)
+int16_t w2c_selectionHiddenNeighbourMask(const uint8_t *overlay, W2cPoint pos, int16_t previous_view, int16_t edge)
 {
     static const int8_t dx[8] = {0, 1, 1, 1, 0, -1, -1, -1}, dy[8] = {-1, -1, 0, 1, 1, 1, 0, -1};
     uint16_t mask = 0;
@@ -31,6 +31,11 @@ int16_t w2c_hiddenNeighbourMask(const uint8_t *overlay, W2cPoint pos, int16_t pr
             mask |= (uint16_t)(1u << d);
     }
     return (int16_t)mask;
+}
+
+int16_t w2c_hiddenNeighbourMask(const uint8_t *overlay, W2cPoint pos, int16_t previous_view)
+{
+    return w2c_selectionHiddenNeighbourMask(overlay, pos, previous_view, 1);
 }
 
 void w2c_updateFogTiles(W2cMapView *view, int16_t x, int16_t y)
@@ -47,7 +52,7 @@ void w2c_updateFogTiles(W2cMapView *view, int16_t x, int16_t y)
                 W2cPoint cell = {0, 0};
                 cell.x = (int16_t)col;
                 cell.y = (int16_t)row;
-                sprite = fog_sprite(w2c_hiddenNeighbourMask(view->overlay, cell, view->previous_view, 1));
+                sprite = fog_sprite(w2c_hiddenNeighbourMask(view->overlay, cell, view->previous_view));
                 ++view->hidden_count;
             }
             view->fog[col - view->low.x][row - view->low.y] = sprite;

@@ -57,7 +57,7 @@ static FILE *open_terrain(W2cUi *ui, int *count)
 }
 
 /* 7f6f:0e0f: the number of terrain types (1 when the file is missing). */
-static int terrain_count(W2cUi *ui)
+static int w2c_readRandomTerrainSetCount(W2cUi *ui)
 {
     int count;
     FILE *f = open_terrain(ui, &count);
@@ -66,7 +66,7 @@ static int terrain_count(W2cUi *ui)
 }
 
 /* 7f6f:0e5d: the terrain type's text (record + 2), or 0 past the last. */
-static int terrain_text(W2cUi *ui, int index, char text[TERRAIN_RECORD])
+static int w2c_readRandomTerrainSetName(W2cUi *ui, int index, char text[TERRAIN_RECORD])
 {
     int count, ok = 0;
     uint8_t record[TERRAIN_RECORD];
@@ -105,14 +105,14 @@ void w2c_randomPanelDraw(W2cUi *ui, const W2cRandomMap *map, int part)
     if (part <= 3)
         for (int i = part < 0 ? 0 : part; i <= (part < 0 ? 3 : part); ++i) draw_slider(ui, font, map, i);
     char text[TERRAIN_RECORD];
-    if ((part < 0 || part == W2C_PANEL_TERRAIN) && terrain_text(ui, map->terrain, text))
+    if ((part < 0 || part == W2C_PANEL_TERRAIN) && w2c_readRandomTerrainSetName(ui, map->terrain, text))
         w2c_uiText(ui, font, TEXT_X, TERRAIN_Y, text);
     const char *allies = w2c_string(&ui->strings, ALLIES_GROUP, map->allies);
     if ((part < 0 || part == W2C_PANEL_ALLIES) && allies) w2c_uiText(ui, font, TEXT_X, ALLIES_Y, allies);
 }
 
 /* 18a9:05f0: sets the look and draws the button even when unchanged. */
-static void redraw_look(W2cUi *ui, int id, int look)
+static void w2c_uiRedrawButtonLook(W2cUi *ui, int id, int look)
 {
     W2cButton *b = w2c_uiButton(ui, id);
     if (!b) return;
@@ -125,7 +125,7 @@ void w2c_randomPanelButtons(W2cUi *ui, const W2cRandomMap *map)
     w2c_uiSetLook(ui, TERRAIN_BUTTON, 1);
     w2c_uiSetLook(ui, ALLIES_BUTTON, 1);
     for (int i = 0; i < 4; ++i) {
-        redraw_look(ui, FIRST_RANDOM + i, map->chosen[i] ? 1 : 0);
+        w2c_uiRedrawButtonLook(ui, FIRST_RANDOM + i, map->chosen[i] ? 1 : 0);
         w2c_uiSetLook(ui, FIRST_SLIDER + i, 1);
     }
 }
@@ -143,7 +143,7 @@ void w2c_randomPanelHide(W2cUi *ui)
 int w2c_randomPanelAct(W2cUi *ui, W2cRandomMap *map, int id, int x)
 {
     if (id == TERRAIN_BUTTON) {                         /* 063a */
-        map->terrain = (map->terrain + 1) % terrain_count(ui);
+        map->terrain = (map->terrain + 1) % w2c_readRandomTerrainSetCount(ui);
         return W2C_PANEL_TERRAIN;
     }
     if (id == ALLIES_BUTTON) {                          /* 0661 */

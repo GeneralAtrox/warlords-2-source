@@ -12,7 +12,7 @@ enum { HIDDEN = 10000, BAR_Y = 0, TITLE_COLOR = 7, ITEM_COLOR = 15 };
 
 typedef enum { STYLE_MEASURE = 0, STYLE_ENABLED = 1, STYLE_DISABLED = 2 } Style;
 
-static W2cFont *style(W2cUi *ui, Style s)
+static W2cFont *w2c_setMenuBarTextStyle(W2cUi *ui, Style s)
 {
     static const int colors[3][3] = {{0, 8, 8}, {0, 15, 15}, {3, 15, 15}};
     return w2c_uiFont(ui, W2C_FONT_TEXT, colors[s][0], colors[s][1], colors[s][2]);
@@ -25,7 +25,7 @@ static int separator(const W2cMenuItem *item) { return item->text[0] == '%'; }
 void w2c_menuBuild(W2cMenuBar *bar, W2cUi *ui)
 {
     memset(bar, 0, sizeof(*bar));
-    W2cFont *font = style(ui, STYLE_ENABLED);
+    W2cFont *font = w2c_setMenuBarTextStyle(ui, STYLE_ENABLED);
     bar->height = font->height;
     int x = 8;
     for (int m = 0; m < W2C_MENUS; ++m) {
@@ -53,14 +53,19 @@ void w2c_menuFree(W2cMenuBar *bar)
     bar->saved = NULL;
 }
 
+static void w2c_drawMenuBarTitles(W2cMenuBar *bar, W2cUi *ui)
+{
+    for (int m = W2C_MENUS - 1; m >= 0; --m) {
+        W2cFont *font = w2c_setMenuBarTextStyle(ui, bar->menus[m].enabled ? STYLE_ENABLED : STYLE_DISABLED);
+        w2c_uiText(ui, font, bar->menus[m].x + 2, 1, w2c_menus[m].title);
+    }
+}
+
 void w2c_menuDrawBar(W2cMenuBar *bar, W2cUi *ui)
 {
     w2c_uiFill(ui, 0, 0, W2_SCREEN_WIDTH, bar->height + 2, 15);
     bar->lit = W2C_NO_ITEM;
-    for (int m = W2C_MENUS - 1; m >= 0; --m) {
-        W2cFont *font = style(ui, bar->menus[m].enabled ? STYLE_ENABLED : STYLE_DISABLED);
-        w2c_uiText(ui, font, bar->menus[m].x + 2, 1, w2c_menus[m].title);
-    }
+    w2c_drawMenuBarTitles(bar, ui);
 }
 
 void w2c_menuEnable(W2cMenuBar *bar, int menu, int on)
@@ -88,7 +93,7 @@ static int item_on(const W2cMenuBar *bar, int m, int bit)
 }
 
 /* 234a:0f17: XOR the old title off and the new one on. */
-static void light_title(W2cMenuBar *bar, W2cUi *ui, int m)
+static void w2c_menuHighlightTitle(W2cMenuBar *bar, W2cUi *ui, int m)
 {
     if (m == bar->lit) return;
     if (bar->lit != W2C_NO_ITEM)
@@ -104,7 +109,7 @@ static int drop_y(const W2cMenuBar *bar) { return bar->height + 3; }
 static void measure(W2cMenuBar *bar, W2cUi *ui, int m)
 {
     W2cMenuState *s = &bar->menus[m];
-    W2cFont *font = style(ui, STYLE_MEASURE);
+    W2cFont *font = w2c_setMenuBarTextStyle(ui, STYLE_MEASURE);
     int bit = 1, widest_shortcut = 0;
     for (int i = 0; i < 32; ++i) s->item_y[i] = HIDDEN;
     s->drop_w = 0;
@@ -138,7 +143,7 @@ static void measure(W2cMenuBar *bar, W2cUi *ui, int m)
 
 /* 234a:076d: save what is under it, then the white box, black border and
  * the one-pixel shadow right and below. */
-static int menu_frame(W2cMenuBar *bar, W2cUi *ui, int m)
+static int w2c_menuDrawDropdownFrame(W2cMenuBar *bar, W2cUi *ui, int m)
 {
     const W2cMenuState *s = &bar->menus[m];
     int x = drop_x(bar, m), y = drop_y(bar), w = s->drop_w, h = s->drop_h;
@@ -155,7 +160,7 @@ static int menu_frame(W2cMenuBar *bar, W2cUi *ui, int m)
     return 1;
 }
 
-static void menu_restore(W2cMenuBar *bar, W2cUi *ui, int m)
+static void w2c_menuRestoreDropdownUnder(W2cMenuBar *bar, W2cUi *ui, int m)
 {
     const W2cMenuState *s = &bar->menus[m];
     int x = drop_x(bar, m), y = drop_y(bar);
@@ -169,7 +174,7 @@ static void menu_restore(W2cMenuBar *bar, W2cUi *ui, int m)
 static void draw_drop(W2cMenuBar *bar, W2cUi *ui, int m)
 {
     measure(bar, ui, m);
-    if (!menu_frame(bar, ui, m)) return;
+    if (!w2c_menuDrawDropdownFrame(bar, ui, m)) return;
     const W2cMenuState *s = &bar->menus[m];
     int x = drop_x(bar, m), y = drop_y(bar), ty = 2, bit = 1;
     for (int i = 0; i < w2c_menus[m].count; ++i) {
@@ -179,7 +184,7 @@ static void draw_drop(W2cMenuBar *bar, W2cUi *ui, int m)
             ty += 2;
             continue;
         }
-        W2cFont *font = style(ui, item_on(bar, m, bit) ? STYLE_ENABLED : STYLE_DISABLED);
+        W2cFont *font = w2c_setMenuBarTextStyle(ui, item_on(bar, m, bit) ? STYLE_ENABLED : STYLE_DISABLED);
         ++bit;
         w2c_uiText(ui, font, x + 3, y + ty, item->text);
         if (item->shortcut) w2c_uiText(ui, font, x + s->shortcut_x, y + ty, item->shortcut);
@@ -188,7 +193,7 @@ static void draw_drop(W2cMenuBar *bar, W2cUi *ui, int m)
 }
 
 /* 234a:09f2: XOR the item bar under the old item off, the new one on. */
-static void light_item(W2cMenuBar *bar, W2cUi *ui, int m, int bit)
+static void w2c_menuHighlightItem(W2cMenuBar *bar, W2cUi *ui, int m, int bit)
 {
     if (bit == bar->lit_item) return;
     const W2cMenuState *s = &bar->menus[m];
@@ -202,25 +207,25 @@ static void open_menu(W2cMenuBar *bar, W2cUi *ui, int m)
 {
     bar->lit_item = W2C_NO_ITEM;
     bar->open = m;
-    light_title(bar, ui, m);
+    w2c_menuHighlightTitle(bar, ui, m);
     draw_drop(bar, ui, m);
 }
 
 /* 234a:040b */
-static void switch_menu(W2cMenuBar *bar, W2cUi *ui, int m)
+static void w2c_menuSwitchTitle(W2cMenuBar *bar, W2cUi *ui, int m)
 {
-    menu_restore(bar, ui, bar->open);
+    w2c_menuRestoreDropdownUnder(bar, ui, bar->open);
     open_menu(bar, ui, m);
 }
 
-static int first_item(const W2cMenuBar *bar, int m)
+static int w2c_menuFirstEnabledItem(const W2cMenuBar *bar, int m)
 {
     for (int bit = 1; bit < 31; ++bit)
         if (item_on(bar, m, bit)) return bit;
     return W2C_NO_ITEM;
 }
 
-static int title_at(const W2cMenuBar *bar, int x, int y)
+static int w2c_menuTitleAtPoint(const W2cMenuBar *bar, int x, int y)
 {
     for (int m = W2C_MENUS - 1; m >= 0; --m)
         if (x >= bar->menus[m].x && x < bar->menus[m].x + bar->menus[m].width && y >= BAR_Y &&
@@ -228,7 +233,7 @@ static int title_at(const W2cMenuBar *bar, int x, int y)
     return W2C_NO_ITEM;
 }
 
-static int item_at(const W2cMenuBar *bar, int m, int x, int y)
+static int w2c_menuItemAtPoint(const W2cMenuBar *bar, int m, int x, int y)
 {
     const W2cMenuState *s = &bar->menus[m];
     int dx = drop_x(bar, m), dy = drop_y(bar);
@@ -243,7 +248,7 @@ static int item_at(const W2cMenuBar *bar, int m, int x, int y)
 typedef enum { MODE_MOUSE = 1, MODE_KEYS = 2, MODE_PICK = 3, MODE_CANCEL = 4, MODE_CLOSED = 5 } Mode;
 
 /* 234a:0263: keys while a menu is open from the keyboard. */
-static Mode menu_key(W2cMenuBar *bar, W2cUi *ui, int key)
+static Mode w2c_menuHandleOpenKey(W2cMenuBar *bar, W2cUi *ui, int key)
 {
     int m = bar->open;
     switch (key) {
@@ -271,8 +276,8 @@ static Mode menu_key(W2cMenuBar *bar, W2cUi *ui, int key)
     case W2_KEY_RIGHT: {
         int next = key == W2_KEY_LEFT ? m - 1 : m + 1;
         if (next < 0 || next >= W2C_MENUS) break;
-        bar->item = first_item(bar, next);
-        switch_menu(bar, ui, next);
+        bar->item = w2c_menuFirstEnabledItem(bar, next);
+        w2c_menuSwitchTitle(bar, ui, next);
         break;
     }
     default:
@@ -282,24 +287,24 @@ static Mode menu_key(W2cMenuBar *bar, W2cUi *ui, int key)
 }
 
 /* 234a:00e5: runs an open menu; returns the picked item's key or 0. */
-static int run_menu(W2cMenuBar *bar, W2cUi *ui, Mode mode)
+static int w2c_menuRunOpenDropdown(W2cMenuBar *bar, W2cUi *ui, Mode mode)
 {
     int x, y;
     W2Event e;
     if (mode == MODE_MOUSE) {
         w2_screenMouse(ui->screen, &x, &y, NULL);
-        bar->open = title_at(bar, x, y);
+        bar->open = w2c_menuTitleAtPoint(bar, x, y);
     }
     if (bar->open == W2C_NO_ITEM) return 0;
     open_menu(bar, ui, bar->open);
     while (mode == MODE_KEYS) {
         /* 234a:0b9c: stay on the item if it is enabled, else the first. */
-        if (!item_on(bar, bar->open, bar->item)) bar->item = first_item(bar, bar->open);
+        if (!item_on(bar, bar->open, bar->item)) bar->item = w2c_menuFirstEnabledItem(bar, bar->open);
         W2EventType type = w2c_uiNextEvent(ui, &e);
         if (type == W2_EVENT_CLOSED) mode = MODE_CLOSED;
         else if (type >= W2_EVENT_LEFT_DOWN && type <= W2_EVENT_RIGHT_UP) mode = MODE_MOUSE;
-        else if (type == W2_EVENT_KEY) mode = menu_key(bar, ui, e.key);
-        if (mode == MODE_KEYS || mode == MODE_MOUSE) light_item(bar, ui, bar->open, bar->item);
+        else if (type == W2_EVENT_KEY) mode = w2c_menuHandleOpenKey(bar, ui, e.key);
+        if (mode == MODE_KEYS || mode == MODE_MOUSE) w2c_menuHighlightItem(bar, ui, bar->open, bar->item);
     }
     while (mode == MODE_MOUSE) {
         W2EventType type = w2c_uiNextEvent(ui, &e);
@@ -307,13 +312,13 @@ static int run_menu(W2cMenuBar *bar, W2cUi *ui, Mode mode)
         else if (type == W2_EVENT_LEFT_UP || type == W2_EVENT_RIGHT_UP) mode = MODE_PICK;
         /* 234a:03d7: follow the mouse across titles and items. */
         w2_screenMouse(ui->screen, &x, &y, NULL);
-        int m = title_at(bar, x, y);
-        if (m != W2C_NO_ITEM && m != bar->open) switch_menu(bar, ui, m);
-        bar->item = item_at(bar, bar->open, x, y);
-        light_item(bar, ui, bar->open, bar->item);
+        int m = w2c_menuTitleAtPoint(bar, x, y);
+        if (m != W2C_NO_ITEM && m != bar->open) w2c_menuSwitchTitle(bar, ui, m);
+        bar->item = w2c_menuItemAtPoint(bar, bar->open, x, y);
+        w2c_menuHighlightItem(bar, ui, bar->open, bar->item);
     }
-    light_title(bar, ui, W2C_NO_ITEM);
-    menu_restore(bar, ui, bar->open);
+    w2c_menuHighlightTitle(bar, ui, W2C_NO_ITEM);
+    w2c_menuRestoreDropdownUnder(bar, ui, bar->open);
     bar->lit_item = W2C_NO_ITEM;
     if (mode == MODE_CLOSED) return -1;
     if (mode == MODE_CANCEL || bar->item == W2C_NO_ITEM) return 0;
@@ -327,18 +332,18 @@ static int run_menu(W2cMenuBar *bar, W2cUi *ui, Mode mode)
 
 int w2c_menuMouse(W2cMenuBar *bar, W2cUi *ui)
 {
-    return run_menu(bar, ui, MODE_MOUSE);
+    return w2c_menuRunOpenDropdown(bar, ui, MODE_MOUSE);
 }
 
 /* 234a:0ff6: a key an item stands for. */
-static int shortcut(W2cMenuBar *bar, W2cUi *ui, int key)
+static int w2c_menuMatchShortcutKey(W2cMenuBar *bar, W2cUi *ui, int key)
 {
     for (int m = W2C_MENUS - 1; m >= 0; --m)
         for (int i = w2c_menus[m].count - 1, bit = 0; i >= 0; --i) {
             const W2cMenuItem *item = &w2c_menus[m].items[i];
             if (separator(item) || item->key != key) continue;
             for (int k = 0; k <= i; ++k) bit += !separator(&w2c_menus[m].items[k]);
-            light_title(bar, ui, m);
+            w2c_menuHighlightTitle(bar, ui, m);
             bar->lit_ms = w2_screenMillis(ui->screen);
             return item_on(bar, m, bit) ? key : 0;
         }
@@ -353,13 +358,13 @@ int w2c_menuKey(W2cMenuBar *bar, W2cUi *ui, int *key)
         for (int i = W2C_MENUS - 1; i >= 0 && m == W2C_NO_ITEM; --i)
             if (w2c_menus[i].alt_key == *key) m = i;
         if (m == W2C_NO_ITEM) {
-            *key = shortcut(bar, ui, *key);
+            *key = w2c_menuMatchShortcutKey(bar, ui, *key);
             return 0;
         }
-        bar->item = bar->last_open == m ? bar->last_item : first_item(bar, m);
+        bar->item = bar->last_open == m ? bar->last_item : w2c_menuFirstEnabledItem(bar, m);
         bar->open = m;
     }
-    *key = run_menu(bar, ui, MODE_KEYS);
+    *key = w2c_menuRunOpenDropdown(bar, ui, MODE_KEYS);
     if (*key < 0) {
         *key = 0;
         return -1;
@@ -371,5 +376,5 @@ void w2c_menuIdle(W2cMenuBar *bar, W2cUi *ui)
 {
     if (bar->lit == W2C_NO_ITEM) return;
     double now = w2_screenMillis(ui->screen);
-    if ((long)(now / TICK_MS) - (long)(bar->lit_ms / TICK_MS) >= 3) light_title(bar, ui, W2C_NO_ITEM);
+    if ((long)(now / TICK_MS) - (long)(bar->lit_ms / TICK_MS) >= 3) w2c_menuHighlightTitle(bar, ui, W2C_NO_ITEM);
 }

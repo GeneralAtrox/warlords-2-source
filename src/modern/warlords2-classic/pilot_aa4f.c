@@ -37,7 +37,7 @@ int16_t w2c_findRuinAllySearchBlock(W2cRandom *r, int16_t army, int16_t *outX, i
     b->selection.bonus = w2c_bridgeWord(scan, 0);
     b->selection.status = w2c_bridgeWord(scan, 2);
     g->ai.random = r;
-    found = w2c_findRuinAllySearch(&b->turn, army, &frontier, priority, &target);
+    found = w2c_scanSearchMap(&b->turn, army, &frontier, priority, &target);
     *outX = frontier.x;
     *outY = frontier.y;
     *nearX = target.x;

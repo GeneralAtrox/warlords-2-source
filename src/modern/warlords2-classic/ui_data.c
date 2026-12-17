@@ -198,12 +198,14 @@ int w2c_readScenario(const char *install, int index, W2cScenario *s)
     return ok;
 }
 
-int w2c_readOptions(const char *install, int16_t options[10])
+int w2c_readOptions(const char *install, W2cSearchEdition edition, int16_t *options)
 {
     size_t n;
     uint8_t *p = read_file(install, "DATA/OPTIONS.DAT", &n);
-    int ok = p && n >= 20;
-    for (int i = 0; ok && i < 10; ++i) options[i] = (int16_t)u16(p + 2 * i);
+    int count = w2c_optionWordCount(edition);
+    int ok = p && n >= 2u * (size_t)count;
+    for (int i = 0; ok && i < count; ++i)
+        options[w2c_optionIndex(edition, i)] = (int16_t)u16(p + 2 * i);
     free(p);
     return ok;
 }

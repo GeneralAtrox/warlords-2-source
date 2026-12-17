@@ -24,7 +24,7 @@ int16_t w2c_computeSideReportRankings(uint8_t *layout, uint8_t *ranks, const uin
 /* 6ef3:05ff: Draws the bars, 240 pixels for the longest, and their scale; production shows its list instead. */
 void w2c_drawReportBarChart(const uint8_t *layout, uint8_t *ranks, uint8_t *picture, uint8_t *work);
 /* 6ef3:093d: Shows the production list. */
-void w2c_cleanupReportsTabData(void);
+void w2c_showReportsProductionTab(void);
 /* 6ef3:0947: Each side's winning value, for the history. */
 void w2c_queryOverallWinningRanks(uint8_t *open_tab, uint8_t *standings, const uint8_t *ranks);
 

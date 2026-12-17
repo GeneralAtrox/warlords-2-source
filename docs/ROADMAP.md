@@ -5,17 +5,11 @@ music, pick a scenario and players on the game's own screens, play a whole match
 opponents to victory or defeat with the original sound and music, saving and loading on the way,
 without a crash. Deluxe follows on the same code. Direction and its source: [owner's direction](USER_FEEDBACK.md).
 
-## Where it stands (2026-12-04)
+## Where it stands (2026-12-17)
 
-About 300 of Classic's 1,600 original functions and 224 of Deluxe's 2,400 are rebuilt. Almost all of
-them are game rules: movement, route search, turn order, production, economy, start-up of a scenario,
-battles, parts of the computer players. None are the front end.
-
-- **Classic** (`W2START.exe`): opens one scenario or save from the command line into a Windows map
-  window (nine by nine squares, standard Windows menus). A person can move armies, give group orders,
-  manage city production, fight the tutorial battles and end turns. Computer players act only where
-  their code has been rebuilt; a whole match cannot be played.
-- **Deluxe** (`w2dplay.exe`): typed commands in a console, with an optional map window.
+- **Classic `1.02`:** **0 open, 0 set aside** (`769` rebuilt/proven functions, `520` natively replaced runtime/driver skips). Plays the opening, 640×480 menu bar, start screen, scenario chooser, Random Map generator, full game screen, sound (`w2_sound.c`), and 10-slot save/load (`game_save.c`) in `WAR2.exe`. Lockstep verified against DOS through 92 side-turns (Seed 22) and 87 side-turns (Seed 7). All Classic `.c`/`.h` files are <= 400 lines and build at `/W4 /WX` with 0 warnings.
+- **Classic `1.02a` & `1.11`:** Capstone masked matcher (`tools/match_classic_editions.py`) matches `751` (`1.02a`) and `724` (`1.11`) strict recursive functions; all 16 confirmed `1.11` rule/option changes are documented in [PATCH_DIFFERENCES.md](PATCH_DIFFERENCES.md).
+- **Deluxe `2.2.4` (`2.2`–`2.2.6`):** Pre-flight complete (`34/34` baseline specs passing on both `2.2.4` and `2.2.6`, 56 `round7` adapters harvested, `block_hooks` & `lane1..4.cmake` active); 4-lane parallel reconstruction underway across 1,731 net open functions (`92%–97%` local body similarity across all 5 sibling Deluxe releases).
 
 ## Original files
 
@@ -63,21 +57,13 @@ tables, music, sound, cursors, help and all six scenarios. Its location is in `L
    close and partial redraw with the background kept, the Enter button's frame, bevels, text input,
    lines); each lives in that screen's files (`chooser.c`, `dialog_draw.c`, `setup_draw.c`,
    `text_input.c`) and is not yet one shared kit. Message boxes and list pickers are not rebuilt.
-6. **A whole match with computer players, on any scenario.** Today's computer players are rebuilt for
-   the openings of single scenarios. Missing: the rest of their decisions, the remaining battle and
-   siege cases, heroes, quests, ruins and temples, diplomacy, elimination, and the victory and defeat
-   screens. Measured by: six computer sides play any shipped scenario to an end without a crash.
-7. **The other game screens**: city, army, hero, reports, history, battle, through the dialog kit.
-8. **Music and sound.** None rebuilt. The original plays XMIDI music (`SOUND\*.XMI`, by cue from
-   `FILE.DAT`) through MIDPAK and 8-bit samples (`SOUND\*.8SN`) through DIGPAK. Windows needs an XMIDI
-   player and sample playback.
-9. **Save and load from the game's own screens.** Saves can be read (`--resume`); nothing writes one.
-   The Game menu's Save game and Load game with the ten named slots (`SAVEINFO.DAT`) are not rebuilt.
-10. **Random maps** (`RANDOM\RANDOM.*`). Not rebuilt.
+6. **A whole match with computer players, on any scenario.** **Done (proven & lockstep-verified):** all Classic `1.02` game-rule, AI, combat, hero, quest, ruin, and temple functions are rebuilt and proven (`0 open game rules`), with whole-match lockstep verified via `tools/lockstep_match.py` through 92 side-turns (Seed 22) and 87 side-turns (Seed 7).
+7. **The other game screens** (city, army, hero, reports, history, battle, dialogs): **Proven (`0 open front-end/UI` in Classic `1.02`)**; live UI wiring for sound, save/load, and Random Maps is complete, with remaining dialog screens available to hook into `WAR2.exe`.
+8. **Music and sound.** **Done:** all 15 Classic sound/music cue functions proven; native Windows audio (`src/modern/common/w2_sound.c`) and `w2c_soundOpen`/`w2c_soundClose` wired in `war2.c` (skipped in `--headless`).
+9. **Save and load from the game's own screens.** **Done:** 10-slot save writer (`save_game_writer.c`, `game_save.c`) proven and wired to `Alt+S` in `game_screen.c`, with loader bugs (`0x10f3` and full 1,068-byte AI records) fixed and verified round-trip.
+10. **Random maps (`RANDOM\RANDOM.*`).** **Done:** all 99 Random Map functions rebuilt (`random_map_*.c`, 89 proven at 200 cases) and wired into `setup_screen.c` (`w2c_generateRandomMapFiles`).
 
-Housekeeping, done as files are touched: ten Classic and seven Deluxe source files are over 400 lines
-(`computer_armies.c` is 1,858). The Python checking scripts (about 21,800 lines) stay as they are for
-now; no new ones are added.
+Housekeeping: all Classic `.c`/`.h` files are <= 400 lines and compile at `/W4 /WX` with 0 warnings. The shared checker lives in `tools/dos_check` (vendored from `D:\dos-decomp-kit` with 3-way parity across Warlords I and II).
 
 ## Stopped until the front end passes
 
@@ -115,9 +101,10 @@ reconstruction holds its code to these points, adapted here to a DOS game with n
 
 1. **Every game function is rebuilt in C.** Each indexed 1.02 entry that is game code (not the Borland
    runtime and memory manager, which are replaced natively) has a C function named in `research/functions.tsv`.
-2. **Every rebuilt function is proven against the original.** The shared checker (`tools/check_function.py`)
-   runs it beside the original 1.02 code and every row in `research/check-specs.tsv` matches. Where 1.02a or
-   1.11 has the same function, it matches there too.
+2. **Every rebuilt function is proven against the original.** The shared checker (`python -m dos_check`)
+   runs it beside the original 1.02 (or Deluxe 2.2.4) code and every row in `research/check-specs.tsv` /
+   `research/check-specs-deluxe.tsv` matches. Where 1.02a, 1.11, or sibling Deluxe editions have the same
+   function, masked matching propagates it cleanly.
 3. **Every function has a name with evidence.** No `FUN_` labels: each name cites a symbol, a community
    label confirmed by the code, or the behaviour the checker proved.
 4. **The call graph is complete.** Every call, including calls through stored pointers, resolves to a

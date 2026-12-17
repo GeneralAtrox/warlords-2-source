@@ -6,8 +6,8 @@ strategic map" scroll, the player setup screen and its two dialogs. Addresses ar
 segment:offset. The choices end in `W2cNewGame` (`src/modern/warlords2-classic/new_game.h`): the
 scenario and its record, the random-map settings, each side's name, player, level and leader, the ten
 options, "I am the Greatest" and the scenario segment (`<scn>.SCN`, 12001 bytes) with those choices
-written in. The setup screen's Begin returns it; the game screen that starts the first turn
-(8065:0000) is the next step and is not rebuilt: `WAR2` prints the choices and stops there.
+written in. The setup screen's Begin hands off to the live 640×480 game screen (`game_screen.c`),
+which runs the full match (including save/load and computer turns).
 
 Frames are compared by colour index with DOSBox captures of the original (`tools/capture_original.py`
 on MAGNUS). In DOSBox a click on the small 64 by 23 picture buttons (OK, Done) often sticks pressed, so
@@ -137,8 +137,9 @@ handlers, keys), `setup_draw.c` (panels, rating, quote, looks), `creating_map.c`
   computer Knight; Off: out of play, capital neutral; human: level Warlord), copies the options into 3c04 and
   returns the game. Main Menu (142, Esc): back to the start screen. Menus: only Load game / Load map (when
   saved), Save map (random map) and Quit; Ctrl+Q quits. Right button: help (not rebuilt).
-- Tutorial scenario: options from preset 0, straight to Begin (TWARLORD.GFX page not rebuilt). Random map:
-  random_map_setup is not rebuilt (stub line, back to the start screen).
+- Tutorial scenario: options from preset 0, straight to Begin. Random map: generates all six
+  `RANDOM\*` files via the proven Random Map generator (`w2c_generateRandomMapFiles` in
+  `random_map_gen.c`) before entering the live game screen.
 
 ### Proof
 

@@ -16,7 +16,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $build = Join-Path $root 'build\native'
 $exeDir = Join-Path $build 'src\modern\warlords2-classic\Release'
-$iniPath = Join-Path $exeDir 'warlords2.ini'
+$iniPath = Join-Path $root 'warlords2.ini'
 $BuildOnly = $BuildOnly -or $env:W2_BUILD_ONLY
 if ($Headless) { $Edition = 'Classic' }
 
@@ -209,7 +209,7 @@ function Get-ClassicCopy($source) {
     $hash = [Security.Cryptography.SHA256]::Create()
     try { $key = [BitConverter]::ToString($hash.ComputeHash([Text.Encoding]::UTF8.GetBytes($source))).Substring(0, 23) }
     finally { $hash.Dispose() }
-    $dest = Join-Path $exeDir "Classic-$key"
+    $dest = Join-Path $root "Classic-$key"
     if (-not (Test-Path -LiteralPath "$dest\.ready")) {
         $null = New-Item -ItemType Directory -Force -Path $dest
         foreach ($item in Get-ChildItem -LiteralPath $source) {
@@ -235,16 +235,19 @@ try {
 
     Write-Host "Using $($game.Edition) at $($game.Folder)"
     if ($game.Edition -eq 'Deluxe') {
-        $exe = Join-Path $build 'src\modern\warlords2-deluxe\Release\w2dplay.exe'
-        Build-Game 'w2dplay' $exe
+        $builtExe = Join-Path $build 'src\modern\warlords2-deluxe\Release\w2dplay.exe'
+        Build-Game 'w2dplay' $builtExe
+        $exe = Join-Path $root 'w2dplay.exe'
+        Copy-Item -LiteralPath $builtExe -Destination $exe -Force
         $launchArgs = @('--new', $game.Folder)
     } else {
-        $exe = $classic
+        $exe = Join-Path $root 'WAR2.exe'
+        Copy-Item -LiteralPath $classic -Destination $exe -Force
         $launchArgs = @(Get-ClassicCopy $game.Folder)
         if ($Headless) { $launchArgs += '--headless' }
     }
     "[Warlords II]`r`nGameFolder=$($game.Folder)" | Set-Content -LiteralPath $iniPath -Encoding UTF8
-    Push-Location -LiteralPath (Split-Path -Parent $exe)
+    Push-Location -LiteralPath $root
     try {
         & $exe @launchArgs @GameArgs
         exit $LASTEXITCODE

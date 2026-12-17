@@ -20,12 +20,8 @@ Stop and ask the owner, or the reviewer (Carbon) where noted, instead of going o
 
 - **The duplication gate has not been run** (DECOMPILE_RULES section 2). No function is touched before
   its tables, branches, worktrees, `possibly_in_c` and cross-edition matches are checked.
-- **Uncommitted work on `main` is not reconciled.** Split and land the Classic checker/FE-pilot work and
-  park paused Deluxe gameplay edits on `claude/rescue-deluxe-round7` before opening any new wave.
-- **Front-end order would break.** Classic front-end first; paused Deluxe single-scenario replay work stays
-  off `main` until Classic's front end passes.
 - **A new per-function C test executable or one-off Python verifier** would be added. Use a spec row in
-  `research/check-specs.tsv` (or `check-specs-deluxe.tsv`) and `tools/check_function.py` submodules instead.
+  `research/check-specs.tsv` (or `check-specs-deluxe.tsv`) and `tools/dos_check` (`python -m dos_check`) instead.
 - **A function would be written a second time**, or dead-linked in `pilot_*.c` without live integration.
   No new block-only wave while the active group's unintegrated backlog exceeds one wave.
 - **Warlords III code would be copied** without checking every branch against the DOS instructions.

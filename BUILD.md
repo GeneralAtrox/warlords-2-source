@@ -1,6 +1,18 @@
 # Building Warlords II
 
-From the repository root, use CMake 3.22 or newer and a C99 compiler. The default build includes the Classic and Deluxe game programs and their asset-free tests.
+## Quick start on Windows (`play game.bat`)
+
+Double-click or run **`play game.bat`** from the repository root:
+
+```bat
+"play game.bat"
+```
+
+`play game.bat` checks for Visual Studio 2022 C++ Build Tools and CMake (auto-installing any missing ones via `winget`), builds the game, auto-detects your original Warlords II installation from Steam or GOG (or prompts with a folder browser), stages the runtime files (`WAR2.exe`, `warlords2.ini`, and a private asset copy) directly in the repository root, and launches the game. Pass `-Edition Deluxe` to launch the Deluxe player or `-BuildOnly` to build without launching.
+
+## Manual CMake build
+
+From the repository root, use CMake 3.22 or newer and a C99 compiler. The default build includes the Classic (`WAR2.exe`, `W2START.exe`) and Deluxe (`w2dplay.exe`) game programs and their 25 asset-free tests.
 
 ```powershell
 cmake -S . -B build/native
@@ -41,7 +53,7 @@ To try two human sides in Erythea, enter `human 0` and `human 1`, then `start`. 
 
 ### Open the Deluxe map on Windows
 
-Once the human side is ready for orders, enter `map`. Left-click one of your armies to select it, right-click a destination to move, and use the arrow keys to pan. Press Esc or close the window to return to the same turn in the console. Battles, city decisions and turn changes still use the console. The map reads the scenarioÃ¢â‚¬â„¢s installed graphics and palette. [Map reconstruction and verification](src/modern/warlords2-deluxe/README.md#native-windows-map)
+Once the human side is ready for orders, enter `map`. Left-click one of your armies to select it, right-click a destination to move, and use the arrow keys to pan. Press Esc or close the window to return to the same turn in the console. Battles, city decisions and turn changes still use the console. The map reads the scenario's installed graphics and palette. [Map reconstruction and verification](src/modern/warlords2-deluxe/README.md#native-windows-map)
 
 ## Open a Deluxe save
 

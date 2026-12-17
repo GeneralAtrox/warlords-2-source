@@ -162,6 +162,10 @@ def edits(fn):
     body = next(i for i, t in enumerate(ts) if t.start() == fn.brace)
     chosen = {}
     starts, strides = reverse_loops(ts)
+    for_header = set()
+    for k, tok in enumerate(ts[:-1]):
+        if tok[0] == "for" and ts[k + 1][0] == "(":
+            for_header.update(range(k + 2, close(ts, k + 1, "(", ")")))
     pointers = set(re.findall(r"(?:^|[({;,])\s*(?:\w+\s+)*\w+\s*\*\s*(\w+)\s*(?=[,)=;])", fn.text))
     for i in range(body + 1, len(ts) - 1):
         token = ts[i]
@@ -174,10 +178,19 @@ def edits(fn):
         if op in SWAP and not address_of and prev not in ("return", "case") and (
                 re.fullmatch(r"\w+", prev) or prev in (")", "]")):
             kind = "arithmetic" if op in "+-" else "bitwise"
-            if op == "-" and prev in pointers and ts[i + 1][0] in pointers:
-                # p + q is invalid C. Halve a pointer distance to perturb
-                # the selected record without moving outside the array.
-                left, right = ts[i - 1].start(), ts[i + 1].end()
+            if op == "-" and ts[i + 1][0] in pointers:
+                # p + q is invalid C (including array-of-pointers[idx] - ptr).
+                # Halve the pointer distance to perturb the selected record in bounds.
+                j = i - 1
+                if ts[j][0] == "]":
+                    depth = 0
+                    while j > body:
+                        depth += (ts[j][0] == "]") - (ts[j][0] == "[")
+                        if not depth:
+                            j -= 1
+                            break
+                        j -= 1
+                left, right = ts[j].start(), ts[i + 1].end()
                 chosen.setdefault(kind, (left, right, f"(({fn.text[left:right]}) / 2)"))
             else:
                 chosen.setdefault(kind, strides.get(i, (token.start(), token.end(), SWAP[op])))
@@ -190,11 +203,11 @@ def edits(fn):
             val = int(num, 8 if re.fullmatch("0[0-7]+", num) else 0)
             change = val - 1 if i in starts and val else val + 1
             chosen.setdefault("constant", (token.start(), token.end(), str(change) + n[2]))
-        if op in ("++", "--") and prev in (";", "{", "}", ")", "else"):
+        if op in ("++", "--") and prev in (";", "{", "}", ")", "else") and i not in for_header:
             end = next((t for t in ts[i:] if t[0] in (";", "{", "}", ")")), None)
             if end and end[0] == ";":
                 chosen.setdefault("store", (token.start(), end.start(), "(void)0"))
-        if op in ("=", "+=", "-=", "|=", "&=", "^=", "++", "--"):
+        if op in ("=", "+=", "-=", "|=", "&=", "^=", "++", "--") and i not in for_header:
             # A standalone assignment, never a declaration, condition or for clause.
             j = i
             while j > body and ts[j - 1][0] not in (";", "{", "}", ")", "else"):
@@ -203,8 +216,6 @@ def edits(fn):
             if not left or (i - j > 1 and ts[j][0].isidentifier() and ts[j + 1][0].isidentifier()):
                 continue
             if not re.fullmatch(r"\**\w+(?:(?:->|\.)\w+|\[[^;]+\])*", left):
-                continue
-            if ts[j - 1][0] == ";" and any(t[0] == "for" for t in ts[max(0, j-10):j]):
                 continue
             end = next((t for t in ts[i:] if t[0] in (";", "{", "}")), None)
             if end and end[0] == ";" and (op not in ("++", "--") or ts[i+1][0] == ";"):

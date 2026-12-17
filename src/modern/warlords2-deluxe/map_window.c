@@ -2,9 +2,12 @@
 #include <windows.h>
 #include <windowsx.h>
 #include "map_window.h"
+#include "dlane_fe.h"
+#include "dlane6_ui.h"
 #include "map_pictures.h"
 #include "palette_cycle.h"
 #include "saved_player.h"
+#include "first_turn.h"
 #include "scenario.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -123,16 +126,15 @@ static void set_caption(HWND window, BoardWindow *b, const char *action, const W
                  action, (int)(a - b->session->map.armies), a->position.x, a->position.y, a->movement);
     else
         snprintf(title, sizeof(title), "Warlords II Deluxe | %s | Side %d", action, b->session->world.side);
-    SetWindowTextA(window, title);
+    if (window) SetWindowTextA(window, title);
+    else {
+        fe_rect(18, 413, 351, 22, 0);
+        fe_text(18, 415, 351, action, 95);
+    }
 }
 
-static void click_square(HWND window, BoardWindow *b, POINT cursor, int move)
+static void order_square(HWND window, BoardWindow *b, W2DPoint pos, int move)
 {
-    RECT r = board_rect(window);
-    int size = r.right - r.left;
-    if (!size || !PtInRect(&r, cursor)) return;
-    W2DPoint pos = {(int16_t)(b->view.bounds.low.x + (cursor.x - r.left) * 9 / size),
-                    (int16_t)(b->view.bounds.low.y + (cursor.y - r.top) * 9 / size)};
     if (pos.x > b->view.bounds.high.x || pos.y > b->view.bounds.high.y) return;
     W2DSavedCitySession *s = b->session;
     if (move) {
@@ -154,7 +156,7 @@ static void click_square(HWND window, BoardWindow *b, POINT cursor, int move)
         }
     }
     redraw(b, b->center);
-    InvalidateRect(window, NULL, FALSE);
+    if (window) InvalidateRect(window, NULL, FALSE);
 }
 
 static LRESULT CALLBACK map_proc(HWND window, UINT msg, WPARAM key, LPARAM arg)
@@ -204,11 +206,28 @@ static LRESULT CALLBACK map_proc(HWND window, UINT msg, WPARAM key, LPARAM arg)
     case WM_LBUTTONDOWN:
     case WM_RBUTTONDOWN: {
         POINT pt = {GET_X_LPARAM(arg), GET_Y_LPARAM(arg)};
-        click_square(window, b, pt, msg == WM_RBUTTONDOWN);
+        RECT r = board_rect(window);
+        int size = r.right - r.left;
+        if (size && PtInRect(&r, pt)) {
+            W2DPoint pos = {(int16_t)(b->view.bounds.low.x + (pt.x - r.left) * 9 / size),
+                            (int16_t)(b->view.bounds.low.y + (pt.y - r.top) * 9 / size)};
+            order_square(window, b, pos, msg == WM_RBUTTONDOWN);
+        }
         return 0;
     }
     }
     return DefWindowProc(window, msg, key, arg);
+}
+
+static void bind_view(BoardWindow *b, W2DSavedCitySession *session)
+{
+    b->session = session;
+    b->view.tiles = session->map.tiles;
+    b->view.roads = session->player->roads;
+    b->view.visibility_bit = 32;
+    b->view.hidden_map = w2d_savedWord(session->player->state + 0x124) != 0;
+    w2d_clearFogTiles(&b->view);
+    redraw(b, initial_center(session));
 }
 
 int w2d_showMapWindow(W2DSavedCitySession *session, const char *install, const char *army_file)
@@ -230,19 +249,13 @@ int w2d_showMapWindow(W2DSavedCitySession *session, const char *install, const c
     int shown = 0;
     if (!w2d_loadMapPictures(&b->pictures, install, prefix, terrain, army)) goto done;
     if (!w2d_loadMapColorCycles(&b->cycles, &b->pictures.palette, install, prefix, terrain)) goto done;
-    b->session = session;
-    b->view.tiles = session->map.tiles;
-    b->view.roads = session->player->roads;
-    b->view.visibility_bit = 32;
-    b->view.hidden_map = w2d_savedWord(session->player->state + 0x124) != 0;
-    w2d_clearFogTiles(&b->view);
+    bind_view(b, session);
     b->bitmap.header.biSize = sizeof(BITMAPINFOHEADER);
     b->bitmap.header.biWidth = BOARD_SIZE;
     b->bitmap.header.biHeight = -BOARD_SIZE;
     b->bitmap.header.biPlanes = 1;
     b->bitmap.header.biBitCount = 8;
     set_display_colors(b);
-    redraw(b, initial_center(session));
     HINSTANCE instance = GetModuleHandle(NULL);
     WNDCLASSA cls = {0};
     cls.lpfnWndProc = map_proc;
@@ -276,3 +289,110 @@ done:
     free(b);
     return shown;
 }
+
+static int map_frame(BoardWindow *b)
+{
+    W2DSavedCitySession *s = b->session;
+    uint8_t shields[320*152];
+    const char *shield = fe.sets[SHIELD_SET];
+    if (!fe_picture("PICTS", "", "W2MAIN", 5, 640, 480, w2_screenPixels(fe.screen)) ||
+        !fe_picture("SHIELD", shield, shield, 1, 320, 152, shields)) return 0;
+    char info[80];
+    snprintf(info, sizeof(info), "%.20s     Turn %d     %.20s     %d gold",
+             fe.scenario.title, s->turn, (char *)s->player->state + s->world.side*20, s->game.gold[s->world.side]);
+    fe_text(0, 0, 640, info, 0);
+    fe_rect(18, 440, 351, 22, 0);
+    fe_text(18, 442, 351, "Arrows   Pan      Left   Select      Right   Move", 95);
+    fe_rect(404, 374, 215, 56, 0);
+    fe_text(404, 380, 215, fe.scenario.title, 95);
+    fe_text(404, 403, 215, s->player->turn_dialog ? "Opening hero" : "Esc   Exit", 255);
+    for (int i = 0; i < 8; ++i) {
+        if (!w2d_savedWord(s->player->state + 0x137 + 2*i)) continue;
+        fe_blit(shields + 320*19*i, 320, 415, 55+i*33, 32, 19);
+        snprintf(info, sizeof(info), "%.20s", (char *)s->player->state + i*20);
+        fe_text(452, 55+i*33, 158, info, 95);
+    }
+    set_caption(NULL, b, "Map", NULL);
+    return 1;
+}
+
+static int map_loop(BoardWindow *b)
+{
+    for (;;) {
+        fe_blit(b->frame, BOARD_SIZE, 16, 30, BOARD_SIZE, BOARD_SIZE);
+        w2d_xSetPalette(&b->pictures.palette.colors[0][0]);
+        w2_screenPresent(fe.screen);
+        if (w2_screenHeadless(fe.screen)) {
+            unsigned colors = 0;
+            uint8_t used[256] = {0};
+            for (size_t i = 0; i < sizeof(b->frame); ++i) used[b->frame[i]] = 1;
+            for (int i = 0; i < 256; ++i) colors += used[i];
+            printf("Deluxe %s: 640x480 indexed, 256 colors, %u map indices at %d,%d.\n",
+                   fe.scenario.prefix, colors, b->center.x, b->center.y);
+            return colors > 1 && !fe.failed && fe_shot("map");
+        }
+        W2Event e;
+        W2EventType type = w2_screenNextEvent(fe.screen, &e);
+        if (type == W2_EVENT_CLOSED || e.key == 27 || e.key == 17) return 1;
+        if (type == W2_EVENT_KEY) {
+            W2DPoint p = b->center;
+            if (e.key == W2_KEY_LEFT) --p.x;
+            if (e.key == W2_KEY_RIGHT) ++p.x;
+            if (e.key == W2_KEY_UP) --p.y;
+            if (e.key == W2_KEY_DOWN) ++p.y;
+            redraw(b, p);
+        } else if ((type == W2_EVENT_LEFT_DOWN || type == W2_EVENT_RIGHT_DOWN) &&
+                   e.x >= 16 && e.x < 376 && e.y >= 30 && e.y < 390) {
+            W2DPoint p = {(int16_t)(b->view.bounds.low.x + (e.x-16)/40),
+                          (int16_t)(b->view.bounds.low.y + (e.y-30)/40)};
+            order_square(NULL, b, p, type == W2_EVENT_RIGHT_DOWN);
+        } else if (type == W2_EVENT_NONE) {
+            w2_screenWaitUntil(fe.screen, w2_screenMillis(fe.screen) + 20);
+            w2d_xUpdateColorCycle(&b->cycles, &b->pictures.palette, bios_ticks_today());
+        }
+    }
+}
+
+int fe_map(void)
+{
+    if (!valid_map(&fe.session)) return 0;
+    BoardWindow *b = calloc(1, sizeof(*b));
+    if (!b) return 0;
+    const char *prefix = fe.scenario.prefix, *terrain = fe.sets[TERRAIN_SET];
+    /* Start with terrain defaults. The picker supersedes SCENARIO/CITYNAME. */
+    int ok = w2d_loadMapPictures(&b->pictures, fe.root, "", terrain, fe.sets[ARMY_SET]) &&
+             w2d_rebuildCityPictures(&b->pictures, fe.root, terrain, fe.sets[CITY_SET]) &&
+             w2d_loadMapColorCycles(&b->cycles, &b->pictures.palette, fe.root, prefix, terrain);
+    if (ok) {
+        bind_view(b, &fe.session);
+        ok = map_frame(b) && w2d_offerInstalledStartingHero(&fe.session, fe.root);
+        if (ok) {
+            fe_blit(b->frame, BOARD_SIZE, 16, 30, BOARD_SIZE, BOARD_SIZE);
+            w2d_xSetPalette(&b->pictures.palette.colors[0][0]);
+            fe_draw();
+            if (w2_screenHeadless(fe.screen)) w2_screenQueueKey(fe.screen, 13, 0);
+            int answer = fe.failed ? -1 : fe_input();
+            if (answer > 0) {
+                ok = w2d_answerStartingHero(&fe.session, answer == 1);
+                if (ok) {
+                    redraw(b, b->center);
+                    ok = map_frame(b) && map_loop(b);
+                }
+            }
+        }
+    }
+    w2d_stopMapColorCycles(&b->cycles);
+    w2d_freeMapPictures(&b->pictures);
+    free(b);
+    return ok;
+}
+
+/* Direct Windows builds use the original pair of entry files. CMake
+   lists the native services as separate translation units. */
+#ifndef W2D_NATIVE_FE
+#include "dlane_fe_backend.c"
+#include "dlane_fe_catalog.c"
+#include "dlane_fe_draw.c"
+#include "dlane_fe_flow.c"
+#include "dlane_fe_services.c"
+#endif

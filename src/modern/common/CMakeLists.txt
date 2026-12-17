@@ -6,3 +6,9 @@ if(WIN32)
 endif()
 
 include("${CMAKE_CURRENT_SOURCE_DIR}/lane4_common.cmake" OPTIONAL)
+
+# The Deluxe target is created after the platform layer.
+if(WIN32)
+    cmake_language(DEFER DIRECTORY "${PROJECT_SOURCE_DIR}" CALL include
+                   "${PROJECT_SOURCE_DIR}/src/modern/warlords2-deluxe/fe_wire.cmake")
+endif()

@@ -116,7 +116,8 @@ int w2_screenSaveBitmap(W2Screen *s, const char *path)
 {
     FILE *f = fopen(path, "wb");
     if (!f) return 0;
-    const uint32_t row = W2_SCREEN_WIDTH / 2, data = row * W2_SCREEN_HEIGHT, offset = 14 + 40 + 64;
+    const uint32_t row = s->colors == 256 ? W2_SCREEN_WIDTH : W2_SCREEN_WIDTH / 2;
+    const uint32_t data = row * W2_SCREEN_HEIGHT, offset = 14 + 40 + 4u * (unsigned)s->colors;
     uint8_t head[14 + 40] = {'B', 'M'};
     put32(head + 2, offset + data);
     put32(head + 10, offset);
@@ -124,10 +125,10 @@ int w2_screenSaveBitmap(W2Screen *s, const char *path)
     put32(head + 18, W2_SCREEN_WIDTH);
     put32(head + 22, W2_SCREEN_HEIGHT);
     head[26] = 1;
-    head[28] = 4;
-    put32(head + 46, 16);
+    head[28] = s->colors == 256 ? 8 : 4;
+    put32(head + 46, (uint32_t)s->colors);
     fwrite(head, 1, sizeof(head), f);
-    for (int i = 0; i < 16; ++i) {
+    for (int i = 0; i < s->colors; ++i) {
         uint8_t c[4] = {(uint8_t)(s->palette[i][2] * 255 / 63), (uint8_t)(s->palette[i][1] * 255 / 63),
                         (uint8_t)(s->palette[i][0] * 255 / 63), 0};
         fwrite(c, 1, 4, f);
@@ -135,8 +136,13 @@ int w2_screenSaveBitmap(W2Screen *s, const char *path)
     uint8_t line[W2_SCREEN_WIDTH / 2];
     for (int y = W2_SCREEN_HEIGHT - 1; y >= 0; --y) {
         const uint8_t *p = s->pixels + (size_t)y * W2_SCREEN_WIDTH;
+        if (s->colors == 256) {
+            fwrite(p, 1, row, f);
+            continue;
+        }
         for (int x = 0; x < W2_SCREEN_WIDTH; x += 2) line[x / 2] = (uint8_t)(p[x] << 4 | (p[x + 1] & 15));
         fwrite(line, 1, sizeof(line), f);
     }
-    return fclose(f) == 0;
+    int ok = !ferror(f);
+    return fclose(f) == 0 && ok;
 }

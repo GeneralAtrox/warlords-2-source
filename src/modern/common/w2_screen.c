@@ -33,7 +33,8 @@ static void paint(W2Screen *s, HDC dc)
     HBRUSH black = (HBRUSH)GetStockObject(BLACK_BRUSH);
     RECT bars[4] = {{0, 0, cw, y}, {0, y + h, cw, ch}, {0, y, x, y + h}, {x + w, y, cw, y + h}};
     for (int i = 0; i < 4; ++i) FillRect(dc, &bars[i], black);
-    for (int i = 0; i < 16; ++i) {
+    s->bitmap.header.biClrUsed = (DWORD)s->colors;
+    for (int i = 0; i < s->colors; ++i) {
         s->bitmap.colors[i].rgbRed = (BYTE)(s->palette[i][0] * 255 / 63);
         s->bitmap.colors[i].rgbGreen = (BYTE)(s->palette[i][1] * 255 / 63);
         s->bitmap.colors[i].rgbBlue = (BYTE)(s->palette[i][2] * 255 / 63);
@@ -108,8 +109,8 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
     case WM_RBUTTONUP:
         return s ? mouse_message(s, window, message, lparam) : 0;
     case WM_SETCURSOR:
-        /* The game draws its own cursor over the picture. */
-        if (LOWORD(lparam) == HTCLIENT) {
+        /* Classic draws its own cursor. Deluxe uses the system pointer. */
+        if (s && s->colors == 16 && LOWORD(lparam) == HTCLIENT) {
             SetCursor(NULL);
             return TRUE;
         }
@@ -174,6 +175,7 @@ W2Screen *w2_screenOpen(const char *title, int headless)
     W2Screen *s = calloc(1, sizeof(*s));
     if (!s) return NULL;
     s->headless = headless;
+    s->colors = 16;
 #ifdef _WIN32
     QueryPerformanceFrequency(&s->frequency);
     QueryPerformanceCounter(&s->start);
@@ -211,7 +213,7 @@ uint8_t *w2_screenPixels(W2Screen *s) { return s->pixels; }
 
 void w2_screenSetColor(W2Screen *s, int index, uint8_t r, uint8_t g, uint8_t b)
 {
-    if (index < 0 || index > 15) return;
+    if (index < 0 || index >= s->colors) return;
     s->palette[index][0] = r > 63 ? 63 : r;
     s->palette[index][1] = g > 63 ? 63 : g;
     s->palette[index][2] = b > 63 ? 63 : b;
@@ -219,7 +221,14 @@ void w2_screenSetColor(W2Screen *s, int index, uint8_t r, uint8_t g, uint8_t b)
 
 void w2_screenSetPalette(W2Screen *s, const uint8_t rgb[16][3])
 {
+    s->colors = 16;
     for (int i = 0; i < 16; ++i) w2_screenSetColor(s, i, rgb[i][0], rgb[i][1], rgb[i][2]);
+}
+
+void w2_screenSetPalette256(W2Screen *s, const uint8_t rgb[256][3])
+{
+    s->colors = 256;
+    for (int i = 0; i < 256; ++i) w2_screenSetColor(s, i, rgb[i][0], rgb[i][1], rgb[i][2]);
 }
 
 void w2_screenPresent(W2Screen *s)

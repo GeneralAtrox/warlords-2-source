@@ -2,7 +2,7 @@
 #define WARLORDS2_COMMON_SCREEN_H
 
 /* The platform layer shared by Classic and Deluxe: one 640 by 480 screen of
- * 16 palette colours, the keyboard and mouse, a millisecond clock and sample
+ * 16 or 256 palette colours, the keyboard and mouse, a millisecond clock and sample
  * playback.
  * The window keeps the 4:3 picture whole at any window shape. Headless mode
  * draws nothing on the desktop and runs on a virtual clock, so a run with the
@@ -49,12 +49,13 @@ W2Screen *w2_screenOpen(const char *title, int headless);
 void w2_screenClose(W2Screen *screen);
 int w2_screenHeadless(const W2Screen *screen);
 
-/* One byte per pixel, values 0 to 15, row by row. */
+/* One byte per pixel, row by row. Classic starts with a 16-entry palette. */
 uint8_t *w2_screenPixels(W2Screen *screen);
 
 /* Components are VGA DAC values, 0 to 63. */
 void w2_screenSetColor(W2Screen *screen, int index, uint8_t r, uint8_t g, uint8_t b);
 void w2_screenSetPalette(W2Screen *screen, const uint8_t rgb[16][3]);
+void w2_screenSetPalette256(W2Screen *screen, const uint8_t rgb[256][3]);
 void w2_screenPresent(W2Screen *screen);
 
 /* Returns the next typed key, W2_KEY_NONE when none is waiting, or
@@ -78,7 +79,7 @@ void w2_screenWaitUntil(W2Screen *screen, double ms);
 int w2_screenPlaySample(W2Screen *screen, const uint8_t *samples, size_t count, int rate);
 void w2_screenStopSample(W2Screen *screen);
 
-/* Writes the current frame as a 4-bit BMP (for checks against the original). */
+/* Writes an indexed BMP, 4 bits for Classic and 8 for Deluxe. */
 int w2_screenSaveBitmap(W2Screen *screen, const char *path);
 
 #endif

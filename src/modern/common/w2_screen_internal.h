@@ -21,7 +21,8 @@ typedef struct {
 
 struct W2Screen {
     uint8_t pixels[W2_SCREEN_WIDTH * W2_SCREEN_HEIGHT];
-    uint8_t palette[16][3];
+    uint8_t palette[256][3];
+    int colors;
     int headless;
     double virtual_ms;
     W2QueuedEvent events[W2_EVENT_QUEUE];
@@ -34,7 +35,7 @@ struct W2Screen {
     LARGE_INTEGER start, frequency;
     struct {
         BITMAPINFOHEADER header;
-        RGBQUAD colors[16];
+        RGBQUAD colors[256];
     } bitmap;
 #endif
 };

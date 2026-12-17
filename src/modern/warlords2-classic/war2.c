@@ -6,6 +6,7 @@
  *
  *   WAR2 [INSTALL] [SAVE] [--headless] [--no-opening] [--shots DIR]
  *        [--key MS] [--input SCRIPT] [--seed N] [--quote N] [--dialog SPEC] [--saves DIR]
+ *   WAR2 [INSTALL] --ai-only [--headless] [--ai-turns N] [--seed N]
  *
  * INSTALL is the Classic installation folder; without it the program uses
  * W2_CLASSIC_INSTALL, then its own folder. --headless runs on a virtual clock
@@ -18,6 +19,7 @@
 #include "game_dialogs.h"
 #include "game_screen.h"
 #include "game_world.h"
+#include "scenario_load.h"
 #include "load_game.h"
 #include "opening.h"
 #include "sound_device.h"
@@ -82,7 +84,126 @@ static const char *find_install(const char *given, char *buffer, size_t size)
 
 static const char usage[] =
     "Usage: WAR2 [INSTALL] [SAVE] [--headless] [--no-opening] [--shots DIR] [--key MS] [--input SCRIPT]\n"
-    "            [--seed N] [--quote N] [--dialog SPEC] [--saves DIR]\n";
+    "            [--seed N] [--quote N] [--dialog SPEC] [--saves DIR]\n"
+    "       WAR2 [INSTALL] --ai-only [--headless] [--ai-turns N] [--seed N]\n";
+
+static int16_t ai_service(W2cTurn *turn, W2cTurnEvent event, int16_t arg)
+{
+    switch (event) {
+    case W2C_ROLL_DIPLOMACY: return w2c_gameRoll(NULL, arg, 0);
+    case W2C_ROLL_SIDE: return w2c_gameRoll(NULL, arg, -1);
+    case W2C_ROLL_RECRUIT_OFFSET: return w2c_gameRoll(NULL, arg, -2);
+    case W2C_POLL_SOUND:
+        /* Called immediately after nextSide, even if a conquest cleared the flag. */
+        turn->stop_after_computer = 1;
+        break;
+    default: break;
+    }
+    return 0;
+}
+
+static int ai_world(const char *install, W2cNewGame *game)
+{
+    W2cGame *g = &w2c_game;
+    char prefix[512], army[512];
+    if (strlen(install) + sizeof("/TERRAIN0/ARMYTYPE.DAT") > sizeof(army)) return 0;
+    snprintf(prefix, sizeof(prefix), "%s/ERYTHEA/ERYTHEA", install);
+    snprintf(army, sizeof(army), "%s/TERRAIN0/ARMYTYPE.DAT", install);
+    strcpy(game->record.scenario, "ERYTHEA");
+    if (!w2c_newGameLoad(install, game) || !w2c_gameAllocate() ||
+        !w2c_gameReadFile(army, g->types, sizeof(g->types)) ||
+        !w2c_gameReadScenarioFile(prefix, ".MAP", g->tiles, W2C_GAME_CELLS * sizeof(*g->tiles)) ||
+        !w2c_gameReadScenarioFile(prefix, ".RD", g->overlay, W2C_GAME_CELLS) ||
+        !w2c_gameReadItems(prefix)) return 0;
+    /* The loader requires a local seat at the stored current side. Hand it
+       to the same Warlord as the other seven before the first turn. */
+    int local = w2c_scnWord(game, 0x110);
+    if ((unsigned)local >= W2C_SIDES) return 0;
+    for (int i = 0; i < W2C_SIDES; ++i) {
+        if (!game->sides[i].in_play) return 0;
+        game->sides[i].controller = i == local ? W2C_HUMAN : W2C_COMPUTER;
+        game->sides[i].level = W2C_WARLORD;
+        game->sides[i].leader = 0;
+    }
+    w2c_newGameEncodeSides(game);
+    memcpy(g->scenario, game->scenario_data, sizeof(g->scenario));
+    g->random_state = game->random_state;
+    g->service = ai_service;
+    if (!w2c_gameConnect(W2C_CLASSIC_102A, 0, 1, army)) return 0;
+    g->scenario[0xd0 + 2 * local] = W2C_COMPUTER;
+    g->turn.levels[local] = W2C_COMPUTER;
+    memcpy(g->computer.card[local], g->computer.card[local ^ 1], W2C_CARD_BYTES);
+    w2c_initComputerPlayer(&g->turn, local);
+    for (int side = 0; side < W2C_SIDES; ++side)
+        if (!g->turn.active[side] || g->turn.levels[side] != W2C_COMPUTER ||
+            g->computer.personality[side] != W2C_WARLORD) return 0;
+    W2cStartup start = {&g->turn, g->cities, g->defence, g->types, 0, w2c_gameRoll, NULL};
+    for (int i = 0; i < g->rules.city_count; ++i)
+        g->new_world.region[i] = g->scenario[0x157d + 65 * i + 47];
+    w2c_allocateCityRegions(&start, &g->new_world);
+    return 1;
+}
+
+/* A 1.02a march can reach a different city on its way to the order's
+   destination. The worker yields to the combat controller in that case.
+   Resolve the actual contact and finish this side without replaying income. */
+static int ai_contact(W2cGame *g)
+{
+    W2cComputer *ai = &g->computer;
+    W2cTurn *t = &g->turn;
+    int city = w2c_getCityAt(t, ai->encounter_target);
+    if (ai->encounter_result != 5 || city < 0 ||
+        g->selection.leader != g->armies + ai->encounter_army) return 0;
+    int former = g->cities[city].owner;
+    if (!w2c_fightComputerCity(t, city)) return 0;
+    ai->encounter_result = 0;
+    if (g->cities[city].owner == g->rules.current_side) w2c_computerConquest(t, city, former);
+    w2c_computerProduction(t);
+    w2c_vectorPlanProduction(t);
+    w2c_scoreDiplomacy(t);
+    if (g->rules.hidden_map) w2c_saveSideExploration(t);
+    g->selection.leader = NULL;
+    memset(g->selection.armies, 0, sizeof(g->selection.armies));
+    t->selected_hero = NULL;
+    w2c_nextSide(t);
+    return 1;
+}
+
+static int ai_only(const char *install, W2cNewGame *game, int rounds)
+{
+    if (!ai_world(install, game)) {
+        fputs("Cannot start Erythea with eight Warlords.\n", stderr);
+        return 1;
+    }
+    W2cGame *g = &w2c_game;
+    W2cTurn *t = &g->turn;
+    int complete = 0, alive = 0;
+    while (complete < rounds) {
+        int side = g->rules.current_side;
+        t->stop_after_computer = 1;
+        w2c_turnLoop(t);
+        if ((g->computer.encounter_result && !ai_contact(g)) ||
+            (side == g->rules.current_side && t->round == complete + 1)) {
+            fprintf(stderr, "AI turn interrupted at round %u, side %d.\n", (unsigned)t->round, side);
+            return 1;
+        }
+        if (t->round == complete + 1) continue;
+        ++complete;
+        w2c_countCitiesOwned(t);
+        alive = 0;
+        for (int i = 0; i < W2C_SIDES; ++i) alive += t->active[i] && t->cities_owned[i] > 0;
+        if (alive <= 1 || t->game_over) break;
+    }
+    printf("Warlords II Classic AI-only: turn=%d alive=%d\n", complete, alive);
+    return 0;
+}
+
+static long number(const char *arg)
+{
+    if (!*arg || strspn(arg, "0123456789") != strlen(arg)) return -1;
+    long value = strtol(arg, NULL, 10);
+    return value <= 65535 ? value : -1;
+}
 
 /* The choices the game screen starts from. */
 static void report_game(const W2cNewGame *game)
@@ -157,7 +278,7 @@ static int start_screen(W2Screen *screen, const char *install, W2cScript *script
 int main(int argc, char **argv)
 {
     const char *given = NULL, *save = NULL, *shots = NULL, *input = NULL, *dialog = NULL, *saves = NULL;
-    int headless = 0, opening = 1;
+    int headless = 0, opening = 1, computers = 0, rounds = 0;
     double key_at = -1;
     static W2cNewGame game;
     long seed = -1;
@@ -168,7 +289,20 @@ int main(int argc, char **argv)
         else if (!strcmp(argv[i], "--shots") && i + 1 < argc) shots = argv[++i];
         else if (!strcmp(argv[i], "--key") && i + 1 < argc) key_at = atof(argv[++i]);
         else if (!strcmp(argv[i], "--input") && i + 1 < argc) input = argv[++i];
-        else if (!strcmp(argv[i], "--seed") && i + 1 < argc) seed = atol(argv[++i]);
+        else if (!strcmp(argv[i], "--ai-only")) computers = 1;
+        else if (!strcmp(argv[i], "--ai-turns") && i + 1 < argc) {
+            rounds = (int)number(argv[++i]);
+            if (rounds < 1 || rounds >= 65535) {
+                fputs("Use --ai-turns 1 to 65534.\n", stderr);
+                return 2;
+            }
+        } else if (!strcmp(argv[i], "--seed") && i + 1 < argc) {
+            seed = number(argv[++i]);
+            if (seed < 0) {
+                fputs("Use --seed 0 to 65535.\n", stderr);
+                return 2;
+            }
+        }
         else if (!strcmp(argv[i], "--quote") && i + 1 < argc) game.quote = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--dialog") && i + 1 < argc) dialog = argv[++i];
         else if (!strcmp(argv[i], "--saves") && i + 1 < argc) saves = argv[++i];
@@ -179,6 +313,10 @@ int main(int argc, char **argv)
             return 2;
         }
     }
+    if ((rounds && !computers) || (computers && (save || dialog || input || shots || key_at >= 0))) {
+        fputs(usage, stderr);
+        return 2;
+    }
     char buffer[600];
     const char *install = find_install(given, buffer, sizeof(buffer));
     if (!has_game(install)) {
@@ -186,6 +324,7 @@ int main(int argc, char **argv)
         return 1;
     }
     w2c_srand(&game.random_state, (uint16_t)(seed >= 0 ? seed : (long)time(NULL)));
+    if (computers) return ai_only(install, &game, rounds ? rounds : 10);
     W2Screen *screen = w2_screenOpen("Warlords II", headless);
     if (!screen) {
         fprintf(stderr, "Cannot open the game window.\n");
